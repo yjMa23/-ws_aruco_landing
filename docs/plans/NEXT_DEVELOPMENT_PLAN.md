@@ -1,117 +1,473 @@
-# 下一步计划：Future Twist replay timing provenance closure
+# 论文完成长期路线图与当前下一任务
 
-## 当前已冻结事实
+> 本文件只描述尚未完成的工作、验收指标和当前下一任务。已经实现并验证的事实以 `docs/reference/SYSTEM_OVERVIEW.md` 为唯一事实源；冻结论文数据见 `docs/results/PAPER_RESULTS.md`。
 
-Marine Planar Board static 法向根因已经修复并完成正式验收。固定：
+## 1. 最终论文目标
 
-```text
-static / rollpitch / combined / rigid_body_motion
-× seed 1 / 2 / 3
-```
-
-以及固定 hard gates 下，2026-08-15 RefineLM 正式矩阵重新计算得到：
+论文最终不要求机械复现开题报告中某一种指定算法，而要求完成以下闭环研究问题：
 
 ```text
-Safety gates                         12/12
-Planar Board gates                   12/12
-Full shadow gates                     0/12
-
-future horizontal position           12/12
-future vertical position             12/12
-future normal                        12/12
-future yaw                           12/12
-
-future horizontal velocity            0/12
-future vertical velocity              5/12
-future angular velocity               3/12
+船舶 GNSS 粗引导
+→ 视觉捕获与高精度相对位姿
+→ 时间对齐的甲板状态估计
+→ 短时甲板运动预测与可信度评估
+→ 预测驱动的安全着陆窗口决策
+→ 随未来甲板运动变化的下降参考轨迹
+→ 相对跟踪 / 前馈控制
+→ 最终下降、触地确认和接触后安全保持
+→ 复杂运动、噪声、时延、丢帧下的系统评测
+→ HIL 或真实移动平台验证
 ```
 
-`prediction normal` 已不再是阻塞项，只保留为 regression metric。不得继续为了 Future Twist 调整 Planar Board estimator、RefineLM、SUBPIX、Board hard gate 或 current-pose filter。
+最终论文至少需要回答三个核心问题：
 
-## 已完成的第一轮 causal diagnosis
+1. **Q1：视觉与状态估计是否足够准确、稳定，能够支撑动态甲板降落？**
+2. **Q2：短时甲板运动预测是否能够提供可靠的未来信息，并改善着陆时机决策？**
+3. **Q3：预测信息进入参考轨迹和控制后，是否能在复杂甲板运动下提升成功率、精度或安全裕度？**
 
-固定目录：
+论文后续工作必须围绕这三个问题收敛，不再以“增加更多算法模块”为目标。
+
+---
+
+## 2. 毕业级最低闭环指标
+
+以下 11 项全部形成可复现证据后，传统方法硕士论文主线视为完整：
+
+1. 能从 GNSS 会合自动进入视觉捕获和视觉接管。
+2. 能持续输出动态甲板相对位置、姿态及必要导数状态，且无 Ground Truth 泄漏到控制器。
+3. 能给出短时未来甲板运动预测，并同时给出可解释的可信度/有效时域。
+4. 能根据当前状态、未来预测和可信度自动输出 `WAIT / DESCEND / ABORT/RECOVER` 决策。
+5. 能生成随未来甲板运动变化的 time-varying landing reference，而不是只追踪当前甲板点。
+6. 能由当前规则式控制或 relative MPC 稳定跟踪该参考；不要求为了论文强制实现 NMPC。
+7. 至少在一种具有水平运动、升沉和姿态变化的 realistic combined 6-DoF 条件下完成自主 touchdown。
+8. 与无预测/仅当前状态 baseline 相比，预测方法在至少一个预注册主要指标上有明确量化改善，且不能以明显破坏安全性为代价。
+9. 完成视觉噪声、时延、丢帧和预测误差的系统鲁棒性实验。
+10. 至少完成 HIL + 实际计算平台/相机链路验证；更推荐完成室内真实无人机 + 移动甲板验证。
+11. 完成 baseline、ablation、正式统计、失败案例、数据来源和复现实验包，能够直接支撑论文表格与图。
+
+### 2.1 最终必须报告的主要指标
+
+#### 感知与状态估计
+
+- ArUco / Planar Board 有效覆盖率。
+- 甲板中心位置 RMSE / P95。
+- 甲板法向或姿态误差 RMSE / P95。
+- 观测年龄 median / P95 / max。
+- Marker fallback/source 占比。
+- 非有限输出、时间倒退、无效 frame、Ground Truth 泄漏事件数：必须为 `0`。
+
+#### 短时预测
+
+至少在固定预测时域（当前以 `0.5 s` 为主要论文时域）报告：
+
+- future horizontal position error P95。
+- future vertical position error P95。
+- future normal error P95。
+- future yaw error P95。
+- future horizontal/vertical velocity error P95（若最终决策或控制实际使用）。
+- future angular velocity error P95（若最终决策或控制实际使用）。
+- prediction valid/trusted coverage。
+- uncertainty 与真实预测误差的 correlation / calibration / tail capture。
+
+**原则：**论文不要求所有 Future Twist 旧 hard gate 必须 `12/12`。最终只对实际进入着陆窗口或控制律的预测量设生产门；不被使用的导数量保留为诊断指标。
+
+#### 着陆决策
+
+- landing-window precision / false-safe rate。
+- unsafe-window rejection rate。
+- WAIT→DESCEND 决策延迟。
+- aborted/recovered approach count。
+- time-to-land / mission completion time。
+- touchdown 时甲板 roll / pitch / vertical velocity / angular velocity。
+
+其中 **false-safe 导致的安全违规必须为 `0`**；阈值必须来自安全几何、控制能力或实验预注册，不允许按结果事后挑选。
+
+#### 轨迹与控制
+
+- horizontal tracking RMSE / P95。
+- relative-height tracking RMSE / P95。
+- relative horizontal velocity P95。
+- relative vertical velocity P95。
+- control saturation ratio。
+- MPC solve mean / P95 / max（启用 MPC 时）。
+- solver failure / timeout / fallback count。
+
+#### 触地与任务级指标
+
+- touchdown success rate + Wilson 95% CI。
+- touchdown horizontal error / slip。
+- touchdown relative vertical velocity。
+- touchdown deck attitude / angular rate。
+- penetration / unsafe-contact event count。
+- `NAV_LAND` / automatic Disarm 非授权触发数：必须为 `0`。
+- recovery 成功率与首次终端失败分类。
+
+#### 工程实时性
+
+- camera → detection latency。
+- detection → state estimate latency。
+- estimate/prediction → control output latency。
+- end-to-end latency。
+- estimator/controller frequency。
+- CPU/GPU/内存占用。
+- Jetson/PX4/HIL 下的丢包、超时和 deadline miss。
+
+---
+
+## 3. 总体阶段划分
+
+后续按以下命名阶段顺序推进。除非当前阶段的验收门通过，否则不要提前实现后续高风险功能。
+
+### 短时预测与可信度闭环
+
+**目标：**把当前 Future Twist 诊断收口为“哪些未来量可信、可信到什么时域、如何判断可信”，为着陆窗口和前馈控制提供稳定接口。
+
+必须完成：
+
+1. replay timing provenance closure。
+2. production-math offline replay 与在线 origin 等价性验证。
+3. covariance / confidence 与真实预测误差的相关性、分位数和 tail capture 分析。
+4. 明确 translation 与 rotation 是否可共用 confidence 逻辑；没有证据不得强行统一。
+5. 明确最终生产接口：
+   - 必用预测量；
+   - 仅诊断预测量；
+   - trusted horizon；
+   - invalid / stale / low-confidence 行为。
+6. 若旧 CA full-twist 外推不适合全部场景，允许采用最小的 confidence-gated blend / model selection，但必须先由固定数据证明，再修改 production estimator。
+
+本阶段退出条件：
 
 ```text
-results/deck_motion_shadow_planar_marine_refinelm_local7m_20260815
+replay coverage >= 99%
+sample time max error <= 1e-6 s
+state vector P95 error <= 1e-6
+state vector max error <= 1e-5
 ```
 
-已用 `scripts/analyze_future_twist_causality.py` 完成 7333 个可评分 causal origin 的 current / acceleration / CA-model-residual 分解、严格 publish-time `0.5 s` target 对齐和 CA/CV counterfactual。完整证据见：
+并且：
+
+- Future position / normal / yaw 的现有通过结果不得回退。
+- 对真正进入后续 landing-window/control 的预测量必须定义 trusted/invalid 判据。
+- 不要求无关 Future Twist 指标为了形式上的 `12/12` 被过度调参。
+
+### 预测驱动的 Landing Window
+
+**目标：**把“根据当前状态是否安全”升级为“根据未来短时甲板运动是否存在足够长的安全窗口”来决定最终下降时机。
+
+建议状态逻辑：
 
 ```text
-docs/reference/FUTURE_TWIST_CAUSAL_DIAGNOSIS.md
+TRACK_TARGET
+→ WAIT_LANDING_WINDOW
+    ├─ future window safe + confidence sufficient → DESCEND
+    ├─ window temporarily unavailable           → WAIT/TRACK
+    └─ confidence lost / hard safety violation  → RECOVER/ABORT
 ```
 
-已确认：
+窗口至少评估：
 
-- observation age median/P95/max 为约 `0.032/0.052/0.128 s`，与 H/V/angular future error 的相关性都接近 0；time alignment 不是主因。
-- decomposition closure 在数值精度内闭合。
-- horizontal / vertical 的 `h * acceleration estimation error` P95 分别约 `0.170/0.070 m/s`，均明显高于对应 CA model residual `0.077/0.019 m/s`，并与最终误差高度相关。
-- angular-vector 的 current / acceleration contribution / CA residual / final P95 约为 `1.211/1.340/0.489/2.758 deg/s`；acceleration contribution 与 final error 相关系数约 `0.925`。
-- static 中 CV 明显优于 CA；combined/rigid-body 的 horizontal translation 又明显需要 acceleration。全局永久切换 CV 已被固定 Bag 证伪。
-- translation 与 rotation 共享“缺少 acceleration confidence 时，错误 acceleration 被满幅外推 0.5 s”的 failure mechanism，但 acceleration 来源不同：translation 来自 `0.30 s` quadratic fit，rotation 来自 SO(3) error-state。
+- future roll / pitch 或 deck normal。
+- future vertical motion / relative-height feasibility。
+- 必要时 future angular rate。
+- horizontal tracking readiness。
+- visual freshness / prediction confidence。
+- 连续安全窗口持续时间。
+- 最终下降预计所需时间或安全终端段时间。
 
-因此当前根因归类为 **Case A 为主，伴随不可忽略的 current-twist baseline error**。现有证据足以定位 failure mechanism，但还不足以证明某个 production confidence law、blend 或 threshold。
-
-## estimator-confidence replay 已执行但被 equivalence gate 阻塞
-
-完整证据见：
+必须实现两个可比较基线：
 
 ```text
-docs/reference/FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md
+Reactive Window:
+只根据当前状态判断。
+
+Predictive Window:
+使用未来轨迹 + trusted horizon 判断。
 ```
 
-固定 12 Bag 已经成功用 production C++ `DeckMotionEstimator`、`VehiclePoseHistory` 和 coordinate transform 重放到全部 `7464/7464` trajectory origin，sample-time 也达到全矩阵精确一致；但 origin 数值仍不能达到预注册 equivalence tolerance：
+本阶段主要验收指标：
+
+- false-safe safety violation = `0`。
+- `WAIT / DESCEND / RECOVER` 转换全量记录原因、阈值和时间戳。
+- 同一固定场景/seed 下，Predictive Window 相比 Reactive Window 在 touchdown deck motion、abort count、成功率或完成时间中至少一个主要指标有明确改善或风险降低。
+- 禁止通过扩大危险阈值换成功率。
+
+### Prediction-informed Reference 与控制
+
+**目标：**让预测信息真正进入下降参考和前馈控制，而不是只作为 shadow 诊断。
+
+优先使用最小实现：
 
 ```text
-linear velocity worst episode P95       0.019300 m/s
-linear acceleration worst episode P95   0.071471 m/s²
-angular velocity worst episode P95      0.002175 rad/s
-angular acceleration worst episode P95  0.003104 rad/s²
+predicted deck pose trajectory
++ landing offset profile
+→ time-varying landing reference
+
+可信 deck velocity / motion term
+→ feed-forward
+
+relative position/velocity error
+→ existing rule-based / relative MPC feedback
 ```
 
-已确认两项 replay 关键事实：
+不默认实现 NMPC。只有现有控制结构无法满足预注册指标时，才允许论证更复杂控制器。
 
-1. 20 Hz shadow state header 的唯一变化不能完整恢复 30 Hz estimator update history；两个 control tick 之间会有中间 ArUco sample 被 production estimator 消费。
-2. 补回所有 visual-state causal ArUco 后，剩余误差由 fixed Bag 中未记录的 `vehicle_odometry_callback()` ROS-time receipt history 主导。该 receipt time 参与 PX4→ROS filtered clock offset，并进一步决定 `VehiclePoseHistory` sample time/interpolation。
+必须比较：
 
-统一 `+1–3 ms` receipt-time sensitivity scan 能同步显著降低 linear/angular replay error，但即使最有利 shift 仍远高于预注册 `1e-6` P95 门；因此这不是可以通过放宽 floating-point tolerance 合法忽略的 serialization 误差。
+```text
+B0  Reactive/current-state baseline
+B1  + state estimation
+B2  + future pose/reference
+B3  + predictive landing window
+B4  + prediction-informed feedforward / relative MPC
+```
 
-按预注册停止规则，本轮没有提取/解释 covariance，没有做 Ground Truth correlation、quintile 或 tail capture，translation/rotation confidence hypothesis 均为 `NOT TESTED`。
+实际 ablation 名称可沿用现有 B0～B5 体系，但必须保证论文中定义唯一且稳定。
 
-## 当前唯一下一任务
+本阶段退出条件：
 
-先做 **replay timing provenance closure**，而不是 covariance-derived confidence A/B。
+- prediction invalid/stale 时安全回退到已验证路径。
+- solver failure/timeout/nonfinite 不得产生危险 setpoint。
+- 在至少一个动态场景中，B4 相比无预测 baseline 对 tracking error、touchdown error、touchdown deck motion 或成功率有明确收益。
+- 静态场景不得因预测功能出现明显回退。
 
-### 1. 让 estimator 真正消费的 timing/input 可观测
+### Realistic Marine 6-DoF Benchmark
 
-只允许 shadow-only diagnostic，不改变 production estimator 或 controller。优先记录：
+**目标：**使论文能够从“人工 MotionProfile”升级为“具有海洋统计意义的 6-DoF 甲板运动基准”，但不把论文扩展为船舶水动力研究。
+
+推荐最小路线：
+
+```text
+wave spectrum / configured motion spectrum
+→ 简化 RAO 或可解释 response model
+→ deterministic-seed 6-DoF vessel trajectory
+→ WAM-V rigid-body replay
+```
+
+允许先离线生成轨迹再 replay；不要求 CFD、实时完整水动力、真实 wave-body coupling。
+
+至少建立：
+
+- calm / low / medium / high 四档运动强度，或等价的四组可解释 benchmark。
+- 每档固定 seed，可完全复现。
+- 明确 roll/pitch/heave/yaw 的 RMS、P95、主要频率/PSD 特征。
+- 只有当运动谱与标准海况建立了可验证映射时，论文才使用“Sea State 2/3/4/5”这类命名；否则使用“低/中/高动态海况代理场景”。
+
+本阶段安全边界：
+
+- Ground Truth 只能驱动仿真与离线评价，不得进入控制器。
+- 海浪 visual 不能伪装成真实 hydrodynamics。
+- 不以增加物理复杂度为目标，只要求能产生论文可解释、可复现、覆盖代表性运动强度的 deck motion。
+
+### 正式鲁棒性、消融与统计实验
+
+**目标：**系统回答“预测在什么误差、时延和视觉退化范围内仍然有价值”。
+
+至少覆盖：
+
+#### 视觉测量退化
+
+- nominal。
+- 小/中/大 measurement noise。
+
+#### 时延
+
+建议至少：
+
+```text
+0 ms
+50 ms
+100 ms
+150 ms
+```
+
+若系统真实链路测得的延迟范围明显不同，则按实测范围重新预注册。
+
+#### 丢帧/丢包
+
+建议至少：
+
+```text
+0%
+5%
+10%
+20%
+```
+
+#### 预测退化
+
+- nominal。
+- biased prediction。
+- delayed prediction。
+- low-confidence / invalid prediction。
+
+正式实验规则：
+
+- smoke：每组合先 `>=3 seeds`。
+- 正式主要比较：每组合至少 `10 seeds`；最核心 baseline/proposed 对比优先 `20 seeds`。
+- 固定 seed 集合，不因结果更好而换 seed。
+- 成功率必须报告 Wilson 95% CI。
+- 连续指标报告 mean / P95 / bootstrap 95% CI。
+- 失败轮次保留并分类，不允许删除异常结果以改善统计。
+- `NOT_APPLICABLE` 必须保留原因，不伪装成成功或从记录中消失。
+
+本阶段最终需要至少形成：
+
+1. baseline 主结果表。
+2. predictive-window 对比表。
+3. prediction-informed control 消融表。
+4. robustness 表。
+5. success-rate 图。
+6. tracking/touchdown error 图。
+7. prediction-error / confidence calibration 图。
+8. 典型成功案例与失败案例。
+
+### HIL / 物理验证
+
+**最低毕业级目标：**完成实际硬件链路验证，不要求必须上真实海船。
+
+最低配置：
+
+```text
+实际 PX4 / Pixhawk
++ Jetson Orin NX 或最终机载计算平台
++ 实际相机
++ 实际 Planar ArUco Board
++ SITL/HIL 或受控移动甲板输入
+```
+
+必须报告：
+
+- 端到端 latency。
+- estimator / controller 频率。
+- CPU/GPU/内存。
+- MPC solve time（若使用）。
+- 丢帧/超时。
+- 长时间运行稳定性。
+
+更推荐的物理验证：
+
+```text
+室内真实无人机
++ 小车/滑轨/简化 2~3 DoF 或 6DoF 移动甲板
+```
+
+至少重复：
+
+- static。
+- constant velocity。
+- sinusoidal / heave / small tilt 中至少两类。
+
+真实船舶/海上试验属于强加分项，不作为当前传统基线论文的阻塞前置条件。
+
+### 论文结果冻结与可复现实验包
+
+最终必须形成：
+
+- 清晰的 method definition。
+- 完整参数快照。
+- 固定 seeds。
+- 每轮原始 Bag/日志或哈希来源。
+- 统一 evaluator。
+- 统一聚合脚本。
+- 表格、SVG/PDF 图和统计脚本可一键重建。
+- 成功/失败/NOT_APPLICABLE 分类规则。
+- README / SYSTEM_OVERVIEW / OPERATIONS / DATA_PROVENANCE 同步。
+- 论文中明确本人贡献，不把 VRX、PX4、OpenCV、OSQP 等第三方能力写成自研。
+
+最终论文建议形成三个贡献点：
+
+1. **面向移动海洋甲板的鲁棒视觉相对状态估计与共面多 Marker 位姿处理。**
+2. **基于短时甲板运动预测和可信度的安全着陆窗口决策与动态下降参考生成。**
+3. **预测前馈的相对轨迹跟踪、终端安全降落及复杂动态/退化条件下的系统验证。**
+
+---
+
+## 4. 明确不作为毕业阻塞项的工作
+
+除非后续实验证明现有方法无法满足指标，否则以下工作不进入默认路线：
+
+- 不为了形式要求把 KF/error-state estimator 重写成某个指定 ESKF。
+- 不默认实现 full nonlinear MPC / NMPC。
+- 不做 CFD。
+- 不做完整实时船舶水动力求解。
+- 不要求任意 roll/pitch 相位下强行接触；优先通过预测 Landing Window 避开危险相位。
+- 不继续优化已经通过正式验收的 Planar Board / RefineLM / SUBPIX，只允许 regression fix。
+- 不把视觉海浪当成真实海况动力学证据。
+- 不在传统基线论文闭环前引入强化学习。
+- 不把真实海船试验设为唯一毕业前置条件。
+
+---
+
+## 5. 当前阶段：replay timing provenance closure
+
+当前只执行短时预测与可信度闭环的第一步，不能提前进入 landing-window 或 controller 改造。
+
+### 5.1 当前问题
+
+固定 Marine 12 Bag 已能重放全部 trajectory origin，但生产在线状态与 offline production-math replay 仍无法达到预注册等价门。主要缺失 provenance 是：
+
+```text
+vehicle_odometry_callback() ROS receipt time
+→ PX4→ROS filtered clock offset
+→ VehiclePoseHistory mapped sample time
+→ image-time pose/velocity interpolation
+→ estimator update
+```
+
+旧 Bag 没有完整记录这条 timing history，因此不能合法用于 covariance confidence 的精确 replay ground truth。
+
+### 5.2 本轮任务边界
+
+本轮只允许增加 **shadow-only diagnostic / replay provenance**，不得改变：
+
+```text
+deck_motion_estimator.cpp/.hpp production math
+Planar Board detector / RefineLM / SUBPIX
+relative MPC / rule-based controller
+landing window
+relative descent / final descent
+touchdown / terminal stabilization
+shadow hard gates
+```
+
+不得为了本轮结果调整 seed、阈值或 prediction 参数。
+
+### 5.3 必须记录的最小 provenance
+
+优先记录 estimator 实际消费的：
 
 ```text
 image sample time
 relative_deck_pose_ned
 image-time uav_velocity_ned
-marker_id
+marker_id / pose source
 vehicle_odometry callback ROS receipt time
 VehiclePoseHistory mapped odometry sample time
 ```
 
-可以使用现有标准消息组合；不要为了本任务创建复杂新框架。若只需验证 clock provenance，至少必须记录 `/clock` 或等价的 callback receipt/mapped sample-time 诊断。
+如果现有标准消息足以表达，不新增自定义消息包。诊断数据不得进入 production controller。
 
-### 2. 先做最小 replay-observability smoke
+### 5.4 实施顺序
 
-新增诊断本身不允许接入控制路径。完成 build/test 后，仅用最小：
+1. 先审计当前 callback、clock mapper、VehiclePoseHistory 和 shadow estimator 的真实数据流。
+2. 写理论/构建说明：明确每个 timing 字段的时间域、单位、来源、消费者和 replay 用途。
+3. 设计最小 diagnostic interface，优先复用标准 ROS 2 消息和现有 Bag 流程。
+4. 为纯数学/时间映射逻辑补普通 C++ GTest。
+5. build + full test。
+6. 仅运行最小 replay-observability smoke：
 
 ```text
 static seed1
-combined 或 rigid_body_motion seed1
+combined seed1 或 rigid_body_motion seed1
 ```
 
-验证新记录能否让 offline production replay 达到冻结 equivalence gate。这个阶段的目的只是证明 replay input 完整，不评 Future Twist hard gate，不调 estimator 参数。
+7. 用新增 provenance 做 offline production replay equivalence。
+8. 只有 smoke 达到 equivalence gate，才允许冻结新的 replay-observable Marine 4×3 正式数据。
+9. 新正式数据 equivalence 通过后，才进入 covariance/confidence correlation、quintile、tail-capture 分析。
 
-### 3. equivalence 通过后再决定正式数据
+### 5.5 本轮验收门
 
-若最小 smoke replay 可以达到：
+最小 smoke 必须满足：
 
 ```text
 coverage >= 99%
@@ -120,33 +476,22 @@ state vector P95 <= 1e-6
 state vector max <= 1e-5
 ```
 
-再冻结一套 replay-observable 正式 Marine 4×3 数据；不得把 2026-08-15 缺失 timing provenance 的旧 Bag 当成 covariance ground truth replay。
+同时：
 
-只有新正式数据的 replay equivalence 先通过，才恢复上一轮尚未执行的：
+- 新 diagnostic 不改变 control output。
+- descent/contact/penetration/`NAV_LAND`/Disarm 必须保持 `0`。
+- Future position/normal/yaw 现有 regression 不得被破坏。
+- `colcon test-result --verbose` 必须 0 failure。
+- `git diff --check` 必须通过。
 
-```text
-covariance extraction
-→ uncertainty vs acceleration-error correlation
-→ equal-count quintiles
-→ tail capture
-→ Confidence-Supported / Confidence-Rejected decision
-```
+若 provenance 已完整但仍不能达到 equivalence gate：停止，不放宽 tolerance；定位新的缺失输入或 production/replay 数学分叉。
 
-不得先实现 confidence law，也不得用 scenario-specific threshold。
+---
 
-## production 与安全边界
+## 6. 当前预测闭环完成后的立即下一步
 
-在 confidence replay 给出明确证据前，不修改：
+当前预测闭环完整收口后，不继续无限打磨 estimator。下一开发任务固定为：
 
-```text
-deck_motion_estimator.cpp/.hpp
-px4_aruco_landing_node.cpp
-px4_aruco_landing.yaml
-Planar Board detector
-shadow hard gates
-controller
-```
+> **Predictive Landing Window：用可信 future pose / 必要 twist + trusted horizon，在下降前预测未来安全窗口，并与 current-state reactive window 做严格 A/B。**
 
-也不运行新的 SITL smoke 或正式 4×3，因为本轮没有 production algorithm change 可验证。
-
-relative descent、final descent、dynamic deck contact、terminal-contact stabilization、`NAV_LAND` 和 automatic disarm 继续禁止。Future position/normal/yaw 的 `12/12` 必须作为未来修改的 regression boundary。
+只有该功能证明预测信息确实改善着陆时机后，才进入 prediction-informed reference/feedforward control。
