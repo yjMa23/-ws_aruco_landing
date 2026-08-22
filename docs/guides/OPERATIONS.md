@@ -130,6 +130,15 @@ ros2 topic echo /landing/deck_motion_shadow/status
 ros2 topic echo /landing/deck_motion_shadow/trusted_horizon_s
 ```
 
+Replay timing provenance 诊断使用两条只读标准消息 topic：
+
+```bash
+ros2 topic echo /landing/deck_motion_shadow/replay_provenance/odometry_timing
+ros2 topic echo /landing/deck_motion_shadow/replay_provenance/update_input
+```
+
+`odometry_timing` 记录 production callback ROS receipt time、PX4 sample/sync timestamp、filtered offset 和最终 mapped odometry sample time；`update_input` 原子记录 ArUco callback receipt、image sample time、relative deck pose、image-time UAV NED velocity 和 marker ID。它们只供 Bag/offline replay 使用，不进入 controller、landing decision 或 estimator feedback。
+
 Marine 使用 `rendezvous-altitude=7.0` 时应在 `/aruco/debug_image` 中确认 ID4/5/6/7 至少多个同帧可见，并检查：
 
 ```bash
@@ -200,17 +209,34 @@ python3 scripts/evaluate_deck_motion_shadow.py \
 `12/12` 通过，失败集中在未来 twist，因此没有触发新的 `3 m` 分辨率对照。
 不要修改 `deck_motion_shadow.*` 门限后重跑正式 Bag。
 
-固定 12 Bag 的 estimator replay 可运行：
+固定 12 Bag 的 legacy estimator replay 可运行：
 
 ```bash
 python3 scripts/replay_deck_motion_estimator.py \
   --matrix-dir results/deck_motion_shadow_planar_marine_refinelm_local7m_20260815
 ```
 
-该脚本直接调用 C++ `deck_motion_estimator_replay`，复用 production `DeckMotionEstimator`、
-`VehiclePoseHistory` 和 coordinate transform。当前固定 Bag 预期会因 replay equivalence 未通过而
-返回非零；这是 fail-closed，不应通过放宽 tolerance 或读取 covariance 绕过。完整诊断见
-[`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](../reference/FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。
+旧 Bag 缺 production callback timing provenance，因此该模式只保留历史根因复现能力，预期严格 equivalence 失败。正式 replay-observable Bag 必须要求记录 provenance：
+
+```bash
+python3 scripts/replay_deck_motion_estimator.py \
+  --matrix-dir results/<replay_observable_smoke> \
+  --require-provenance
+```
+
+最小 provenance smoke 只运行 `static seed1` 与 `combined seed1`，不启动正式 4×3：
+
+```bash
+python3 scripts/run_deck_motion_shadow_experiments.py \
+  --environment marine \
+  --scenarios static combined \
+  --seeds 1 \
+  --output results/<replay_observable_smoke>
+```
+
+runner 保持 `7.0 m` rendezvous safe-altitude 配置，并拒绝进入下降/接触状态。若 `combined` 因当前仿真边界不能完成最小诊断，可按同样方式将第二个 scenario 换成 `rigid_body_motion`，不得换 seed 追求更好数值。
+
+replay 直接调用 C++ `deck_motion_estimator_replay`，正式 provenance 模式消费 production 原子 `update_input`，不再从 rosbag wall receipt 估计 callback ROS time，也不使用人为毫秒级 shift。严格门失败时返回非零并 fail closed；不得放宽 tolerance 或越过 equivalence 去读取 covariance。完整契约见 [`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](../reference/FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。
 
 ## 4. 跟踪模式
 

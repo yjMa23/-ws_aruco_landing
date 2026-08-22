@@ -233,9 +233,10 @@ class DeckMotionShadowTests(unittest.TestCase):
 
     def test_estimator_replay_clamps_aruco_before_first_reflecting_control_tick(self) -> None:
         zero = (0.0, 0.0, 0.0)
+        identity = (1.0, 0.0, 0.0, 0.0)
         trajectories = [
-            TrajectoryOrigin(0, 10.0, 1.0, 0.9, zero, zero, zero, zero),
-            TrajectoryOrigin(1, 10.05, 1.05, 1.0, zero, zero, zero, zero),
+            TrajectoryOrigin(0, 10.0, 1.0, 0.9, zero, identity, zero, zero, zero, zero),
+            TrajectoryOrigin(1, 10.05, 1.05, 1.0, zero, identity, zero, zero, zero, zero),
         ]
         self.assertLess(clamp_aruco_event_time(10.06, 1, trajectories), 10.05)
         self.assertGreater(clamp_aruco_event_time(9.99, 1, trajectories), 10.0)
@@ -248,27 +249,43 @@ class DeckMotionShadowTests(unittest.TestCase):
         self.assertAlmostEqual(bag_to_ros_time(101.502, anchors), 11.5)
 
     def test_estimator_replay_parses_origin_and_rejects_missing_prediction(self) -> None:
-        line = "P\t4\t1\t1.0\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t11\t12\nP\t5\t0\n"
-        predictions, updates = parse_replay_output(line)
+        values = [
+            1.0,
+            1.0, 2.0, 3.0,
+            1.0, 0.0, 0.0, 0.0,
+            4.0, 5.0, 6.0,
+            7.0, 8.0, 9.0,
+            10.0, 11.0, 12.0,
+            13.0, 14.0, 15.0,
+        ]
+        line = "P\t4\t1\t" + "\t".join(str(value) for value in values) + "\nP\t5\t0\n"
+        predictions, updates, timings = parse_replay_output(line)
         self.assertEqual(updates, [])
+        self.assertEqual(timings, {})
         self.assertTrue(predictions[4].valid)
-        self.assertEqual(predictions[4].linear_velocity, (1.0, 2.0, 3.0))
-        self.assertEqual(predictions[4].angular_acceleration, (10.0, 11.0, 12.0))
+        self.assertEqual(predictions[4].relative_position, (1.0, 2.0, 3.0))
+        self.assertEqual(predictions[4].linear_velocity, (4.0, 5.0, 6.0))
+        self.assertEqual(predictions[4].angular_acceleration, (13.0, 14.0, 15.0))
         self.assertFalse(predictions[5].valid)
 
     def test_estimator_replay_equivalence_fails_closed_on_origin_mismatch(self) -> None:
         zero = (0.0, 0.0, 0.0)
-        production = [TrajectoryOrigin(0, 10.0, 1.0, 0.9, zero, zero, zero, zero)]
+        identity = (1.0, 0.0, 0.0, 0.0)
+        production = [
+            TrajectoryOrigin(0, 10.0, 1.0, 0.9, zero, identity, zero, zero, zero, zero)
+        ]
         replay = {
             0: ReplayPrediction(
-                0, True, 0.9, (0.01, 0.0, 0.0), zero, zero, zero
+                0, True, 0.9, zero, identity, (0.01, 0.0, 0.0), zero, zero, zero
             )
         }
         metrics, frames = compare_replay(production, replay)
         self.assertEqual(len(frames), 1)
         self.assertFalse(metrics["strict_equivalence_pass"])
         self.assertAlmostEqual(metrics["linear_velocity_vector_error_mps"]["max"], 0.01)
-        exact = {0: ReplayPrediction(0, True, 0.9, zero, zero, zero, zero)}
+        exact = {
+            0: ReplayPrediction(0, True, 0.9, zero, identity, zero, zero, zero, zero)
+        }
         exact_metrics, _ = compare_replay(production, exact)
         self.assertTrue(exact_metrics["strict_equivalence_pass"])
         self.assertIsNone(latest_landing_state([], 1.0))
@@ -438,6 +455,15 @@ class DeckMotionShadowTests(unittest.TestCase):
         source = (WORKSPACE_DIR / "src" / "aruco_precision_landing_cpp" / "src" / "px4_aruco_landing_node.cpp").read_text(encoding="utf-8")
         for suffix in ("state", "trajectory", "status", "trusted_horizon_s"):
             self.assertIn(f'/landing/deck_motion_shadow/{suffix}', source)
+        self.assertIn(
+            '/landing/deck_motion_shadow/replay_provenance/odometry_timing', source
+        )
+        self.assertIn(
+            '/landing/deck_motion_shadow/replay_provenance/update_input', source
+        )
+        bag_source = (WORKSPACE_DIR / "scripts" / "start_sitl.sh").read_text(encoding="utf-8")
+        self.assertIn("/landing/deck_motion_shadow/replay_provenance/odometry_timing", bag_source)
+        self.assertIn("/landing/deck_motion_shadow/replay_provenance/update_input", bag_source)
 
     def test_shadow_uses_uav_centered_ned_without_absolute_position(self) -> None:
         source = (WORKSPACE_DIR / "src" / "aruco_precision_landing_cpp" / "src" / "px4_aruco_landing_node.cpp").read_text(encoding="utf-8")
@@ -561,6 +587,27 @@ class DeckMotionShadowTests(unittest.TestCase):
                 "--enable-terminal-contact-stabilization",
             ):
                 self.assertNotIn(unsafe_flag, episode["command"])
+
+        smoke = subprocess.run(
+            [
+                str(runner),
+                "--environment", "marine",
+                "--scenarios", "static", "combined",
+                "--seeds", "1",
+                "--output", "/tmp/deck-motion-shadow-provenance-smoke-dry",
+                "--dry-run",
+            ],
+            cwd=WORKSPACE_DIR,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(smoke.returncode, 0, smoke.stderr)
+        smoke_episodes = json.loads(smoke.stdout)["episodes"]
+        self.assertEqual(
+            [(episode["scenario"], episode["seed"]) for episode in smoke_episodes],
+            [("static", 1), ("combined", 1)],
+        )
 
     def test_ground_truth_topic_exists_only_in_simulation_or_offline_evaluators(self) -> None:
         forbidden = "/simulation/deck/" + "ground_truth"

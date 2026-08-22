@@ -20,6 +20,8 @@ ROS 2 C++17 精准降落控制包，负责 PX4 Offboard、船舶 GNSS 会合、A
 - 甲板平面、滑橇间隙和终端接触稳定化诊断。
 - 独立 6-DoF shadow 状态、轨迹、状态字符串和可信时域：
   `/landing/deck_motion_shadow/{state,trajectory,status,trusted_horizon_s}`。
+- 仅用于 Bag/offline replay 的 timing/input provenance：
+  `/landing/deck_motion_shadow/replay_provenance/{odometry_timing,update_input}`。
 
 ## 控制模式
 
@@ -55,8 +57,10 @@ terminal contact stabilization: disabled
 Board RefineLM 的 `rendezvous-altitude=7.0` 固定 4×3 正式复验为安全门 `12/12`、
 Board 门 `12/12`、全性能硬门 `0/12`；static current-normal 已通过冻结的
 `1.0° RMSE / 1.5° P95` 门。Shadow 仍仅用于诊断。Future Twist causal diagnosis 已完成；
-固定 Bag 的 production-math estimator replay 可覆盖全部 origin，但因缺失 odometry callback
-ROS receipt-time provenance 未通过冻结 equivalence gate，所以 covariance confidence 尚未评分，
+旧固定 Bag 的 production-math estimator replay 可覆盖全部 origin，但因缺失 odometry callback
+ROS receipt-time provenance 未通过冻结 equivalence gate。当前已新增共享 `Px4RosTimeMapper` 与
+shadow-only replay provenance topic，并完成 Marine `static seed1 + combined seed1` 最小
+safe-altitude smoke；strict provenance replay 尚未完成，因此 covariance confidence 仍未评分，
 也不授权 NMPC 或动态姿态下降。
 
 ## 主要状态
@@ -97,7 +101,8 @@ python3 scripts/evaluate_final_descent_touchdown.py bags/<bag>
 python3 scripts/evaluate_tilted_deck.py bags/<bag> --scenario tilt_roll_pos_2deg
 python3 scripts/evaluate_deck_motion_shadow.py bags/<bag>
 python3 scripts/replay_deck_motion_estimator.py \
-  --matrix-dir results/deck_motion_shadow_planar_marine_refinelm_local7m_20260815
+  --matrix-dir results/deck_motion_shadow_replay_provenance_smoke_<date> \
+  --require-provenance
 ```
 
 完整架构、参数语义和安全边界见：

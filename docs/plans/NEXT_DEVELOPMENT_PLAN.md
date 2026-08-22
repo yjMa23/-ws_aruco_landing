@@ -432,38 +432,35 @@ shadow hard gates
 
 不得为了本轮结果调整 seed、阈值或 prediction 参数。
 
-### 5.3 必须记录的最小 provenance
+### 5.3 已完成的 provenance observability
 
-优先记录 estimator 实际消费的：
+当前已经实现并通过普通测试/最小 SITL smoke 的内容不再作为后续任务重复开发：
 
 ```text
+shared Px4RosTimeMapper
+odometry callback ROS receipt provenance
+PX4 sample/sync timestamp provenance
+mapped odometry sample time + filtered offset
+VehiclePoseHistory insertion result
 image sample time
 relative_deck_pose_ned
 image-time uav_velocity_ned
-marker_id / pose source
-vehicle_odometry callback ROS receipt time
-VehiclePoseHistory mapped odometry sample time
+marker_id
 ```
 
-如果现有标准消息足以表达，不新增自定义消息包。诊断数据不得进入 production controller。
+诊断使用标准 ROS 2 消息发布，只进入 Bag/offline replay；没有进入 production controller、
+landing window 或 `DeckMotionEstimator` 数学。Marine `static seed1 + combined seed1` 已生成
+provenance-complete Bag，且两轮 safety/Planar Board gate 均通过。
 
-### 5.4 实施顺序
+### 5.4 当前唯一实施顺序
 
-1. 先审计当前 callback、clock mapper、VehiclePoseHistory 和 shadow estimator 的真实数据流。
-2. 写理论/构建说明：明确每个 timing 字段的时间域、单位、来源、消费者和 replay 用途。
-3. 设计最小 diagnostic interface，优先复用标准 ROS 2 消息和现有 Bag 流程。
-4. 为纯数学/时间映射逻辑补普通 C++ GTest。
-5. build + full test。
-6. 仅运行最小 replay-observability smoke：
-
-```text
-static seed1
-combined seed1 或 rigid_body_motion seed1
-```
-
-7. 用新增 provenance 做 offline production replay equivalence。
-8. 只有 smoke 达到 equivalence gate，才允许冻结新的 replay-observable Marine 4×3 正式数据。
-9. 新正式数据 equivalence 通过后，才进入 covariance/confidence correlation、quintile、tail-capture 分析。
+1. 对现有 `static_s1`、`combined_s1` provenance-complete Bag 运行 `--require-provenance` strict production replay。
+2. 先核验 recorded odometry timing 与共享 `Px4RosTimeMapper` 重算结果逐帧一致，包括 mapped sample time、filtered offset、history reset/insertion 语义。
+3. 再核验 recorded `update_input` 与 replay estimator update 顺序、sample time、relative pose、orientation、UAV velocity、marker ID 完全一致。
+4. 对每个 production trajectory origin 比较 sample time、relative position、orientation、linear velocity/acceleration、angular velocity/acceleration，并输出 RMSE/P95/max、worst timestamp/field/scenario。
+5. 若两轮都满足冻结 equivalence gate，则把 timing provenance 标记为 closed，并把下一任务推进到 replay-observable Marine 正式 4×3 数据冻结。
+6. 若仍失败，立即停止在第一个不同 input/event，定位剩余缺失 provenance 或 production/replay math 分叉；不得调 estimator、换 seed 或放宽 tolerance。
+7. 只有新的正式 4×3 数据 equivalence 也通过后，才进入 covariance/confidence correlation、quintile、tail-capture 分析。
 
 ### 5.5 本轮验收门
 

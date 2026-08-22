@@ -29,6 +29,8 @@ LANDING_STATE_TOPIC = "/landing/state"
 STATE_TOPIC = "/landing/deck_motion_shadow/state"
 TRAJECTORY_TOPIC = "/landing/deck_motion_shadow/trajectory"
 VEHICLE_ODOMETRY_TOPIC = "/fmu/out/vehicle_odometry"
+ODOMETRY_TIMING_TOPIC = "/landing/deck_motion_shadow/replay_provenance/odometry_timing"
+UPDATE_INPUT_TOPIC = "/landing/deck_motion_shadow/replay_provenance/update_input"
 
 VISUAL_STATES = {
     "ACQUIRE_ARUCO",
@@ -49,6 +51,7 @@ VECTOR_MAX_ERROR = 1.0e-5
 MATCH_STAMP_TOLERANCE_NS = 2
 
 Vector3 = tuple[float, float, float]
+Quaternion = tuple[float, float, float, float]
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,8 @@ class TrajectoryOrigin:
     bag_time_s: float
     publish_time_s: float
     sample_time_s: float
+    relative_position: Vector3
+    orientation_wxyz: Quaternion
     linear_velocity: Vector3
     linear_acceleration: Vector3
     angular_velocity: Vector3
@@ -83,10 +88,34 @@ class TrajectoryOrigin:
 
 
 @dataclass(frozen=True)
+class OdomTimingRecord:
+    bag_time_s: float
+    callback_receipt_time_s: float
+    sample_timestamp_us: int
+    sync_timestamp_us: int
+    mapped_sample_time_s: float
+    filtered_offset_s: float
+    history_inserted: bool
+
+
+@dataclass(frozen=True)
+class EstimatorInputRecord:
+    bag_time_s: float
+    callback_receipt_time_s: float
+    sample_time_s: float
+    relative_position: Vector3
+    orientation_wxyz: Quaternion
+    uav_velocity_ned_mps: Vector3
+    marker_id: int
+
+
+@dataclass(frozen=True)
 class ReplayPrediction:
     index: int
     valid: bool
     sample_time_s: Optional[float]
+    relative_position: Optional[Vector3]
+    orientation_wxyz: Optional[Quaternion]
     linear_velocity: Optional[Vector3]
     linear_acceleration: Optional[Vector3]
     angular_velocity: Optional[Vector3]
@@ -107,6 +136,15 @@ def percentile(values: Sequence[float], probability: float) -> Optional[float]:
 
 def vector_error(a: Vector3, b: Vector3) -> float:
     return math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
+
+
+def quaternion_angle_error(a: Quaternion, b: Quaternion) -> float:
+    norm_a = math.sqrt(sum(value * value for value in a))
+    norm_b = math.sqrt(sum(value * value for value in b))
+    if norm_a <= 0.0 or norm_b <= 0.0 or not math.isfinite(norm_a + norm_b):
+        return math.inf
+    dot = abs(sum(x * y for x, y in zip(a, b)) / (norm_a * norm_b))
+    return 2.0 * math.acos(max(-1.0, min(1.0, dot)))
 
 
 def stamp_ns(stamp: Any) -> int:
@@ -167,7 +205,7 @@ def covariance_diagonal_std(variance: Vector3) -> Vector3:
     return tuple(math.sqrt(max(0.0, value)) for value in variance)  # type: ignore[return-value]
 
 
-def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
+def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dict[str, Any]:
     rosbag2_py, deserialize_message, get_message, StorageOptions, ConverterOptions = load_ros_modules()
     reader = rosbag2_py.SequentialReader()
     reader.open(
@@ -187,10 +225,21 @@ def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
     missing = required - topic_types.keys()
     if missing:
         raise RuntimeError("bag is missing required replay topics: " + ", ".join(sorted(missing)))
-    message_types = {topic: get_message(topic_types[topic]) for topic in required}
+    provenance_topics = {ODOMETRY_TIMING_TOPIC, UPDATE_INPUT_TOPIC}
+    provenance_available = provenance_topics <= topic_types.keys()
+    if require_provenance and not provenance_available:
+        missing_provenance = provenance_topics - topic_types.keys()
+        raise RuntimeError(
+            "bag is missing required replay provenance topics: "
+            + ", ".join(sorted(missing_provenance))
+        )
+    selected_topics = required | (provenance_topics & topic_types.keys())
+    message_types = {topic: get_message(topic_types[topic]) for topic in selected_topics}
 
     aruco: list[ArucoRecord] = []
     odometry: list[OdomRecord] = []
+    odometry_timing: list[OdomTimingRecord] = []
+    estimator_inputs: list[EstimatorInputRecord] = []
     marker_events: list[tuple[float, int]] = []
     active_marker_count = 0
     landing_state_events: list[tuple[float, str]] = []
@@ -228,8 +277,6 @@ def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
         elif topic == ARUCO_ID_TOPIC:
             marker_events.append((bag_time_s, int(message.data)))
         elif topic == ACTIVE_MARKER_TOPIC:
-            # 该 topic 只用于确认 Bag 中的 controller marker snapshot 存在；
-            # estimator update 的 marker_id 实际来自 /aruco/id。
             active_marker_count += 1
         elif topic == LANDING_STATE_TOPIC:
             landing_state_events.append((bag_time_s, str(message.data)))
@@ -241,7 +288,12 @@ def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
                 if abs(duration_seconds(point.time_from_start)) <= POINT_TIME_TOLERANCE_S:
                     origin = point
                     break
-            if origin is not None and len(origin.velocities) == 1 and len(origin.accelerations) == 1:
+            if (
+                origin is not None
+                and len(origin.transforms) == 1
+                and len(origin.velocities) == 1
+                and len(origin.accelerations) == 1
+            ):
                 raw_trajectories.append((bag_time_s, stamp_seconds(message.header.stamp), origin))
         elif topic == VEHICLE_ODOMETRY_TOPIC:
             pose_values = tuple(float(value) for value in message.position)
@@ -270,10 +322,53 @@ def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
                     velocity_valid,
                 )
             )
+        elif topic == ODOMETRY_TIMING_TOPIC:
+            values = [float(value) for value in message.data]
+            if len(values) != 6 or not all(math.isfinite(value) for value in values):
+                raise RuntimeError("invalid odometry_timing provenance payload")
+            sample_timestamp_us = int(round(values[1]))
+            sync_timestamp_us = int(round(values[2]))
+            if (
+                abs(values[1] - sample_timestamp_us) > 1.0e-6
+                or abs(values[2] - sync_timestamp_us) > 1.0e-6
+                or values[5] not in (0.0, 1.0)
+            ):
+                raise RuntimeError("invalid odometry_timing integer/boolean provenance field")
+            odometry_timing.append(
+                OdomTimingRecord(
+                    bag_time_s=bag_time_s,
+                    callback_receipt_time_s=values[0],
+                    sample_timestamp_us=sample_timestamp_us,
+                    sync_timestamp_us=sync_timestamp_us,
+                    mapped_sample_time_s=values[3],
+                    filtered_offset_s=values[4],
+                    history_inserted=values[5] == 1.0,
+                )
+            )
+        elif topic == UPDATE_INPUT_TOPIC:
+            values = [float(value) for value in message.data]
+            if len(values) != 13 or not all(math.isfinite(value) for value in values):
+                raise RuntimeError("invalid update_input provenance payload")
+            marker_id = int(round(values[12]))
+            if abs(values[12] - marker_id) > 1.0e-9:
+                raise RuntimeError("non-integral marker_id in update_input provenance")
+            estimator_inputs.append(
+                EstimatorInputRecord(
+                    bag_time_s=bag_time_s,
+                    callback_receipt_time_s=values[0],
+                    sample_time_s=values[1],
+                    relative_position=(values[2], values[3], values[4]),
+                    orientation_wxyz=(values[5], values[6], values[7], values[8]),
+                    uav_velocity_ned_mps=(values[9], values[10], values[11]),
+                    marker_id=marker_id,
+                )
+            )
 
     state_stamps.sort(key=lambda item: item[0])
     aruco.sort(key=lambda item: item.bag_time_s)
     odometry.sort(key=lambda item: item.bag_time_s)
+    odometry_timing.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
+    estimator_inputs.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
     marker_events.sort()
     landing_state_events.sort()
     raw_trajectories.sort(key=lambda item: item[0])
@@ -286,9 +381,12 @@ def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
         )
         if sample_time_s is None:
             raise RuntimeError(f"trajectory {index} has no paired shadow state")
+        transform = origin.transforms[0]
         velocity = origin.velocities[0]
         acceleration = origin.accelerations[0]
         values = (
+            transform.translation.x, transform.translation.y, transform.translation.z,
+            transform.rotation.w, transform.rotation.x, transform.rotation.y, transform.rotation.z,
             velocity.linear.x, velocity.linear.y, velocity.linear.z,
             acceleration.linear.x, acceleration.linear.y, acceleration.linear.z,
             velocity.angular.x, velocity.angular.y, velocity.angular.z,
@@ -298,24 +396,40 @@ def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
             raise RuntimeError(f"trajectory {index} origin contains nonfinite values")
         trajectories.append(
             TrajectoryOrigin(
-                index,
-                bag_time_s,
-                publish_time_s,
-                sample_time_s,
-                (velocity.linear.x, velocity.linear.y, velocity.linear.z),
-                (acceleration.linear.x, acceleration.linear.y, acceleration.linear.z),
-                (velocity.angular.x, velocity.angular.y, velocity.angular.z),
-                (acceleration.angular.x, acceleration.angular.y, acceleration.angular.z),
+                index=index,
+                bag_time_s=bag_time_s,
+                publish_time_s=publish_time_s,
+                sample_time_s=sample_time_s,
+                relative_position=(
+                    transform.translation.x, transform.translation.y, transform.translation.z
+                ),
+                orientation_wxyz=(
+                    transform.rotation.w, transform.rotation.x,
+                    transform.rotation.y, transform.rotation.z,
+                ),
+                linear_velocity=(velocity.linear.x, velocity.linear.y, velocity.linear.z),
+                linear_acceleration=(
+                    acceleration.linear.x, acceleration.linear.y, acceleration.linear.z
+                ),
+                angular_velocity=(velocity.angular.x, velocity.angular.y, velocity.angular.z),
+                angular_acceleration=(
+                    acceleration.angular.x, acceleration.angular.y, acceleration.angular.z
+                ),
             )
         )
 
     accepted_stamps = accepted_sample_schedule([sample for _, sample in state_stamps])
     accepted_aruco = match_accepted_aruco(accepted_stamps, aruco)
+    if require_provenance and (not odometry_timing or not estimator_inputs):
+        raise RuntimeError("replay provenance topics exist but contain no usable records")
     return {
         "aruco": aruco,
         "accepted_aruco": accepted_aruco,
         "accepted_stamps_ns": accepted_stamps,
         "odometry": odometry,
+        "odometry_timing": odometry_timing,
+        "estimator_inputs": estimator_inputs,
+        "provenance_available": provenance_available,
         "marker_events": marker_events,
         "landing_state_events": landing_state_events,
         "trajectories": trajectories,
@@ -328,9 +442,10 @@ def load_episode_inputs(bag_path: Path) -> dict[str, Any]:
             STATE_TOPIC: len(state_stamps),
             TRAJECTORY_TOPIC: len(trajectories),
             VEHICLE_ODOMETRY_TOPIC: len(odometry),
+            ODOMETRY_TIMING_TOPIC: len(odometry_timing),
+            UPDATE_INPUT_TOPIC: len(estimator_inputs),
         },
     }
-
 
 def latest_marker_id(marker_events: Sequence[tuple[float, int]], bag_time_s: float) -> int:
     if not marker_events:
@@ -408,12 +523,71 @@ def config_line(controller_config: Path) -> str:
     return "CONFIG " + " ".join(format(float(value), ".17g") for value in values)
 
 
-def build_replay_input(episode_dir: Path, inputs: dict[str, Any]) -> str:
+def build_replay_input(
+    episode_dir: Path,
+    inputs: dict[str, Any],
+    require_provenance: bool = False,
+) -> str:
     lines = [config_line(episode_dir / "controller_config.yaml")]
+    trajectories = inputs["trajectories"]
+    if not trajectories:
+        raise RuntimeError("episode has no production trajectory origins")
+
+    if inputs["provenance_available"]:
+        events: list[tuple[float, float, int, str]] = []
+        for index, timing in enumerate(inputs["odometry_timing"]):
+            events.append(
+                (
+                    timing.callback_receipt_time_s,
+                    timing.bag_time_s,
+                    0,
+                    "TIMING "
+                    + " ".join(
+                        str(value)
+                        for value in (
+                            index,
+                            timing.callback_receipt_time_s,
+                            timing.sample_timestamp_us,
+                            timing.sync_timestamp_us,
+                        )
+                    ),
+                )
+            )
+        for record in inputs["estimator_inputs"]:
+            values = (
+                record.sample_time_s,
+                record.marker_id,
+                *record.relative_position,
+                *record.orientation_wxyz,
+                *record.uav_velocity_ned_mps,
+            )
+            events.append(
+                (
+                    record.callback_receipt_time_s,
+                    record.bag_time_s,
+                    1,
+                    "INPUT " + " ".join(format(float(value), ".17g") for value in values),
+                )
+            )
+        for trajectory in trajectories:
+            events.append(
+                (
+                    trajectory.publish_time_s,
+                    trajectory.bag_time_s,
+                    2,
+                    f"PREDICT {trajectory.index} {trajectory.publish_time_s:.17g}",
+                )
+            )
+        events.sort(key=lambda item: (item[0], item[1], item[2]))
+        lines.extend(event[3] for event in events)
+        return "\n".join(lines) + "\n"
+
+    if require_provenance:
+        raise RuntimeError("formal replay requires recorded provenance")
+
     marker_events = inputs["marker_events"]
     landing_state_events = inputs["landing_state_events"]
-    events: list[tuple[float, int, str]] = []
-
+    events_legacy: list[tuple[float, int, str]] = []
     for odom in inputs["odometry"]:
         receipt_ros_time_s = bag_to_ros_time(odom.bag_time_s, inputs["anchors"])
         values = (
@@ -425,13 +599,10 @@ def build_replay_input(episode_dir: Path, inputs: dict[str, Any]) -> str:
             *odom.velocity,
             int(odom.velocity_valid),
         )
-        events.append(
+        events_legacy.append(
             (odom.bag_time_s, 0, "ODOM " + " ".join(str(value) for value in values))
         )
 
-    trajectories = inputs["trajectories"]
-    if not trajectories:
-        raise RuntimeError("episode has no production trajectory origins")
     final_sample_ns = int(round(trajectories[-1].sample_time_s * 1.0e9))
     for record in inputs["aruco"]:
         if record.sample_stamp_ns > final_sample_ns + MATCH_STAMP_TOLERANCE_NS:
@@ -445,9 +616,6 @@ def build_replay_input(episode_dir: Path, inputs: dict[str, Any]) -> str:
             *record.position,
             *record.orientation_wxyz,
         )
-        # 每个 state header 只暴露 control tick 时“最后一个” accepted sample，30 Hz ArUco
-        # 可能在两个 20 Hz tick 之间被 estimator 连续接受多次。因此 replay 必须保留这些中间
-        # causal sensor updates；state 仅用于保证任何未来 sample 不会被错误地提前到旧 control tick 前。
         first_index = next(
             (
                 index for index, trajectory in enumerate(trajectories)
@@ -459,27 +627,29 @@ def build_replay_input(episode_dir: Path, inputs: dict[str, Any]) -> str:
         if first_index is None:
             continue
         sort_time = clamp_aruco_event_time(record.bag_time_s, first_index, trajectories)
-        events.append(
+        events_legacy.append(
             (sort_time, 1, "ARUCO " + " ".join(str(value) for value in values))
         )
 
     for trajectory in trajectories:
-        events.append(
+        events_legacy.append(
             (
                 trajectory.bag_time_s,
                 2,
                 f"PREDICT {trajectory.index} {trajectory.publish_time_s:.17g}",
             )
         )
-
-    events.sort(key=lambda item: (item[0], item[1]))
-    lines.extend(event[2] for event in events)
+    events_legacy.sort(key=lambda item: (item[0], item[1]))
+    lines.extend(event[2] for event in events_legacy)
     return "\n".join(lines) + "\n"
 
 
-def parse_replay_output(text: str) -> tuple[dict[int, ReplayPrediction], list[dict[str, Any]]]:
+def parse_replay_output(
+    text: str,
+) -> tuple[dict[int, ReplayPrediction], list[dict[str, Any]], dict[int, dict[str, Any]]]:
     predictions: dict[int, ReplayPrediction] = {}
     updates: list[dict[str, Any]] = []
+    timings: dict[int, dict[str, Any]] = {}
     for line in text.splitlines():
         fields = line.split("\t")
         if not fields:
@@ -487,113 +657,208 @@ def parse_replay_output(text: str) -> tuple[dict[int, ReplayPrediction], list[di
         if fields[0] == "U":
             updates.append({"sample_time_s": float(fields[1]), "status": fields[2]})
             continue
+        if fields[0] == "T":
+            index = int(fields[1])
+            valid = fields[2] == "1"
+            timings[index] = {"valid": valid}
+            if valid:
+                if len(fields) != 6:
+                    raise RuntimeError("unexpected replay timing field count")
+                timings[index].update(
+                    {
+                        "mapped_sample_time_s": float(fields[3]),
+                        "filtered_offset_s": float(fields[4]),
+                        "history_reset_required": fields[5] == "1",
+                    }
+                )
+            continue
         if fields[0] != "P":
             continue
         index = int(fields[1])
         valid = fields[2] == "1"
         if not valid:
             predictions[index] = ReplayPrediction(
-                index, False, None, None, None, None, None
+                index, False, None, None, None, None, None, None, None
             )
             continue
         values = [float(value) for value in fields[3:]]
-        if len(values) != 13:
+        if len(values) != 20:
             raise RuntimeError(f"unexpected replay prediction field count: {len(values)}")
         predictions[index] = ReplayPrediction(
             index=index,
             valid=True,
             sample_time_s=values[0],
-            linear_velocity=tuple(values[1:4]),  # type: ignore[arg-type]
-            linear_acceleration=tuple(values[4:7]),  # type: ignore[arg-type]
-            angular_velocity=tuple(values[7:10]),  # type: ignore[arg-type]
-            angular_acceleration=tuple(values[10:13]),  # type: ignore[arg-type]
+            relative_position=tuple(values[1:4]),  # type: ignore[arg-type]
+            orientation_wxyz=tuple(values[4:8]),  # type: ignore[arg-type]
+            linear_velocity=tuple(values[8:11]),  # type: ignore[arg-type]
+            linear_acceleration=tuple(values[11:14]),  # type: ignore[arg-type]
+            angular_velocity=tuple(values[14:17]),  # type: ignore[arg-type]
+            angular_acceleration=tuple(values[17:20]),  # type: ignore[arg-type]
         )
-    return predictions, updates
-
+    return predictions, updates, timings
 
 def error_distribution(values: Sequence[float]) -> dict[str, float | int | None]:
     clean = [value for value in values if math.isfinite(value)]
     return {
         "count": len(clean),
+        "rmse": math.sqrt(sum(value * value for value in clean) / len(clean)) if clean else None,
         "p95": percentile(clean, 0.95),
         "max": max(clean) if clean else None,
+    }
+
+
+def compare_timing_provenance(
+    records: Sequence[OdomTimingRecord], timings: dict[int, dict[str, Any]]
+) -> dict[str, Any]:
+    mapped_errors: list[float] = []
+    offset_errors: list[float] = []
+    valid_count = 0
+    first_invalid_index: Optional[int] = None
+    for index, production in enumerate(records):
+        replay = timings.get(index)
+        if replay is None or not replay.get("valid", False):
+            if first_invalid_index is None:
+                first_invalid_index = index
+            continue
+        valid_count += 1
+        mapped_errors.append(
+            abs(float(replay["mapped_sample_time_s"]) - production.mapped_sample_time_s)
+        )
+        offset_errors.append(
+            abs(float(replay["filtered_offset_s"]) - production.filtered_offset_s)
+        )
+    coverage = valid_count / len(records) if records else 0.0
+    mapped = error_distribution(mapped_errors)
+    offset = error_distribution(offset_errors)
+    max_mapped = float(mapped["max"]) if mapped["max"] is not None else math.inf
+    max_offset = float(offset["max"]) if offset["max"] is not None else math.inf
+    return {
+        "record_count": len(records),
+        "replayed_count": valid_count,
+        "coverage": coverage,
+        "mapped_sample_time_abs_error_s": mapped,
+        "filtered_offset_abs_error_s": offset,
+        "first_invalid_index": first_invalid_index,
+        "pass": bool(
+            records
+            and coverage >= 0.99
+            and max_mapped <= SAMPLE_TIME_MAX_ERROR_S
+            and max_offset <= SAMPLE_TIME_MAX_ERROR_S
+        ),
     }
 
 
 def compare_replay(
     trajectories: Sequence[TrajectoryOrigin], predictions: dict[int, ReplayPrediction]
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
-    sample_errors: list[float] = []
-    linear_velocity_errors: list[float] = []
-    linear_acceleration_errors: list[float] = []
-    angular_velocity_errors: list[float] = []
-    angular_acceleration_errors: list[float] = []
+    errors: dict[str, list[float]] = {
+        "sample_time_abs_error_s": [],
+        "relative_position_vector_error_m": [],
+        "orientation_angle_error_rad": [],
+        "linear_velocity_vector_error_mps": [],
+        "linear_acceleration_vector_error_mps2": [],
+        "angular_velocity_vector_error_radps": [],
+        "angular_acceleration_vector_error_radps2": [],
+    }
     frames: list[dict[str, Any]] = []
+    worst: Optional[dict[str, Any]] = None
 
     for production in trajectories:
         replay = predictions.get(production.index)
         if replay is None or not replay.valid:
             continue
         assert replay.sample_time_s is not None
+        assert replay.relative_position is not None
+        assert replay.orientation_wxyz is not None
         assert replay.linear_velocity is not None
         assert replay.linear_acceleration is not None
         assert replay.angular_velocity is not None
         assert replay.angular_acceleration is not None
-        sample_error = abs(replay.sample_time_s - production.sample_time_s)
-        lv = vector_error(replay.linear_velocity, production.linear_velocity)
-        la = vector_error(replay.linear_acceleration, production.linear_acceleration)
-        av = vector_error(replay.angular_velocity, production.angular_velocity)
-        aa = vector_error(replay.angular_acceleration, production.angular_acceleration)
-        sample_errors.append(sample_error)
-        linear_velocity_errors.append(lv)
-        linear_acceleration_errors.append(la)
-        angular_velocity_errors.append(av)
-        angular_acceleration_errors.append(aa)
+        frame_errors = {
+            "sample_time_abs_error_s": abs(replay.sample_time_s - production.sample_time_s),
+            "relative_position_vector_error_m": vector_error(
+                replay.relative_position, production.relative_position
+            ),
+            "orientation_angle_error_rad": quaternion_angle_error(
+                replay.orientation_wxyz, production.orientation_wxyz
+            ),
+            "linear_velocity_vector_error_mps": vector_error(
+                replay.linear_velocity, production.linear_velocity
+            ),
+            "linear_acceleration_vector_error_mps2": vector_error(
+                replay.linear_acceleration, production.linear_acceleration
+            ),
+            "angular_velocity_vector_error_radps": vector_error(
+                replay.angular_velocity, production.angular_velocity
+            ),
+            "angular_acceleration_vector_error_radps2": vector_error(
+                replay.angular_acceleration, production.angular_acceleration
+            ),
+        }
+        for key, value in frame_errors.items():
+            errors[key].append(value)
+        for key, value in frame_errors.items():
+            threshold = SAMPLE_TIME_MAX_ERROR_S if key == "sample_time_abs_error_s" else VECTOR_MAX_ERROR
+            violation_ratio = value / threshold
+            if worst is None or violation_ratio > worst["threshold_ratio"]:
+                worst = {
+                    "index": production.index,
+                    "publish_time_s": production.publish_time_s,
+                    "field": key,
+                    "error": value,
+                    "threshold_ratio": violation_ratio,
+                }
         frames.append(
             {
                 "index": production.index,
                 "publish_time_s": production.publish_time_s,
-                "sample_time_s": replay.sample_time_s,
+                "production_sample_time_s": production.sample_time_s,
+                "replay_sample_time_s": replay.sample_time_s,
+                "relative_position_ned_m": replay.relative_position,
+                "orientation_wxyz": replay.orientation_wxyz,
                 "linear_velocity_ned_mps": replay.linear_velocity,
                 "linear_acceleration_ned_mps2": replay.linear_acceleration,
                 "angular_velocity_ned_radps": replay.angular_velocity,
                 "angular_acceleration_ned_radps2": replay.angular_acceleration,
+                "errors": frame_errors,
             }
         )
 
     coverage = len(frames) / len(trajectories) if trajectories else 0.0
-    metrics = {
+    metrics: dict[str, Any] = {
         "paired_origin_count": len(frames),
         "production_origin_count": len(trajectories),
         "paired_origin_coverage": coverage,
-        "sample_time_abs_error_s": error_distribution(sample_errors),
-        "linear_velocity_vector_error_mps": error_distribution(linear_velocity_errors),
-        "linear_acceleration_vector_error_mps2": error_distribution(linear_acceleration_errors),
-        "angular_velocity_vector_error_radps": error_distribution(angular_velocity_errors),
-        "angular_acceleration_vector_error_radps2": error_distribution(angular_acceleration_errors),
+        **{key: error_distribution(values) for key, values in errors.items()},
+        "worst_origin": worst,
     }
+
     def value_or_inf(summary: dict[str, float | int | None], key: str) -> float:
         value = summary[key]
         return float(value) if value is not None else math.inf
 
+    state_error_keys = tuple(key for key in errors if key != "sample_time_abs_error_s")
     metrics["strict_equivalence_pass"] = bool(
         coverage >= 0.99
         and value_or_inf(metrics["sample_time_abs_error_s"], "max") <= SAMPLE_TIME_MAX_ERROR_S
-        and value_or_inf(metrics["linear_velocity_vector_error_mps"], "p95") <= VECTOR_P95_ERROR
-        and value_or_inf(metrics["linear_velocity_vector_error_mps"], "max") <= VECTOR_MAX_ERROR
-        and value_or_inf(metrics["linear_acceleration_vector_error_mps2"], "p95") <= VECTOR_P95_ERROR
-        and value_or_inf(metrics["linear_acceleration_vector_error_mps2"], "max") <= VECTOR_MAX_ERROR
-        and value_or_inf(metrics["angular_velocity_vector_error_radps"], "p95") <= VECTOR_P95_ERROR
-        and value_or_inf(metrics["angular_velocity_vector_error_radps"], "max") <= VECTOR_MAX_ERROR
-        and value_or_inf(metrics["angular_acceleration_vector_error_radps2"], "p95") <= VECTOR_P95_ERROR
-        and value_or_inf(metrics["angular_acceleration_vector_error_radps2"], "max") <= VECTOR_MAX_ERROR
+        and all(
+            value_or_inf(metrics[key], "p95") <= VECTOR_P95_ERROR
+            and value_or_inf(metrics[key], "max") <= VECTOR_MAX_ERROR
+            for key in state_error_keys
+        )
     )
     return metrics, frames
 
 
-def run_episode(episode_dir: Path, executable: Path) -> dict[str, Any]:
-    inputs = load_episode_inputs(episode_dir / "bag")
-    replay_input = build_replay_input(episode_dir, inputs)
+def run_episode(
+    episode_dir: Path,
+    executable: Path,
+    require_provenance: bool = False,
+) -> dict[str, Any]:
+    inputs = load_episode_inputs(episode_dir / "bag", require_provenance=require_provenance)
+    replay_input = build_replay_input(
+        episode_dir, inputs, require_provenance=require_provenance
+    )
     completed = subprocess.run(
         [str(executable)],
         input=replay_input,
@@ -605,10 +870,21 @@ def run_episode(episode_dir: Path, executable: Path) -> dict[str, Any]:
         raise RuntimeError(
             f"replay executable failed for {episode_dir.name}: {completed.stderr.strip()}"
         )
-    predictions, updates = parse_replay_output(completed.stdout)
+    predictions, updates, timings = parse_replay_output(completed.stdout)
     metrics, frames = compare_replay(inputs["trajectories"], predictions)
-    return {
+    timing_metrics: Optional[dict[str, Any]] = None
+    if inputs["provenance_available"]:
+        timing_metrics = compare_timing_provenance(inputs["odometry_timing"], timings)
+        metrics["strict_equivalence_pass"] = bool(
+            metrics["strict_equivalence_pass"] and timing_metrics["pass"]
+        )
+
+    result: dict[str, Any] = {
         "episode": episode_dir.name,
+        "replay_input_mode": (
+            "recorded_provenance" if inputs["provenance_available"] else "legacy_receipt_approximation"
+        ),
+        "legacy_receipt_approximation_used": not inputs["provenance_available"],
         "topic_counts": inputs["topic_counts"],
         "accepted_sample_count": len(inputs["accepted_stamps_ns"]),
         "matched_accepted_aruco_count": len(inputs["accepted_aruco"]),
@@ -616,16 +892,17 @@ def run_episode(episode_dir: Path, executable: Path) -> dict[str, Any]:
             status: sum(1 for item in updates if item["status"] == status)
             for status in sorted({item["status"] for item in updates})
         },
-        "bag_to_ros_offset_s": {
-            "median": statistics.median(
-                bag - ros for bag, ros in inputs["anchors"]
-            ),
-            "min": min(bag - ros for bag, ros in inputs["anchors"]),
-            "max": max(bag - ros for bag, ros in inputs["anchors"]),
-        },
+        "timing_provenance_replay": timing_metrics,
         "equivalence": metrics,
         "frames": frames,
     }
+    if not inputs["provenance_available"]:
+        result["bag_to_ros_offset_s"] = {
+            "median": statistics.median(bag - ros for bag, ros in inputs["anchors"]),
+            "min": min(bag - ros for bag, ros in inputs["anchors"]),
+            "max": max(bag - ros for bag, ros in inputs["anchors"]),
+        }
+    return result
 
 
 def aggregate_equivalence(episodes: Sequence[dict[str, Any]]) -> dict[str, Any]:
@@ -633,26 +910,42 @@ def aggregate_equivalence(episodes: Sequence[dict[str, Any]]) -> dict[str, Any]:
     paired = sum(item["equivalence"]["paired_origin_count"] for item in episodes)
     keys = (
         "sample_time_abs_error_s",
+        "relative_position_vector_error_m",
+        "orientation_angle_error_rad",
         "linear_velocity_vector_error_mps",
         "linear_acceleration_vector_error_mps2",
         "angular_velocity_vector_error_radps",
         "angular_acceleration_vector_error_radps2",
     )
-    # Episode-level max/P95 are retained; global conservative summary uses the worst episode values.
     aggregate: dict[str, Any] = {
         "paired_origin_count": paired,
         "production_origin_count": total,
         "paired_origin_coverage": paired / total if total else 0.0,
     }
     for key in keys:
-        p95_values = [item["equivalence"][key]["p95"] for item in episodes]
-        max_values = [item["equivalence"][key]["max"] for item in episodes]
-        aggregate[key] = {
-            "worst_episode_p95": max(value for value in p95_values if value is not None),
-            "max": max(value for value in max_values if value is not None),
-        }
-    aggregate["strict_equivalence_pass"] = all(
-        item["equivalence"]["strict_equivalence_pass"] for item in episodes
+        all_values = [
+            frame["errors"][key]
+            for episode in episodes
+            for frame in episode["frames"]
+            if math.isfinite(frame["errors"][key])
+        ]
+        aggregate[key] = error_distribution(all_values)
+    worst_candidates = [
+        (episode["episode"], episode["equivalence"].get("worst_origin"))
+        for episode in episodes
+        if episode["equivalence"].get("worst_origin") is not None
+    ]
+    if worst_candidates:
+        worst_episode, worst_origin = max(
+            worst_candidates, key=lambda item: item[1]["threshold_ratio"]
+        )
+        aggregate["worst_episode"] = worst_episode
+        aggregate["worst_origin"] = worst_origin
+    else:
+        aggregate["worst_episode"] = None
+        aggregate["worst_origin"] = None
+    aggregate["strict_equivalence_pass"] = bool(
+        episodes and all(item["equivalence"]["strict_equivalence_pass"] for item in episodes)
     )
     return aggregate
 
@@ -661,6 +954,11 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--matrix-dir", type=Path, required=True)
     parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--require-provenance",
+        action="store_true",
+        help="fail closed unless recorded production timing/update-input provenance is present",
+    )
     parser.add_argument(
         "--replay-executable",
         type=Path,
@@ -677,32 +975,41 @@ def main() -> int:
         path for path in args.matrix_dir.iterdir()
         if path.is_dir() and (path / "bag" / "metadata.yaml").is_file()
     )
-    if len(episode_dirs) != 12:
-        raise SystemExit(f"expected fixed 12-Bag matrix, found {len(episode_dirs)} episodes")
+    if not episode_dirs:
+        raise SystemExit("no replay episodes with rosbag metadata found")
 
-    episodes = [run_episode(episode_dir, args.replay_executable) for episode_dir in episode_dirs]
+    episodes = [
+        run_episode(
+            episode_dir,
+            args.replay_executable,
+            require_provenance=args.require_provenance,
+        )
+        for episode_dir in episode_dirs
+    ]
     result = {
         "matrix_dir": str(args.matrix_dir),
+        "require_provenance": args.require_provenance,
         "causal_topics": [
-            ARUCO_POSE_TOPIC,
-            ARUCO_ID_TOPIC,
-            ACTIVE_MARKER_TOPIC + " (presence/count validation only)",
-            LANDING_STATE_TOPIC + " (causal visual-state eligibility only)",
-            STATE_TOPIC + " (header stamp only for accepted-time/control-tick reconstruction)",
-            TRAJECTORY_TOPIC + " (publish time and production origin only for equivalence)",
-            VEHICLE_ODOMETRY_TOPIC,
+            UPDATE_INPUT_TOPIC + " (formal estimator update input when present)",
+            ODOMETRY_TIMING_TOPIC + " (formal receipt/mapped-time audit when present)",
+            STATE_TOPIC + " (production accepted sample stamp for origin pairing)",
+            TRAJECTORY_TOPIC + " (publish time and production origin for equivalence)",
+            ARUCO_POSE_TOPIC + " (legacy replay only)",
+            ARUCO_ID_TOPIC + " (legacy replay only)",
+            VEHICLE_ODOMETRY_TOPIC + " (legacy replay and provenance audit source)",
         ],
         "production_math": {
             "deck_motion_estimator": True,
-            "vehicle_pose_history": True,
-            "coordinate_transform": True,
+            "px4_ros_time_mapper": True,
+            "vehicle_pose_history_legacy_path": True,
+            "coordinate_transform_legacy_path": True,
             "production_estimator_modified": False,
         },
         "equivalence_thresholds": {
             "paired_origin_coverage_min": 0.99,
             "sample_time_max_abs_error_s": SAMPLE_TIME_MAX_ERROR_S,
-            "vector_p95_error": VECTOR_P95_ERROR,
-            "vector_max_error": VECTOR_MAX_ERROR,
+            "each_state_field_p95_error": VECTOR_P95_ERROR,
+            "each_state_field_max_error": VECTOR_MAX_ERROR,
         },
         "episodes": episodes,
         "aggregate_equivalence": aggregate_equivalence(episodes),

@@ -969,6 +969,8 @@ if [[ "$record" == "true" ]]; then
     /landing/deck_motion_shadow/trajectory
     /landing/deck_motion_shadow/status
     /landing/deck_motion_shadow/trusted_horizon_s
+    /landing/deck_motion_shadow/replay_provenance/odometry_timing
+    /landing/deck_motion_shadow/replay_provenance/update_input
     /landing/deck_plane/upward_normal_ned
     /landing/deck_plane/body_clearance
     /landing/deck_plane/skid_clearances

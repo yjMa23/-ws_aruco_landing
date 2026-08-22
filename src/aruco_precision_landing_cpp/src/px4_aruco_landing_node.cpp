@@ -202,6 +202,9 @@ Px4ArucoLandingNode::Px4ArucoLandingNode()
     vehicle_pose_history_max_endpoint_hold_s_;
   vehicle_pose_history_ =
     std::make_unique<VehiclePoseHistory>(pose_history_parameters);
+  px4_ros_time_mapper_ = std::make_unique<Px4RosTimeMapper>(
+    Px4RosTimeMapperParameters{
+      px4_clock_offset_filter_gain_, px4_clock_offset_max_jump_s_});
 
   DeckAttitudeEstimatorParameters attitude_parameters;
   attitude_parameters.filter_gain = deck_attitude_filter_gain_;
@@ -1503,6 +1506,14 @@ void Px4ArucoLandingNode::create_ros_interfaces()
   deck_motion_shadow_trusted_horizon_pub_ = create_publisher<std_msgs::msg::Float64>(
     "/landing/deck_motion_shadow/trusted_horizon_s",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  deck_motion_shadow_odometry_timing_pub_ =
+    create_publisher<std_msgs::msg::Float64MultiArray>(
+    "/landing/deck_motion_shadow/replay_provenance/odometry_timing",
+    rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
+  deck_motion_shadow_update_input_pub_ =
+    create_publisher<std_msgs::msg::Float64MultiArray>(
+    "/landing/deck_motion_shadow/replay_provenance/update_input",
+    rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
   deck_plane_upward_normal_pub_ =
     create_publisher<geometry_msgs::msg::Vector3Stamped>(
     "/landing/deck_plane/upward_normal_ned",
@@ -1760,6 +1771,24 @@ void Px4ArucoLandingNode::aruco_pose_callback(
       const DeckMotionUpdateResult shadow_result =
         deck_motion_estimator_->update(
           relative_deck_pose_ned, uav_velocity_ned_mps, marker_id, sample_time_s);
+
+      // 仅在 estimator 已消费该原子输入后发布 replay provenance；不回写 estimator/controller。
+      std_msgs::msg::Float64MultiArray update_input_msg;
+      update_input_msg.data = {
+        receipt_time.seconds(), sample_time_s,
+        relative_deck_pose_ned.translation.x(),
+        relative_deck_pose_ned.translation.y(),
+        relative_deck_pose_ned.translation.z(),
+        relative_deck_pose_ned.rotation.w(),
+        relative_deck_pose_ned.rotation.x(),
+        relative_deck_pose_ned.rotation.y(),
+        relative_deck_pose_ned.rotation.z(),
+        uav_velocity_ned_mps.x(),
+        uav_velocity_ned_mps.y(),
+        uav_velocity_ned_mps.z(),
+        static_cast<double>(marker_id)};
+      deck_motion_shadow_update_input_pub_->publish(update_input_msg);
+
       switch (shadow_result.status) {
         case DeckMotionUpdateStatus::kInitialized:
           deck_motion_shadow_status_ = "INITIALIZED";
@@ -2011,8 +2040,8 @@ void Px4ArucoLandingNode::vehicle_odometry_callback(
   }
 
   current_yaw_ = quaternion_to_yaw(vehicle_odometry_.q.data());
-  const auto sample_time_s = update_px4_to_ros_time_offset(*msg, receipt_time);
-  if (!sample_time_s.has_value()) {
+  const auto time_mapping = update_px4_to_ros_time_offset(*msg, receipt_time);
+  if (!time_mapping.has_value()) {
     RCLCPP_WARN_THROTTLE(
       get_logger(), *get_clock(), 5000,
       "Rejected PX4 odometry sample because timestamp synchronization failed");
@@ -2043,10 +2072,28 @@ void Px4ArucoLandingNode::vehicle_odometry_callback(
       vehicle_odometry_.velocity[1],
       vehicle_odometry_.velocity[2]} : Eigen::Vector3d::Zero(),
     velocity_valid};
-  if (!vehicle_pose_history_->add_sample(kinematic_state, *sample_time_s)) {
+  const bool history_inserted =
+    vehicle_pose_history_->add_sample(kinematic_state, time_mapping->sample_time_s);
+  if (!history_inserted) {
     RCLCPP_WARN_THROTTLE(
       get_logger(), *get_clock(), 5000,
       "Rejected PX4 odometry sample because pose history insertion failed");
+  }
+
+  if (deck_motion_shadow_enabled_) {
+    const uint64_t sample_timestamp_us =
+      msg->timestamp_sample > 0U ? msg->timestamp_sample : msg->timestamp;
+    const uint64_t sync_timestamp_us =
+      msg->timestamp > 0U ? msg->timestamp : sample_timestamp_us;
+    std_msgs::msg::Float64MultiArray timing_msg;
+    timing_msg.data = {
+      receipt_time.seconds(),
+      static_cast<double>(sample_timestamp_us),
+      static_cast<double>(sync_timestamp_us),
+      time_mapping->sample_time_s,
+      time_mapping->filtered_offset_s,
+      history_inserted ? 1.0 : 0.0};
+    deck_motion_shadow_odometry_timing_pub_->publish(timing_msg);
   }
 }
 
@@ -3334,7 +3381,7 @@ bool Px4ArucoLandingNode::should_retry_command(const rclcpp::Time & now) const
   return !elapsed_s.has_value() || *elapsed_s >= command_retry_interval_;
 }
 
-std::optional<double> Px4ArucoLandingNode::update_px4_to_ros_time_offset(
+std::optional<Px4RosTimeMapping> Px4ArucoLandingNode::update_px4_to_ros_time_offset(
   const px4_msgs::msg::VehicleOdometry & odometry,
   const rclcpp::Time & receipt_time)
 {
@@ -3342,54 +3389,13 @@ std::optional<double> Px4ArucoLandingNode::update_px4_to_ros_time_offset(
     odometry.timestamp_sample > 0U ? odometry.timestamp_sample : odometry.timestamp;
   const uint64_t sync_timestamp_us =
     odometry.timestamp > 0U ? odometry.timestamp : sample_timestamp_us;
-  const double receipt_time_s = receipt_time.seconds();
-  if (sample_timestamp_us == 0U || sync_timestamp_us == 0U ||
-    !std::isfinite(receipt_time_s) || receipt_time_s <= 0.0)
-  {
-    return std::nullopt;
+  const auto mapping = px4_ros_time_mapper_->update(
+    sample_timestamp_us, sync_timestamp_us, receipt_time.seconds());
+  if (mapping.has_value() && mapping->history_reset_required) {
+    // mapper 检测到 ROS/PX4 回退或大 offset 跳变时，旧历史属于不同时间映射域。
+    vehicle_pose_history_->reset();
   }
-
-  if (have_last_time_sync_observation_) {
-    const bool ros_time_reset = receipt_time_s < last_time_sync_receipt_s_;
-    const bool px4_time_reset = sync_timestamp_us < last_px4_sync_timestamp_us_;
-    if (ros_time_reset || px4_time_reset) {
-      vehicle_pose_history_->reset();
-      have_px4_to_ros_time_offset_ = false;
-      have_last_time_sync_observation_ = false;
-    } else if (sync_timestamp_us == last_px4_sync_timestamp_us_) {
-      return std::nullopt;
-    }
-  }
-
-  const double observed_offset_s =
-    receipt_time_s - static_cast<double>(sync_timestamp_us) * 1.0e-6;
-  if (!std::isfinite(observed_offset_s)) {
-    return std::nullopt;
-  }
-
-  if (!have_px4_to_ros_time_offset_) {
-    px4_to_ros_time_offset_s_ = observed_offset_s;
-    have_px4_to_ros_time_offset_ = true;
-  } else {
-    const double offset_error_s = observed_offset_s - px4_to_ros_time_offset_s_;
-    if (std::abs(offset_error_s) > px4_clock_offset_max_jump_s_) {
-      // 时钟发生明显跳变时清空旧历史，以免跨时间域插值。
-      vehicle_pose_history_->reset();
-      px4_to_ros_time_offset_s_ = observed_offset_s;
-    } else {
-      px4_to_ros_time_offset_s_ +=
-        px4_clock_offset_filter_gain_ * offset_error_s;
-    }
-  }
-
-  last_time_sync_receipt_s_ = receipt_time_s;
-  last_px4_sync_timestamp_us_ = sync_timestamp_us;
-  have_last_time_sync_observation_ = true;
-
-  const double sample_time_s =
-    static_cast<double>(sample_timestamp_us) * 1.0e-6 + px4_to_ros_time_offset_s_;
-  return std::isfinite(sample_time_s) && sample_time_s > 0.0 ?
-         std::optional<double>(sample_time_s) : std::nullopt;
+  return mapping;
 }
 
 bool Px4ArucoLandingNode::compute_marker_pose_ned(

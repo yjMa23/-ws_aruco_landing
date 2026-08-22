@@ -30,6 +30,7 @@ add_library(
   src/motion_predictor.cpp
   src/moving_target_tracking_controller.cpp
   src/adaptive_relative_velocity_gain.cpp
+  src/px4_ros_time_mapper.cpp
   src/vehicle_pose_history.cpp
   src/landing_window.cpp
   src/deck_attitude_estimator.cpp
@@ -161,6 +162,12 @@ if(BUILD_TESTING)
     test/vehicle_pose_history_test.cpp
   )
   target_link_libraries(vehicle_pose_history_test aruco_landing_math)
+
+  ament_add_gtest(
+    px4_ros_time_mapper_test
+    test/px4_ros_time_mapper_test.cpp
+  )
+  target_link_libraries(px4_ros_time_mapper_test aruco_landing_math)
 
   ament_add_gtest(
     adaptive_relative_velocity_gain_test

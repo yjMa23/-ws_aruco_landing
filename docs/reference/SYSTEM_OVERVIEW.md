@@ -323,8 +323,19 @@ ArUco 后，剩余分叉主要来自 Bag 未记录 `vehicle_odometry_callback()`
 该量进入 PX4→ROS filtered clock offset 和 `VehiclePoseHistory` 插值。统一毫秒级 timing shift
 能显著降低四类 replay error，但不能达到冻结门，因此没有合法放宽 tolerance，也没有读取/
 解释 covariance 或进行 GT confidence correlation。详见
-[`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。当前下一任务改为
-先补齐 replay timing provenance，再重新进入 covariance confidence 验证。
+[`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。
+
+为闭合这条数据链，当前实现已增加 shadow-only replay provenance：production 与 replay
+共用纯 C++ `Px4RosTimeMapper`，并发布
+`/landing/deck_motion_shadow/replay_provenance/odometry_timing` 与
+`/landing/deck_motion_shadow/replay_provenance/update_input`。前者记录 odometry callback ROS
+receipt、PX4 sample/sync timestamp、mapped sample time、filtered offset 与 history insertion
+结果；后者直接记录实际送入 `DeckMotionEstimator::update()` 的 image sample time、相对甲板
+位姿、image-time UAV NED velocity 和 marker ID。两条诊断只用于 Bag/offline replay，不进入
+controller、landing window 或 estimator 数学。Marine `static seed1 + combined seed1` 最小
+safe-altitude smoke 已通过 safety 与 Planar Board gate，并生成 provenance-complete Bag；严格
+production replay equivalence 尚未执行完成，因此当前仍不能宣告 timing provenance closed，也
+尚未进入 covariance confidence 验证。
 
 因此 Planar Board static 法向根因与最小修复已经完成正式验收；当前仍保持 Future Twist
 为唯一阻塞任务，而不是继续修改 Board、下降控制或动态接触。
@@ -345,7 +356,7 @@ ArUco 后，剩余分叉主要来自 Bag 未记录 `vehicle_odometry_callback()`
 - 静止、水平匀速和升沉相对下降及真实接触。
 - 四状态相对 MPC 的安全高度、下降、接触与规则式回退。
 - 固定正 `+2° roll/pitch` 的终端接触稳定化和 10 秒保持。
-- 全工作区当前实现记录为 `392 tests, 0 errors, 0 failures, 0 skipped`；原冻结 `391` 项全部保留，本阶段新增 1 个 C++ replay-origin test。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`；Board static 法向与 Future Twist 第一轮 causal diagnosis 已完成，estimator-confidence replay 因 timing provenance 不足被 equivalence gate 阻塞，当前下一任务是 replay timing provenance closure。
+- 全工作区当前实现记录为 `398 tests, 0 errors, 0 failures, 0 skipped`。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`；Board static 法向与 Future Twist 第一轮 causal diagnosis 已完成，replay provenance 诊断和最小 `static seed1 + combined seed1` safe-altitude smoke 已完成，当前下一任务只剩对这两轮 provenance-complete Bag 执行 strict production replay equivalence，并在 PASS 或第一个 production/replay input divergence 处收口。
 
 固定正倾角的成功不能外推到负倾角、动态 `rollpitch` 或 `combined`。
 

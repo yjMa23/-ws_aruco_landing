@@ -193,6 +193,14 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--environment", choices=("legacy", "marine"), default="legacy")
+    parser.add_argument(
+        "--scenarios", nargs="+", choices=SCENARIOS, default=list(SCENARIOS),
+        help="run only the selected frozen scenarios; default is the full four-scenario matrix",
+    )
+    parser.add_argument(
+        "--seeds", nargs="+", type=int, choices=SEEDS, default=list(SEEDS),
+        help="run only the selected frozen seeds; default is 1 2 3",
+    )
     parser.add_argument("--startup-timeout", type=float, default=180.0)
     parser.add_argument("--record-duration", type=float, default=30.0)
     parser.add_argument("--dry-run", action="store_true")
@@ -214,8 +222,8 @@ def main() -> int:
                 args.environment,
             ),
         }
-        for scenario in SCENARIOS
-        for seed in SEEDS
+        for scenario in args.scenarios
+        for seed in args.seeds
     ]
     if args.dry_run:
         dry_run: dict[str, object] = {"episodes": matrix}
@@ -245,8 +253,8 @@ def main() -> int:
             break
     aggregate = {
         "environment": args.environment,
-        "scenarios": list(SCENARIOS),
-        "seeds": list(SEEDS),
+        "scenarios": list(args.scenarios),
+        "seeds": list(args.seeds),
         "episodes": results,
     }
     if args.environment == "legacy":
@@ -266,7 +274,7 @@ def main() -> int:
             int(result.get("far_single_frame_count", 0)) for result in results
         )
         matrix_gates = {
-            "all_twelve_episodes_completed": len(results) == len(matrix),
+            "all_requested_episodes_completed": len(results) == len(matrix),
             "all_episode_safety_gates_passed": (
                 len(results) == len(matrix)
                 and all(result.get("safety_passed") is True for result in results)

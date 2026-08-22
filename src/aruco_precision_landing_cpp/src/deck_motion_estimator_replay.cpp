@@ -3,6 +3,7 @@
 
 #include "aruco_precision_landing_cpp/coordinate_transform.hpp"
 #include "aruco_precision_landing_cpp/deck_motion_estimator.hpp"
+#include "aruco_precision_landing_cpp/px4_ros_time_mapper.hpp"
 #include "aruco_precision_landing_cpp/vehicle_pose_history.hpp"
 
 #include <cmath>
@@ -25,8 +26,7 @@ namespace
 struct ReplayConfig
 {
   VehiclePoseHistoryParameters history;
-  double clock_offset_filter_gain{0.05};
-  double max_clock_offset_jump_s{0.10};
+  Px4RosTimeMapperParameters time_mapper;
   Pose3d body_camera_pose;
   DeckMotionEstimatorParameters estimator;
 };
@@ -34,13 +34,9 @@ struct ReplayConfig
 struct ReplayState
 {
   std::unique_ptr<VehiclePoseHistory> history;
+  std::unique_ptr<Px4RosTimeMapper> time_mapper;
   std::unique_ptr<DeckMotionEstimator> estimator;
   ReplayConfig config;
-  double px4_to_ros_time_offset_s{0.0};
-  double last_time_sync_receipt_s{0.0};
-  std::uint64_t last_px4_sync_timestamp_us{0U};
-  bool have_px4_to_ros_time_offset{false};
-  bool have_last_time_sync_observation{false};
 };
 
 bool finite_quaternion(const Eigen::Quaterniond & q)
@@ -60,7 +56,7 @@ bool read_config(std::istringstream & stream, ReplayConfig & config)
   double qy = 0.0;
   double qz = 0.0;
   if (!(stream >> config.history.history_duration_s >> config.history.max_endpoint_hold_s >>
-    config.clock_offset_filter_gain >> config.max_clock_offset_jump_s >>
+    config.time_mapper.clock_offset_filter_gain >> config.time_mapper.max_clock_offset_jump_s >>
     tx >> ty >> tz >> qw >> qx >> qy >> qz >>
     p.linear_jerk_std_mps3 >> p.angular_jerk_std_radps3 >>
     p.measurement_horizontal_std_m >> p.measurement_vertical_std_m >>
@@ -79,64 +75,7 @@ bool read_config(std::istringstream & stream, ReplayConfig & config)
   }
   config.body_camera_pose.translation = Eigen::Vector3d{tx, ty, tz};
   config.body_camera_pose.rotation = Eigen::Quaterniond{qw, qx, qy, qz};
-  return finite_quaternion(config.body_camera_pose.rotation) &&
-         std::isfinite(config.clock_offset_filter_gain) &&
-         config.clock_offset_filter_gain > 0.0 && config.clock_offset_filter_gain <= 1.0 &&
-         std::isfinite(config.max_clock_offset_jump_s) &&
-         config.max_clock_offset_jump_s > 0.0;
-}
-
-std::optional<double> update_px4_to_ros_time_offset(
-  ReplayState & state,
-  std::uint64_t sample_timestamp_us,
-  std::uint64_t sync_timestamp_us,
-  double receipt_time_s)
-{
-  if (sample_timestamp_us == 0U || sync_timestamp_us == 0U ||
-    !std::isfinite(receipt_time_s) || receipt_time_s <= 0.0)
-  {
-    return std::nullopt;
-  }
-
-  if (state.have_last_time_sync_observation) {
-    const bool ros_time_reset = receipt_time_s < state.last_time_sync_receipt_s;
-    const bool px4_time_reset = sync_timestamp_us < state.last_px4_sync_timestamp_us;
-    if (ros_time_reset || px4_time_reset) {
-      state.history->reset();
-      state.have_px4_to_ros_time_offset = false;
-      state.have_last_time_sync_observation = false;
-    } else if (sync_timestamp_us == state.last_px4_sync_timestamp_us) {
-      return std::nullopt;
-    }
-  }
-
-  const double observed_offset_s =
-    receipt_time_s - static_cast<double>(sync_timestamp_us) * 1.0e-6;
-  if (!std::isfinite(observed_offset_s)) {
-    return std::nullopt;
-  }
-
-  if (!state.have_px4_to_ros_time_offset) {
-    state.px4_to_ros_time_offset_s = observed_offset_s;
-    state.have_px4_to_ros_time_offset = true;
-  } else {
-    const double error_s = observed_offset_s - state.px4_to_ros_time_offset_s;
-    if (std::abs(error_s) > state.config.max_clock_offset_jump_s) {
-      state.history->reset();
-      state.px4_to_ros_time_offset_s = observed_offset_s;
-    } else {
-      state.px4_to_ros_time_offset_s +=
-        state.config.clock_offset_filter_gain * error_s;
-    }
-  }
-
-  state.last_time_sync_receipt_s = receipt_time_s;
-  state.last_px4_sync_timestamp_us = sync_timestamp_us;
-  state.have_last_time_sync_observation = true;
-  const double sample_time_s =
-    static_cast<double>(sample_timestamp_us) * 1.0e-6 + state.px4_to_ros_time_offset_s;
-  return std::isfinite(sample_time_s) && sample_time_s > 0.0 ?
-         std::optional<double>(sample_time_s) : std::nullopt;
+  return finite_quaternion(config.body_camera_pose.rotation);
 }
 
 void emit_prediction(std::size_t index, double publish_time_s, const ReplayState & state)
@@ -152,6 +91,9 @@ void emit_prediction(std::size_t index, double publish_time_s, const ReplayState
   std::cout << std::setprecision(17)
             << "P\t" << index << "\t1\t" << estimate->sample_time_s;
   for (const double value : {
+      point.position_ned_m.x(), point.position_ned_m.y(), point.position_ned_m.z(),
+      point.orientation_deck_to_ned.w(), point.orientation_deck_to_ned.x(),
+      point.orientation_deck_to_ned.y(), point.orientation_deck_to_ned.z(),
       point.velocity_ned_mps.x(), point.velocity_ned_mps.y(), point.velocity_ned_mps.z(),
       point.acceleration_ned_mps2.x(), point.acceleration_ned_mps2.y(),
       point.acceleration_ned_mps2.z(),
@@ -188,6 +130,7 @@ int main()
       }
       try {
         state.history = std::make_unique<VehiclePoseHistory>(state.config.history);
+        state.time_mapper = std::make_unique<Px4RosTimeMapper>(state.config.time_mapper);
         state.estimator = std::make_unique<DeckMotionEstimator>(state.config.estimator);
       } catch (const std::exception & exception) {
         std::cerr << "invalid replay configuration: " << exception.what() << '\n';
@@ -228,13 +171,66 @@ int main()
       if (!finite_quaternion(pose.rotation) || !pose.translation.allFinite()) {
         continue;
       }
-      const auto sample_time_s = update_px4_to_ros_time_offset(
-        state, sample_timestamp_us, sync_timestamp_us, receipt_time_s);
-      if (sample_time_s.has_value()) {
+      const auto mapping = state.time_mapper->update(
+        sample_timestamp_us, sync_timestamp_us, receipt_time_s);
+      if (mapping.has_value()) {
+        if (mapping->history_reset_required) {
+          state.history->reset();
+        }
         VehicleKinematicState kinematic{
           pose, Eigen::Vector3d{vx, vy, vz}, velocity_valid != 0};
-        state.history->add_sample(kinematic, *sample_time_s);
+        state.history->add_sample(kinematic, mapping->sample_time_s);
       }
+      continue;
+    }
+
+    if (event == "TIMING") {
+      std::size_t index = 0U;
+      double receipt_time_s = 0.0;
+      std::uint64_t sample_timestamp_us = 0U;
+      std::uint64_t sync_timestamp_us = 0U;
+      if (!(stream >> index >> receipt_time_s >> sample_timestamp_us >> sync_timestamp_us)) {
+        std::cerr << "invalid TIMING line\n";
+        return 2;
+      }
+      const auto mapping = state.time_mapper->update(
+        sample_timestamp_us, sync_timestamp_us, receipt_time_s);
+      if (!mapping.has_value()) {
+        std::cout << "T\t" << index << "\t0\n";
+      } else {
+        std::cout << std::setprecision(17)
+                  << "T\t" << index << "\t1\t" << mapping->sample_time_s
+                  << "\t" << mapping->filtered_offset_s
+                  << "\t" << (mapping->history_reset_required ? 1 : 0) << '\n';
+      }
+      continue;
+    }
+
+    if (event == "INPUT") {
+      double sample_time_s = 0.0;
+      std::int32_t marker_id = -1;
+      double px = 0.0;
+      double py = 0.0;
+      double pz = 0.0;
+      double qw = 1.0;
+      double qx = 0.0;
+      double qy = 0.0;
+      double qz = 0.0;
+      double vx = 0.0;
+      double vy = 0.0;
+      double vz = 0.0;
+      if (!(stream >> sample_time_s >> marker_id >>
+        px >> py >> pz >> qw >> qx >> qy >> qz >> vx >> vy >> vz))
+      {
+        std::cerr << "invalid INPUT line\n";
+        return 2;
+      }
+      const Pose3d relative_pose{
+        Eigen::Vector3d{px, py, pz}, Eigen::Quaterniond{qw, qx, qy, qz}};
+      const auto result = state.estimator->update(
+        relative_pose, Eigen::Vector3d{vx, vy, vz}, marker_id, sample_time_s);
+      std::cout << std::setprecision(17) << "U\t" << sample_time_s << "\t"
+                << static_cast<int>(result.status) << '\n';
       continue;
     }
 

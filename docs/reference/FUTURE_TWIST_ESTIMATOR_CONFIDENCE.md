@@ -143,6 +143,137 @@ DeckMotionEstimator::predict(publish_time)
 
 并将 `prediction.points[0]` 与 Bag 中同一个 trajectory origin 比较。
 
+### 5.1 Replay Timing Provenance Contract
+
+本轮在修改代码前冻结以下 replay 契约。目标不是让离线脚本重新推断 production 输入，而是让 production estimator 已经消费的时间量和原子输入可观测，使 offline replay 只做确定性重放。
+
+#### Production causal dataflow
+
+```text
+PX4 VehicleOdometry timestamp/timestamp_sample [PX4 boot-time, us]
+        ↓
+vehicle_odometry_callback() ROS receipt time [ROS/Gazebo simulation time, s]
+        ↓
+filtered PX4→ROS offset
+        ↓
+VehiclePoseHistory mapped odometry sample time [ROS time, s]
+        ↓
+pose / NED velocity history
+        ↓
+image header sample time [ROS time, s]
+        ↓
+image-time pose / velocity interpolation
+        ↓
+relative_deck_pose_ned + image-time uav_velocity_ned
+        ↓
+DeckMotionEstimator::update(..., marker_id, image_sample_time)
+        ↓
+shadow estimator state
+        ↓
+DeckMotionEstimator::predict(trajectory publish ROS time)
+        ↓
+trajectory origin
+```
+
+时间量契约如下：
+
+| quantity | source | domain / unit | monotonic rule | filtering / production math | old Bag | provenance replay |
+| --- | --- | --- | --- | --- | --- | --- |
+| PX4 sample timestamp | `VehicleOdometry.timestamp_sample`, fallback `timestamp` | PX4 boot time / us | effective sample history must map strictly forward | enters mapped sample time | recorded in `/fmu/out/vehicle_odometry` | consume recorded value only for timing audit |
+| PX4 sync timestamp | `VehicleOdometry.timestamp`, fallback sample timestamp | PX4 boot time / us | duplicate rejected; backward timestamp resets mapping/history | offset observation uses this value | recorded | consume recorded value only for timing audit |
+| odometry callback receipt | `get_clock()->now()` inside `vehicle_odometry_callback()` | ROS/Gazebo simulation time / s | backward receipt resets mapping/history | **directly enters filtered clock offset** | **not recorded** | record exactly |
+| filtered PX4→ROS offset | low-pass clock mapper | ROS minus PX4 / s | follows accepted sync observations; large jump resets history | `offset += gain * error` | not recorded | record effective value for audit; replay need not infer it |
+| mapped odometry sample time | `sample_us*1e-6 + filtered_offset` | ROS time / s | `VehiclePoseHistory` accepts strictly increasing finite values | defines pose/velocity interpolation abscissa | **not recorded** | record exactly |
+| image sample time | `/aruco/pose.header.stamp` | ROS image sample time / s | ArUco callback rejects repeated/backward stamps | estimator update time and history lookup query | recorded | record again atomically with consumed update input |
+| ArUco callback receipt | `get_clock()->now()` inside `aruco_pose_callback()` | ROS/Gazebo simulation time / s | callback execution order defines update-vs-predict causality | does not enter estimator equations, but is required to reproduce event ordering | not atomically recorded with update | record exactly with update input |
+| trajectory publish time | shadow trajectory header | ROS/Gazebo simulation time / s | control timer order | `DeckMotionEstimator::predict(now)` | recorded | use directly |
+
+`vehicle_odometry_callback()` receipt time affects result because production computes
+
+```text
+observed_offset = callback_ros_receipt_time - px4_sync_timestamp
+filtered_offset = filtered_offset + gain * (observed_offset - filtered_offset)
+mapped_sample_time = px4_sample_timestamp + filtered_offset
+```
+
+`VehiclePoseHistory` then interpolates body orientation and NED velocity at the image sample time. A millisecond change in the mapped odometry abscissae changes that interpolation, which changes both `relative_deck_pose_ned` and `image-time uav_velocity_ned`; these are direct inputs to `DeckMotionEstimator::update()` and therefore can change velocity/acceleration origins even when the estimator's final accepted image sample stamp is identical.
+
+#### Minimum recorded provenance
+
+不新增自定义消息包。固定使用只读 shadow diagnostic：
+
+```text
+/landing/deck_motion_shadow/replay_provenance/odometry_timing
+  std_msgs/msg/Float64MultiArray
+  [callback_ros_receipt_time_s,
+   px4_sample_timestamp_us,
+   px4_sync_timestamp_us,
+   mapped_odometry_sample_time_s,
+   filtered_px4_to_ros_offset_s,
+   vehicle_pose_history_inserted]
+
+/landing/deck_motion_shadow/replay_provenance/update_input
+  std_msgs/msg/Float64MultiArray
+  [aruco_callback_ros_receipt_time_s,
+   image_sample_time_s,
+   relative_position_ned_x_m,
+   relative_position_ned_y_m,
+   relative_position_ned_z_m,
+   relative_quaternion_w,
+   relative_quaternion_x,
+   relative_quaternion_y,
+   relative_quaternion_z,
+   image_time_uav_velocity_ned_x_mps,
+   image_time_uav_velocity_ned_y_mps,
+   image_time_uav_velocity_ned_z_mps,
+   marker_id]
+```
+
+第一条在 clock mapping 成功后发布，并额外记录该 mapped sample 是否真正插入 `VehiclePoseHistory`；即使 history 因严格单调性拒绝，本次 mapping 仍会改变 clock mapper 的后续状态，因此也必须保留。第二条只在 production 已经得到有效的 `relative_deck_pose_ned` 和 image-time UAV velocity、并实际完成一次 `DeckMotionEstimator::update()` 调用后发布。因此第二条是 estimator 的原子 causal update input，不需要 offline replay 再从 Bag wall receipt、camera pose 或 pose history 猜测它。
+
+`/aruco/pose_source` 继续作为 detector/source 诊断记录，但它不是 `DeckMotionEstimator::update()` 的数学输入。`marker_id` 必须记录在原子 update input 中，避免跨 topic receipt 顺序产生歧义。
+
+两条 diagnostic 只能 publish/record/offline consume：不得订阅回 controller，不得改变 estimator state，不得成为 landing window、下降、触地或 safety gate 输入。Ground Truth 仍只能由 offline evaluator 读取，绝不能用于构造 replay estimator input。
+
+#### Production vs offline replay contract
+
+新的 production-math replay 正式路径固定为：
+
+```text
+recorded update_input
+→ same C++ DeckMotionEstimator::update()
+recorded trajectory publish time
+→ same C++ DeckMotionEstimator::predict()
+→ compare recorded production origin
+```
+
+`odometry_timing` 用于证明 receipt→filtered offset→mapped sample time 的 production provenance 与边界行为可复现；正式 estimator-equivalence 不再通过 rosbag wall receipt 推断 callback ROS time，也不再把统一 `+1/+2/+3 ms` shift 当作 replay 输入。旧的 sensitivity scan 只保留为历史根因证据。
+
+新的 equivalence 比较至少覆盖：sample time、relative position、orientation、linear velocity、linear acceleration、angular velocity、angular acceleration。预注册门保持：
+
+```text
+paired origin coverage >= 99%
+sample time max abs error <= 1e-6 s
+
+对每一个状态字段：
+P95 error <= 1e-6
+max error <= 1e-5
+```
+
+向量字段使用 Euclidean norm；orientation 使用四元数符号不变的最小旋转角。报告同时给出 RMSE、P95、max、worst origin timestamp / field / scenario。
+
+#### Failure / stop condition
+
+以下任一情况都视为 timing provenance 尚未闭合，并立即停止 confidence/covariance 扩展：
+
+- 新 Bag 缺任一 provenance topic 或字段非有限/长度非法；
+- recorded odometry timing 无法按同一 clock-mapper 规则复现 mapped sample time；
+- estimator update-input coverage 不足以解释 production trajectory origin；
+- strict equivalence 任一冻结门失败；
+- production 与 replay 的第一个不同输入仍不可定位。
+
+禁止通过放宽 `1e-6/1e-5` 门、修改 estimator 参数、换 seed 或人为 receipt-time shift 使结果通过。
+
 ## 6. Replay equivalence result
 
 预注册门：

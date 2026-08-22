@@ -13,6 +13,7 @@
 #include "aruco_precision_landing_cpp/landing_window.hpp"
 #include "aruco_precision_landing_cpp/motion_predictor.hpp"
 #include "aruco_precision_landing_cpp/moving_target_tracking_controller.hpp"
+#include "aruco_precision_landing_cpp/px4_ros_time_mapper.hpp"
 #include "aruco_precision_landing_cpp/relative_descent_controller.hpp"
 #include "aruco_precision_landing_cpp/relative_mpc_controller.hpp"
 #include "aruco_precision_landing_cpp/target_state_estimator.hpp"
@@ -118,10 +119,10 @@ private:
    *
    * @param odometry PX4 local NED 里程计；`timestamp` 和 `timestamp_sample` 单位为微秒。
    * @param receipt_time ROS 回调接收时间。
-   * @return 映射到 ROS 时间域的位姿采样时间，单位为秒；时间戳无效时返回
-   *         `std::nullopt`。检测到时钟回退或大幅跳变时会清空旧位姿历史。
+   * @return 映射结果包含 ROS sample time、filtered offset 和历史 reset 标志；时间戳
+   *         无效时返回 `std::nullopt`。检测到时钟回退或大幅跳变时会清空旧位姿历史。
    */
-  std::optional<double> update_px4_to_ros_time_offset(
+  std::optional<Px4RosTimeMapping> update_px4_to_ros_time_offset(
     const px4_msgs::msg::VehicleOdometry & odometry,
     const rclcpp::Time & receipt_time);
 
@@ -475,11 +476,8 @@ private:
   bool terminal_stabilization_applied_{false};
   bool terminal_combined_acceleration_valid_{false};
   bool descent_reentry_locked_{false};
-  bool have_px4_to_ros_time_offset_{false};
-  bool have_last_time_sync_observation_{false};
   int32_t aruco_id_{-1};
   int64_t last_aruco_sample_stamp_ns_{0};
-  uint64_t last_px4_sync_timestamp_us_{0};
 
   px4_msgs::msg::VehicleStatus vehicle_status_{};
   px4_msgs::msg::VehicleLocalPosition local_position_{};
@@ -515,8 +513,6 @@ private:
   double raw_relative_height_m_{0.0};
   double deck_normal_rate_degps_{0.0};
   double marker_switch_normal_jump_deg_{0.0};
-  double px4_to_ros_time_offset_s_{0.0};
-  double last_time_sync_receipt_s_{0.0};
 
   double takeoff_start_x_{0.0};
   double takeoff_start_y_{0.0};
@@ -577,6 +573,7 @@ private:
 
   std::unique_ptr<GnssRendezvousGuidance> gnss_guidance_;
   std::unique_ptr<VisualHandoverGuidance> visual_guidance_;
+  std::unique_ptr<Px4RosTimeMapper> px4_ros_time_mapper_;
   std::unique_ptr<TargetStateEstimator> target_state_estimator_;
   std::unique_ptr<DeckMotionEstimator> deck_motion_estimator_;
   std::unique_ptr<VerticalStateEstimator> vertical_state_estimator_;
@@ -643,6 +640,10 @@ private:
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr deck_motion_shadow_status_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr
     deck_motion_shadow_trusted_horizon_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
+    deck_motion_shadow_odometry_timing_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
+    deck_motion_shadow_update_input_pub_;
   rclcpp::Publisher<geometry_msgs::msg::Vector3Stamped>::SharedPtr
     deck_plane_upward_normal_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr deck_plane_body_clearance_pub_;
