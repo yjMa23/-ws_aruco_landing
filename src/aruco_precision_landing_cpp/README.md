@@ -61,8 +61,7 @@ Board 门 `12/12`、全性能硬门 `0/12`；static current-normal 已通过冻�
 ROS receipt-time provenance 未通过冻结 equivalence gate。当前已新增共享 `Px4RosTimeMapper` 与
 shadow-only replay provenance topic，并完成 replay-observable Marine 正式 4×3 freeze：
 12/12 Safety/Planar Board/timing/event-ordering/strict-equivalence PASS，`7464/7464` origins 配对，
-六项 estimator field 的 matrix worst P95 均为 0。covariance confidence 仍未评分；下一步只在 frozen
-`_07` 上执行 estimator covariance / confidence validation，也不授权 NMPC 或动态姿态下降。
+六项 estimator field 的 matrix worst P95 均为 0。随后 replay executable 仅增加 read-only covariance query，在 frozen `_07` 上完成 `7384` 个 0.5 s future origin 的 confidence validation。Translation 与 Rotation 均为 `Diagnostic-Extension-Required`：translation trace covariance 没有稳定 rank/Q1→Q5/horizontal-tail sorting；rotation 能抓 angular-acceleration / angular-velocity tail，但不能代表 yaw confidence。两个 trusted horizon 与 shared confidence law 都保持 `NOT FROZEN`。下一步仍只做 frozen-data regime/channel diagnostic，不授权 Predictive Landing Window、NMPC 或动态姿态下降。
 
 ## 主要状态
 

@@ -107,6 +107,34 @@ void emit_prediction(std::size_t index, double publish_time_s, const ReplayState
   std::cout << '\n';
 }
 
+/**
+ * @brief 只读输出当前 acceleration covariance，供 frozen replay 离线 confidence 诊断。
+ *
+ * 只调用 const `estimate()`，不推进 estimator/history/time mapper，也不改变后续 PREDICT。
+ */
+void emit_covariance(std::size_t index, const ReplayState & state)
+{
+  const auto estimate = state.estimator->estimate();
+  if (!estimate.has_value()) {
+    std::cout << "C\t" << index << "\t0\n";
+    return;
+  }
+
+  std::cout << std::setprecision(17)
+            << "C\t" << index << "\t1\t" << estimate->sample_time_s;
+  for (int row = 6; row < 9; ++row) {
+    for (int column = 6; column < 9; ++column) {
+      std::cout << '\t' << estimate->translation_covariance(row, column);
+    }
+  }
+  for (int row = 6; row < 9; ++row) {
+    for (int column = 6; column < 9; ++column) {
+      std::cout << '\t' << estimate->rotation_covariance(row, column);
+    }
+  }
+  std::cout << '\n';
+}
+
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
 
@@ -305,6 +333,16 @@ int main()
         return 2;
       }
       emit_prediction(index, publish_time_s, state);
+      continue;
+    }
+
+    if (event == "COVARIANCE") {
+      std::size_t index = 0U;
+      if (!(stream >> index)) {
+        std::cerr << "invalid COVARIANCE line\n";
+        return 2;
+      }
+      emit_covariance(index, state);
       continue;
     }
 

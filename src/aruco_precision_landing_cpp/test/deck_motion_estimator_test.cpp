@@ -124,6 +124,50 @@ TEST(DeckMotionEstimatorTest, EstimatesAndPredictsConstantAccelerationMotion)
   EXPECT_FALSE(prediction->points.back().trusted);
 }
 
+TEST(DeckMotionEstimatorTest, EstimateCovarianceQueryDoesNotMutatePrediction)
+{
+  DeckMotionEstimator estimator(precise_parameters());
+  const Eigen::Vector3d initial_position{0.5, -0.2, 2.0};
+  const Eigen::Vector3d velocity{0.15, 0.05, -0.02};
+  const Eigen::Vector3d acceleration{0.03, -0.01, 0.02};
+  for (int sample = 0; sample <= 30; ++sample) {
+    const double time_s = sample * 0.05;
+    const auto result = estimator.update(
+      constant_acceleration_pose(
+        time_s, initial_position, velocity, acceleration, 0.04, 0.01),
+      Eigen::Vector3d::Zero(), 0, time_s);
+    ASSERT_TRUE(
+      result.status == DeckMotionUpdateStatus::kInitialized ||
+      result.status == DeckMotionUpdateStatus::kUpdated);
+  }
+
+  const auto before = estimator.predict(1.50);
+  ASSERT_TRUE(before.has_value());
+  const auto covariance_query = estimator.estimate();
+  ASSERT_TRUE(covariance_query.has_value());
+  EXPECT_TRUE((covariance_query->translation_covariance.block<3, 3>(6, 6).allFinite()));
+  EXPECT_TRUE((covariance_query->rotation_covariance.block<3, 3>(6, 6).allFinite()));
+  const auto after = estimator.predict(1.50);
+  ASSERT_TRUE(after.has_value());
+  ASSERT_EQ(before->points.size(), after->points.size());
+  EXPECT_DOUBLE_EQ(before->observation_age_s, after->observation_age_s);
+  EXPECT_DOUBLE_EQ(before->trusted_horizon_s, after->trusted_horizon_s);
+  for (std::size_t index = 0; index < before->points.size(); ++index) {
+    const auto & lhs = before->points[index];
+    const auto & rhs = after->points[index];
+    EXPECT_TRUE(lhs.position_ned_m.isApprox(rhs.position_ned_m, 0.0));
+    EXPECT_TRUE(lhs.velocity_ned_mps.isApprox(rhs.velocity_ned_mps, 0.0));
+    EXPECT_TRUE(lhs.acceleration_ned_mps2.isApprox(rhs.acceleration_ned_mps2, 0.0));
+    EXPECT_TRUE(lhs.orientation_deck_to_ned.coeffs().isApprox(
+      rhs.orientation_deck_to_ned.coeffs(), 0.0));
+    EXPECT_TRUE(lhs.angular_velocity_ned_radps.isApprox(rhs.angular_velocity_ned_radps, 0.0));
+    EXPECT_TRUE(lhs.angular_acceleration_ned_radps2.isApprox(
+      rhs.angular_acceleration_ned_radps2, 0.0));
+    EXPECT_DOUBLE_EQ(lhs.relative_time_s, rhs.relative_time_s);
+    EXPECT_EQ(lhs.trusted, rhs.trusted);
+  }
+}
+
 TEST(DeckMotionEstimatorTest, CompensatesUavMotionAndPredictsFromFrozenOrigin)
 {
   DeckMotionEstimator estimator(precise_parameters());

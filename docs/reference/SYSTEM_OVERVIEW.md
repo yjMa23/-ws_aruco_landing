@@ -365,10 +365,11 @@ angular velocity `5.416401477237875e-16 rad/s`，均出现在 `rigid_body_motion
 与 production sequence 的 disagreement 仅 `static_s2=2`、`combined_s3=2`，total=4；production
 sequence 无 gap/duplicate。Planar diagnostic 四 topic 12/12 严格配对。
 
-因此 Planar Board static 法向与 replay provenance/equivalence 都已完成正式验收。当前唯一下一任务
-是 frozen `_07` 上的 estimator covariance / confidence validation；covariance/error correlation、
-quintile、tail capture、trusted horizon 和 confidence law 尚未执行，也未进入 Predictive Landing
-Window、下降控制或动态接触。
+因此 Planar Board static 法向与 replay provenance/equivalence 都已完成正式验收。随后只在 frozen `_07` strict replay 上加入 read-only `COVARIANCE <trajectory_index>` query，并由 `scripts/analyze_estimator_confidence.py` 复用既有 GT interpolation、derivative、quaternion/normal/yaw 和 production event ordering 完成 confidence validation。`7464/7464` origin 继续 strict-equivalent；`7384` 个 origin 可做固定 `0.5 s` future scoring，仅 `80` 个因 future GT 超出 Bag 边界排除，covariance invalid、strict pairing missing、GT interpolation failure 均为 0。
+
+Translation primary uncertainty=`sqrt(trace(translation_covariance[6:9,6:9]))`。其 direct acceleration-error pooled Pearson/Spearman 为 `0.449/-0.047`、dynamic-only 为 `0.459/-0.033`；四 scenario 内 Spearman 均在 `-0.032～0.066`。Q1/Q5 uncertainty median 从 `13.020` 增至 `17.338 m/s²`，但 acceleration-error median 从 `0.0994` 降至 `0.0979 m/s²`；Q5 对 direct P90/P95 tail 的 lift 仅 `0.941/1.081`，多数 horizontal future tail 也不优于随机 20%。因此 Translation=`Diagnostic-Extension-Required`。
+
+Rotation primary uncertainty=`sqrt(trace(rotation_covariance[6:9,6:9]))`。direct angular-acceleration-error pooled Pearson/Spearman 为 `0.252/-0.051`、dynamic-only 为 `0.424/0.078`；rigid-body scenario Spearman 达 `0.145`，但其余场景弱。Q5 对 angular-acceleration P90/P95 tail lift 为 `1.752/2.392`，future angular-velocity 为 `1.624/2.135`，但 Q1→Q5 median 不单调，future normal 只弱排序，yaw P90/P95 lift 仅 `0.582/0.622`。因此 Rotation=`Diagnostic-Extension-Required`。两者不能冻结共享 confidence law；translation/rotation trusted horizon、stale/low-confidence semantics 均保持 `NOT FROZEN`。当前唯一下一任务是同一 frozen 数据上的最小 regime/channel confidence diagnostic extension，不进入 Predictive Landing Window、下降控制或动态接触。完整证据见 [`ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md`](../results/ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md)。
 
 冻结数据的主要结论：
 
@@ -386,7 +387,7 @@ Window、下降控制或动态接触。
 - 静止、水平匀速和升沉相对下降及真实接触。
 - 四状态相对 MPC 的安全高度、下降、接触与规则式回退。
 - 固定正 `+2° roll/pitch` 的终端接触稳定化和 10 秒保持。
-- 全工作区当前实现记录为 `400 tests, 0 errors, 0 failures, 0 skipped`。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`；Board static 法向与 Future Twist 第一轮 causal diagnosis 已完成。Replay-observable Marine 正式 4×3 `_07` 已完成 12/12 Safety/Planar/timing/event-ordering/strict-equivalence freeze；当前下一任务只剩 frozen `_07` 上的 estimator covariance / confidence validation。
+- 全工作区冻结前基线记录为 `400 tests, 0 errors, 0 failures, 0 skipped`；本轮新增 covariance read-only 与 confidence statistical regression 后测试数只允许增加、不允许减少，最终 fresh `colcon test-result` 以本轮提交记录为准。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`。Replay-observable Marine 正式 4×3 `_07` 已完成 12/12 Safety/Planar/timing/event-ordering/strict-equivalence freeze；confidence validation 也已完成，但 Translation/Rotation 都要求 fixed-data diagnostic extension，尚未授权 Predictive Landing Window。
 
 固定正倾角的成功不能外推到负倾角、动态 `rollpitch` 或 `combined`。
 

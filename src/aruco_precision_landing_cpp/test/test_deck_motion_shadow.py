@@ -7,6 +7,7 @@ import math
 import json
 import subprocess
 import sys
+from types import SimpleNamespace
 import unittest
 from pathlib import Path
 
@@ -56,6 +57,16 @@ from analyze_future_twist_causality import (  # noqa: E402
     metric_summary,
     nearest_state_sample_time,
     time_semantics,
+)
+from analyze_estimator_confidence import (  # noqa: E402
+    inject_covariance_queries,
+    parse_covariance_output,
+    pearson as confidence_pearson,
+    quintile_assignments,
+    spearman,
+    tail_capture_metrics,
+    trace_uncertainty,
+    validate_covariance_block,
 )
 from replay_deck_motion_estimator import (  # noqa: E402
     ArucoRecord,
@@ -222,6 +233,68 @@ class DeckMotionShadowTests(unittest.TestCase):
             grouped["rollpitch"]["linear"]["horizontal"]["components"]["final_future_error"]["p95"],
             0.2,
         )
+
+    def test_confidence_trace_uncertainty_and_invalid_covariance(self) -> None:
+        covariance = (1.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 9.0)
+        self.assertAlmostEqual(trace_uncertainty(covariance), math.sqrt(14.0))
+        normalized, reason, handled = validate_covariance_block(
+            (-1.0e-13, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 9.0)
+        )
+        self.assertIsNone(reason)
+        self.assertTrue(handled)
+        self.assertEqual(normalized[0], 0.0)
+        invalid, reason, _ = validate_covariance_block(
+            (-1.0e-5, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 9.0)
+        )
+        self.assertIsNone(invalid)
+        self.assertEqual(reason, "negative_diagonal")
+        invalid, reason, _ = validate_covariance_block(
+            (1.0, 0.1, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 9.0)
+        )
+        self.assertIsNone(invalid)
+        self.assertEqual(reason, "nonsymmetric")
+
+    def test_confidence_correlations_include_tie_aware_spearman(self) -> None:
+        self.assertAlmostEqual(confidence_pearson([1.0, 2.0, 3.0], [2.0, 4.0, 6.0]), 1.0)
+        self.assertAlmostEqual(
+            spearman([1.0, 2.0, 2.0, 3.0], [1.0, 2.0, 4.0, 3.0]),
+            0.6324555320336759,
+        )
+        self.assertIsNone(spearman([1.0, 1.0, 1.0], [1.0, 2.0, 3.0]))
+
+    def test_confidence_quintiles_are_equal_count_and_uncertainty_only(self) -> None:
+        samples = [SimpleNamespace(uncertainty=float(value)) for value in range(10)]
+        assignments, thresholds = quintile_assignments(samples, "uncertainty")
+        self.assertEqual(assignments, [1, 1, 2, 2, 3, 3, 4, 4, 5, 5])
+        self.assertEqual([item["sample_count"] for item in thresholds], [2, 2, 2, 2, 2])
+        self.assertEqual(thresholds[0]["max"], 1.0)
+        self.assertEqual(thresholds[-1]["min"], 8.0)
+
+    def test_confidence_tail_capture_uses_fixed_p90_p95_and_q5(self) -> None:
+        samples = [
+            SimpleNamespace(uncertainty=float(value), error=float(value))
+            for value in range(10)
+        ]
+        metrics = tail_capture_metrics(samples, "uncertainty", ("error",))["error"]
+        self.assertAlmostEqual(metrics["p90"]["threshold"], 8.1)
+        self.assertAlmostEqual(metrics["p95"]["threshold"], 8.55)
+        self.assertAlmostEqual(metrics["p90"]["q5_capture"], 1.0)
+        self.assertAlmostEqual(metrics["p95"]["capture_lift"], 5.0)
+
+    def test_confidence_replay_query_protocol_and_parser(self) -> None:
+        replay_input = "CONFIG 1\nPREDICT 7 12.5\nINPUT 12.4 1 0 0 1 1 0 0 0 0 0 0\n"
+        augmented = inject_covariance_queries(replay_input)
+        self.assertIn("PREDICT 7 12.5\nCOVARIANCE 7\n", augmented)
+        self.assertEqual(augmented.count("PREDICT 7 12.5"), 1)
+        values = [12.4] + [float(value) for value in range(1, 19)]
+        records = parse_covariance_output(
+            "C\t7\t1\t" + "\t".join(str(value) for value in values) + "\nC\t8\t0\n"
+        )
+        self.assertTrue(records[7].valid)
+        self.assertEqual(records[7].sample_time_s, 12.4)
+        self.assertEqual(records[7].translation, tuple(float(value) for value in range(1, 10)))
+        self.assertEqual(records[7].rotation, tuple(float(value) for value in range(10, 19)))
+        self.assertFalse(records[8].valid)
 
     def test_estimator_replay_accepted_schedule_keeps_only_state_stamp_changes(self) -> None:
         self.assertEqual(

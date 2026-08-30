@@ -90,6 +90,24 @@ Strict replay 为 `7464/7464` origins=100%；matrix worst mapped sample time、f
 
 完整 12×`manifest.json`、12×`evaluation.json`、replay、formal manifest 与 formal replay summary 的逐文件 SHA256 位于本地 `formal_evidence.sha256`，Git 可跟踪镜像位于 [`REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.sha256`](REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.sha256)；可跟踪聚合摘要见 [`REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.json`](REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.json)。原始 Bag 不进入 Git。
 
+## Frozen Marine 4×3 estimator confidence evidence
+
+2026-08-30 只读分析同一 frozen `_07`，没有重新运行 SITL，也没有写回 frozen dataset。正式 confidence 目录：
+
+```text
+results/deck_motion_estimator_confidence_marine_4x3_20260830_07_02
+```
+
+`deck_motion_estimator_replay` 只增加 read-only covariance query，分析器保持 production event sequence，并再次得到 `7464/7464` strict origins、12/12 timing provenance、12/12 estimator event ordering、12/12 strict equivalence PASS。固定 `0.5 s` future 最终可评分 `7384` origins；仅 `80` 个因 future GT 超出 Bag 末端排除，covariance invalid / strict pairing missing / GT interpolation unavailable 均为 0。
+
+| 文件 | SHA256 |
+| --- | --- |
+| `confidence_validation.json` | `f20268407d831e67efb367f4ac18762a781380371a652c5b46c6a7f0b00d0815` |
+| `confidence_samples.csv` | `d53b8a45ecd7150d181e0f81eec441b898cf1c7045bf34580c8dde4e81d36fc8` |
+| `confidence_evidence.sha256` | `2ef9fba2de9ee50af84a22b44ce9b88090e46b370b8a5801fa6626cb29ce5538` |
+
+Translation / Rotation 最终均为 `Diagnostic-Extension-Required`，不是 confidence hypothesis PASS。Git 可跟踪的统计摘要与下一最小诊断见 [`ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md`](ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md)；本地 CSV/JSON 继续受 `results/*` ignore，不提交 Bag 或大型结果。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：

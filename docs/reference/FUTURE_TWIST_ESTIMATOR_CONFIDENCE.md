@@ -6,7 +6,7 @@
 
 > `DeckMotionEstimator` 自身的 acceleration / angular-acceleration uncertainty，是否能够识别会在 `0.5 s` Future Twist 中造成大尾部误差的 acceleration estimate？
 
-但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。2026-08-15 旧固定 Bag 的首次执行因缺失 timing/event-order provenance 未通过；2026-08-30 新增 mapper checkpoint 与统一 estimator event sequence 后，Marine replay-observable 正式 4×3 已在 `results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07` 冻结，并达到 12/12 strict equivalence PASS。confidence correlation、quintile、tail capture、trusted horizon 与 confidence law 仍未执行。
+但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。2026-08-15 旧固定 Bag 的首次执行因缺失 timing/event-order provenance 未通过；2026-08-30 新增 mapper checkpoint 与统一 estimator event sequence 后，Marine replay-observable 正式 4×3 已在 `results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07` 冻结，并达到 12/12 strict equivalence PASS。随后 covariance correlation、quintile 与 tail capture 已按预注册协议完成；Translation / Rotation 均为 `Diagnostic-Extension-Required`，trusted horizon 与 confidence law 尚未冻结。
 
 ## 2. 固定数据与因果边界
 
@@ -43,7 +43,7 @@ static / rollpitch / combined / rigid_body_motion
 
 本阶段没有读取 scenario phase、MotionProfile 未来状态或 future Ground Truth 来生成 replay 输入；没有换 seed、删除失败 episode 或修改旧正式 `evaluation.json`。Replay-observable Marine 正式 4×3 使用 `static / rollpitch / combined / rigid_body_motion × seed 1/2/3`，environment=`marine`，generation commit=`a0399b965addcdab7d1e709c20f5cca95ac8a2a9`，generation dirty state=false。
 
-Ground Truth correlation 仍未执行；replay equivalence 阻塞已经关闭，当前唯一下一任务是 frozen `_07` 上的 estimator covariance / confidence validation。
+Ground Truth correlation 已仅作为 offline scoring 执行，未进入 estimator/replay input/controller。当前唯一下一任务是 frozen `_07` 上的最小 confidence regime/channel diagnostic extension；不重新运行 SITL，不进入 Predictive Landing Window。
 
 ## 3. Replay architecture
 
@@ -472,32 +472,63 @@ rotation angular-acceleration covariance 为：
 DeckMotionEstimate.rotation_covariance[6:9, 6:9]
 ```
 
-正式 replay-observable Marine 4×3 已冻结，但本轮仍 **没有提取、评分或解释这些 covariance**，也没有生成：
+正式 replay-observable Marine 4×3 freeze 后，本轮通过 replay-only `COVARIANCE <trajectory_index>` 提取上述两个 block；query 只调用 const `estimate()`，没有修改 production estimator 或 time mapper。正式分析目录为 `results/deck_motion_estimator_confidence_marine_4x3_20260830_07_02`，`7464/7464` production origins 继续 strict-equivalent，12/12 timing provenance 与 event ordering 均 PASS。固定 `0.5 s` future 可评分 `7384` 个 origin，仅 `80` 个因 future Ground Truth 超出 Bag 末端排除；covariance invalid、strict pairing missing 与 GT interpolation failure 均为 0。
+
+正式结论为：
 
 ```text
-uncertainty vs acceleration-error Pearson/Spearman
-uncertainty quintile bins
-tail capture
-static/dynamic confidence comparison
+Translation = Diagnostic-Extension-Required
+Rotation    = Diagnostic-Extension-Required
 ```
 
-因此 translation confidence hypothesis 与 rotation confidence hypothesis 当前都只能标记：
+Translation 的 direct acceleration-error pooled Pearson/Spearman=`0.449/-0.047`、dynamic-only=`0.459/-0.033`；四 scenario Spearman 均接近 0。Q1→Q5 uncertainty median 明显上升，但 direct error median 不升反降，direct P90/P95 Q5 lift=`0.941/1.081`，多数 horizontal future tail 不优于随机 20%。Rotation 的 direct angular-acceleration pooled Pearson/Spearman=`0.252/-0.051`、dynamic-only=`0.424/0.078`；Q5 对 angular-acceleration P90/P95 tail lift=`1.752/2.392`，future angular-velocity=`1.624/2.135`，但 overall rank/Q1→Q5 不单调且 yaw P90/P95 lift=`0.582/0.622`。因此两类 covariance 都不能冻结成统一 landing confidence；rotation 目前更像部分 angular-motion tail alarm，而不是全姿态 confidence。
+
+## 10. Frozen confidence validation 预注册协议
+
+本轮只允许在 frozen `_07` 的 strict replay production event sequence 上增加只读 covariance query。query 读取 `DeckMotionEstimator::estimate()`，不调用 `update()`、不修改 `Px4RosTimeMapper`、不推进 estimator history；同一 estimator state 在 query 前后的 `PREDICT` 必须逐字段保持 strict-equivalent。
+
+Primary uncertainty 在读取结果前固定为：
 
 ```text
-NOT TESTED — formal 4×3 frozen, confidence validation not yet executed
+P_a = translation_covariance[6:9, 6:9]
+translation_uncertainty = sqrt(trace(P_a))        [m/s^2]
+
+P_alpha = rotation_covariance[6:9, 6:9]
+rotation_uncertainty = sqrt(trace(P_alpha))       [rad/s^2]
 ```
 
-不能归类为 Confidence-Supported，也不能归类为 Confidence-Rejected。
+`sqrt(trace(P))` 表示三轴总体标准差尺度，对正交坐标旋转不依赖某一单轴，避免事后挑选 x/y/z。每个 3×3 block 必须 finite、在数值容差内 symmetric、diagonal 非负且 trace finite/nonnegative；明显非法 covariance 不 clamp，而是记录 episode/index/time 并按 fail-closed diagnostic issue 排除。Ground Truth 只用于 offline scoring，不进入 estimator input、covariance generation、controller 或 confidence candidate。
 
-## 10. 下一最小实验
+评分时间语义固定为 production publish time 起 `0.5 s` future。Translation 评分：`||a_est-a_gt||`、future horizontal/vertical position error、future linear-velocity vector/horizontal/vertical error。Rotation 评分：`||alpha_est-alpha_gt||`、future normal error、future yaw error、future angular-velocity vector error。GT interpolation、derivative、quaternion/normal/yaw 与 trajectory origin pairing 必须复用现有 evaluator / causal diagnosis 的正式实现。
 
-当前唯一下一任务是：
+统计协议固定为 pooled 12 episodes、dynamic-only pooled、per-scenario、per-episode 四层 Pearson + Spearman（ties 使用 average rank）。uncertainty 方差近零时 correlation 输出 `null/NOT_DEFINED`，禁止加 jitter。按 primary uncertainty 稳定排序后 equal-count 切成 Q1～Q5，并保存实际 threshold；Q5 固定为 top 20% uncertainty。error tail 固定为 P90/P95，capture 与 lift 定义为：
 
-> **Estimator covariance / confidence validation on frozen Marine 4×3 dataset**
+```text
+capture = count(error-tail AND uncertainty-Q5) / count(error-tail)
+lift = capture / 0.20
+```
 
-只从 frozen `_07` strict replay 提取 production estimator covariance。Translation 单独分析 acceleration covariance/uncertainty、acceleration GT error、future position/velocity error，并做 Pearson/Spearman、uncertainty quintiles 与 top-tail capture；Rotation 单独分析 angular-acceleration covariance/uncertainty、angular-acceleration GT error、future normal/yaw/angular-velocity error，并做同样统计。translation 与 rotation 不默认共用 confidence law。
+只允许因 future GT 越界、GT interpolation 不可用、covariance invalid、strict pairing 不存在而排除样本；禁止 warm-up cherry picking、tail trimming、outlier 删除、scenario/seed 替换。
 
-依据固定数据只允许得出 `Confidence-Supported`、`Confidence-Rejected`，或“需要更小的 estimator confidence diagnostic extension”三类结论；随后才冻结 trusted horizon、invalid/stale/low-confidence semantics，以及 production 必用/diagnostic-only future quantities。只有该验证完成后，下一任务才允许是 Predictive Landing Window。本轮不提前执行这些分析，也不进入 prediction-informed reference、动态 touchdown、NMPC 或 RL。
+最终 Translation 与 Rotation 独立分类为 `Confidence-Supported`、`Confidence-Rejected` 或 `Diagnostic-Extension-Required`。为避免看完结果后再改变“实质排序”含义，本轮在运行 frozen 数据前固定 `frozen_marine_4x3_v1` 解释门：Supported 要求 direct Spearman pooled `>=0.20`、dynamic-only `>=0.15`、至少 2/3 dynamic scenario `>=0.10`，Q5 direct median 相比 Q1 至少上升 10%（Q1 近零时要求严格上升），direct P90/P95 tail lift 均 `>=1.20`，且至少一半 future targets 同时满足 pooled Spearman `>=0.15`、dynamic-only `>=0.10`、P90 tail lift `>=1.10`。Rejected 要求 direct pooled/dynamic `|Spearman|<0.10`、没有 dynamic scenario 达到 `0.10`、Q1→Q5 不满足 10% 上升、direct P90/P95 lift 均 `<=1.10`，且所有 future targets 同时缺少 `|Spearman|>=0.10` 与 P90 lift `>1.10`。其余混合证据一律归为 Diagnostic-Extension-Required，不为得到 positive result 调门。该门只用于把预注册定性条件落实为 deterministic evidence review，不是 controller threshold。
+
+本数据只严格评分 `0.5 s`，因此除非额外 fixed-data horizon analysis 足以闭合 horizon law，否则 translation/rotation trusted horizon 均保持 `NOT FROZEN`。
+
+### 10.1 实现与验证落点
+
+最小实现为：
+
+```text
+deck_motion_estimator_replay: 增加只读 COVARIANCE <trajectory_index>
+scripts/analyze_estimator_confidence.py: 复用 replay/evaluator/causal diagnosis 做固定协议统计
+confidence_validation.json + confidence_samples.csv + confidence_evidence.sha256
+```
+
+验证覆盖 covariance query 不改变 prediction、trace uncertainty、invalid covariance、Pearson、ties-aware Spearman、quintile、P90/P95 tail capture、time/pairing 与 GT future boundary。正式结果完整摘要与 evidence SHA256 见 [`../results/ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md`](../results/ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md)。
+
+### 10.2 当前唯一下一诊断
+
+由于两类结果都属于 mixed evidence，本轮不进入 Predictive Landing Window。下一最小 extension 仍只使用 frozen `_07`：Translation replay-only 暴露 quadratic-fit valid/source 并按 production covariance source 与既有 observation age 分层，判断高 Pearson/弱 Spearman 是否来自 fit-source switching 或 rare tail；Rotation 保持 trace primary 不变，仅用已有 per-axis covariance std 作为 secondary diagnosis，分离 angular-velocity/normal 与 yaw channel，确认 Q5 是否只能解释 angular-motion tail。不得在此 extension 前调 estimator、改 confidence scalar、改 seed/noise 或接入 controller。
 
 ## 11. 安全边界
 
@@ -513,4 +544,4 @@ shadow hard gates 未修改
 controller / descent / contact / NMPC 未修改
 ```
 
-Replay-observable Marine 正式 4×3 已生成并冻结；12 轮 descent/contact/penetration/`NAV_LAND`/Disarm/terminal stabilization 均为 0，Safety/Planar Board gate 均 PASS。Ground Truth 没有进入 estimator、replay candidate 或 controller。formal manifest、episode-level replay summary 与 SHA256 evidence 已固定；本轮没有执行 covariance/error scoring、confidence quintile、tail capture、confidence-law tuning 或 Predictive Landing Window。
+Replay-observable Marine 正式 4×3 已生成并冻结；12 轮 descent/contact/penetration/`NAV_LAND`/Disarm/terminal stabilization 均为 0，Safety/Planar Board gate 均 PASS。Ground Truth 没有进入 estimator、replay candidate 或 controller。formal manifest、episode-level replay summary 与 SHA256 evidence 保持固定；本轮只增加 offline read-only covariance query、confidence/error scoring、quintile 与 tail capture，没有修改 production estimator math、threshold/noise、controller、landing window 或 dynamic touchdown。由于 Translation / Rotation 均为 `Diagnostic-Extension-Required`，shared confidence law、translation/rotation trusted horizon、stale/low-confidence semantics 都保持 `NOT FROZEN`，Predictive Landing Window 尚未授权。
