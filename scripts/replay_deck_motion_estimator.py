@@ -197,7 +197,7 @@ def match_trajectory_order_provenance(
     provenance: Sequence[TrajectoryOriginOrderRecord],
     require_provenance: bool = False,
 ) -> dict[int, TrajectoryOriginOrderRecord]:
-    """用 publish/sample 双时间锚点唯一匹配 provenance，禁止按数组下标猜测。"""
+    """匹配 trajectory provenance；重复双时间锚点时用 bag 写入时间消歧。"""
 
     if require_provenance and not provenance:
         raise RuntimeError("missing trajectory origin ordering provenance")
@@ -207,9 +207,18 @@ def match_trajectory_order_provenance(
         candidates = [
             trajectory
             for trajectory in trajectories
-            if abs(trajectory.publish_time_s - record.publish_time_s) <= SAMPLE_TIME_MAX_ERROR_S
+            if trajectory.index not in matched
+            and abs(trajectory.publish_time_s - record.publish_time_s) <= SAMPLE_TIME_MAX_ERROR_S
             and abs(trajectory.sample_time_s - record.sample_time_s) <= SAMPLE_TIME_MAX_ERROR_S
         ]
+        if len(candidates) > 1:
+            candidates.sort(key=lambda trajectory: abs(trajectory.bag_time_s - record.bag_time_s))
+            nearest_error = abs(candidates[0].bag_time_s - record.bag_time_s)
+            next_error = abs(candidates[1].bag_time_s - record.bag_time_s)
+            if math.isclose(nearest_error, next_error, rel_tol=0.0, abs_tol=1.0e-9):
+                candidates = []
+            else:
+                candidates = candidates[:1]
         if len(candidates) != 1:
             raise RuntimeError(
                 "cannot uniquely match trajectory provenance: "

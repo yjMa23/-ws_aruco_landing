@@ -457,10 +457,32 @@ class DeckMotionShadowTests(unittest.TestCase):
             require_provenance=True,
         )
         self.assertEqual(matched[0].sequence, 10)
+
+        repeated_anchor = [
+            TrajectoryOrigin(0, 10.000, 1.0, 0.9, zero, identity, zero, zero, zero, zero),
+            TrajectoryOrigin(1, 10.050, 1.0, 0.9, zero, identity, zero, zero, zero, zero),
+        ]
+        repeated_matched = match_trajectory_order_provenance(
+            repeated_anchor,
+            [
+                TrajectoryOriginOrderRecord(10.001, 10, 1.0, 0.9),
+                TrajectoryOriginOrderRecord(10.051, 11, 1.0, 0.9),
+            ],
+            require_provenance=True,
+        )
+        self.assertEqual(repeated_matched[0].sequence, 10)
+        self.assertEqual(repeated_matched[1].sequence, 11)
+
         with self.assertRaisesRegex(RuntimeError, "cannot uniquely match trajectory provenance"):
             match_trajectory_order_provenance(
                 trajectories,
                 [TrajectoryOriginOrderRecord(10.01, 10, 1.1, 0.9)],
+                require_provenance=True,
+            )
+        with self.assertRaisesRegex(RuntimeError, "cannot uniquely match trajectory provenance"):
+            match_trajectory_order_provenance(
+                repeated_anchor,
+                [TrajectoryOriginOrderRecord(10.025, 10, 1.0, 0.9)],
                 require_provenance=True,
             )
 
