@@ -729,10 +729,13 @@ if [[ -n "$stale_processes" ]]; then
 fi
 
 declare -a child_pids=()
+recorder_pid=""
 
 groups_alive() {
+  local excluded_pid="${1:-}"
   local pid
   for pid in "${child_pids[@]}"; do
+    [[ -n "$excluded_pid" && "$pid" == "$excluded_pid" ]] && continue
     if kill -0 -- "-$pid" 2>/dev/null; then
       return 0
     fi
@@ -742,10 +745,19 @@ groups_alive() {
 
 signal_groups() {
   local signal="$1"
+  local excluded_pid="${2:-}"
   local pid
   for pid in "${child_pids[@]}"; do
+    [[ -n "$excluded_pid" && "$pid" == "$excluded_pid" ]] && continue
     kill -"$signal" -- "-$pid" 2>/dev/null || true
   done
+}
+
+signal_process_group() {
+  local pid="$1"
+  local signal="$2"
+  [[ -n "$pid" ]] || return 0
+  kill -"$signal" -- "-$pid" 2>/dev/null || true
 }
 
 cleanup() {
@@ -754,19 +766,54 @@ cleanup() {
   if ((${#child_pids[@]})); then
     echo
     echo "Stopping SITL processes..."
-    signal_groups INT
-    for _ in {1..25}; do
-      groups_alive || break
-      sleep 0.2
-    done
-    if groups_alive; then
-      signal_groups TERM
-      for _ in {1..10}; do
+    if [[ -n "$recorder_pid" ]]; then
+      # Keep rosbag alive until detector/controller publishers have stopped so the
+      # final callback cannot be truncated into an incomplete diagnostic frame.
+      signal_groups INT "$recorder_pid"
+      for _ in {1..25}; do
+        groups_alive "$recorder_pid" || break
+        sleep 0.2
+      done
+      if groups_alive "$recorder_pid"; then
+        signal_groups TERM "$recorder_pid"
+        for _ in {1..10}; do
+          groups_alive "$recorder_pid" || break
+          sleep 0.2
+        done
+      fi
+      if groups_alive "$recorder_pid"; then
+        signal_groups KILL "$recorder_pid"
+        for _ in {1..5}; do
+          groups_alive "$recorder_pid" || break
+          sleep 0.1
+        done
+      fi
+      signal_process_group "$recorder_pid" INT
+      for _ in {1..25}; do
+        kill -0 -- "-$recorder_pid" 2>/dev/null || break
+        sleep 0.2
+      done
+      if kill -0 -- "-$recorder_pid" 2>/dev/null; then
+        signal_process_group "$recorder_pid" TERM
+        sleep 0.5
+      fi
+      kill -0 -- "-$recorder_pid" 2>/dev/null &&
+        signal_process_group "$recorder_pid" KILL
+    else
+      signal_groups INT
+      for _ in {1..25}; do
         groups_alive || break
         sleep 0.2
       done
+      if groups_alive; then
+        signal_groups TERM
+        for _ in {1..10}; do
+          groups_alive || break
+          sleep 0.2
+        done
+      fi
+      groups_alive && signal_groups KILL
     fi
-    groups_alive && signal_groups KILL
     wait "${child_pids[@]}" 2>/dev/null || true
   fi
   exit "$status"
@@ -1032,6 +1079,7 @@ if [[ "$record" == "true" ]]; then
     )
   fi
   start_process "rosbag ($bag_path)" ros2 bag record -o "$bag_path" "${bag_topics[@]}"
+  recorder_pid="${child_pids[${#child_pids[@]}-1]}"
 fi
 
 start_process "landing controller" ros2 launch \

@@ -661,6 +661,20 @@ class DeckMotionShadowTests(unittest.TestCase):
         self.assertIn("/landing/deck_motion_shadow/replay_provenance/odometry_timing", bag_source)
         self.assertIn("/landing/deck_motion_shadow/replay_provenance/update_input", bag_source)
 
+    def test_recording_shutdown_keeps_rosbag_alive_until_publishers_stop(self) -> None:
+        source = (WORKSPACE_DIR / "scripts" / "start_sitl.sh").read_text(encoding="utf-8")
+        self.assertIn('recorder_pid=""', source)
+        self.assertIn(
+            'recorder_pid="${child_pids[${#child_pids[@]}-1]}"', source
+        )
+        cleanup_start = source.index("cleanup() {")
+        cleanup_end = source.index("trap cleanup EXIT", cleanup_start)
+        cleanup = source[cleanup_start:cleanup_end]
+        publisher_stop = cleanup.index('signal_groups INT "$recorder_pid"')
+        recorder_stop = cleanup.index('signal_process_group "$recorder_pid" INT')
+        self.assertLess(publisher_stop, recorder_stop)
+        self.assertIn('groups_alive "$recorder_pid"', cleanup[publisher_stop:recorder_stop])
+
     def test_shadow_uses_uav_centered_ned_without_absolute_position(self) -> None:
         source = (WORKSPACE_DIR / "src" / "aruco_precision_landing_cpp" / "src" / "px4_aruco_landing_node.cpp").read_text(encoding="utf-8")
         callback_start = source.index("void Px4ArucoLandingNode::aruco_pose_callback")
