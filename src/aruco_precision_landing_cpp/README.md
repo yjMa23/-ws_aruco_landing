@@ -61,7 +61,7 @@ Board 门 `12/12`、全性能硬门 `0/12`；static current-normal 已通过冻�
 ROS receipt-time provenance 未通过冻结 equivalence gate。当前已新增共享 `Px4RosTimeMapper` 与
 shadow-only replay provenance topic，并完成 replay-observable Marine 正式 4×3 freeze：
 12/12 Safety/Planar Board/timing/event-ordering/strict-equivalence PASS，`7464/7464` origins 配对，
-六项 estimator field 的 matrix worst P95 均为 0。随后 replay executable 仅增加 read-only covariance query，在 frozen `_07` 上完成 `7384` 个 0.5 s future origin 的 confidence validation。Translation 与 Rotation 均为 `Diagnostic-Extension-Required`：translation trace covariance 没有稳定 rank/Q1→Q5/horizontal-tail sorting；rotation 能抓 angular-acceleration / angular-velocity tail，但不能代表 yaw confidence。两个 trusted horizon 与 shared confidence law 都保持 `NOT FROZEN`。下一步仍只做 frozen-data regime/channel diagnostic，不授权 Predictive Landing Window、NMPC 或动态姿态下降。
+六项 estimator field 的 matrix worst P95 均为 0。随后 replay executable 仅增加 read-only covariance query 与 `REGIME` source query，在 frozen `_07` 上完成 `7384` 个 0.5 s future origin 的 confidence validation/regime extension。Translation 最终为 `DIAGNOSTIC_ONLY`：`7347/7384` 样本已是 `QUADRATIC_FIT`，fit 内 Spearman 仍为 `-0.045`，observation-age Spearman 仅 `-0.0047`，per-axis secondary 也没有 scenario-stable confidence。Rotation 最终为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`：angular-acceleration / future angular-velocity Q5 P90/P95 tail 均在三个 dynamic scenario 稳定增强，但 normal/yaw 不支持 full-rotation confidence。两个 trusted horizon 仍 `NOT_FROZEN`，shared confidence law=`NOT_SUPPORTED`。confidence 阶段已闭合，下一授权任务为 Predictive Landing Window；NMPC 与动态姿态下降仍未授权。
 
 ## 主要状态
 

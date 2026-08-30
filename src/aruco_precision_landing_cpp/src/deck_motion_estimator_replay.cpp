@@ -135,6 +135,25 @@ void emit_covariance(std::size_t index, const ReplayState & state)
   std::cout << '\n';
 }
 
+/**
+ * @brief 只读输出 translation covariance 来源，供 frozen replay regime 诊断。
+ *
+ * query 只读取 estimator 当前状态，不调用 update/predict，也不触碰 time mapper。
+ */
+void emit_regime(std::size_t index, const ReplayState & state)
+{
+  const auto estimate = state.estimator->estimate();
+  if (!estimate.has_value()) {
+    std::cout << "G\t" << index << "\t0\n";
+    return;
+  }
+  const bool fit_valid = state.estimator->translation_fit_valid();
+  std::cout << std::setprecision(17)
+            << "G\t" << index << "\t1\t" << estimate->sample_time_s
+            << '\t' << (fit_valid ? 1 : 0)
+            << '\t' << (fit_valid ? "QUADRATIC_FIT" : "KALMAN") << '\n';
+}
+
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
 
@@ -343,6 +362,16 @@ int main()
         return 2;
       }
       emit_covariance(index, state);
+      continue;
+    }
+
+    if (event == "REGIME") {
+      std::size_t index = 0U;
+      if (!(stream >> index)) {
+        std::cerr << "invalid REGIME line\n";
+        return 2;
+      }
+      emit_regime(index, state);
       continue;
     }
 

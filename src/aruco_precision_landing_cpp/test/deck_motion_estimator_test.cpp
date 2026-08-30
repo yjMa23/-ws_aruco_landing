@@ -145,6 +145,7 @@ TEST(DeckMotionEstimatorTest, EstimateCovarianceQueryDoesNotMutatePrediction)
   ASSERT_TRUE(before.has_value());
   const auto covariance_query = estimator.estimate();
   ASSERT_TRUE(covariance_query.has_value());
+  EXPECT_TRUE(estimator.translation_fit_valid());
   EXPECT_TRUE((covariance_query->translation_covariance.block<3, 3>(6, 6).allFinite()));
   EXPECT_TRUE((covariance_query->rotation_covariance.block<3, 3>(6, 6).allFinite()));
   const auto after = estimator.predict(1.50);

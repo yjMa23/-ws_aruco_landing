@@ -403,6 +403,11 @@ std::optional<DeckMotionEstimate> DeckMotionEstimator::estimate() const
          std::optional<DeckMotionEstimate>(current_estimate) : std::nullopt;
 }
 
+bool DeckMotionEstimator::translation_fit_valid() const
+{
+  return translation_fit_valid_;
+}
+
 std::optional<DeckMotionPrediction> DeckMotionEstimator::predict(double now_s) const
 {
   const auto current = estimate();

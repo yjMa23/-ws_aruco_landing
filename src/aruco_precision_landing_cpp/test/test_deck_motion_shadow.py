@@ -68,6 +68,16 @@ from analyze_estimator_confidence import (  # noqa: E402
     trace_uncertainty,
     validate_covariance_block,
 )
+from analyze_estimator_confidence_regimes import (  # noqa: E402
+    age_quintile_groups,
+    group_statistics,
+    inject_regime_queries,
+    parse_regime_output,
+    per_axis_statistics,
+    serialize_result,
+    source_x_age_statistics,
+    tail_channel_supported,
+)
 from replay_deck_motion_estimator import (  # noqa: E402
     ArucoRecord,
     EstimatorInputRecord,
@@ -295,6 +305,88 @@ class DeckMotionShadowTests(unittest.TestCase):
         self.assertEqual(records[7].translation, tuple(float(value) for value in range(1, 10)))
         self.assertEqual(records[7].rotation, tuple(float(value) for value in range(10, 19)))
         self.assertFalse(records[8].valid)
+
+    def test_confidence_regime_query_protocol_and_source_classification(self) -> None:
+        replay_input = "CONFIG 1\nPREDICT 7 12.5\nPREDICT 8 12.6\n"
+        augmented = inject_regime_queries(replay_input)
+        self.assertIn("PREDICT 7 12.5\nREGIME 7\n", augmented)
+        self.assertIn("PREDICT 8 12.6\nREGIME 8\n", augmented)
+        self.assertEqual(augmented.count("PREDICT 7 12.5"), 1)
+        records = parse_regime_output(
+            "G\t7\t1\t12.4\t0\tKALMAN\n"
+            "G\t8\t1\t12.5\t1\tQUADRATIC_FIT\n"
+            "G\t9\t0\n"
+        )
+        self.assertFalse(records[7].translation_fit_valid)
+        self.assertEqual(records[7].covariance_source, "KALMAN")
+        self.assertTrue(records[8].translation_fit_valid)
+        self.assertEqual(records[8].covariance_source, "QUADRATIC_FIT")
+        self.assertFalse(records[9].valid)
+        with self.assertRaises(RuntimeError):
+            parse_regime_output("G\t10\t1\t12.6\t1\tKALMAN\n")
+
+    def test_confidence_regime_age_bins_and_source_x_age_pairing(self) -> None:
+        samples = [
+            SimpleNamespace(
+                observation_age_s=float(index),
+                translation_covariance_source="KALMAN" if index < 5 else "QUADRATIC_FIT",
+                translation_uncertainty_mps2=float(index + 1),
+                acceleration_error_mps2=float(index + 1),
+            )
+            for index in range(10)
+        ]
+        groups, thresholds = age_quintile_groups(samples)
+        self.assertEqual([len(groups[f"A{index}"]) for index in range(1, 6)], [2, 2, 2, 2, 2])
+        self.assertEqual(thresholds[0]["min_s"], 0.0)
+        self.assertEqual(thresholds[-1]["max_s"], 9.0)
+        cross = source_x_age_statistics(
+            samples, "translation_uncertainty_mps2", ("acceleration_error_mps2",)
+        )
+        self.assertEqual(cross["KALMAN"]["A1"]["sample_count"], 2)
+        self.assertEqual(cross["KALMAN"]["A3"]["sample_count"], 1)
+        self.assertEqual(cross["QUADRATIC_FIT"]["A3"]["sample_count"], 1)
+        self.assertEqual(cross["QUADRATIC_FIT"]["A5"]["sample_count"], 2)
+
+    def test_confidence_regime_per_axis_pairing_and_rotation_tail_are_separate(self) -> None:
+        samples = []
+        for scenario_index, scenario in enumerate(("static", "rollpitch", "combined", "rigid_body_motion")):
+            for index in range(50):
+                value = float(index + 1 + scenario_index)
+                samples.append(
+                    SimpleNamespace(
+                        scenario=scenario,
+                        translation_std_x_mps2=value,
+                        acceleration_error_x_mps2_abs=value,
+                        rotation_uncertainty_radps2=value,
+                        future_yaw_error_deg=value,
+                    )
+                )
+        axis = per_axis_statistics(
+            samples, (("x", "translation_std_x_mps2", "acceleration_error_x_mps2_abs"),)
+        )
+        self.assertTrue(axis["x"]["stable_secondary"])
+        pooled = group_statistics(samples, "rotation_uncertainty_radps2", ("future_yaw_error_deg",))
+        per_scenario = {
+            scenario: group_statistics(
+                [sample for sample in samples if sample.scenario == scenario],
+                "rotation_uncertainty_radps2",
+                ("future_yaw_error_deg",),
+            )
+            for scenario in ("static", "rollpitch", "combined", "rigid_body_motion")
+        }
+        tail = tail_channel_supported(pooled, per_scenario, "future_yaw_error_deg")
+        self.assertTrue(tail["supported"])
+        self.assertEqual(tail["dynamic_scenarios_meeting_tail_gate"], 3)
+
+    def test_confidence_regime_empty_group_and_json_are_deterministic(self) -> None:
+        empty = group_statistics([], "uncertainty", ("error",))
+        self.assertEqual(empty["sample_count"], 0)
+        self.assertIsNone(empty["correlations"]["error"]["pearson"])
+        self.assertIsNone(empty["tail_capture"]["error"]["p90"]["threshold"])
+        first = serialize_result({"z": 1, "a": {"y": 2, "x": 3}})
+        second = serialize_result({"a": {"x": 3, "y": 2}, "z": 1})
+        self.assertEqual(first, second)
+        self.assertLess(first.index('"a"'), first.index('"z"'))
 
     def test_estimator_replay_accepted_schedule_keeps_only_state_stamp_changes(self) -> None:
         self.assertEqual(

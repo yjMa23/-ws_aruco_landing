@@ -6,7 +6,7 @@
 
 > `DeckMotionEstimator` 自身的 acceleration / angular-acceleration uncertainty，是否能够识别会在 `0.5 s` Future Twist 中造成大尾部误差的 acceleration estimate？
 
-但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。2026-08-15 旧固定 Bag 的首次执行因缺失 timing/event-order provenance 未通过；2026-08-30 新增 mapper checkpoint 与统一 estimator event sequence 后，Marine replay-observable 正式 4×3 已在 `results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07` 冻结，并达到 12/12 strict equivalence PASS。随后 covariance correlation、quintile 与 tail capture 已按预注册协议完成；Translation / Rotation 均为 `Diagnostic-Extension-Required`，trusted horizon 与 confidence law 尚未冻结。
+但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。2026-08-15 旧固定 Bag 的首次执行因缺失 timing/event-order provenance 未通过；2026-08-30 新增 mapper checkpoint 与统一 estimator event sequence 后，Marine replay-observable 正式 4×3 已在 `results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07` 冻结，并达到 12/12 strict equivalence PASS。随后 covariance correlation/quintile/tail capture 与唯一允许的 source/age/channel extension 都已在同一 frozen 数据上完成。最终 Translation=`DIAGNOSTIC_ONLY`，Rotation=`ANGULAR_MOTION_TAIL_ALARM_ONLY`，shared confidence law=`NOT_SUPPORTED`；两个 trusted horizon 仍保持 `NOT_FROZEN`。
 
 ## 2. 固定数据与因果边界
 
@@ -43,7 +43,7 @@ static / rollpitch / combined / rigid_body_motion
 
 本阶段没有读取 scenario phase、MotionProfile 未来状态或 future Ground Truth 来生成 replay 输入；没有换 seed、删除失败 episode 或修改旧正式 `evaluation.json`。Replay-observable Marine 正式 4×3 使用 `static / rollpitch / combined / rigid_body_motion × seed 1/2/3`，environment=`marine`，generation commit=`a0399b965addcdab7d1e709c20f5cca95ac8a2a9`，generation dirty state=false。
 
-Ground Truth correlation 已仅作为 offline scoring 执行，未进入 estimator/replay input/controller。当前唯一下一任务是 frozen `_07` 上的最小 confidence regime/channel diagnostic extension；不重新运行 SITL，不进入 Predictive Landing Window。
+Ground Truth correlation 已仅作为 offline scoring 执行，未进入 estimator/replay input/controller。confidence regime/channel semantics 已在 frozen `_07` 上闭合，不再继续 estimator confidence 调参或 diagnostic extension；下一授权任务为 Predictive Landing Window，但本阶段尚未实现。
 
 ## 3. Replay architecture
 
@@ -528,7 +528,15 @@ confidence_validation.json + confidence_samples.csv + confidence_evidence.sha256
 
 ### 10.2 当前唯一下一诊断
 
-由于两类结果都属于 mixed evidence，本轮不进入 Predictive Landing Window。下一最小 extension 仍只使用 frozen `_07`：Translation replay-only 暴露 quadratic-fit valid/source 并按 production covariance source 与既有 observation age 分层，判断高 Pearson/弱 Spearman 是否来自 fit-source switching 或 rare tail；Rotation 保持 trace primary 不变，仅用已有 per-axis covariance std 作为 secondary diagnosis，分离 angular-velocity/normal 与 yaw channel，确认 Q5 是否只能解释 angular-motion tail。不得在此 extension 前调 estimator、改 confidence scalar、改 seed/noise 或接入 controller。
+### 10.2 Regime/channel extension 正式结论
+
+只读 `REGIME <trajectory_index>` query 暴露 `translation_fit_valid` 与 covariance source；query 前后 production `PREDICT` 继续 strict-equivalent，未调用 `update()`、未推进 estimator/time mapper。正式结果目录为 `results/deck_motion_estimator_confidence_regime_marine_4x3_20260830_07`，最终仍为 `7384` 个合法 future-scored origin，只有 `80` 个 future GT boundary exclusion，covariance invalid、strict pairing missing、regime pairing missing 与 GT interpolation failure 均为 0。
+
+Translation source 分布为 `KALMAN=37`、`QUADRATIC_FIT=7347`，Q5 的 `1476/1476` 样本全部来自 `QUADRATIC_FIT`。因此 pooled Pearson 高并不是 source switching 造成：`QUADRATIC_FIT` 内 direct acceleration Pearson/Spearman=`0.482/-0.045`，P90/P95 lift=`0.946/1.114`；observation-age 与 uncertainty Pearson/Spearman=`-0.0135/-0.00475`，A1～A5 uncertainty median 均约 `13.240 m/s²`，也不支持 staleness proxy。x/y/z secondary axis 均未形成 scenario-stable confidence；z 轴虽有 pooled P90/P95 lift=`1.326/1.568`，但 Spearman 仅 `0.047`。因此 Translation 最终语义冻结为 `DIAGNOSTIC_ONLY`，不再继续最小 extension。
+
+Rotation 继续使用 `sqrt(trace(P_alpha))`。direct angular-acceleration Q5 P90/P95 lift=`1.752/2.392`，future angular-velocity vector=`1.624/2.135`；两个 channel 在三个 dynamic scenario 均通过固定 tail gate，episode 级分别有 `10/12`、`9/12` 同时达到 P90/P95 lift `>=1.1`。normal pooled P90/P95 lift=`1.171/1.378`，只在 2/3 dynamic scenario 通过；yaw pooled P90/P95 lift=`0.582/0.622`，只在 1/3 dynamic scenario 通过，且 pooled Spearman=`-0.111`。三个 rotation per-axis secondary 均未形成稳定 confidence。故 Rotation 冻结为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`：可用于 angular-motion large-error tail alarm 的后续资格分析，但不能称为 calibrated normal/yaw/full-rotation confidence。
+
+最终 shared confidence law=`NOT_SUPPORTED`；translation/rotation trusted horizon 均继续 `NOT_FROZEN`。当前只有 future angular-velocity vector tail alarm 有资格进入后续 horizon analysis；Translation covariance、normal/yaw confidence 与所有 per-axis scalar 均保持 diagnostic-only。confidence 阶段到此关闭，下一授权任务为 Predictive Landing Window。
 
 ## 11. 安全边界
 
@@ -544,4 +552,4 @@ shadow hard gates 未修改
 controller / descent / contact / NMPC 未修改
 ```
 
-Replay-observable Marine 正式 4×3 已生成并冻结；12 轮 descent/contact/penetration/`NAV_LAND`/Disarm/terminal stabilization 均为 0，Safety/Planar Board gate 均 PASS。Ground Truth 没有进入 estimator、replay candidate 或 controller。formal manifest、episode-level replay summary 与 SHA256 evidence 保持固定；本轮只增加 offline read-only covariance query、confidence/error scoring、quintile 与 tail capture，没有修改 production estimator math、threshold/noise、controller、landing window 或 dynamic touchdown。由于 Translation / Rotation 均为 `Diagnostic-Extension-Required`，shared confidence law、translation/rotation trusted horizon、stale/low-confidence semantics 都保持 `NOT FROZEN`，Predictive Landing Window 尚未授权。
+Replay-observable Marine 正式 4×3 已生成并冻结；12 轮 descent/contact/penetration/`NAV_LAND`/Disarm/terminal stabilization 均为 0，Safety/Planar Board gate 均 PASS。Ground Truth 没有进入 estimator、replay candidate 或 controller。formal manifest、episode-level replay summary 与 SHA256 evidence 保持固定；confidence 两轮只增加 offline read-only covariance/regime query 与统计，没有修改 production estimator math、threshold/noise、controller、landing window 或 dynamic touchdown。最终 Translation=`DIAGNOSTIC_ONLY`、Rotation=`ANGULAR_MOTION_TAIL_ALARM_ONLY`、shared confidence law=`NOT_SUPPORTED`，translation/rotation trusted horizon 都保持 `NOT_FROZEN`。confidence semantics 已闭合，Predictive Landing Window 现在成为下一授权任务，但本阶段未执行。

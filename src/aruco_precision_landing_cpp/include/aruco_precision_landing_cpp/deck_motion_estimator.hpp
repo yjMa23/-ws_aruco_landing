@@ -146,6 +146,14 @@ public:
   std::optional<DeckMotionEstimate> estimate() const;
 
   /**
+   * @brief 返回当前 translation quadratic fit 是否有效，仅供只读诊断。
+   *
+   * @return true 表示 `make_estimate()` 当前使用 fitted kinematic velocity / acceleration
+   *         及其 covariance；false 表示保留 Kalman translation covariance。
+   */
+  bool translation_fit_valid() const;
+
+  /**
    * @brief 从最后观测外推到当前时刻并生成受限预测轨迹。
    *
    * @param now_s 与图像采样时间相同 ROS 时间域的当前时间。

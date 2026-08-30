@@ -397,67 +397,63 @@ wave spectrum / configured motion spectrum
 
 ---
 
-## 5. 当前阶段：Estimator confidence regime/channel diagnostic extension on frozen Marine 4×3
+## 5. 当前阶段：Predictive Landing Window
 
-上一轮 covariance / confidence validation 已在 frozen `_07` 完成，正式 evidence 为 `results/deck_motion_estimator_confidence_marine_4x3_20260830_07_02`：`7384` 个可评分 0.5 s origins，只有 `80` 个 future GT boundary exclusion；covariance invalid、strict pairing failure 均为 0。Translation 与 Rotation 都得到 `Diagnostic-Extension-Required`，因此已完成的 correlation/quintile/tail-capture 不再作为待办，也不允许直接进入 Predictive Landing Window。
-
-固定结论：
+Estimator confidence 阶段已经闭合，当前后续实现必须遵守以下冻结语义：
 
 ```text
-Translation = Diagnostic-Extension-Required
-Rotation = Diagnostic-Extension-Required
-shared confidence law = NOT FROZEN
-translation trusted horizon = NOT FROZEN
-rotation trusted horizon = NOT FROZEN
-stale semantics = NOT FROZEN
-low-confidence semantics = NOT FROZEN
+Translation covariance = DIAGNOSTIC_ONLY
+Rotation covariance = ANGULAR_MOTION_TAIL_ALARM_ONLY
+shared confidence law = NOT_SUPPORTED
+translation trusted horizon = NOT_FROZEN
+rotation trusted horizon = NOT_FROZEN
 ```
 
-### 5.1 Translation：只诊断 covariance source / regime
+因此 Predictive Landing Window 不得把 translation covariance 当作 calibrated confidence，也不得把 rotation tail alarm 外推为 normal/yaw/full-rotation confidence。当前只允许把已经通过 frozen replay 的 future pose/twist quantity 作为候选输入，并把 angular-velocity covariance tail signal 作为独立的 safety diagnostic；trusted horizon 必须在本阶段按 quantity 单独建立证据，不得沿用单一 `0.5 s` 结果直接写入 production。
 
-production `make_estimate()` 在 quadratic fit valid 时会把 `fitted_kinematic_covariance_` 写入 translation velocity/acceleration block，而未进入 fit 时保留 Kalman covariance。当前 pooled Pearson 较高但 Spearman、scenario 内排序、Q1→Q5 与 horizontal tail capture 都弱，首先要判断这是否由 covariance source switching 或 observation-age regime 混合造成。
+### 5.1 编码前理论与构建说明
 
-只允许最小 replay-only extension：
+严格按项目规则，先完成 Predictive Landing Window 的理论文档和构建说明，再开始代码。至少明确：
 
-1. 只读暴露每个 origin 的 `translation_fit_valid` / covariance source，不修改 `DeckMotionEstimator` 更新、拟合或 covariance math。
-2. 复用已有 observation age；按预先固定的 source 与 age 分层重复当前 primary `sqrt(trace(P_a))` 统计。
-3. 保持 trace primary 完全不变；现有 `sqrt(Pxx/Pyy/Pzz)` 仅作为 secondary diagnostic，与对应轴 acceleration error 对照，不能事后替代 primary scalar。
-4. 明确 Q5 高 uncertainty 是 source switching、staleness proxy、rare-error tail，还是本身没有稳定 confidence 含义。
+1. landing-window 状态、future quantity、坐标系、时间基准与单位；
+2. current-state reactive window 与 predictive window 的严格 A/B 定义；
+3. normal/tilt、relative horizontal state、relative vertical state、future angular motion 的硬门与迟滞；
+4. quantity-specific trusted horizon 的定义、失效条件和 fail-closed 行为；
+5. Translation covariance 不进入 production confidence law；Rotation covariance 只允许触发 angular-motion tail alarm；
+6. Ground Truth 只用于 offline evaluation，不进入 controller；
+7. 动态 `rollpitch/combined/rigid_body_motion` 仍禁止下降和真实接触。
 
-### 5.2 Rotation：只诊断 channel-specific tail alarm
+### 5.2 最小实现顺序
 
-当前 rotation Q5 能明显捕获 angular-acceleration / angular-velocity 大误差尾部，但 pooled/dynamic rank 很弱，normal 只有弱证据，yaw tail lift 明显 `<1`。下一步只回答“同一 trace covariance 是否只对部分 angular-motion channel 有 tail-alarm 意义”。
-
-1. 继续以 `sqrt(trace(P_alpha))` 为 primary，不改定义。
-2. 用已记录 per-axis std 与对应 angular-acceleration axis error 做 secondary diagnosis。
-3. 固定区分 angular-velocity vector、normal、yaw 三个 downstream channel，验证 Q5 tail signal 是否能跨 scenario/episode 保持。
-4. 不把 angular-velocity 的 positive tail result 外推成 yaw confidence，也不强制 rotation 与 translation 共用 law。
+1. 先实现不依赖 ROS 的 landing-window 判定核心与单元测试。
+2. 只接入已经存在的 production estimator prediction，不新增 GT 数据流。
+3. 实现 reactive / predictive 两套可切换 shadow decision，并记录每次 window open/close 的原因、future quantity 与 horizon。
+4. 先在安全高度 shadow 验证；没有正式 A/B 证据前，不允许连接下降、触地或 terminal stabilization。
+5. 若某 future quantity 无法建立稳定 horizon，fail closed 并从 production window 输入中移除，而不是继续调 estimator confidence。
 
 ### 5.3 完成门
 
-只有 fixed-data extension 能给出 deterministic、scenario 内可复现的明确语义，才允许冻结某个 channel/regime 的 confidence 用法。若仍是混合证据，应把相应 covariance 标为 diagnostic-only，而不是继续调 seed/noise/estimator 追求 positive result。
-
-本阶段继续禁止：
+只有 Predictive Landing Window 在 frozen/offline 与新的安全高度 shadow A/B 中同时证明：
 
 ```text
-rerun Marine 4×3 SITL
-estimator parameter/noise tuning
-confidence primary scalar post-hoc replacement
-Predictive Landing Window
-prediction-informed reference/feedforward
-dynamic touchdown
-NMPC
-RL
+prediction input provenance PASS
+no Ground Truth leakage
+window decision deterministic
+false-open / missed-window / timing metrics 可复现
+quantity-specific horizon 有证据支持
+Safety Gate 继续 PASS
 ```
+
+才允许下一阶段进入 prediction-informed reference/feedforward。当前仍禁止 dynamic touchdown、NMPC、RL、`NAV_LAND` 和自动 Disarm。
 
 ---
 
 ## 6. 正式数据冻结后的预测闭环
 
-新的 replay-observable Marine 4×3 正式数据集冻结后，不继续无限打磨 estimator。covariance/confidence correlation、quintile、tail-capture 已完成，但结果没有足够证据冻结 translation/rotation confidence law 或 trusted horizon，因此当前仍停留在第 5 节的 fixed-data regime/channel diagnostic extension。
+新的 replay-observable Marine 4×3 正式数据集冻结后，不继续无限打磨 estimator。covariance/confidence correlation、quintile、tail-capture 与 source/age/channel extension 都已完成；Translation 已明确 diagnostic-only，Rotation 只保留 angular-motion tail alarm，confidence 阶段不再继续扩展。
 
-只有该 extension 把实际需要进入 landing window 的 future quantity、confidence semantics 与 trusted-horizon 使用边界闭合后，下一开发任务才允许是：
+当前第 5 节唯一任务已经是：
 
-> **Predictive Landing Window：用已经被固定数据支持的 future pose / 必要 twist + trusted horizon，在下降前预测未来安全窗口，并与 current-state reactive window 做严格 A/B。**
+> **Predictive Landing Window：用已经通过 provenance/equivalence 的 future pose / 必要 twist，在 quantity-specific trusted horizon 内预测未来安全窗口，并与 current-state reactive window 做严格 A/B。**
 
-只有该功能证明预测信息确实改善着陆时机后，才进入 prediction-informed reference/feedforward control。
+只有该功能证明预测信息确实改善着陆时机且不引入 false-open 风险后，才进入 prediction-informed reference/feedforward control。

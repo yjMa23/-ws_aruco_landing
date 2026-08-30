@@ -106,7 +106,25 @@ results/deck_motion_estimator_confidence_marine_4x3_20260830_07_02
 | `confidence_samples.csv` | `d53b8a45ecd7150d181e0f81eec441b898cf1c7045bf34580c8dde4e81d36fc8` |
 | `confidence_evidence.sha256` | `2ef9fba2de9ee50af84a22b44ce9b88090e46b370b8a5801fa6626cb29ce5538` |
 
-Translation / Rotation 最终均为 `Diagnostic-Extension-Required`，不是 confidence hypothesis PASS。Git 可跟踪的统计摘要与下一最小诊断见 [`ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md`](ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md)；本地 CSV/JSON 继续受 `results/*` ignore，不提交 Bag 或大型结果。
+Translation / Rotation 首轮均为 `Diagnostic-Extension-Required`，不是 confidence hypothesis PASS。Git 可跟踪的首轮统计摘要见 [`ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md`](ESTIMATOR_CONFIDENCE_MARINE_4X3_20260830.md)；本地 CSV/JSON 继续受 `results/*` ignore，不提交 Bag 或大型结果。
+
+## Frozen Marine 4×3 estimator confidence regime/channel evidence
+
+同日继续只读分析同一 frozen `_07`，没有重新运行 SITL、没有修改 estimator noise/parameter，也没有写回 frozen dataset。正式 regime/channel 目录：
+
+```text
+results/deck_motion_estimator_confidence_regime_marine_4x3_20260830_07
+```
+
+`REGIME <trajectory_index>` 只读取 `translation_fit_valid()` 与当前 estimate sample time；formal replay 再次保持 `7464/7464` origins、12/12 timing provenance、12/12 event ordering、12/12 strict equivalence PASS。最终仍为 `7384` 个合法 0.5 s future-scored origins，仅 `80` 个 future GT boundary exclusion；covariance invalid / strict pairing missing / regime pairing missing / GT interpolation unavailable 均为 0。
+
+| 文件 | SHA256 |
+| --- | --- |
+| `confidence_regime_validation.json` | `62e9bbc4a6f2db63a8687752ca4977f41a960a5d5bebd6ba0290df5fad613541` |
+| `confidence_regime_samples.csv` | `d02baddf6264df722a789b0270b56d589cc98bc26caff955dfc17d6b9a8918d5` |
+| `confidence_regime_evidence.sha256` | `a15dca63e3bbed46764f4dbd30537de3eeb6c9c091d429fbb13656731b17f636` |
+
+最终 confidence semantics 已闭合：Translation=`DIAGNOSTIC_ONLY`；Rotation=`ANGULAR_MOTION_TAIL_ALARM_ONLY`；shared confidence law=`NOT_SUPPORTED`；translation/rotation trusted horizon=`NOT_FROZEN`。Git 可跟踪的正式统计摘要见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md`](ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md)，hash mirror 见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.sha256`](ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.sha256)。
 
 ## 排除的历史批次
 
