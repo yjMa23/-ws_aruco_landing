@@ -729,6 +729,7 @@ if [[ -n "$stale_processes" ]]; then
 fi
 
 declare -a child_pids=()
+controller_pid=""
 detector_pid=""
 recorder_pid=""
 
@@ -776,26 +777,39 @@ cleanup() {
   if ((${#child_pids[@]})); then
     echo
     echo "Stopping SITL processes..."
-    if [[ -n "$recorder_pid" && -n "$detector_pid" ]]; then
-      # Stop image/physics/control producers first, then let the detector finish
-      # its last callback while rosbag is still recording. This preserves each
-      # no-header Planar diagnostic frame as an all-or-nothing callback bundle.
-      signal_groups INT "$detector_pid" "$recorder_pid"
+    if [[ -n "$recorder_pid" && -n "$detector_pid" && -n "$controller_pid" ]]; then
+      # Stop the controller while Gazebo truth is still alive so its timer cannot
+      # drain shadow states beyond the recorded Ground Truth support interval.
+      signal_process_group "$controller_pid" INT
       for _ in {1..25}; do
-        groups_alive "$detector_pid" "$recorder_pid" || break
+        kill -0 -- "-$controller_pid" 2>/dev/null || break
         sleep 0.2
       done
-      if groups_alive "$detector_pid" "$recorder_pid"; then
-        signal_groups TERM "$detector_pid" "$recorder_pid"
+      if kill -0 -- "-$controller_pid" 2>/dev/null; then
+        signal_process_group "$controller_pid" TERM
+        sleep 0.5
+      fi
+      kill -0 -- "-$controller_pid" 2>/dev/null &&
+        signal_process_group "$controller_pid" KILL
+
+      # Then stop image/physics producers, let the detector finish its final
+      # callback, and only after that drain rosbag.
+      signal_groups INT "$detector_pid" "$recorder_pid" "$controller_pid"
+      for _ in {1..25}; do
+        groups_alive "$detector_pid" "$recorder_pid" "$controller_pid" || break
+        sleep 0.2
+      done
+      if groups_alive "$detector_pid" "$recorder_pid" "$controller_pid"; then
+        signal_groups TERM "$detector_pid" "$recorder_pid" "$controller_pid"
         for _ in {1..10}; do
-          groups_alive "$detector_pid" "$recorder_pid" || break
+          groups_alive "$detector_pid" "$recorder_pid" "$controller_pid" || break
           sleep 0.2
         done
       fi
-      if groups_alive "$detector_pid" "$recorder_pid"; then
-        signal_groups KILL "$detector_pid" "$recorder_pid"
+      if groups_alive "$detector_pid" "$recorder_pid" "$controller_pid"; then
+        signal_groups KILL "$detector_pid" "$recorder_pid" "$controller_pid"
         for _ in {1..5}; do
-          groups_alive "$detector_pid" "$recorder_pid" || break
+          groups_alive "$detector_pid" "$recorder_pid" "$controller_pid" || break
           sleep 0.1
         done
       fi
@@ -1143,6 +1157,7 @@ start_process "landing controller" ros2 launch \
   "terminal_contact_stabilization_shadow_only:=$terminal_contact_stabilization_shadow_only" \
   "terminal_contact_stabilization_rehearsal_enabled:=$terminal_contact_stabilization_rehearsal_enabled" \
   "terminal_contact_stabilization_scenario:=$scenario"
+controller_pid="${child_pids[${#child_pids[@]}-1]}"
 
 echo "SITL is running. Press Ctrl-C to stop all processes."
 set +e

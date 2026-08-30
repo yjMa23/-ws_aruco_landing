@@ -444,8 +444,7 @@ private:
       const auto selection = marker_selector_->update({});
       publishSelectionDiagnostics(selection);
       previous_planar_board_pose_.reset();
-      publishPoseDiagnostics("NONE", 0U, std::numeric_limits<double>::quiet_NaN());
-      publishVisible(false);
+      publishPoseDiagnostics("NONE", 0U, std::numeric_limits<double>::quiet_NaN(), false);
       return;
     }
 
@@ -488,8 +487,7 @@ private:
         "CameraInfo has invalid intrinsics; skipping pose estimation");
       previous_planar_board_pose_.reset();
       publishPoseDiagnostics(
-        "NONE", board_marker_count, std::numeric_limits<double>::quiet_NaN());
-      publishVisible(false);
+        "NONE", board_marker_count, std::numeric_limits<double>::quiet_NaN(), false);
       publishDebugImage(debug_image, *image_msg);
       return;
     }
@@ -637,8 +635,7 @@ private:
 
     if (!have_pose) {
       publishPoseDiagnostics(
-        "NONE", board_marker_count, std::numeric_limits<double>::quiet_NaN());
-      publishVisible(false);
+        "NONE", board_marker_count, std::numeric_limits<double>::quiet_NaN(), false);
       publishDebugImage(debug_image, *image_msg);
       return;
     }
@@ -647,10 +644,9 @@ private:
       debug_image, camera_matrix, dist_coeffs,
       target_rvec, target_tvec, axis_length_m);
 
-    publishPoseDiagnostics(pose_source, board_marker_count, board_rmse_px);
+    publishPoseDiagnostics(pose_source, board_marker_count, board_rmse_px, true);
     publishId(published_marker_id);
     publishPose(target_rvec, target_tvec, *image_msg);
-    publishVisible(true);
     publishDebugImage(debug_image, *image_msg);
   }
 
@@ -756,14 +752,21 @@ private:
   }
 
   /**
-   * @brief 每帧发布统一位姿来源与 planar Board 观测诊断。
+   * @brief 每帧连续发布统一位姿来源、planar Board 观测诊断与可见性。
    *
    * 无 multi-board pose 时 RMSE 发布 NaN；该函数不复用或发布历史 pose。
+   * 将四个无 header 的正式诊断话题连续发布，避免其它 pose/id 发布阻塞导致
+   * rosbag 接收时间把同一图像回调拆散。
+   * @param pose_source 本帧统一位姿来源。
+   * @param board_marker_count 本帧有效 Board Marker 数量。
+   * @param board_reprojection_rmse_px multi-board 重投影 RMSE；无解时为 NaN。
+   * @param visible 本帧是否发布了有效 ArUco 位姿。
    */
   void publishPoseDiagnostics(
     const std::string & pose_source,
     std::size_t board_marker_count,
-    double board_reprojection_rmse_px)
+    double board_reprojection_rmse_px,
+    bool visible)
   {
     std_msgs::msg::String source_msg;
     source_msg.data = pose_source;
@@ -776,6 +779,10 @@ private:
     std_msgs::msg::Float64 rmse_msg;
     rmse_msg.data = board_reprojection_rmse_px;
     board_reprojection_rmse_pub_->publish(rmse_msg);
+
+    std_msgs::msg::Bool visible_msg;
+    visible_msg.data = visible;
+    visible_pub_->publish(visible_msg);
   }
 
   /**
@@ -816,13 +823,6 @@ private:
     std_msgs::msg::Int32 id_msg;
     id_msg.data = marker_id;
     id_pub_->publish(id_msg);
-  }
-
-  void publishVisible(bool visible)
-  {
-    std_msgs::msg::Bool visible_msg;
-    visible_msg.data = visible;
-    visible_pub_->publish(visible_msg);
   }
 
   void publishDebugImage(

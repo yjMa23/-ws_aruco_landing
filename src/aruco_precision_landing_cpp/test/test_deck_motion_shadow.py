@@ -661,10 +661,14 @@ class DeckMotionShadowTests(unittest.TestCase):
         self.assertIn("/landing/deck_motion_shadow/replay_provenance/odometry_timing", bag_source)
         self.assertIn("/landing/deck_motion_shadow/replay_provenance/update_input", bag_source)
 
-    def test_recording_shutdown_drains_detector_before_rosbag(self) -> None:
+    def test_recording_shutdown_drains_controller_before_truth_and_detector_before_rosbag(self) -> None:
         source = (WORKSPACE_DIR / "scripts" / "start_sitl.sh").read_text(encoding="utf-8")
+        self.assertIn('controller_pid=""', source)
         self.assertIn('detector_pid=""', source)
         self.assertIn('recorder_pid=""', source)
+        self.assertIn(
+            'controller_pid="${child_pids[${#child_pids[@]}-1]}"', source
+        )
         self.assertIn(
             'detector_pid="${child_pids[${#child_pids[@]}-1]}"', source
         )
@@ -674,17 +678,35 @@ class DeckMotionShadowTests(unittest.TestCase):
         cleanup_start = source.index("cleanup() {")
         cleanup_end = source.index("trap cleanup EXIT", cleanup_start)
         cleanup = source[cleanup_start:cleanup_end]
+        controller_stop = cleanup.index('signal_process_group "$controller_pid" INT')
         upstream_stop = cleanup.index(
-            'signal_groups INT "$detector_pid" "$recorder_pid"'
+            'signal_groups INT "$detector_pid" "$recorder_pid" "$controller_pid"'
         )
         detector_stop = cleanup.index('signal_process_group "$detector_pid" INT')
         recorder_stop = cleanup.index('signal_process_group "$recorder_pid" INT')
+        self.assertLess(controller_stop, upstream_stop)
         self.assertLess(upstream_stop, detector_stop)
         self.assertLess(detector_stop, recorder_stop)
         self.assertIn(
-            'groups_alive "$detector_pid" "$recorder_pid"',
+            'groups_alive "$detector_pid" "$recorder_pid" "$controller_pid"',
             cleanup[upstream_stop:detector_stop],
         )
+
+    def test_planar_diagnostic_bundle_publishes_visibility_contiguously(self) -> None:
+        source = (
+            WORKSPACE_DIR / "src" / "aruco_detector" / "src" / "aruco_detector_node.cpp"
+        ).read_text(encoding="utf-8")
+        helper_start = source.index("void publishPoseDiagnostics(")
+        helper_end = source.index("void drawSelectionDiagnostics(", helper_start)
+        helper = source[helper_start:helper_end]
+        source_publish = helper.index("pose_source_pub_->publish(source_msg);")
+        count_publish = helper.index("board_marker_count_pub_->publish(count_msg);")
+        rmse_publish = helper.index("board_reprojection_rmse_pub_->publish(rmse_msg);")
+        visible_publish = helper.index("visible_pub_->publish(visible_msg);")
+        self.assertLess(source_publish, count_publish)
+        self.assertLess(count_publish, rmse_publish)
+        self.assertLess(rmse_publish, visible_publish)
+        self.assertNotIn("void publishVisible(", source)
 
     def test_shadow_uses_uav_centered_ned_without_absolute_position(self) -> None:
         source = (WORKSPACE_DIR / "src" / "aruco_precision_landing_cpp" / "src" / "px4_aruco_landing_node.cpp").read_text(encoding="utf-8")
