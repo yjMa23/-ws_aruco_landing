@@ -59,9 +59,10 @@ Board 门 `12/12`、全性能硬门 `0/12`；static current-normal 已通过冻�
 `1.0° RMSE / 1.5° P95` 门。Shadow 仍仅用于诊断。Future Twist causal diagnosis 已完成；
 旧固定 Bag 的 production-math estimator replay 可覆盖全部 origin，但因缺失 odometry callback
 ROS receipt-time provenance 未通过冻结 equivalence gate。当前已新增共享 `Px4RosTimeMapper` 与
-shadow-only replay provenance topic，并完成 Marine `static seed1 + combined seed1` 最小
-safe-altitude smoke；strict provenance replay 尚未完成，因此 covariance confidence 仍未评分，
-也不授权 NMPC 或动态姿态下降。
+shadow-only replay provenance topic，并完成 replay-observable Marine 正式 4×3 freeze：
+12/12 Safety/Planar Board/timing/event-ordering/strict-equivalence PASS，`7464/7464` origins 配对，
+六项 estimator field 的 matrix worst P95 均为 0。covariance confidence 仍未评分；下一步只在 frozen
+`_07` 上执行 estimator covariance / confidence validation，也不授权 NMPC 或动态姿态下降。
 
 ## 主要状态
 

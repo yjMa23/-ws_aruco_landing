@@ -1,0 +1,55 @@
+{
+  "dataset_directory": "results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07",
+  "environment": "marine",
+  "generation_commit": "a0399b965addcdab7d1e709c20f5cca95ac8a2a9",
+  "generation_dirty_state": false,
+  "generation_started_from_clean_tree": true,
+  "scenarios": ["static", "rollpitch", "combined", "rigid_body_motion"],
+  "seeds": [1, 2, 3],
+  "episode_count": 12,
+  "pass_counts": {
+    "safety": 12,
+    "planar_board": 12,
+    "timing_provenance": 12,
+    "event_ordering": 12,
+    "strict_equivalence": 12
+  },
+  "diagnostic_topic_counts": {
+    "static_s1": 1360,
+    "static_s2": 1365,
+    "static_s3": 1323,
+    "rollpitch_s1": 1377,
+    "rollpitch_s2": 1364,
+    "rollpitch_s3": 1344,
+    "combined_s1": 1385,
+    "combined_s2": 1409,
+    "combined_s3": 1389,
+    "rigid_body_motion_s1": 1382,
+    "rigid_body_motion_s2": 1374,
+    "rigid_body_motion_s3": 1385
+  },
+  "paired_origins_per_episode": 622,
+  "paired_origin_coverage": 1.0,
+  "bag_order_disagreement": {
+    "static_s2": 2,
+    "combined_s3": 2,
+    "all_other_episodes": 0,
+    "total": 4
+  },
+  "matrix_worst_timing_errors": {
+    "mapped_sample_time_s": 0.0,
+    "filtered_offset_s": 0.0,
+    "sample_time_s": 0.0
+  },
+  "matrix_worst_estimator_errors": {
+    "relative_position": {"p95": 0.0, "max": 1.1831170202396055e-14, "worst_max_episode": "rigid_body_motion_s1"},
+    "orientation": {"p95": 0.0, "max": 0.0},
+    "linear_velocity": {"p95": 0.0, "max": 1.647749061773549e-14, "worst_max_episode": "rigid_body_motion_s1"},
+    "linear_acceleration": {"p95": 0.0, "max": 0.0},
+    "angular_velocity": {"p95": 0.0, "max": 5.416401477237875e-16, "worst_max_episode": "rigid_body_motion_s1"},
+    "angular_acceleration": {"p95": 0.0, "max": 0.0}
+  },
+  "local_formal_manifest_sha256": "4a2fe7b53169ce93e89b7f5dcbfeb3b803d563affe1e66673896297cdf3ff880",
+  "local_formal_replay_summary_sha256": "90c560655e2af11c5775207c4935cbce2ba0f6c23a7dca400ba54815b321ce3d",
+  "future_twist_estimator_replay_sha256": "d7d1282f8f0a2474b8db4bc2936c2fb04adfaa692cf62d1977f368864eabacd5"
+}

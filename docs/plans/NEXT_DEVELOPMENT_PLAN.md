@@ -397,82 +397,71 @@ wave spectrum / configured motion spectrum
 
 ---
 
-## 5. 当前阶段：Replay-observable Marine 4×3 formal dataset freeze
+## 5. 当前阶段：Estimator covariance / confidence validation on frozen Marine 4×3 dataset
 
-replay timing/event-order provenance closure 已完成，不再作为待办重复开发。2026-08-30 Marine safe-altitude `static_s1 + combined_s1` strict replay 已证明：
-
-```text
-static_s1:
-  timing provenance 4654 / 4654 = 100%
-  paired origins 621 / 621 = 100%
-
-combined_s1:
-  timing provenance 4709 / 4709 = 100%
-  paired origins 622 / 622 = 100%
-
-mapped sample time max error = 0
-filtered offset max error = 0
-mapper pre-state mismatch = 0
-history reset mismatch = 0
-estimator event sequence gap / duplicate = 0 / 0
-all estimator origin state P95 / max = 0 / 0
-Safety Gate = PASS
-Planar Board Gate = PASS
-```
-
-两个 replay 根因已经闭合：
-
-1. recorder 开始时 `Px4RosTimeMapper` 已存在 filter history，现通过 update 前 mapper checkpoint 恢复；
-2. rosbag 跨 topic write order 不等于单线程 production callback order，现通过 `update_input + trajectory_origin` 共用的 estimator event sequence 恢复。
-
-### 5.1 当前唯一任务
-
-生成新的 **replay-observable Marine 正式 4×3 数据集**，固定：
+Replay-observable Marine 正式 4×3 已冻结：
 
 ```text
+dataset = results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07
+generation commit = a0399b965addcdab7d1e709c20f5cca95ac8a2a9
 scenarios = static, rollpitch, combined, rigid_body_motion
 seeds = 1, 2, 3
-environment = marine
-safe altitude only
+episode count = 12
+
+12/12 Safety Gate PASS
+12/12 Planar Board Gate PASS
+12/12 timing provenance PASS
+12/12 estimator event ordering PASS
+12/12 strict estimator equivalence PASS
+paired origins = 7464 / 7464 = 100%
 ```
 
-每轮都必须记录三类 replay provenance，并对正式 Bag 逐轮执行 `--require-provenance` strict replay。不得复用缺失 provenance 的 2026-08-15 正式 Bag 作为 confidence ground truth，也不得覆盖任何旧结果目录。
+formal manifest、episode-level replay summary 与 SHA256 provenance 已冻结；不得重新生成、换 seed、改 threshold、放宽 replay tolerance 或挑选更漂亮 episode。当前唯一任务改为在该 frozen 数据上验证 estimator covariance / confidence。
 
-### 5.2 正式数据冻结验收门
+### 5.1 Translation confidence validation
 
-每轮必须同时满足：
+1. 从 frozen `_07` strict replay 提取 production estimator translation acceleration covariance / uncertainty。
+2. 与 acceleration Ground Truth error 对齐，并计算 future position / future velocity error。
+3. 固定报告 Pearson 与 Spearman correlation。
+4. 按 uncertainty quintiles 检查误差是否随不确定度单调增大。
+5. 检查 top uncertainty tail 对大误差样本的 capture rate。
+6. 不调 estimator 参数，不改变 0.5 s Future Twist hard gate。
+
+### 5.2 Rotation confidence validation
+
+1. 单独提取 angular-acceleration covariance / uncertainty。
+2. 与 angular-acceleration GT error 对齐，并计算 future normal / yaw / angular-velocity error。
+3. 固定报告 Pearson / Spearman、uncertainty quintiles 与 tail capture。
+4. rotation confidence law 不默认复用 translation 的统计量、阈值或映射。
+
+### 5.3 结论门
+
+固定数据只允许三类结论：
 
 ```text
-Safety Gate PASS
-Planar Board Gate PASS
-
-timing provenance coverage >= 99%
-mapped sample time max error <= 1e-6 s
-filtered offset max error <= 1e-6 s
-mapper pre-state mismatch = 0
-history reset mismatch = 0
-timing sequence gap = 0
-
-estimator event sequence gap = 0
-duplicate estimator event sequence = 0
-paired origin coverage >= 99%
-sample time max error <= 1e-6 s
-each state vector P95 <= 1e-6
-each state vector max <= 1e-5
+Confidence-Supported
+Confidence-Rejected
+需要更小的 estimator confidence diagnostic extension
 ```
 
-下降、接触、穿透、`NAV_LAND`、自动 Disarm、terminal stabilization 继续保持关闭。不得为了让正式矩阵通过而换 seed、调整 Board/estimator/Future Twist 阈值或放宽 replay tolerance。
+如果 covariance 与真实误差缺少稳定、可重复的单调/排序关系，不允许为了得到 positive result 调 seed、调 noise、调 confidence threshold 或删除 tail failure。
 
-### 5.3 正式数据冻结后的处理
+### 5.4 confidence validation 完成后冻结的接口语义
 
-只有新的 4×3 replay-observable 数据集全部通过 provenance/equivalence gate 后，才允许：
+必须明确并冻结：
 
-1. 冻结 manifest、配置快照、evaluation/replay JSON 和数据 provenance；
-2. 在同一正式数据上执行 covariance/confidence correlation、quintile、tail-capture；
-3. 根据证据决定 trusted horizon / confidence law 是否成立；
-4. 再进入 Predictive Landing Window 的严格 A/B。
+1. translation trusted horizon；
+2. rotation trusted horizon；
+3. invalid / stale / low-confidence semantics；
+4. 哪些 future quantities 是 production landing-window 必用量；
+5. 哪些量只保留 diagnostic；
+6. translation 与 rotation 是否需要不同 confidence law。
 
-若任一正式 episode strict replay FAIL，立即停在第一个 divergence event，先闭合数据可复现性，不进入 confidence、landing-window、reference/controller、动态 touchdown、NMPC 或 RL。
+只有上述 validation 完成后，下一任务才允许是：
+
+> **Predictive Landing Window**
+
+本阶段禁止提前实现 covariance-guided controller、prediction-informed reference/feedforward、动态 `rollpitch/combined/rigid_body_motion` touchdown、NMPC 或 RL。
 
 ---
 

@@ -177,7 +177,7 @@ Board 门 `9/12`、完整 shadow 硬门 `0/12`，作为 static 法向修复前�
 2026-08-15 RefineLM 后固定复验位于
 `results/deck_motion_shadow_planar_marine_refinelm_local7m_20260815`：安全门 `12/12`、
 Planar Board 门 `12/12`、完整 shadow 硬门仍为 `0/12`。后续新运行仍必须使用新目录，
-不得覆盖任一正式 Bag。Future Twist causal diagnosis 已完成；旧固定 Bag production-math replay 因缺失 mapper prehistory 与跨 topic production event order provenance 未通过 equivalence gate。2026-08-30 新的 `static_s1 + combined_s1` safe-altitude provenance smoke 已完成 strict closure：两轮 timing coverage=100%，paired origins 分别 `621/621`、`622/622`，mapped sample time、filtered offset 与全部 estimator origin state error 均为 0，Safety/Planar Board 均 PASS。当前下一任务是新的 replay-observable Marine 正式 4×3 数据冻结，不回调 Board hard gate、SUBPIX 或 shadow current-pose filter。命令中的 `7.0 m` 是本地高度目标，不是相机到甲板的直接距离；不同正式矩阵不得未经证据声明严格等高非劣效。
+不得覆盖任一正式 Bag。Future Twist causal diagnosis 已完成；旧固定 Bag production-math replay 因缺失 mapper prehistory 与跨 topic production event order provenance 未通过 equivalence gate。Replay-observable Marine 正式 4×3 已冻结在 `results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07`：generation commit=`a0399b965addcdab7d1e709c20f5cca95ac8a2a9`、clean generation、12/12 Safety/Planar Board/timing/event-ordering/strict-equivalence PASS，`7464/7464` origins 配对，matrix worst mapped sample/filtered offset/sample-time error 全为 0。bag-order disagreement 仅 `static_s2=2`、`combined_s3=2`，production sequence 无 gap/duplicate。当前下一任务是 frozen `_07` 上的 estimator covariance / confidence validation，不回调 Board hard gate、SUBPIX 或 shadow current-pose filter。命令中的 `7.0 m` 是本地高度目标，不是相机到甲板的直接距离；不同正式矩阵不得未经证据声明严格等高非劣效。
 
 单 Bag 重新评测：
 
@@ -234,7 +234,7 @@ python3 scripts/run_deck_motion_shadow_experiments.py \
 
 runner 保持 `7.0 m` rendezvous safe-altitude 配置，并拒绝进入下降/接触状态。若 `combined` 因当前仿真边界不能完成最小诊断，可按同样方式将第二个 scenario 换成 `rigid_body_motion`，不得换 seed 追求更好数值。
 
-replay 直接调用 C++ `deck_motion_estimator_replay`。正式 provenance 模式按 `update_input + trajectory_origin` 的统一 production sequence 恢复 INPUT/PREDICT 顺序，并用 `odometry_timing` checkpoint 重放 mapper；rosbag 跨 topic write timestamp 只保留为诊断，不再承担 callback tie-break，也不使用人为毫秒级 shift。严格门失败时返回非零并 fail closed。新正式 4×3 数据必须先逐轮通过 strict replay，之后才允许读取 covariance。完整契约见 [`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](../reference/FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。
+replay 直接调用 C++ `deck_motion_estimator_replay`。正式 provenance 模式按 `update_input + trajectory_origin` 的统一 production sequence 恢复 INPUT/PREDICT 顺序，并用 `odometry_timing` checkpoint 重放 mapper；rosbag 跨 topic write timestamp 只保留为诊断，不再承担 callback tie-break，也不使用人为毫秒级 shift。严格门失败时返回非零并 fail closed。当前 frozen `_07` 已逐轮通过 strict replay；后续 covariance/confidence 分析必须只读取这一 frozen 数据，不得重新挑 seed 或修改 replay tolerance。完整契约见 [`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](../reference/FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。
 
 ## 4. 跟踪模式
 

@@ -348,18 +348,27 @@ ArUco 后，剩余分叉主要来自 Bag 未记录 `vehicle_odometry_callback()`
 
 为闭合这条数据链，当前实现已增加 shadow-only replay provenance：production 与 replay
 共用纯 C++ `Px4RosTimeMapper`，并发布
-`/landing/deck_motion_shadow/replay_provenance/odometry_timing` 与
-`/landing/deck_motion_shadow/replay_provenance/update_input`。前者记录 odometry callback ROS
-receipt、PX4 sample/sync timestamp、mapped sample time、filtered offset 与 history insertion
-结果；后者直接记录实际送入 `DeckMotionEstimator::update()` 的 image sample time、相对甲板
-位姿、image-time UAV NED velocity 和 marker ID。两条诊断只用于 Bag/offline replay，不进入
-controller、landing window 或 estimator 数学。Marine `static seed1 + combined seed1` 最小
-safe-altitude smoke 已通过 safety 与 Planar Board gate，并生成 provenance-complete Bag；严格
-production replay equivalence 尚未执行完成，因此当前仍不能宣告 timing provenance closed，也
-尚未进入 covariance confidence 验证。
+`/landing/deck_motion_shadow/replay_provenance/odometry_timing`、
+`/landing/deck_motion_shadow/replay_provenance/update_input` 与
+`/landing/deck_motion_shadow/replay_provenance/trajectory_origin`。这些诊断记录 mapper checkpoint、
+实际 estimator update input 与统一 production event sequence，只用于 Bag/offline replay，不进入
+controller、landing window 或 estimator 数学。
 
-因此 Planar Board static 法向根因与最小修复已经完成正式验收；当前仍保持 Future Twist
-为唯一阻塞任务，而不是继续修改 Board、下降控制或动态接触。
+Replay-observable Marine 正式 4×3 已冻结在
+`results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07`，generation commit 为
+`a0399b965addcdab7d1e709c20f5cca95ac8a2a9`，generation dirty state=false。12/12 Safety、
+Planar Board、timing provenance、estimator event ordering 和 strict equivalence 全部 PASS；
+`7464/7464` trajectory origins 配对，matrix worst mapped sample time、filtered offset 和 sample-time
+error 均为 0，六项 estimator field 的 matrix worst P95 均为 0。最大非零 strict replay 差值仅为
+relative position `1.1831170202396055e-14 m`、linear velocity `1.647749061773549e-14 m/s`、
+angular velocity `5.416401477237875e-16 rad/s`，均出现在 `rigid_body_motion_s1`。rosbag write rank
+与 production sequence 的 disagreement 仅 `static_s2=2`、`combined_s3=2`，total=4；production
+sequence 无 gap/duplicate。Planar diagnostic 四 topic 12/12 严格配对。
+
+因此 Planar Board static 法向与 replay provenance/equivalence 都已完成正式验收。当前唯一下一任务
+是 frozen `_07` 上的 estimator covariance / confidence validation；covariance/error correlation、
+quintile、tail capture、trusted horizon 和 confidence law 尚未执行，也未进入 Predictive Landing
+Window、下降控制或动态接触。
 
 冻结数据的主要结论：
 
@@ -377,7 +386,7 @@ production replay equivalence 尚未执行完成，因此当前仍不能宣告 t
 - 静止、水平匀速和升沉相对下降及真实接触。
 - 四状态相对 MPC 的安全高度、下降、接触与规则式回退。
 - 固定正 `+2° roll/pitch` 的终端接触稳定化和 10 秒保持。
-- 全工作区当前实现记录为 `398 tests, 0 errors, 0 failures, 0 skipped`。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`；Board static 法向与 Future Twist 第一轮 causal diagnosis 已完成，replay provenance 诊断和最小 `static seed1 + combined seed1` safe-altitude smoke 已完成，当前下一任务只剩对这两轮 provenance-complete Bag 执行 strict production replay equivalence，并在 PASS 或第一个 production/replay input divergence 处收口。
+- 全工作区当前实现记录为 `400 tests, 0 errors, 0 failures, 0 skipped`。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`；Board static 法向与 Future Twist 第一轮 causal diagnosis 已完成。Replay-observable Marine 正式 4×3 `_07` 已完成 12/12 Safety/Planar/timing/event-ordering/strict-equivalence freeze；当前下一任务只剩 frozen `_07` 上的 estimator covariance / confidence validation。
 
 固定正倾角的成功不能外推到负倾角、动态 `rollpitch` 或 `combined`。
 

@@ -6,7 +6,7 @@
 
 > `DeckMotionEstimator` 自身的 acceleration / angular-acceleration uncertainty，是否能够识别会在 `0.5 s` Future Twist 中造成大尾部误差的 acceleration estimate？
 
-但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。2026-08-15 旧固定 Bag 的首次执行因缺失 timing/event-order provenance 未通过；2026-08-30 新增 mapper checkpoint 与统一 estimator event sequence 后，Marine `static_s1 + combined_s1` 最小 replay-observable smoke 已达到 strict equivalence PASS。confidence correlation、quintile、tail capture 仍未执行，因为必须先用同一 provenance 契约冻结新的正式 4×3 数据集。
+但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。2026-08-15 旧固定 Bag 的首次执行因缺失 timing/event-order provenance 未通过；2026-08-30 新增 mapper checkpoint 与统一 estimator event sequence 后，Marine replay-observable 正式 4×3 已在 `results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07` 冻结，并达到 12/12 strict equivalence PASS。confidence correlation、quintile、tail capture、trusted horizon 与 confidence law 仍未执行。
 
 ## 2. 固定数据与因果边界
 
@@ -41,9 +41,9 @@ static / rollpitch / combined / rigid_body_motion
 /fmu/out/vehicle_odometry
 ```
 
-本阶段没有读取 scenario phase、MotionProfile 未来状态或 future Ground Truth 来生成 replay 输入；没有换 seed、删除失败 episode 或修改旧正式 `evaluation.json`。2026-08-30 只新增运行了允许的 Marine safe-altitude `static seed1 + combined seed1` provenance smoke，没有运行正式 4×3。
+本阶段没有读取 scenario phase、MotionProfile 未来状态或 future Ground Truth 来生成 replay 输入；没有换 seed、删除失败 episode 或修改旧正式 `evaluation.json`。Replay-observable Marine 正式 4×3 使用 `static / rollpitch / combined / rigid_body_motion × seed 1/2/3`，environment=`marine`，generation commit=`a0399b965addcdab7d1e709c20f5cca95ac8a2a9`，generation dirty state=false。
 
-Ground Truth correlation 仍未执行；当前阻塞已从 replay equivalence 转移为“先冻结新的 replay-observable Marine 正式 4×3 数据集”。
+Ground Truth correlation 仍未执行；replay equivalence 阻塞已经关闭，当前唯一下一任务是 frozen `_07` 上的 estimator covariance / confidence validation。
 
 ## 3. Replay architecture
 
@@ -363,40 +363,31 @@ REPLAY EQUIVALENCE = FAIL
 
 ### 6.2 2026-08-30 provenance-complete strict replay closure
 
-旧固定 Bag 的 FAIL 结果保留为缺失 provenance 的历史证据，不被覆盖。新增 mapper checkpoint 与统一 estimator event sequence 后，只重新录制 Marine safe-altitude `static_s1 + combined_s1`，strict `--require-provenance` 结果为：
-
-| episode | timing replay | paired origins | event seq input / predict | bag-order disagreement | strict equivalence |
-| --- | ---: | ---: | ---: | ---: | --- |
-| static_s1 | 4654 / 4654 | 621 / 621 | 908 / 621 | 2 events | PASS |
-| combined_s1 | 4709 / 4709 | 622 / 622 | 920 / 622 | 2 events | PASS |
-
-两轮共同满足：
+旧固定 Bag 的 FAIL 结果保留为缺失 provenance 的历史证据，不被覆盖。新增 mapper checkpoint、`trajectory_origin` 与统一 estimator event sequence 后，正式 replay-observable Marine 4×3 `_07` 已完成 strict `--require-provenance` 冻结：
 
 ```text
-mapped sample time max error = 0 s
-filtered offset max error = 0 s
-mapper pre-state mismatch = 0
-history reset mismatch = 0
-production timing sequence gap = 0
-estimator event sequence gap = 0
-duplicate estimator event sequence = 0
+12/12 Safety Gate PASS
+12/12 Planar Board Gate PASS
+12/12 timing provenance PASS
+12/12 estimator event ordering PASS
+12/12 strict estimator equivalence PASS
 
-sample time P95 / max = 0 / 0
-relative position P95 / max = 0 / 0
-orientation P95 / max = 0 / 0
-linear velocity P95 / max = 0 / 0
-linear acceleration P95 / max = 0 / 0
-angular velocity P95 / max = 0 / 0
-angular acceleration P95 / max = 0 / 0
+paired origins = 7464 / 7464 = 100%
+mapped sample time matrix worst max error = 0 s
+filtered offset matrix worst max error = 0 s
+sample time matrix worst max error = 0 s
+all six estimator fields matrix worst P95 = 0
 ```
 
-因此最小闭环结论更新为：
+六项 strict replay 的 matrix worst max 为：relative position `1.1831170202396055e-14 m`、orientation `0`、linear velocity `1.647749061773549e-14 m/s`、linear acceleration `0`、angular velocity `5.416401477237875e-16 rad/s`、angular acceleration `0`。非零 worst max 均位于 `rigid_body_motion_s1`。bag-order disagreement 仅 `static_s2=2` 与 `combined_s3=2`，total=4；production estimator event sequence gap/duplicate 均为 0。
+
+因此：
 
 ```text
-REPLAY PROVENANCE CLOSURE = PASS
+REPLAY-OBSERVABLE MARINE 4×3 FORMAL DATASET FREEZE = PASS
 ```
 
-该 PASS 只证明 replay-observable 数据流可以精确恢复 production estimator，不等于 covariance/confidence hypothesis 已通过。下一步必须先用同一 provenance 契约冻结新的 Marine 正式 4×3 数据集，再在该固定数据上做 confidence 分析。
+该 PASS 只证明 frozen 数据可以精确恢复 production estimator，不等于 covariance/confidence hypothesis 已通过。
 
 ## 7. 历史数据流缺口与最终闭合根因
 
@@ -481,7 +472,7 @@ rotation angular-acceleration covariance 为：
 DeckMotionEstimate.rotation_covariance[6:9, 6:9]
 ```
 
-最小 smoke strict replay 已通过，但本阶段仍 **没有提取、评分或解释这些 covariance**，因为新的正式 replay-observable Marine 4×3 数据集尚未冻结，也没有生成：
+正式 replay-observable Marine 4×3 已冻结，但本轮仍 **没有提取、评分或解释这些 covariance**，也没有生成：
 
 ```text
 uncertainty vs acceleration-error Pearson/Spearman
@@ -493,7 +484,7 @@ static/dynamic confidence comparison
 因此 translation confidence hypothesis 与 rotation confidence hypothesis 当前都只能标记：
 
 ```text
-NOT TESTED — pending replay-observable formal 4×3 dataset freeze
+NOT TESTED — formal 4×3 frozen, confidence validation not yet executed
 ```
 
 不能归类为 Confidence-Supported，也不能归类为 Confidence-Rejected。
@@ -502,11 +493,11 @@ NOT TESTED — pending replay-observable formal 4×3 dataset freeze
 
 当前唯一下一任务是：
 
-> **Replay-observable Marine 4×3 formal dataset freeze**
+> **Estimator covariance / confidence validation on frozen Marine 4×3 dataset**
 
-固定 `static / rollpitch / combined / rigid_body_motion × seed 1/2/3`、safe altitude、现有参数与阈值，录制三类 provenance，并逐轮运行 `--require-provenance`。每轮必须同时满足 Safety/Planar Board gate、timing provenance、estimator event ordering 与 strict origin equivalence；任一轮失败都先停在第一个 divergence，不进入 covariance scoring。
+只从 frozen `_07` strict replay 提取 production estimator covariance。Translation 单独分析 acceleration covariance/uncertainty、acceleration GT error、future position/velocity error，并做 Pearson/Spearman、uncertainty quintiles 与 top-tail capture；Rotation 单独分析 angular-acceleration covariance/uncertainty、angular-acceleration GT error、future normal/yaw/angular-velocity error，并做同样统计。translation 与 rotation 不默认共用 confidence law。
 
-只有新的正式 4×3 全部 strict PASS 后，才在该固定数据上执行 covariance/confidence correlation、quintile、tail capture，并决定 trusted horizon / confidence law；本阶段不提前实现 Predictive Landing Window、prediction-informed reference、动态 touchdown、NMPC 或 RL。
+依据固定数据只允许得出 `Confidence-Supported`、`Confidence-Rejected`，或“需要更小的 estimator confidence diagnostic extension”三类结论；随后才冻结 trusted horizon、invalid/stale/low-confidence semantics，以及 production 必用/diagnostic-only future quantities。只有该验证完成后，下一任务才允许是 Predictive Landing Window。本轮不提前执行这些分析，也不进入 prediction-informed reference、动态 touchdown、NMPC 或 RL。
 
 ## 11. 安全边界
 
@@ -522,4 +513,4 @@ shadow hard gates 未修改
 controller / descent / contact / NMPC 未修改
 ```
 
-只运行了新的 Marine safe-altitude `static seed1 + combined seed1` 最小 SITL smoke，没有执行正式 4×3。两轮 descent/contact/penetration/`NAV_LAND`/Disarm/terminal stabilization 均为 0，Safety/Planar Board gate 均 PASS。Ground Truth 没有进入 estimator、replay candidate 或 controller。
+Replay-observable Marine 正式 4×3 已生成并冻结；12 轮 descent/contact/penetration/`NAV_LAND`/Disarm/terminal stabilization 均为 0，Safety/Planar Board gate 均 PASS。Ground Truth 没有进入 estimator、replay candidate 或 controller。formal manifest、episode-level replay summary 与 SHA256 evidence 已固定；本轮没有执行 covariance/error scoring、confidence quintile、tail capture、confidence-law tuning 或 Predictive Landing Window。

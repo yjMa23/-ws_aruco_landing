@@ -59,6 +59,37 @@ results/deck_motion_shadow_replay_order_smoke_20260830
 
 原始 Bag 仍留在 `results/` 本地证据目录，不进入 Git。本次 Git 只记录代码、测试与文档，不提交 Bag、`build/`、`install/` 或 `log/`。
 
+## Replay-observable Marine 正式 4×3 freeze
+
+2026-08-30 正式冻结目录：
+
+```text
+results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07
+```
+
+固定 `environment=marine`、`static/rollpitch/combined/rigid_body_motion × seed 1/2/3`，episode count=12。generation commit 为 `a0399b965addcdab7d1e709c20f5cca95ac8a2a9`，generation dirty state=false，generation started from clean tree=true。重新读取 12 个 Bag 后：Safety `12/12`、Planar Board `12/12`、timing provenance `12/12`、estimator event ordering `12/12`、strict equivalence `12/12`。
+
+Planar diagnostic `/aruco/pose_source`、`/aruco/board_marker_count`、`/aruco/board_reprojection_rmse_px`、`/aruco/visible` 在每轮严格等计数：
+
+| episode | count |
+| --- | ---: |
+| static_s1 / s2 / s3 | 1360 / 1365 / 1323 |
+| rollpitch_s1 / s2 / s3 | 1377 / 1364 / 1344 |
+| combined_s1 / s2 / s3 | 1385 / 1409 / 1389 |
+| rigid_body_motion_s1 / s2 / s3 | 1382 / 1374 / 1385 |
+
+Strict replay 为 `7464/7464` origins=100%；matrix worst mapped sample time、filtered offset 与 sample-time error 均为 0。六项 estimator field 的 matrix worst P95 均为 0；matrix worst max 为 relative position `1.1831170202396055e-14 m`、orientation `0`、linear velocity `1.647749061773549e-14 m/s`、linear acceleration `0`、angular velocity `5.416401477237875e-16 rad/s`、angular acceleration `0`。非零 worst max 均位于 `rigid_body_motion_s1`。bag-order disagreement 为 `static_s2=2`、`combined_s3=2`、其余 0，total=4；production sequence gap/duplicate 均为 0。
+
+本地 formal evidence：
+
+| 文件 | SHA256 |
+| --- | --- |
+| `future_twist_estimator_replay.json` | `d7d1282f8f0a2474b8db4bc2936c2fb04adfaa692cf62d1977f368864eabacd5` |
+| `formal_manifest.json` | `4a2fe7b53169ce93e89b7f5dcbfeb3b803d563affe1e66673896297cdf3ff880` |
+| `formal_replay_summary.json` | `90c560655e2af11c5775207c4935cbce2ba0f6c23a7dca400ba54815b321ce3d` |
+
+完整 12×`manifest.json`、12×`evaluation.json`、replay、formal manifest 与 formal replay summary 的逐文件 SHA256 位于本地 `formal_evidence.sha256`，Git 可跟踪镜像位于 [`REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.sha256`](REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.sha256)；可跟踪聚合摘要见 [`REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.json`](REPLAY_OBSERVABLE_MARINE_4X3_FREEZE.json)。原始 Bag 不进入 Git。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：

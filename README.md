@@ -10,7 +10,7 @@
 Board 的约 `5 m` 正式 SITL 为安全隔离 `12/12`、全性能硬门 `2/12`。Marine
 Planar Board 在 IPPE 双解消歧后加入同帧全角点 `solvePnPRefineLM`，固定
 `rendezvous-altitude=7.0` 的 4×3 正式复验为安全门 `12/12`、Board 门 `12/12`、
-全性能硬门 `0/12`；Board static 法向阻塞已解决。Future Twist causal diagnosis 已定位 acceleration confidence failure mechanism。2026-08-30 新的 replay-observable Marine `static seed1 + combined seed1` safe-altitude smoke 已完成 strict production replay：`1243/1243` trajectory origins 配对，timing mapper、estimator event ordering 与全部 origin state 字段误差均为 0，Safety/Planar Board 两轮均 PASS。下一步固定为 replay-observable Marine 正式 4×3 数据冻结，不进入 covariance、Landing Window、controller 或 RL。
+全性能硬门 `0/12`；Board static 法向阻塞已解决。Future Twist causal diagnosis 已定位 acceleration confidence failure mechanism。Replay-observable Marine 正式 4×3 数据集已冻结在 `results/deck_motion_shadow_replay_observable_marine_4x3_20260830_07`，generation commit 为 `a0399b965addcdab7d1e709c20f5cca95ac8a2a9`、generation dirty state=false。12/12 Safety、Planar Board、timing provenance、estimator event ordering 与 strict equivalence 全部 PASS；`7464/7464` trajectory origins 配对，mapped sample time、filtered offset、sample time 的 matrix worst error 均为 0，六项 estimator field 的 matrix worst P95 均为 0。下一步唯一任务是 frozen Marine 4×3 上的 estimator covariance / confidence validation；尚未执行 covariance correlation、quintile、tail capture、trusted-horizon tuning、Predictive Landing Window、controller 或 RL。
 
 ```text
 船舶 GNSS 会合
@@ -85,7 +85,7 @@ marine 已切换到官方 VRX WAM-V base mesh/PBR 资产，并启用 `waterlow.d
 - 负固定倾角、动态 `rollpitch`、`combined` 和 `rigid_body_motion` 仍只允许安全高度观察，下降和真实接触关闭。
 - 统一评测记录为 smoke `20/27`、正式基线 `40/40`、正式消融 `60/60`，另有 `30` 个 `NOT_APPLICABLE` 槽位。有限样本全成功不代表真实成功概率为 100%。
 - 旧非共面 Board 的 6-DoF 相对 shadow 约 `5 m` 正式矩阵为安全 `12/12`、全性能硬门 `2/12`。
-- Marine Planar Board RefineLM 正式 4×3 已完成：安全 `12/12`、Board `12/12`、全性能硬门 `0/12`。static seed1/2/3 current-normal `RMSE/P95` 为 `0.151°/0.291°`、`0.134°/0.252°`、`0.145°/0.288°`；Board static 法向任务已冻结。旧固定 Bag replay 覆盖 `7464/7464` origin 但因缺 timing/event-order provenance 未通过冻结等价门；2026-08-30 新 provenance smoke 已以 `static_s1 621/621 + combined_s1 622/622` strict replay 完整闭合，所有冻结误差门均为 0。covariance confidence 仍未评分，必须先冻结新的 replay-observable Marine 正式 4×3 数据集。
+- Marine Planar Board RefineLM 正式 4×3 已完成：安全 `12/12`、Board `12/12`、全性能硬门 `0/12`。static seed1/2/3 current-normal `RMSE/P95` 为 `0.151°/0.291°`、`0.134°/0.252°`、`0.145°/0.288°`；Board static 法向任务已冻结。旧固定 Bag replay 因缺 timing/event-order provenance 未通过冻结等价门；新的 replay-observable Marine 正式 4×3 已在 `_07` 冻结，12/12 strict production replay PASS，`7464/7464` origins=100%，bag-order disagreement 仅 `static_s2=2`、`combined_s3=2`（total=4），production sequence 无 gap/duplicate。covariance confidence 仍未评分，下一步只在该 frozen 数据上验证 estimator covariance / confidence。
 - marine 已完成 WAM-V 视觉资产、固定 UAV landing platform、visual-only `WaveVisual` 动态 Gerstner 海面和可实船平贴部署的 Planar ArUco Board 实现；仍没有 wave-driven vessel dynamics、JONSWAP/PM 船体响应、RAO、浮力、水动力、洋流或风载。
 - 所有正式实验保持 `NAV_LAND / Disarm = 0 / 0`。
 
