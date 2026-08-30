@@ -144,6 +144,27 @@ int main()
       return 2;
     }
 
+    if (event == "TIMING_STATE") {
+      Px4RosTimeMapperState mapper_state;
+      int have_filtered_offset = 0;
+      int have_last_observation = 0;
+      if (!(stream >> mapper_state.filtered_offset_s >> mapper_state.last_receipt_time_s >>
+        mapper_state.last_sync_timestamp_us >> have_filtered_offset >> have_last_observation))
+      {
+        std::cerr << "invalid TIMING_STATE line\n";
+        return 2;
+      }
+      mapper_state.have_filtered_offset = have_filtered_offset != 0;
+      mapper_state.have_last_observation = have_last_observation != 0;
+      try {
+        state.time_mapper->restore_state_for_replay(mapper_state);
+      } catch (const std::exception & exception) {
+        std::cerr << "invalid TIMING_STATE: " << exception.what() << '\n';
+        return 2;
+      }
+      continue;
+    }
+
     if (event == "ODOM") {
       double receipt_time_s = 0.0;
       std::uint64_t sample_timestamp_us = 0U;
@@ -193,6 +214,7 @@ int main()
         std::cerr << "invalid TIMING line\n";
         return 2;
       }
+      const auto mapper_state_before = state.time_mapper->state();
       const auto mapping = state.time_mapper->update(
         sample_timestamp_us, sync_timestamp_us, receipt_time_s);
       if (!mapping.has_value()) {
@@ -201,7 +223,12 @@ int main()
         std::cout << std::setprecision(17)
                   << "T\t" << index << "\t1\t" << mapping->sample_time_s
                   << "\t" << mapping->filtered_offset_s
-                  << "\t" << (mapping->history_reset_required ? 1 : 0) << '\n';
+                  << "\t" << (mapping->history_reset_required ? 1 : 0)
+                  << "\t" << mapper_state_before.filtered_offset_s
+                  << "\t" << mapper_state_before.last_receipt_time_s
+                  << "\t" << mapper_state_before.last_sync_timestamp_us
+                  << "\t" << (mapper_state_before.have_filtered_offset ? 1 : 0)
+                  << "\t" << (mapper_state_before.have_last_observation ? 1 : 0) << '\n';
       }
       continue;
     }

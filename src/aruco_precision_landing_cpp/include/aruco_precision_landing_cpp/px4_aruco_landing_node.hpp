@@ -574,6 +574,8 @@ private:
   std::unique_ptr<GnssRendezvousGuidance> gnss_guidance_;
   std::unique_ptr<VisualHandoverGuidance> visual_guidance_;
   std::unique_ptr<Px4RosTimeMapper> px4_ros_time_mapper_;
+  std::uint64_t deck_motion_shadow_odometry_timing_sequence_{0U};
+  std::uint64_t deck_motion_shadow_replay_event_sequence_{0U};
   std::unique_ptr<TargetStateEstimator> target_state_estimator_;
   std::unique_ptr<DeckMotionEstimator> deck_motion_estimator_;
   std::unique_ptr<VerticalStateEstimator> vertical_state_estimator_;
@@ -644,6 +646,8 @@ private:
     deck_motion_shadow_odometry_timing_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
     deck_motion_shadow_update_input_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
+    deck_motion_shadow_trajectory_origin_pub_;
   rclcpp::Publisher<geometry_msgs::msg::Vector3Stamped>::SharedPtr
     deck_plane_upward_normal_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr deck_plane_body_clearance_pub_;

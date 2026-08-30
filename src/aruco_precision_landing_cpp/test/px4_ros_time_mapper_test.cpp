@@ -63,6 +63,58 @@ TEST(Px4RosTimeMapperTest, BackwardTimeAndLargeOffsetJumpRequestHistoryReset)
   EXPECT_NEAR(large_jump->sample_time_s, 11.2, 1.0e-12);
 }
 
+TEST(Px4RosTimeMapperTest, RestoredReplayStatePreservesOrderingAndResetSemantics)
+{
+  Px4RosTimeMapper production({0.05, 0.10});
+  ASSERT_TRUE(production.update(1'000'000U, 1'000'000U, 11.000).has_value());
+  ASSERT_TRUE(production.update(1'008'000U, 1'008'000U, 11.012).has_value());
+
+  Px4RosTimeMapper replay({0.05, 0.10});
+  replay.restore_state_for_replay(production.state());
+
+  // 相同 receipt time 不是 rollback；只要 PX4 sync 前进，两边必须得到完全相同结果。
+  const auto same_receipt_production = production.update(1'016'000U, 1'016'000U, 11.012);
+  const auto same_receipt_replay = replay.update(1'016'000U, 1'016'000U, 11.012);
+  ASSERT_TRUE(same_receipt_production.has_value());
+  ASSERT_TRUE(same_receipt_replay.has_value());
+  EXPECT_DOUBLE_EQ(
+    same_receipt_production->filtered_offset_s, same_receipt_replay->filtered_offset_s);
+  EXPECT_DOUBLE_EQ(
+    same_receipt_production->sample_time_s, same_receipt_replay->sample_time_s);
+  EXPECT_FALSE(same_receipt_production->history_reset_required);
+  EXPECT_EQ(
+    same_receipt_production->history_reset_required,
+    same_receipt_replay->history_reset_required);
+
+  EXPECT_FALSE(production.update(1'020'000U, 1'016'000U, 11.020).has_value());
+  EXPECT_FALSE(replay.update(1'020'000U, 1'016'000U, 11.020).has_value());
+
+  const auto rollback_production = production.update(900'000U, 900'000U, 10.900);
+  const auto rollback_replay = replay.update(900'000U, 900'000U, 10.900);
+  ASSERT_TRUE(rollback_production.has_value());
+  ASSERT_TRUE(rollback_replay.has_value());
+  EXPECT_TRUE(rollback_production->history_reset_required);
+  EXPECT_EQ(
+    rollback_production->history_reset_required, rollback_replay->history_reset_required);
+  EXPECT_DOUBLE_EQ(rollback_production->filtered_offset_s, rollback_replay->filtered_offset_s);
+  EXPECT_DOUBLE_EQ(rollback_production->sample_time_s, rollback_replay->sample_time_s);
+}
+
+TEST(Px4RosTimeMapperTest, RejectsInvalidReplayState)
+{
+  Px4RosTimeMapper mapper({0.05, 0.10});
+  Px4RosTimeMapperState inconsistent;
+  inconsistent.have_filtered_offset = true;
+  EXPECT_THROW(mapper.restore_state_for_replay(inconsistent), std::invalid_argument);
+
+  Px4RosTimeMapperState invalid;
+  invalid.have_filtered_offset = true;
+  invalid.have_last_observation = true;
+  invalid.filtered_offset_s = 10.0;
+  invalid.last_receipt_time_s = 11.0;
+  EXPECT_THROW(mapper.restore_state_for_replay(invalid), std::invalid_argument);
+}
+
 TEST(Px4RosTimeMapperTest, SameTimingProvenanceProducesSamePoseHistory)
 {
   Px4RosTimeMapper mapper_a({0.05, 0.10});

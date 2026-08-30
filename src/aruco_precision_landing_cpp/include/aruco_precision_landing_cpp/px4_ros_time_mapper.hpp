@@ -30,6 +30,21 @@ struct Px4RosTimeMapping
 };
 
 /**
+ * @brief `Px4RosTimeMapper` 的完整有状态滤波快照，仅用于确定性 offline replay。
+ *
+ * 该快照不进入控制或估计器计算；production 只读取它用于 shadow provenance，offline
+ * replay 才允许恢复它，以便 Bag 从 mapper 已经运行后的时刻开始记录时仍能精确重放。
+ */
+struct Px4RosTimeMapperState
+{
+  double filtered_offset_s{0.0};
+  double last_receipt_time_s{0.0};
+  std::uint64_t last_sync_timestamp_us{0U};
+  bool have_filtered_offset{false};
+  bool have_last_observation{false};
+};
+
+/**
  * @brief 用 callback ROS receipt time 将 PX4 sample timestamp 映射到 ROS 时间域。
  *
  * 每个有效 sync timestamp 产生 `receipt - sync` offset observation，并按固定增益低通。
@@ -65,6 +80,18 @@ public:
    * @brief 清除全部时间映射状态。
    */
   void reset();
+
+  /**
+   * @brief 返回当前 mapper 状态快照，不修改任何 production 行为。
+   */
+  Px4RosTimeMapperState state() const;
+
+  /**
+   * @brief 仅供 deterministic offline replay 恢复录制前的 mapper 状态。
+   * @param state 由 production shadow provenance 记录的完整 pre-update 状态。
+   * @throws std::invalid_argument 快照内部不一致或包含非法数值时抛出。
+   */
+  void restore_state_for_replay(const Px4RosTimeMapperState & state);
 
 private:
   Px4RosTimeMapperParameters parameters_;

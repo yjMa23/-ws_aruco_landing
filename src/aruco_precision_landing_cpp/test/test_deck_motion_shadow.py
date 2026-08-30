@@ -59,12 +59,14 @@ from analyze_future_twist_causality import (  # noqa: E402
 )
 from replay_deck_motion_estimator import (  # noqa: E402
     ArucoRecord,
+    OdomTimingRecord,
     ReplayPrediction,
     TrajectoryOrigin,
     accepted_sample_schedule,
     bag_to_ros_time,
     clamp_aruco_event_time,
     compare_replay,
+    compare_timing_provenance,
     latest_landing_state,
     match_accepted_aruco,
     parse_replay_output,
@@ -267,6 +269,86 @@ class DeckMotionShadowTests(unittest.TestCase):
         self.assertEqual(predictions[4].linear_velocity, (4.0, 5.0, 6.0))
         self.assertEqual(predictions[4].angular_acceleration, (13.0, 14.0, 15.0))
         self.assertFalse(predictions[5].valid)
+
+    def test_timing_replay_parses_checkpoint_state_and_reports_initial_gap(self) -> None:
+        _, _, timings = parse_replay_output(
+            "T\t0\t1\t11.001\t10.001\t0\t10.0\t10.99\t990000\t1\t1\n"
+        )
+        self.assertEqual(timings[0]["pre_last_sync_timestamp_us"], 990000)
+        self.assertTrue(timings[0]["pre_have_last_observation"])
+
+        legacy = [
+            OdomTimingRecord(
+                bag_time_s=100.0,
+                callback_receipt_time_s=11.0,
+                sample_timestamp_us=1_000_000,
+                sync_timestamp_us=1_000_000,
+                mapped_sample_time_s=11.001,
+                filtered_offset_s=10.001,
+                history_inserted=True,
+            )
+        ]
+        legacy_metrics = compare_timing_provenance(
+            legacy,
+            {
+                0: {
+                    "valid": True,
+                    "mapped_sample_time_s": 11.0,
+                    "filtered_offset_s": 10.0,
+                    "history_reset_required": False,
+                }
+            },
+        )
+        self.assertFalse(legacy_metrics["pass"])
+        self.assertEqual(
+            legacy_metrics["first_divergence"]["root_cause_classification"],
+            "missing_initial_mapper_state_provenance",
+        )
+
+    def test_checkpointed_timing_replay_fails_closed_on_sequence_gap(self) -> None:
+        records = [
+            OdomTimingRecord(
+                100.0, 11.0, 1_000_000, 1_000_000, 11.0, 10.0, True,
+                sequence=4, history_reset_required=False,
+                pre_filtered_offset_s=9.999, pre_last_receipt_time_s=10.99,
+                pre_last_sync_timestamp_us=990_000,
+                pre_have_filtered_offset=True, pre_have_last_observation=True,
+            ),
+            OdomTimingRecord(
+                100.1, 11.01, 1_010_000, 1_010_000, 11.01, 10.0, True,
+                sequence=6, history_reset_required=False,
+                pre_filtered_offset_s=10.0, pre_last_receipt_time_s=11.0,
+                pre_last_sync_timestamp_us=1_000_000,
+                pre_have_filtered_offset=True, pre_have_last_observation=True,
+            ),
+        ]
+        replay = {
+            0: {
+                "valid": True,
+                "mapped_sample_time_s": 11.0,
+                "filtered_offset_s": 10.0,
+                "history_reset_required": False,
+                "pre_filtered_offset_s": 9.999,
+                "pre_last_receipt_time_s": 10.99,
+                "pre_last_sync_timestamp_us": 990_000,
+                "pre_have_filtered_offset": True,
+                "pre_have_last_observation": True,
+            },
+            1: {
+                "valid": True,
+                "mapped_sample_time_s": 11.01,
+                "filtered_offset_s": 10.0,
+                "history_reset_required": False,
+                "pre_filtered_offset_s": 10.0,
+                "pre_last_receipt_time_s": 11.0,
+                "pre_last_sync_timestamp_us": 1_000_000,
+                "pre_have_filtered_offset": True,
+                "pre_have_last_observation": True,
+            },
+        }
+        metrics = compare_timing_provenance(records, replay)
+        self.assertEqual(metrics["production_sequence_gap_indices"], [1])
+        self.assertFalse(metrics["pass"])
 
     def test_estimator_replay_equivalence_fails_closed_on_origin_mismatch(self) -> None:
         zero = (0.0, 0.0, 0.0)

@@ -1514,6 +1514,10 @@ void Px4ArucoLandingNode::create_ros_interfaces()
     create_publisher<std_msgs::msg::Float64MultiArray>(
     "/landing/deck_motion_shadow/replay_provenance/update_input",
     rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
+  deck_motion_shadow_trajectory_origin_pub_ =
+    create_publisher<std_msgs::msg::Float64MultiArray>(
+    "/landing/deck_motion_shadow/replay_provenance/trajectory_origin",
+    rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
   deck_plane_upward_normal_pub_ =
     create_publisher<geometry_msgs::msg::Vector3Stamped>(
     "/landing/deck_plane/upward_normal_ned",
@@ -1775,6 +1779,7 @@ void Px4ArucoLandingNode::aruco_pose_callback(
       // 仅在 estimator 已消费该原子输入后发布 replay provenance；不回写 estimator/controller。
       std_msgs::msg::Float64MultiArray update_input_msg;
       update_input_msg.data = {
+        static_cast<double>(deck_motion_shadow_replay_event_sequence_++),
         receipt_time.seconds(), sample_time_s,
         relative_deck_pose_ned.translation.x(),
         relative_deck_pose_ned.translation.y(),
@@ -2040,6 +2045,7 @@ void Px4ArucoLandingNode::vehicle_odometry_callback(
   }
 
   current_yaw_ = quaternion_to_yaw(vehicle_odometry_.q.data());
+  const auto time_mapper_state_before = px4_ros_time_mapper_->state();
   const auto time_mapping = update_px4_to_ros_time_offset(*msg, receipt_time);
   if (!time_mapping.has_value()) {
     RCLCPP_WARN_THROTTLE(
@@ -2085,14 +2091,23 @@ void Px4ArucoLandingNode::vehicle_odometry_callback(
       msg->timestamp_sample > 0U ? msg->timestamp_sample : msg->timestamp;
     const uint64_t sync_timestamp_us =
       msg->timestamp > 0U ? msg->timestamp : sample_timestamp_us;
+    // 记录 update 前完整 mapper 状态和严格 callback 序号。这样即使 rosbag 在 publisher
+    // 已运行后才完成 topic matching，首个已录 event 也能作为确定性 replay checkpoint。
     std_msgs::msg::Float64MultiArray timing_msg;
     timing_msg.data = {
+      static_cast<double>(deck_motion_shadow_odometry_timing_sequence_++),
       receipt_time.seconds(),
       static_cast<double>(sample_timestamp_us),
       static_cast<double>(sync_timestamp_us),
       time_mapping->sample_time_s,
       time_mapping->filtered_offset_s,
-      history_inserted ? 1.0 : 0.0};
+      time_mapping->history_reset_required ? 1.0 : 0.0,
+      history_inserted ? 1.0 : 0.0,
+      time_mapper_state_before.filtered_offset_s,
+      time_mapper_state_before.last_receipt_time_s,
+      static_cast<double>(time_mapper_state_before.last_sync_timestamp_us),
+      time_mapper_state_before.have_filtered_offset ? 1.0 : 0.0,
+      time_mapper_state_before.have_last_observation ? 1.0 : 0.0};
     deck_motion_shadow_odometry_timing_pub_->publish(timing_msg);
   }
 }
@@ -4747,6 +4762,13 @@ void Px4ArucoLandingNode::publish_deck_motion_shadow(const rclcpp::Time & now)
       rclcpp::Duration::from_seconds(point.relative_time_s);
     trajectory_msg.points.push_back(std::move(trajectory_point));
   }
+  // 与 update_input 共用单线程 executor 下的严格 event sequence；rosbag 跨 topic 写入时间
+  // 只用于存储，不再承担 callback tie-break 语义。
+  std_msgs::msg::Float64MultiArray trajectory_origin_msg;
+  trajectory_origin_msg.data = {
+    static_cast<double>(deck_motion_shadow_replay_event_sequence_++),
+    now.seconds(), estimate->sample_time_s};
+  deck_motion_shadow_trajectory_origin_pub_->publish(trajectory_origin_msg);
   deck_motion_shadow_trajectory_pub_->publish(trajectory_msg);
 }
 

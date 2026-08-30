@@ -89,4 +89,34 @@ void Px4RosTimeMapper::reset()
   have_last_observation_ = false;
 }
 
+Px4RosTimeMapperState Px4RosTimeMapper::state() const
+{
+  return Px4RosTimeMapperState{
+    filtered_offset_s_, last_receipt_time_s_, last_sync_timestamp_us_,
+    have_filtered_offset_, have_last_observation_};
+}
+
+void Px4RosTimeMapper::restore_state_for_replay(const Px4RosTimeMapperState & state)
+{
+  if (state.have_filtered_offset != state.have_last_observation) {
+    throw std::invalid_argument("PX4/ROS mapper replay state flags must agree");
+  }
+  if (!state.have_last_observation) {
+    reset();
+    return;
+  }
+  if (!std::isfinite(state.filtered_offset_s) ||
+    !std::isfinite(state.last_receipt_time_s) || state.last_receipt_time_s <= 0.0 ||
+    state.last_sync_timestamp_us == 0U)
+  {
+    throw std::invalid_argument("PX4/ROS mapper replay state is invalid");
+  }
+
+  filtered_offset_s_ = state.filtered_offset_s;
+  last_receipt_time_s_ = state.last_receipt_time_s;
+  last_sync_timestamp_us_ = state.last_sync_timestamp_us;
+  have_filtered_offset_ = true;
+  have_last_observation_ = true;
+}
+
 }  // namespace aruco_precision_landing_cpp

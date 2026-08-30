@@ -31,6 +31,7 @@ TRAJECTORY_TOPIC = "/landing/deck_motion_shadow/trajectory"
 VEHICLE_ODOMETRY_TOPIC = "/fmu/out/vehicle_odometry"
 ODOMETRY_TIMING_TOPIC = "/landing/deck_motion_shadow/replay_provenance/odometry_timing"
 UPDATE_INPUT_TOPIC = "/landing/deck_motion_shadow/replay_provenance/update_input"
+TRAJECTORY_ORIGIN_TOPIC = "/landing/deck_motion_shadow/replay_provenance/trajectory_origin"
 
 VISUAL_STATES = {
     "ACQUIRE_ARUCO",
@@ -96,6 +97,13 @@ class OdomTimingRecord:
     mapped_sample_time_s: float
     filtered_offset_s: float
     history_inserted: bool
+    sequence: Optional[int] = None
+    history_reset_required: Optional[bool] = None
+    pre_filtered_offset_s: Optional[float] = None
+    pre_last_receipt_time_s: Optional[float] = None
+    pre_last_sync_timestamp_us: Optional[int] = None
+    pre_have_filtered_offset: Optional[bool] = None
+    pre_have_last_observation: Optional[bool] = None
 
 
 @dataclass(frozen=True)
@@ -107,6 +115,15 @@ class EstimatorInputRecord:
     orientation_wxyz: Quaternion
     uav_velocity_ned_mps: Vector3
     marker_id: int
+    sequence: Optional[int] = None
+
+
+@dataclass(frozen=True)
+class TrajectoryOriginOrderRecord:
+    bag_time_s: float
+    sequence: int
+    publish_time_s: float
+    sample_time_s: float
 
 
 @dataclass(frozen=True)
@@ -324,27 +341,61 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
             )
         elif topic == ODOMETRY_TIMING_TOPIC:
             values = [float(value) for value in message.data]
-            if len(values) != 6 or not all(math.isfinite(value) for value in values):
+            if len(values) not in (6, 13) or not all(math.isfinite(value) for value in values):
                 raise RuntimeError("invalid odometry_timing provenance payload")
-            sample_timestamp_us = int(round(values[1]))
-            sync_timestamp_us = int(round(values[2]))
-            if (
-                abs(values[1] - sample_timestamp_us) > 1.0e-6
-                or abs(values[2] - sync_timestamp_us) > 1.0e-6
-                or values[5] not in (0.0, 1.0)
-            ):
-                raise RuntimeError("invalid odometry_timing integer/boolean provenance field")
-            odometry_timing.append(
-                OdomTimingRecord(
-                    bag_time_s=bag_time_s,
-                    callback_receipt_time_s=values[0],
-                    sample_timestamp_us=sample_timestamp_us,
-                    sync_timestamp_us=sync_timestamp_us,
-                    mapped_sample_time_s=values[3],
-                    filtered_offset_s=values[4],
-                    history_inserted=values[5] == 1.0,
+            if len(values) == 6:
+                sample_timestamp_us = int(round(values[1]))
+                sync_timestamp_us = int(round(values[2]))
+                if (
+                    abs(values[1] - sample_timestamp_us) > 1.0e-6
+                    or abs(values[2] - sync_timestamp_us) > 1.0e-6
+                    or values[5] not in (0.0, 1.0)
+                ):
+                    raise RuntimeError("invalid legacy odometry_timing provenance field")
+                odometry_timing.append(
+                    OdomTimingRecord(
+                        bag_time_s=bag_time_s,
+                        callback_receipt_time_s=values[0],
+                        sample_timestamp_us=sample_timestamp_us,
+                        sync_timestamp_us=sync_timestamp_us,
+                        mapped_sample_time_s=values[3],
+                        filtered_offset_s=values[4],
+                        history_inserted=values[5] == 1.0,
+                    )
                 )
-            )
+            else:
+                sequence = int(round(values[0]))
+                sample_timestamp_us = int(round(values[2]))
+                sync_timestamp_us = int(round(values[3]))
+                pre_last_sync_timestamp_us = int(round(values[10]))
+                boolean_indices = (6, 7, 11, 12)
+                if (
+                    sequence < 0
+                    or abs(values[0] - sequence) > 1.0e-6
+                    or abs(values[2] - sample_timestamp_us) > 1.0e-6
+                    or abs(values[3] - sync_timestamp_us) > 1.0e-6
+                    or abs(values[10] - pre_last_sync_timestamp_us) > 1.0e-6
+                    or any(values[index] not in (0.0, 1.0) for index in boolean_indices)
+                ):
+                    raise RuntimeError("invalid checkpointed odometry_timing provenance field")
+                odometry_timing.append(
+                    OdomTimingRecord(
+                        bag_time_s=bag_time_s,
+                        callback_receipt_time_s=values[1],
+                        sample_timestamp_us=sample_timestamp_us,
+                        sync_timestamp_us=sync_timestamp_us,
+                        mapped_sample_time_s=values[4],
+                        filtered_offset_s=values[5],
+                        history_inserted=values[7] == 1.0,
+                        sequence=sequence,
+                        history_reset_required=values[6] == 1.0,
+                        pre_filtered_offset_s=values[8],
+                        pre_last_receipt_time_s=values[9],
+                        pre_last_sync_timestamp_us=pre_last_sync_timestamp_us,
+                        pre_have_filtered_offset=values[11] == 1.0,
+                        pre_have_last_observation=values[12] == 1.0,
+                    )
+                )
         elif topic == UPDATE_INPUT_TOPIC:
             values = [float(value) for value in message.data]
             if len(values) != 13 or not all(math.isfinite(value) for value in values):
@@ -367,7 +418,10 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
     state_stamps.sort(key=lambda item: item[0])
     aruco.sort(key=lambda item: item.bag_time_s)
     odometry.sort(key=lambda item: item.bag_time_s)
-    odometry_timing.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
+    if odometry_timing and all(item.sequence is not None for item in odometry_timing):
+        odometry_timing.sort(key=lambda item: int(item.sequence))
+    else:
+        odometry_timing.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
     estimator_inputs.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
     marker_events.sort()
     landing_state_events.sort()
@@ -422,6 +476,24 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
     accepted_aruco = match_accepted_aruco(accepted_stamps, aruco)
     if require_provenance and (not odometry_timing or not estimator_inputs):
         raise RuntimeError("replay provenance topics exist but contain no usable records")
+    if require_provenance:
+        checkpointed = all(
+            item.sequence is not None
+            and item.history_reset_required is not None
+            and item.pre_filtered_offset_s is not None
+            and item.pre_last_receipt_time_s is not None
+            and item.pre_last_sync_timestamp_us is not None
+            and item.pre_have_filtered_offset is not None
+            and item.pre_have_last_observation is not None
+            for item in odometry_timing
+        )
+        if not checkpointed:
+            raise RuntimeError(
+                "formal replay requires checkpointed odometry timing provenance with production order"
+            )
+        sequences = [int(item.sequence) for item in odometry_timing if item.sequence is not None]
+        if any(current != previous + 1 for previous, current in zip(sequences, sequences[1:])):
+            raise RuntimeError("odometry timing provenance contains a production sequence gap")
     return {
         "aruco": aruco,
         "accepted_aruco": accepted_aruco,
@@ -534,8 +606,78 @@ def build_replay_input(
         raise RuntimeError("episode has no production trajectory origins")
 
     if inputs["provenance_available"]:
+        timing_records: list[OdomTimingRecord] = inputs["odometry_timing"]
+        checkpointed = bool(timing_records) and all(
+            record.sequence is not None
+            and record.pre_filtered_offset_s is not None
+            and record.pre_last_receipt_time_s is not None
+            and record.pre_last_sync_timestamp_us is not None
+            and record.pre_have_filtered_offset is not None
+            and record.pre_have_last_observation is not None
+            for record in timing_records
+        )
+        if checkpointed:
+            first = timing_records[0]
+            lines.append(
+                "TIMING_STATE "
+                + " ".join(
+                    format(float(value), ".17g")
+                    for value in (
+                        first.pre_filtered_offset_s,
+                        first.pre_last_receipt_time_s,
+                        first.pre_last_sync_timestamp_us,
+                        int(bool(first.pre_have_filtered_offset)),
+                        int(bool(first.pre_have_last_observation)),
+                    )
+                )
+            )
+            # timing audit 独立于 estimator INPUT/PREDICT；严格按 production callback sequence
+            # 重放，禁止 ROS receipt rollback 或 rosbag timestamp tie 改写 mapper 的有状态顺序。
+            for index, timing in enumerate(timing_records):
+                lines.append(
+                    "TIMING "
+                    + " ".join(
+                        str(value)
+                        for value in (
+                            index,
+                            timing.callback_receipt_time_s,
+                            timing.sample_timestamp_us,
+                            timing.sync_timestamp_us,
+                        )
+                    )
+                )
+            estimator_events: list[tuple[float, float, int, str]] = []
+            for record in inputs["estimator_inputs"]:
+                values = (
+                    record.sample_time_s,
+                    record.marker_id,
+                    *record.relative_position,
+                    *record.orientation_wxyz,
+                    *record.uav_velocity_ned_mps,
+                )
+                estimator_events.append(
+                    (
+                        record.callback_receipt_time_s,
+                        record.bag_time_s,
+                        0,
+                        "INPUT " + " ".join(format(float(value), ".17g") for value in values),
+                    )
+                )
+            for trajectory in trajectories:
+                estimator_events.append(
+                    (
+                        trajectory.publish_time_s,
+                        trajectory.bag_time_s,
+                        1,
+                        f"PREDICT {trajectory.index} {trajectory.publish_time_s:.17g}",
+                    )
+                )
+            estimator_events.sort(key=lambda item: (item[0], item[1], item[2]))
+            lines.extend(event[3] for event in estimator_events)
+            return "\n".join(lines) + "\n"
+
         events: list[tuple[float, float, int, str]] = []
-        for index, timing in enumerate(inputs["odometry_timing"]):
+        for index, timing in enumerate(timing_records):
             events.append(
                 (
                     timing.callback_receipt_time_s,
@@ -662,7 +804,7 @@ def parse_replay_output(
             valid = fields[2] == "1"
             timings[index] = {"valid": valid}
             if valid:
-                if len(fields) != 6:
+                if len(fields) not in (6, 11):
                     raise RuntimeError("unexpected replay timing field count")
                 timings[index].update(
                     {
@@ -671,6 +813,16 @@ def parse_replay_output(
                         "history_reset_required": fields[5] == "1",
                     }
                 )
+                if len(fields) == 11:
+                    timings[index].update(
+                        {
+                            "pre_filtered_offset_s": float(fields[6]),
+                            "pre_last_receipt_time_s": float(fields[7]),
+                            "pre_last_sync_timestamp_us": int(fields[8]),
+                            "pre_have_filtered_offset": fields[9] == "1",
+                            "pre_have_last_observation": fields[10] == "1",
+                        }
+                    )
             continue
         if fields[0] != "P":
             continue
@@ -707,6 +859,62 @@ def error_distribution(values: Sequence[float]) -> dict[str, float | int | None]
     }
 
 
+def _timing_event_context(
+    records: Sequence[OdomTimingRecord],
+    timings: dict[int, dict[str, Any]],
+    index: int,
+) -> dict[str, Any]:
+    production = records[index]
+    replay = timings.get(index)
+    previous = records[index - 1] if index > 0 else None
+    next_record = records[index + 1] if index + 1 < len(records) else None
+
+    def compact(record: Optional[OdomTimingRecord]) -> Optional[dict[str, Any]]:
+        if record is None:
+            return None
+        return {
+            "sequence": record.sequence,
+            "bag_time_s": record.bag_time_s,
+            "callback_receipt_time_s": record.callback_receipt_time_s,
+            "sample_timestamp_us": record.sample_timestamp_us,
+            "sync_timestamp_us": record.sync_timestamp_us,
+            "observed_offset_s": (
+                record.callback_receipt_time_s - record.sync_timestamp_us * 1.0e-6
+            ),
+            "filtered_offset_s": record.filtered_offset_s,
+            "mapped_sample_time_s": record.mapped_sample_time_s,
+            "history_reset_required": record.history_reset_required,
+            "history_inserted": record.history_inserted,
+        }
+
+    current = compact(production)
+    assert current is not None
+    current.update(
+        {
+            "receipt_time_delta_from_previous_s": None
+            if previous is None
+            else production.callback_receipt_time_s - previous.callback_receipt_time_s,
+            "sample_timestamp_delta_from_previous_us": None
+            if previous is None
+            else production.sample_timestamp_us - previous.sample_timestamp_us,
+            "sync_timestamp_delta_from_previous_us": None
+            if previous is None
+            else production.sync_timestamp_us - previous.sync_timestamp_us,
+            "pre_filtered_offset_s": production.pre_filtered_offset_s,
+            "pre_last_receipt_time_s": production.pre_last_receipt_time_s,
+            "pre_last_sync_timestamp_us": production.pre_last_sync_timestamp_us,
+            "pre_have_filtered_offset": production.pre_have_filtered_offset,
+            "pre_have_last_observation": production.pre_have_last_observation,
+        }
+    )
+    return {
+        "previous_event": compact(previous),
+        "current_event": current,
+        "next_event": compact(next_record),
+        "replay": replay,
+    }
+
+
 def compare_timing_provenance(
     records: Sequence[OdomTimingRecord], timings: dict[int, dict[str, Any]]
 ) -> dict[str, Any]:
@@ -714,19 +922,145 @@ def compare_timing_provenance(
     offset_errors: list[float] = []
     valid_count = 0
     first_invalid_index: Optional[int] = None
+    first_divergence: Optional[dict[str, Any]] = None
+    reset_mismatch_count = 0
+    pre_state_mismatch_count = 0
+    sequence_gap_indices: list[int] = []
+
+    for index in range(1, len(records)):
+        previous = records[index - 1].sequence
+        current = records[index].sequence
+        if previous is not None and current is not None and current != previous + 1:
+            sequence_gap_indices.append(index)
+
     for index, production in enumerate(records):
         replay = timings.get(index)
         if replay is None or not replay.get("valid", False):
             if first_invalid_index is None:
                 first_invalid_index = index
+            if first_divergence is None:
+                first_divergence = {
+                    "first_divergence_index": index,
+                    "first_divergence_time_s": production.callback_receipt_time_s,
+                    "first_divergence_field": "valid_mapping",
+                    "production_value": True,
+                    "replay_value": False,
+                    "absolute_error": None,
+                    "root_cause_classification": "replay_rejected_recorded_valid_event",
+                    **_timing_event_context(records, timings, index),
+                }
             continue
+
         valid_count += 1
-        mapped_errors.append(
-            abs(float(replay["mapped_sample_time_s"]) - production.mapped_sample_time_s)
+        mapped_error = abs(
+            float(replay["mapped_sample_time_s"]) - production.mapped_sample_time_s
         )
-        offset_errors.append(
-            abs(float(replay["filtered_offset_s"]) - production.filtered_offset_s)
+        offset_error = abs(
+            float(replay["filtered_offset_s"]) - production.filtered_offset_s
         )
+        mapped_errors.append(mapped_error)
+        offset_errors.append(offset_error)
+
+        reset_mismatch = (
+            production.history_reset_required is not None
+            and bool(replay.get("history_reset_required"))
+            != production.history_reset_required
+        )
+        if reset_mismatch:
+            reset_mismatch_count += 1
+
+        pre_state_mismatch = False
+        if production.pre_have_last_observation is not None:
+            pre_state_mismatch = any(
+                (
+                    replay.get("pre_have_filtered_offset")
+                    != production.pre_have_filtered_offset,
+                    replay.get("pre_have_last_observation")
+                    != production.pre_have_last_observation,
+                    replay.get("pre_last_sync_timestamp_us")
+                    != production.pre_last_sync_timestamp_us,
+                    replay.get("pre_filtered_offset_s")
+                    is None
+                    or abs(
+                        float(replay["pre_filtered_offset_s"])
+                        - float(production.pre_filtered_offset_s)
+                    )
+                    > 1.0e-12,
+                    replay.get("pre_last_receipt_time_s")
+                    is None
+                    or abs(
+                        float(replay["pre_last_receipt_time_s"])
+                        - float(production.pre_last_receipt_time_s)
+                    )
+                    > 1.0e-12,
+                )
+            )
+        if pre_state_mismatch:
+            pre_state_mismatch_count += 1
+
+        divergence_field: Optional[str] = None
+        production_value: Any = None
+        replay_value: Any = None
+        absolute_error: Optional[float] = None
+        classification: Optional[str] = None
+        if pre_state_mismatch:
+            divergence_field = "mapper_pre_state"
+            production_value = {
+                "filtered_offset_s": production.pre_filtered_offset_s,
+                "last_receipt_time_s": production.pre_last_receipt_time_s,
+                "last_sync_timestamp_us": production.pre_last_sync_timestamp_us,
+                "have_filtered_offset": production.pre_have_filtered_offset,
+                "have_last_observation": production.pre_have_last_observation,
+            }
+            replay_value = {
+                key: replay.get(key)
+                for key in (
+                    "pre_filtered_offset_s",
+                    "pre_last_receipt_time_s",
+                    "pre_last_sync_timestamp_us",
+                    "pre_have_filtered_offset",
+                    "pre_have_last_observation",
+                )
+            }
+            classification = "event_order_or_missing_timing_event"
+        elif reset_mismatch:
+            divergence_field = "history_reset_required"
+            production_value = production.history_reset_required
+            replay_value = replay.get("history_reset_required")
+            classification = "history_reset_semantics"
+        elif mapped_error > SAMPLE_TIME_MAX_ERROR_S:
+            divergence_field = "mapped_sample_time_s"
+            production_value = production.mapped_sample_time_s
+            replay_value = replay["mapped_sample_time_s"]
+            absolute_error = mapped_error
+            classification = (
+                "missing_initial_mapper_state_provenance"
+                if index == 0 and production.pre_have_last_observation is None
+                else "mapper_math_or_state_divergence"
+            )
+        elif offset_error > SAMPLE_TIME_MAX_ERROR_S:
+            divergence_field = "filtered_offset_s"
+            production_value = production.filtered_offset_s
+            replay_value = replay["filtered_offset_s"]
+            absolute_error = offset_error
+            classification = (
+                "missing_initial_mapper_state_provenance"
+                if index == 0 and production.pre_have_last_observation is None
+                else "mapper_math_or_state_divergence"
+            )
+
+        if first_divergence is None and divergence_field is not None:
+            first_divergence = {
+                "first_divergence_index": index,
+                "first_divergence_time_s": production.callback_receipt_time_s,
+                "first_divergence_field": divergence_field,
+                "production_value": production_value,
+                "replay_value": replay_value,
+                "absolute_error": absolute_error,
+                "root_cause_classification": classification,
+                **_timing_event_context(records, timings, index),
+            }
+
     coverage = valid_count / len(records) if records else 0.0
     mapped = error_distribution(mapped_errors)
     offset = error_distribution(offset_errors)
@@ -739,9 +1073,16 @@ def compare_timing_provenance(
         "mapped_sample_time_abs_error_s": mapped,
         "filtered_offset_abs_error_s": offset,
         "first_invalid_index": first_invalid_index,
+        "production_sequence_gap_indices": sequence_gap_indices,
+        "history_reset_mismatch_count": reset_mismatch_count,
+        "pre_state_mismatch_count": pre_state_mismatch_count,
+        "first_divergence": first_divergence,
         "pass": bool(
             records
             and coverage >= 0.99
+            and not sequence_gap_indices
+            and reset_mismatch_count == 0
+            and pre_state_mismatch_count == 0
             and max_mapped <= SAMPLE_TIME_MAX_ERROR_S
             and max_offset <= SAMPLE_TIME_MAX_ERROR_S
         ),
