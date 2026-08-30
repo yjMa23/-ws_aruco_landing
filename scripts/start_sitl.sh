@@ -729,13 +729,23 @@ if [[ -n "$stale_processes" ]]; then
 fi
 
 declare -a child_pids=()
+detector_pid=""
 recorder_pid=""
 
+pid_is_excluded() {
+  local pid="$1"
+  shift
+  local excluded_pid
+  for excluded_pid in "$@"; do
+    [[ -n "$excluded_pid" && "$pid" == "$excluded_pid" ]] && return 0
+  done
+  return 1
+}
+
 groups_alive() {
-  local excluded_pid="${1:-}"
   local pid
   for pid in "${child_pids[@]}"; do
-    [[ -n "$excluded_pid" && "$pid" == "$excluded_pid" ]] && continue
+    pid_is_excluded "$pid" "$@" && continue
     if kill -0 -- "-$pid" 2>/dev/null; then
       return 0
     fi
@@ -745,10 +755,10 @@ groups_alive() {
 
 signal_groups() {
   local signal="$1"
-  local excluded_pid="${2:-}"
+  shift
   local pid
   for pid in "${child_pids[@]}"; do
-    [[ -n "$excluded_pid" && "$pid" == "$excluded_pid" ]] && continue
+    pid_is_excluded "$pid" "$@" && continue
     kill -"$signal" -- "-$pid" 2>/dev/null || true
   done
 }
@@ -766,28 +776,42 @@ cleanup() {
   if ((${#child_pids[@]})); then
     echo
     echo "Stopping SITL processes..."
-    if [[ -n "$recorder_pid" ]]; then
-      # Keep rosbag alive until detector/controller publishers have stopped so the
-      # final callback cannot be truncated into an incomplete diagnostic frame.
-      signal_groups INT "$recorder_pid"
+    if [[ -n "$recorder_pid" && -n "$detector_pid" ]]; then
+      # Stop image/physics/control producers first, then let the detector finish
+      # its last callback while rosbag is still recording. This preserves each
+      # no-header Planar diagnostic frame as an all-or-nothing callback bundle.
+      signal_groups INT "$detector_pid" "$recorder_pid"
       for _ in {1..25}; do
-        groups_alive "$recorder_pid" || break
+        groups_alive "$detector_pid" "$recorder_pid" || break
         sleep 0.2
       done
-      if groups_alive "$recorder_pid"; then
-        signal_groups TERM "$recorder_pid"
+      if groups_alive "$detector_pid" "$recorder_pid"; then
+        signal_groups TERM "$detector_pid" "$recorder_pid"
         for _ in {1..10}; do
-          groups_alive "$recorder_pid" || break
+          groups_alive "$detector_pid" "$recorder_pid" || break
           sleep 0.2
         done
       fi
-      if groups_alive "$recorder_pid"; then
-        signal_groups KILL "$recorder_pid"
+      if groups_alive "$detector_pid" "$recorder_pid"; then
+        signal_groups KILL "$detector_pid" "$recorder_pid"
         for _ in {1..5}; do
-          groups_alive "$recorder_pid" || break
+          groups_alive "$detector_pid" "$recorder_pid" || break
           sleep 0.1
         done
       fi
+
+      signal_process_group "$detector_pid" INT
+      for _ in {1..25}; do
+        kill -0 -- "-$detector_pid" 2>/dev/null || break
+        sleep 0.2
+      done
+      if kill -0 -- "-$detector_pid" 2>/dev/null; then
+        signal_process_group "$detector_pid" TERM
+        sleep 0.5
+      fi
+      kill -0 -- "-$detector_pid" 2>/dev/null &&
+        signal_process_group "$detector_pid" KILL
+
       signal_process_group "$recorder_pid" INT
       for _ in {1..25}; do
         kill -0 -- "-$recorder_pid" 2>/dev/null || break
@@ -872,6 +896,7 @@ start_process "camera bridge" ros2 run ros_gz_bridge parameter_bridge \
 start_process "ArUco detector" ros2 launch aruco_detector aruco_detector.launch.py \
   "config_file:=$aruco_detector_config_path" \
   use_sim_time:=true
+detector_pid="${child_pids[${#child_pids[@]}-1]}"
 
 if [[ "$auto_confirm_controller" != "true" ]]; then
   [[ -t 0 ]] || die "an interactive terminal is required for the controller safety confirmation; automation must pass --auto-confirm-controller explicitly"
