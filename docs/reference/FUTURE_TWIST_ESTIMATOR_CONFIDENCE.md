@@ -6,14 +6,20 @@
 
 > `DeckMotionEstimator` 自身的 acceleration / angular-acceleration uncertainty，是否能够识别会在 `0.5 s` Future Twist 中造成大尾部误差的 acceleration estimate？
 
-但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。实际执行结果是 **replay equivalence 未通过**，因此本阶段按预注册规则停止在 replay 数据流缺口，不进入 confidence correlation、quintile、tail capture，也不实现 production confidence law。
+但在读取 estimator covariance 和进行任何 Ground Truth correlation 之前，必须先证明固定 Bag 可以离线等价重放 production estimator。2026-08-15 旧固定 Bag 的首次执行因缺失 timing/event-order provenance 未通过；2026-08-30 新增 mapper checkpoint 与统一 estimator event sequence 后，Marine `static_s1 + combined_s1` 最小 replay-observable smoke 已达到 strict equivalence PASS。confidence correlation、quintile、tail capture 仍未执行，因为必须先用同一 provenance 契约冻结新的正式 4×3 数据集。
 
 ## 2. 固定数据与因果边界
 
-只使用：
+历史根因分析使用：
 
 ```text
 results/deck_motion_shadow_planar_marine_refinelm_local7m_20260815
+```
+
+replay closure 使用：
+
+```text
+results/deck_motion_shadow_replay_order_smoke_20260830
 ```
 
 覆盖：
@@ -35,9 +41,9 @@ static / rollpitch / combined / rigid_body_motion
 /fmu/out/vehicle_odometry
 ```
 
-本阶段没有读取 scenario phase、MotionProfile 未来状态或 future Ground Truth 来生成 replay 输入；也没有运行新 SITL、换 seed、删除失败 episode 或修改旧 `evaluation.json`。
+本阶段没有读取 scenario phase、MotionProfile 未来状态或 future Ground Truth 来生成 replay 输入；没有换 seed、删除失败 episode 或修改旧正式 `evaluation.json`。2026-08-30 只新增运行了允许的 Marine safe-altitude `static seed1 + combined seed1` provenance smoke，没有运行正式 4×3。
 
-Ground Truth correlation 没有执行，因为 replay equivalence gate 已经失败。
+Ground Truth correlation 仍未执行；当前阻塞已从 replay equivalence 转移为“先冻结新的 replay-observable Marine 正式 4×3 数据集”。
 
 ## 3. Replay architecture
 
@@ -200,21 +206,29 @@ mapped_sample_time = px4_sample_timestamp + filtered_offset
 
 #### Minimum recorded provenance
 
-不新增自定义消息包。固定使用只读 shadow diagnostic：
+不新增自定义消息包。固定使用三条只读 shadow diagnostic：
 
 ```text
 /landing/deck_motion_shadow/replay_provenance/odometry_timing
   std_msgs/msg/Float64MultiArray
-  [callback_ros_receipt_time_s,
+  [timing_sequence,
+   callback_ros_receipt_time_s,
    px4_sample_timestamp_us,
    px4_sync_timestamp_us,
    mapped_odometry_sample_time_s,
    filtered_px4_to_ros_offset_s,
-   vehicle_pose_history_inserted]
+   history_reset_required,
+   vehicle_pose_history_inserted,
+   pre_filtered_offset_s,
+   pre_last_receipt_time_s,
+   pre_last_sync_timestamp_us,
+   pre_have_filtered_offset,
+   pre_have_last_observation]
 
 /landing/deck_motion_shadow/replay_provenance/update_input
   std_msgs/msg/Float64MultiArray
-  [aruco_callback_ros_receipt_time_s,
+  [estimator_event_sequence,
+   aruco_callback_ros_receipt_time_s,
    image_sample_time_s,
    relative_position_ned_x_m,
    relative_position_ned_y_m,
@@ -227,23 +241,30 @@ mapped_sample_time = px4_sample_timestamp + filtered_offset
    image_time_uav_velocity_ned_y_mps,
    image_time_uav_velocity_ned_z_mps,
    marker_id]
+
+/landing/deck_motion_shadow/replay_provenance/trajectory_origin
+  std_msgs/msg/Float64MultiArray
+  [estimator_event_sequence,
+   trajectory_publish_time_s,
+   production_estimator_sample_time_s]
 ```
 
-第一条在 clock mapping 成功后发布，并额外记录该 mapped sample 是否真正插入 `VehiclePoseHistory`；即使 history 因严格单调性拒绝，本次 mapping 仍会改变 clock mapper 的后续状态，因此也必须保留。第二条只在 production 已经得到有效的 `relative_deck_pose_ned` 和 image-time UAV velocity、并实际完成一次 `DeckMotionEstimator::update()` 调用后发布。因此第二条是 estimator 的原子 causal update input，不需要 offline replay 再从 Bag wall receipt、camera pose 或 pose history 猜测它。
+`odometry_timing` 在 mapper update 前保存完整 checkpoint，并记录 production timing callback sequence；这样即使 recorder 开始时 mapper 已有 filter history，offline 也能从首个已录 event 的 pre-state 确定性恢复。`update_input` 只在 production 实际完成一次 `DeckMotionEstimator::update()` 调用后发布，是 estimator 的原子 causal update input。`trajectory_origin` 在 production 调用 PREDICT 的同一 control callback 内发布，并与 `update_input` 共用 `estimator_event_sequence`。
 
-`/aruco/pose_source` 继续作为 detector/source 诊断记录，但它不是 `DeckMotionEstimator::update()` 的数学输入。`marker_id` 必须记录在原子 update input 中，避免跨 topic receipt 顺序产生歧义。
+统一 event sequence 是跨 topic causality 的唯一 production-order truth。rosbag receive/write timestamp 仍保留用于 topic pairing 与诊断，但不能再用作 `INPUT/PREDICT` tie-break；2026-08-30 smoke 已观察到两轮各有 2 个 event 的 bag rank 与 production sequence rank 不同。
 
-两条 diagnostic 只能 publish/record/offline consume：不得订阅回 controller，不得改变 estimator state，不得成为 landing window、下降、触地或 safety gate 输入。Ground Truth 仍只能由 offline evaluator 读取，绝不能用于构造 replay estimator input。
+`/aruco/pose_source` 继续作为 detector/source 诊断记录，但它不是 `DeckMotionEstimator::update()` 的数学输入。`marker_id` 必须记录在原子 update input 中。
+
+三条 diagnostic 只能 publish/record/offline consume：不得订阅回 controller，不得改变 estimator state，不得成为 landing window、下降、触地或 safety gate 输入。Ground Truth 仍只能由 offline evaluator 读取，绝不能用于构造 replay estimator input。
 
 #### Production vs offline replay contract
 
 新的 production-math replay 正式路径固定为：
 
 ```text
-recorded update_input
-→ same C++ DeckMotionEstimator::update()
-recorded trajectory publish time
-→ same C++ DeckMotionEstimator::predict()
+recorded update_input + trajectory_origin
+→ restore unified production estimator_event_sequence
+→ same C++ DeckMotionEstimator::update()/predict() in production order
 → compare recorded production origin
 ```
 
@@ -268,6 +289,8 @@ max error <= 1e-5
 
 - 新 Bag 缺任一 provenance topic 或字段非有限/长度非法；
 - recorded odometry timing 无法按同一 clock-mapper 规则复现 mapped sample time；
+- mapper pre-state/history-reset provenance 不一致或 timing sequence 出现 gap；
+- estimator event sequence 重复/缺失/gap，或 trajectory provenance 无法唯一匹配 production origin；
 - estimator update-input coverage 不足以解释 production trajectory origin；
 - strict equivalence 任一冻结门失败；
 - production 与 replay 的第一个不同输入仍不可定位。
@@ -338,7 +361,44 @@ REPLAY EQUIVALENCE = FAIL
 | rigid_body_motion_s2 | 0.019277 | 0.064140 | 0.002108 | 0.002881 |
 | rigid_body_motion_s3 | 0.015564 | 0.058268 | 0.001765 | 0.002627 |
 
-## 7. 已定位的数据流缺口
+### 6.2 2026-08-30 provenance-complete strict replay closure
+
+旧固定 Bag 的 FAIL 结果保留为缺失 provenance 的历史证据，不被覆盖。新增 mapper checkpoint 与统一 estimator event sequence 后，只重新录制 Marine safe-altitude `static_s1 + combined_s1`，strict `--require-provenance` 结果为：
+
+| episode | timing replay | paired origins | event seq input / predict | bag-order disagreement | strict equivalence |
+| --- | ---: | ---: | ---: | ---: | --- |
+| static_s1 | 4654 / 4654 | 621 / 621 | 908 / 621 | 2 events | PASS |
+| combined_s1 | 4709 / 4709 | 622 / 622 | 920 / 622 | 2 events | PASS |
+
+两轮共同满足：
+
+```text
+mapped sample time max error = 0 s
+filtered offset max error = 0 s
+mapper pre-state mismatch = 0
+history reset mismatch = 0
+production timing sequence gap = 0
+estimator event sequence gap = 0
+duplicate estimator event sequence = 0
+
+sample time P95 / max = 0 / 0
+relative position P95 / max = 0 / 0
+orientation P95 / max = 0 / 0
+linear velocity P95 / max = 0 / 0
+linear acceleration P95 / max = 0 / 0
+angular velocity P95 / max = 0 / 0
+angular acceleration P95 / max = 0 / 0
+```
+
+因此最小闭环结论更新为：
+
+```text
+REPLAY PROVENANCE CLOSURE = PASS
+```
+
+该 PASS 只证明 replay-observable 数据流可以精确恢复 production estimator，不等于 covariance/confidence hypothesis 已通过。下一步必须先用同一 provenance 契约冻结新的 Marine 正式 4×3 数据集，再在该固定数据上做 confidence 分析。
+
+## 7. 历史数据流缺口与最终闭合根因
 
 固定 Bag 中 `/fmu/out/vehicle_odometry` 的 rosbag timestamp 是 recorder 的 wall-clock receipt time，而 production node 在：
 
@@ -375,7 +435,12 @@ filtered_offset
 
 因此离线只能通过 trajectory `header.stamp` 与 rosbag wall receipt 的 epoch 差来近似恢复 callback ROS receipt time。trajectory recorder latency 本身存在约毫秒级抖动，无法恢复 node subscription callback 的逐帧精确时刻。
 
-这不是 `float`/JSON serialization 精度问题，而是 production input dataflow 中一个未记录的时间量。
+这不是 `float`/JSON serialization 精度问题，而是 production input dataflow 中一个未记录的时间量。后续 provenance smoke 又证明有两个独立根因：
+
+1. recorder 开始时 `Px4RosTimeMapper` 可能已经存在 filtered state / callback prehistory；通过在每个 timing event 中记录 update 前 mapper checkpoint，首个已录 event 可以恢复该状态；
+2. 即使 callback ROS time 相同，rosbag 跨 topic receive/write timestamp 也不能代表单线程 executor 的真实 callback 执行顺序。`static_s1` 与 `combined_s1` 都实际观察到 production sequence 中 PREDICT 在 INPUT 前、但 bag write rank 相反的事件；通过 `update_input + trajectory_origin` 共用统一 estimator event sequence 后恢复 production order。
+
+两项修复都只增加 shadow-only replay provenance；`Px4RosTimeMapper` filtering math 与 `DeckMotionEstimator` production math 均未修改。
 
 ## 8. Best-effort timing sensitivity check
 
@@ -416,7 +481,7 @@ rotation angular-acceleration covariance 为：
 DeckMotionEstimate.rotation_covariance[6:9, 6:9]
 ```
 
-但由于 replay equivalence 未通过，本阶段 **没有提取、评分或解释这些 covariance**，也没有生成：
+最小 smoke strict replay 已通过，但本阶段仍 **没有提取、评分或解释这些 covariance**，因为新的正式 replay-observable Marine 4×3 数据集尚未冻结，也没有生成：
 
 ```text
 uncertainty vs acceleration-error Pearson/Spearman
@@ -428,40 +493,33 @@ static/dynamic confidence comparison
 因此 translation confidence hypothesis 与 rotation confidence hypothesis 当前都只能标记：
 
 ```text
-NOT TESTED — blocked by replay equivalence
+NOT TESTED — pending replay-observable formal 4×3 dataset freeze
 ```
 
 不能归类为 Confidence-Supported，也不能归类为 Confidence-Rejected。
 
 ## 10. 下一最小实验
 
-下一任务不是 covariance-derived confidence A/B，而是先让 production replay input 可观测。
+当前唯一下一任务是：
 
-最小方案是在 shadow-only 诊断路径记录 estimator 真正消费的 causal update input / timing，例如标准消息组合记录：
+> **Replay-observable Marine 4×3 formal dataset freeze**
 
-```text
-image sample time
-relative_deck_pose_ned
-image-time uav_velocity_ned
-marker_id
-VehiclePoseHistory mapped sample timing provenance
-```
+固定 `static / rollpitch / combined / rigid_body_motion × seed 1/2/3`、safe altitude、现有参数与阈值，录制三类 provenance，并逐轮运行 `--require-provenance`。每轮必须同时满足 Safety/Planar Board gate、timing provenance、estimator event ordering 与 strict origin equivalence；任一轮失败都先停在第一个 divergence，不进入 covariance scoring。
 
-或至少记录 `/clock` 与 `vehicle_odometry_callback()` 使用的 ROS receipt time / mapped odometry sample time。该诊断不得接入 controller，也不得改变 estimator 算法或参数。
-
-由于 2026-08-15 固定 Bag 已经缺失上述量，不能通过修改离线脚本把它事后无损恢复。只有新的 replay-observable 证据先证明同一 production math 可以达到冻结 equivalence gate，才允许再次进入 covariance confidence scoring。
+只有新的正式 4×3 全部 strict PASS 后，才在该固定数据上执行 covariance/confidence correlation、quintile、tail capture，并决定 trusted horizon / confidence law；本阶段不提前实现 Predictive Landing Window、prediction-informed reference、动态 touchdown、NMPC 或 RL。
 
 ## 11. 安全边界
 
 本阶段保持：
 
 ```text
-production DeckMotionEstimator 未修改
-px4_aruco_landing_node 未修改
+production DeckMotionEstimator math 未修改
+Px4RosTimeMapper filtering math 未修改
+px4_aruco_landing_node 只增加 shadow-only replay provenance
 px4_aruco_landing.yaml 未修改
 Planar Board / RefineLM / SUBPIX 未修改
 shadow hard gates 未修改
 controller / descent / contact / NMPC 未修改
 ```
 
-没有运行新的 SITL。Ground Truth 没有进入 estimator、replay candidate 或 controller。
+只运行了新的 Marine safe-altitude `static seed1 + combined seed1` 最小 SITL smoke，没有执行正式 4×3。两轮 descent/contact/penetration/`NAV_LAND`/Disarm/terminal stabilization 均为 0，Safety/Planar Board gate 均 PASS。Ground Truth 没有进入 estimator、replay candidate 或 controller。

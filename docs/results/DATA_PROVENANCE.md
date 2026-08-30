@@ -38,6 +38,27 @@ smoke 包含失败、被替代和重试审计目录，所以递归评测文件�
 
 本次本地路径迁移前后分别对全部 373 个 `.db3` / `.mcap` 文件逐一计算 SHA256；排序后的哈希集合完全一致，证明 rosbag 数据库字节未改变。
 
+## Replay provenance closure smoke
+
+2026-08-30 新增最小 replay-observable Marine safe-altitude 证据：
+
+```text
+results/deck_motion_shadow_replay_order_smoke_20260830
+```
+
+它只包含 `static_s1` 与 `combined_s1`，不是正式 Marine 4×3。两轮 Safety/Planar Board gate 均 PASS；strict `--require-provenance` 结果为 `1243/1243` trajectory origins 配对，timing provenance 为 `4654/4654 + 4709/4709`，mapped sample time、filtered offset 与全部 estimator origin state error 均为 0，estimator sequence gap/duplicate 为 0。两轮各观察到 2 个 production sequence rank 与 rosbag cross-topic write rank 不同的 event，证明 bag timestamp 不能作为 callback tie-break。
+
+| 文件 | SHA256 |
+| --- | --- |
+| root `manifest.json` | `463a8bd1adf80b952f152dc85144998a99f079b15d4228e9f04d4570af73ef26` |
+| `static_s1/manifest.json` | `f0fb450f302b1ec229be50f5109372c02f2dc5d4e06dda729dba0684cb48d4c4` |
+| `static_s1/evaluation.json` | `63663646ee7ace49fd03a78666f3ff834521a0ff880879d2fe0097611e12bcd6` |
+| `combined_s1/manifest.json` | `645457a7fb676893b63c8a1c31a3dcdf9263c2108c290a956dd4193aa874cc9b` |
+| `combined_s1/evaluation.json` | `24934cbfb68d63bad0a4f5b23583e023e883f6234f0492ec0abe7ea26dd46daf` |
+| `future_twist_estimator_replay.json` | `ba7c9747bed262089bdbbfab04e816c2bb5177b736a162eb8f04abb514e480dd` |
+
+原始 Bag 仍留在 `results/` 本地证据目录，不进入 Git。本次 Git 只记录代码、测试与文档，不提交 Bag、`build/`、`install/` 或 `log/`。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：

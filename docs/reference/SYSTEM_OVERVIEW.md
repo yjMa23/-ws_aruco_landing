@@ -50,7 +50,7 @@ Marine 的独立 `aruco_marine_vessel.sdf` 已切换到 `vrx_wamv_landing`。wor
 
 marine 中同一 `MotionProfile` 驱动与官方 `wamv/base_link` 对齐的 canonical `vessel_body`，neutral reference 为 world z≈0.2 m；固定 `T_vessel_deck` 使用 `r_VD=[0,0,1.8] m`、`R_V_D=I`，把 raw vessel state 转为 landing deck center，neutral deck center 仍为 z≈2.0 m。`rigid_body_kinematics` 显式加入 `R(ω×r)` lever-arm 线速度，因此 roll/pitch 同时改变 deck orientation 与 deck-center position/velocity。`/simulation/deck/ground_truth_raw` 在 marine 表示 vessel raw state，最终 `/simulation/deck/ground_truth` 仍表示 deck center。
 
-WAM-V / ocean 单模型通过 `gz sdf -k`，完整 marine world 在 `gz sdf -k` 中会触发 sdformat CLI 缺少 `model://` find callback 的已知限制；实际 `gz sim` server smoke 已成功解析 include，加载 `vrx::WaveVisual`、`vrx_wamv_landing` 的 VelocityControl / OdometryPublisher，并正确读取 CWR `amplitude=0.06 m`、`period=4.0 s` 等参数，未出现 missing plugin/mesh/shader/texture。当前全仓构建与测试为 `392 tests, 0 errors, 0 failures, 0 skipped`。
+WAM-V / ocean 单模型通过 `gz sdf -k`，完整 marine world 在 `gz sdf -k` 中会触发 sdformat CLI 缺少 `model://` find callback 的已知限制；实际 `gz sim` server smoke 已成功解析 include，加载 `vrx::WaveVisual`、`vrx_wamv_landing` 的 VelocityControl / OdometryPublisher，并正确读取 CWR `amplitude=0.06 m`、`period=4.0 s` 等参数，未出现 missing plugin/mesh/shader/texture。当前全仓构建与测试为 `400 tests, 0 errors, 0 failures, 0 skipped`。
 
 Marine Planar Board 初版 IPPE-only 改造后的 2026-08-11 headless smoke 与 2026-08-13 正式矩阵保留为修复前证据；它们确认 static current-normal 跨 seed 持续失败，并用于后续离线根因诊断。2026-08-15 在保持同一 Board geometry、SUBPIX、候选连续性权重、shadow 参数与 hard gate 不变的前提下，detector 在合法最佳 IPPE 候选之后加入全可见 Board corners 的 `solvePnPRefineLM`，并在 refined pose 非有限、点落到相机后方、deck normal 翻面、超过既有 reprojection gate 或 RMSE 变差时安全回退原 IPPE pose。修复后的 `static seed1` 与 `rollpitch seed1` headless smoke 均完成 GNSS rendezvous、Planar Board 捕获并达到 `WAIT_LANDING_WINDOW`；两轮 Safety/Planar Board gate 均通过，static current-normal 为 `0.176°/0.361° RMSE/P95`，rollpitch 为 `0.149°/0.249°`，且 descent/contact/penetration/`NAV_LAND`/Disarm/nonfinite 均为 0、`touchdown_confirmed=false`、terminal stabilization 未应用。Future Twist/0.5 s 完整 shadow hard gate 仍失败，不属于本次修复验收。当前 shell 的 `DISPLAY` 与 `WAYLAND_DISPLAY` 都为空，所以 ID4/5/6/7 实际 GUI 视觉布置仍标记为 `GUI visual verification pending`。
 
@@ -169,6 +169,27 @@ Shadow 输出为：
 可信时域话题标记。非法输入、时间倒退、离群、翻转姿态和长期丢失不会刷新可信
 时域。该 shadow 在 `TrajectorySetpoint` 发布后运行，未接入 MPC、生产位置估计、
 着陆窗口、下降参考、触地或状态机。
+
+2026-08-30 已完成 replay provenance closure。只读 shadow diagnostic 记录：
+
+```text
+odometry_timing:
+  production callback sequence
+  callback receipt / PX4 sample+sync timestamp
+  mapped sample time / filtered offset / history reset+insert
+  Px4RosTimeMapper update 前 checkpoint state
+
+update_input:
+  unified estimator event sequence
+  callback receipt / image sample time
+  relative pose / image-time UAV velocity / marker id
+
+trajectory_origin:
+  unified estimator event sequence
+  trajectory publish time / production estimator sample time
+```
+
+`update_input` 与 `trajectory_origin` 使用同一单线程 production event sequence；离线 strict replay 不再用 rosbag 跨 topic write timestamp 决定 `INPUT/PREDICT` 先后。新的 Marine safe-altitude `static_s1 + combined_s1` provenance-complete smoke 已达到 `621/621 + 622/622 = 1243/1243` trajectory origin 配对，timing provenance 分别 `4654/4654`、`4709/4709`，mapped sample time、filtered offset、mapper pre-state/history-reset mismatch、event sequence gap/duplicate 与全部 estimator origin state error 均为 0。两轮 Safety Gate 与 Planar Board Gate 均 PASS；下降、接触、穿透、`NAV_LAND`、自动 Disarm 和 terminal stabilization 均未发生。
 
 ## 7. 水平跟踪
 

@@ -124,16 +124,15 @@
 
 必须完成：
 
-1. replay timing provenance closure。
-2. production-math offline replay 与在线 origin 等价性验证。
-3. covariance / confidence 与真实预测误差的相关性、分位数和 tail capture 分析。
-4. 明确 translation 与 rotation 是否可共用 confidence 逻辑；没有证据不得强行统一。
-5. 明确最终生产接口：
+1. Replay-observable Marine 正式 4×3 数据冻结，并逐轮通过 production-math strict replay equivalence。
+2. covariance / confidence 与真实预测误差的相关性、分位数和 tail capture 分析。
+3. 明确 translation 与 rotation 是否可共用 confidence 逻辑；没有证据不得强行统一。
+4. 明确最终生产接口：
    - 必用预测量；
    - 仅诊断预测量；
    - trusted horizon；
    - invalid / stale / low-confidence 行为。
-6. 若旧 CA full-twist 外推不适合全部场景，允许采用最小的 confidence-gated blend / model selection，但必须先由固定数据证明，再修改 production estimator。
+5. 若旧 CA full-twist 外推不适合全部场景，允许采用最小的 confidence-gated blend / model selection，但必须先由固定数据证明，再修改 production estimator。
 
 本阶段退出条件：
 
@@ -398,96 +397,88 @@ wave spectrum / configured motion spectrum
 
 ---
 
-## 5. 当前阶段：replay timing provenance closure
+## 5. 当前阶段：Replay-observable Marine 4×3 formal dataset freeze
 
-当前只执行短时预测与可信度闭环的第一步，不能提前进入 landing-window 或 controller 改造。
-
-### 5.1 当前问题
-
-固定 Marine 12 Bag 已能重放全部 trajectory origin，但生产在线状态与 offline production-math replay 仍无法达到预注册等价门。主要缺失 provenance 是：
+replay timing/event-order provenance closure 已完成，不再作为待办重复开发。2026-08-30 Marine safe-altitude `static_s1 + combined_s1` strict replay 已证明：
 
 ```text
-vehicle_odometry_callback() ROS receipt time
-→ PX4→ROS filtered clock offset
-→ VehiclePoseHistory mapped sample time
-→ image-time pose/velocity interpolation
-→ estimator update
+static_s1:
+  timing provenance 4654 / 4654 = 100%
+  paired origins 621 / 621 = 100%
+
+combined_s1:
+  timing provenance 4709 / 4709 = 100%
+  paired origins 622 / 622 = 100%
+
+mapped sample time max error = 0
+filtered offset max error = 0
+mapper pre-state mismatch = 0
+history reset mismatch = 0
+estimator event sequence gap / duplicate = 0 / 0
+all estimator origin state P95 / max = 0 / 0
+Safety Gate = PASS
+Planar Board Gate = PASS
 ```
 
-旧 Bag 没有完整记录这条 timing history，因此不能合法用于 covariance confidence 的精确 replay ground truth。
+两个 replay 根因已经闭合：
 
-### 5.2 本轮任务边界
+1. recorder 开始时 `Px4RosTimeMapper` 已存在 filter history，现通过 update 前 mapper checkpoint 恢复；
+2. rosbag 跨 topic write order 不等于单线程 production callback order，现通过 `update_input + trajectory_origin` 共用的 estimator event sequence 恢复。
 
-本轮只允许增加 **shadow-only diagnostic / replay provenance**，不得改变：
+### 5.1 当前唯一任务
+
+生成新的 **replay-observable Marine 正式 4×3 数据集**，固定：
 
 ```text
-deck_motion_estimator.cpp/.hpp production math
-Planar Board detector / RefineLM / SUBPIX
-relative MPC / rule-based controller
-landing window
-relative descent / final descent
-touchdown / terminal stabilization
-shadow hard gates
+scenarios = static, rollpitch, combined, rigid_body_motion
+seeds = 1, 2, 3
+environment = marine
+safe altitude only
 ```
 
-不得为了本轮结果调整 seed、阈值或 prediction 参数。
+每轮都必须记录三类 replay provenance，并对正式 Bag 逐轮执行 `--require-provenance` strict replay。不得复用缺失 provenance 的 2026-08-15 正式 Bag 作为 confidence ground truth，也不得覆盖任何旧结果目录。
 
-### 5.3 已完成的 provenance observability
+### 5.2 正式数据冻结验收门
 
-当前已经实现并通过普通测试/最小 SITL smoke 的内容不再作为后续任务重复开发：
+每轮必须同时满足：
 
 ```text
-shared Px4RosTimeMapper
-odometry callback ROS receipt provenance
-PX4 sample/sync timestamp provenance
-mapped odometry sample time + filtered offset
-VehiclePoseHistory insertion result
-image sample time
-relative_deck_pose_ned
-image-time uav_velocity_ned
-marker_id
+Safety Gate PASS
+Planar Board Gate PASS
+
+timing provenance coverage >= 99%
+mapped sample time max error <= 1e-6 s
+filtered offset max error <= 1e-6 s
+mapper pre-state mismatch = 0
+history reset mismatch = 0
+timing sequence gap = 0
+
+estimator event sequence gap = 0
+duplicate estimator event sequence = 0
+paired origin coverage >= 99%
+sample time max error <= 1e-6 s
+each state vector P95 <= 1e-6
+each state vector max <= 1e-5
 ```
 
-诊断使用标准 ROS 2 消息发布，只进入 Bag/offline replay；没有进入 production controller、
-landing window 或 `DeckMotionEstimator` 数学。Marine `static seed1 + combined seed1` 已生成
-provenance-complete Bag，且两轮 safety/Planar Board gate 均通过。
+下降、接触、穿透、`NAV_LAND`、自动 Disarm、terminal stabilization 继续保持关闭。不得为了让正式矩阵通过而换 seed、调整 Board/estimator/Future Twist 阈值或放宽 replay tolerance。
 
-### 5.4 当前唯一实施顺序
+### 5.3 正式数据冻结后的处理
 
-1. 对现有 `static_s1`、`combined_s1` provenance-complete Bag 运行 `--require-provenance` strict production replay。
-2. 先核验 recorded odometry timing 与共享 `Px4RosTimeMapper` 重算结果逐帧一致，包括 mapped sample time、filtered offset、history reset/insertion 语义。
-3. 再核验 recorded `update_input` 与 replay estimator update 顺序、sample time、relative pose、orientation、UAV velocity、marker ID 完全一致。
-4. 对每个 production trajectory origin 比较 sample time、relative position、orientation、linear velocity/acceleration、angular velocity/acceleration，并输出 RMSE/P95/max、worst timestamp/field/scenario。
-5. 若两轮都满足冻结 equivalence gate，则把 timing provenance 标记为 closed，并把下一任务推进到 replay-observable Marine 正式 4×3 数据冻结。
-6. 若仍失败，立即停止在第一个不同 input/event，定位剩余缺失 provenance 或 production/replay math 分叉；不得调 estimator、换 seed 或放宽 tolerance。
-7. 只有新的正式 4×3 数据 equivalence 也通过后，才进入 covariance/confidence correlation、quintile、tail-capture 分析。
+只有新的 4×3 replay-observable 数据集全部通过 provenance/equivalence gate 后，才允许：
 
-### 5.5 本轮验收门
+1. 冻结 manifest、配置快照、evaluation/replay JSON 和数据 provenance；
+2. 在同一正式数据上执行 covariance/confidence correlation、quintile、tail-capture；
+3. 根据证据决定 trusted horizon / confidence law 是否成立；
+4. 再进入 Predictive Landing Window 的严格 A/B。
 
-最小 smoke 必须满足：
-
-```text
-coverage >= 99%
-sample time max <= 1e-6 s
-state vector P95 <= 1e-6
-state vector max <= 1e-5
-```
-
-同时：
-
-- 新 diagnostic 不改变 control output。
-- descent/contact/penetration/`NAV_LAND`/Disarm 必须保持 `0`。
-- Future position/normal/yaw 现有 regression 不得被破坏。
-- `colcon test-result --verbose` 必须 0 failure。
-- `git diff --check` 必须通过。
-
-若 provenance 已完整但仍不能达到 equivalence gate：停止，不放宽 tolerance；定位新的缺失输入或 production/replay 数学分叉。
+若任一正式 episode strict replay FAIL，立即停在第一个 divergence event，先闭合数据可复现性，不进入 confidence、landing-window、reference/controller、动态 touchdown、NMPC 或 RL。
 
 ---
 
-## 6. 当前预测闭环完成后的立即下一步
+## 6. 正式数据冻结后的预测闭环
 
-当前预测闭环完整收口后，不继续无限打磨 estimator。下一开发任务固定为：
+新的 replay-observable Marine 4×3 正式数据集冻结后，不继续无限打磨 estimator。先在该固定数据上完成 covariance/confidence correlation、quintile、tail-capture，并据证据冻结 trusted horizon / confidence law；只有这一步通过，下一开发任务才是：
 
 > **Predictive Landing Window：用可信 future pose / 必要 twist + trusted horizon，在下降前预测未来安全窗口，并与 current-state reactive window 做严格 A/B。**
 

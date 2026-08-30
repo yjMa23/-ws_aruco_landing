@@ -59,17 +59,23 @@ from analyze_future_twist_causality import (  # noqa: E402
 )
 from replay_deck_motion_estimator import (  # noqa: E402
     ArucoRecord,
+    EstimatorInputRecord,
     OdomTimingRecord,
     ReplayPrediction,
     TrajectoryOrigin,
+    TrajectoryOriginOrderRecord,
     accepted_sample_schedule,
     bag_to_ros_time,
+    build_estimator_event_order,
     clamp_aruco_event_time,
     compare_replay,
     compare_timing_provenance,
     latest_landing_state,
     match_accepted_aruco,
+    match_trajectory_order_provenance,
+    parse_estimator_input_provenance,
     parse_replay_output,
+    parse_trajectory_origin_order_provenance,
 )
 
 
@@ -349,6 +355,114 @@ class DeckMotionShadowTests(unittest.TestCase):
         metrics = compare_timing_provenance(records, replay)
         self.assertEqual(metrics["production_sequence_gap_indices"], [1])
         self.assertFalse(metrics["pass"])
+
+    def test_estimator_replay_uses_production_sequence_over_bag_write_order(self) -> None:
+        zero = (0.0, 0.0, 0.0)
+        identity = (1.0, 0.0, 0.0, 0.0)
+        trajectories = [
+            TrajectoryOrigin(0, 10.002, 38.060, 37.984, zero, identity, zero, zero, zero, zero)
+        ]
+        inputs = [
+            EstimatorInputRecord(
+                bag_time_s=10.001,
+                callback_receipt_time_s=38.060,
+                sample_time_s=38.020,
+                relative_position=zero,
+                orientation_wxyz=identity,
+                uav_velocity_ned_mps=zero,
+                marker_id=23,
+                sequence=101,
+            )
+        ]
+        provenance = {
+            0: TrajectoryOriginOrderRecord(10.003, 100, 38.060, 37.984)
+        }
+        events, audit = build_estimator_event_order(
+            inputs, trajectories, provenance, require_provenance=True
+        )
+        self.assertEqual([event["event_type"] for event in events], ["PREDICT", "INPUT"])
+        self.assertEqual([event["sequence"] for event in events], [100, 101])
+        self.assertEqual(audit["bag_order_disagreement_count"], 2)
+        self.assertIsNotNone(audit["first_order_divergence"])
+        self.assertTrue(audit["pass"])
+
+    def test_estimator_replay_event_sequence_fails_closed_on_duplicate_and_gap(self) -> None:
+        zero = (0.0, 0.0, 0.0)
+        identity = (1.0, 0.0, 0.0, 0.0)
+        trajectories = [
+            TrajectoryOrigin(0, 10.0, 1.0, 0.9, zero, identity, zero, zero, zero, zero)
+        ]
+        duplicate = [
+            EstimatorInputRecord(10.1, 1.1, 1.0, zero, identity, zero, 1, sequence=5)
+        ]
+        with self.assertRaisesRegex(RuntimeError, "duplicate estimator event sequence"):
+            build_estimator_event_order(
+                duplicate,
+                trajectories,
+                {0: TrajectoryOriginOrderRecord(10.0, 5, 1.0, 0.9)},
+                require_provenance=True,
+            )
+        with self.assertRaisesRegex(RuntimeError, "estimator event sequence gap"):
+            build_estimator_event_order(
+                [EstimatorInputRecord(10.1, 1.1, 1.0, zero, identity, zero, 1, sequence=7)],
+                trajectories,
+                {0: TrajectoryOriginOrderRecord(10.0, 5, 1.0, 0.9)},
+                require_provenance=True,
+            )
+
+    def test_estimator_replay_event_sequence_fails_closed_on_missing_provenance(self) -> None:
+        zero = (0.0, 0.0, 0.0)
+        identity = (1.0, 0.0, 0.0, 0.0)
+        trajectories = [
+            TrajectoryOrigin(0, 10.0, 1.0, 0.9, zero, identity, zero, zero, zero, zero)
+        ]
+        with self.assertRaisesRegex(RuntimeError, "missing trajectory origin ordering provenance"):
+            build_estimator_event_order([], trajectories, {}, require_provenance=True)
+        with self.assertRaisesRegex(RuntimeError, "missing production sequence"):
+            build_estimator_event_order(
+                [EstimatorInputRecord(10.1, 1.1, 1.0, zero, identity, zero, 1)],
+                trajectories,
+                {0: TrajectoryOriginOrderRecord(10.0, 5, 1.0, 0.9)},
+                require_provenance=True,
+            )
+
+    def test_estimator_replay_parses_new_provenance_and_rejects_non_integral_sequence(self) -> None:
+        update = parse_estimator_input_provenance(
+            [100.0, 38.060, 38.020, 1.0, 2.0, 3.0, 1.0, 0.0, 0.0, 0.0, 4.0, 5.0, 6.0, 23.0],
+            bag_time_s=10.0,
+        )
+        self.assertEqual(update.sequence, 100)
+        self.assertEqual(update.marker_id, 23)
+        origin = parse_trajectory_origin_order_provenance(
+            [101.0, 38.060, 37.984], bag_time_s=10.1
+        )
+        self.assertEqual(origin.sequence, 101)
+        with self.assertRaisesRegex(RuntimeError, "non-integral sequence"):
+            parse_estimator_input_provenance(
+                [100.5, 38.060, 38.020, 1.0, 2.0, 3.0, 1.0, 0.0, 0.0, 0.0, 4.0, 5.0, 6.0, 23.0],
+                bag_time_s=10.0,
+            )
+        with self.assertRaisesRegex(RuntimeError, "non-integral sequence"):
+            parse_trajectory_origin_order_provenance([101.25, 38.060, 37.984], 10.1)
+
+    def test_estimator_replay_trajectory_provenance_matching_fails_closed(self) -> None:
+        zero = (0.0, 0.0, 0.0)
+        identity = (1.0, 0.0, 0.0, 0.0)
+        trajectories = [
+            TrajectoryOrigin(0, 10.0, 1.0, 0.9, zero, identity, zero, zero, zero, zero)
+        ]
+        matched = match_trajectory_order_provenance(
+            trajectories,
+            [TrajectoryOriginOrderRecord(10.01, 10, 1.0, 0.9)],
+            require_provenance=True,
+        )
+        self.assertEqual(matched[0].sequence, 10)
+        with self.assertRaisesRegex(RuntimeError, "cannot uniquely match trajectory provenance"):
+            match_trajectory_order_provenance(
+                trajectories,
+                [TrajectoryOriginOrderRecord(10.01, 10, 1.1, 0.9)],
+                require_provenance=True,
+            )
 
     def test_estimator_replay_equivalence_fails_closed_on_origin_mismatch(self) -> None:
         zero = (0.0, 0.0, 0.0)

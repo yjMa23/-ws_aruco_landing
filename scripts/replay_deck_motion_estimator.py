@@ -139,6 +139,204 @@ class ReplayPrediction:
     angular_acceleration: Optional[Vector3]
 
 
+def _nonnegative_integral_sequence(value: float, context: str) -> int:
+    sequence = int(round(value))
+    if sequence < 0 or abs(value - sequence) > 1.0e-6:
+        raise RuntimeError(f"non-integral sequence in {context} provenance")
+    return sequence
+
+
+def parse_estimator_input_provenance(
+    values: Sequence[float], bag_time_s: float
+) -> EstimatorInputRecord:
+    """解析新旧 update_input；新格式额外携带 production event sequence。"""
+
+    if len(values) not in (13, 14) or not all(math.isfinite(value) for value in values):
+        raise RuntimeError("invalid update_input provenance payload")
+    offset = 1 if len(values) == 14 else 0
+    sequence = (
+        _nonnegative_integral_sequence(values[0], "update_input") if offset else None
+    )
+    marker_index = 12 + offset
+    marker_id = int(round(values[marker_index]))
+    if abs(values[marker_index] - marker_id) > 1.0e-9:
+        raise RuntimeError("non-integral marker_id in update_input provenance")
+    return EstimatorInputRecord(
+        bag_time_s=bag_time_s,
+        callback_receipt_time_s=values[offset],
+        sample_time_s=values[offset + 1],
+        relative_position=(values[offset + 2], values[offset + 3], values[offset + 4]),
+        orientation_wxyz=(
+            values[offset + 5], values[offset + 6], values[offset + 7], values[offset + 8]
+        ),
+        uav_velocity_ned_mps=(
+            values[offset + 9], values[offset + 10], values[offset + 11]
+        ),
+        marker_id=marker_id,
+        sequence=sequence,
+    )
+
+
+def parse_trajectory_origin_order_provenance(
+    values: Sequence[float], bag_time_s: float
+) -> TrajectoryOriginOrderRecord:
+    """解析 trajectory origin 的 production event sequence 与双时间锚点。"""
+
+    if len(values) != 3 or not all(math.isfinite(value) for value in values):
+        raise RuntimeError("invalid trajectory_origin provenance payload")
+    return TrajectoryOriginOrderRecord(
+        bag_time_s=bag_time_s,
+        sequence=_nonnegative_integral_sequence(values[0], "trajectory_origin"),
+        publish_time_s=values[1],
+        sample_time_s=values[2],
+    )
+
+
+def match_trajectory_order_provenance(
+    trajectories: Sequence[TrajectoryOrigin],
+    provenance: Sequence[TrajectoryOriginOrderRecord],
+    require_provenance: bool = False,
+) -> dict[int, TrajectoryOriginOrderRecord]:
+    """用 publish/sample 双时间锚点唯一匹配 provenance，禁止按数组下标猜测。"""
+
+    if require_provenance and not provenance:
+        raise RuntimeError("missing trajectory origin ordering provenance")
+    matched: dict[int, TrajectoryOriginOrderRecord] = {}
+    used_sequences: set[int] = set()
+    for record in provenance:
+        candidates = [
+            trajectory
+            for trajectory in trajectories
+            if abs(trajectory.publish_time_s - record.publish_time_s) <= SAMPLE_TIME_MAX_ERROR_S
+            and abs(trajectory.sample_time_s - record.sample_time_s) <= SAMPLE_TIME_MAX_ERROR_S
+        ]
+        if len(candidates) != 1:
+            raise RuntimeError(
+                "cannot uniquely match trajectory provenance: "
+                f"sequence={record.sequence} publish_time={record.publish_time_s:.9f} "
+                f"sample_time={record.sample_time_s:.9f} candidates={len(candidates)}"
+            )
+        trajectory = candidates[0]
+        if trajectory.index in matched:
+            raise RuntimeError(
+                f"production trajectory {trajectory.index} matched by duplicate provenance"
+            )
+        if record.sequence in used_sequences:
+            raise RuntimeError(f"duplicate estimator event sequence {record.sequence}")
+        matched[trajectory.index] = record
+        used_sequences.add(record.sequence)
+    if require_provenance and len(matched) != len(trajectories):
+        missing = sorted(trajectory.index for trajectory in trajectories if trajectory.index not in matched)
+        raise RuntimeError(
+            "missing trajectory origin ordering provenance for production trajectories: "
+            + ",".join(str(index) for index in missing[:10])
+        )
+    return matched
+
+
+def build_estimator_event_order(
+    estimator_inputs: Sequence[EstimatorInputRecord],
+    trajectories: Sequence[TrajectoryOrigin],
+    trajectory_order: dict[int, TrajectoryOriginOrderRecord],
+    require_provenance: bool = False,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """按 production sequence 恢复 INPUT/PREDICT 严格执行顺序并审计 bag 顺序分叉。"""
+
+    if require_provenance and len(trajectory_order) != len(trajectories):
+        raise RuntimeError("missing trajectory origin ordering provenance")
+
+    events: list[dict[str, Any]] = []
+    for record in estimator_inputs:
+        if record.sequence is None:
+            if require_provenance:
+                raise RuntimeError("update_input provenance is missing production sequence")
+            continue
+        events.append(
+            {
+                "event_type": "INPUT",
+                "sequence": int(record.sequence),
+                "bag_time_s": record.bag_time_s,
+                "callback_time_s": record.callback_receipt_time_s,
+                "record": record,
+            }
+        )
+    for trajectory in trajectories:
+        order = trajectory_order.get(trajectory.index)
+        if order is None:
+            if require_provenance:
+                raise RuntimeError("missing trajectory origin ordering provenance")
+            continue
+        events.append(
+            {
+                "event_type": "PREDICT",
+                "sequence": order.sequence,
+                "bag_time_s": order.bag_time_s,
+                "callback_time_s": order.publish_time_s,
+                "trajectory": trajectory,
+            }
+        )
+
+    events.sort(key=lambda event: event["sequence"])
+    sequences = [int(event["sequence"]) for event in events]
+    duplicate_sequences = sorted(
+        {sequence for sequence in sequences if sequences.count(sequence) > 1}
+    )
+    gaps = [
+        {
+            "previous_sequence": previous,
+            "current_sequence": current,
+        }
+        for previous, current in zip(sequences, sequences[1:])
+        if current != previous + 1
+    ]
+
+    bag_events = sorted(events, key=lambda event: (event["bag_time_s"], event["sequence"]))
+    disagreements = [
+        index
+        for index, (production, bag_event) in enumerate(zip(events, bag_events))
+        if production["sequence"] != bag_event["sequence"]
+    ]
+    first_order_divergence = None
+    if disagreements:
+        index = disagreements[0]
+        production = events[index]
+        bag_event = bag_events[index]
+        first_order_divergence = {
+            "rank": index,
+            "production_sequence": production["sequence"],
+            "production_event_type": production["event_type"],
+            "production_bag_time_s": production["bag_time_s"],
+            "bag_order_sequence": bag_event["sequence"],
+            "bag_order_event_type": bag_event["event_type"],
+            "bag_order_time_s": bag_event["bag_time_s"],
+        }
+
+    audit = {
+        "provenance_available": bool(events) and len(trajectory_order) == len(trajectories),
+        "input_sequence_count": sum(event["event_type"] == "INPUT" for event in events),
+        "trajectory_sequence_count": sum(event["event_type"] == "PREDICT" for event in events),
+        "total_sequence_count": len(events),
+        "duplicate_sequence_count": len(duplicate_sequences),
+        "duplicate_sequences": duplicate_sequences,
+        "sequence_gap_count": len(gaps),
+        "first_sequence_gap": gaps[0] if gaps else None,
+        "first_order_divergence": first_order_divergence,
+        "bag_order_disagreement_count": len(disagreements),
+        "pass": bool(events and not duplicate_sequences and not gaps),
+    }
+    if require_provenance and duplicate_sequences:
+        raise RuntimeError(f"duplicate estimator event sequence {duplicate_sequences[0]}")
+    if require_provenance and gaps:
+        first = gaps[0]
+        raise RuntimeError(
+            "estimator event sequence gap: "
+            f"{first['previous_sequence']} -> {first['current_sequence']}"
+        )
+    if require_provenance and not audit["pass"]:
+        raise RuntimeError("estimator event ordering provenance is incomplete")
+    return events, audit
+
+
 def percentile(values: Sequence[float], probability: float) -> Optional[float]:
     clean = sorted(value for value in values if math.isfinite(value))
     if not clean:
@@ -242,9 +440,10 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
     missing = required - topic_types.keys()
     if missing:
         raise RuntimeError("bag is missing required replay topics: " + ", ".join(sorted(missing)))
-    provenance_topics = {ODOMETRY_TIMING_TOPIC, UPDATE_INPUT_TOPIC}
-    provenance_available = provenance_topics <= topic_types.keys()
-    if require_provenance and not provenance_available:
+    provenance_topics = {ODOMETRY_TIMING_TOPIC, UPDATE_INPUT_TOPIC, TRAJECTORY_ORIGIN_TOPIC}
+    provenance_available = {ODOMETRY_TIMING_TOPIC, UPDATE_INPUT_TOPIC} <= topic_types.keys()
+    event_order_provenance_available = provenance_topics <= topic_types.keys()
+    if require_provenance and not event_order_provenance_available:
         missing_provenance = provenance_topics - topic_types.keys()
         raise RuntimeError(
             "bag is missing required replay provenance topics: "
@@ -257,6 +456,7 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
     odometry: list[OdomRecord] = []
     odometry_timing: list[OdomTimingRecord] = []
     estimator_inputs: list[EstimatorInputRecord] = []
+    trajectory_order_records: list[TrajectoryOriginOrderRecord] = []
     marker_events: list[tuple[float, int]] = []
     active_marker_count = 0
     landing_state_events: list[tuple[float, str]] = []
@@ -398,21 +598,11 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
                 )
         elif topic == UPDATE_INPUT_TOPIC:
             values = [float(value) for value in message.data]
-            if len(values) != 13 or not all(math.isfinite(value) for value in values):
-                raise RuntimeError("invalid update_input provenance payload")
-            marker_id = int(round(values[12]))
-            if abs(values[12] - marker_id) > 1.0e-9:
-                raise RuntimeError("non-integral marker_id in update_input provenance")
-            estimator_inputs.append(
-                EstimatorInputRecord(
-                    bag_time_s=bag_time_s,
-                    callback_receipt_time_s=values[0],
-                    sample_time_s=values[1],
-                    relative_position=(values[2], values[3], values[4]),
-                    orientation_wxyz=(values[5], values[6], values[7], values[8]),
-                    uav_velocity_ned_mps=(values[9], values[10], values[11]),
-                    marker_id=marker_id,
-                )
+            estimator_inputs.append(parse_estimator_input_provenance(values, bag_time_s))
+        elif topic == TRAJECTORY_ORIGIN_TOPIC:
+            values = [float(value) for value in message.data]
+            trajectory_order_records.append(
+                parse_trajectory_origin_order_provenance(values, bag_time_s)
             )
 
     state_stamps.sort(key=lambda item: item[0])
@@ -422,7 +612,11 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
         odometry_timing.sort(key=lambda item: int(item.sequence))
     else:
         odometry_timing.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
-    estimator_inputs.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
+    if estimator_inputs and all(item.sequence is not None for item in estimator_inputs):
+        estimator_inputs.sort(key=lambda item: int(item.sequence))
+    else:
+        estimator_inputs.sort(key=lambda item: (item.callback_receipt_time_s, item.bag_time_s))
+    trajectory_order_records.sort(key=lambda item: item.sequence)
     marker_events.sort()
     landing_state_events.sort()
     raw_trajectories.sort(key=lambda item: item[0])
@@ -472,9 +666,15 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
             )
         )
 
+    trajectory_order = match_trajectory_order_provenance(
+        trajectories,
+        trajectory_order_records,
+        require_provenance=require_provenance,
+    )
+
     accepted_stamps = accepted_sample_schedule([sample for _, sample in state_stamps])
     accepted_aruco = match_accepted_aruco(accepted_stamps, aruco)
-    if require_provenance and (not odometry_timing or not estimator_inputs):
+    if require_provenance and (not odometry_timing or not estimator_inputs or not trajectory_order):
         raise RuntimeError("replay provenance topics exist but contain no usable records")
     if require_provenance:
         checkpointed = all(
@@ -501,7 +701,10 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
         "odometry": odometry,
         "odometry_timing": odometry_timing,
         "estimator_inputs": estimator_inputs,
+        "trajectory_order": trajectory_order,
+        "trajectory_order_records": trajectory_order_records,
         "provenance_available": provenance_available,
+        "event_order_provenance_available": event_order_provenance_available,
         "marker_events": marker_events,
         "landing_state_events": landing_state_events,
         "trajectories": trajectories,
@@ -516,6 +719,7 @@ def load_episode_inputs(bag_path: Path, require_provenance: bool = False) -> dic
             VEHICLE_ODOMETRY_TOPIC: len(odometry),
             ODOMETRY_TIMING_TOPIC: len(odometry_timing),
             UPDATE_INPUT_TOPIC: len(estimator_inputs),
+            TRAJECTORY_ORIGIN_TOPIC: len(trajectory_order_records),
         },
     }
 
@@ -646,6 +850,38 @@ def build_replay_input(
                         )
                     )
                 )
+            if inputs.get("event_order_provenance_available", False):
+                estimator_events, ordering_audit = build_estimator_event_order(
+                    inputs["estimator_inputs"],
+                    trajectories,
+                    inputs["trajectory_order"],
+                    require_provenance=require_provenance,
+                )
+                inputs["estimator_event_ordering"] = ordering_audit
+                for event in estimator_events:
+                    if event["event_type"] == "INPUT":
+                        record = event["record"]
+                        values = (
+                            record.sample_time_s,
+                            record.marker_id,
+                            *record.relative_position,
+                            *record.orientation_wxyz,
+                            *record.uav_velocity_ned_mps,
+                        )
+                        lines.append(
+                            "INPUT "
+                            + " ".join(format(float(value), ".17g") for value in values)
+                        )
+                    else:
+                        trajectory = event["trajectory"]
+                        lines.append(
+                            f"PREDICT {trajectory.index} {trajectory.publish_time_s:.17g}"
+                        )
+                return "\n".join(lines) + "\n"
+
+            if require_provenance:
+                raise RuntimeError("formal replay requires estimator event ordering provenance")
+
             estimator_events: list[tuple[float, float, int, str]] = []
             for record in inputs["estimator_inputs"]:
                 values = (
@@ -1219,6 +1455,11 @@ def run_episode(
         metrics["strict_equivalence_pass"] = bool(
             metrics["strict_equivalence_pass"] and timing_metrics["pass"]
         )
+    ordering_metrics = inputs.get("estimator_event_ordering")
+    if ordering_metrics is not None:
+        metrics["strict_equivalence_pass"] = bool(
+            metrics["strict_equivalence_pass"] and ordering_metrics["pass"]
+        )
 
     result: dict[str, Any] = {
         "episode": episode_dir.name,
@@ -1234,6 +1475,7 @@ def run_episode(
             for status in sorted({item["status"] for item in updates})
         },
         "timing_provenance_replay": timing_metrics,
+        "estimator_event_ordering": ordering_metrics,
         "equivalence": metrics,
         "frames": frames,
     }
@@ -1331,7 +1573,8 @@ def main() -> int:
         "matrix_dir": str(args.matrix_dir),
         "require_provenance": args.require_provenance,
         "causal_topics": [
-            UPDATE_INPUT_TOPIC + " (formal estimator update input when present)",
+            UPDATE_INPUT_TOPIC + " (formal estimator update input and production sequence)",
+            TRAJECTORY_ORIGIN_TOPIC + " (formal PREDICT production sequence and origin pairing)",
             ODOMETRY_TIMING_TOPIC + " (formal receipt/mapped-time audit when present)",
             STATE_TOPIC + " (production accepted sample stamp for origin pairing)",
             TRAJECTORY_TOPIC + " (publish time and production origin for equivalence)",

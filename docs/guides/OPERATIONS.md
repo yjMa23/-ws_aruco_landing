@@ -130,14 +130,15 @@ ros2 topic echo /landing/deck_motion_shadow/status
 ros2 topic echo /landing/deck_motion_shadow/trusted_horizon_s
 ```
 
-Replay timing provenance 诊断使用两条只读标准消息 topic：
+Replay provenance 诊断使用三条只读标准消息 topic：
 
 ```bash
 ros2 topic echo /landing/deck_motion_shadow/replay_provenance/odometry_timing
 ros2 topic echo /landing/deck_motion_shadow/replay_provenance/update_input
+ros2 topic echo /landing/deck_motion_shadow/replay_provenance/trajectory_origin
 ```
 
-`odometry_timing` 记录 production callback ROS receipt time、PX4 sample/sync timestamp、filtered offset 和最终 mapped odometry sample time；`update_input` 原子记录 ArUco callback receipt、image sample time、relative deck pose、image-time UAV NED velocity 和 marker ID。它们只供 Bag/offline replay 使用，不进入 controller、landing decision 或 estimator feedback。
+`odometry_timing` 记录 production callback sequence、ROS receipt time、PX4 sample/sync timestamp、filtered offset、最终 mapped odometry sample time、history reset/insert 以及 update 前 `Px4RosTimeMapper` checkpoint；`update_input` 原子记录统一 estimator event sequence、ArUco callback receipt、image sample time、relative deck pose、image-time UAV NED velocity 和 marker ID；`trajectory_origin` 用同一 estimator event sequence 记录 PREDICT 的 publish time 与 production estimator sample time。三条 topic 只供 Bag/offline replay 使用，不进入 controller、landing decision 或 estimator feedback。
 
 Marine 使用 `rendezvous-altitude=7.0` 时应在 `/aruco/debug_image` 中确认 ID4/5/6/7 至少多个同帧可见，并检查：
 
@@ -176,10 +177,7 @@ Board 门 `9/12`、完整 shadow 硬门 `0/12`，作为 static 法向修复前�
 2026-08-15 RefineLM 后固定复验位于
 `results/deck_motion_shadow_planar_marine_refinelm_local7m_20260815`：安全门 `12/12`、
 Planar Board 门 `12/12`、完整 shadow 硬门仍为 `0/12`。后续新运行仍必须使用新目录，
-不得覆盖任一正式 Bag。Future Twist causal diagnosis 已完成；固定 Bag production-math replay
-因缺失 odometry callback ROS receipt-time provenance 未通过 equivalence gate。当前先补 replay
-timing provenance，不回调 Board hard gate、SUBPIX 或 shadow current-pose filter。命令中的 `7.0 m` 是本地高度目标，
-不是相机到甲板的直接距离；不同正式矩阵不得未经证据声明严格等高非劣效。
+不得覆盖任一正式 Bag。Future Twist causal diagnosis 已完成；旧固定 Bag production-math replay 因缺失 mapper prehistory 与跨 topic production event order provenance 未通过 equivalence gate。2026-08-30 新的 `static_s1 + combined_s1` safe-altitude provenance smoke 已完成 strict closure：两轮 timing coverage=100%，paired origins 分别 `621/621`、`622/622`，mapped sample time、filtered offset 与全部 estimator origin state error 均为 0，Safety/Planar Board 均 PASS。当前下一任务是新的 replay-observable Marine 正式 4×3 数据冻结，不回调 Board hard gate、SUBPIX 或 shadow current-pose filter。命令中的 `7.0 m` 是本地高度目标，不是相机到甲板的直接距离；不同正式矩阵不得未经证据声明严格等高非劣效。
 
 单 Bag 重新评测：
 
@@ -236,7 +234,7 @@ python3 scripts/run_deck_motion_shadow_experiments.py \
 
 runner 保持 `7.0 m` rendezvous safe-altitude 配置，并拒绝进入下降/接触状态。若 `combined` 因当前仿真边界不能完成最小诊断，可按同样方式将第二个 scenario 换成 `rigid_body_motion`，不得换 seed 追求更好数值。
 
-replay 直接调用 C++ `deck_motion_estimator_replay`，正式 provenance 模式消费 production 原子 `update_input`，不再从 rosbag wall receipt 估计 callback ROS time，也不使用人为毫秒级 shift。严格门失败时返回非零并 fail closed；不得放宽 tolerance 或越过 equivalence 去读取 covariance。完整契约见 [`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](../reference/FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。
+replay 直接调用 C++ `deck_motion_estimator_replay`。正式 provenance 模式按 `update_input + trajectory_origin` 的统一 production sequence 恢复 INPUT/PREDICT 顺序，并用 `odometry_timing` checkpoint 重放 mapper；rosbag 跨 topic write timestamp 只保留为诊断，不再承担 callback tie-break，也不使用人为毫秒级 shift。严格门失败时返回非零并 fail closed。新正式 4×3 数据必须先逐轮通过 strict replay，之后才允许读取 covariance。完整契约见 [`FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md`](../reference/FUTURE_TWIST_ESTIMATOR_CONFIDENCE.md)。
 
 ## 4. 跟踪模式
 
