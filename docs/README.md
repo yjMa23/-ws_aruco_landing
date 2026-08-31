@@ -18,6 +18,8 @@
 - [Prediction-informed Relative MPC](reference/PREDICTION_INFORMED_RELATIVE_MPC.md)
 - [Causal Relative-Velocity Innovation Lead 理论](reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD.md)
 - [Causal Relative-Velocity Innovation Lead 构建与验证](guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_BUILD.md)
+- [Causal Relative-Velocity Accepted-Innovation History 理论](reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY.md)
+- [Causal Relative-Velocity Accepted-Innovation History 构建与验证](guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_BUILD.md)
 - [Prediction-informed MPC dynamic readiness 结果](results/PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md)
 - [Causal Relative-Velocity Innovation Lead frozen replay](results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
