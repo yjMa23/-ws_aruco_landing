@@ -222,7 +222,9 @@ Further structural experiments have now also been completed:
 
 - one-memory ARX with offline GT state is a strong theoretical upper bound: held-out one-step RMSE/P95 improve about 43%/52% and 1 s rollout about 51%/54%; however GT state is not available online;
 - the same ARX family using only online-available Relative-MPC state / control / estimated deck acceleration improves held-out one-step prediction but its 1 s rollout diverges;
-- ridge-regularized, spectral-radius-constrained online-input ARX remains stable but still worsens the 1 s rollout versus the current ideal model. `RELATIVE_MPC_STABLE_ARX_NOT_SUPPORTED`.
+- ridge-regularized, spectral-radius-constrained online-input ARX remains stable but still worsens the 1 s rollout versus the current ideal model. `RELATIVE_MPC_STABLE_ARX_NOT_SUPPORTED`;
+- readiness-only memoryless acceleration-direction projection is rejected at the command contract: `0/6` dynamic episodes pass because it creates `132` per-cycle increment violations, worst `1.182 m/s²/cycle`;
+- the follow-up analytic direction-feasibility diagnosis confirms this is not just a missing smoother: among `168` direction-conflicting readiness samples only `36` are reachable inside the frozen acceleration/increment box, and among the 3 conflicting long speed-break endpoints only 1 is feasible. `READINESS_DIRECTION_CONFLICT_NOT_REACHABLE_UNDER_FROZEN_RATE_CONTRACT`.
 
 The important conclusion is therefore stronger than a single rejected parameter set: estimator-only fixes, simple fixed delays, static linear model correction, time-varying trusted-position objectives, alternate velocity-command MPC, PX4 gain/rate tuning, and GNSS velocity-only control have all failed either held-out prediction, solver reliability, true-relative-speed direction, or closed-loop Safety/GT-readiness gates. The unresolved 0.60 s -> 1.00 s gap is a coupled PX4-airframe closed-loop control limitation, not a single-observer or QP-compute defect.
 
@@ -243,5 +245,5 @@ Unchanged:
 Current package regression after the readiness-local diagnostic integration:
 
 ```text
-466 tests, 0 errors, 0 failures, 0 skipped
+467 tests, 0 errors, 0 failures, 0 skipped
 ```

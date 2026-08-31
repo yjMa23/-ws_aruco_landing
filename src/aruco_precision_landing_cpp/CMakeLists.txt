@@ -410,6 +410,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME readiness_direction_constraint_feasibility_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_readiness_direction_constraint_feasibility.py
+  )
+  set_tests_properties(
+    readiness_direction_constraint_feasibility_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME paper_results_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_paper_results.py
   )

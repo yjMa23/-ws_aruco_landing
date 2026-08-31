@@ -441,87 +441,91 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：readiness direction constraint-feasibility diagnosis
+### 5.2 下一最高价值任务：readiness-local Relative-MPC oracle input decomposition
 
-上一轮 memoryless acceleration-direction governor 已在 frozen dynamic 六 Bag 的 command-space hard gate 被拒绝：`0/6` episode 通过，累计 `132` 次 `0.25 m/s²/cycle/axis` input-increment 违规，最坏单周期增量 `1.182 m/s²`；同时仅覆盖 `3/11` 个 qualifying online long speed-break endpoint。该候选不得进入 closed-loop model、production 或 SITL，完整负结果见 `docs/results/READINESS_ACCELERATION_DIRECTION_GOVERNOR_COUNTERFACTUAL.md`。
+current-cycle direction governor 路线已经连续两级被 frozen evidence 排除：memoryless projection `0/6` 通过 command gate；后续解析 feasibility 中，524 个 readiness sample 的 168 个 direction conflict 只有 `36/168` 可在冻结 input-rate box 内修正，3 个 conflicting long speed-break endpoint 仅 `1/3` 可达非冲突 half-space。因此停止 governor / soft direction penalty / current-cycle half-space 路线，不运行 SITL。完整负结果见 `docs/results/READINESS_ACCELERATION_DIRECTION_GOVERNOR_COUNTERFACTUAL.md` 与 `docs/results/READINESS_DIRECTION_CONSTRAINT_FEASIBILITY.md`。
 
-下一轮不做 projection gain sweep，也不放宽现有 acceleration/increment 安全约束。目标是回答一个更基础的结构问题：**在当前已经冻结的 Relative-MPC command contract 下，readiness 样本所需的“非冲突 acceleration half-space”本身是否可达。**
+下一轮把因果问题上移到 Relative MPC 的**当前输入状态**：确认是哪一个 upstream state channel 在 readiness break 之前最有可能把 command history 推向错误方向。该阶段仍只使用 frozen six-bag offline replay，不修改 production estimator/controller。
 
-#### 5.2.1 Frozen constraint set
+#### 5.2.1 固定 oracle decomposition
 
-对每个 recorded control cycle，候选下一控制 `u_k` 必须同时满足：
-
-```text
--1.5 <= u_k,x <= 1.5 m/s²
--1.5 <= u_k,y <= 1.5 m/s²
-u_{k-1,x} - 0.25 <= u_k,x <= u_{k-1,x} + 0.25
-u_{k-1,y} - 0.25 <= u_k,y <= u_{k-1,y} + 0.25
-```
-
-其中 `u_{k-1}` 固定为 recorded production Relative-MPC previous control；不允许为了 counterfactual 先修改历史命令再扩大当前 feasible set。
-
-使用当前周期 online 可重建：
+使用现有 ROS-free `RelativeMpcController` helper 和 recorded previous-control slew state，对同一控制时刻构造以下固定对照：
 
 ```text
-v_eff = 0.95 * (p_sp - p_uav) + v_ff
-d_v   = v_eff - v_uav
+E0  ESTIMATED_REPLAY
+    当前 production estimated position error
+    + current estimated relative velocity
+    + current estimated deck velocity/acceleration
+
+O1  ORACLE_RELATIVE_VELOCITY_ONLY
+    只把 current relative velocity 替换为 offline GT
+    其余输入全部保持 E0
+
+O2  ORACLE_POSITION_ONLY
+    只把 current horizontal position error 替换为 offline GT
+    其余输入全部保持 E0
+
+O3  ORACLE_DECK_ACCELERATION_ONLY
+    只把 current deck acceleration 替换为 offline GT
+    其余输入全部保持 E0
+
+O4  ORACLE_RELATIVE_STATE
+    current position error + current relative velocity 使用 offline GT
+    deck acceleration 仍保持 production estimate
+
+O5  FULL_CURRENT_ORACLE_UPPER_BOUND
+    current relative state + deck acceleration 使用 offline GT
 ```
 
-对 `||d_v|| > epsilon` 的 readiness 样本，desired non-opposing half-space 定义为：
+Ground Truth 在本阶段只允许进入上述 oracle counterfactual 与 offline scoring，绝不能形成 production 输入。所有组必须继续使用同一个 horizon、cost、constraint、previous control、reference 与 solver 配置。
+
+#### 5.2.2 Scoring cohort
+
+不能只看全 WAIT 区间平均值。必须分别报告：
+
+- 全部 `WAIT_LANDING_WINDOW` samples；
+- online zero-reject streak `>=0.20 s` 的全部 samples；
+- long speed-break 前最后 `0.20 s` tail；
+- long speed-break endpoint；
+- combined / rigid_body_motion 逐 episode。
+
+主要 causal scoring 使用 offline physical relative velocity，比较每个 oracle 与 E0 的：
 
 ```text
-dot(u_k, d_v) >= 0
+first-control delta projection along true v_rel
+one-step true relative-speed change under fixed dt=0.05 s
+fraction improving true speed by >0.005 m/s
+fraction worsening true speed by >0.005 m/s
+command increment/absolute limit validity
+strict solver success
 ```
 
-这只是方向可行性条件，不代表该命令已被证明能改善真实 readiness。
+同时先验证 E0 replay provenance：recorded first-control vs ROS-free estimated replay P95 必须 `<=0.03 m/s²`，否则本阶段停止，不能解释 oracle 差异。
 
-#### 5.2.2 必须输出的可行性分类
+#### 5.2.3 预注册因果判定
 
-每个 readiness sample 分类为：
+只有某个单通道 oracle 在 long speed-break tail 上同时满足：
 
 ```text
-BASELINE_NON_CONFLICTING
-BASELINE_CONFLICTING_BUT_FEASIBLE
-BASELINE_CONFLICTING_AND_INFEASIBLE
-DIRECTION_DEGENERATE
+6/6 strict solve / finite = PASS
+no command-contract violation
+improving fraction >= 70%
+worsening fraction <= 15%
+mean one-step true relative-speed reduction >= 0.005 m/s
+至少 5/6 episode 的 effect direction 一致
 ```
 
-必须解析计算 frozen box 与 half-space 的交集，不使用 numerical optimizer 猜解。对于 feasible conflict sample，还要计算离 baseline command 最近的 feasible point 及所需最小 per-axis / L2 command change；该点只作为 geometry witness，不得接 production。
+并且效果明显强于其他单通道 oracle，才允许把该通道认定为下一 online 修复对象。
 
-同时单独统计：
+特别地，若 `O1 ORACLE_RELATIVE_VELOCITY_ONLY` 通过而 O2/O3 不通过，则下一阶段优先研究 current relative-velocity time alignment / de-lag，不再改 MPC objective；若只有 O5 通过而所有单通道都不通过，则结论冻结为 coupled-state problem，不允许把责任简单归因给 estimator velocity。
 
-- 全部 readiness samples；
-- online zero-reject streak `>=0.20 s`；
-- online long speed-break endpoint；
-- combined / rigid_body_motion 分场景与逐 episode。
-
-#### 5.2.3 预注册判定门
-
-只有以下条件成立，才允许下一阶段设计 constraint-consistent MPC/objective：
+若所有 oracle 连 upper bound 都无法在 readiness-local one-step scoring 中稳定改善，则冻结：
 
 ```text
-6/6 episode geometry finite = PASS
-conflicting long speed-break endpoints feasible fraction >= 80%
-no episode conflicting long speed-break endpoint feasible fraction < 50%
-median minimum command change <= 0.25 m/s² per axis by construction
-no Ground Truth / future horizontal twist / seed-specific branch used
+RELATIVE_MPC_CURRENT_INPUT_ORACLE_DOES_NOT_EXPLAIN_READINESS_BREAK
 ```
 
-若 conflicting break endpoint 大量 `INFEASIBLE`，结论冻结为：
-
-```text
-READINESS_DIRECTION_CONFLICT_NOT_REACHABLE_UNDER_FROZEN_RATE_CONTRACT
-```
-
-此时停止 governor / direction-constraint 路线，下一步必须寻找不同结构假设，不能继续调 projection 或 soft penalty。
-
-若大多数 endpoint `FEASIBLE`，结论冻结为：
-
-```text
-READINESS_DIRECTION_CONFLICT_GEOMETRICALLY_FEASIBLE
-```
-
-下一阶段才允许先写理论/构建文档，再实现一个把 half-space 直接纳入现有 Relative-MPC QP 的 default-off counterfactual core，并要求 strict solve / no-fallback / input-rate contract 全部保持。
+下一任务必须离开 current-input estimator 修复路线，转向更早期 reference/command-history anticipation，而不是继续 estimator 参数 sweep。
 
 ### 5.3 本阶段退出门
 
