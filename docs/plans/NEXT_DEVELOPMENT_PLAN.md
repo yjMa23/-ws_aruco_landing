@@ -441,98 +441,87 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：readiness-preserving acceleration-direction governor frozen counterfactual
+### 5.2 下一最高价值任务：readiness direction constraint-feasibility diagnosis
 
-`READINESS_BREAK_CAUSAL_DIAGNOSIS.md` 已完成并给出跨 6 个 episode 一致的主导机制，因此允许进入一个最小结构 counterfactual；仍然不运行新的 SITL、不修改 production 参数、不新增 production mode。
+上一轮 memoryless acceleration-direction governor 已在 frozen dynamic 六 Bag 的 command-space hard gate 被拒绝：`0/6` episode 通过，累计 `132` 次 `0.25 m/s²/cycle/axis` input-increment 违规，最坏单周期增量 `1.182 m/s²`；同时仅覆盖 `3/11` 个 qualifying online long speed-break endpoint。该候选不得进入 closed-loop model、production 或 SITL，完整负结果见 `docs/results/READINESS_ACCELERATION_DIRECTION_GOVERNOR_COUNTERFACTUAL.md`。
 
-本轮候选固定为 **readiness-preserving acceleration-direction governor**，只处理 Relative MPC acceleration feedforward 与 PX4 当前有效速度纠偏方向发生冲突的分量。它不是新的 estimator、不是新的 future-twist feedforward，也不是扩大 acceleration authority。
+下一轮不做 projection gain sweep，也不放宽现有 acceleration/increment 安全约束。目标是回答一个更基础的结构问题：**在当前已经冻结的 Relative-MPC command contract 下，readiness 样本所需的“非冲突 acceleration half-space”本身是否可达。**
 
-#### 5.2.1 候选定义
+#### 5.2.1 Frozen constraint set
 
-只使用当前周期 online 可获得量：
+对每个 recorded control cycle，候选下一控制 `u_k` 必须同时满足：
 
 ```text
-position setpoint p_sp
-PX4 local position p_uav
-velocity feedforward v_ff
-PX4 local velocity v_uav
-recorded / candidate Relative-MPC acceleration feedforward a_mpc
+-1.5 <= u_k,x <= 1.5 m/s²
+-1.5 <= u_k,y <= 1.5 m/s²
+u_{k-1,x} - 0.25 <= u_k,x <= u_{k-1,x} + 0.25
+u_{k-1,y} - 0.25 <= u_k,y <= u_{k-1,y} + 0.25
 ```
 
-按冻结 PX4 position-P 重建：
+其中 `u_{k-1}` 固定为 recorded production Relative-MPC previous control；不允许为了 counterfactual 先修改历史命令再扩大当前 feasible set。
+
+使用当前周期 online 可重建：
 
 ```text
 v_eff = 0.95 * (p_sp - p_uav) + v_ff
-velocity correction direction d_v = v_eff - v_uav
+d_v   = v_eff - v_uav
 ```
 
-候选 governor 只在现有 online Landing Window horizontal position/speed 条件已经满足、且其他 safety reject bit 也为 0 的 readiness streak 内启用。若 `dot(a_mpc, d_v) < 0`，只删除 `a_mpc` 沿 `d_v` 的冲突分量；正交分量和所有原有限幅保持不变。离开 readiness 条件时逐周期立即回到 baseline command。
-
-不得使用：
-
-- Ground Truth；
-- Gazebo motion phase；
-- future horizontal velocity/acceleration；
-- scenario/seed 特判；
-- 新的更宽 position/speed threshold。
-
-#### 5.2.2 Frozen-bag counterfactual 分两级
-
-**A. command-space hard gate**
-
-先对 frozen dynamic 六 Bag 做 ROS-free command replay，必须满足：
+对 `||d_v|| > epsilon` 的 readiness 样本，desired non-opposing half-space 定义为：
 
 ```text
-6/6 finite = PASS
-6/6 acceleration magnitude/increment limits respected = PASS
-outside readiness envelope command difference = 0
-inside readiness envelope conflicting acceleration component never increases
-no scenario/seed-specific parameter
+dot(u_k, d_v) >= 0
 ```
 
-同时报告每轮：
+这只是方向可行性条件，不代表该命令已被证明能改善真实 readiness。
 
-- governor activation count / fraction；
-- removed conflicting acceleration P50/P95/max；
-- candidate acceleration norm/increment P95/max；
-- 与 baseline command 的方向变化；
-- 对 long speed-break endpoint 的 conflict-removal coverage。
+#### 5.2.2 必须输出的可行性分类
 
-**B. local closed-loop replay gate**
-
-仅 command-space 改善不能 promotion。必须建立一个只用于 frozen replay 的、预先验证的 local response scoring，至少覆盖 `0.30–1.00 s` readiness neighborhood。优先先检验“recorded PX4 effective velocity error + acceleration feedforward”能否在 seed1 fit、seed2/3 held-out 下重建 baseline local relative-velocity trend；若 held-out rollout 不可靠，则停止，不得用不可信模型声称 true-readiness 改善。
-
-只有 local replay 通过 held-out validity 后，governor 才允许用该模型比较：
+每个 readiness sample 分类为：
 
 ```text
-worst formal GT-counterfactual readiness duration must improve
-no episode readiness duration may regress by > 0.05 s
-no new predicted false-open mechanism
-static behavior unchanged by construction
+BASELINE_NON_CONFLICTING
+BASELINE_CONFLICTING_BUT_FEASIBLE
+BASELINE_CONFLICTING_AND_INFEASIBLE
+DIRECTION_DEGENERATE
 ```
 
-若模型 validity gate 失败，则结论必须是：
+必须解析计算 frozen box 与 half-space 的交集，不使用 numerical optimizer 猜解。对于 feasible conflict sample，还要计算离 baseline command 最近的 feasible point 及所需最小 per-axis / L2 command change；该点只作为 geometry witness，不得接 production。
+
+同时单独统计：
+
+- 全部 readiness samples；
+- online zero-reject streak `>=0.20 s`；
+- online long speed-break endpoint；
+- combined / rigid_body_motion 分场景与逐 episode。
+
+#### 5.2.3 预注册判定门
+
+只有以下条件成立，才允许下一阶段设计 constraint-consistent MPC/objective：
 
 ```text
-COUNTERFACTUAL_COMMAND_DIRECTION_SUPPORTED_OR_REJECTED
-CLOSED_LOOP_READINESS_EFFECT_NOT_IDENTIFIABLE_FROM_FROZEN_BAGS
+6/6 episode geometry finite = PASS
+conflicting long speed-break endpoints feasible fraction >= 80%
+no episode conflicting long speed-break endpoint feasible fraction < 50%
+median minimum command change <= 0.25 m/s² per axis by construction
+no Ground Truth / future horizontal twist / seed-specific branch used
 ```
 
-不得因此直接接 production。
-
-#### 5.2.3 Promotion 顺序
-
-只有 A+B 全部支持后，才允许新增 default-off gated submode，并严格按：
+若 conflicting break endpoint 大量 `INFEASIBLE`，结论冻结为：
 
 ```text
-static_s1
--> combined_s1
--> rigid_s1
--> dynamic 6-seed
--> full Marine 4×3
+READINESS_DIRECTION_CONFLICT_NOT_REACHABLE_UNDER_FROZEN_RATE_CONTRACT
 ```
 
-跑 safe-altitude SITL。任何 false-open、Safety Gate regression、nonfinite、solver/fallback regression 或 static material regression 都立即停止 promotion。
+此时停止 governor / direction-constraint 路线，下一步必须寻找不同结构假设，不能继续调 projection 或 soft penalty。
+
+若大多数 endpoint `FEASIBLE`，结论冻结为：
+
+```text
+READINESS_DIRECTION_CONFLICT_GEOMETRICALLY_FEASIBLE
+```
+
+下一阶段才允许先写理论/构建文档，再实现一个把 half-space 直接纳入现有 Relative-MPC QP 的 default-off counterfactual core，并要求 strict solve / no-fallback / input-rate contract 全部保持。
 
 ### 5.3 本阶段退出门
 

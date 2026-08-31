@@ -176,6 +176,7 @@ The following have been tested without relaxing any Landing Window or safety thr
 - Capture-only velocity-setpoint relative damping (`beta=0.25`): online-safe samples still contain about 23–35% true-direction opposition. `CAPTURE_PHASE_RELATIVE_VELOCITY_DAMPING_NOT_SUPPORTED`.
 - Ideal-GNSS full-time XY velocity-only mode (`GNSS_VISUAL_RELATIVE_VELOCITY`): mixed-axis PX4 setpoints are valid and Safety/Planar/GT-false-open gates pass, but the physically identified single outer gain `k_p=0.45` still yields about 1.39–1.45 m horizontal RMSE, 1.63–1.68 m/s relative-speed P95, and 0 s online/GT readiness. `GNSS_VISUAL_RELATIVE_VELOCITY_NOT_SUPPORTED`; noisy/realistic GNSS is not pursued for this architecture.
 - Capture-phase effective-velocity overspeed clamp: keeps B1 position and MPC active and limits the effective XY target relative to ideal deck GNSS velocity. Worst capture P95 improves about 36.6% (0.372 -> 0.236 m/s), but several episodes remain above the pre-registered 0.20 m/s gate. `CAPTURE_PHASE_EFFECTIVE_VELOCITY_CLAMP_NOT_SUPPORTED`.
+- Readiness-only memoryless acceleration-direction governor: uses only online `p_sp/p_uav/v_ff/v_uav/a_mpc` and removes the full Relative-MPC acceleration component opposing the reconstructed PX4 effective velocity correction while the recorded reject mask is zero. It preserves absolute acceleration and outside-readiness commands, but violates the frozen `0.25 m/s²/cycle/axis` increment limit 132 times across the six dynamic bags, with a worst candidate increment of 1.182 m/s²/cycle; only 3/11 qualifying online long speed-break endpoints are changed. `READINESS_ACCELERATION_DIRECTION_GOVERNOR_COMMAND_GATE_REJECTED`; no closed-loop replay or SITL is authorized. Full evidence: [`READINESS_ACCELERATION_DIRECTION_GOVERNOR_COUNTERFACTUAL.md`](READINESS_ACCELERATION_DIRECTION_GOVERNOR_COUNTERFACTUAL.md).
 
 ## 8. Rejected velocity / acceleration estimation routes
 
@@ -242,5 +243,5 @@ Unchanged:
 Current package regression after the readiness-local diagnostic integration:
 
 ```text
-465 tests, 0 errors, 0 failures, 0 skipped
+466 tests, 0 errors, 0 failures, 0 skipped
 ```
