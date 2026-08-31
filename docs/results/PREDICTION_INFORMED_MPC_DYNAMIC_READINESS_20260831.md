@@ -104,15 +104,15 @@ Persistent dynamic results:
 | Episode | online max satisfied duration (s) | GT speed+error counterfactual max (s) |
 |---|---:|---:|
 | combined s1 | 0.552 | 0.600 |
-| combined s2 | 0.300 | 0.500 |
-| combined s3 | 0.452 | 0.550 |
-| rigid s1 | 0.152 | 0.400 |
-| rigid s2 | 0.252 | 0.400 |
-| rigid s3 | 0.200 | 0.500 |
+| combined s2 | 0.300 | 0.550 |
+| combined s3 | 0.452 | 0.650 |
+| rigid s1 | 0.152 | 0.300 |
+| rigid s2 | 0.252 | 0.550 |
+| rigid s3 | 0.200 | 0.600 |
 
 No episode reaches 1.00 s even when horizontal error and relative-speed decisions are replaced offline by Ground Truth. Therefore the remaining gap is a **true dynamic-control/readiness limitation**, not merely an online estimator false reject.
 
-The aggregate online relative-speed reject stream still contains approximately 32.2% `estimated unsafe / GT safe` false rejects, so estimator accuracy remains relevant, but eliminating all of those false rejects alone cannot authorize descent.
+A fresh re-run of the frozen six bags gives approximately 39.4% `estimated unsafe / GT safe` false rejects among online relative-speed rejects. Estimator accuracy therefore remains relevant, but eliminating all position/speed false rejects still leaves the best formal GT counterfactual at only 0.650 s, so estimator rejection error alone cannot authorize descent.
 
 Frozen conclusion:
 
@@ -194,16 +194,13 @@ No rejected estimator is connected to production control:
 
 ## 9. Readiness break mechanism
 
-On the gain=0.25 dynamic six-seed diagnosis, terminated zero-reject streaks >=0.20 s are most often broken by:
+The readiness-local diagnosis now uses the same formal GT-counterfactual semantics as `analyze_landing_window_truth_rejects.py`: only horizontal-error and relative-speed reject bits are replaced by Ground Truth, while every other online safety bit is preserved. Across the six frozen dynamic bags, 21 counterfactual streaks >=0.20 s end on relative-speed or position+speed failure.
 
-```text
-relative speed: 27
-horizontal error: 15
-relative height: 3
-deck tilt: 1
-```
+At those speed-break endpoints, every episode has a negative median cosine between the online Relative-MPC `v_rel` estimate and Ground-Truth `v_rel` (`-0.421` to `-0.980`), while the median physical relative acceleration projected onto Ground-Truth `v_rel` is positive in every episode (`+0.823` to `+1.036 m/s²`). Absolute MPC acceleration saturation is `0/21`; prediction age medians remain approximately `0.036–0.052 s`.
 
-Among streaks >=0.40 s, 3/4 terminate on relative speed. The break points are not associated with an exceptional increase of physical deck acceleration; the main remaining requirement is to keep **true relative speed** inside the frozen landing envelope continuously rather than merely reduce global RMSE.
+Conditionally matched near-ready samples reinforce the same mechanism: combined speed-break samples show a large relative-acceleration increase (`+1.525 m/s²`, Cohen d `+5.40`) together with estimated-relative-velocity direction collapse (cosine delta `-1.292`, Cohen d `-3.47`) and a more opposing MPC acceleration feedforward (`-0.907 m/s²`, Cohen d `-2.70`). Rigid-body matched coverage is smaller but keeps the same relative-acceleration and estimated-direction signs.
+
+The supported cross-seed conclusion is therefore a **local relative-velocity phase/direction error coupled with MPC/PX4 closed-loop response**, not pure solver time, absolute acceleration authority, prediction age, or online false reject. Full evidence and counterexamples are frozen in [`READINESS_BREAK_CAUSAL_DIAGNOSIS.md`](READINESS_BREAK_CAUSAL_DIAGNOSIS.md).
 
 ## 10. Closed-loop model-gap diagnosis and next controller hypothesis
 
@@ -242,8 +239,8 @@ Unchanged:
 - no future horizontal velocity/acceleration feedforward;
 - no dynamic relative descent, final descent, touchdown, contact, `NAV_LAND`, or auto-disarm.
 
-Current package regression after the dynamic GT gate, rejected experimental cores, and rate/parameter plumbing:
+Current package regression after the readiness-local diagnostic integration:
 
 ```text
-464 tests, 0 errors, 0 failures, 0 skipped
+465 tests, 0 errors, 0 failures, 0 skipped
 ```

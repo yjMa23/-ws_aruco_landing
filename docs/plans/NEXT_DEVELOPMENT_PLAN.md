@@ -401,7 +401,7 @@ wave spectrum / configured motion spectrum
 
 Prediction-informed reference / feedforward 已完成从 shadow geometry 到 production safe-altitude 控制的分级验证；当前 strongest traditional tracker 已冻结为 `PREDICTION_INFORMED_REFERENCE_MPC`。正式 Marine `static/rollpitch/combined/rigid_body_motion × seed1/2/3` 证据显示 Safety Gate=`12/12 PASS`，动态 `combined/rigid_body_motion` 的 Planar Gate=`6/6 PASS`、Ground-Truth false-open gate=`6/6 PASS`，MPC `fallback/non-solved/deadline miss=0`，solve-time P95=`0.216–0.259 ms`。
 
-当前 best dynamic tracking 已把 combined mean horizontal RMSE 从约 `0.273 m` 降到 `0.179 m`、relative-speed RMSE 从约 `0.399 m/s` 降到 `0.290 m/s`；rigid-body 分别从约 `0.267 m` 降到 `0.170 m`、`0.395 m/s` 降到 `0.292 m/s`。但是 6 个 dynamic episode 的 online Landing Window 仍全部 `0 open`；即使用 Ground Truth 离线替换 horizontal error / relative-speed 判定，最大连续满足时间也只有 `0.40–0.60 s`，仍小于冻结的 `1.00 s` dwell。因此瓶颈已经从“prediction/reference 是否有效”收敛为“PX4-airframe 闭环能否把真实 relative speed 持续保持在着陆包络内”。
+当前 best dynamic tracking 已把 combined mean horizontal RMSE 从约 `0.273 m` 降到 `0.179 m`、relative-speed RMSE 从约 `0.399 m/s` 降到 `0.290 m/s`；rigid-body 分别从约 `0.267 m` 降到 `0.170 m`、`0.395 m/s` 降到 `0.292 m/s`。但是 6 个 dynamic episode 的 online Landing Window 仍全部 `0 open`；按统一冻结脚本仅用 Ground Truth 替换 horizontal error / relative-speed reject bit 后，六轮 formal counterfactual readiness 为 `0.30–0.65 s`，仍全部小于冻结的 `1.00 s` dwell。readiness-local 诊断已经进一步收敛：21 个 `>=0.20 s` speed-break 事件中，六个 episode 的 estimated-`v_rel`/GT-`v_rel` endpoint 中位方向余弦均为负，真实 relative acceleration 沿 GT-`v_rel` 的中位数均为正，且 absolute MPC acceleration saturation=`0/21`。因此当前瓶颈定义为 local relative-velocity phase/direction error 与 MPC/PX4 闭环耦合，而不是 prediction/reference 是否有效或单纯 acceleration authority 不足。
 
 当前继续冻结：
 
@@ -441,39 +441,98 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：readiness-local closed-loop diagnosis + 最小结构修复
+### 5.2 下一最高价值任务：readiness-preserving acceleration-direction governor frozen counterfactual
 
-下一轮先只使用已经冻结的 dynamic 六个正式 Bag，不立即运行新的 SITL，不修改 production 参数。目标是围绕“接近成功但被打断”的 zero-reject streak 做局部因果诊断，而不是继续看全局 RMSE：
+`READINESS_BREAK_CAUSAL_DIAGNOSIS.md` 已完成并给出跨 6 个 episode 一致的主导机制，因此允许进入一个最小结构 counterfactual；仍然不运行新的 SITL、不修改 production 参数、不新增 production mode。
 
-1. 提取所有 continuous readiness streak，重点分析 `>=0.20 s`、`>=0.40 s` 和最终被 relative-speed 打断的样本。
-2. 在每个 streak 的进入、维持、打断前后对齐：
-   - true/estimated horizontal error；
-   - true/estimated relative speed；
-   - deck/UAV velocity 与 acceleration；
-   - B1 position reference；
-   - controller velocity/feedforward target；
-   - Relative MPC acceleration command；
-   - PX4 position-P / velocity-loop 可重建的 effective reference；
-   - saturation、observation age、prediction phase。
-3. 按 x/y 轴和 deck motion phase 判断 break 是：
-   - position loop 过度拉回导致 velocity mismatch；
-   - acceleration authority/lag 不足；
-   - reference phase mismatch；
-   - estimator false reject；
-   - 或上述组合。
-4. 必须形成一个 `READINESS_BREAK_CAUSAL_DIAGNOSIS.md`，给出跨 6 个 seed 稳定的主导机制和反证；如果不存在跨 seed 稳定机制，停止新增 controller，并明确 `NO_GENERALIZABLE_LOCAL_FIX_YET`。
-5. 只有主导机制明确后，才允许设计一个**最小结构修复**。优先候选是“readiness-preserving hold/reference governor”：仅在 online 状态进入预注册 capture envelope 后改变 reference/control objective，目标是在不突破 `0.15 m` position envelope 的前提下优先保持 relative speed，而不是继续最小化全局 tracking RMSE。不得使用 Ground Truth 或未授权 future horizontal twist。
-6. 最小修复必须先做 frozen-bag counterfactual / ROS-free replay；预注册至少要求：
+本轮候选固定为 **readiness-preserving acceleration-direction governor**，只处理 Relative MPC acceleration feedforward 与 PX4 当前有效速度纠偏方向发生冲突的分量。它不是新的 estimator、不是新的 future-twist feedforward，也不是扩大 acceleration authority。
+
+#### 5.2.1 候选定义
+
+只使用当前周期 online 可获得量：
 
 ```text
-6/6 dynamic episodes counterfactual solved/finite = PASS
-worst true-readiness duration must improve, not only global RMSE
-no new false-open mechanism
-command/acceleration limits respected
-static behavior unchanged by construction or verified no-regression
+position setpoint p_sp
+PX4 local position p_uav
+velocity feedforward v_ff
+PX4 local velocity v_uav
+recorded / candidate Relative-MPC acceleration feedforward a_mpc
 ```
 
-7. 只有 frozen-data 证据支持后，才允许新增 production mode 或 gated submode，并按 `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full 4×3` 顺序跑 safe-altitude SITL。
+按冻结 PX4 position-P 重建：
+
+```text
+v_eff = 0.95 * (p_sp - p_uav) + v_ff
+velocity correction direction d_v = v_eff - v_uav
+```
+
+候选 governor 只在现有 online Landing Window horizontal position/speed 条件已经满足、且其他 safety reject bit 也为 0 的 readiness streak 内启用。若 `dot(a_mpc, d_v) < 0`，只删除 `a_mpc` 沿 `d_v` 的冲突分量；正交分量和所有原有限幅保持不变。离开 readiness 条件时逐周期立即回到 baseline command。
+
+不得使用：
+
+- Ground Truth；
+- Gazebo motion phase；
+- future horizontal velocity/acceleration；
+- scenario/seed 特判；
+- 新的更宽 position/speed threshold。
+
+#### 5.2.2 Frozen-bag counterfactual 分两级
+
+**A. command-space hard gate**
+
+先对 frozen dynamic 六 Bag 做 ROS-free command replay，必须满足：
+
+```text
+6/6 finite = PASS
+6/6 acceleration magnitude/increment limits respected = PASS
+outside readiness envelope command difference = 0
+inside readiness envelope conflicting acceleration component never increases
+no scenario/seed-specific parameter
+```
+
+同时报告每轮：
+
+- governor activation count / fraction；
+- removed conflicting acceleration P50/P95/max；
+- candidate acceleration norm/increment P95/max；
+- 与 baseline command 的方向变化；
+- 对 long speed-break endpoint 的 conflict-removal coverage。
+
+**B. local closed-loop replay gate**
+
+仅 command-space 改善不能 promotion。必须建立一个只用于 frozen replay 的、预先验证的 local response scoring，至少覆盖 `0.30–1.00 s` readiness neighborhood。优先先检验“recorded PX4 effective velocity error + acceleration feedforward”能否在 seed1 fit、seed2/3 held-out 下重建 baseline local relative-velocity trend；若 held-out rollout 不可靠，则停止，不得用不可信模型声称 true-readiness 改善。
+
+只有 local replay 通过 held-out validity 后，governor 才允许用该模型比较：
+
+```text
+worst formal GT-counterfactual readiness duration must improve
+no episode readiness duration may regress by > 0.05 s
+no new predicted false-open mechanism
+static behavior unchanged by construction
+```
+
+若模型 validity gate 失败，则结论必须是：
+
+```text
+COUNTERFACTUAL_COMMAND_DIRECTION_SUPPORTED_OR_REJECTED
+CLOSED_LOOP_READINESS_EFFECT_NOT_IDENTIFIABLE_FROM_FROZEN_BAGS
+```
+
+不得因此直接接 production。
+
+#### 5.2.3 Promotion 顺序
+
+只有 A+B 全部支持后，才允许新增 default-off gated submode，并严格按：
+
+```text
+static_s1
+-> combined_s1
+-> rigid_s1
+-> dynamic 6-seed
+-> full Marine 4×3
+```
+
+跑 safe-altitude SITL。任何 false-open、Safety Gate regression、nonfinite、solver/fallback regression 或 static material regression 都立即停止 promotion。
 
 ### 5.3 本阶段退出门
 
