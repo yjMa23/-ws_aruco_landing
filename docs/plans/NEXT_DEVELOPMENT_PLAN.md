@@ -441,97 +441,89 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：causal relative-velocity innovation-lead 理论与构建设计冻结
+### 5.2 下一最高价值任务：innovation-lead frozen replay 验证
 
-sequential oracle command-history upper bound 已完成。S0 在 `0.20/0.40/0.60 s` 三个窗口均保持 strict solve、command contract 和 endpoint replay provenance，P95 仅约 `1e-5 m/s²`。S1 relative-velocity-only 在全局 `0.40 s` 窗口达到 `91.3%` improving、`2.2%` worsening、mean one-step true-speed reduction=`0.02373 m/s`，5/5 有 qualifying event 的 episode effect direction 为正，相比 one-cycle O1 的 `45.7%` improving coverage 提升 `45.7` percentage points。因此冻结 `RELATIVE_VELOCITY_NEEDS_MULTI_CYCLE_HISTORY_CORRECTION`。这仍是 frozen-state oracle command-history upper bound，不是闭环成功证据；完整结果见 `docs/results/READINESS_SEQUENTIAL_ORACLE_COMMAND_HISTORY.md`。
-
-下一阶段**只完成理论与构建设计，不实现 production 代码**。根据根 `AGENTS.md`，任何新 estimator/alignment 算法都必须先把问题定义、公式、数据流、安全边界和验收门写清楚并提交后，才允许编码。
-
-#### 5.2.1 理论候选：TargetStateEstimator innovation-lead velocity shadow
-
-优先研究一个最小、无 Ground Truth、无 future horizontal twist、无外部 GNSS velocity 的 causal candidate。现有 `TargetStateEstimator` 是 position-only constant-velocity KF；每次 accepted ArUco position update 都已经计算 innovation 与 Kalman velocity correction。理论阶段要明确记录：
-
-```text
-x^-_k = F x^+_{k-1}
-y_k   = z_k - H x^-_k
-x^+_k = x^-_k + K_k y_k
-Δv_k  = K_{v,k} y_k
-```
-
-第一版唯一允许进入 frozen counterfactual 的候选固定为：
-
-```text
-v_deck,lead,k = v^+_k + Δv_k
-v_rel,lead,k  = v_deck,lead,k - v_uav,k
-```
-
-也就是只对 Relative-MPC **current relative-velocity shadow input**额外应用一次当前 accepted measurement 已经给出的 velocity innovation correction。`lead multiplier=1.0` 固定，不做 gain sweep。position state、deck acceleration、B1 reference、velocity feedforward、Landing Window 和其他 estimator consumer 均保持 baseline。
-
-这样做的研究假设必须明确：CV KF 在周期运动中 current velocity 存在 phase lag；同一 accepted measurement 的 `Δv_k` 是完全因果的当前 velocity correction direction，额外保留一次 correction 作为 MPC-only shadow lead，可能比修改 KF process noise 更快地把多周期 slew history推向正确方向。
-
-#### 5.2.2 必须先形成并提交的文档
-
-在任何实现前必须新增：
+causal relative-velocity innovation-lead 的理论与构建设计已经冻结，见：
 
 ```text
 docs/reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD.md
 docs/guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_BUILD.md
 ```
 
-理论文档至少写清：
+下一阶段允许实现**离线 evaluator 和测试**，但仍不允许 production estimator/controller 代码、参数或 SITL 修改。
 
-- CV KF prediction/update 推导与 `Δv_k` 的物理含义；
-- 坐标系 NED、单位、sample-time/receipt-time 语义；
-- candidate 只使用 accepted current ArUco update 与 PX4 current UAV velocity；
-- update reject、reinitialize、time reversal、stale observation 时的 fail-closed 行为；
-- 为什么它不是 future velocity prediction、不是 GT、不是 direct visual finite-difference velocity；
-- 与已经拒绝的 process-noise sweep、position quadratic fit、direct visual relative velocity、GNSS fusion 的区别；
-- 失效条件：innovation 噪声、outlier gate 边缘、低视觉频率、measurement burst 等。
+#### 5.2.1 固定 candidate
 
-构建说明至少写清：
-
-- 首先只在离线 replay 中重放 `TargetStateEstimator`，提取 `v^+` 与 `Δv_k`；
-- 不先修改 production public estimate；
-- candidate 只替换 ROS-free Relative-MPC helper 的 current `v_rel`；
-- baseline/candidate 使用同一 previous-control sequential history；
-- 需要的测试、脚本、结果文件和后续 default-off production 落点；
-- 所有参数固定来源，不允许根据 seed/scenario 事后选择。
-
-#### 5.2.3 后续 frozen replay 的预注册门
-
-理论/构建文档提交后，下一阶段才允许实现 offline evaluator。第一版 candidate 不调 gain，只比较：
+第一版只比较：
 
 ```text
-B0 estimated relative velocity
-C1 innovation-lead relative velocity (multiplier = 1.0)
-O1 oracle relative velocity upper bound
+B0  production estimated current relative velocity
+C1  v_rel,lead = (v_deck,KF + Δv_k) - v_uav,current
+    Δv_k = latest accepted TargetStateEstimator velocity correction
+    lead multiplier = 1.0
+O1  physical current relative velocity oracle upper bound（只用于评分）
 ```
 
-必须先证明 estimator replay provenance，然后至少报告：
+C1 correction 只在最新 estimator replay event 为正常 `kUpdated`、序列/时间单调、estimate finite 且 receipt-age `<=0.20 s` 时有效；initialized/reinitialized/rejected/stale/nonfinite 一律 baseline fallback。不得保留旧 correction 跨过 reject。
+
+`0.40 s` 只作为 sequential command-history 的固定评分窗口，不作为 production delay 或 freshness 参数。
+
+#### 5.2.2 实现范围
+
+按 build guide 实现：
 
 ```text
-candidate finite/coverage
-current deck-velocity / relative-velocity error RMSE/P95
-long speed-break tail direction cosine vs physical v_rel
-sequential Relative-MPC strict solve / command contract
+scripts/analyze_causal_relative_velocity_innovation_lead.py
+src/aruco_precision_landing_cpp/test/test_causal_relative_velocity_innovation_lead.py
+docs/results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md
+```
+
+必须复用 frozen dynamic six bags 和现有 ROS-free Relative-MPC helper；不新增 ROS topic/param，不修改 `TargetStateEstimator::estimate()`。
+
+必须显式验证 replay-provenance `Float64MultiArray` 14-field schema、status mapping、receipt-time causality 与 CV velocity-correction reconstruction。
+
+#### 5.2.3 预注册门
+
+至少报告：
+
+```text
+C1 availability / baseline fallback fraction
+B0/C1 deck-velocity RMSE/P95
+B0/C1 relative-velocity RMSE/P95
+long-speed-break-tail direction cosine / vector error
+accepted correction norm / age
+0.40 s sequential SB0/SC1/SO1 strict solve + command contract
 last-0.20s one-step true-speed improving/worsening fraction
-per-episode effect direction
+per-episode mean effect direction
 ```
 
-C1 promotion 到 production-shadow 之前至少要求：
+C1 只有同时满足以下条件，才允许后续 production-shadow 设计：
 
 ```text
 6/6 replay finite = PASS
 Ground Truth/controller leakage = 0
-no solver/command-contract violation
-long-break-tail improving fraction >= 70%
+strict solve failures = 0
+command-contract violations = 0
+SC1 long-break-tail improving fraction >= 70%
 worsening fraction <= 15%
-mean one-step reduction >= 0.005 m/s
+mean one-step true-speed reduction >= 0.005 m/s
 至少 4/5 qualifying episode effect direction 为正
-相对 B0 的 current relative-velocity P95 不得出现 >10% material regression
+C1 aggregate current relative-velocity P95 <= 1.10 * B0 P95
 ```
 
-若 C1 不通过，冻结 `INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED`，不得通过 gain sweep 追结果；下一步回到更一般的 causal estimator-history model，而不是直接改 production。若通过，才允许先实现 default-off MPC-only shadow channel，并按 `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full 4×3` 分级验证。
+若失败，冻结：
+
+```text
+INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED
+```
+
+不得做 lead-gain sweep。若通过，冻结：
+
+```text
+INNOVATION_LEAD_RELATIVE_VELOCITY_SUPPORTED_FOR_PRODUCTION_SHADOW
+```
+
+然后下一阶段才允许写 default-off MPC-only production shadow 的精确修改计划，并按 `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full 4×3` 分级验证。
 
 ### 5.3 本阶段退出门
 

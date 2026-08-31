@@ -16,6 +16,8 @@
 - [Predictive Landing Window](reference/PREDICTIVE_LANDING_WINDOW.md)
 - [Prediction-informed Reference](reference/PREDICTION_INFORMED_REFERENCE.md)
 - [Prediction-informed Relative MPC](reference/PREDICTION_INFORMED_RELATIVE_MPC.md)
+- [Causal Relative-Velocity Innovation Lead 理论](reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD.md)
+- [Causal Relative-Velocity Innovation Lead 构建与验证](guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_BUILD.md)
 - [Prediction-informed MPC dynamic readiness 结果](results/PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)
