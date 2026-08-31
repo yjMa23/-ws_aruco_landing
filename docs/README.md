@@ -20,6 +20,8 @@
 - [Causal Relative-Velocity Innovation Lead 构建与验证](guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_BUILD.md)
 - [Causal Relative-Velocity Accepted-Innovation History 理论](reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY.md)
 - [Causal Relative-Velocity Accepted-Innovation History 构建与验证](guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_BUILD.md)
+- [Causal Fixed-Lag Innovation Reconstruction 理论](reference/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION.md)
+- [Causal Fixed-Lag Innovation Reconstruction 构建与验证](guides/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION_BUILD.md)
 - [Prediction-informed MPC dynamic readiness 结果](results/PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md)
 - [Causal Relative-Velocity Innovation Lead frozen replay](results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md)
 - [Causal Relative-Velocity Accepted-Innovation History frozen replay](results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md)
