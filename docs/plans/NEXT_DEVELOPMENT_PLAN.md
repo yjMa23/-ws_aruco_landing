@@ -441,91 +441,95 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：readiness-local Relative-MPC oracle input decomposition
+### 5.2 下一最高价值任务：sequential oracle command-history upper-bound
 
-current-cycle direction governor 路线已经连续两级被 frozen evidence 排除：memoryless projection `0/6` 通过 command gate；后续解析 feasibility 中，524 个 readiness sample 的 168 个 direction conflict 只有 `36/168` 可在冻结 input-rate box 内修正，3 个 conflicting long speed-break endpoint 仅 `1/3` 可达非冲突 half-space。因此停止 governor / soft direction penalty / current-cycle half-space 路线，不运行 SITL。完整负结果见 `docs/results/READINESS_ACCELERATION_DIRECTION_GOVERNOR_COUNTERFACTUAL.md` 与 `docs/results/READINESS_DIRECTION_CONSTRAINT_FEASIBILITY.md`。
+readiness-local current-input oracle decomposition 已完成：E0 provenance 六轮全部 PASS，O1 relative-velocity-only 是最强单通道，tail mean one-step reduction=`0.00561 m/s`、5 个 scored episode 方向一致，但 improving fraction 仅 `45.7%`；即使 O5 full-current-oracle upper bound 也仅 `47.8%`，均低于预注册 `70%`。因此冻结 `RELATIVE_MPC_CURRENT_INPUT_ORACLE_DOES_NOT_EXPLAIN_READINESS_BREAK`，不得直接做 estimator velocity de-lag 或新的 current-cycle objective。完整结果见 `docs/results/READINESS_RELATIVE_MPC_ORACLE_INPUT_DECOMPOSITION.md`。
 
-下一轮把因果问题上移到 Relative MPC 的**当前输入状态**：确认是哪一个 upstream state channel 在 readiness break 之前最有可能把 command history 推向错误方向。该阶段仍只使用 frozen six-bag offline replay，不修改 production estimator/controller。
+下一轮只回答一个历史依赖问题：**one-cycle oracle 是否主要被 recorded previous-control slew history 阻塞。** 仍只做 frozen offline replay，不修改 production、不运行 SITL，也不把 changed command 反馈进 recorded state trajectory。
 
-#### 5.2.1 固定 oracle decomposition
+#### 5.2.1 Sequential replay variants
 
-使用现有 ROS-free `RelativeMpcController` helper 和 recorded previous-control slew state，对同一控制时刻构造以下固定对照：
+只保留两个有诊断价值的 oracle 和一个 provenance baseline：
 
 ```text
-E0  ESTIMATED_REPLAY
-    当前 production estimated position error
-    + current estimated relative velocity
-    + current estimated deck velocity/acceleration
-
-O1  ORACLE_RELATIVE_VELOCITY_ONLY
-    只把 current relative velocity 替换为 offline GT
-    其余输入全部保持 E0
-
-O2  ORACLE_POSITION_ONLY
-    只把 current horizontal position error 替换为 offline GT
-    其余输入全部保持 E0
-
-O3  ORACLE_DECK_ACCELERATION_ONLY
-    只把 current deck acceleration 替换为 offline GT
-    其余输入全部保持 E0
-
-O4  ORACLE_RELATIVE_STATE
-    current position error + current relative velocity 使用 offline GT
-    deck acceleration 仍保持 production estimate
-
-O5  FULL_CURRENT_ORACLE_UPPER_BOUND
-    current relative state + deck acceleration 使用 offline GT
+S0  SEQUENTIAL_ESTIMATED_REPLAY
+S1  SEQUENTIAL_ORACLE_RELATIVE_VELOCITY
+S5  SEQUENTIAL_FULL_CURRENT_ORACLE
 ```
 
-Ground Truth 在本阶段只允许进入上述 oracle counterfactual 与 offline scoring，绝不能形成 production 输入。所有组必须继续使用同一个 horizon、cost、constraint、previous control、reference 与 solver 配置。
+每个 long speed-break event 独立初始化。窗口开始前的 previous control 固定为 recorded production control；进入窗口后，下一周期的 `previous_control` 改用该 variant 上一周期自己的 solved first control，从而只释放 command-history slew state，不改变 recorded position/velocity/reference trajectory。
 
-#### 5.2.2 Scoring cohort
+所有 variant 继续使用同一个 production RelativeMpcController、horizon、cost、constraints、reference 与 solver。
 
-不能只看全 WAIT 区间平均值。必须分别报告：
+#### 5.2.2 固定 anticipation windows
 
-- 全部 `WAIT_LANDING_WINDOW` samples；
-- online zero-reject streak `>=0.20 s` 的全部 samples；
-- long speed-break 前最后 `0.20 s` tail；
-- long speed-break endpoint；
-- combined / rigid_body_motion 逐 episode。
+只评估全局固定的三个历史窗口：
 
-主要 causal scoring 使用 offline physical relative velocity，比较每个 oracle 与 E0 的：
+```text
+0.20 s
+0.40 s
+0.60 s
+```
+
+每个 event 都从 `break_endpoint - window` 开始；不得按 scenario/seed/event 选择不同窗口。三个值用于诊断最小历史长度，不作为参数 sweep。若多个窗口通过，后续只能选择全局最短通过窗口。
+
+`0.60 s` 是本阶段最大允许历史窗口；若 O5 在 `0.60 s` 仍无法通过，则停止 sequential-current-input 路线，不继续扩大到任意更长历史来追结果。
+
+#### 5.2.3 必须验证的 provenance 与边界
+
+首先对 S0 sequential replay 验证：
+
+```text
+strict solve / finite = PASS
+command contract = PASS
+endpoint recorded-control replay P95 <= 0.03 m/s²
+```
+
+若 S0 自身因 sequential helper numerical drift 明显偏离 recorded baseline，本阶段停止，不能解释 S1/S5。
+
+S1/S5 仅用于 command-history causal upper bound；changed command 不反馈到 recorded state，因此不得把结果写成 closed-loop readiness improvement。
+
+#### 5.2.4 主要评分与预注册 gate
+
+对每个窗口，在 long speed-break endpoint 和窗口内最后 `0.20 s` tail 报告：
 
 ```text
 first-control delta projection along true v_rel
-one-step true relative-speed change under fixed dt=0.05 s
-fraction improving true speed by >0.005 m/s
-fraction worsening true speed by >0.005 m/s
-command increment/absolute limit validity
-strict solver success
+one-step true relative-speed reduction
+improving / worsening fraction (>0.005 m/s)
+command increment/absolute-limit validity
+strict solve rate
+与 one-cycle O1/O5 的 improvement-coverage 增量
 ```
 
-同时先验证 E0 replay provenance：recorded first-control vs ROS-free estimated replay P95 必须 `<=0.03 m/s²`，否则本阶段停止，不能解释 oracle 差异。
-
-#### 5.2.3 预注册因果判定
-
-只有某个单通道 oracle 在 long speed-break tail 上同时满足：
+S1 只有在某个**全局窗口**同时满足：
 
 ```text
-6/6 strict solve / finite = PASS
-no command-contract violation
-improving fraction >= 70%
+strict solve / finite = 100%
+command-contract violation = 0
+S0 provenance = PASS
+last-0.20s improving fraction >= 70%
 worsening fraction <= 15%
-mean one-step true relative-speed reduction >= 0.005 m/s
-至少 5/6 episode 的 effect direction 一致
+mean one-step reduction >= 0.005 m/s
+至少 4/5 有 qualifying event 的 episode effect direction 为正
+相比 one-cycle O1 improving fraction 至少提升 15 percentage points
 ```
 
-并且效果明显强于其他单通道 oracle，才允许把该通道认定为下一 online 修复对象。
-
-特别地，若 `O1 ORACLE_RELATIVE_VELOCITY_ONLY` 通过而 O2/O3 不通过，则下一阶段优先研究 current relative-velocity time alignment / de-lag，不再改 MPC objective；若只有 O5 通过而所有单通道都不通过，则结论冻结为 coupled-state problem，不允许把责任简单归因给 estimator velocity。
-
-若所有 oracle 连 upper bound 都无法在 readiness-local one-step scoring 中稳定改善，则冻结：
+才允许冻结：
 
 ```text
-RELATIVE_MPC_CURRENT_INPUT_ORACLE_DOES_NOT_EXPLAIN_READINESS_BREAK
+RELATIVE_VELOCITY_NEEDS_MULTI_CYCLE_HISTORY_CORRECTION
 ```
 
-下一任务必须离开 current-input estimator 修复路线，转向更早期 reference/command-history anticipation，而不是继续 estimator 参数 sweep。
+下一阶段才允许研究 online current-velocity time alignment/de-lag，并且必须先写理论与构建文档。
+
+若 S1 不通过但 S5 通过，则说明需要 coupled multi-channel/history correction，不能只修 velocity；若 S5 在 `0.60 s` 仍不通过，则冻结：
+
+```text
+SEQUENTIAL_CURRENT_INPUT_ORACLE_DOES_NOT_CLOSE_READINESS_GAP
+```
+
+下一任务必须离开 current-input/history replay，转向 reference/plant closed-loop anticipation 或更高层 landing-window timing，不继续 estimator/controller 参数 sweep。
 
 ### 5.3 本阶段退出门
 
