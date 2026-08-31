@@ -441,89 +441,116 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：innovation-lead frozen replay 验证
+### 5.2 下一最高价值任务：causal accepted-innovation history 理论与构建设计冻结
 
-causal relative-velocity innovation-lead 的理论与构建设计已经冻结，见：
+固定 C1 one-innovation lead 已完成 frozen dynamic six-bag replay：6/6 estimator replay provenance exact、candidate availability=`100%`，worst-episode current relative-velocity P95 `0.3056→0.2835 m/s`，long-break-tail direction consistency 也普遍改善；但在固定 `0.40 s` sequential Relative-MPC gate 中，46/46 tail samples 全部仍落在 `±0.005 m/s` neutral 区间，mean one-step true-speed reduction 只有 `0.002646 m/s`。因此冻结：
 
 ```text
-docs/reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD.md
-docs/guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_BUILD.md
+INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED
 ```
 
-下一阶段允许实现**离线 evaluator 和测试**，但仍不允许 production estimator/controller 代码、参数或 SITL 修改。
+完整结果见 `docs/results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md`。不得继续做 lead-multiplier sweep，也不得为该 C1 候选运行 SITL。
 
-#### 5.2.1 固定 candidate
+下一阶段仍遵守根 `AGENTS.md` 的“先理论/构建文档，后编码”。本阶段只允许冻结一个更一般但仍完全因果的 accepted-innovation history candidate，不实现 evaluator、不修改 production。
 
-第一版只比较：
+#### 5.2.1 固定历史 candidate
+
+历史长度直接继承已通过的 sequential oracle 最短全局窗口：
 
 ```text
-B0  production estimated current relative velocity
-C1  v_rel,lead = (v_deck,KF + Δv_k) - v_uav,current
-    Δv_k = latest accepted TargetStateEstimator velocity correction
-    lead multiplier = 1.0
-O1  physical current relative velocity oracle upper bound（只用于评分）
+history window W = 0.40 s
 ```
 
-C1 correction 只在最新 estimator replay event 为正常 `kUpdated`、序列/时间单调、estimate finite 且 receipt-age `<=0.20 s` 时有效；initialized/reinitialized/rejected/stale/nonfinite 一律 baseline fallback。不得保留旧 correction 跨过 reject。
+不再评估 `0.20/0.60 s`，不得按 seed/scenario/event 选择不同窗口。
 
-`0.40 s` 只作为 sequential command-history 的固定评分窗口，不作为 production delay 或 freshness 参数。
-
-#### 5.2.2 实现范围
-
-按 build guide 实现：
+对每个正常 accepted `TargetStateEstimator::kUpdated` 事件，定义水平 velocity innovation correction：
 
 ```text
-scripts/analyze_causal_relative_velocity_innovation_lead.py
-src/aruco_precision_landing_cpp/test/test_causal_relative_velocity_innovation_lead.py
-docs/results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md
+Δv_j = v^+_j - v^-_j
 ```
 
-必须复用 frozen dynamic six bags 和现有 ROS-free Relative-MPC helper；不新增 ROS topic/param，不修改 `TargetStateEstimator::estimate()`。
-
-必须显式验证 replay-provenance `Float64MultiArray` 14-field schema、status mapping、receipt-time causality 与 CV velocity-correction reconstruction。
-
-#### 5.2.3 预注册门
-
-至少报告：
+其中 CV prediction 对 velocity 为恒等，所以现有 replay provenance 可以因果重建 `Δv_j`。在当前控制时刻 `t_k`，若历史连续有效，则定义：
 
 ```text
-C1 availability / baseline fallback fraction
-B0/C1 deck-velocity RMSE/P95
-B0/C1 relative-velocity RMSE/P95
-long-speed-break-tail direction cosine / vector error
-accepted correction norm / age
-0.40 s sequential SB0/SC1/SO1 strict solve + command contract
+Δv_hist,k = Σ Δv_j,   t_k - 0.40 s < t_j <= t_k
+v_deck,hist,k = v^+_k + Δv_hist,k
+v_rel,hist,k  = v_deck,hist,k - v_uav,k
+```
+
+该求和不带可调 multiplier、权重或 scenario branch。它的物理解释是过去 `0.40 s` 内测量对纯 CV prediction 所施加的累计 velocity correction，用作 MPC-only causal de-lag shadow；不是 future velocity prediction，也不改变公开 `TargetStateEstimator::estimate()`。
+
+#### 5.2.2 Fail-closed / continuity contract
+
+history 只有在以下条件全部满足时才有效：
+
+```text
+replay sequence 连续
+sample time 严格单调
+最新 event 为 finite kUpdated
+最新 rosbag receipt age <= 0.20 s
+当前连续历史已经覆盖完整 0.40 s
+窗口内不存在 initialized / reinitialized / rejected / malformed / nonfinite event
+```
+
+任一条件失败立即 baseline fallback，并清除 continuity history；不得跨 reject/reinitialize 保留旧 correction。跨 topic 因果配对统一使用 rosbag receipt timestamp，payload 内部 simulation receipt/sample time 只用于 estimator 内部时间语义，不作为 bag topic 对齐时钟。
+
+#### 5.2.3 必须先形成并提交的文档
+
+下一阶段编码前先新增并独立提交：
+
+```text
+docs/reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY.md
+docs/guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_BUILD.md
+```
+
+理论文档至少说明：
+
+- `ΣΔv_j` 与 CV KF measurement-induced velocity correction 的关系；
+- 为什么固定 `0.40 s` 来自独立 oracle command-history evidence，而不是新的参数 sweep；
+- NED 坐标、m/s 单位、sample-time 与 rosbag receipt-time 双时间语义；
+- 与 C1 single correction、process-noise sweep、position-fit/CA、direct visual velocity、GNSS fusion 的区别；
+- noise accumulation、burst update、outlier/reset、低视觉率和运动换向时的失效条件；
+- Ground Truth / future horizontal twist / simulator phase 禁止进入 candidate。
+
+构建说明至少冻结 offline evaluator 的解析、history reset、MPC-only replacement、测试和结果文件落点。
+
+#### 5.2.4 后续 frozen replay 的预注册门
+
+理论/构建文档提交后才允许实现 offline evaluator。只比较：
+
+```text
+BASELINE_ESTIMATED_RELATIVE_VELOCITY
+INNOVATION_HISTORY_RELATIVE_VELOCITY
+ORACLE_RELATIVE_VELOCITY_UPPER_BOUND
+```
+
+继续使用 frozen six bags、同一 Relative-MPC helper、固定 `0.40 s` sequential history 和原 command contract。至少报告：
+
+```text
+history candidate availability / fallback
+history correction norm / update count
+B0/candidate relative-velocity RMSE/P95
+long-break-tail direction cosine / vector error
+strict solve / command-contract validity
 last-0.20s one-step true-speed improving/worsening fraction
-per-episode mean effect direction
+mean reduction 与 per-episode effect direction
 ```
 
-C1 只有同时满足以下条件，才允许后续 production-shadow 设计：
+promotion gate 固定为：
 
 ```text
 6/6 replay finite = PASS
 Ground Truth/controller leakage = 0
 strict solve failures = 0
 command-contract violations = 0
-SC1 long-break-tail improving fraction >= 70%
+long-break-tail improving fraction >= 70%
 worsening fraction <= 15%
 mean one-step true-speed reduction >= 0.005 m/s
 至少 4/5 qualifying episode effect direction 为正
-C1 aggregate current relative-velocity P95 <= 1.10 * B0 P95
+candidate worst-episode current relative-velocity P95 <= 1.10 * B0 P95
 ```
 
-若失败，冻结：
-
-```text
-INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED
-```
-
-不得做 lead-gain sweep。若通过，冻结：
-
-```text
-INNOVATION_LEAD_RELATIVE_VELOCITY_SUPPORTED_FOR_PRODUCTION_SHADOW
-```
-
-然后下一阶段才允许写 default-off MPC-only production shadow 的精确修改计划，并按 `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full 4×3` 分级验证。
+若失败，冻结 `INNOVATION_HISTORY_RELATIVE_VELOCITY_NOT_SUPPORTED`，不得继续 history-window / weight / multiplier sweep；下一任务转向更一般的 causal fixed-lag state reconstruction，并要求 held-out validation。若通过，下一阶段才允许设计 default-off MPC-only production shadow，并按 `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full 4×3` 分级验证。
 
 ### 5.3 本阶段退出门
 

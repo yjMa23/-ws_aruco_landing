@@ -332,3 +332,15 @@ INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED
 ```
 
 and production remains unchanged.
+
+## 12. 2026-08-31 frozen replay status
+
+The fixed `multiplier=1.0` candidate has now been evaluated on the frozen dynamic six-bag matrix. Estimator replay provenance is exact in `6/6`, candidate availability is `100%`, and worst-episode current relative-velocity P95 improves from `0.3056` to `0.2835 m/s`. However, the fixed `0.40 s` sequential Relative-MPC gate scores `46/46` long-break-tail samples as neutral under the pre-registered `0.005 m/s` threshold; mean one-step true-speed reduction is only `0.002646 m/s`.
+
+Therefore the frozen status is:
+
+```text
+INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED
+```
+
+No lead-multiplier sweep or SITL promotion is authorized for C1. Full evidence is in [`../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md`](../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md).

@@ -437,6 +437,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME causal_relative_velocity_innovation_lead_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_causal_relative_velocity_innovation_lead.py
+  )
+  set_tests_properties(
+    causal_relative_velocity_innovation_lead_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME paper_results_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_paper_results.py
   )

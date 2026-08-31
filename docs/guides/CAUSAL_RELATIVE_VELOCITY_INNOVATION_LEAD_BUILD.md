@@ -294,6 +294,8 @@ visual recovery/reset transition
 
 Only after `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full Marine 4x3` safe-altitude shadow evidence may a separate plan consider command authority.
 
+The frozen offline gate did **not** pass. The implemented evaluator and unit tests are now present, and the result is `INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED`; therefore this production-shadow path is not authorized for C1. See [`../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md`](../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md).
+
 ## 13. Explicit non-goals
 
 Do not in this route:

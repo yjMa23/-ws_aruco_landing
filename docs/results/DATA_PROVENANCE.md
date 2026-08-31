@@ -143,10 +143,12 @@ results/pirmpc_vff025_truth_gated_marine_20260831_*
 - [`PREDICTION_INFORMED_REFERENCE_CONTROL_SMOKE_20260831.md`](PREDICTION_INFORMED_REFERENCE_CONTROL_SMOKE_20260831.md)
 - [`PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md`](PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md)
 - [`READINESS_BREAK_CAUSAL_DIAGNOSIS.md`](READINESS_BREAK_CAUSAL_DIAGNOSIS.md)
+- [`READINESS_SEQUENTIAL_ORACLE_COMMAND_HISTORY.md`](READINESS_SEQUENTIAL_ORACLE_COMMAND_HISTORY.md)
+- [`CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md`](CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md)
 
 这些结果用于开发阶段方法选择和安全门证据，但它们是在 `968f43d` 之后的未提交工作树逐步生成，不能在后续整理提交后倒写为“由新 clean commit 生成”。因此当前结论可以进入 `SYSTEM_OVERVIEW` 作为已验证开发事实，但**最终论文 proposed-controller 正式统计矩阵必须在本轮代码/文档提交后的 clean commit 上重新生成并记录 commit/dirty/hash**，不得直接把这些 dirty-generation Bag 作为最终 reproducibility freeze。
 
-当前 strongest safe-altitude controller 是 `PREDICTION_INFORMED_REFERENCE_MPC`；开发矩阵 Safety=`12/12 PASS`，dynamic GT false-open=`0`。统一按“只用 GT 替换 horizontal-error / relative-speed reject bit，保留其余 online safety gate”的正式 counterfactual 语义重新核算后，六轮最长 readiness 为 `0.30–0.65 s`，最大仅 `0.650 s < 1.00 s`；局部诊断进一步收敛到 relative-velocity phase/direction error 与 MPC/PX4 闭环耦合。因此这些 dirty-generation 结果仍不授权 dynamic descent/contact，也不能替代后续 clean-commit 正式论文矩阵。
+当前 strongest safe-altitude controller 是 `PREDICTION_INFORMED_REFERENCE_MPC`；开发矩阵 Safety=`12/12 PASS`，dynamic GT false-open=`0`。统一按“只用 GT 替换 horizontal-error / relative-speed reject bit，保留其余 online safety gate”的正式 counterfactual 语义重新核算后，六轮最长 readiness 为 `0.30–0.65 s`，最大仅 `0.650 s < 1.00 s`。后续 frozen-bag diagnosis 进一步表明：sequential oracle current-relative-velocity 在固定 `0.40 s` history 下具有足够 causal leverage，但固定 C1 one-innovation lead 虽改善 relative-velocity P95，仍未通过 command-level promotion gate。因此这些 dirty-generation/offline-development 结果仍不授权 dynamic descent/contact，也不能替代后续 clean-commit 正式论文矩阵。
 
 ## 排除的历史批次
 
