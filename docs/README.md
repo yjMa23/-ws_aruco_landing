@@ -25,6 +25,7 @@
 - [Prediction-informed MPC dynamic readiness 结果](results/PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md)
 - [Causal Relative-Velocity Innovation Lead frozen replay](results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_REPLAY.md)
 - [Causal Relative-Velocity Accepted-Innovation History frozen replay](results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md)
+- [Causal Fixed-Lag Innovation Reconstruction frozen replay](results/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION_REPLAY.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)
 - [Marine scene 构建与验证](guides/MARINE_SCENE_BUILD.md)

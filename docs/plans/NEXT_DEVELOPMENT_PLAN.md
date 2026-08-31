@@ -401,7 +401,7 @@ wave spectrum / configured motion spectrum
 
 Prediction-informed reference / feedforward 已完成从 shadow geometry 到 production safe-altitude 控制的分级验证；当前 strongest traditional tracker 已冻结为 `PREDICTION_INFORMED_REFERENCE_MPC`。正式 Marine `static/rollpitch/combined/rigid_body_motion × seed1/2/3` 证据显示 Safety Gate=`12/12 PASS`，动态 `combined/rigid_body_motion` 的 Planar Gate=`6/6 PASS`、Ground-Truth false-open gate=`6/6 PASS`，MPC `fallback/non-solved/deadline miss=0`，solve-time P95=`0.216–0.259 ms`。
 
-当前 best dynamic tracking 已把 combined mean horizontal RMSE 从约 `0.273 m` 降到 `0.179 m`、relative-speed RMSE 从约 `0.399 m/s` 降到 `0.290 m/s`；rigid-body 分别从约 `0.267 m` 降到 `0.170 m`、`0.395 m/s` 降到 `0.292 m/s`。但是 6 个 dynamic episode 的 online Landing Window 仍全部 `0 open`；按统一冻结脚本仅用 Ground Truth 替换 horizontal error / relative-speed reject bit 后，六轮 formal counterfactual readiness 为 `0.30–0.65 s`，仍全部小于冻结的 `1.00 s` dwell。readiness-local 诊断已经进一步收敛：21 个 `>=0.20 s` speed-break 事件中，六个 episode 的 estimated-`v_rel`/GT-`v_rel` endpoint 中位方向余弦均为负，真实 relative acceleration 沿 GT-`v_rel` 的中位数均为正，且 absolute MPC acceleration saturation=`0/21`。因此当前瓶颈定义为 local relative-velocity phase/direction error 与 MPC/PX4 闭环耦合，而不是 prediction/reference 是否有效或单纯 acceleration authority 不足。
+当前 best dynamic tracking 已把 combined mean horizontal RMSE 从约 `0.273 m` 降到 `0.179 m`、relative-speed RMSE 从约 `0.399 m/s` 降到 `0.290 m/s`；rigid-body 分别从约 `0.267 m` 降到 `0.170 m`、`0.395 m/s` 降到 `0.292 m/s`。但是 6 个 dynamic episode 的 online Landing Window 仍全部 `0 open`；按统一冻结脚本仅用 Ground Truth 替换 horizontal error / relative-speed reject bit 后，六轮 formal counterfactual readiness 为 `0.30–0.65 s`，仍全部小于冻结的 `1.00 s` dwell。readiness-local 诊断已经进一步收敛到 relative-velocity timing/history；预注册 two-bin causal fixed-lag reconstruction 已在 design=`combined_s1 + rigid_body_motion_s1`、held-out=`combined/rigid seed2-3` 的固定隔离下通过 offline promotion gate：`rank(X)=2`、`κ2=3.153`、`w_recent=1.08410`、`w_old=-0.24124`，held-out worst relative-velocity P95 ratio=`0.7398`，8/8 qualifying events 全部可用，`76.47%` improving、`0%` worsening、mean one-step reduction=`0.01027 m/s`、4/4 episode mean effect 为正。当前只冻结 `FIXED_LAG_INNOVATION_RECONSTRUCTION_SUPPORTED_FOR_PRODUCTION_SHADOW_DESIGN`；尚未证明 online production shadow、闭环 readiness 或 SITL 收益，因此仍不授权 dynamic descent/contact。
 
 当前继续冻结：
 
@@ -441,18 +441,18 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：two-bin causal fixed-lag innovation reconstruction frozen evaluator
+### 5.2 下一最高价值任务：default-off MPC-only fixed-lag reconstruction production shadow 前置冻结
 
-unit-weight `0.40 s` accepted-innovation history 已冻结为 `INNOVATION_HISTORY_RELATIVE_VELOCITY_NOT_SUPPORTED`。下一 candidate 的理论与构建设计已经完成并冻结：
+frozen-bag evaluator 已冻结 `FIXED_LAG_INNOVATION_RECONSTRUCTION_SUPPORTED_FOR_PRODUCTION_SHADOW_DESIGN`。下一阶段必须先完成并提交 production-shadow 理论与构建前置：
 
 ```text
-docs/reference/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION.md
-docs/guides/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION_BUILD.md
+docs/reference/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW.md
+docs/guides/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW_BUILD.md
 ```
 
-本阶段只实现 frozen-bag evaluator、单元测试和结果文档；禁止 production estimator/controller、ROS topic/param、YAML/launch 与 SITL 修改。
+文档必须基于现有 production dataflow 真实审计 accepted TargetStateEstimator velocity innovation 的运行时来源、receipt/sample time、update/reject/reset semantics，以及如何在不改变 production estimator state 和 command path 的前提下维护严格因果 `0.40 s` two-bin history。文档提交前禁止 production C++、ROS topic/param、YAML/launch 与 SITL 修改。
 
-#### 5.2.1 固定 model / split
+#### 5.2.1 下一阶段必须继承的冻结模型
 
 模型保持为两个固定 age bin：
 
@@ -464,49 +464,43 @@ S_old    = Σ Δv_j,  0.20 <  age_j <  0.40 s
 v_rel,recon = v_rel,production + δv_recon
 ```
 
-`w_recent / w_old` 为 N/E 共享 scalar coefficient，无 intercept、无 cross-axis mixing。固定数据隔离：
+`w_recent / w_old` 为 N/E 共享 scalar coefficient，无 intercept、无 cross-axis mixing。下一阶段必须固定为离线已识别值 `w_recent=1.0841008128249028`、`w_old=-0.24123558180605872`，禁止 runtime refit、参数 sweep 或按 scenario/seed 改系数。原始 identification split 仅作为 provenance：
 
 ```text
 design/train = combined_s1 + rigid_body_motion_s1
 held-out     = combined_s2 + combined_s3 + rigid_body_motion_s2 + rigid_body_motion_s3
 ```
 
-只允许用 design/train 全部有效 WAIT/control samples 的 offline physical deck-velocity residual 做 zero-intercept OLS。必须满足 `rank(X)=2`、`κ2(X)<=1e4` 且系数 finite；失败直接冻结 `FIXED_LAG_INNOVATION_RECONSTRUCTION_NOT_IDENTIFIABLE`，不得 ridge/bin/split sweep。
+production shadow 只允许生成 `v_rel,shadow = v_rel,production + w_recent*S_recent + w_old*S_old`，并且只替换 **shadow Relative-MPC solve** 的 current relative-velocity 输入。production `TargetStateEstimator` 输出、production Relative-MPC 输入、最终 setpoint、Landing Window、状态机和 safety gate 必须保持原样；Ground Truth、future horizontal twist 和 offline residual 均禁止进入 runtime candidate。
 
-#### 5.2.2 实现范围
+#### 5.2.2 本阶段文档范围与 default-off 约束
 
-按 build guide 新增：
+当前只允许新增并提交：
 
 ```text
-scripts/analyze_causal_fixed_lag_innovation_reconstruction.py
-src/aruco_precision_landing_cpp/test/test_causal_fixed_lag_innovation_reconstruction.py
-docs/results/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION_REPLAY.md
+docs/reference/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW.md
+docs/guides/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW_BUILD.md
 ```
 
-并在 package CMake 注册 Python test。必须复用既有 14-field replay parser、rosbag receipt-time causality、history continuity、Relative-MPC ROS-free helper 与 sequential previous-control 语义，不新增 controller 实现。
+文档必须明确 history 在 initialize/reinitialize/reject/sequence gap/non-monotonic sample time/nonfinite/stale 时 fail closed；完整 `0.40 s` history 不可用时 shadow candidate 必须 identity fallback，并记录唯一原因。下一实现若获授权，必须 default-off；显式启用也只能计算 shadow，不得拥有 command authority。
 
-held-out 不得进入 coefficient fit；Ground Truth 只允许进入 design offline identification 与 offline scoring，candidate feature/runtime path 只使用 causal accepted innovations 和冻结系数。
+必须预先定义可观测字段：frozen coefficients、bin sums/counts、latest age、candidate availability/fallback reason、production/candidate `v_rel`、production/shadow MPC first control、solve status/solve time、command-contract check。记录必须足以从 bag 逐周期复算并做 strict equivalence；shadow solver nonfinite/failure/timeout 不得影响 production path。
 
-#### 5.2.3 held-out promotion gate
+#### 5.2.3 文档中必须预注册的 production-shadow gate
 
-最终 support 只按 held-out 4 episode 判断：
+编码前必须把后续实现阶段的量化验收冻结为至少：
 
 ```text
-design OLS finite / full rank / κ2(X)<=1e4 = PASS
-4/4 held-out replay finite = PASS
+production command/setpoint difference with shadow enabled = exactly 0
 Ground Truth runtime leakage = 0
 future horizontal twist usage = 0
-all held-out qualifying events available = PASS
-strict solve failures = 0
-command-contract violations = 0
-held-out long-break-tail improving fraction >= 70%
-held-out worsening fraction <= 15%
-held-out mean one-step true-speed reduction >= 0.005 m/s
-4/4 held-out qualifying episode mean effect > 0
-held-out candidate worst relative-velocity P95 <= 1.10 * held-out baseline P95
+shadow history/evaluator strict replay equivalence = PASS
+shadow candidate availability on valid dynamic WAIT/control samples = deterministic
+shadow solve failures / nonfinite / command-contract violations = 0
+static/rollpitch production behavior regression = 0
 ```
 
-若失败，冻结 `FIXED_LAG_INNOVATION_RECONSTRUCTION_NOT_SUPPORTED`，停止 additive/innovation-history estimator correction 路线并转回 reference/plant closed-loop anticipation。若通过，只允许下一阶段先设计 default-off MPC-only production shadow；仍不授权 dynamic descent。
+只有 production shadow 的 causal equivalence 和 command isolation 先通过，才允许在 clean commit 上运行 safe-altitude SITL 判断它是否改善 combined/rigid readiness。即使改善，也不能直接解锁下降；仍必须按 5.3 的 Dynamic Landing Readiness Closure 退出门判断。本阶段当前只执行**理论与构建文档冻结并提交**。
 
 ### 5.3 本阶段退出门
 
