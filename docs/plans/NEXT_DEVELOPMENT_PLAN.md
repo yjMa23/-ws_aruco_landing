@@ -441,16 +441,16 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：default-off MPC-only fixed-lag reconstruction production shadow 前置冻结
+### 5.2 下一最高价值任务：default-off MPC-only fixed-lag reconstruction production shadow 实现
 
-frozen-bag evaluator 已冻结 `FIXED_LAG_INNOVATION_RECONSTRUCTION_SUPPORTED_FOR_PRODUCTION_SHADOW_DESIGN`。下一阶段必须先完成并提交 production-shadow 理论与构建前置：
+production-shadow 理论与构建前置已经冻结在：
 
 ```text
 docs/reference/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW.md
 docs/guides/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW_BUILD.md
 ```
 
-文档必须基于现有 production dataflow 真实审计 accepted TargetStateEstimator velocity innovation 的运行时来源、receipt/sample time、update/reject/reset semantics，以及如何在不改变 production estimator state 和 command path 的前提下维护严格因果 `0.40 s` two-bin history。文档提交前禁止 production C++、ROS topic/param、YAML/launch 与 SITL 修改。
+下一 implementation-only stage 必须严格按 build guide 顺序执行，并且**第一步先做 receipt-time frozen-bag compatibility replay**。只有同一六个冻结 Bag 在 `event_time_s=receipt_time_s` 语义下仍通过原 held-out promotion gate，才允许开始 production C++ shadow 集成。该阶段不运行新 SITL。
 
 #### 5.2.1 下一阶段必须继承的冻结模型
 
@@ -473,34 +473,36 @@ held-out     = combined_s2 + combined_s3 + rigid_body_motion_s2 + rigid_body_mot
 
 production shadow 只允许生成 `v_rel,shadow = v_rel,production + w_recent*S_recent + w_old*S_old`，并且只替换 **shadow Relative-MPC solve** 的 current relative-velocity 输入。production `TargetStateEstimator` 输出、production Relative-MPC 输入、最终 setpoint、Landing Window、状态机和 safety gate 必须保持原样；Ground Truth、future horizontal twist 和 offline residual 均禁止进入 runtime candidate。
 
-#### 5.2.2 本阶段文档范围与 default-off 约束
+#### 5.2.2 Implementation-only 范围与 default-off 约束
 
-当前只允许新增并提交：
+固定执行顺序：
 
-```text
-docs/reference/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW.md
-docs/guides/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW_BUILD.md
-```
+1. 扩展 frozen evaluator，增加明确的 `receipt` event-time replay 模式，同时保持既有 `bag` 语义结果可复现；
+2. 在冻结 design/held-out split 上重跑完整 gate；若失败立即冻结负结果并停止；
+3. PASS 后新增 ROS-free fixed-lag history/reconstruction class 和普通 C++ 单元测试；
+4. node 中加入唯一新参数 `fixed_lag_innovation_mpc_shadow.enabled=false`、独立 shadow Relative-MPC solver/previous-control state 和固定 31-field replay telemetry；
+5. shadow 只允许替换 copied MPC input 的 current relative velocity，禁止写 production estimator、production MPC、setpoint、Landing Window、状态机和 safety monitor；
+6. 完成 full build/test、文档同步并提交 implementation commit；本阶段禁止新 SITL。
 
-文档必须明确 history 在 initialize/reinitialize/reject/sequence gap/non-monotonic sample time/nonfinite/stale 时 fail closed；完整 `0.40 s` history 不可用时 shadow candidate 必须 identity fallback，并记录唯一原因。下一实现若获授权，必须 default-off；显式启用也只能计算 shadow，不得拥有 command authority。
+history 在 initialize/reinitialize/reject/sequence gap/non-monotonic sample time/nonfinite/stale 时必须 fail closed；完整 `0.40 s` history 不可用时 candidate identity fallback。shadow solver failure/nonfinite/contract violation 只能 reset shadow-owned state，不得触发 production fallback。
 
-必须预先定义可观测字段：frozen coefficients、bin sums/counts、latest age、candidate availability/fallback reason、production/candidate `v_rel`、production/shadow MPC first control、solve status/solve time、command-contract check。记录必须足以从 bag 逐周期复算并做 strict equivalence；shadow solver nonfinite/failure/timeout 不得影响 production path。
+#### 5.2.3 implementation commit 之后的独立 validation gate
 
-#### 5.2.3 文档中必须预注册的 production-shadow gate
-
-编码前必须把后续实现阶段的量化验收冻结为至少：
+implementation commit 完成且工作树 clean 后，下一阶段才允许保存并执行 safe-altitude shadow validation 计划。必须至少证明：
 
 ```text
 production command/setpoint difference with shadow enabled = exactly 0
+production state-transition difference caused by shadow = 0
 Ground Truth runtime leakage = 0
 future horizontal twist usage = 0
-shadow history/evaluator strict replay equivalence = PASS
-shadow candidate availability on valid dynamic WAIT/control samples = deterministic
+shadow history/reconstruction strict replay equivalence = PASS
+shadow Relative-MPC strict replay equivalence = PASS
 shadow solve failures / nonfinite / command-contract violations = 0
+production Relative-MPC fallback/deadline regression = 0
 static/rollpitch production behavior regression = 0
 ```
 
-只有 production shadow 的 causal equivalence 和 command isolation 先通过，才允许在 clean commit 上运行 safe-altitude SITL 判断它是否改善 combined/rigid readiness。即使改善，也不能直接解锁下降；仍必须按 5.3 的 Dynamic Landing Readiness Closure 退出门判断。本阶段当前只执行**理论与构建文档冻结并提交**。
+只有 causal equivalence 和 command isolation 先通过，才允许把 shadow first-control 的 tracking/readiness counterfactual 作为后续 command-authority 设计依据。即使 shadow 指标改善，也不能直接解锁下降；仍必须按 5.3 的 Dynamic Landing Readiness Closure 退出门判断。
 
 ### 5.3 本阶段退出门
 
