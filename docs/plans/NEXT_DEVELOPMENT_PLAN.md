@@ -441,91 +441,78 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：causal accepted-innovation history frozen replay
+### 5.2 下一最高价值任务：two-bin causal fixed-lag innovation reconstruction 理论与构建设计冻结
 
-固定 C1 one-innovation lead 已冻结为 `INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED`。下一 candidate 的理论与构建设计已经完成并冻结：
+固定 `0.40 s` unit-weight accepted-innovation history 已完成 frozen six-bag replay，并冻结：
 
 ```text
-docs/reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY.md
-docs/guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_BUILD.md
+INNOVATION_HISTORY_RELATIVE_VELOCITY_NOT_SUPPORTED
 ```
 
-下一阶段允许实现**离线 evaluator、单元测试和结果文档**，仍禁止 production estimator/controller、ROS topic/param、YAML/launch 与 SITL 修改。
+虽然它把 sequential mean one-step reduction 提高到 `0.01087 m/s`、5/5 qualifying episode 为正，但 improving=`67.39% < 70%`、worsening=`15.22% > 15%`，且 worst current relative-velocity P95 ratio=`1.1467 > 1.10`。不得继续 window/weight/multiplier sweep。完整结果见 `docs/results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md`。
 
-#### 5.2.1 固定 candidate / evidence
+下一阶段只冻结一个**低维、显式 design/held-out 分离**的 causal fixed-lag reconstruction；仍不实现 evaluator、不修改 production。
 
-只允许：
+#### 5.2.1 固定 model family
+
+保持总 history `0.40 s`，并使用既有 `0.20 s` freshness boundary 将 accepted corrections 分成两个固定 age bin：
 
 ```text
-history window W = 0.40 s
-Δv_hist,k = Σ Δv_j,  t_k - 0.40 s < t_j <= t_k
-v_rel,hist,k = v_rel,production,k + Δv_hist,k
-unit weight for every accepted correction
-latest correction age <= 0.20 s
+S_recent = Σ Δv_j,  0.00 <= age_j <= 0.20 s
+S_old    = Σ Δv_j,  0.20 <  age_j <= 0.40 s
+
+δv_recon = w_recent * S_recent + w_old * S_old
+v_rel,recon = v_rel,production + δv_recon
 ```
 
-`W=0.40 s` 来自已独立冻结的 sequential oracle 最短 passing global window。不得评估其他 window、weight、multiplier 或 seed/scenario branch。
+`w_recent / w_old` 为 N/E 共享的两个 scalar coefficient，无 intercept、无 cross-axis mixing，以保持水平旋转对称和零创新时 baseline identity。
 
-继续使用 frozen dynamic six bags 和现有 ROS-free Relative-MPC helper。Ground Truth 只允许进入 physical scoring 和 oracle upper bound。
-
-#### 5.2.2 实现范围
-
-按 build guide 只新增：
+固定 data split：
 
 ```text
-scripts/analyze_causal_relative_velocity_innovation_history.py
-src/aruco_precision_landing_cpp/test/test_causal_relative_velocity_innovation_history.py
-docs/results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md
+design/train = combined_s1 + rigid_body_motion_s1
+held-out     = combined_s2 + combined_s3 + rigid_body_motion_s2 + rigid_body_motion_s3
 ```
 
-并在 package CMake 中注册 Python test。
+只允许在 design/train 上用 offline physical current deck-velocity residual 做 ordinary least squares；不得用 held-out 选择 bin、window、regularization、threshold 或 coefficient。若 design matrix condition 不足则直接停止，不做 ridge sweep。
 
-必须复用 C1 evaluator 已验证的 14-field replay parser/status mapping 与 rosbag receipt-time causality；history continuity 在 `initialized/reinitialized/rejected/sequence gap/sample-time reversal/nonfinite` 时清空，完整覆盖 `0.40 s` 前 baseline fallback。
+#### 5.2.2 必须先形成并提交的文档
 
-#### 5.2.3 固定比较与 scoring
-
-只比较：
+编码前新增并独立提交：
 
 ```text
-BASELINE_ESTIMATED_RELATIVE_VELOCITY
-INNOVATION_HISTORY_RELATIVE_VELOCITY
-ORACLE_RELATIVE_VELOCITY_UPPER_BOUND
+docs/reference/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION.md
+docs/guides/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION_BUILD.md
 ```
 
-至少报告：
+必须写清：
+
+- two-bin feature、shared-weight OLS 推导与无 intercept 原因；
+- design/held-out 数据隔离和 Ground Truth 只用于 offline coefficient identification/scoring；
+- rosbag receipt-time/history continuity/fail-closed 语义；
+- 与 unit-weight history、position quadratic fit、direct visual velocity、ARX closed-loop model 的区别；
+- coefficient freeze、condition-number gate 和 sim-calibration 到实机迁移限制。
+
+#### 5.2.3 后续 held-out promotion gate
+
+理论/构建提交后才允许实现 evaluator。最终 support 必须只按 held-out 4 episode 判断：
 
 ```text
-history availability / fallback fraction
-accepted update count per history
-history correction norm P50/P95/max
-B0/candidate current relative-velocity RMSE/P95
-long-speed-break-tail direction cosine / vector error
-0.40 s sequential strict solve / command-contract validity
-last-0.20s one-step true-speed improving/worsening fraction
-mean reduction 与 per-episode effect direction
-```
-
-#### 5.2.4 预注册 promotion gate
-
-candidate 只有同时满足：
-
-```text
-6/6 replay finite = PASS
-Ground Truth/controller leakage = 0
+train OLS finite / full rank = PASS
+held-out replay finite = PASS
+Ground Truth runtime leakage = 0
 future horizontal twist usage = 0
-all qualifying events available = PASS
+all held-out qualifying events available = PASS
 strict solve failures = 0
 command-contract violations = 0
-long-break-tail improving fraction >= 70%
+held-out long-break-tail improving fraction >= 70%
 worsening fraction <= 15%
 mean one-step true-speed reduction >= 0.005 m/s
-至少 4/5 qualifying episode effect direction 为正
-candidate worst-episode current relative-velocity P95 <= 1.10 * B0 P95
+4/4 held-out qualifying episode mean effect > 0
+held-out candidate worst relative-velocity P95 <= 1.10 * held-out baseline P95
 ```
 
-才允许冻结 `INNOVATION_HISTORY_RELATIVE_VELOCITY_SUPPORTED_FOR_PRODUCTION_SHADOW`。
-
-若失败必须冻结 `INNOVATION_HISTORY_RELATIVE_VELOCITY_NOT_SUPPORTED`，不得继续 history-window / weight / multiplier sweep；下一任务转向更一般的 causal fixed-lag state reconstruction，并要求 seed1 design / seed2-3 held-out validation。无论 offline 是否通过，本阶段都不授权 dynamic descent。
+若失败，冻结 `FIXED_LAG_INNOVATION_RECONSTRUCTION_NOT_SUPPORTED`，停止 additive/innovation-history estimator correction 路线，下一任务转回 reference/plant closed-loop anticipation；不得继续增加 bin 数、regularization 或换 data split。若通过，才允许下一阶段设计 default-off MPC-only production shadow。无论结果如何，本阶段都不授权 dynamic descent。
 
 ### 5.3 本阶段退出门
 

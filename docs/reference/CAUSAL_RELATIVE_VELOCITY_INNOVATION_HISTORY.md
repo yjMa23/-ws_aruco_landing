@@ -333,3 +333,15 @@ INNOVATION_HISTORY_RELATIVE_VELOCITY_NOT_SUPPORTED
 ```
 
 and no history-window/weight/multiplier sweep is authorized.
+
+## 13. 2026-08-31 frozen replay status
+
+The fixed unit-weight `0.40 s` candidate has now been evaluated on the frozen dynamic six-bag matrix. Provenance and availability pass, and the candidate produces meaningful control leverage, but it fails three independent pre-registered gates: improving coverage=`67.39% < 70%`, worsening coverage=`15.22% > 15%`, and worst-episode current relative-velocity P95 ratio=`1.1467 > 1.10`.
+
+The frozen status is therefore:
+
+```text
+INNOVATION_HISTORY_RELATIVE_VELOCITY_NOT_SUPPORTED
+```
+
+No window/weight/multiplier sweep or SITL promotion is authorized. Full evidence is in [`../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md`](../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md).

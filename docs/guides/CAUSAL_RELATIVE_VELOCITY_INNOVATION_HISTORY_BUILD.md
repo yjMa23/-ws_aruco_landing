@@ -352,3 +352,5 @@ static_s1
 ```
 
 No dynamic descent is authorized by offline support alone.
+
+The frozen offline gate has now been executed and did not pass. The conclusion is `INNOVATION_HISTORY_RELATIVE_VELOCITY_NOT_SUPPORTED`; therefore no production-shadow path or SITL promotion is authorized for the unit-weight history candidate. See [`../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md`](../results/CAUSAL_RELATIVE_VELOCITY_INNOVATION_HISTORY_REPLAY.md).
