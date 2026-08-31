@@ -428,6 +428,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME readiness_sequential_oracle_command_history_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_readiness_sequential_oracle_command_history.py
+  )
+  set_tests_properties(
+    readiness_sequential_oracle_command_history_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME paper_results_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_paper_results.py
   )

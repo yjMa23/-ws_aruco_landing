@@ -441,95 +441,97 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：sequential oracle command-history upper-bound
+### 5.2 下一最高价值任务：causal relative-velocity innovation-lead 理论与构建设计冻结
 
-readiness-local current-input oracle decomposition 已完成：E0 provenance 六轮全部 PASS，O1 relative-velocity-only 是最强单通道，tail mean one-step reduction=`0.00561 m/s`、5 个 scored episode 方向一致，但 improving fraction 仅 `45.7%`；即使 O5 full-current-oracle upper bound 也仅 `47.8%`，均低于预注册 `70%`。因此冻结 `RELATIVE_MPC_CURRENT_INPUT_ORACLE_DOES_NOT_EXPLAIN_READINESS_BREAK`，不得直接做 estimator velocity de-lag 或新的 current-cycle objective。完整结果见 `docs/results/READINESS_RELATIVE_MPC_ORACLE_INPUT_DECOMPOSITION.md`。
+sequential oracle command-history upper bound 已完成。S0 在 `0.20/0.40/0.60 s` 三个窗口均保持 strict solve、command contract 和 endpoint replay provenance，P95 仅约 `1e-5 m/s²`。S1 relative-velocity-only 在全局 `0.40 s` 窗口达到 `91.3%` improving、`2.2%` worsening、mean one-step true-speed reduction=`0.02373 m/s`，5/5 有 qualifying event 的 episode effect direction 为正，相比 one-cycle O1 的 `45.7%` improving coverage 提升 `45.7` percentage points。因此冻结 `RELATIVE_VELOCITY_NEEDS_MULTI_CYCLE_HISTORY_CORRECTION`。这仍是 frozen-state oracle command-history upper bound，不是闭环成功证据；完整结果见 `docs/results/READINESS_SEQUENTIAL_ORACLE_COMMAND_HISTORY.md`。
 
-下一轮只回答一个历史依赖问题：**one-cycle oracle 是否主要被 recorded previous-control slew history 阻塞。** 仍只做 frozen offline replay，不修改 production、不运行 SITL，也不把 changed command 反馈进 recorded state trajectory。
+下一阶段**只完成理论与构建设计，不实现 production 代码**。根据根 `AGENTS.md`，任何新 estimator/alignment 算法都必须先把问题定义、公式、数据流、安全边界和验收门写清楚并提交后，才允许编码。
 
-#### 5.2.1 Sequential replay variants
+#### 5.2.1 理论候选：TargetStateEstimator innovation-lead velocity shadow
 
-只保留两个有诊断价值的 oracle 和一个 provenance baseline：
+优先研究一个最小、无 Ground Truth、无 future horizontal twist、无外部 GNSS velocity 的 causal candidate。现有 `TargetStateEstimator` 是 position-only constant-velocity KF；每次 accepted ArUco position update 都已经计算 innovation 与 Kalman velocity correction。理论阶段要明确记录：
 
 ```text
-S0  SEQUENTIAL_ESTIMATED_REPLAY
-S1  SEQUENTIAL_ORACLE_RELATIVE_VELOCITY
-S5  SEQUENTIAL_FULL_CURRENT_ORACLE
+x^-_k = F x^+_{k-1}
+y_k   = z_k - H x^-_k
+x^+_k = x^-_k + K_k y_k
+Δv_k  = K_{v,k} y_k
 ```
 
-每个 long speed-break event 独立初始化。窗口开始前的 previous control 固定为 recorded production control；进入窗口后，下一周期的 `previous_control` 改用该 variant 上一周期自己的 solved first control，从而只释放 command-history slew state，不改变 recorded position/velocity/reference trajectory。
-
-所有 variant 继续使用同一个 production RelativeMpcController、horizon、cost、constraints、reference 与 solver。
-
-#### 5.2.2 固定 anticipation windows
-
-只评估全局固定的三个历史窗口：
+第一版唯一允许进入 frozen counterfactual 的候选固定为：
 
 ```text
-0.20 s
-0.40 s
-0.60 s
+v_deck,lead,k = v^+_k + Δv_k
+v_rel,lead,k  = v_deck,lead,k - v_uav,k
 ```
 
-每个 event 都从 `break_endpoint - window` 开始；不得按 scenario/seed/event 选择不同窗口。三个值用于诊断最小历史长度，不作为参数 sweep。若多个窗口通过，后续只能选择全局最短通过窗口。
+也就是只对 Relative-MPC **current relative-velocity shadow input**额外应用一次当前 accepted measurement 已经给出的 velocity innovation correction。`lead multiplier=1.0` 固定，不做 gain sweep。position state、deck acceleration、B1 reference、velocity feedforward、Landing Window 和其他 estimator consumer 均保持 baseline。
 
-`0.60 s` 是本阶段最大允许历史窗口；若 O5 在 `0.60 s` 仍无法通过，则停止 sequential-current-input 路线，不继续扩大到任意更长历史来追结果。
+这样做的研究假设必须明确：CV KF 在周期运动中 current velocity 存在 phase lag；同一 accepted measurement 的 `Δv_k` 是完全因果的当前 velocity correction direction，额外保留一次 correction 作为 MPC-only shadow lead，可能比修改 KF process noise 更快地把多周期 slew history推向正确方向。
 
-#### 5.2.3 必须验证的 provenance 与边界
+#### 5.2.2 必须先形成并提交的文档
 
-首先对 S0 sequential replay 验证：
+在任何实现前必须新增：
 
 ```text
-strict solve / finite = PASS
-command contract = PASS
-endpoint recorded-control replay P95 <= 0.03 m/s²
+docs/reference/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD.md
+docs/guides/CAUSAL_RELATIVE_VELOCITY_INNOVATION_LEAD_BUILD.md
 ```
 
-若 S0 自身因 sequential helper numerical drift 明显偏离 recorded baseline，本阶段停止，不能解释 S1/S5。
+理论文档至少写清：
 
-S1/S5 仅用于 command-history causal upper bound；changed command 不反馈到 recorded state，因此不得把结果写成 closed-loop readiness improvement。
+- CV KF prediction/update 推导与 `Δv_k` 的物理含义；
+- 坐标系 NED、单位、sample-time/receipt-time 语义；
+- candidate 只使用 accepted current ArUco update 与 PX4 current UAV velocity；
+- update reject、reinitialize、time reversal、stale observation 时的 fail-closed 行为；
+- 为什么它不是 future velocity prediction、不是 GT、不是 direct visual finite-difference velocity；
+- 与已经拒绝的 process-noise sweep、position quadratic fit、direct visual relative velocity、GNSS fusion 的区别；
+- 失效条件：innovation 噪声、outlier gate 边缘、低视觉频率、measurement burst 等。
 
-#### 5.2.4 主要评分与预注册 gate
+构建说明至少写清：
 
-对每个窗口，在 long speed-break endpoint 和窗口内最后 `0.20 s` tail 报告：
+- 首先只在离线 replay 中重放 `TargetStateEstimator`，提取 `v^+` 与 `Δv_k`；
+- 不先修改 production public estimate；
+- candidate 只替换 ROS-free Relative-MPC helper 的 current `v_rel`；
+- baseline/candidate 使用同一 previous-control sequential history；
+- 需要的测试、脚本、结果文件和后续 default-off production 落点；
+- 所有参数固定来源，不允许根据 seed/scenario 事后选择。
+
+#### 5.2.3 后续 frozen replay 的预注册门
+
+理论/构建文档提交后，下一阶段才允许实现 offline evaluator。第一版 candidate 不调 gain，只比较：
 
 ```text
-first-control delta projection along true v_rel
-one-step true relative-speed reduction
-improving / worsening fraction (>0.005 m/s)
-command increment/absolute-limit validity
-strict solve rate
-与 one-cycle O1/O5 的 improvement-coverage 增量
+B0 estimated relative velocity
+C1 innovation-lead relative velocity (multiplier = 1.0)
+O1 oracle relative velocity upper bound
 ```
 
-S1 只有在某个**全局窗口**同时满足：
+必须先证明 estimator replay provenance，然后至少报告：
 
 ```text
-strict solve / finite = 100%
-command-contract violation = 0
-S0 provenance = PASS
-last-0.20s improving fraction >= 70%
+candidate finite/coverage
+current deck-velocity / relative-velocity error RMSE/P95
+long speed-break tail direction cosine vs physical v_rel
+sequential Relative-MPC strict solve / command contract
+last-0.20s one-step true-speed improving/worsening fraction
+per-episode effect direction
+```
+
+C1 promotion 到 production-shadow 之前至少要求：
+
+```text
+6/6 replay finite = PASS
+Ground Truth/controller leakage = 0
+no solver/command-contract violation
+long-break-tail improving fraction >= 70%
 worsening fraction <= 15%
 mean one-step reduction >= 0.005 m/s
-至少 4/5 有 qualifying event 的 episode effect direction 为正
-相比 one-cycle O1 improving fraction 至少提升 15 percentage points
+至少 4/5 qualifying episode effect direction 为正
+相对 B0 的 current relative-velocity P95 不得出现 >10% material regression
 ```
 
-才允许冻结：
-
-```text
-RELATIVE_VELOCITY_NEEDS_MULTI_CYCLE_HISTORY_CORRECTION
-```
-
-下一阶段才允许研究 online current-velocity time alignment/de-lag，并且必须先写理论与构建文档。
-
-若 S1 不通过但 S5 通过，则说明需要 coupled multi-channel/history correction，不能只修 velocity；若 S5 在 `0.60 s` 仍不通过，则冻结：
-
-```text
-SEQUENTIAL_CURRENT_INPUT_ORACLE_DOES_NOT_CLOSE_READINESS_GAP
-```
-
-下一任务必须离开 current-input/history replay，转向 reference/plant closed-loop anticipation 或更高层 landing-window timing，不继续 estimator/controller 参数 sweep。
+若 C1 不通过，冻结 `INNOVATION_LEAD_RELATIVE_VELOCITY_NOT_SUPPORTED`，不得通过 gain sweep 追结果；下一步回到更一般的 causal estimator-history model，而不是直接改 production。若通过，才允许先实现 default-off MPC-only shadow channel，并按 `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full 4×3` 分级验证。
 
 ### 5.3 本阶段退出门
 

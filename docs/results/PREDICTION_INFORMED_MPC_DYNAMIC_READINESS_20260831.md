@@ -225,9 +225,10 @@ Further structural experiments have now also been completed:
 - ridge-regularized, spectral-radius-constrained online-input ARX remains stable but still worsens the 1 s rollout versus the current ideal model. `RELATIVE_MPC_STABLE_ARX_NOT_SUPPORTED`;
 - readiness-only memoryless acceleration-direction projection is rejected at the command contract: `0/6` dynamic episodes pass because it creates `132` per-cycle increment violations, worst `1.182 m/s²/cycle`;
 - the follow-up analytic direction-feasibility diagnosis confirms this is not just a missing smoother: among `168` direction-conflicting readiness samples only `36` are reachable inside the frozen acceleration/increment box, and among the 3 conflicting long speed-break endpoints only 1 is feasible. `READINESS_DIRECTION_CONFLICT_NOT_REACHABLE_UNDER_FROZEN_RATE_CONTRACT`;
-- readiness-local current-input oracle decomposition has strict E0 provenance replay and zero solver/command-contract violations, but O1 relative-velocity-only improves only `45.7%` of long-break tail samples and even O5 full-current-oracle upper bound only `47.8%`; neither reaches the pre-registered `70%` coverage gate. `RELATIVE_MPC_CURRENT_INPUT_ORACLE_DOES_NOT_EXPLAIN_READINESS_BREAK`.
+- readiness-local current-input oracle decomposition has strict E0 provenance replay and zero solver/command-contract violations, but O1 relative-velocity-only improves only `45.7%` of long-break tail samples and even O5 full-current-oracle upper bound only `47.8%`; neither reaches the pre-registered `70%` one-cycle coverage gate;
+- sequential oracle command-history replay then releases only the previous-control slew history while keeping recorded state/reference trajectories frozen. S0 endpoint replay P95 stays at about `1e-5 m/s²`; S1 relative-velocity-only reaches `91.3%` improving, `2.2%` worsening and `0.02373 m/s` mean one-step true-speed reduction at the shortest passing global window `0.40 s`, with positive episode-level effect in all 5 episodes containing qualifying events and zero solve/command-contract violations. `RELATIVE_VELOCITY_NEEDS_MULTI_CYCLE_HISTORY_CORRECTION`.
 
-The important conclusion is therefore stronger than a single rejected parameter set: estimator-only fixes, simple fixed delays, static linear model correction, time-varying trusted-position objectives, alternate velocity-command MPC, PX4 gain/rate tuning, and GNSS velocity-only control have all failed either held-out prediction, solver reliability, true-relative-speed direction, or closed-loop Safety/GT-readiness gates. The unresolved 0.60 s -> 1.00 s gap is a coupled PX4-airframe closed-loop control limitation, not a single-observer or QP-compute defect.
+The important conclusion is therefore stronger than a single rejected parameter set: estimator-parameter-only fixes, simple fixed delays, static linear model correction, time-varying trusted-position objectives, alternate velocity-command MPC, PX4 gain/rate tuning, and GNSS velocity-only control have all failed either held-out prediction, solver reliability, true-relative-speed direction, or closed-loop Safety/GT-readiness gates. The new sequential oracle evidence narrows the remaining estimator/control interaction: the current relative-velocity channel has enough causal leverage only when its correction is applied coherently over several slew-limited control cycles. The unresolved readiness gap is therefore treated as a **relative-velocity timing/history + PX4-airframe closed-loop** problem rather than a one-cycle observer or QP-compute defect.
 
 No future horizontal velocity or acceleration has been introduced into production control.
 
@@ -246,5 +247,5 @@ Unchanged:
 Current package regression after the readiness-local diagnostic integration:
 
 ```text
-468 tests, 0 errors, 0 failures, 0 skipped
+469 tests, 0 errors, 0 failures, 0 skipped
 ```
