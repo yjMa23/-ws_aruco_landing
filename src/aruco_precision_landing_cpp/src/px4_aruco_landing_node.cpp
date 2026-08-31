@@ -131,6 +131,7 @@ Px4ArucoLandingNode::Px4ArucoLandingNode()
   tracking_parameters.velocity_feedforward_gain =
     tracking_velocity_feedforward_gain_;
   tracking_parameters.relative_velocity_gain = tracking_relative_velocity_gain_;
+  tracking_parameters.gnss_visual_position_gain = tracking_gnss_visual_position_gain_;
   tracking_parameters.adaptive_relative_velocity_gain_enabled =
     tracking_adaptive_relative_velocity_gain_enabled_;
   tracking_parameters.adaptive_relative_velocity_gain_parameters.min_gain =
@@ -155,7 +156,11 @@ Px4ArucoLandingNode::Px4ArucoLandingNode()
   tracking_controller_ =
     std::make_unique<MovingTargetTrackingController>(tracking_parameters);
 
-  if (*tracking_mode == TrackingControlMode::kRelativeMpc) {
+  const bool relative_mpc_tracking =
+    *tracking_mode == TrackingControlMode::kRelativeMpc ||
+    *tracking_mode == TrackingControlMode::kRelativeMpcAccelerationOnlyXy ||
+    *tracking_mode == TrackingControlMode::kPredictionInformedReferenceMpc;
+  if (relative_mpc_tracking) {
     auto rule_based_fallback_parameters = tracking_parameters;
     rule_based_fallback_parameters.mode =
       TrackingControlMode::kPredictedPositionVelocityFeedforward;
@@ -169,6 +174,12 @@ Px4ArucoLandingNode::Px4ArucoLandingNode()
       relative_mpc_state_weights_.data());
     mpc_parameters.terminal_state_weights = Eigen::Map<const Eigen::Vector4d>(
       relative_mpc_terminal_state_weights_.data());
+    mpc_parameters.state_weights.head<2>() *= relative_mpc_position_state_weight_scale_;
+    mpc_parameters.terminal_state_weights.head<2>() *=
+      relative_mpc_position_state_weight_scale_;
+    mpc_parameters.state_weights.tail<2>() *= relative_mpc_velocity_state_weight_scale_;
+    mpc_parameters.terminal_state_weights.tail<2>() *=
+      relative_mpc_velocity_state_weight_scale_;
     mpc_parameters.control_weights = Eigen::Map<const Eigen::Vector2d>(
       relative_mpc_control_weights_.data());
     mpc_parameters.control_increment_weights = Eigen::Map<const Eigen::Vector2d>(
@@ -179,6 +190,8 @@ Px4ArucoLandingNode::Px4ArucoLandingNode()
       relative_mpc_maximum_acceleration_mps2_;
     mpc_parameters.maximum_acceleration_increment_mps2 =
       relative_mpc_maximum_acceleration_increment_mps2_;
+    mpc_parameters.deck_acceleration_disturbance_scale =
+      relative_mpc_deck_acceleration_disturbance_scale_;
     mpc_parameters.maximum_speed_slack_mps = relative_mpc_maximum_speed_slack_mps_;
     mpc_parameters.maximum_iterations = relative_mpc_maximum_iterations_;
     mpc_parameters.absolute_tolerance = relative_mpc_absolute_tolerance_;
@@ -238,6 +251,42 @@ Px4ArucoLandingNode::Px4ArucoLandingNode()
     landing_window_maximum_relative_height_m_;
   landing_window_parameters.required_duration_s = landing_window_required_duration_s_;
   landing_window_ = std::make_unique<LandingWindow>(landing_window_parameters);
+
+  PredictiveLandingWindowParameters predictive_window_parameters;
+  predictive_window_parameters.max_prediction_age_s = landing_window_max_visual_age_s_;
+  predictive_window_parameters.future_tilt_enabled = predictive_future_tilt_enabled_;
+  predictive_window_parameters.future_tilt_trusted_horizon_s =
+    predictive_future_tilt_trusted_horizon_s_;
+  predictive_window_parameters.future_max_tilt_rad =
+    landing_window_enter_max_tilt_deg_ * kDegreesToRadians;
+  predictive_window_parameters.future_tilt_guard_margin_start_rad =
+    predictive_future_tilt_guard_margin_start_deg_ * kDegreesToRadians;
+  predictive_window_parameters.future_tilt_guard_margin_end_rad =
+    predictive_future_tilt_guard_margin_end_deg_ * kDegreesToRadians;
+  predictive_window_parameters.future_vertical_velocity_enabled =
+    predictive_future_vertical_velocity_enabled_;
+  predictive_window_parameters.future_vertical_velocity_trusted_horizon_s =
+    predictive_future_vertical_velocity_trusted_horizon_s_;
+  predictive_window_parameters.future_max_abs_vertical_velocity_mps =
+    vertical_velocity_feedforward_max_mps_;
+  predictive_window_parameters.future_angular_velocity_enabled =
+    predictive_future_angular_velocity_enabled_;
+  predictive_window_parameters.future_angular_velocity_trusted_horizon_s =
+    predictive_future_angular_velocity_trusted_horizon_s_;
+  predictive_window_parameters.future_max_angular_speed_radps =
+    terminal_contact_angular_rate_trigger_degps_ * kDegreesToRadians;
+  predictive_landing_window_ =
+    std::make_unique<PredictiveLandingWindow>(predictive_window_parameters);
+
+  PredictionInformedReferenceParameters prediction_reference_parameters;
+  prediction_reference_parameters.lookahead_s =
+    prediction_informed_reference_lookahead_s_;
+  prediction_reference_parameters.horizontal_position_trusted_horizon_s =
+    prediction_informed_reference_horizontal_trusted_horizon_s_;
+  prediction_reference_parameters.max_prediction_age_s =
+    prediction_informed_reference_max_prediction_age_s_;
+  prediction_informed_reference_ =
+    std::make_unique<PredictionInformedReference>(prediction_reference_parameters);
 
   RelativeDescentParameters descent_parameters;
   descent_parameters.minimum_test_height_m = descent_minimum_test_height_m_;
@@ -582,6 +631,16 @@ void Px4ArucoLandingNode::declare_and_load_parameters()
     "tracking.velocity_feedforward_gain", 1.0);
   tracking_relative_velocity_gain_ = declare_parameter<double>(
     "tracking.relative_velocity_gain", 0.25);
+  tracking_gnss_visual_position_gain_ = declare_parameter<double>(
+    "tracking.gnss_visual_position_gain", 0.95);
+  tracking_gnss_capture_damping_enabled_ = declare_parameter<bool>(
+    "tracking.gnss_capture_damping.enabled", false);
+  tracking_gnss_capture_damping_gain_ = declare_parameter<double>(
+    "tracking.gnss_capture_damping.gain", 0.25);
+  tracking_gnss_capture_max_relative_speed_mps_ = declare_parameter<double>(
+    "tracking.gnss_capture_damping.max_relative_speed_mps", 0.20);
+  tracking_gnss_capture_max_extra_velocity_mps_ = declare_parameter<double>(
+    "tracking.gnss_capture_damping.max_extra_velocity_mps", 0.05);
   tracking_adaptive_relative_velocity_gain_enabled_ = declare_parameter<bool>(
     "tracking.adaptive_relative_velocity_gain.enabled", true);
   tracking_adaptive_relative_velocity_gain_min_ = declare_parameter<double>(
@@ -614,6 +673,10 @@ void Px4ArucoLandingNode::declare_and_load_parameters()
     declare_parameter<std::vector<double>>(
       "relative_mpc.terminal_state_weights", {16.0, 16.0, 4.0, 4.0}),
     "relative_mpc.terminal_state_weights");
+  relative_mpc_position_state_weight_scale_ = declare_parameter<double>(
+    "relative_mpc.position_state_weight_scale", 1.0);
+  relative_mpc_velocity_state_weight_scale_ = declare_parameter<double>(
+    "relative_mpc.velocity_state_weight_scale", 1.0);
   relative_mpc_control_weights_ = to_array<2>(
     declare_parameter<std::vector<double>>(
       "relative_mpc.control_weights", {0.20, 0.20}),
@@ -630,6 +693,12 @@ void Px4ArucoLandingNode::declare_and_load_parameters()
     "relative_mpc.maximum_acceleration_mps2", 1.5);
   relative_mpc_maximum_acceleration_increment_mps2_ = declare_parameter<double>(
     "relative_mpc.maximum_acceleration_increment_mps2", 0.25);
+  relative_mpc_acceleration_feedforward_scale_ = declare_parameter<double>(
+    "relative_mpc.acceleration_feedforward_scale", 1.0);
+  relative_mpc_deck_acceleration_disturbance_scale_ = declare_parameter<double>(
+    "relative_mpc.deck_acceleration_disturbance_scale", 1.0);
+  relative_mpc_use_deck_acceleration_disturbance_ = declare_parameter<bool>(
+    "relative_mpc.use_deck_acceleration_disturbance", true);
   relative_mpc_maximum_speed_slack_mps_ = declare_parameter<double>(
     "relative_mpc.maximum_speed_slack_mps", 2.0);
   relative_mpc_maximum_iterations_ = declare_parameter<int>(
@@ -756,6 +825,32 @@ void Px4ArucoLandingNode::declare_and_load_parameters()
     "landing_window.maximum_relative_height_m", 6.00);
   landing_window_required_duration_s_ = declare_parameter<double>(
     "landing_window.required_duration_s", 1.00);
+  predictive_landing_window_shadow_only_ = declare_parameter<bool>(
+    "predictive_landing_window.shadow_only", true);
+  predictive_future_tilt_enabled_ = declare_parameter<bool>(
+    "predictive_landing_window.future_tilt.enabled", false);
+  predictive_future_tilt_trusted_horizon_s_ = declare_parameter<double>(
+    "predictive_landing_window.future_tilt.trusted_horizon_s", 0.70);
+  predictive_future_tilt_guard_margin_start_deg_ = declare_parameter<double>(
+    "predictive_landing_window.future_tilt.guard_margin_start_deg", 0.50);
+  predictive_future_tilt_guard_margin_end_deg_ = declare_parameter<double>(
+    "predictive_landing_window.future_tilt.guard_margin_end_deg", 2.00);
+  predictive_future_vertical_velocity_enabled_ = declare_parameter<bool>(
+    "predictive_landing_window.future_vertical_velocity.enabled", false);
+  predictive_future_vertical_velocity_trusted_horizon_s_ = declare_parameter<double>(
+    "predictive_landing_window.future_vertical_velocity.trusted_horizon_s", 0.25);
+  predictive_future_angular_velocity_enabled_ = declare_parameter<bool>(
+    "predictive_landing_window.future_angular_velocity.enabled", false);
+  predictive_future_angular_velocity_trusted_horizon_s_ = declare_parameter<double>(
+    "predictive_landing_window.future_angular_velocity.trusted_horizon_s", 0.20);
+  prediction_informed_reference_shadow_only_ = declare_parameter<bool>(
+    "prediction_informed_reference.shadow_only", true);
+  prediction_informed_reference_lookahead_s_ = declare_parameter<double>(
+    "prediction_informed_reference.lookahead_s", 0.45);
+  prediction_informed_reference_horizontal_trusted_horizon_s_ = declare_parameter<double>(
+    "prediction_informed_reference.horizontal_position_trusted_horizon_s", 0.55);
+  prediction_informed_reference_max_prediction_age_s_ = declare_parameter<double>(
+    "prediction_informed_reference.max_prediction_age_s", 0.20);
   relative_descent_enabled_ = declare_parameter<bool>("descent.enabled", false);
   descent_minimum_test_height_m_ = declare_parameter<double>(
     "descent.minimum_test_height_m", 0.50);
@@ -977,9 +1072,21 @@ void Px4ArucoLandingNode::validate_parameters() const
   if (!std::isfinite(tracking_velocity_feedforward_gain_) ||
     tracking_velocity_feedforward_gain_ < 0.0 ||
     !std::isfinite(tracking_relative_velocity_gain_) ||
-    tracking_relative_velocity_gain_ < 0.0)
+    tracking_relative_velocity_gain_ < 0.0 ||
+    !std::isfinite(tracking_gnss_visual_position_gain_) ||
+    tracking_gnss_visual_position_gain_ < 0.0 ||
+    !std::isfinite(tracking_gnss_capture_damping_gain_) ||
+    tracking_gnss_capture_damping_gain_ < 0.0)
   {
     throw std::invalid_argument("Tracking velocity gains must be finite and non-negative");
+  }
+  if (!std::isfinite(tracking_gnss_capture_max_relative_speed_mps_) ||
+    tracking_gnss_capture_max_relative_speed_mps_ <= 0.0 ||
+    !std::isfinite(tracking_gnss_capture_max_extra_velocity_mps_) ||
+    tracking_gnss_capture_max_extra_velocity_mps_ <= 0.0)
+  {
+    throw std::invalid_argument(
+            "GNSS capture damping speed and command bounds must be finite and positive");
   }
   AdaptiveRelativeVelocityGainParameters adaptive_gain_parameters;
   adaptive_gain_parameters.min_gain = tracking_adaptive_relative_velocity_gain_min_;
@@ -1168,6 +1275,44 @@ void Px4ArucoLandingNode::validate_parameters() const
   landing_window_parameters.required_duration_s = landing_window_required_duration_s_;
   static_cast<void>(LandingWindow(landing_window_parameters));
 
+  if (!predictive_landing_window_shadow_only_) {
+    throw std::invalid_argument(
+            "predictive_landing_window.shadow_only must remain true in this stage");
+  }
+  PredictiveLandingWindowParameters predictive_window_parameters;
+  predictive_window_parameters.max_prediction_age_s = landing_window_max_visual_age_s_;
+  predictive_window_parameters.future_tilt_enabled = predictive_future_tilt_enabled_;
+  predictive_window_parameters.future_tilt_trusted_horizon_s =
+    predictive_future_tilt_trusted_horizon_s_;
+  predictive_window_parameters.future_max_tilt_rad =
+    landing_window_enter_max_tilt_deg_ * kDegreesToRadians;
+  predictive_window_parameters.future_tilt_guard_margin_start_rad =
+    predictive_future_tilt_guard_margin_start_deg_ * kDegreesToRadians;
+  predictive_window_parameters.future_tilt_guard_margin_end_rad =
+    predictive_future_tilt_guard_margin_end_deg_ * kDegreesToRadians;
+  predictive_window_parameters.future_vertical_velocity_enabled =
+    predictive_future_vertical_velocity_enabled_;
+  predictive_window_parameters.future_vertical_velocity_trusted_horizon_s =
+    predictive_future_vertical_velocity_trusted_horizon_s_;
+  predictive_window_parameters.future_max_abs_vertical_velocity_mps =
+    vertical_velocity_feedforward_max_mps_;
+  predictive_window_parameters.future_angular_velocity_enabled =
+    predictive_future_angular_velocity_enabled_;
+  predictive_window_parameters.future_angular_velocity_trusted_horizon_s =
+    predictive_future_angular_velocity_trusted_horizon_s_;
+  predictive_window_parameters.future_max_angular_speed_radps =
+    terminal_contact_angular_rate_trigger_degps_ * kDegreesToRadians;
+  static_cast<void>(PredictiveLandingWindow(predictive_window_parameters));
+
+  PredictionInformedReferenceParameters prediction_reference_parameters;
+  prediction_reference_parameters.lookahead_s =
+    prediction_informed_reference_lookahead_s_;
+  prediction_reference_parameters.horizontal_position_trusted_horizon_s =
+    prediction_informed_reference_horizontal_trusted_horizon_s_;
+  prediction_reference_parameters.max_prediction_age_s =
+    prediction_informed_reference_max_prediction_age_s_;
+  static_cast<void>(PredictionInformedReference(prediction_reference_parameters));
+
   VerticalStateEstimatorParameters vertical_parameters;
   vertical_parameters.process_acceleration_std_mps2 =
     vertical_process_acceleration_std_mps2_;
@@ -1280,6 +1425,72 @@ void Px4ArucoLandingNode::validate_parameters() const
   if (!tracking_mode.has_value()) {
     throw std::invalid_argument("Parameter 'tracking.mode' is unsupported");
   }
+  const bool prediction_informed_tracking =
+    *tracking_mode == TrackingControlMode::kPredictionInformedReferenceVelocityFeedforward ||
+    *tracking_mode == TrackingControlMode::kPredictionInformedReferenceMpc;
+  const bool gnss_visual_velocity_tracking =
+    *tracking_mode == TrackingControlMode::kGnssVisualRelativeVelocity;
+  const bool acceleration_only_relative_mpc_tracking =
+    *tracking_mode == TrackingControlMode::kRelativeMpcAccelerationOnlyXy;
+  if (prediction_informed_tracking) {
+    if (prediction_informed_reference_shadow_only_) {
+      throw std::invalid_argument(
+              "Prediction-informed tracking requires prediction_informed_reference.shadow_only=false");
+    }
+    if (relative_descent_enabled_ || final_descent_enabled_) {
+      throw std::invalid_argument(
+              "Prediction-informed tracking is safe-altitude-only and forbids descent in this stage");
+    }
+  } else if (!prediction_informed_reference_shadow_only_) {
+    throw std::invalid_argument(
+            "prediction_informed_reference.shadow_only=false is only valid with prediction-informed tracking modes");
+  }
+  if (gnss_visual_velocity_tracking &&
+    (relative_descent_enabled_ || final_descent_enabled_))
+  {
+    throw std::invalid_argument(
+            "GNSS visual relative-velocity tracking is safe-altitude-only and forbids descent in this stage");
+  }
+  if (tracking_gnss_capture_damping_enabled_ &&
+    *tracking_mode != TrackingControlMode::kPredictionInformedReferenceMpc)
+  {
+    throw std::invalid_argument(
+            "tracking.gnss_capture_damping.enabled requires PREDICTION_INFORMED_REFERENCE_MPC");
+  }
+  if (acceleration_only_relative_mpc_tracking &&
+    (relative_descent_enabled_ || final_descent_enabled_))
+  {
+    throw std::invalid_argument(
+            "Relative-MPC XY acceleration-only tracking is safe-altitude-only and forbids descent in this stage");
+  }
+  if (!std::isfinite(relative_mpc_position_state_weight_scale_) ||
+    relative_mpc_position_state_weight_scale_ < 0.25 ||
+    relative_mpc_position_state_weight_scale_ > 8.0)
+  {
+    throw std::invalid_argument(
+            "relative_mpc.position_state_weight_scale must be within [0.25, 8.0]");
+  }
+  if (!std::isfinite(relative_mpc_velocity_state_weight_scale_) ||
+    relative_mpc_velocity_state_weight_scale_ < 0.25 ||
+    relative_mpc_velocity_state_weight_scale_ > 8.0)
+  {
+    throw std::invalid_argument(
+            "relative_mpc.velocity_state_weight_scale must be within [0.25, 8.0]");
+  }
+  if (!std::isfinite(relative_mpc_acceleration_feedforward_scale_) ||
+    relative_mpc_acceleration_feedforward_scale_ < 0.0 ||
+    relative_mpc_acceleration_feedforward_scale_ > 1.0)
+  {
+    throw std::invalid_argument(
+            "relative_mpc.acceleration_feedforward_scale must be within [0, 1]");
+  }
+  if (!std::isfinite(relative_mpc_deck_acceleration_disturbance_scale_) ||
+    relative_mpc_deck_acceleration_disturbance_scale_ < 0.25 ||
+    relative_mpc_deck_acceleration_disturbance_scale_ > 1.0)
+  {
+    throw std::invalid_argument(
+            "relative_mpc.deck_acceleration_disturbance_scale must be within [0.25, 1]");
+  }
   RelativeMpcParameters mpc_parameters;
   mpc_parameters.sample_period_s = relative_mpc_sample_period_s_;
   mpc_parameters.horizon_steps = relative_mpc_horizon_steps_;
@@ -1287,6 +1498,12 @@ void Px4ArucoLandingNode::validate_parameters() const
     relative_mpc_state_weights_.data());
   mpc_parameters.terminal_state_weights = Eigen::Map<const Eigen::Vector4d>(
     relative_mpc_terminal_state_weights_.data());
+  mpc_parameters.state_weights.head<2>() *= relative_mpc_position_state_weight_scale_;
+  mpc_parameters.terminal_state_weights.head<2>() *=
+    relative_mpc_position_state_weight_scale_;
+  mpc_parameters.state_weights.tail<2>() *= relative_mpc_velocity_state_weight_scale_;
+  mpc_parameters.terminal_state_weights.tail<2>() *=
+    relative_mpc_velocity_state_weight_scale_;
   mpc_parameters.control_weights = Eigen::Map<const Eigen::Vector2d>(
     relative_mpc_control_weights_.data());
   mpc_parameters.control_increment_weights = Eigen::Map<const Eigen::Vector2d>(
@@ -1296,6 +1513,8 @@ void Px4ArucoLandingNode::validate_parameters() const
   mpc_parameters.maximum_acceleration_mps2 = relative_mpc_maximum_acceleration_mps2_;
   mpc_parameters.maximum_acceleration_increment_mps2 =
     relative_mpc_maximum_acceleration_increment_mps2_;
+  mpc_parameters.deck_acceleration_disturbance_scale =
+    relative_mpc_deck_acceleration_disturbance_scale_;
   mpc_parameters.maximum_speed_slack_mps = relative_mpc_maximum_speed_slack_mps_;
   mpc_parameters.maximum_iterations = relative_mpc_maximum_iterations_;
   mpc_parameters.absolute_tolerance = relative_mpc_absolute_tolerance_;
@@ -1305,7 +1524,11 @@ void Px4ArucoLandingNode::validate_parameters() const
   mpc_parameters.active_constraint_tolerance =
     relative_mpc_active_constraint_tolerance_;
   static_cast<void>(RelativeMpcController(mpc_parameters));
-  if (*tracking_mode == TrackingControlMode::kRelativeMpc &&
+  const bool relative_mpc_tracking =
+    *tracking_mode == TrackingControlMode::kRelativeMpc ||
+    *tracking_mode == TrackingControlMode::kRelativeMpcAccelerationOnlyXy ||
+    *tracking_mode == TrackingControlMode::kPredictionInformedReferenceMpc;
+  if (relative_mpc_tracking &&
     std::abs(relative_mpc_sample_period_s_ - 1.0 / control_rate_hz_) > 1.0e-6)
   {
     throw std::invalid_argument(
@@ -1518,6 +1741,10 @@ void Px4ArucoLandingNode::create_ros_interfaces()
     create_publisher<std_msgs::msg::Float64MultiArray>(
     "/landing/deck_motion_shadow/replay_provenance/trajectory_origin",
     rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
+  target_state_estimator_replay_update_pub_ =
+    create_publisher<std_msgs::msg::Float64MultiArray>(
+    "/landing/target_state_estimator/replay_provenance/update",
+    rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
   deck_plane_upward_normal_pub_ =
     create_publisher<geometry_msgs::msg::Vector3Stamped>(
     "/landing/deck_plane/upward_normal_ned",
@@ -1619,6 +1846,50 @@ void Px4ArucoLandingNode::create_ros_interfaces()
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
   landing_window_satisfied_duration_pub_ = create_publisher<std_msgs::msg::Float64>(
     "/landing/window_satisfied_duration",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_open_pub_ = create_publisher<std_msgs::msg::Bool>(
+    "/landing/predictive_window/open",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_reject_reasons_pub_ = create_publisher<std_msgs::msg::UInt32>(
+    "/landing/predictive_window/reject_reasons",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_earliest_unsafe_time_pub_ = create_publisher<std_msgs::msg::Float64>(
+    "/landing/predictive_window/earliest_unsafe_time_s",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_safe_duration_pub_ = create_publisher<std_msgs::msg::Float64>(
+    "/landing/predictive_window/future_safe_duration_s",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_evaluated_horizon_pub_ = create_publisher<std_msgs::msg::Float64>(
+    "/landing/predictive_window/evaluated_horizon_s",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_prediction_age_pub_ = create_publisher<std_msgs::msg::Float64>(
+    "/landing/predictive_window/prediction_age_s",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_max_tilt_pub_ = create_publisher<std_msgs::msg::Float64>(
+    "/landing/predictive_window/future_max_tilt_deg",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_max_vertical_pub_ = create_publisher<std_msgs::msg::Float64>(
+    "/landing/predictive_window/future_max_vertical_mps",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_max_angular_pub_ = create_publisher<std_msgs::msg::Float64>(
+    "/landing/predictive_window/future_max_angular_degps",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_disagreement_pub_ = create_publisher<std_msgs::msg::Bool>(
+    "/landing/predictive_window/reactive_disagreement",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  predictive_window_decision_pub_ = create_publisher<std_msgs::msg::Float64MultiArray>(
+    "/landing/predictive_window/decision",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  prediction_informed_reference_candidate_pose_pub_ =
+    create_publisher<geometry_msgs::msg::PoseStamped>(
+    "/landing/prediction_informed_reference/candidate_pose",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  prediction_informed_reference_status_pub_ = create_publisher<std_msgs::msg::String>(
+    "/landing/prediction_informed_reference/status",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  prediction_informed_reference_decision_pub_ =
+    create_publisher<std_msgs::msg::Float64MultiArray>(
+    "/landing/prediction_informed_reference/decision",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
   relative_height_pub_ = create_publisher<std_msgs::msg::Float64>(
     "/landing/relative_height",
@@ -1824,6 +2095,28 @@ void Px4ArucoLandingNode::aruco_pose_callback(
 
   const TargetStateUpdateResult estimator_result =
     target_state_estimator_->update(marker_pose_ned.translation, sample_time_s);
+  const bool replay_estimate_valid = estimator_result.estimate.has_value();
+  const Eigen::Vector3d replay_estimate_position = replay_estimate_valid ?
+    estimator_result.estimate->position_ned : Eigen::Vector3d::Zero();
+  const Eigen::Vector3d replay_estimate_velocity = replay_estimate_valid ?
+    estimator_result.estimate->velocity_ned : Eigen::Vector3d::Zero();
+  std_msgs::msg::Float64MultiArray target_estimator_replay_msg;
+  target_estimator_replay_msg.data = {
+    static_cast<double>(target_state_estimator_replay_sequence_++),
+    receipt_time.seconds(),
+    sample_time_s,
+    marker_pose_ned.translation.x(),
+    marker_pose_ned.translation.y(),
+    marker_pose_ned.translation.z(),
+    static_cast<double>(static_cast<int>(estimator_result.status)),
+    replay_estimate_valid ? 1.0 : 0.0,
+    replay_estimate_position.x(),
+    replay_estimate_position.y(),
+    replay_estimate_position.z(),
+    replay_estimate_velocity.x(),
+    replay_estimate_velocity.y(),
+    replay_estimate_velocity.z()};
+  target_state_estimator_replay_update_pub_->publish(target_estimator_replay_msg);
   switch (estimator_result.status) {
     case TargetStateUpdateStatus::kInitialized:
     case TargetStateUpdateStatus::kUpdated:
@@ -2128,8 +2421,12 @@ void Px4ArucoLandingNode::control_timer_callback()
   dt = std::min(dt, 0.5);
 
   clear_velocity_feedforward();
+  horizontal_position_setpoint_enabled_ = true;
+  horizontal_velocity_setpoint_enabled_ = true;
   relative_mpc_debug_valid_ = false;
   landing_window_result_valid_ = false;
+  predictive_landing_window_result_valid_ = false;
+  prediction_informed_reference_result_valid_ = false;
   relative_descent_debug_valid_ = false;
   final_descent_debug_valid_ = false;
   touchdown_hold_debug_valid_ = false;
@@ -2144,6 +2441,10 @@ void Px4ArucoLandingNode::control_timer_callback()
   publish_trajectory_setpoint();
   // 6-DoF shadow 只在控制输出发布后读取自身状态并发布诊断，不能影响当前控制周期。
   publish_deck_motion_shadow(now);
+  // Predictive Landing Window 与 6-DoF prediction 同属 setpoint 后的 shadow 层，不可驱动状态机。
+  publish_predictive_landing_window_debug();
+  // Prediction-informed reference 只比较本周期已发布的 B0 target 与 future-deck candidate。
+  publish_prediction_informed_reference_debug(now);
   // deck-geometry shadow 几何在控制输出发布后计算，结果不会进入本周期或后续控制输入。
   update_deck_plane_geometry_shadow(now);
   publish_landing_state();
@@ -2498,6 +2799,27 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
         }
 
         const auto estimate = target_state_estimator_->estimate();
+        std::optional<TargetStateEstimate> tracking_estimate = estimate;
+        std::optional<Eigen::Vector2d> external_deck_velocity_xy;
+        std::optional<Eigen::Vector2d> fresh_gnss_deck_velocity_xy;
+        const bool gnss_velocity_needed =
+          tracking_controller_->mode() == TrackingControlMode::kGnssVisualRelativeVelocity ||
+          (tracking_gnss_capture_damping_enabled_ &&
+          tracking_controller_->mode() == TrackingControlMode::kPredictionInformedReferenceMpc);
+        if (gnss_velocity_needed) {
+          const auto gnss_estimate = gnss_guidance_->estimate(now.seconds());
+          if (gnss_estimate.has_value() && gnss_estimate->velocity_ned.head<2>().allFinite()) {
+            fresh_gnss_deck_velocity_xy = gnss_estimate->velocity_ned.head<2>();
+          }
+        }
+        if (tracking_controller_->mode() == TrackingControlMode::kGnssVisualRelativeVelocity) {
+          if (tracking_estimate.has_value() && fresh_gnss_deck_velocity_xy.has_value()) {
+            tracking_estimate->velocity_ned.head<2>() = *fresh_gnss_deck_velocity_xy;
+            external_deck_velocity_xy = fresh_gnss_deck_velocity_xy;
+          } else {
+            tracking_estimate.reset();
+          }
+        }
         const double valid_measurement_age_s =
           estimate.has_value() && have_estimator_measurement_receipt_time_ ?
           now.seconds() - last_estimator_measurement_receipt_time_s_ :
@@ -2519,6 +2841,21 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
           }
         }
 
+        std::optional<Eigen::Vector2d> prediction_informed_position_xy;
+        if (tracking_controller_->mode() ==
+            TrackingControlMode::kPredictionInformedReferenceVelocityFeedforward ||
+          tracking_controller_->mode() == TrackingControlMode::kPredictionInformedReferenceMpc)
+        {
+          PredictionInformedReferenceInput reference_input;
+          reference_input.uav_position_xy_ned =
+            Eigen::Vector2d{local_position_.x, local_position_.y};
+          reference_input.prediction = deck_motion_estimator_->predict(now.seconds());
+          const auto reference_result = prediction_informed_reference_->evaluate(reference_input);
+          if (reference_result.valid) {
+            prediction_informed_position_xy = reference_result.reference_xy_ned;
+          }
+        }
+
         MovingTargetTrackingInput tracking_input;
         tracking_input.current_target_xy = target_valid_ ?
           Eigen::Vector2d{target_x_, target_y_} :
@@ -2526,8 +2863,10 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
         if (visual_position.has_value()) {
           tracking_input.raw_visual_position_xy = visual_position->head<2>();
         }
-        tracking_input.estimated_state = estimate;
+        tracking_input.estimated_state = tracking_estimate;
         tracking_input.predicted_position_xy = predicted_position_xy;
+        tracking_input.external_deck_velocity_xy = external_deck_velocity_xy;
+        tracking_input.prediction_informed_position_xy = prediction_informed_position_xy;
         tracking_input.uav_position_xy =
           Eigen::Vector2d{local_position_.x, local_position_.y};
         std::optional<Eigen::Vector2d> uav_velocity_xy;
@@ -2547,7 +2886,7 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
             now,
             visual_valid,
             valid_measurement_age_s,
-            estimate,
+            tracking_estimate,
             predicted_position_xy,
             uav_velocity_xy);
         }
@@ -2674,7 +3013,11 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
           }
         }
 
-        if (tracking_controller_->mode() == TrackingControlMode::kRelativeMpc) {
+        bool relative_mpc_acceleration_only_active = false;
+        if (tracking_controller_->mode() == TrackingControlMode::kRelativeMpc ||
+          tracking_controller_->mode() == TrackingControlMode::kRelativeMpcAccelerationOnlyXy ||
+          tracking_controller_->mode() == TrackingControlMode::kPredictionInformedReferenceMpc)
+        {
           const bool terminal_phase =
             state_ == LandingState::FINAL_DESCENT ||
             state_ == LandingState::TOUCHDOWN_CANDIDATE_HOLD ||
@@ -2689,7 +3032,8 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
             mpc_input.relative_state.tail<2>() =
               estimate->velocity_ned.head<2>() - *uav_velocity_xy;
             mpc_input.deck_velocity_xy = estimate->velocity_ned.head<2>();
-            mpc_input.deck_acceleration_xy = command->estimated_deck_acceleration_xy;
+            mpc_input.deck_acceleration_xy = relative_mpc_use_deck_acceleration_disturbance_ ?
+              command->estimated_deck_acceleration_xy : std::nullopt;
           } else {
             mpc_input.relative_state.x() = std::numeric_limits<double>::quiet_NaN();
           }
@@ -2723,9 +3067,13 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
               terminal_phase);
             if (acceleration_allowed) {
               set_horizontal_acceleration_feedforward(
+                relative_mpc_acceleration_feedforward_scale_ *
                 relative_mpc_result_.first_control_xy.x(),
+                relative_mpc_acceleration_feedforward_scale_ *
                 relative_mpc_result_.first_control_xy.y());
               last_relative_mpc_control_xy_ = relative_mpc_result_.first_control_xy;
+              relative_mpc_acceleration_only_active =
+                tracking_controller_->mode() == TrackingControlMode::kRelativeMpcAccelerationOnlyXy;
             } else {
               ++relative_mpc_fallback_count_;
               last_relative_mpc_control_xy_.setZero();
@@ -2743,6 +3091,10 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
           }
         }
 
+        horizontal_position_setpoint_enabled_ =
+          relative_mpc_acceleration_only_active ? false :
+          horizontal_command->horizontal_position_setpoint_enabled;
+        horizontal_velocity_setpoint_enabled_ = !relative_mpc_acceleration_only_active;
         Eigen::Vector2d horizontal_target_xy = horizontal_command->position_target_xy;
         if (!update_terminal_contact_stabilization(
             now, dt, estimate, uav_velocity_xy, horizontal_target_xy))
@@ -2760,10 +3112,39 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
         // Nominal RELATIVE_MPC uses pure deck-velocity feedforward plus bounded acceleration.
         // Solver failures and contact-sensitive phases select the continuously updated adaptive rule-based tracking
         // command, while the vertical reference and landing state machine remain unchanged.
-        if (horizontal_command->velocity_feedforward_xy.has_value()) {
-          set_velocity_feedforward(
-            horizontal_command->velocity_feedforward_xy->x(),
-            horizontal_command->velocity_feedforward_xy->y());
+        if (horizontal_velocity_setpoint_enabled_ &&
+          horizontal_command->velocity_feedforward_xy.has_value())
+        {
+          Eigen::Vector2d commanded_velocity = *horizontal_command->velocity_feedforward_xy;
+          const bool gnss_capture_damping_active =
+            tracking_gnss_capture_damping_enabled_ &&
+            tracking_controller_->mode() == TrackingControlMode::kPredictionInformedReferenceMpc &&
+            state_ == LandingState::WAIT_LANDING_WINDOW &&
+            landing_window_result_valid_ &&
+            landing_window_result_.reject_reasons == 0U &&
+            fresh_gnss_deck_velocity_xy.has_value() &&
+            uav_velocity_xy.has_value();
+          if (gnss_capture_damping_active) {
+            const Eigen::Vector2d relative_velocity =
+              *fresh_gnss_deck_velocity_xy - *uav_velocity_xy;
+            const double relative_speed = relative_velocity.norm();
+            if (std::isfinite(relative_speed) &&
+              relative_speed <= tracking_gnss_capture_max_relative_speed_mps_)
+            {
+              Eigen::Vector2d extra_velocity =
+                tracking_gnss_capture_damping_gain_ * relative_velocity;
+              const double extra_norm = extra_velocity.norm();
+              if (extra_norm > tracking_gnss_capture_max_extra_velocity_mps_ && extra_norm > 0.0) {
+                extra_velocity *= tracking_gnss_capture_max_extra_velocity_mps_ / extra_norm;
+              }
+              commanded_velocity += extra_velocity;
+            }
+          }
+          const double commanded_norm = commanded_velocity.norm();
+          if (commanded_norm > tracking_max_velocity_feedforward_mps_ && commanded_norm > 0.0) {
+            commanded_velocity *= tracking_max_velocity_feedforward_mps_ / commanded_norm;
+          }
+          set_velocity_feedforward(commanded_velocity.x(), commanded_velocity.y());
         }
         set_adaptive_tracking_debug(
           horizontal_command->effective_relative_velocity_gain,
@@ -4304,15 +4685,15 @@ void Px4ArucoLandingNode::publish_trajectory_setpoint()
   msg.timestamp = static_cast<uint64_t>(get_clock()->now().nanoseconds() / 1000);
   msg.position = target_valid_ ?
     std::array<float, 3>{
-    static_cast<float>(target_x_),
-    static_cast<float>(target_y_),
+    horizontal_position_setpoint_enabled_ ? static_cast<float>(target_x_) : nan,
+    horizontal_position_setpoint_enabled_ ? static_cast<float>(target_y_) : nan,
     static_cast<float>(target_z_)} :
   std::array<float, 3>{nan, nan, nan};
   msg.velocity = target_valid_ ?
     std::array<float, 3>{
-    velocity_feedforward_valid_ ?
+    horizontal_velocity_setpoint_enabled_ && velocity_feedforward_valid_ ?
     static_cast<float>(velocity_feedforward_north_mps_) : nan,
-    velocity_feedforward_valid_ ?
+    horizontal_velocity_setpoint_enabled_ && velocity_feedforward_valid_ ?
     static_cast<float>(velocity_feedforward_east_mps_) : nan,
     vertical_velocity_feedforward_valid_ ?
     static_cast<float>(vertical_velocity_feedforward_down_mps_) : nan} :
@@ -4661,11 +5042,178 @@ void Px4ArucoLandingNode::publish_estimated_deck_attitude()
   estimated_deck_attitude_pub_->publish(msg);
 }
 
+void Px4ArucoLandingNode::update_predictive_landing_window_shadow(
+  const std::optional<DeckMotionPrediction> & prediction,
+  const rclcpp::Time & now)
+{
+  PredictiveLandingWindowInput input;
+  input.reactive_window_open =
+    landing_window_result_valid_ && landing_window_result_.window_open;
+  input.prediction_valid = prediction.has_value();
+  input.prediction_age_s = prediction.has_value() ?
+    prediction->observation_age_s : std::numeric_limits<double>::infinity();
+  input.angular_motion_tail_alarm = false;
+  if (prediction.has_value()) {
+    input.prediction_points = prediction->points;
+  }
+
+  predictive_landing_window_prediction_age_s_ = prediction.has_value() ?
+    prediction->observation_age_s : -1.0;
+  predictive_landing_window_evaluation_time_s_ = now.seconds();
+  predictive_landing_window_result_ = predictive_landing_window_->evaluate(input);
+  predictive_landing_window_result_valid_ = true;
+}
+
+void Px4ArucoLandingNode::update_prediction_informed_reference_shadow(
+  const std::optional<DeckMotionPrediction> & prediction,
+  const rclcpp::Time & now)
+{
+  PredictionInformedReferenceInput input;
+  if (have_local_position_ && std::isfinite(local_position_.x) && std::isfinite(local_position_.y)) {
+    input.uav_position_xy_ned = Eigen::Vector2d{local_position_.x, local_position_.y};
+  } else {
+    input.uav_position_xy_ned = Eigen::Vector2d::Constant(
+      std::numeric_limits<double>::quiet_NaN());
+  }
+  input.prediction = prediction;
+  prediction_informed_reference_evaluation_time_s_ = now.seconds();
+  prediction_informed_reference_result_ = prediction_informed_reference_->evaluate(input);
+  prediction_informed_reference_result_valid_ = true;
+}
+
+void Px4ArucoLandingNode::publish_prediction_informed_reference_debug(
+  const rclcpp::Time & now)
+{
+  if (!prediction_informed_reference_result_valid_) {
+    return;
+  }
+
+  std_msgs::msg::String status_msg;
+  status_msg.data = prediction_informed_reference_result_.valid ?
+    "VALID" :
+    "REJECT:" + std::to_string(prediction_informed_reference_result_.reject_reasons);
+  prediction_informed_reference_status_pub_->publish(status_msg);
+
+  if (prediction_informed_reference_result_.valid) {
+    geometry_msgs::msg::PoseStamped pose_msg;
+    pose_msg.header.stamp = now;
+    pose_msg.header.frame_id = target_pose_frame_id_;
+    pose_msg.pose.position.x = prediction_informed_reference_result_.reference_xy_ned.x();
+    pose_msg.pose.position.y = prediction_informed_reference_result_.reference_xy_ned.y();
+    pose_msg.pose.position.z = target_valid_ ? target_z_ : local_position_.z;
+    pose_msg.pose.orientation.w = 1.0;
+    prediction_informed_reference_candidate_pose_pub_->publish(pose_msg);
+  }
+
+  const bool b0_target_valid =
+    target_valid_ && std::isfinite(target_x_) && std::isfinite(target_y_);
+  const bool candidate_valid = prediction_informed_reference_result_.valid;
+  const double candidate_x = candidate_valid ?
+    prediction_informed_reference_result_.reference_xy_ned.x() : 0.0;
+  const double candidate_y = candidate_valid ?
+    prediction_informed_reference_result_.reference_xy_ned.y() : 0.0;
+  const double b0_x = b0_target_valid ? target_x_ : 0.0;
+  const double b0_y = b0_target_valid ? target_y_ : 0.0;
+  const double target_delta_m = candidate_valid && b0_target_valid ?
+    std::hypot(candidate_x - b0_x, candidate_y - b0_y) : 0.0;
+  const double relative_future_x = candidate_valid ?
+    prediction_informed_reference_result_.relative_future_deck_xy_ned.x() : 0.0;
+  const double relative_future_y = candidate_valid ?
+    prediction_informed_reference_result_.relative_future_deck_xy_ned.y() : 0.0;
+  const bool uav_origin_valid =
+    have_local_position_ && std::isfinite(local_position_.x) && std::isfinite(local_position_.y);
+  const double uav_origin_x = uav_origin_valid ? local_position_.x : 0.0;
+  const double uav_origin_y = uav_origin_valid ? local_position_.y : 0.0;
+  const double prediction_age_s =
+    std::isfinite(prediction_informed_reference_result_.prediction_age_s) ?
+    prediction_informed_reference_result_.prediction_age_s : -1.0;
+
+  std_msgs::msg::Float64MultiArray decision_msg;
+  decision_msg.data = {
+    static_cast<double>(prediction_informed_reference_decision_sequence_++),
+    prediction_informed_reference_evaluation_time_s_,
+    candidate_valid ? 1.0 : 0.0,
+    static_cast<double>(prediction_informed_reference_result_.reject_reasons),
+    prediction_age_s,
+    prediction_informed_reference_result_.selected_relative_time_s,
+    candidate_x,
+    candidate_y,
+    b0_target_valid ? 1.0 : 0.0,
+    b0_x,
+    b0_y,
+    target_delta_m,
+    state_ == LandingState::WAIT_LANDING_WINDOW ? 1.0 : 0.0,
+    relative_future_x,
+    relative_future_y,
+    uav_origin_valid ? 1.0 : 0.0,
+    uav_origin_x,
+    uav_origin_y};
+  prediction_informed_reference_decision_pub_->publish(decision_msg);
+}
+
+void Px4ArucoLandingNode::publish_predictive_landing_window_debug()
+{
+  if (!predictive_landing_window_result_valid_) {
+    return;
+  }
+
+  std_msgs::msg::Bool bool_msg;
+  bool_msg.data = predictive_landing_window_result_.window_open;
+  predictive_window_open_pub_->publish(bool_msg);
+
+  std_msgs::msg::UInt32 reasons_msg;
+  reasons_msg.data = predictive_landing_window_result_.reject_reasons;
+  predictive_window_reject_reasons_pub_->publish(reasons_msg);
+
+  std_msgs::msg::Float64 scalar_msg;
+  scalar_msg.data = predictive_landing_window_result_.earliest_unsafe_time_valid ?
+    predictive_landing_window_result_.earliest_unsafe_time_s : -1.0;
+  predictive_window_earliest_unsafe_time_pub_->publish(scalar_msg);
+  scalar_msg.data = predictive_landing_window_result_.safe_duration_s;
+  predictive_window_safe_duration_pub_->publish(scalar_msg);
+  scalar_msg.data = predictive_landing_window_result_.evaluated_horizon_s;
+  predictive_window_evaluated_horizon_pub_->publish(scalar_msg);
+  scalar_msg.data = predictive_landing_window_prediction_age_s_;
+  predictive_window_prediction_age_pub_->publish(scalar_msg);
+  scalar_msg.data = predictive_landing_window_result_.max_future_tilt_rad / kDegreesToRadians;
+  predictive_window_max_tilt_pub_->publish(scalar_msg);
+  scalar_msg.data = predictive_landing_window_result_.max_abs_future_vertical_velocity_mps;
+  predictive_window_max_vertical_pub_->publish(scalar_msg);
+  scalar_msg.data =
+    predictive_landing_window_result_.max_future_angular_speed_radps / kDegreesToRadians;
+  predictive_window_max_angular_pub_->publish(scalar_msg);
+
+  const bool reactive_window_open =
+    landing_window_result_valid_ && landing_window_result_.window_open;
+  bool_msg.data =
+    reactive_window_open != predictive_landing_window_result_.window_open;
+  predictive_window_disagreement_pub_->publish(bool_msg);
+
+  std_msgs::msg::Float64MultiArray decision_msg;
+  decision_msg.data = {
+    static_cast<double>(predictive_landing_window_decision_sequence_++),
+    predictive_landing_window_evaluation_time_s_,
+    predictive_landing_window_prediction_age_s_,
+    reactive_window_open ? 1.0 : 0.0,
+    predictive_landing_window_result_.window_open ? 1.0 : 0.0,
+    static_cast<double>(predictive_landing_window_result_.reject_reasons),
+    predictive_landing_window_result_.safe_duration_s,
+    predictive_landing_window_result_.evaluated_horizon_s,
+    predictive_landing_window_result_.earliest_unsafe_time_valid ?
+    predictive_landing_window_result_.earliest_unsafe_time_s : -1.0,
+    predictive_landing_window_result_.max_future_tilt_rad / kDegreesToRadians,
+    predictive_landing_window_result_.max_abs_future_vertical_velocity_mps,
+    predictive_landing_window_result_.max_future_angular_speed_radps / kDegreesToRadians};
+  predictive_window_decision_pub_->publish(decision_msg);
+}
+
 void Px4ArucoLandingNode::publish_deck_motion_shadow(const rclcpp::Time & now)
 {
   std_msgs::msg::String status_msg;
   std_msgs::msg::Float64 trusted_horizon_msg;
   if (!deck_motion_shadow_enabled_) {
+    update_predictive_landing_window_shadow(std::nullopt, now);
+    update_prediction_informed_reference_shadow(std::nullopt, now);
     status_msg.data = "DISABLED";
     trusted_horizon_msg.data = 0.0;
     deck_motion_shadow_status_pub_->publish(status_msg);
@@ -4675,6 +5223,8 @@ void Px4ArucoLandingNode::publish_deck_motion_shadow(const rclcpp::Time & now)
 
   const auto estimate = deck_motion_estimator_->estimate();
   const auto prediction = deck_motion_estimator_->predict(now.seconds());
+  update_predictive_landing_window_shadow(prediction, now);
+  update_prediction_informed_reference_shadow(prediction, now);
   if (!estimate.has_value() || !prediction.has_value()) {
     status_msg.data = estimate.has_value() ? "STALE" : deck_motion_shadow_status_;
     trusted_horizon_msg.data = 0.0;
@@ -5186,9 +5736,25 @@ void Px4ArucoLandingNode::publish_guidance_source()
         case TrackingControlMode::kPredictedPositionVelocityFeedforward:
           msg.data = "VISION_PREDICTED_FF";
           break;
+        case TrackingControlMode::kPredictionInformedReferenceVelocityFeedforward:
+          msg.data = "VISION_PREDICTION_INFORMED_REFERENCE_FF";
+          break;
         case TrackingControlMode::kRelativeMpc:
           msg.data = relative_mpc_result_.success ?
             "VISION_RELATIVE_MPC" : "VISION_RELATIVE_MPC_RULE_BASED_FALLBACK";
+          break;
+        case TrackingControlMode::kRelativeMpcAccelerationOnlyXy:
+          msg.data = relative_mpc_result_.success ?
+            "VISION_RELATIVE_MPC_ACCELERATION_ONLY_XY" :
+            "VISION_RELATIVE_MPC_ACCELERATION_ONLY_XY_RULE_BASED_FALLBACK";
+          break;
+        case TrackingControlMode::kPredictionInformedReferenceMpc:
+          msg.data = relative_mpc_result_.success ?
+            "VISION_PREDICTION_INFORMED_REFERENCE_MPC" :
+            "VISION_PREDICTION_INFORMED_REFERENCE_MPC_RULE_BASED_FALLBACK";
+          break;
+        case TrackingControlMode::kGnssVisualRelativeVelocity:
+          msg.data = "VISION_GNSS_VISUAL_RELATIVE_VELOCITY";
           break;
       }
       break;

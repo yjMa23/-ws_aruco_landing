@@ -384,6 +384,8 @@ class MarineEnvironmentTest(unittest.TestCase):
         for root in production_roots:
             for suffix in ("*.cpp", "*.hpp", "*.py"):
                 for path in root.rglob(suffix):
+                    if "test" in path.parts:
+                        continue
                     with self.subTest(path=path):
                         self.assertNotIn(token, path.read_text(encoding="utf-8"))
 

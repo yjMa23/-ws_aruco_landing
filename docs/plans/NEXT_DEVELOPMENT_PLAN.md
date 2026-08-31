@@ -397,63 +397,112 @@ wave spectrum / configured motion spectrum
 
 ---
 
-## 5. 当前阶段：Predictive Landing Window
+## 5. 当前阶段：Dynamic Landing Readiness Closure
 
-Estimator confidence 阶段已经闭合，当前后续实现必须遵守以下冻结语义：
+Prediction-informed reference / feedforward 已完成从 shadow geometry 到 production safe-altitude 控制的分级验证；当前 strongest traditional tracker 已冻结为 `PREDICTION_INFORMED_REFERENCE_MPC`。正式 Marine `static/rollpitch/combined/rigid_body_motion × seed1/2/3` 证据显示 Safety Gate=`12/12 PASS`，动态 `combined/rigid_body_motion` 的 Planar Gate=`6/6 PASS`、Ground-Truth false-open gate=`6/6 PASS`，MPC `fallback/non-solved/deadline miss=0`，solve-time P95=`0.216–0.259 ms`。
 
-```text
-Translation covariance = DIAGNOSTIC_ONLY
-Rotation covariance = ANGULAR_MOTION_TAIL_ALARM_ONLY
-shared confidence law = NOT_SUPPORTED
-translation trusted horizon = NOT_FROZEN
-rotation trusted horizon = NOT_FROZEN
-```
+当前 best dynamic tracking 已把 combined mean horizontal RMSE 从约 `0.273 m` 降到 `0.179 m`、relative-speed RMSE 从约 `0.399 m/s` 降到 `0.290 m/s`；rigid-body 分别从约 `0.267 m` 降到 `0.170 m`、`0.395 m/s` 降到 `0.292 m/s`。但是 6 个 dynamic episode 的 online Landing Window 仍全部 `0 open`；即使用 Ground Truth 离线替换 horizontal error / relative-speed 判定，最大连续满足时间也只有 `0.40–0.60 s`，仍小于冻结的 `1.00 s` dwell。因此瓶颈已经从“prediction/reference 是否有效”收敛为“PX4-airframe 闭环能否把真实 relative speed 持续保持在着陆包络内”。
 
-因此 Predictive Landing Window 不得把 translation covariance 当作 calibrated confidence，也不得把 rotation tail alarm 外推为 normal/yaw/full-rotation confidence。当前只允许把已经通过 frozen replay 的 future pose/twist quantity 作为候选输入，并把 angular-velocity covariance tail signal 作为独立的 safety diagnostic；trusted horizon 必须在本阶段按 quantity 单独建立证据，不得沿用单一 `0.5 s` 结果直接写入 production。
-
-### 5.1 编码前理论与构建说明
-
-严格按项目规则，先完成 Predictive Landing Window 的理论文档和构建说明，再开始代码。至少明确：
-
-1. landing-window 状态、future quantity、坐标系、时间基准与单位；
-2. current-state reactive window 与 predictive window 的严格 A/B 定义；
-3. normal/tilt、relative horizontal state、relative vertical state、future angular motion 的硬门与迟滞；
-4. quantity-specific trusted horizon 的定义、失效条件和 fail-closed 行为；
-5. Translation covariance 不进入 production confidence law；Rotation covariance 只允许触发 angular-motion tail alarm；
-6. Ground Truth 只用于 offline evaluation，不进入 controller；
-7. 动态 `rollpitch/combined/rigid_body_motion` 仍禁止下降和真实接触。
-
-### 5.2 最小实现顺序
-
-1. 先实现不依赖 ROS 的 landing-window 判定核心与单元测试。
-2. 只接入已经存在的 production estimator prediction，不新增 GT 数据流。
-3. 实现 reactive / predictive 两套可切换 shadow decision，并记录每次 window open/close 的原因、future quantity 与 horizon。
-4. 先在安全高度 shadow 验证；没有正式 A/B 证据前，不允许连接下降、触地或 terminal stabilization。
-5. 若某 future quantity 无法建立稳定 horizon，fail closed 并从 production window 输入中移除，而不是继续调 estimator confidence。
-
-### 5.3 完成门
-
-只有 Predictive Landing Window 在 frozen/offline 与新的安全高度 shadow A/B 中同时证明：
+当前继续冻结：
 
 ```text
-prediction input provenance PASS
-no Ground Truth leakage
-window decision deterministic
-false-open / missed-window / timing metrics 可复现
-quantity-specific horizon 有证据支持
-Safety Gate 继续 PASS
+tracking mode = PREDICTION_INFORMED_REFERENCE_MPC
+prediction-informed lookahead = 0.45 s
+velocity_feedforward_gain = 0.25
+relative_mpc.velocity_state_weight_scale = 1.0
+relative_mpc.maximum_acceleration_mps2 = 1.5
+relative_mpc.maximum_acceleration_increment_mps2 = 0.25
+relative_mpc.acceleration_feedforward_scale = 1.0
+relative_mpc.use_deck_acceleration_disturbance = true
+future horizontal position trusted horizon = 0.55 s
+future vertical position trusted horizon   = 0.90 s
+future normal/tilt trusted horizon         = 0.70 s
+future horizontal velocity/acceleration    = NOT AUTHORIZED FOR PRODUCTION
+Predictive Landing Window                  = shadow-only
+Landing Window enter error/speed           = 0.15 m / 0.15 m/s
+Landing Window required duration           = 1.00 s
 ```
 
-才允许下一阶段进入 prediction-informed reference/feedforward。当前仍禁止 dynamic touchdown、NMPC、RL、`NAV_LAND` 和自动 Disarm。
+### 5.1 已排除的重复路线
+
+下一任务不得重复以“换一个参数再试”为主线。现有正式/冻结实验已经不支持：
+
+- 单纯增大 relative-MPC velocity weight 或 acceleration increment；
+- 将 prediction lookahead 从 `0.45 s` 改为 `0.55 s`，或按 seed/scenario 事后选择 horizon；
+- 关闭 deck-acceleration disturbance；
+- 直接 velocity-command MPC；
+- 额外 capture-phase relative-speed damping / cost inversion；
+- Landing-Window-aware soft speed envelope 的既有 polygon QP 版本；
+- trusted future-position trajectory MPC objective；
+- PX4 `MPC_XY_VEL_P_ACC` 单参数调节或 40 Hz MPC；
+- GNSS velocity-only control、noisy/fixed-lag GNSS velocity fusion；
+- TargetKF process-noise-only、position-fit/CA、direct visual relative-velocity 等 estimator-only 修复；
+- 静态 closed-loop linear correction、fixed-lag ARX、online-input ARX 等未通过 held-out rollout 的模型修正。
+
+这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
+
+### 5.2 下一最高价值任务：readiness-local closed-loop diagnosis + 最小结构修复
+
+下一轮先只使用已经冻结的 dynamic 六个正式 Bag，不立即运行新的 SITL，不修改 production 参数。目标是围绕“接近成功但被打断”的 zero-reject streak 做局部因果诊断，而不是继续看全局 RMSE：
+
+1. 提取所有 continuous readiness streak，重点分析 `>=0.20 s`、`>=0.40 s` 和最终被 relative-speed 打断的样本。
+2. 在每个 streak 的进入、维持、打断前后对齐：
+   - true/estimated horizontal error；
+   - true/estimated relative speed；
+   - deck/UAV velocity 与 acceleration；
+   - B1 position reference；
+   - controller velocity/feedforward target；
+   - Relative MPC acceleration command；
+   - PX4 position-P / velocity-loop 可重建的 effective reference；
+   - saturation、observation age、prediction phase。
+3. 按 x/y 轴和 deck motion phase 判断 break 是：
+   - position loop 过度拉回导致 velocity mismatch；
+   - acceleration authority/lag 不足；
+   - reference phase mismatch；
+   - estimator false reject；
+   - 或上述组合。
+4. 必须形成一个 `READINESS_BREAK_CAUSAL_DIAGNOSIS.md`，给出跨 6 个 seed 稳定的主导机制和反证；如果不存在跨 seed 稳定机制，停止新增 controller，并明确 `NO_GENERALIZABLE_LOCAL_FIX_YET`。
+5. 只有主导机制明确后，才允许设计一个**最小结构修复**。优先候选是“readiness-preserving hold/reference governor”：仅在 online 状态进入预注册 capture envelope 后改变 reference/control objective，目标是在不突破 `0.15 m` position envelope 的前提下优先保持 relative speed，而不是继续最小化全局 tracking RMSE。不得使用 Ground Truth 或未授权 future horizontal twist。
+6. 最小修复必须先做 frozen-bag counterfactual / ROS-free replay；预注册至少要求：
+
+```text
+6/6 dynamic episodes counterfactual solved/finite = PASS
+worst true-readiness duration must improve, not only global RMSE
+no new false-open mechanism
+command/acceleration limits respected
+static behavior unchanged by construction or verified no-regression
+```
+
+7. 只有 frozen-data 证据支持后，才允许新增 production mode 或 gated submode，并按 `static_s1 -> combined_s1 -> rigid_s1 -> dynamic 6-seed -> full 4×3` 顺序跑 safe-altitude SITL。
+
+### 5.3 本阶段退出门
+
+Dynamic descent 只在以下条件全部满足后才允许进入下一阶段：
+
+```text
+Safety Gate = PASS
+Ground Truth leakage = 0
+MPC fallback / nonfinite / deadline safety regression = 0
+combined/rigid dynamic 6-seed true readiness >= 1.00 s in a reproducible subset
+online Landing Window has GT-valid opens
+false-open transition count = 0
+static / rollpitch no material regression
+all thresholds/seeds remain pre-registered and unchanged
+```
+
+若新结构只能改善 RMSE、但 Ground-Truth true readiness 仍 `<1.00 s`，则该结构不能授权下降。
 
 ---
 
-## 6. 正式数据冻结后的预测闭环
+## 6. 当前阶段之后的解锁顺序
 
-新的 replay-observable Marine 4×3 正式数据集冻结后，不继续无限打磨 estimator。covariance/confidence correlation、quintile、tail-capture 与 source/age/channel extension 都已完成；Translation 已明确 diagnostic-only，Rotation 只保留 angular-motion tail alarm，confidence 阶段不再继续扩展。
+Dynamic Landing Readiness Closure 通过后，按以下顺序继续，不跨级：
 
-当前第 5 节唯一任务已经是：
+1. 将已经验证的 Predictive Landing Window 与最优 tracking controller 组合，先做 safe-altitude production-decision A/B，要求 false-safe=`0`。
+2. 只在动态 `rollpitch` 中分级解锁 `WAIT_LANDING_WINDOW -> DESCEND` timing；先限制最低下降高度，不立即开放接触。
+3. 完成 realistic marine 6-DoF benchmark，并在至少一种 combined 6-DoF 场景完成 autonomous touchdown 候选验证。
+4. 完成正式 baseline / ablation / noise / delay / dropout / prediction-degradation 统计实验。
+5. 完成 HIL / actual compute platform + camera chain 的 latency、频率、资源和稳定性验证。
+6. 最后冻结论文结果、失败案例、数据 provenance 和一键复现实验包。
 
-> **Predictive Landing Window：用已经通过 provenance/equivalence 的 future pose / 必要 twist，在 quantity-specific trusted horizon 内预测未来安全窗口，并与 current-state reactive window 做严格 A/B。**
-
-只有该功能证明预测信息确实改善着陆时机且不引入 false-open 风险后，才进入 prediction-informed reference/feedforward control。
+任何阶段出现 Safety Gate regression、Ground Truth leakage、nonfinite setpoint、false-open 或未解释的控制失稳，都回退到上一已冻结边界，不通过放宽危险阈值继续推进。

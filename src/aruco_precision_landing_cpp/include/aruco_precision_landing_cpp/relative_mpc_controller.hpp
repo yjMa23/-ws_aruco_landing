@@ -75,9 +75,17 @@ struct RelativeMpcParameters
   Eigen::Vector2d control_weights{Eigen::Vector2d{0.20, 0.20}};
   Eigen::Vector2d control_increment_weights{Eigen::Vector2d{1.0, 1.0}};
   double speed_slack_weight{1000.0};
+  bool relative_speed_envelope_enabled{false};
+  int relative_speed_envelope_polygon_sides{16};
+  double relative_speed_envelope_maximum_mps{0.15};
+  double relative_speed_envelope_slack_weight{1000.0};
+  double relative_speed_envelope_maximum_slack_mps{2.0};
   double maximum_uav_speed_mps{2.0};
   double maximum_acceleration_mps2{1.5};
   double maximum_acceleration_increment_mps2{0.25};
+  // Scales only the estimated deck-acceleration disturbance used by the model.
+  // The historical/default value 1.0 preserves the existing Relative MPC exactly.
+  double deck_acceleration_disturbance_scale{1.0};
   double maximum_speed_slack_mps{2.0};
   int maximum_iterations{1000};
   double absolute_tolerance{1.0e-4};
@@ -95,6 +103,13 @@ struct RelativeMpcInput
   Eigen::Vector4d relative_state{Eigen::Vector4d::Zero()};
   Eigen::Vector2d deck_velocity_xy{Eigen::Vector2d::Zero()};
   std::optional<Eigen::Vector2d> deck_acceleration_xy;
+  // Optional constant non-zero relative-position objective. The default nullopt preserves
+  // the historical current-deck-centre objective e_ref = [0, 0]. Velocity reference stays zero.
+  std::optional<Eigen::Vector2d> relative_position_reference_xy;
+  // Optional time-varying relative-position objective for steps 0..N inclusive. When set,
+  // it must contain exactly horizon_steps + 1 finite samples and the constant reference must
+  // be unset. This keeps the historical/default QP exactly unchanged.
+  std::optional<std::vector<Eigen::Vector2d>> relative_position_reference_trajectory_xy;
   Eigen::Vector2d previous_control_xy{Eigen::Vector2d::Zero()};
   double dt_s{0.05};
 };
@@ -117,8 +132,11 @@ struct RelativeMpcResult
   double objective{0.0};
   std::size_t active_constraints{0};
   Eigen::Vector4d current_relative_state{Eigen::Vector4d::Zero()};
+  Eigen::Vector2d relative_position_reference_xy{Eigen::Vector2d::Zero()};
+  std::vector<Eigen::Vector2d> relative_position_reference_trajectory_xy;
   Eigen::Vector2d first_control_xy{Eigen::Vector2d::Zero()};
   Eigen::Vector2d deck_acceleration_used_xy{Eigen::Vector2d::Zero()};
+  std::vector<double> relative_speed_envelope_slacks;
   std::vector<Eigen::Vector4d> predicted_states;
   std::vector<Eigen::Vector2d> predicted_controls;
 };

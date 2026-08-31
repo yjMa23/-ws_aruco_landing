@@ -1,0 +1,249 @@
+# Prediction-Informed Relative MPC Dynamic Readiness — Truth-Gated Freeze (2026-08-31)
+
+## 1. Scope
+
+This document freezes the current best traditional safe-altitude controller evidence for Marine planar-board tracking. Ground Truth is used **offline only** for evaluation and dynamic Landing Window authorization evidence. Nothing here authorizes dynamic descent, contact, touchdown, `NAV_LAND`, or auto-disarm.
+
+Current best controller:
+
+```text
+tracking mode = PREDICTION_INFORMED_REFERENCE_MPC
+prediction-informed lookahead = 0.45 s
+velocity_feedforward_gain = 0.25
+relative_mpc.velocity_state_weight_scale = 1.0
+relative_mpc.maximum_acceleration_mps2 = 1.5
+relative_mpc.maximum_acceleration_increment_mps2 = 0.25
+relative_mpc.acceleration_feedforward_scale = 1.0
+relative_mpc.use_deck_acceleration_disturbance = true
+```
+
+Future horizontal velocity/acceleration is not connected to production control.
+
+## 2. Persistent 4×3 Marine evidence
+
+Formal result roots:
+
+```text
+results/pirmpc_vff025_truth_gated_marine_20260831_static
+results/pirmpc_vff025_truth_gated_marine_20260831_rollpitch
+results/pirmpc_vff025_truth_gated_marine_20260831_combined
+results/pirmpc_vff025_truth_gated_marine_20260831_rigid
+```
+
+All 12 episodes completed at safe altitude with dynamic descent/final descent disabled.
+
+Provenance note: this development matrix was generated incrementally on top of committed HEAD `968f43d` while the prediction-informed controller work tree was still dirty. It is valid development/safety evidence for the frozen controller choice, but it must not later be relabeled as clean-commit thesis provenance. The final proposed-controller statistics matrix must be regenerated after the consolidation commit with recorded clean commit/dirty/hash metadata.
+
+```text
+Safety Gate: 12/12 PASS
+Dynamic combined/rigid Planar Gate: 6/6 PASS
+Dynamic GT false-open gate: 6/6 PASS
+Dynamic online Landing Window opens: 0
+Dynamic false-open transitions: 0
+```
+
+Static/rollpitch contain three provenance-only Planar episode exceptions:
+
+```text
+static_s2:    unpaired_pose_source_frame_count = 1
+rollpitch_s2: unpaired_pose_source_frame_count = 1
+rollpitch_s3: unpaired_pose_source_frame_count = 1
+```
+
+For all three, the only failed Planar gate is `diagnostic_frames_paired`; ArUco coverage and shadow coverage are 1.0, raw normal flip count is 0, source routing and reprojection/normal accuracy gates pass. They are retained as provenance completeness exceptions rather than control/vision-accuracy failures.
+
+## 3. Dynamic tracking metrics
+
+The current persistent dynamic six-seed metrics are:
+
+| Episode | horizontal RMSE (m) | relative-speed RMSE (m/s) | relative-speed P95 (m/s) | best residual lag (s) |
+|---|---:|---:|---:|---:|
+| combined s1 | 0.158 | 0.264 | 0.439 | 0.10 |
+| combined s2 | 0.191 | 0.303 | 0.650 | 0.10 |
+| combined s3 | 0.187 | 0.302 | 0.517 | 0.10 |
+| rigid s1 | 0.156 | 0.278 | 0.482 | 0.10 |
+| rigid s2 | 0.187 | 0.311 | 0.654 | 0.15 |
+| rigid s3 | 0.168 | 0.288 | 0.428 | 0.10 |
+
+Compared with the earlier same-mode `velocity_feedforward_gain=1.0` formal dynamic matrix:
+
+```text
+combined mean horizontal RMSE: 0.273 -> 0.179 m  (34.3% lower)
+combined mean relative-speed RMSE: 0.399 -> 0.290 m/s (27.4% lower)
+rigid mean horizontal RMSE: 0.267 -> 0.170 m (36.3% lower)
+rigid mean relative-speed RMSE: 0.395 -> 0.292 m/s (26.0% lower)
+```
+
+This is currently the strongest cross-seed dynamic horizontal-tracking evidence in the traditional baseline.
+
+## 4. Solver reliability
+
+Each persistent dynamic episode has 501 stable-phase MPC solve-time samples:
+
+```text
+fallback count = 0, all 6 episodes
+non-solved status count = 0, all 6 episodes
+deadline miss count = 0, all 6 episodes
+solve-time P95 = 0.216–0.259 ms
+```
+
+The remaining readiness failure is therefore not a solver reliability or compute-time problem.
+
+## 5. Reactive Landing Window readiness
+
+Frozen online entry requirements remain:
+
+```text
+horizontal error <= 0.15 m
+horizontal relative speed <= 0.15 m/s
+continuous duration >= 1.00 s
+```
+
+Persistent dynamic results:
+
+| Episode | online max satisfied duration (s) | GT speed+error counterfactual max (s) |
+|---|---:|---:|
+| combined s1 | 0.552 | 0.600 |
+| combined s2 | 0.300 | 0.500 |
+| combined s3 | 0.452 | 0.550 |
+| rigid s1 | 0.152 | 0.400 |
+| rigid s2 | 0.252 | 0.400 |
+| rigid s3 | 0.200 | 0.500 |
+
+No episode reaches 1.00 s even when horizontal error and relative-speed decisions are replaced offline by Ground Truth. Therefore the remaining gap is a **true dynamic-control/readiness limitation**, not merely an online estimator false reject.
+
+The aggregate online relative-speed reject stream still contains approximately 32.2% `estimated unsafe / GT safe` false rejects, so estimator accuracy remains relevant, but eliminating all of those false rejects alone cannot authorize descent.
+
+Frozen conclusion:
+
+```text
+DYNAMIC_TRACKING_IMPROVED_BUT_TRUE_1S_LANDING_READINESS_NOT_REACHED
+```
+
+## 6. Dynamic GT false-open authorization gate
+
+A new offline hard gate is implemented in:
+
+```text
+scripts/evaluate_dynamic_landing_window_truth_gate.py
+```
+
+For every online `LandingWindow false -> true` transition in Marine `combined` or `rigid_body_motion`, the preceding full 1.00 s must satisfy Ground Truth:
+
+```text
+horizontal error <= 0.15 m
+relative speed <= 0.15 m/s
+```
+
+The gate is integrated into `scripts/run_deck_motion_shadow_experiments.py`. A false-open now fails the episode and matrix automatically. Ground Truth remains offline-only and never enters the controller.
+
+The necessity of this gate was demonstrated by the rejected `use_deck_acceleration_disturbance=false` A/B:
+
+```text
+combined online open duration: 11 s
+rigid online open duration: 2 s
+online open transitions: 3
+GT-valid open transitions: 0
+false-open transitions: 3/3
+```
+
+Those apparently successful opens violated true horizontal error and/or relative-speed limits and are therefore safety failures, not progress.
+
+Conclusion:
+
+```text
+DISABLE_DECK_ACCELERATION_DISTURBANCE = SAFETY_REJECTED
+```
+
+## 7. Rejected controller / reference candidates
+
+The following have been tested without relaxing any Landing Window or safety threshold:
+
+- `relative_mpc.maximum_acceleration_increment_mps2: 0.25 -> 0.50`: tracking/readiness worsened. `LARGER_MPC_INCREMENT_NOT_SUPPORTED`.
+- Relative MPC velocity state weight scale `2` and `4`: horizontal and speed tracking worsened. `LARGER_VELOCITY_WEIGHT_NOT_SUPPORTED`.
+- Reference-aligned nonzero MPC position objective: ROS-free replay reproduced baseline first control to approximately `1e-6–1e-4 m/s²`, but future-lead opposing-control fraction improved only about 3.4–7.3 percentage points versus the pre-registered 15-point gate. `REFERENCE_ALIGNED_MPC_COUNTERFACTUAL_NOT_SUPPORTED`.
+- Additional explicit velocity damping in MPC mode: frozen-bag counterfactual worsened effective PX4 velocity-target tail. `MPC_VELOCITY_DAMPING_NOT_SUPPORTED`.
+- Relative MPC acceleration feedforward scale `0.5` / `0.75`: no candidate passed simultaneous horizontal, relative-speed-tail, and readiness gates. Production remains `1.0`.
+- Prediction-informed lookahead `0.55 s`: Safety/Planar/solver/false-open gates passed, but combined and rigid horizontal RMSE, relative-speed RMSE/P95, and online readiness all worsened; residual lag stayed 0.10 s. `LOOKAHEAD_0P55_NOT_SUPPORTED`; production remains `0.45 s`.
+- Landing-Window-aware soft relative-speed envelope: 16-side and 8-side convex polygon variants produced useful damping directions but only about 68–81% strict `SOLVED` replay coverage, violating the zero-fallback solver gate. `LANDING_WINDOW_AWARE_RELATIVE_MPC_COUNTERFACTUAL_NOT_SUPPORTED`.
+- Direct velocity-command MPC: pure C++ core and 7 tests pass; frozen six-bag replay is strict-solved with approximately 0.07–0.08 ms P95 solve time, but worst effective velocity-target P95 degrades from about 0.411 to 0.579 m/s. `RELATIVE_VELOCITY_COMMAND_MPC_NOT_SUPPORTED`; never connected to ROS.
+- PX4 `MPC_XY_VEL_P_ACC: 1.8 -> 1.4`: Safety/Planar/GT false-open gates pass but combined tracking and speed tail regress strongly. PX4 default 1.8 remains frozen.
+- Physically rate-equivalent 40 Hz MPC (`dt=0.025 s`, 40-step 1.0 s horizon, `0.125 m/s²/cycle` increment): 1001/1001 strict solves per episode with no fallback/deadline miss, but horizontal and relative-speed tracking plus online/GT readiness all regress. `HIGH_RATE_40HZ_NOT_SUPPORTED`.
+- B1 rule-based FF without Relative MPC acceleration layer, with the same `tau_ref=0.45 s` and `velocity_ff_gain=0.25`: Safety/Planar/GT false-open gates pass, but combined/rigid horizontal RMSE worsens to about 0.349/0.317 m and residual lag returns to 0.45 s. The acceleration MPC layer remains necessary.
+- Position-loop-aware velocity adapter that analytically cancels PX4 position-P contribution: best frozen-bag candidate improves worst effective-velocity P95 only about 8.2%, below the pre-registered gate. Not connected to SITL.
+- Trusted future-position time-varying MPC objective: default-off QP support and tests pass, but frozen six-bag candidate control increments are mostly neutral rather than true-relative-speed damping. `TRUSTED_POSITION_TRAJECTORY_MPC_COUNTERFACTUAL_NOT_SUPPORTED`.
+- Capture-only cost inversion (position weights 8/16 -> 2/4, relative-speed weights 2/4 -> 8/16): only about 26–65% assisting and 23–33% opposing on capture samples. `CAPTURE_PHASE_COST_SHAPING_NOT_SUPPORTED`.
+- Capture-only velocity-setpoint relative damping (`beta=0.25`): online-safe samples still contain about 23–35% true-direction opposition. `CAPTURE_PHASE_RELATIVE_VELOCITY_DAMPING_NOT_SUPPORTED`.
+- Ideal-GNSS full-time XY velocity-only mode (`GNSS_VISUAL_RELATIVE_VELOCITY`): mixed-axis PX4 setpoints are valid and Safety/Planar/GT-false-open gates pass, but the physically identified single outer gain `k_p=0.45` still yields about 1.39–1.45 m horizontal RMSE, 1.63–1.68 m/s relative-speed P95, and 0 s online/GT readiness. `GNSS_VISUAL_RELATIVE_VELOCITY_NOT_SUPPORTED`; noisy/realistic GNSS is not pursued for this architecture.
+- Capture-phase effective-velocity overspeed clamp: keeps B1 position and MPC active and limits the effective XY target relative to ideal deck GNSS velocity. Worst capture P95 improves about 36.6% (0.372 -> 0.236 m/s), but several episodes remain above the pre-registered 0.20 m/s gate. `CAPTURE_PHASE_EFFECTIVE_VELOCITY_CLAMP_NOT_SUPPORTED`.
+
+## 8. Rejected velocity / acceleration estimation routes
+
+No rejected estimator is connected to production control:
+
+- TargetStateEstimator process-noise-only sweep: best improvement <5%. `PROCESS_NOISE_ONLY_NOT_SUPPORTED`.
+- Quadratic absolute-position history velocity fit: worse than TargetKF. `POSITION_HISTORY_VELOCITY_FIT_NOT_SUPPORTED`.
+- Absolute-position constant-acceleration KF: worse than TargetKF. `ABSOLUTE_CA_VELOCITY_ESTIMATOR_NOT_SUPPORTED`.
+- DeckMotionEstimator current velocity: dynamic P95 approximately 0.46–0.50 m/s, worse than TargetKF.
+- Noisy GNSS same-time fixed blend: best worst P95 about 0.215 m/s, failing the pre-registered 0.20 m/s gate. `GNSS_ARUCO_CURRENT_VELOCITY_FUSION_NOT_SUPPORTED`.
+- Causal fixed-lag noisy-GNSS update: combined/rigid P95 about 0.226/0.224 m/s, only 17–18% improvement and still above 0.20 m/s. `FIXED_LAG_GNSS_VELOCITY_FUSION_NOT_SUPPORTED`.
+- DeckMotionEstimator `tau=0` acceleration: worst P95 acceleration error about 1.48 m/s² versus about 0.57 m/s² for the existing MPC acceleration source. Not used.
+- Causal temporal derivative of successive B1 future-position candidates: best tested trailing window still has worst future-velocity P95 about 1.66 m/s versus current-KF future error about 0.634 m/s. `TEMPORAL_FUTURE_POSITION_VELOCITY_NOT_SUPPORTED`.
+- Direct frame-invariant visual relative-velocity quadratic fit: best 0.20 s window has about 98.6% coverage but worst P95 about 0.274 m/s versus production 0.278 m/s, only about 1.3% improvement. `DIRECT_VISUAL_RELATIVE_VELOCITY_NOT_SUPPORTED`.
+- Harmonic motion family oracle-frequency upper bound: even when the offline fit is given the true simulation periods, best tested velocity worst P95 is about 0.266 m/s; online frequency identification is therefore not pursued.
+
+## 9. Readiness break mechanism
+
+On the gain=0.25 dynamic six-seed diagnosis, terminated zero-reject streaks >=0.20 s are most often broken by:
+
+```text
+relative speed: 27
+horizontal error: 15
+relative height: 3
+deck tilt: 1
+```
+
+Among streaks >=0.40 s, 3/4 terminate on relative speed. The break points are not associated with an exceptional increase of physical deck acceleration; the main remaining requirement is to keep **true relative speed** inside the frozen landing envelope continuously rather than merely reduce global RMSE.
+
+## 10. Closed-loop model-gap diagnosis and next controller hypothesis
+
+The current Relative MPC assumes the QP control is the realized UAV acceleration:
+
+```text
+v_rel_dot = a_deck - u_mpc
+```
+
+In production, however, `u_mpc` is only PX4 acceleration feedforward; PX4 simultaneously applies position/velocity feedback. Offline GT system identification confirms a substantial model gap, but a single global correction is not yet general enough for production:
+
+- instantaneous identified model `v_rel_dot = c + k_e e + k_v v_rel + k_u u + k_d a_deck`: held-out P95 improves about 30%, but held-out RMSE worsens about 12.5%; `IDENTIFIED_CLOSED_LOOP_MODEL_NOT_SUPPORTED`;
+- fixed input-lag extension chooses `0.15 s` on seed1, but held-out aggregate RMSE/P95 improve only about 11.5%/19.4%, with combined_s2 P95 regression; `LAGGED_CLOSED_LOOP_MODEL_NOT_SUPPORTED`.
+
+Observation timing is also not the dominant cause: B1 prediction age P95 is about 0.052–0.056 s across the formal dynamic bags, absolute age-vs-GT-speed correlation is at most about 0.065, and long speed-breaker mean age is only about 0.03–0.044 s.
+
+Further structural experiments have now also been completed:
+
+- one-memory ARX with offline GT state is a strong theoretical upper bound: held-out one-step RMSE/P95 improve about 43%/52% and 1 s rollout about 51%/54%; however GT state is not available online;
+- the same ARX family using only online-available Relative-MPC state / control / estimated deck acceleration improves held-out one-step prediction but its 1 s rollout diverges;
+- ridge-regularized, spectral-radius-constrained online-input ARX remains stable but still worsens the 1 s rollout versus the current ideal model. `RELATIVE_MPC_STABLE_ARX_NOT_SUPPORTED`.
+
+The important conclusion is therefore stronger than a single rejected parameter set: estimator-only fixes, simple fixed delays, static linear model correction, time-varying trusted-position objectives, alternate velocity-command MPC, PX4 gain/rate tuning, and GNSS velocity-only control have all failed either held-out prediction, solver reliability, true-relative-speed direction, or closed-loop Safety/GT-readiness gates. The unresolved 0.60 s -> 1.00 s gap is a coupled PX4-airframe closed-loop control limitation, not a single-observer or QP-compute defect.
+
+No future horizontal velocity or acceleration has been introduced into production control.
+
+## 11. Locked safety state
+
+Unchanged:
+
+- Reactive Landing Window thresholds and 1.00 s dwell;
+- production `tau_ref = 0.45 s`;
+- Predictive Landing Window remains shadow-only;
+- `relative_mpc.maximum_acceleration_mps2 = 1.5`;
+- `relative_mpc.maximum_acceleration_increment_mps2 = 0.25`;
+- no future horizontal velocity/acceleration feedforward;
+- no dynamic relative descent, final descent, touchdown, contact, `NAV_LAND`, or auto-disarm.
+
+Current package regression after the dynamic GT gate, rejected experimental cores, and rate/parameter plumbing:
+
+```text
+464 tests, 0 errors, 0 failures, 0 skipped
+```

@@ -210,6 +210,33 @@ trajectory_origin:
 
 任一输入非法、求解失败、超时或输出非有限时，本周期使用并行维护的完整规则式输出。进入接触敏感终端阶段后主动切换为 `TERMINAL_RULE_BASED_TRACKING`，该切换不是 solver failure。
 
+### 7.3 Prediction-informed reference / MPC
+
+当前还实现两个显式 safe-altitude tracking mode：
+
+```text
+PREDICTION_INFORMED_REFERENCE_FF
+PREDICTION_INFORMED_REFERENCE_MPC
+```
+
+两者都只使用已经冻结的 future horizontal-position prediction。固定 `tau_ref=0.45 s` 的 6-DoF future deck-center candidate 只替换水平 position reference；future horizontal velocity/acceleration 仍未获授权进入 production。prediction missing/stale/invalid 时自动回退已验证的当前-state reference path，既有 position/velocity/acceleration 限幅继续生效。
+
+`PREDICTION_INFORMED_REFERENCE_MPC` 在上述 position reference 上叠加 Relative MPC acceleration layer。当前 formal Marine safe-altitude 最优配置冻结为：
+
+```text
+prediction lookahead = 0.45 s
+velocity_feedforward_gain = 0.25
+relative_mpc.velocity_state_weight_scale = 1.0
+relative_mpc.maximum_acceleration_mps2 = 1.5
+relative_mpc.maximum_acceleration_increment_mps2 = 0.25
+relative_mpc.acceleration_feedforward_scale = 1.0
+relative_mpc.use_deck_acceleration_disturbance = true
+```
+
+2026-08-31 `static/rollpitch/combined/rigid_body_motion × seed1/2/3` safe-altitude 正式矩阵保持 Safety=`12/12 PASS`；动态 `combined/rigid_body_motion` 的 Planar Gate=`6/6 PASS`、GT false-open gate=`6/6 PASS`。动态六轮 Relative MPC `fallback/non-solved/deadline miss=0`，solve-time P95=`0.216–0.259 ms`。相比先前同模式 `velocity_feedforward_gain=1.0`，combined mean horizontal RMSE `0.273→0.179 m`、relative-speed RMSE `0.399→0.290 m/s`；rigid-body 分别 `0.267→0.170 m`、`0.395→0.292 m/s`。
+
+该改善仍不足以授权动态下降：6 个 dynamic episode 的 online Landing Window 均未打开；即使用 Ground Truth 离线替换 horizontal error / relative-speed 判定，最大连续满足时间也只有 `0.40–0.60 s`，仍低于冻结的 `1.00 s` dwell。当前瓶颈因此冻结为真实 PX4-airframe 闭环 relative-speed readiness，而不是 estimator、prediction provenance、QP solve time 或单纯参数调节。完整结果见 [`PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md`](../results/PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md)。
+
 ## 8. 着陆窗口与相对下降
 
 着陆窗口联合检查：
@@ -221,6 +248,10 @@ trajectory_origin:
 - 相对高度。
 
 窗口包含进入/退出迟滞和连续满足时间，并发布拒绝原因。相对下降使用甲板相对高度而不是固定世界高度；高、中、低三段下降速率独立限幅，甲板垂直速度默认作为前馈。
+
+当前还实现了独立的 `PredictiveLandingWindow` shadow-only future veto。它不能比 Reactive Window 更早授权：只有现有 Reactive Window 已完成全部 current-state 阈值和 `1.00 s` 连续满足后，才扫描 production `DeckMotionEstimator` 预测轨迹。frozen replay-observable Marine 4×3 horizon 分析把第一版 production future-normal/tilt trusted horizon 冻结为 `0.70 s`；future vertical velocity=`0.25 s`、future angular velocity=`0.20 s` 继续保留为诊断，不进入第一版窗口。为避免把 P95 prediction accuracy 误当作零误差安全保证，future tilt 使用由 frozen 12-episode normal-error 最大 episode P95 上包络预先定义的线性 guard margin：`0.5°` at `τ=0` 线性增长到 `2.0°` at `τ=0.70 s`，并要求 `predicted_tilt + margin(τ) <= 5°`。prediction missing/stale、trajectory coverage 不足、非法四元数、时间顺序错误或 angular-motion tail alarm 均 fail closed。该结果只发布 shadow decision/provenance，不进入状态机、下降参考或 setpoint。
+
+2026-08-31 的新 Marine `static/rollpitch/combined/rigid_body_motion × seed 1/2/3` production-shadow 复验中 Safety Gate 为 `12/12 PASS`。static 3/3 的 Predictive safe-window retention 均为 `100%`，false-safe=`0`；rollpitch 3/3 false-safe=`0`、unsafe-window rejection=`100%`，safe-window retention 分别约 `11.9% / 18.3% / 14.5%`，true-veto 合计 `528`，unsafe phase 的 Ground Truth lead P95=`0.65 s`。combined 与 rigid_body_motion 共 6 轮 Reactive Window 自身没有形成可评分开窗，拒绝原因集中在 current horizontal error 与 relative horizontal speed，因此该结果不归因为 Predictive Window failure。完整证据见 [`PREDICTIVE_LANDING_WINDOW_MARINE_4X3_20260831.md`](../results/PREDICTIVE_LANDING_WINDOW_MARINE_4X3_20260831.md)。
 
 窗口短时关闭时暂停下降；严重失效时恢复到更高相对高度。恢复后锁止再次下降，必须重新完成视觉接管或重启任务才能解除。
 
@@ -369,7 +400,7 @@ sequence 无 gap/duplicate。Planar diagnostic 四 topic 12/12 严格配对。
 
 Translation primary uncertainty 继续固定为 `sqrt(trace(translation_covariance[6:9,6:9]))`。source extension 发现 `7347/7384=99.50%` 样本已经使用 `QUADRATIC_FIT`，仅 `37` 个为 `KALMAN`；translation Q5 的 `1476/1476` 样本全部为 `QUADRATIC_FIT`。因此 pooled Pearson=`0.449` 不能归因于 source switching：在 `QUADRATIC_FIT` 内 direct acceleration Pearson/Spearman 仍为 `0.482/-0.045`，P90/P95 tail lift=`0.946/1.114`；`KALMAN` 样本过少且同样没有稳定排序。observation-age 与 uncertainty 的 Pearson/Spearman 仅 `-0.0135/-0.00475`，A1～A5 uncertainty median 均约 `13.240 m/s²`，也不是 staleness proxy。x/y/z secondary axis 均未通过 scenario-stable gate；z 虽有 pooled P90/P95 lift=`1.326/1.568`，但 Spearman 仅 `0.047`。因此 Translation 最终冻结为 `DIAGNOSTIC_ONLY`，不再继续 confidence diagnostic extension。
 
-Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9,6:9]))`。Q5 对 direct angular-acceleration P90/P95 tail lift=`1.752/2.392`，对 future angular-velocity vector 为 `1.624/2.135`；两个 channel 在 `rollpitch/combined/rigid_body_motion` 三个 dynamic scenario 均通过预先固定的 tail gate，episode 级分别有 `10/12`、`9/12` 同时达到 P90/P95 lift `>=1.1`。但 rank correlation 仍弱，normal pooled P90 lift 仅 `1.171` 且只在 2/3 dynamic scenario 通过，yaw pooled P90/P95 lift 仅 `0.582/0.622`，只有 1/3 dynamic scenario 通过；三个 rotation per-axis secondary 也都未形成稳定 confidence。因此 Rotation 最终冻结为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`，明确不是 normal/yaw/full-rotation calibrated confidence。translation/rotation shared confidence law=`NOT_SUPPORTED`，两个 trusted horizon 均保持 `NOT_FROZEN`。confidence semantics 已闭合，下一授权任务为 Predictive Landing Window，但本阶段未实现任何 landing-window/controller/dynamic-contact 功能。完整证据见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md`](../results/ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md)。
+Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9,6:9]))`。Q5 对 direct angular-acceleration P90/P95 tail lift=`1.752/2.392`，对 future angular-velocity vector 为 `1.624/2.135`；两个 channel 在 `rollpitch/combined/rigid_body_motion` 三个 dynamic scenario 均通过预先固定的 tail gate，episode 级分别有 `10/12`、`9/12` 同时达到 P90/P95 lift `>=1.1`。但 rank correlation 仍弱，normal pooled P90 lift 仅 `1.171` 且只在 2/3 dynamic scenario 通过，yaw pooled P90/P95 lift 仅 `0.582/0.622`，只有 1/3 dynamic scenario 通过；三个 rotation per-axis secondary 也都未形成稳定 confidence。因此 Rotation 最终冻结为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`，明确不是 normal/yaw/full-rotation calibrated confidence。translation/rotation shared confidence law=`NOT_SUPPORTED`。confidence semantics 随后用于 quantity-specific horizon freeze：future horizontal position=`0.55 s`、future vertical position=`0.90 s`、future normal/tilt=`0.70 s`；future vertical/angular velocity 仍只作为诊断量。Predictive Landing Window shadow 与 prediction-informed reference/MPC safe-altitude 阶段均已于 2026-08-31 完成正式验证；当前下一授权任务为 dynamic landing readiness closure，dynamic descent/contact 仍未授权。confidence 原始证据见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md`](../results/ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md)。
 
 冻结数据的主要结论：
 
@@ -387,7 +418,7 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 - 静止、水平匀速和升沉相对下降及真实接触。
 - 四状态相对 MPC 的安全高度、下降、接触与规则式回退。
 - 固定正 `+2° roll/pitch` 的终端接触稳定化和 10 秒保持。
-- 全工作区冻结前基线记录为 `400 tests, 0 errors, 0 failures, 0 skipped`；covariance validation 后 fresh 记录为 `401 tests, 0 errors, 0 failures, 0 skipped`，regime/channel extension 不允许测试数下降。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`。Replay-observable Marine 正式 4×3 `_07` 已完成 12/12 Safety/Planar/timing/event-ordering/strict-equivalence freeze；confidence semantics 也已闭合为 Translation=`DIAGNOSTIC_ONLY`、Rotation=`ANGULAR_MOTION_TAIL_ALARM_ONLY`，下一授权任务为 Predictive Landing Window。
+- 全工作区冻结前基线记录为 `400 tests, 0 errors, 0 failures, 0 skipped`；Predictive Landing Window guard 接入后为 `426 tests`；当前 prediction-informed reference/MPC、dynamic GT false-open gate 与实验性 counterfactual core 接入后的 fresh 记录为 `464 tests, 0 errors, 0 failures, 0 skipped`。旧非共面 Board 相对 shadow 正式 12 轮的安全隔离为 `12/12`、全性能硬门为 `2/12`。Marine Planar Board RefineLM 正式 4×3 为安全门 `12/12`、Board 门 `12/12`、完整 shadow 硬门 `0/12`。Replay-observable Marine 正式 4×3 `_07` 已完成 12/12 Safety/Planar/timing/event-ordering/strict-equivalence freeze；confidence semantics 已闭合为 Translation=`DIAGNOSTIC_ONLY`、Rotation=`ANGULAR_MOTION_TAIL_ALARM_ONLY`。Predictive Landing Window 新 Marine 4×3 production-shadow Safety=`12/12`，static 3/3 retention=`100%`，rollpitch 3/3 false-safe=`0`、unsafe-window rejection=`100%`。Prediction-informed Relative MPC 最新正式 safe-altitude 4×3 Safety=`12/12`，dynamic GT false-open=`0`，但 dynamic true-readiness 最大仅 `0.40–0.60 s < 1.00 s`；当前下一授权任务为 dynamic landing readiness closure。
 
 固定正倾角的成功不能外推到负倾角、动态 `rollpitch` 或 `combined`。
 

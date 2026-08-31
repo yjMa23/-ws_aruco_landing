@@ -124,7 +124,28 @@ results/deck_motion_estimator_confidence_regime_marine_4x3_20260830_07
 | `confidence_regime_samples.csv` | `d02baddf6264df722a789b0270b56d589cc98bc26caff955dfc17d6b9a8918d5` |
 | `confidence_regime_evidence.sha256` | `a15dca63e3bbed46764f4dbd30537de3eeb6c9c091d429fbb13656731b17f636` |
 
-最终 confidence semantics 已闭合：Translation=`DIAGNOSTIC_ONLY`；Rotation=`ANGULAR_MOTION_TAIL_ALARM_ONLY`；shared confidence law=`NOT_SUPPORTED`；translation/rotation trusted horizon=`NOT_FROZEN`。Git 可跟踪的正式统计摘要见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md`](ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md)，hash mirror 见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.sha256`](ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.sha256)。
+最终 confidence semantics 已闭合：Translation=`DIAGNOSTIC_ONLY`；Rotation=`ANGULAR_MOTION_TAIL_ALARM_ONLY`；shared confidence law=`NOT_SUPPORTED`；在该 confidence-regime 阶段结束时 translation/rotation trusted horizon 仍为 `NOT_FROZEN`。Git 可跟踪的正式统计摘要见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md`](ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.md)，hash mirror 见 [`ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.sha256`](ESTIMATOR_CONFIDENCE_REGIME_MARINE_4X3_20260830.sha256)。后续独立 horizon analysis 已冻结 production 使用边界：horizontal position=`0.55 s`、vertical position=`0.90 s`、normal/tilt=`0.70 s`；vertical/angular velocity 继续仅作诊断。
+
+## 2026-08-31 Predictive Window / Prediction-informed control 开发证据
+
+后续 safe-altitude 开发证据包括：
+
+```text
+results/predictive_window_guard_marine_4x3_20260831_*
+results/prediction_informed_reference_shadow_marine_4x3_20260831_*
+results/pirmpc_vff025_truth_gated_marine_20260831_*
+```
+
+对应 Git 可跟踪摘要为：
+
+- [`PREDICTIVE_LANDING_WINDOW_MARINE_4X3_20260831.md`](PREDICTIVE_LANDING_WINDOW_MARINE_4X3_20260831.md)
+- [`PREDICTION_INFORMED_REFERENCE_SHADOW_MARINE_4X3_20260831.md`](PREDICTION_INFORMED_REFERENCE_SHADOW_MARINE_4X3_20260831.md)
+- [`PREDICTION_INFORMED_REFERENCE_CONTROL_SMOKE_20260831.md`](PREDICTION_INFORMED_REFERENCE_CONTROL_SMOKE_20260831.md)
+- [`PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md`](PREDICTION_INFORMED_MPC_DYNAMIC_READINESS_20260831.md)
+
+这些结果用于开发阶段方法选择和安全门证据，但它们是在 `968f43d` 之后的未提交工作树逐步生成，不能在后续整理提交后倒写为“由新 clean commit 生成”。因此当前结论可以进入 `SYSTEM_OVERVIEW` 作为已验证开发事实，但**最终论文 proposed-controller 正式统计矩阵必须在本轮代码/文档提交后的 clean commit 上重新生成并记录 commit/dirty/hash**，不得直接把这些 dirty-generation Bag 作为最终 reproducibility freeze。
+
+当前 strongest safe-altitude controller 是 `PREDICTION_INFORMED_REFERENCE_MPC`；开发矩阵 Safety=`12/12 PASS`，dynamic GT false-open=`0`，但 Ground-Truth true-readiness 最大仅 `0.40–0.60 s < 1.00 s`，所以这些结果不授权 dynamic descent/contact。
 
 ## 排除的历史批次
 

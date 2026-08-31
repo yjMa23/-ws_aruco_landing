@@ -33,6 +33,8 @@ add_library(
   src/px4_ros_time_mapper.cpp
   src/vehicle_pose_history.cpp
   src/landing_window.cpp
+  src/predictive_landing_window.cpp
+  src/prediction_informed_reference.cpp
   src/deck_attitude_estimator.cpp
   src/deck_motion_estimator.cpp
   src/deck_plane_geometry.cpp
@@ -42,6 +44,7 @@ add_library(
   src/final_descent_controller.cpp
   src/touchdown_hold_controller.cpp
   src/relative_mpc_controller.cpp
+  src/relative_velocity_mpc_controller.cpp
   src/terminal_contact_stabilization.cpp
 )
 target_compile_features(aruco_landing_math PUBLIC cxx_std_17)
@@ -71,6 +74,48 @@ add_executable(
 )
 target_compile_features(deck_motion_estimator_replay PUBLIC cxx_std_17)
 target_link_libraries(deck_motion_estimator_replay aruco_landing_math)
+
+add_executable(
+  relative_mpc_reference_counterfactual
+  src/relative_mpc_reference_counterfactual.cpp
+)
+target_compile_features(relative_mpc_reference_counterfactual PUBLIC cxx_std_17)
+target_link_libraries(relative_mpc_reference_counterfactual aruco_landing_math)
+
+add_executable(
+  relative_mpc_capture_weight_counterfactual
+  src/relative_mpc_capture_weight_counterfactual.cpp
+)
+target_compile_features(relative_mpc_capture_weight_counterfactual PUBLIC cxx_std_17)
+target_link_libraries(relative_mpc_capture_weight_counterfactual aruco_landing_math)
+
+add_executable(
+  relative_mpc_capture_balance_counterfactual
+  src/relative_mpc_capture_balance_counterfactual.cpp
+)
+target_compile_features(relative_mpc_capture_balance_counterfactual PUBLIC cxx_std_17)
+target_link_libraries(relative_mpc_capture_balance_counterfactual aruco_landing_math)
+
+add_executable(
+  relative_mpc_speed_envelope_counterfactual
+  src/relative_mpc_speed_envelope_counterfactual.cpp
+)
+target_compile_features(relative_mpc_speed_envelope_counterfactual PUBLIC cxx_std_17)
+target_link_libraries(relative_mpc_speed_envelope_counterfactual aruco_landing_math)
+
+add_executable(
+  relative_mpc_trajectory_reference_counterfactual
+  src/relative_mpc_trajectory_reference_counterfactual.cpp
+)
+target_compile_features(relative_mpc_trajectory_reference_counterfactual PUBLIC cxx_std_17)
+target_link_libraries(relative_mpc_trajectory_reference_counterfactual aruco_landing_math)
+
+add_executable(
+  relative_velocity_mpc_counterfactual
+  src/relative_velocity_mpc_counterfactual.cpp
+)
+target_compile_features(relative_velocity_mpc_counterfactual PUBLIC cxx_std_17)
+target_link_libraries(relative_velocity_mpc_counterfactual aruco_landing_math)
 target_include_directories(
   px4_aruco_landing_node
   PUBLIC
@@ -97,7 +142,15 @@ install(
 )
 
 install(
-  TARGETS px4_aruco_landing_node deck_motion_estimator_replay
+  TARGETS
+    px4_aruco_landing_node
+    deck_motion_estimator_replay
+    relative_mpc_reference_counterfactual
+    relative_mpc_capture_weight_counterfactual
+    relative_mpc_capture_balance_counterfactual
+    relative_mpc_speed_envelope_counterfactual
+    relative_mpc_trajectory_reference_counterfactual
+    relative_velocity_mpc_counterfactual
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -182,6 +235,18 @@ if(BUILD_TESTING)
   target_link_libraries(landing_window_test aruco_landing_math)
 
   ament_add_gtest(
+    predictive_landing_window_test
+    test/predictive_landing_window_test.cpp
+  )
+  target_link_libraries(predictive_landing_window_test aruco_landing_math)
+
+  ament_add_gtest(
+    prediction_informed_reference_test
+    test/prediction_informed_reference_test.cpp
+  )
+  target_link_libraries(prediction_informed_reference_test aruco_landing_math)
+
+  ament_add_gtest(
     deck_attitude_estimator_test
     test/deck_attitude_estimator_test.cpp
   )
@@ -236,6 +301,12 @@ if(BUILD_TESTING)
   target_link_libraries(relative_mpc_controller_test aruco_landing_math)
 
   ament_add_gtest(
+    relative_velocity_mpc_controller_test
+    test/relative_velocity_mpc_controller_test.cpp
+  )
+  target_link_libraries(relative_velocity_mpc_controller_test aruco_landing_math)
+
+  ament_add_gtest(
     terminal_contact_stabilization_test
     test/terminal_contact_stabilization_test.cpp
   )
@@ -281,6 +352,42 @@ if(BUILD_TESTING)
   )
   set_tests_properties(
     deck_motion_shadow_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
+    NAME predictive_landing_window_evaluator_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_predictive_landing_window_evaluator.py
+  )
+  set_tests_properties(
+    predictive_landing_window_evaluator_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
+    NAME predictive_window_guard_margin_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_predictive_window_guard_margin.py
+  )
+  set_tests_properties(
+    predictive_window_guard_margin_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
+    NAME prediction_informed_reference_evaluator_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_prediction_informed_reference_evaluator.py
+  )
+  set_tests_properties(
+    prediction_informed_reference_evaluator_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
+    NAME dynamic_landing_window_truth_gate_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_dynamic_landing_window_truth_gate.py
+  )
+  set_tests_properties(
+    dynamic_landing_window_truth_gate_tests
     PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
   )
 

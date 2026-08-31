@@ -29,9 +29,20 @@ ROS 2 C++17 精准降落控制包，负责 PX4 Offboard、船舶 GNSS 会合、A
 
 显式选择 `RELATIVE_MPC` 后，四状态水平相对 MPC 输出水平加速度前馈；求解失败或进入接触敏感终端阶段时使用完整规则式输出。
 
+当前还支持两个 safe-altitude prediction-informed 模式：
+
+```text
+PREDICTION_INFORMED_REFERENCE_FF
+PREDICTION_INFORMED_REFERENCE_MPC
+```
+
+两者都使用冻结的 `0.45 s` future horizontal-position reference；future horizontal velocity/acceleration 不进入 production。`PREDICTION_INFORMED_REFERENCE_MPC` 在该 reference 上叠加 Relative MPC acceleration layer，是当前 formal Marine dynamic tracking 最优模式。prediction invalid/stale 时自动回退已验证路径；当前启动安全门禁止这两个模式与 relative/final descent 同时启用。
+
 ```bash
 export RELATIVE_MPC_PREFIX=/actual/osqp-osqpeigen-prefix
 ./scripts/start_sitl.sh --tracking-mode RELATIVE_MPC
+./scripts/start_sitl.sh --environment marine --scenario combined \
+  --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC
 ```
 
 ## 安全默认值
@@ -61,7 +72,7 @@ Board 门 `12/12`、全性能硬门 `0/12`；static current-normal 已通过冻�
 ROS receipt-time provenance 未通过冻结 equivalence gate。当前已新增共享 `Px4RosTimeMapper` 与
 shadow-only replay provenance topic，并完成 replay-observable Marine 正式 4×3 freeze：
 12/12 Safety/Planar Board/timing/event-ordering/strict-equivalence PASS，`7464/7464` origins 配对，
-六项 estimator field 的 matrix worst P95 均为 0。随后 replay executable 仅增加 read-only covariance query 与 `REGIME` source query，在 frozen `_07` 上完成 `7384` 个 0.5 s future origin 的 confidence validation/regime extension。Translation 最终为 `DIAGNOSTIC_ONLY`：`7347/7384` 样本已是 `QUADRATIC_FIT`，fit 内 Spearman 仍为 `-0.045`，observation-age Spearman 仅 `-0.0047`，per-axis secondary 也没有 scenario-stable confidence。Rotation 最终为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`：angular-acceleration / future angular-velocity Q5 P90/P95 tail 均在三个 dynamic scenario 稳定增强，但 normal/yaw 不支持 full-rotation confidence。两个 trusted horizon 仍 `NOT_FROZEN`，shared confidence law=`NOT_SUPPORTED`。confidence 阶段已闭合，下一授权任务为 Predictive Landing Window；NMPC 与动态姿态下降仍未授权。
+六项 estimator field 的 matrix worst P95 均为 0。随后 replay executable 仅增加 read-only covariance query 与 `REGIME` source query，在 frozen `_07` 上完成 `7384` 个 0.5 s future origin 的 confidence validation/regime extension。Translation 最终为 `DIAGNOSTIC_ONLY`：`7347/7384` 样本已是 `QUADRATIC_FIT`，fit 内 Spearman 仍为 `-0.045`，observation-age Spearman 仅 `-0.0047`，per-axis secondary 也没有 scenario-stable confidence。Rotation 最终为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`：angular-acceleration / future angular-velocity Q5 P90/P95 tail 均在三个 dynamic scenario 稳定增强，但 normal/yaw 不支持 full-rotation confidence。shared confidence law=`NOT_SUPPORTED`。随后已基于 frozen 4×3 prediction-horizon evidence 冻结 production 使用量：future normal/tilt trusted horizon=`0.70 s`，future vertical/angular velocity 继续只保留诊断，不进入第一版窗口。Predictive Landing Window 已实现为 Reactive Window 之后的 shadow-only future veto，并加入由 frozen normal-error 最大 episode P95 上包络导出的 `0.5°→2.0°` 线性 tilt guard margin。2026-08-31 新 Marine 4×3 production-shadow Safety=`12/12`；static 3/3 retention=`100%`，rollpitch 3/3 `false-safe=0`、unsafe-window rejection=`100%`。随后 prediction-informed reference 已完成 shadow 4×3 与 production safe-altitude 接入，并与 Relative MPC 组合。当前 formal strongest tracker 为 `PREDICTION_INFORMED_REFERENCE_MPC`：dynamic combined/rigid six-seed Planar/GT-false-open gate 全部通过，solver fallback/non-solved/deadline miss 均为 0，solve P95=`0.216–0.259 ms`；combined/rigid mean horizontal RMSE 约 `0.179/0.170 m`，relative-speed RMSE 约 `0.290/0.292 m/s`。但 Ground-Truth counterfactual 的最大 true-readiness dwell 仍只有 `0.40–0.60 s < 1.00 s`，所以 dynamic descent 继续禁止，当前授权任务为 dynamic landing readiness closure；NMPC 仍未授权。
 
 ## 主要状态
 

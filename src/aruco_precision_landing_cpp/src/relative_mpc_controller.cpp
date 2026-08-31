@@ -20,6 +20,8 @@ namespace aruco_precision_landing_cpp
 namespace
 {
 
+constexpr double kPi = 3.14159265358979323846;
+
 bool is_positive_finite(double value)
 {
   return std::isfinite(value) && value > 0.0;
@@ -175,10 +177,21 @@ public:
       throw std::invalid_argument(
               "relative_mpc control weights must be positive and increment weights non-negative");
     }
+    if (parameters_.relative_speed_envelope_polygon_sides != 8 &&
+      parameters_.relative_speed_envelope_polygon_sides != 16)
+    {
+      throw std::invalid_argument("relative_mpc relative-speed envelope polygon sides must be 8 or 16");
+    }
     if (!is_positive_finite(parameters_.speed_slack_weight) ||
+      !is_positive_finite(parameters_.relative_speed_envelope_maximum_mps) ||
+      !is_positive_finite(parameters_.relative_speed_envelope_slack_weight) ||
+      !is_non_negative_finite(parameters_.relative_speed_envelope_maximum_slack_mps) ||
       !is_positive_finite(parameters_.maximum_uav_speed_mps) ||
       !is_positive_finite(parameters_.maximum_acceleration_mps2) ||
       !is_positive_finite(parameters_.maximum_acceleration_increment_mps2) ||
+      !std::isfinite(parameters_.deck_acceleration_disturbance_scale) ||
+      parameters_.deck_acceleration_disturbance_scale < 0.25 ||
+      parameters_.deck_acceleration_disturbance_scale > 1.0 ||
       !is_non_negative_finite(parameters_.maximum_speed_slack_mps) ||
       parameters_.maximum_iterations <= 0 ||
       !is_positive_finite(parameters_.absolute_tolerance) ||
@@ -197,6 +210,10 @@ public:
     input_offset_ = 4U * (horizon + 1U);
     slack_offset_ = input_offset_ + 2U * horizon;
     variable_count_ = slack_offset_ + 2U * (horizon + 1U);
+    relative_speed_envelope_slack_offset_ = variable_count_;
+    if (parameters_.relative_speed_envelope_enabled) {
+      variable_count_ += horizon + 1U;
+    }
 
     initial_row_ = 0U;
     dynamics_row_ = initial_row_ + 4U;
@@ -205,6 +222,14 @@ public:
     speed_row_ = increment_row_ + 2U * horizon;
     slack_row_ = speed_row_ + 4U * (horizon + 1U);
     constraint_count_ = slack_row_ + 2U * (horizon + 1U);
+    relative_speed_envelope_row_ = constraint_count_;
+    relative_speed_envelope_slack_row_ = relative_speed_envelope_row_;
+    if (parameters_.relative_speed_envelope_enabled) {
+      relative_speed_envelope_slack_row_ +=
+        static_cast<std::size_t>(parameters_.relative_speed_envelope_polygon_sides) *
+        (horizon + 1U);
+      constraint_count_ = relative_speed_envelope_slack_row_ + horizon + 1U;
+    }
   }
 
   std::size_t state_index(std::size_t step, std::size_t component) const
@@ -220,6 +245,11 @@ public:
   std::size_t slack_index(std::size_t step, std::size_t component) const
   {
     return slack_offset_ + 2U * step + component;
+  }
+
+  std::size_t relative_speed_envelope_slack_index(std::size_t step) const
+  {
+    return relative_speed_envelope_slack_offset_ + step;
   }
 
   void build_hessian()
@@ -242,6 +272,12 @@ public:
           static_cast<Eigen::Index>(slack_index(step, component)),
           static_cast<Eigen::Index>(slack_index(step, component)),
           2.0 * parameters_.speed_slack_weight);
+      }
+      if (parameters_.relative_speed_envelope_enabled) {
+        triplets.emplace_back(
+          static_cast<Eigen::Index>(relative_speed_envelope_slack_index(step)),
+          static_cast<Eigen::Index>(relative_speed_envelope_slack_index(step)),
+          2.0 * parameters_.relative_speed_envelope_slack_weight);
       }
     }
 
@@ -377,6 +413,32 @@ public:
           static_cast<Eigen::Index>(slack_index(step, component)),
           1.0);
       }
+      if (parameters_.relative_speed_envelope_enabled) {
+        const std::size_t polygon_sides =
+          static_cast<std::size_t>(parameters_.relative_speed_envelope_polygon_sides);
+        for (std::size_t side = 0; side < polygon_sides; ++side) {
+          const double angle = 2.0 * kPi * static_cast<double>(side) /
+            static_cast<double>(polygon_sides);
+          const std::size_t row = relative_speed_envelope_row_ +
+            polygon_sides * step + side;
+          triplets.emplace_back(
+            static_cast<Eigen::Index>(row),
+            static_cast<Eigen::Index>(state_index(step, 2U)),
+            std::cos(angle));
+          triplets.emplace_back(
+            static_cast<Eigen::Index>(row),
+            static_cast<Eigen::Index>(state_index(step, 3U)),
+            std::sin(angle));
+          triplets.emplace_back(
+            static_cast<Eigen::Index>(row),
+            static_cast<Eigen::Index>(relative_speed_envelope_slack_index(step)),
+            -1.0);
+        }
+        triplets.emplace_back(
+          static_cast<Eigen::Index>(relative_speed_envelope_slack_row_ + step),
+          static_cast<Eigen::Index>(relative_speed_envelope_slack_index(step)),
+          1.0);
+      }
     }
 
     constraint_matrix_.resize(
@@ -436,12 +498,25 @@ public:
 
   bool input_is_valid(const RelativeMpcInput & input) const
   {
+    const bool trajectory_valid = !input.relative_position_reference_trajectory_xy.has_value() ||
+      (input.relative_position_reference_trajectory_xy->size() ==
+      static_cast<std::size_t>(parameters_.horizon_steps + 1) &&
+      std::all_of(
+        input.relative_position_reference_trajectory_xy->begin(),
+        input.relative_position_reference_trajectory_xy->end(),
+        [](const Eigen::Vector2d & value) {return value.allFinite();}));
+    const bool reference_is_unambiguous =
+      !(input.relative_position_reference_xy.has_value() &&
+      input.relative_position_reference_trajectory_xy.has_value());
     return input.relative_state.allFinite() &&
            input.deck_velocity_xy.allFinite() &&
            input.previous_control_xy.allFinite() &&
            is_positive_finite(input.dt_s) &&
            (!input.deck_acceleration_xy.has_value() ||
-           input.deck_acceleration_xy->allFinite());
+           input.deck_acceleration_xy->allFinite()) &&
+           (!input.relative_position_reference_xy.has_value() ||
+           input.relative_position_reference_xy->allFinite()) &&
+           trajectory_valid && reference_is_unambiguous;
   }
 
   void update_problem_vectors(const RelativeMpcInput & input)
@@ -461,6 +536,22 @@ public:
         input.previous_control_xy[static_cast<Eigen::Index>(component)]);
     }
 
+    const Eigen::Vector2d constant_relative_position_reference =
+      input.relative_position_reference_xy.value_or(Eigen::Vector2d::Zero());
+    for (std::size_t step = 0; step <= horizon; ++step) {
+      const Eigen::Vector4d & weights =
+        step == horizon ? parameters_.terminal_state_weights : parameters_.state_weights;
+      const Eigen::Vector2d relative_position_reference =
+        input.relative_position_reference_trajectory_xy.has_value() ?
+        input.relative_position_reference_trajectory_xy->at(step) :
+        constant_relative_position_reference;
+      for (std::size_t component = 0; component < 2U; ++component) {
+        gradient_[state_index(step, component)] = static_cast<OSQPFloat>(
+          -2.0 * weights[static_cast<Eigen::Index>(component)] *
+          relative_position_reference[static_cast<Eigen::Index>(component)]);
+      }
+    }
+
     for (std::size_t component = 0; component < 4U; ++component) {
       const OSQPFloat value =
         static_cast<OSQPFloat>(input.relative_state[static_cast<Eigen::Index>(component)]);
@@ -469,6 +560,7 @@ public:
     }
 
     const Eigen::Vector2d deck_acceleration =
+      parameters_.deck_acceleration_disturbance_scale *
       input.deck_acceleration_xy.value_or(Eigen::Vector2d::Zero());
     const Eigen::Vector4d disturbance = model_.e * deck_acceleration;
     for (std::size_t step = 0; step < horizon; ++step) {
@@ -500,6 +592,11 @@ public:
       }
     }
 
+    const std::size_t polygon_sides =
+      static_cast<std::size_t>(parameters_.relative_speed_envelope_polygon_sides);
+    const double relative_speed_polygon_radius =
+      parameters_.relative_speed_envelope_maximum_mps *
+      std::cos(kPi / static_cast<double>(polygon_sides));
     for (std::size_t step = 0; step <= horizon; ++step) {
       const double prediction_time = parameters_.sample_period_s * static_cast<double>(step);
       const Eigen::Vector2d predicted_deck_velocity =
@@ -517,6 +614,16 @@ public:
         upper_bounds_[slack_row_ + 2U * step + component] =
           static_cast<OSQPFloat>(parameters_.maximum_speed_slack_mps);
       }
+      if (parameters_.relative_speed_envelope_enabled) {
+        for (std::size_t side = 0; side < polygon_sides; ++side) {
+          const std::size_t row = relative_speed_envelope_row_ +
+            polygon_sides * step + side;
+          upper_bounds_[row] = static_cast<OSQPFloat>(relative_speed_polygon_radius);
+        }
+        lower_bounds_[relative_speed_envelope_slack_row_ + step] = 0.0;
+        upper_bounds_[relative_speed_envelope_slack_row_ + step] =
+          static_cast<OSQPFloat>(parameters_.relative_speed_envelope_maximum_slack_mps);
+      }
     }
   }
 
@@ -531,9 +638,19 @@ public:
     result.fallback_reason = reason;
     result.current_relative_state = input.relative_state.allFinite() ?
       input.relative_state : Eigen::Vector4d::Zero();
+    if (input.relative_position_reference_xy.has_value() &&
+      input.relative_position_reference_xy->allFinite())
+    {
+      result.relative_position_reference_xy = *input.relative_position_reference_xy;
+    }
+    if (input.relative_position_reference_trajectory_xy.has_value()) {
+      result.relative_position_reference_trajectory_xy =
+        *input.relative_position_reference_trajectory_xy;
+    }
     if (input.deck_acceleration_xy.has_value() && input.deck_acceleration_xy->allFinite()) {
       result.deck_acceleration_valid = true;
-      result.deck_acceleration_used_xy = *input.deck_acceleration_xy;
+      result.deck_acceleration_used_xy =
+        parameters_.deck_acceleration_disturbance_scale * *input.deck_acceleration_xy;
     }
     return result;
   }
@@ -551,8 +668,14 @@ public:
     update_problem_vectors(input);
     RelativeMpcResult result;
     result.current_relative_state = input.relative_state;
+    result.relative_position_reference_xy =
+      input.relative_position_reference_xy.value_or(Eigen::Vector2d::Zero());
+    if (input.relative_position_reference_trajectory_xy.has_value()) {
+      result.relative_position_reference_trajectory_xy =
+        *input.relative_position_reference_trajectory_xy;
+    }
     result.deck_acceleration_valid = input.deck_acceleration_xy.has_value();
-    result.deck_acceleration_used_xy =
+    result.deck_acceleration_used_xy = parameters_.deck_acceleration_disturbance_scale *
       input.deck_acceleration_xy.value_or(Eigen::Vector2d::Zero());
 
     if (osqp_update_data_vec(
@@ -631,6 +754,13 @@ public:
     for (std::size_t step = 0; step < horizon; ++step) {
       result.predicted_controls.push_back(
         solution.segment<2>(static_cast<Eigen::Index>(input_index(step, 0U))));
+    }
+    if (parameters_.relative_speed_envelope_enabled) {
+      result.relative_speed_envelope_slacks.reserve(horizon + 1U);
+      for (std::size_t step = 0; step <= horizon; ++step) {
+        result.relative_speed_envelope_slacks.push_back(
+          solution[static_cast<Eigen::Index>(relative_speed_envelope_slack_index(step))]);
+      }
     }
 
     Eigen::Vector2d first_control = result.predicted_controls.front();
@@ -712,6 +842,7 @@ public:
   std::size_t state_offset_{0U};
   std::size_t input_offset_{0U};
   std::size_t slack_offset_{0U};
+  std::size_t relative_speed_envelope_slack_offset_{0U};
   std::size_t variable_count_{0U};
   std::size_t initial_row_{0U};
   std::size_t dynamics_row_{0U};
@@ -719,6 +850,8 @@ public:
   std::size_t increment_row_{0U};
   std::size_t speed_row_{0U};
   std::size_t slack_row_{0U};
+  std::size_t relative_speed_envelope_row_{0U};
+  std::size_t relative_speed_envelope_slack_row_{0U};
   std::size_t constraint_count_{0U};
 };
 

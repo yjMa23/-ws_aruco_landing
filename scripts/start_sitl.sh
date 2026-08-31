@@ -25,10 +25,22 @@ Options:
   --rendezvous-altitude METERS           PX4 local altitude target (default: 5.0; 7.0 gives about 5 m above this deck)
   --auto-confirm-controller              Skip the interactive SITL controller confirmation
   --camera-model px4-default|close-range Select camera near clip profile (default: close-range)
+  --gnss-profile ideal|noisy             Select deck GNSS sensor profile (default: ideal; historical-compatible)
   --tracking-mode MODE                   Override tracking.mode
   --prediction-horizon SEC               Override additional prediction horizon
+  --prediction-reference-lookahead SEC   Override prediction-informed horizontal reference lookahead (max: 0.55)
   --velocity-ff-gain GAIN                Override deck velocity feedforward gain
   --relative-velocity-gain GAIN          Override fixed relative velocity damping gain
+  --gnss-visual-position-gain GAIN       Override outer position-error gain for GNSS_VISUAL_RELATIVE_VELOCITY
+  --enable-gnss-capture-damping          Enable frozen GNSS-assisted capture damping for PREDICTION_INFORMED_REFERENCE_MPC
+  --relative-mpc-position-weight-scale S Scale only Relative MPC position state weights
+  --relative-mpc-velocity-weight-scale S Scale only Relative MPC relative-velocity state weights
+  --relative-mpc-accel-ff-scale S       Scale Relative MPC acceleration feedforward sent to PX4
+  --relative-mpc-deck-accel-disturbance-scale S
+                                         Scale estimated deck acceleration used by Relative MPC (default: 1.0)
+  --px4-mpc-xy-vel-p-acc GAIN           Temporary SITL override of PX4 MPC_XY_VEL_P_ACC (official range: 1.2..5.0)
+  --disable-relative-mpc-deck-accel-disturbance
+                                         Do not use estimated deck acceleration inside Relative MPC
   --adaptive-relative-gain               Enable acceleration-aware gain scheduling (default)
   --fixed-relative-gain                  Disable scheduling and use the fixed gain
   --adaptive-gain-min GAIN               Scheduled minimum gain (default: 0.25)
@@ -85,10 +97,25 @@ random_seed="1"
 rendezvous_altitude_m="5.0"
 auto_confirm_controller="false"
 camera_model_profile="close-range"
+gnss_profile="ideal"
 tracking_mode="PREDICTED_POSITION_VELOCITY_FF"
+control_rate_hz="20.0"
+relative_mpc_sample_period_s="0.05"
+relative_mpc_horizon_steps="20"
+prediction_informed_reference_shadow_only="true"
 prediction_horizon_s="0.10"
+prediction_informed_reference_lookahead_s="0.45"
 velocity_feedforward_gain="1.0"
 relative_velocity_gain="0.25"
+gnss_visual_position_gain="0.95"
+gnss_capture_damping_enabled="false"
+relative_mpc_maximum_acceleration_increment_mps2="0.25"
+relative_mpc_position_state_weight_scale="1.0"
+relative_mpc_velocity_state_weight_scale="1.0"
+relative_mpc_acceleration_feedforward_scale="1.0"
+relative_mpc_deck_acceleration_disturbance_scale="1.0"
+px4_mpc_xy_vel_p_acc=""
+relative_mpc_use_deck_acceleration_disturbance="true"
 adaptive_relative_velocity_gain_enabled="true"
 adaptive_gain_min="0.25"
 adaptive_gain_max="1.2"
@@ -172,15 +199,44 @@ while (($#)); do
       camera_model_profile="$2"
       shift 2
       ;;
+    --gnss-profile)
+      (($# >= 2)) || die "--gnss-profile requires a value"
+      gnss_profile="$2"
+      shift 2
+      ;;
     --tracking-mode)
       (($# >= 2)) || die "--tracking-mode requires a value"
       tracking_mode="$2"
       tuning_override="true"
       shift 2
       ;;
+    --control-rate-hz)
+      (($# >= 2)) || die "--control-rate-hz requires a value"
+      control_rate_hz="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --relative-mpc-sample-period)
+      (($# >= 2)) || die "--relative-mpc-sample-period requires a value"
+      relative_mpc_sample_period_s="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --relative-mpc-horizon-steps)
+      (($# >= 2)) || die "--relative-mpc-horizon-steps requires a value"
+      relative_mpc_horizon_steps="$2"
+      tuning_override="true"
+      shift 2
+      ;;
     --prediction-horizon)
       (($# >= 2)) || die "--prediction-horizon requires a value"
       prediction_horizon_s="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --prediction-reference-lookahead)
+      (($# >= 2)) || die "--prediction-reference-lookahead requires a value"
+      prediction_informed_reference_lookahead_s="$2"
       tuning_override="true"
       shift 2
       ;;
@@ -193,6 +249,58 @@ while (($#)); do
     --relative-velocity-gain)
       (($# >= 2)) || die "--relative-velocity-gain requires a value"
       relative_velocity_gain="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --gnss-visual-position-gain)
+      (($# >= 2)) || die "--gnss-visual-position-gain requires a value"
+      gnss_visual_position_gain="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --enable-gnss-capture-damping)
+      gnss_capture_damping_enabled="true"
+      tuning_override="true"
+      shift
+      ;;
+    --relative-mpc-accel-increment)
+      (($# >= 2)) || die "--relative-mpc-accel-increment requires a value"
+      relative_mpc_maximum_acceleration_increment_mps2="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --relative-mpc-position-weight-scale)
+      (($# >= 2)) || die "--relative-mpc-position-weight-scale requires a value"
+      relative_mpc_position_state_weight_scale="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --relative-mpc-velocity-weight-scale)
+      (($# >= 2)) || die "--relative-mpc-velocity-weight-scale requires a value"
+      relative_mpc_velocity_state_weight_scale="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --relative-mpc-deck-accel-disturbance-scale)
+      (($# >= 2)) || die "--relative-mpc-deck-accel-disturbance-scale requires a value"
+      relative_mpc_deck_acceleration_disturbance_scale="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --disable-relative-mpc-deck-accel-disturbance)
+      relative_mpc_use_deck_acceleration_disturbance="false"
+      tuning_override="true"
+      shift
+      ;;
+    --relative-mpc-accel-ff-scale)
+      (($# >= 2)) || die "--relative-mpc-accel-ff-scale requires a value"
+      relative_mpc_acceleration_feedforward_scale="$2"
+      tuning_override="true"
+      shift 2
+      ;;
+    --px4-mpc-xy-vel-p-acc)
+      (($# >= 2)) || die "--px4-mpc-xy-vel-p-acc requires a value"
+      px4_mpc_xy_vel_p_acc="$2"
       tuning_override="true"
       shift 2
       ;;
@@ -487,21 +595,72 @@ case "$camera_model_profile" in
   *) die "invalid camera model '$camera_model_profile' (expected px4-default or close-range)" ;;
 esac
 
+case "$gnss_profile" in
+  ideal | noisy) ;;
+  *) die "invalid GNSS profile '$gnss_profile' (expected ideal or noisy)" ;;
+esac
+
 case "$tracking_mode" in
   RAW_VISUAL_POSITION) tracking_mode_slug="raw" ;;
   ESTIMATED_POSITION) tracking_mode_slug="estimated" ;;
   ESTIMATED_POSITION_VELOCITY_FF) tracking_mode_slug="estff" ;;
   PREDICTED_POSITION_VELOCITY_FF) tracking_mode_slug="predff" ;;
+  PREDICTION_INFORMED_REFERENCE_FF)
+    tracking_mode_slug="pirff"
+    prediction_informed_reference_shadow_only="false"
+    ;;
   RELATIVE_MPC) tracking_mode_slug="mpc" ;;
+  RELATIVE_MPC_ACCELERATION_ONLY_XY) tracking_mode_slug="mpcaccxy" ;;
+  PREDICTION_INFORMED_REFERENCE_MPC)
+    tracking_mode_slug="pirmpc"
+    prediction_informed_reference_shadow_only="false"
+    ;;
+  GNSS_VISUAL_RELATIVE_VELOCITY) tracking_mode_slug="gnssvisvel" ;;
   *) die "invalid tracking mode '$tracking_mode'" ;;
 esac
 
-if [[ "$tracking_mode" == "RELATIVE_MPC" ]]; then
-  relative_mpc_prefix="${RELATIVE_MPC_PREFIX:-$HOME/.local/relative-mpc/osqp-1.0.0-osqpeigen-0.11.2}"
+if { [[ "$tracking_mode" == "PREDICTION_INFORMED_REFERENCE_FF" ]] ||
+  [[ "$tracking_mode" == "PREDICTION_INFORMED_REFERENCE_MPC" ]] ||
+  [[ "$tracking_mode" == "GNSS_VISUAL_RELATIVE_VELOCITY" ]] ||
+  [[ "$tracking_mode" == "RELATIVE_MPC_ACCELERATION_ONLY_XY" ]]; } &&
+  { [[ "$relative_descent_enabled" == "true" ]] || [[ "$final_descent_enabled" == "true" ]]; }
+then
+  die "$tracking_mode is safe-altitude-only and cannot be combined with descent in this stage"
+fi
+
+if [[ "$gnss_capture_damping_enabled" == "true" ]] &&
+  [[ "$tracking_mode" != "PREDICTION_INFORMED_REFERENCE_MPC" ]]
+then
+  die "GNSS capture damping requires PREDICTION_INFORMED_REFERENCE_MPC"
+fi
+
+if [[ "$tracking_mode" == "RELATIVE_MPC" ]] ||
+  [[ "$tracking_mode" == "RELATIVE_MPC_ACCELERATION_ONLY_XY" ]] ||
+  [[ "$tracking_mode" == "PREDICTION_INFORMED_REFERENCE_MPC" ]]
+then
+  if [[ -n "${RELATIVE_MPC_PREFIX:-}" ]]; then
+    relative_mpc_prefix="$RELATIVE_MPC_PREFIX"
+  else
+    relative_mpc_prefix=""
+    for candidate in \
+      "$HOME/.local/relative-mpc/osqp-1.0.0-osqpeigen-0.11.2" \
+      "$HOME/.local/p8b-mpc/osqp-1.0.0-osqpeigen-0.11.2"
+    do
+      if [[ -f "$candidate/lib/cmake/osqp/osqp-config.cmake" ]] &&
+        [[ -f "$candidate/lib/cmake/OsqpEigen/OsqpEigenConfig.cmake" ]]
+      then
+        relative_mpc_prefix="$candidate"
+        break
+      fi
+    done
+  fi
+  [[ -n "$relative_mpc_prefix" ]] ||
+    die "RELATIVE_MPC requires OSQP 1.0.0 + OsqpEigen 0.11.2; set RELATIVE_MPC_PREFIX to the installed prefix"
   [[ -f "$relative_mpc_prefix/lib/cmake/osqp/osqp-config.cmake" ]] ||
     die "OSQP CMake package not found under $relative_mpc_prefix"
   [[ -f "$relative_mpc_prefix/lib/cmake/OsqpEigen/OsqpEigenConfig.cmake" ]] ||
     die "OsqpEigen CMake package not found under $relative_mpc_prefix"
+  export RELATIVE_MPC_PREFIX="$relative_mpc_prefix"
   export LD_LIBRARY_PATH="$relative_mpc_prefix/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
 
@@ -514,10 +673,19 @@ awk -v value="$random_seed" 'BEGIN {exit !(value >= 0 && value <= 4294967295)}' 
   die "random_seed must fit in uint32"
 
 for value_name in \
+  control_rate_hz \
+  relative_mpc_sample_period_s \
   prediction_horizon_s \
+  prediction_informed_reference_lookahead_s \
   rendezvous_altitude_m \
   velocity_feedforward_gain \
   relative_velocity_gain \
+  gnss_visual_position_gain \
+  relative_mpc_maximum_acceleration_increment_mps2 \
+  relative_mpc_position_state_weight_scale \
+  relative_mpc_velocity_state_weight_scale \
+  relative_mpc_acceleration_feedforward_scale \
+  relative_mpc_deck_acceleration_disturbance_scale \
   adaptive_gain_min \
   adaptive_gain_max \
   adaptive_acceleration_low_threshold_mps2 \
@@ -541,16 +709,50 @@ for value_name in \
   is_nonnegative_number "$value" || die "$value_name must be a non-negative decimal number"
 done
 
+[[ "$relative_mpc_horizon_steps" =~ ^[0-9]+$ ]] ||
+  die "relative_mpc_horizon_steps must be a positive integer"
+awk -v value="$relative_mpc_horizon_steps" 'BEGIN {exit !(value >= 2 && value <= 200)}' ||
+  die "relative_mpc_horizon_steps must be within [2, 200]"
+awk -v rate="$control_rate_hz" -v sample="$relative_mpc_sample_period_s" \
+  'BEGIN {expected=1.0/rate; diff=sample-expected; if (diff<0) diff=-diff; exit !(rate>0.0 && sample>0.0 && diff<=1.0e-6)}' ||
+  die "relative_mpc_sample_period_s must equal 1/control_rate_hz"
+
 awk -v value="$rendezvous_altitude_m" \
   'BEGIN {exit !(value == 3.0 || value == 5.0 || value == 7.0)}' ||
   die "rendezvous_altitude_m must be exactly 3.0, 5.0, or 7.0"
 
 awk -v value="$prediction_horizon_s" 'BEGIN {exit !(value <= 0.50)}' ||
   die "prediction_horizon_s must not exceed 0.50"
+awk -v value="$prediction_informed_reference_lookahead_s" 'BEGIN {exit !(value > 0.0 && value <= 0.55)}' ||
+  die "prediction_informed_reference_lookahead_s must satisfy 0 < value <= 0.55"
 awk -v value="$velocity_feedforward_gain" 'BEGIN {exit !(value <= 5.0)}' ||
   die "velocity_feedforward_gain must not exceed 5.0"
 awk -v value="$relative_velocity_gain" 'BEGIN {exit !(value <= 5.0)}' ||
   die "relative_velocity_gain must not exceed 5.0"
+awk -v value="$gnss_visual_position_gain" 'BEGIN {exit !(value <= 5.0)}' ||
+  die "gnss_visual_position_gain must not exceed 5.0"
+awk -v value="$relative_mpc_maximum_acceleration_increment_mps2" \
+  'BEGIN {exit !(value > 0.0 && value <= 1.5)}' ||
+  die "relative_mpc_maximum_acceleration_increment_mps2 must satisfy 0 < value <= 1.5"
+awk -v value="$relative_mpc_position_state_weight_scale" \
+  'BEGIN {exit !(value >= 0.25 && value <= 8.0)}' ||
+  die "relative_mpc_position_state_weight_scale must satisfy 0.25 <= value <= 8.0"
+awk -v value="$relative_mpc_velocity_state_weight_scale" \
+  'BEGIN {exit !(value >= 0.25 && value <= 8.0)}' ||
+  die "relative_mpc_velocity_state_weight_scale must satisfy 0.25 <= value <= 8.0"
+awk -v value="$relative_mpc_acceleration_feedforward_scale" \
+  'BEGIN {exit !(value >= 0.0 && value <= 1.0)}' ||
+  die "relative_mpc_acceleration_feedforward_scale must satisfy 0 <= value <= 1.0"
+awk -v value="$relative_mpc_deck_acceleration_disturbance_scale" \
+  'BEGIN {exit !(value >= 0.25 && value <= 1.0)}' ||
+  die "relative_mpc_deck_acceleration_disturbance_scale must satisfy 0.25 <= value <= 1.0"
+if [[ -n "$px4_mpc_xy_vel_p_acc" ]]; then
+  is_nonnegative_number "$px4_mpc_xy_vel_p_acc" ||
+    die "px4_mpc_xy_vel_p_acc must be a non-negative decimal number"
+  awk -v value="$px4_mpc_xy_vel_p_acc" \
+    'BEGIN {exit !(value >= 1.2 && value <= 5.0)}' ||
+    die "px4_mpc_xy_vel_p_acc must satisfy official PX4 range 1.2 <= value <= 5.0"
+fi
 awk -v min="$adaptive_gain_min" -v max="$adaptive_gain_max" \
   'BEGIN {exit !(min <= max && max <= 5.0)}' ||
   die "adaptive gains must satisfy 0 <= min <= max <= 5.0"
@@ -613,7 +815,20 @@ if [[ "$dry_run" == "true" ]]; then
   echo "environment=$environment"
   echo "scenario=$scenario"
   echo "aruco_detector_config=$aruco_detector_config_name"
+  echo "gnss_profile=$gnss_profile"
   echo "rendezvous_altitude_m=$rendezvous_altitude_m"
+  echo "tracking_mode=$tracking_mode"
+  echo "control_rate_hz=$control_rate_hz"
+  echo "relative_mpc_sample_period_s=$relative_mpc_sample_period_s"
+  echo "relative_mpc_horizon_steps=$relative_mpc_horizon_steps"
+  echo "prediction_informed_reference_shadow_only=$prediction_informed_reference_shadow_only"
+  echo "prediction_informed_reference_lookahead_s=$prediction_informed_reference_lookahead_s"
+  echo "relative_mpc_maximum_acceleration_increment_mps2=$relative_mpc_maximum_acceleration_increment_mps2"
+  echo "relative_mpc_velocity_state_weight_scale=$relative_mpc_velocity_state_weight_scale"
+  echo "relative_mpc_acceleration_feedforward_scale=$relative_mpc_acceleration_feedforward_scale"
+  echo "relative_mpc_deck_acceleration_disturbance_scale=$relative_mpc_deck_acceleration_disturbance_scale"
+  echo "px4_mpc_xy_vel_p_acc=${px4_mpc_xy_vel_p_acc:-default}"
+  echo "relative_mpc_use_deck_acceleration_disturbance=$relative_mpc_use_deck_acceleration_disturbance"
   echo "relative_descent_enabled=$relative_descent_enabled"
   echo "descent_minimum_test_height_m=$descent_minimum_test_height_m"
   echo "final_descent_enabled=$final_descent_enabled"
@@ -668,7 +883,7 @@ aruco_detector_share="$(ros2 pkg prefix --share aruco_detector)" ||
   die "aruco_detector is not built; run colcon build first"
 scenario_path="$deck_share/config/$scenario_config"
 aruco_detector_config_path="$aruco_detector_share/config/$aruco_detector_config_name"
-gnss_config_path="$deck_share/config/gnss_ideal.yaml"
+gnss_config_path="$deck_share/config/gnss_${gnss_profile}.yaml"
 [[ -f "$scenario_path" ]] || die "scenario config not found: $scenario_path"
 [[ -f "$gnss_config_path" ]] || die "GNSS config not found: $gnss_config_path"
 [[ -f "$aruco_detector_config_path" ]] ||
@@ -923,6 +1138,13 @@ until python3 "$script_dir/check_ros_topic.py" /fmu/out/vehicle_status_v4; do
   sleep 1
 done
 echo
+if [[ -n "$px4_mpc_xy_vel_p_acc" ]]; then
+  px4_param_set_script="$script_dir/mavlink_param_set.py"
+  [[ -f "$px4_param_set_script" ]] || die "PX4 parameter helper not found: $px4_param_set_script"
+  echo "Applying temporary PX4 SITL override MPC_XY_VEL_P_ACC=$px4_mpc_xy_vel_p_acc ..."
+  python3 "$px4_param_set_script" MPC_XY_VEL_P_ACC "$px4_mpc_xy_vel_p_acc" ||
+    die "failed to verify PX4 MPC_XY_VEL_P_ACC override"
+fi
 echo "The controller will switch to Offboard and arm automatically."
 if [[ "$auto_confirm_controller" == "true" ]]; then
   echo "Controller safety confirmation: explicitly auto-confirmed for automated SITL."
@@ -1021,9 +1243,11 @@ if [[ "$record" == "true" ]]; then
     /landing/guidance_source
     /landing/target_pose
     /landing/deck_gnss_pose_ned
+    /deck/gps/velocity
     /landing/marker_pose_ned
     /landing/active_marker_id
     /landing/estimated_deck_odometry
+    /landing/target_state_estimator/replay_provenance/update
     /landing/vertical_state
     /landing/raw_relative_height
     /landing/relative_vertical_velocity
@@ -1089,6 +1313,20 @@ if [[ "$record" == "true" ]]; then
     /landing/window_open
     /landing/window_reject_reasons
     /landing/window_satisfied_duration
+    /landing/predictive_window/open
+    /landing/predictive_window/reject_reasons
+    /landing/predictive_window/earliest_unsafe_time_s
+    /landing/predictive_window/future_safe_duration_s
+    /landing/predictive_window/evaluated_horizon_s
+    /landing/predictive_window/prediction_age_s
+    /landing/predictive_window/future_max_tilt_deg
+    /landing/predictive_window/future_max_vertical_mps
+    /landing/predictive_window/future_max_angular_degps
+    /landing/predictive_window/reactive_disagreement
+    /landing/predictive_window/decision
+    /landing/prediction_informed_reference/candidate_pose
+    /landing/prediction_informed_reference/status
+    /landing/prediction_informed_reference/decision
     /landing/relative_height
     /landing/relative_height_reference
     /landing/descent_phase
@@ -1126,9 +1364,22 @@ start_process "landing controller" ros2 launch \
   use_sim_time:=true \
   "rendezvous_altitude_m:=$rendezvous_altitude_m" \
   "tracking_mode:=$tracking_mode" \
+  "control_rate_hz:=$control_rate_hz" \
+  "relative_mpc_sample_period_s:=$relative_mpc_sample_period_s" \
+  "relative_mpc_horizon_steps:=$relative_mpc_horizon_steps" \
+  "prediction_informed_reference_shadow_only:=$prediction_informed_reference_shadow_only" \
   "prediction_horizon_s:=$prediction_horizon_s" \
+  "prediction_informed_reference_lookahead_s:=$prediction_informed_reference_lookahead_s" \
   "velocity_feedforward_gain:=$velocity_feedforward_gain" \
   "relative_velocity_gain:=$relative_velocity_gain" \
+  "gnss_visual_position_gain:=$gnss_visual_position_gain" \
+  "gnss_capture_damping_enabled:=$gnss_capture_damping_enabled" \
+  "relative_mpc_maximum_acceleration_increment_mps2:=$relative_mpc_maximum_acceleration_increment_mps2" \
+  "relative_mpc_position_state_weight_scale:=$relative_mpc_position_state_weight_scale" \
+  "relative_mpc_velocity_state_weight_scale:=$relative_mpc_velocity_state_weight_scale" \
+  "relative_mpc_acceleration_feedforward_scale:=$relative_mpc_acceleration_feedforward_scale" \
+  "relative_mpc_deck_acceleration_disturbance_scale:=$relative_mpc_deck_acceleration_disturbance_scale" \
+  "relative_mpc_use_deck_acceleration_disturbance:=$relative_mpc_use_deck_acceleration_disturbance" \
   "adaptive_relative_velocity_gain_enabled:=$adaptive_relative_velocity_gain_enabled" \
   "adaptive_gain_min:=$adaptive_gain_min" \
   "adaptive_gain_max:=$adaptive_gain_max" \

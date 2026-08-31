@@ -25,7 +25,11 @@ enum class TrackingControlMode
   kEstimatedPosition,
   kEstimatedPositionVelocityFeedforward,
   kPredictedPositionVelocityFeedforward,
-  kRelativeMpc
+  kPredictionInformedReferenceVelocityFeedforward,
+  kRelativeMpc,
+  kRelativeMpcAccelerationOnlyXy,
+  kPredictionInformedReferenceMpc,
+  kGnssVisualRelativeVelocity
 };
 
 /**
@@ -59,6 +63,7 @@ struct MovingTargetTrackingParameters
   AdaptiveRelativeVelocityGainParameters adaptive_relative_velocity_gain_parameters{};
   double max_velocity_feedforward_mps{1.5};
   double max_velocity_feedforward_acceleration_mps2{1.0};
+  double gnss_visual_position_gain{0.95};
   double max_prediction_age_s{0.75};
 };
 
@@ -71,6 +76,8 @@ struct MovingTargetTrackingInput
   std::optional<Eigen::Vector2d> raw_visual_position_xy;
   std::optional<TargetStateEstimate> estimated_state;
   std::optional<Eigen::Vector2d> predicted_position_xy;
+  std::optional<Eigen::Vector2d> prediction_informed_position_xy;
+  std::optional<Eigen::Vector2d> external_deck_velocity_xy;
   Eigen::Vector2d uav_position_xy{Eigen::Vector2d::Zero()};
   std::optional<Eigen::Vector2d> uav_velocity_xy;
   bool visual_fresh{false};
@@ -89,7 +96,9 @@ struct MovingTargetTrackingCommand
   std::optional<Eigen::Vector2d> estimated_deck_acceleration_xy;
   TrackingControlMode mode{TrackingControlMode::kRawVisualPosition};
   bool used_prediction{false};
+  bool used_prediction_informed_reference{false};
   bool used_short_loss_prediction{false};
+  bool horizontal_position_setpoint_enabled{true};
 };
 
 /**
@@ -132,7 +141,8 @@ public:
 private:
   std::optional<Eigen::Vector2d> select_position_reference(
     const MovingTargetTrackingInput & input,
-    bool & used_prediction) const;
+    bool & used_prediction,
+    bool & used_prediction_informed_reference) const;
   std::optional<Eigen::Vector2d> compute_velocity_feedforward(
     const MovingTargetTrackingInput & input,
     double & effective_relative_velocity_gain,

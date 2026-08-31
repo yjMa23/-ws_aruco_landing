@@ -913,14 +913,22 @@ class DeckMotionShadowTests(unittest.TestCase):
         self.assertIn('state_msg.header.frame_id = "uav_centered_ned"', publish_source)
         self.assertIn('trajectory_msg.header.frame_id = "uav_origin_ned"', publish_source)
 
-    def test_shadow_is_published_after_setpoint_and_absent_from_control_functions(self) -> None:
+    def test_shadow_is_published_after_setpoint_and_only_explicit_b1_reads_prediction(self) -> None:
         source = (WORKSPACE_DIR / "src" / "aruco_precision_landing_cpp" / "src" / "px4_aruco_landing_node.cpp").read_text(encoding="utf-8")
         timer_start = source.index("void Px4ArucoLandingNode::control_timer_callback")
         timer_end = source.index("void Px4ArucoLandingNode::run_state_machine", timer_start)
         timer = source[timer_start:timer_end]
         self.assertLess(timer.index("publish_trajectory_setpoint();"), timer.index("publish_deck_motion_shadow(now);"))
         state_machine_end = source.index("void Px4ArucoLandingNode::transition_to", timer_end)
-        self.assertNotIn("deck_motion", source[timer_end:state_machine_end])
+        state_machine = source[timer_end:state_machine_end]
+        self.assertEqual(state_machine.count("deck_motion_estimator_->predict(now.seconds())"), 1)
+        b1_guard = state_machine.index(
+            "TrackingControlMode::kPredictionInformedReferenceVelocityFeedforward"
+        )
+        b1_prediction = state_machine.index("deck_motion_estimator_->predict(now.seconds())")
+        self.assertLess(b1_guard, b1_prediction)
+        self.assertNotIn("publish_deck_motion_shadow", state_machine)
+        self.assertNotIn("/simulation/deck/ground_truth", state_machine)
         window_start = source.index("void Px4ArucoLandingNode::update_landing_window")
         window_end = source.index("std::optional<RelativeDescentOutput>", window_start)
         self.assertNotIn("deck_motion", source[window_start:window_end])
@@ -950,6 +958,71 @@ class DeckMotionShadowTests(unittest.TestCase):
         ):
             rejected = subprocess.run([*base, *unsafe], text=True, capture_output=True, check=False)
             self.assertNotEqual(rejected.returncode, 0)
+
+        b1 = subprocess.run(
+            [*base, "--tracking-mode", "PREDICTION_INFORMED_REFERENCE_FF"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(b1.returncode, 0, b1.stderr)
+        self.assertIn("tracking_mode=PREDICTION_INFORMED_REFERENCE_FF", b1.stdout)
+        b1_descent = subprocess.run(
+            [*base, "--tracking-mode", "PREDICTION_INFORMED_REFERENCE_FF", "--enable-relative-descent"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertNotEqual(b1_descent.returncode, 0)
+
+        b1_mpc = subprocess.run(
+            [*base, "--tracking-mode", "PREDICTION_INFORMED_REFERENCE_MPC"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(b1_mpc.returncode, 0, b1_mpc.stderr)
+        self.assertIn("tracking_mode=PREDICTION_INFORMED_REFERENCE_MPC", b1_mpc.stdout)
+        self.assertIn("prediction_informed_reference_shadow_only=false", b1_mpc.stdout)
+        b1_mpc_descent = subprocess.run(
+            [*base, "--tracking-mode", "PREDICTION_INFORMED_REFERENCE_MPC", "--enable-relative-descent"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertNotEqual(b1_mpc_descent.returncode, 0)
+
+        accel_only_mpc = subprocess.run(
+            [*base, "--tracking-mode", "RELATIVE_MPC_ACCELERATION_ONLY_XY"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(accel_only_mpc.returncode, 0, accel_only_mpc.stderr)
+        self.assertIn("tracking_mode=RELATIVE_MPC_ACCELERATION_ONLY_XY", accel_only_mpc.stdout)
+        accel_only_mpc_descent = subprocess.run(
+            [*base, "--tracking-mode", "RELATIVE_MPC_ACCELERATION_ONLY_XY", "--enable-relative-descent"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertNotEqual(accel_only_mpc_descent.returncode, 0)
+
+        gnss_visual_velocity = subprocess.run(
+            [*base, "--tracking-mode", "GNSS_VISUAL_RELATIVE_VELOCITY"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(gnss_visual_velocity.returncode, 0, gnss_visual_velocity.stderr)
+        self.assertIn("tracking_mode=GNSS_VISUAL_RELATIVE_VELOCITY", gnss_visual_velocity.stdout)
+        gnss_visual_velocity_descent = subprocess.run(
+            [*base, "--tracking-mode", "GNSS_VISUAL_RELATIVE_VELOCITY", "--enable-relative-descent"],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertNotEqual(gnss_visual_velocity_descent.returncode, 0)
 
     def test_formal_runner_freezes_twelve_seeded_episodes(self) -> None:
         runner = WORKSPACE_DIR / "scripts" / "run_deck_motion_shadow_experiments.py"
@@ -1001,6 +1074,10 @@ class DeckMotionShadowTests(unittest.TestCase):
         self.assertEqual(marine.returncode, 0, marine.stderr)
         marine_output = json.loads(marine.stdout)
         self.assertEqual(marine_output["evaluation_mode"], "planar_board")
+        runner_source = runner.read_text(encoding="utf-8")
+        self.assertIn("evaluate_dynamic_landing_window_truth_gate", runner_source)
+        self.assertIn("dynamic_landing_window_truth_gate_passed", runner_source)
+        self.assertIn("all_dynamic_false_open_truth_gates_passed", runner_source)
         marine_episodes = marine_output["episodes"]
         self.assertEqual(len(marine_episodes), 12)
         self.assertTrue(

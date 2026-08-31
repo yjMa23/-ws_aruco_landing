@@ -11,6 +11,8 @@
 #include "aruco_precision_landing_cpp/final_descent_controller.hpp"
 #include "aruco_precision_landing_cpp/gnss_rendezvous_guidance.hpp"
 #include "aruco_precision_landing_cpp/landing_window.hpp"
+#include "aruco_precision_landing_cpp/predictive_landing_window.hpp"
+#include "aruco_precision_landing_cpp/prediction_informed_reference.hpp"
 #include "aruco_precision_landing_cpp/motion_predictor.hpp"
 #include "aruco_precision_landing_cpp/moving_target_tracking_controller.hpp"
 #include "aruco_precision_landing_cpp/px4_ros_time_mapper.hpp"
@@ -219,6 +221,14 @@ private:
   void publish_estimated_deck_acceleration(const rclcpp::Time & now);
   void publish_estimated_deck_attitude();
   void publish_deck_motion_shadow(const rclcpp::Time & now);
+  void update_predictive_landing_window_shadow(
+    const std::optional<DeckMotionPrediction> & prediction,
+    const rclcpp::Time & now);
+  void publish_predictive_landing_window_debug();
+  void update_prediction_informed_reference_shadow(
+    const std::optional<DeckMotionPrediction> & prediction,
+    const rclcpp::Time & now);
+  void publish_prediction_informed_reference_debug(const rclcpp::Time & now);
   void publish_deck_plane_geometry_shadow(const rclcpp::Time & now);
   void publish_deck_normal_calibration_debug();
   void publish_terminal_stabilization_debug(const rclcpp::Time & now);
@@ -324,6 +334,11 @@ private:
   double tracking_max_position_target_step_m_{0.20};
   double tracking_velocity_feedforward_gain_{1.0};
   double tracking_relative_velocity_gain_{0.25};
+  double tracking_gnss_visual_position_gain_{0.95};
+  bool tracking_gnss_capture_damping_enabled_{false};
+  double tracking_gnss_capture_damping_gain_{0.25};
+  double tracking_gnss_capture_max_relative_speed_mps_{0.20};
+  double tracking_gnss_capture_max_extra_velocity_mps_{0.05};
   bool tracking_adaptive_relative_velocity_gain_enabled_{true};
   double tracking_adaptive_relative_velocity_gain_min_{0.25};
   double tracking_adaptive_relative_velocity_gain_max_{1.2};
@@ -338,12 +353,17 @@ private:
   int relative_mpc_horizon_steps_{20};
   std::array<double, 4> relative_mpc_state_weights_{{8.0, 8.0, 2.0, 2.0}};
   std::array<double, 4> relative_mpc_terminal_state_weights_{{16.0, 16.0, 4.0, 4.0}};
+  double relative_mpc_position_state_weight_scale_{1.0};
+  double relative_mpc_velocity_state_weight_scale_{1.0};
   std::array<double, 2> relative_mpc_control_weights_{{0.20, 0.20}};
   std::array<double, 2> relative_mpc_control_increment_weights_{{1.0, 1.0}};
   double relative_mpc_speed_slack_weight_{1000.0};
   double relative_mpc_maximum_uav_speed_mps_{2.0};
   double relative_mpc_maximum_acceleration_mps2_{1.5};
   double relative_mpc_maximum_acceleration_increment_mps2_{0.25};
+  double relative_mpc_acceleration_feedforward_scale_{1.0};
+  double relative_mpc_deck_acceleration_disturbance_scale_{1.0};
+  bool relative_mpc_use_deck_acceleration_disturbance_{true};
   double relative_mpc_maximum_speed_slack_mps_{2.0};
   int relative_mpc_maximum_iterations_{1000};
   double relative_mpc_absolute_tolerance_{1.0e-4};
@@ -408,6 +428,19 @@ private:
   double landing_window_minimum_relative_height_m_{0.08};
   double landing_window_maximum_relative_height_m_{6.00};
   double landing_window_required_duration_s_{1.00};
+  bool predictive_landing_window_shadow_only_{true};
+  bool predictive_future_tilt_enabled_{false};
+  double predictive_future_tilt_trusted_horizon_s_{0.70};
+  double predictive_future_tilt_guard_margin_start_deg_{0.50};
+  double predictive_future_tilt_guard_margin_end_deg_{2.00};
+  bool predictive_future_vertical_velocity_enabled_{false};
+  double predictive_future_vertical_velocity_trusted_horizon_s_{0.25};
+  bool predictive_future_angular_velocity_enabled_{false};
+  double predictive_future_angular_velocity_trusted_horizon_s_{0.20};
+  bool prediction_informed_reference_shadow_only_{true};
+  double prediction_informed_reference_lookahead_s_{0.45};
+  double prediction_informed_reference_horizontal_trusted_horizon_s_{0.55};
+  double prediction_informed_reference_max_prediction_age_s_{0.20};
   bool relative_descent_enabled_{false};
   double descent_minimum_test_height_m_{0.50};
   double descent_fast_height_threshold_m_{2.00};
@@ -466,6 +499,8 @@ private:
   bool deck_normal_rate_valid_{false};
   bool marker_switch_normal_jump_valid_{false};
   bool landing_window_result_valid_{false};
+  bool predictive_landing_window_result_valid_{false};
+  bool prediction_informed_reference_result_valid_{false};
   bool relative_descent_debug_valid_{false};
   bool vertical_state_measurement_valid_{false};
   bool raw_relative_height_valid_{false};
@@ -520,6 +555,8 @@ private:
   double current_yaw_{0.0};
 
   bool target_valid_{false};
+  bool horizontal_position_setpoint_enabled_{true};
+  bool horizontal_velocity_setpoint_enabled_{true};
   double target_x_{0.0};
   double target_y_{0.0};
   double target_z_{0.0};
@@ -557,6 +594,13 @@ private:
   DeckPlaneGeometryResult deck_plane_geometry_result_{};
   std::string deck_plane_geometry_status_{"not updated"};
   LandingWindowResult landing_window_result_{};
+  PredictiveLandingWindowResult predictive_landing_window_result_{};
+  double predictive_landing_window_prediction_age_s_{0.0};
+  double predictive_landing_window_evaluation_time_s_{0.0};
+  std::uint64_t predictive_landing_window_decision_sequence_{0U};
+  PredictionInformedReferenceResult prediction_informed_reference_result_{};
+  double prediction_informed_reference_evaluation_time_s_{0.0};
+  std::uint64_t prediction_informed_reference_decision_sequence_{0U};
   double relative_height_m_{0.0};
   double relative_height_reference_m_{0.0};
   RelativeDescentPhase relative_descent_phase_{RelativeDescentPhase::kWaitingWindow};
@@ -576,6 +620,7 @@ private:
   std::unique_ptr<Px4RosTimeMapper> px4_ros_time_mapper_;
   std::uint64_t deck_motion_shadow_odometry_timing_sequence_{0U};
   std::uint64_t deck_motion_shadow_replay_event_sequence_{0U};
+  std::uint64_t target_state_estimator_replay_sequence_{0U};
   std::unique_ptr<TargetStateEstimator> target_state_estimator_;
   std::unique_ptr<DeckMotionEstimator> deck_motion_estimator_;
   std::unique_ptr<VerticalStateEstimator> vertical_state_estimator_;
@@ -587,6 +632,8 @@ private:
   std::unique_ptr<DeckAttitudeEstimator> deck_attitude_estimator_;
   std::unique_ptr<DeckAttitudeEstimator> deck_plane_shadow_attitude_estimator_;
   std::unique_ptr<LandingWindow> landing_window_;
+  std::unique_ptr<PredictiveLandingWindow> predictive_landing_window_;
+  std::unique_ptr<PredictionInformedReference> prediction_informed_reference_;
   std::unique_ptr<RelativeDescentController> relative_descent_controller_;
   std::unique_ptr<TouchdownDetector> touchdown_detector_;
   std::unique_ptr<FinalDescentController> final_descent_controller_;
@@ -648,6 +695,8 @@ private:
     deck_motion_shadow_update_input_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
     deck_motion_shadow_trajectory_origin_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
+    target_state_estimator_replay_update_pub_;
   rclcpp::Publisher<geometry_msgs::msg::Vector3Stamped>::SharedPtr
     deck_plane_upward_normal_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr deck_plane_body_clearance_pub_;
@@ -697,6 +746,23 @@ private:
   rclcpp::Publisher<std_msgs::msg::UInt32>::SharedPtr landing_window_reject_reasons_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr
     landing_window_satisfied_duration_pub_;
+  rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr predictive_window_open_pub_;
+  rclcpp::Publisher<std_msgs::msg::UInt32>::SharedPtr predictive_window_reject_reasons_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr predictive_window_earliest_unsafe_time_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr predictive_window_safe_duration_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr predictive_window_evaluated_horizon_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr predictive_window_prediction_age_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr predictive_window_max_tilt_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr predictive_window_max_vertical_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr predictive_window_max_angular_pub_;
+  rclcpp::Publisher<std_msgs::msg::Bool>::SharedPtr predictive_window_disagreement_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr predictive_window_decision_pub_;
+  rclcpp::Publisher<geometry_msgs::msg::PoseStamped>::SharedPtr
+    prediction_informed_reference_candidate_pose_pub_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr
+    prediction_informed_reference_status_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
+    prediction_informed_reference_decision_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr relative_height_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr relative_height_reference_pub_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr descent_phase_pub_;

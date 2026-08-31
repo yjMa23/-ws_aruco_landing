@@ -135,6 +135,73 @@ TEST(RelativeMpcControllerTest, QpDimensionsAndMatricesAreConsistent)
   EXPECT_GT(controller.constraint_matrix().nonZeros(), 0);
 }
 
+TEST(RelativeMpcControllerTest, RelativeSpeedEnvelopeAddsOnlyExplicitlyEnabledDimensions)
+{
+  const auto baseline_parameters = test_parameters();
+  RelativeMpcController baseline(baseline_parameters);
+  const std::size_t horizon = static_cast<std::size_t>(baseline_parameters.horizon_steps);
+  EXPECT_EQ(baseline.variable_count(), 8U * horizon + 6U);
+  EXPECT_EQ(baseline.constraint_count(), 14U * horizon + 10U);
+
+  auto envelope_parameters = baseline_parameters;
+  envelope_parameters.relative_speed_envelope_enabled = true;
+  RelativeMpcController envelope(envelope_parameters);
+  EXPECT_EQ(envelope.variable_count(), baseline.variable_count() + horizon + 1U);
+  EXPECT_EQ(
+    envelope.constraint_count(),
+    baseline.constraint_count() + 17U * (horizon + 1U));
+}
+
+TEST(RelativeMpcControllerTest, RelativeSpeedEnvelopeSolutionSatisfiesPolygonWithSlack)
+{
+  auto parameters = test_parameters();
+  parameters.relative_speed_envelope_enabled = true;
+  parameters.relative_speed_envelope_maximum_mps = 0.15;
+  parameters.relative_speed_envelope_slack_weight = 1000.0;
+  parameters.relative_speed_envelope_maximum_slack_mps = 2.0;
+  parameters.maximum_acceleration_increment_mps2 = 1.5;
+  parameters.maximum_iterations = 1000;
+  parameters.absolute_tolerance = 1.0e-4;
+  parameters.relative_tolerance = 1.0e-4;
+  parameters.time_limit_s = 0.02;
+  RelativeMpcController controller(parameters);
+  auto input = zero_input();
+  input.relative_state.tail<2>() = Eigen::Vector2d{0.25, -0.05};
+  const auto result = initialize_and_solve(controller, input);
+
+  ASSERT_TRUE(result.success) << result.solver_status;
+  ASSERT_EQ(result.relative_speed_envelope_slacks.size(), result.predicted_states.size());
+  constexpr double pi = 3.14159265358979323846;
+  constexpr std::size_t sides = 16U;
+  const double radius = parameters.relative_speed_envelope_maximum_mps *
+    std::cos(pi / static_cast<double>(sides));
+  for (std::size_t step = 0; step < result.predicted_states.size(); ++step) {
+    const Eigen::Vector2d velocity = result.predicted_states[step].tail<2>();
+    const double slack = result.relative_speed_envelope_slacks[step];
+    EXPECT_GE(slack, -3.0e-3);
+    EXPECT_LE(slack, parameters.relative_speed_envelope_maximum_slack_mps + 3.0e-3);
+    for (std::size_t side = 0; side < sides; ++side) {
+      const double angle = 2.0 * pi * static_cast<double>(side) /
+        static_cast<double>(sides);
+      const Eigen::Vector2d normal{std::cos(angle), std::sin(angle)};
+      EXPECT_LE(normal.dot(velocity), radius + slack + 3.0e-3);
+    }
+  }
+  EXPECT_GT(result.relative_speed_envelope_slacks.front(), 0.08);
+}
+
+TEST(RelativeMpcControllerTest, RelativeSpeedEnvelopeDisabledKeepsHistoricalSolveAndNoSlack)
+{
+  auto parameters = test_parameters();
+  parameters.relative_speed_envelope_enabled = false;
+  RelativeMpcController controller(parameters);
+  auto input = zero_input();
+  input.relative_state = Eigen::Vector4d{0.3, -0.2, 0.4, -0.1};
+  const auto result = initialize_and_solve(controller, input);
+  ASSERT_TRUE(result.success) << result.solver_status;
+  EXPECT_TRUE(result.relative_speed_envelope_slacks.empty());
+}
+
 TEST(RelativeMpcControllerTest, ZeroErrorProducesFiniteNearZeroControl)
 {
   RelativeMpcController controller(test_parameters());
@@ -172,6 +239,98 @@ TEST(RelativeMpcControllerTest, PositiveAndNegativePositionErrorsCommandCorrectD
   EXPECT_NEAR(negative.first_control_xy.y(), 0.0, 1.0e-5);
 }
 
+TEST(RelativeMpcControllerTest, NonzeroRelativePositionReferenceChangesObjectiveWithoutChangingDefault)
+{
+  RelativeMpcController default_controller(test_parameters());
+  auto default_input = zero_input();
+  const auto baseline = initialize_and_solve(default_controller, default_input);
+  ASSERT_TRUE(baseline.success) << baseline.solver_status;
+  EXPECT_TRUE(baseline.relative_position_reference_xy.isApprox(Eigen::Vector2d::Zero()));
+
+  RelativeMpcController aligned_controller(test_parameters());
+  auto aligned_input = default_input;
+  aligned_input.relative_position_reference_xy = Eigen::Vector2d{-0.2, 0.0};
+  const auto aligned = initialize_and_solve(aligned_controller, aligned_input);
+  ASSERT_TRUE(aligned.success) << aligned.solver_status;
+  EXPECT_TRUE(
+    aligned.relative_position_reference_xy.isApprox(Eigen::Vector2d{-0.2, 0.0}));
+  EXPECT_NEAR(baseline.first_control_xy.x(), 0.0, 1.0e-5);
+  EXPECT_GT(aligned.first_control_xy.x(), 0.0);
+}
+
+TEST(RelativeMpcControllerTest, ReferenceAheadOfCurrentDeckCommandsTowardFutureReference)
+{
+  RelativeMpcController controller(test_parameters());
+  auto input = zero_input();
+  // e = p_deck - p_uav. A future target ahead of the current deck corresponds to
+  // a negative desired relative error. Positive UAV acceleration drives e negative.
+  input.relative_position_reference_xy = Eigen::Vector2d{-0.5, 0.0};
+  const auto result = initialize_and_solve(controller, input);
+  ASSERT_TRUE(result.success) << result.solver_status;
+  EXPECT_GT(result.first_control_xy.x(), 0.0);
+  EXPECT_NEAR(result.first_control_xy.y(), 0.0, 1.0e-5);
+}
+
+TEST(RelativeMpcControllerTest, TimeVaryingRelativePositionReferenceChangesOnlyExplicitObjective)
+{
+  const auto parameters = test_parameters();
+  RelativeMpcController baseline_controller(parameters);
+  const auto baseline = initialize_and_solve(baseline_controller, zero_input());
+  ASSERT_TRUE(baseline.success) << baseline.solver_status;
+  EXPECT_TRUE(baseline.relative_position_reference_trajectory_xy.empty());
+
+  RelativeMpcController trajectory_controller(parameters);
+  auto input = zero_input();
+  std::vector<Eigen::Vector2d> references(
+    static_cast<std::size_t>(parameters.horizon_steps + 1), Eigen::Vector2d::Zero());
+  for (std::size_t step = 1; step < references.size(); ++step) {
+    references[step] = Eigen::Vector2d{-0.20, 0.0};
+  }
+  input.relative_position_reference_trajectory_xy = references;
+  const auto candidate = initialize_and_solve(trajectory_controller, input);
+  ASSERT_TRUE(candidate.success) << candidate.solver_status;
+  ASSERT_EQ(candidate.relative_position_reference_trajectory_xy.size(), references.size());
+  EXPECT_GT(candidate.first_control_xy.x(), baseline.first_control_xy.x() + 1.0e-4);
+  EXPECT_NEAR(candidate.first_control_xy.y(), 0.0, 1.0e-5);
+}
+
+TEST(RelativeMpcControllerTest, RejectsInvalidRelativePositionReferenceTrajectory)
+{
+  const auto parameters = test_parameters();
+  RelativeMpcController controller(parameters);
+  ASSERT_TRUE(controller.initialize());
+
+  auto wrong_size = zero_input();
+  wrong_size.relative_position_reference_trajectory_xy =
+    std::vector<Eigen::Vector2d>(3U, Eigen::Vector2d::Zero());
+  EXPECT_EQ(controller.solve(wrong_size).status, RelativeMpcStatus::kInvalidInput);
+
+  auto ambiguous = zero_input();
+  ambiguous.relative_position_reference_xy = Eigen::Vector2d::Zero();
+  ambiguous.relative_position_reference_trajectory_xy = std::vector<Eigen::Vector2d>(
+    static_cast<std::size_t>(parameters.horizon_steps + 1), Eigen::Vector2d::Zero());
+  EXPECT_EQ(controller.solve(ambiguous).status, RelativeMpcStatus::kInvalidInput);
+
+  auto nonfinite = zero_input();
+  auto references = std::vector<Eigen::Vector2d>(
+    static_cast<std::size_t>(parameters.horizon_steps + 1), Eigen::Vector2d::Zero());
+  references[2].x() = std::numeric_limits<double>::quiet_NaN();
+  nonfinite.relative_position_reference_trajectory_xy = references;
+  EXPECT_EQ(controller.solve(nonfinite).status, RelativeMpcStatus::kInvalidInput);
+}
+
+TEST(RelativeMpcControllerTest, RejectsNonfiniteRelativePositionReference)
+{
+  RelativeMpcController controller(test_parameters());
+  ASSERT_TRUE(controller.initialize());
+  auto input = zero_input();
+  input.relative_position_reference_xy = Eigen::Vector2d{
+    std::numeric_limits<double>::quiet_NaN(), 0.0};
+  const auto result = controller.solve(input);
+  EXPECT_FALSE(result.success);
+  EXPECT_EQ(result.status, RelativeMpcStatus::kInvalidInput);
+}
+
 TEST(RelativeMpcControllerTest, RelativeVelocityIsDampedInBothDirections)
 {
   RelativeMpcController positive_controller(test_parameters());
@@ -201,6 +360,38 @@ TEST(RelativeMpcControllerTest, DeckAccelerationDisturbanceProducesMatchingContr
   EXPECT_TRUE(result.deck_acceleration_used_xy.isApprox(Eigen::Vector2d{0.5, -0.3}));
   EXPECT_GT(result.first_control_xy.x(), 0.0);
   EXPECT_LT(result.first_control_xy.y(), 0.0);
+}
+
+TEST(RelativeMpcControllerTest, DeckAccelerationDisturbanceScaleOnlyChangesUsedDisturbance)
+{
+  auto baseline_parameters = test_parameters();
+  auto scaled_parameters = baseline_parameters;
+  scaled_parameters.deck_acceleration_disturbance_scale = 0.7;
+  RelativeMpcController baseline_controller(baseline_parameters);
+  RelativeMpcController scaled_controller(scaled_parameters);
+  auto input = zero_input();
+  input.deck_acceleration_xy = Eigen::Vector2d{0.5, -0.3};
+
+  const auto baseline = initialize_and_solve(baseline_controller, input);
+  const auto scaled = initialize_and_solve(scaled_controller, input);
+  ASSERT_TRUE(baseline.success) << baseline.solver_status;
+  ASSERT_TRUE(scaled.success) << scaled.solver_status;
+  EXPECT_TRUE(baseline.deck_acceleration_used_xy.isApprox(Eigen::Vector2d{0.5, -0.3}));
+  EXPECT_TRUE(scaled.deck_acceleration_used_xy.isApprox(Eigen::Vector2d{0.35, -0.21}));
+  EXPECT_GT(baseline.first_control_xy.x(), 0.0);
+  EXPECT_LT(baseline.first_control_xy.y(), 0.0);
+  EXPECT_GT(scaled.first_control_xy.x(), 0.0);
+  EXPECT_LT(scaled.first_control_xy.y(), 0.0);
+  EXPECT_LT(scaled.first_control_xy.norm(), baseline.first_control_xy.norm());
+
+  const auto model = RelativeMpcController::discrete_model(scaled_parameters.sample_period_s);
+  for (std::size_t step = 0; step < scaled.predicted_controls.size(); ++step) {
+    const Eigen::Vector4d expected =
+      model.a * scaled.predicted_states[step] +
+      model.b * scaled.predicted_controls[step] +
+      model.e * (0.7 * *input.deck_acceleration_xy);
+    EXPECT_TRUE(scaled.predicted_states[step + 1U].isApprox(expected, 3.0e-4));
+  }
 }
 
 TEST(RelativeMpcControllerTest, AccelerationConstraintIsNeverExceeded)
@@ -415,6 +606,14 @@ TEST(RelativeMpcControllerTest, InvalidParametersAreRejected)
   parameters = test_parameters();
   parameters.maximum_acceleration_mps2 =
     std::numeric_limits<double>::quiet_NaN();
+  EXPECT_THROW(RelativeMpcController controller(parameters), std::invalid_argument);
+
+  parameters = test_parameters();
+  parameters.relative_speed_envelope_maximum_mps = 0.0;
+  EXPECT_THROW(RelativeMpcController controller(parameters), std::invalid_argument);
+
+  parameters = test_parameters();
+  parameters.relative_speed_envelope_slack_weight = 0.0;
   EXPECT_THROW(RelativeMpcController controller(parameters), std::invalid_argument);
 }
 

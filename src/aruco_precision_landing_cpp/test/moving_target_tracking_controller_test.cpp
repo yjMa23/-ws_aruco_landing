@@ -34,6 +34,7 @@ MovingTargetTrackingInput make_input()
     Eigen::Vector3d{1.0, 2.0, 0.2},
     Eigen::Vector3d{0.4, -0.2, 0.0});
   input.predicted_position_xy = Eigen::Vector2d{1.2, 1.9};
+  input.prediction_informed_position_xy = Eigen::Vector2d{1.6, 1.7};
   input.uav_position_xy = Eigen::Vector2d::Zero();
   input.uav_velocity_xy = Eigen::Vector2d::Zero();
   input.visual_fresh = true;
@@ -64,13 +65,25 @@ TEST(MovingTargetTrackingControllerTest, ParsesAndNamesAllSupportedModes)
     tracking_control_mode_from_string("ESTIMATED_POSITION_VELOCITY_FF");
   const auto predicted_ff =
     tracking_control_mode_from_string("PREDICTED_POSITION_VELOCITY_FF");
+  const auto prediction_informed_ff =
+    tracking_control_mode_from_string("PREDICTION_INFORMED_REFERENCE_FF");
   const auto relative_mpc = tracking_control_mode_from_string("RELATIVE_MPC");
+  const auto relative_mpc_accel_only =
+    tracking_control_mode_from_string("RELATIVE_MPC_ACCELERATION_ONLY_XY");
+  const auto prediction_informed_mpc =
+    tracking_control_mode_from_string("PREDICTION_INFORMED_REFERENCE_MPC");
+  const auto gnss_visual_velocity =
+    tracking_control_mode_from_string("GNSS_VISUAL_RELATIVE_VELOCITY");
 
   ASSERT_TRUE(raw.has_value());
   ASSERT_TRUE(estimated.has_value());
   ASSERT_TRUE(estimated_ff.has_value());
   ASSERT_TRUE(predicted_ff.has_value());
+  ASSERT_TRUE(prediction_informed_ff.has_value());
   ASSERT_TRUE(relative_mpc.has_value());
+  ASSERT_TRUE(relative_mpc_accel_only.has_value());
+  ASSERT_TRUE(prediction_informed_mpc.has_value());
+  ASSERT_TRUE(gnss_visual_velocity.has_value());
   EXPECT_STREQ(tracking_control_mode_name(*raw), "RAW_VISUAL_POSITION");
   EXPECT_STREQ(tracking_control_mode_name(*estimated), "ESTIMATED_POSITION");
   EXPECT_STREQ(
@@ -79,11 +92,79 @@ TEST(MovingTargetTrackingControllerTest, ParsesAndNamesAllSupportedModes)
   EXPECT_STREQ(
     tracking_control_mode_name(*predicted_ff),
     "PREDICTED_POSITION_VELOCITY_FF");
+  EXPECT_STREQ(
+    tracking_control_mode_name(*prediction_informed_ff),
+    "PREDICTION_INFORMED_REFERENCE_FF");
   EXPECT_STREQ(tracking_control_mode_name(*relative_mpc), "RELATIVE_MPC");
+  EXPECT_STREQ(
+    tracking_control_mode_name(*relative_mpc_accel_only),
+    "RELATIVE_MPC_ACCELERATION_ONLY_XY");
+  EXPECT_STREQ(
+    tracking_control_mode_name(*prediction_informed_mpc),
+    "PREDICTION_INFORMED_REFERENCE_MPC");
+  EXPECT_STREQ(
+    tracking_control_mode_name(*gnss_visual_velocity),
+    "GNSS_VISUAL_RELATIVE_VELOCITY");
   EXPECT_EQ(
     MovingTargetTrackingParameters{}.mode,
     TrackingControlMode::kPredictedPositionVelocityFeedforward);
   EXPECT_FALSE(tracking_control_mode_from_string("UNKNOWN").has_value());
+}
+
+TEST(MovingTargetTrackingControllerTest, GnssVisualVelocityModeUsesExternalDeckVelocityAndVisualPositionError)
+{
+  auto parameters = permissive_parameters(TrackingControlMode::kGnssVisualRelativeVelocity);
+  parameters.gnss_visual_position_gain = 0.95;
+  MovingTargetTrackingController controller(parameters);
+  auto input = make_input();
+  input.estimated_state = make_estimate(
+    Eigen::Vector3d{0.20, -0.10, 0.0}, Eigen::Vector3d::Zero());
+  input.external_deck_velocity_xy = Eigen::Vector2d{0.50, -0.20};
+  input.uav_position_xy = Eigen::Vector2d{0.05, -0.05};
+
+  const auto command = controller.compute(input);
+  ASSERT_TRUE(command.has_value());
+  ASSERT_TRUE(command->velocity_feedforward_xy.has_value());
+  EXPECT_TRUE(command->velocity_feedforward_xy->isApprox(
+    Eigen::Vector2d{0.6425, -0.2475}, 1.0e-9));
+  EXPECT_FALSE(command->horizontal_position_setpoint_enabled);
+  EXPECT_EQ(command->mode, TrackingControlMode::kGnssVisualRelativeVelocity);
+}
+
+TEST(MovingTargetTrackingControllerTest, GnssVisualVelocityModeRespectsVelocitySlewLimit)
+{
+  auto parameters = permissive_parameters(TrackingControlMode::kGnssVisualRelativeVelocity);
+  parameters.gnss_visual_position_gain = 0.0;
+  parameters.max_velocity_feedforward_acceleration_mps2 = 1.0;
+  MovingTargetTrackingController controller(parameters);
+  auto input = make_input();
+  input.dt_s = 0.05;
+  input.external_deck_velocity_xy = Eigen::Vector2d{1.0, 0.0};
+
+  const auto first = controller.compute(input);
+  ASSERT_TRUE(first.has_value());
+  ASSERT_TRUE(first->velocity_feedforward_xy.has_value());
+  EXPECT_NEAR(first->velocity_feedforward_xy->x(), 0.05, 1.0e-9);
+  EXPECT_NEAR(first->velocity_feedforward_xy->y(), 0.0, 1.0e-9);
+
+  const auto second = controller.compute(input);
+  ASSERT_TRUE(second.has_value());
+  ASSERT_TRUE(second->velocity_feedforward_xy.has_value());
+  EXPECT_NEAR(second->velocity_feedforward_xy->x(), 0.10, 1.0e-9);
+}
+
+TEST(MovingTargetTrackingControllerTest, GnssVisualVelocityModeFailsClosedWithoutFreshVisualOrGnssVelocity)
+{
+  MovingTargetTrackingController controller(
+    permissive_parameters(TrackingControlMode::kGnssVisualRelativeVelocity));
+  auto input = make_input();
+  input.external_deck_velocity_xy = Eigen::Vector2d{0.5, 0.0};
+  input.visual_fresh = false;
+  EXPECT_FALSE(controller.compute(input).has_value());
+
+  input.visual_fresh = true;
+  input.external_deck_velocity_xy.reset();
+  EXPECT_FALSE(controller.compute(input).has_value());
 }
 
 TEST(MovingTargetTrackingControllerTest, RawVisualModeUsesRawPositionWithoutFeedforward)
@@ -128,6 +209,54 @@ TEST(MovingTargetTrackingControllerTest, PredictedModeUsesPredictionAndDeckVeloc
   EXPECT_FALSE(command->used_short_loss_prediction);
 }
 
+TEST(MovingTargetTrackingControllerTest, PredictionInformedModeUsesFutureReferenceAndB0VelocityFeedback)
+{
+  auto parameters = permissive_parameters(
+    TrackingControlMode::kPredictionInformedReferenceVelocityFeedforward);
+  parameters.relative_velocity_gain = 0.5;
+  MovingTargetTrackingController controller(parameters);
+  auto input = make_input();
+  input.uav_velocity_xy = Eigen::Vector2d{0.2, 0.0};
+
+  const auto command = controller.compute(input);
+
+  ASSERT_TRUE(command.has_value());
+  EXPECT_TRUE(command->position_target_xy.isApprox(Eigen::Vector2d{1.6, 1.7}));
+  ASSERT_TRUE(command->velocity_feedforward_xy.has_value());
+  EXPECT_TRUE(command->velocity_feedforward_xy->isApprox(Eigen::Vector2d{0.5, -0.3}));
+  EXPECT_TRUE(command->used_prediction);
+  EXPECT_TRUE(command->used_prediction_informed_reference);
+}
+
+TEST(MovingTargetTrackingControllerTest, PredictionInformedModeFallsBackToB0Prediction)
+{
+  MovingTargetTrackingController controller(
+    permissive_parameters(
+      TrackingControlMode::kPredictionInformedReferenceVelocityFeedforward));
+  auto input = make_input();
+  input.prediction_informed_position_xy.reset();
+
+  const auto command = controller.compute(input);
+
+  ASSERT_TRUE(command.has_value());
+  EXPECT_TRUE(command->position_target_xy.isApprox(Eigen::Vector2d{1.2, 1.9}));
+  ASSERT_TRUE(command->velocity_feedforward_xy.has_value());
+  EXPECT_TRUE(command->velocity_feedforward_xy->isApprox(Eigen::Vector2d{0.4, -0.2}));
+  EXPECT_TRUE(command->used_prediction);
+  EXPECT_FALSE(command->used_prediction_informed_reference);
+}
+
+TEST(MovingTargetTrackingControllerTest, PredictionInformedModeRejectsWhenBothReferencesMissing)
+{
+  MovingTargetTrackingController controller(
+    permissive_parameters(
+      TrackingControlMode::kPredictionInformedReferenceVelocityFeedforward));
+  auto input = make_input();
+  input.prediction_informed_position_xy.reset();
+  input.predicted_position_xy.reset();
+  EXPECT_FALSE(controller.compute(input).has_value());
+}
+
 TEST(MovingTargetTrackingControllerTest, RelativeMpcModeKeepsDeckVelocityFeedforward)
 {
   MovingTargetTrackingController controller(
@@ -140,6 +269,48 @@ TEST(MovingTargetTrackingControllerTest, RelativeMpcModeKeepsDeckVelocityFeedfor
   ASSERT_TRUE(command->velocity_feedforward_xy.has_value());
   EXPECT_TRUE(command->velocity_feedforward_xy->isApprox(Eigen::Vector2d{0.4, -0.2}));
   EXPECT_TRUE(command->used_prediction);
+}
+
+TEST(MovingTargetTrackingControllerTest, PredictionInformedMpcUsesFutureReferenceWithPureDeckVelocityFeedforward)
+{
+  auto parameters = permissive_parameters(
+    TrackingControlMode::kPredictionInformedReferenceMpc);
+  parameters.relative_velocity_gain = 1.0;
+  MovingTargetTrackingController controller(parameters);
+  auto input = make_input();
+  input.uav_velocity_xy = Eigen::Vector2d{-1.0, 1.0};
+
+  const auto command = controller.compute(input);
+
+  ASSERT_TRUE(command.has_value());
+  EXPECT_EQ(command->mode, TrackingControlMode::kPredictionInformedReferenceMpc);
+  EXPECT_TRUE(command->position_target_xy.isApprox(Eigen::Vector2d{1.6, 1.7}));
+  ASSERT_TRUE(command->velocity_feedforward_xy.has_value());
+  EXPECT_TRUE(command->velocity_feedforward_xy->isApprox(Eigen::Vector2d{0.4, -0.2}));
+  ASSERT_TRUE(command->effective_relative_velocity_gain.has_value());
+  EXPECT_DOUBLE_EQ(*command->effective_relative_velocity_gain, 0.0);
+  EXPECT_TRUE(command->used_prediction_informed_reference);
+}
+
+TEST(MovingTargetTrackingControllerTest, PredictionInformedMpcFallsBackToB0ReferenceWithoutAddingRelativeVelocityFeedback)
+{
+  auto parameters = permissive_parameters(
+    TrackingControlMode::kPredictionInformedReferenceMpc);
+  parameters.relative_velocity_gain = 1.0;
+  MovingTargetTrackingController controller(parameters);
+  auto input = make_input();
+  input.prediction_informed_position_xy.reset();
+  input.uav_velocity_xy = Eigen::Vector2d{-1.0, 1.0};
+
+  const auto command = controller.compute(input);
+
+  ASSERT_TRUE(command.has_value());
+  EXPECT_TRUE(command->position_target_xy.isApprox(Eigen::Vector2d{1.2, 1.9}));
+  ASSERT_TRUE(command->velocity_feedforward_xy.has_value());
+  EXPECT_TRUE(command->velocity_feedforward_xy->isApprox(Eigen::Vector2d{0.4, -0.2}));
+  EXPECT_FALSE(command->used_prediction_informed_reference);
+  ASSERT_TRUE(command->effective_relative_velocity_gain.has_value());
+  EXPECT_DOUBLE_EQ(*command->effective_relative_velocity_gain, 0.0);
 }
 
 TEST(MovingTargetTrackingControllerTest, RelativeMpcDoesNotDuplicateRelativeVelocityFeedback)

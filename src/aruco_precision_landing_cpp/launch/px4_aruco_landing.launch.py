@@ -32,6 +32,26 @@ def generate_launch_description():
                 description="Moving-target tracking control mode.",
             ),
             DeclareLaunchArgument(
+                "control_rate_hz",
+                default_value="20.0",
+                description="High-level landing controller update rate.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_sample_period_s",
+                default_value="0.05",
+                description="Relative MPC discretization period; must equal 1/control_rate_hz in MPC modes.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_horizon_steps",
+                default_value="20",
+                description="Relative MPC prediction horizon in discrete steps.",
+            ),
+            DeclareLaunchArgument(
+                "prediction_informed_reference_shadow_only",
+                default_value="true",
+                description="Keep prediction-informed reference diagnostic-only unless the explicit B1 mode is selected.",
+            ),
+            DeclareLaunchArgument(
                 "rendezvous_altitude_m",
                 default_value="5.0",
                 description="GNSS rendezvous and safe-altitude visual tracking height.",
@@ -42,6 +62,11 @@ def generate_launch_description():
                 description="Additional constant-velocity prediction horizon in seconds.",
             ),
             DeclareLaunchArgument(
+                "prediction_informed_reference_lookahead_s",
+                default_value="0.45",
+                description="Prediction-informed horizontal reference lookahead; must not exceed the frozen 0.55 s trusted horizon.",
+            ),
+            DeclareLaunchArgument(
                 "velocity_feedforward_gain",
                 default_value="1.0",
                 description="Deck velocity feedforward gain.",
@@ -50,6 +75,46 @@ def generate_launch_description():
                 "relative_velocity_gain",
                 default_value="0.25",
                 description="Relative velocity damping gain.",
+            ),
+            DeclareLaunchArgument(
+                "gnss_visual_position_gain",
+                default_value="0.95",
+                description="Outer position-error gain for GNSS_VISUAL_RELATIVE_VELOCITY tracking.",
+            ),
+            DeclareLaunchArgument(
+                "gnss_capture_damping_enabled",
+                default_value="false",
+                description="Enable GNSS-assisted capture damping for PREDICTION_INFORMED_REFERENCE_MPC.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_maximum_acceleration_increment_mps2",
+                default_value="0.25",
+                description="Maximum per-cycle change of Relative MPC horizontal acceleration command.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_acceleration_feedforward_scale",
+                default_value="1.0",
+                description="Scale applied only when sending Relative MPC horizontal acceleration feedforward to PX4.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_deck_acceleration_disturbance_scale",
+                default_value="1.0",
+                description="Scale estimated deck acceleration before it enters the Relative MPC disturbance model.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_use_deck_acceleration_disturbance",
+                default_value="true",
+                description="Use estimated deck acceleration as the Relative MPC disturbance input.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_position_state_weight_scale",
+                default_value="1.0",
+                description="Scale Relative MPC stage and terminal position state weights only.",
+            ),
+            DeclareLaunchArgument(
+                "relative_mpc_velocity_state_weight_scale",
+                default_value="1.0",
+                description="Scale Relative MPC stage and terminal relative-velocity state weights only.",
             ),
             DeclareLaunchArgument(
                 "adaptive_relative_velocity_gain_enabled",
@@ -278,11 +343,28 @@ def generate_launch_description():
                         "tracking.mode": ParameterValue(
                             LaunchConfiguration("tracking_mode"), value_type=str
                         ),
+                        "control_rate_hz": ParameterValue(
+                            LaunchConfiguration("control_rate_hz"), value_type=float
+                        ),
+                        "relative_mpc.sample_period_s": ParameterValue(
+                            LaunchConfiguration("relative_mpc_sample_period_s"), value_type=float
+                        ),
+                        "relative_mpc.horizon_steps": ParameterValue(
+                            LaunchConfiguration("relative_mpc_horizon_steps"), value_type=int
+                        ),
+                        "prediction_informed_reference.shadow_only": ParameterValue(
+                            LaunchConfiguration("prediction_informed_reference_shadow_only"),
+                            value_type=bool,
+                        ),
                         "rendezvous_altitude_m": ParameterValue(
                             LaunchConfiguration("rendezvous_altitude_m"), value_type=float
                         ),
                         "motion_predictor.additional_prediction_horizon_s": ParameterValue(
                             LaunchConfiguration("prediction_horizon_s"), value_type=float
+                        ),
+                        "prediction_informed_reference.lookahead_s": ParameterValue(
+                            LaunchConfiguration("prediction_informed_reference_lookahead_s"),
+                            value_type=float,
                         ),
                         "tracking.velocity_feedforward_gain": ParameterValue(
                             LaunchConfiguration("velocity_feedforward_gain"),
@@ -290,6 +372,36 @@ def generate_launch_description():
                         ),
                         "tracking.relative_velocity_gain": ParameterValue(
                             LaunchConfiguration("relative_velocity_gain"), value_type=float
+                        ),
+                        "tracking.gnss_visual_position_gain": ParameterValue(
+                            LaunchConfiguration("gnss_visual_position_gain"), value_type=float
+                        ),
+                        "tracking.gnss_capture_damping.enabled": ParameterValue(
+                            LaunchConfiguration("gnss_capture_damping_enabled"), value_type=bool
+                        ),
+                        "relative_mpc.maximum_acceleration_increment_mps2": ParameterValue(
+                            LaunchConfiguration("relative_mpc_maximum_acceleration_increment_mps2"),
+                            value_type=float,
+                        ),
+                        "relative_mpc.acceleration_feedforward_scale": ParameterValue(
+                            LaunchConfiguration("relative_mpc_acceleration_feedforward_scale"),
+                            value_type=float,
+                        ),
+                        "relative_mpc.deck_acceleration_disturbance_scale": ParameterValue(
+                            LaunchConfiguration("relative_mpc_deck_acceleration_disturbance_scale"),
+                            value_type=float,
+                        ),
+                        "relative_mpc.use_deck_acceleration_disturbance": ParameterValue(
+                            LaunchConfiguration("relative_mpc_use_deck_acceleration_disturbance"),
+                            value_type=bool,
+                        ),
+                        "relative_mpc.position_state_weight_scale": ParameterValue(
+                            LaunchConfiguration("relative_mpc_position_state_weight_scale"),
+                            value_type=float,
+                        ),
+                        "relative_mpc.velocity_state_weight_scale": ParameterValue(
+                            LaunchConfiguration("relative_mpc_velocity_state_weight_scale"),
+                            value_type=float,
                         ),
                         "tracking.adaptive_relative_velocity_gain.enabled": ParameterValue(
                             LaunchConfiguration("adaptive_relative_velocity_gain_enabled"),
