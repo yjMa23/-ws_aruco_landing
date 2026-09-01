@@ -453,7 +453,15 @@ NEW rigid 的 `RelativeSpeed` false-safe cohort 中，TargetStateEstimator deck-
 
 原 production false-open 的 1 s dwell 是 `position=20/20 TRUE_SAFE`、`velocity=10 FALSE_SAFE + 10 TRUE_SAFE`；fixed-lag speed-veto 打断后出现的 augmented false-open 则是 `position=20/20 FALSE_SAFE`，证明两通道可以独立形成 unsafe authorization。position covariance 也不能直接用于 safety margin：NEW rigid position false-safe 1/2/3σ coverage=`3.6%/18.8%/45.2%`，Spearman(error,sigma)=`0.0525`；velocity covariance虽 coverage 更好，但 Spearman=`-0.1118`，同样缺少 error-discriminative ordering。
 
-下一步不是继续调 fixed-lag 系数，也不是加统一 covariance margin。必须先另存并提交 **split-channel causal safety qualification** 计划：velocity channel 只围绕 deck-state estimator causal correction；position channel 同时审查 deck position estimate 与 PX4 UAV position contribution。两条 candidate 必须先分别通过 true-safe retention，再组合验证 false-open=`0`；qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+下一步不是继续调 fixed-lag 系数，也不是加统一 covariance margin。split-channel causal safety guard 的理论、构建说明与独立 qualification 计划已经冻结在：
+
+```text
+docs/reference/LANDING_WINDOW_SPLIT_CHANNEL_CAUSAL_SAFETY_GUARD.md
+docs/guides/LANDING_WINDOW_SPLIT_CHANNEL_CAUSAL_SAFETY_GUARD_BUILD.md
+docs/plans/LANDING_WINDOW_SPLIT_CHANNEL_CAUSAL_SAFETY_QUALIFICATION.md
+```
+
+velocity channel 固定使用 frozen fixed-lag reconstruction 作为 persistent disagreement evidence；position channel 固定使用 latest accepted raw `marker_pose_ned` 与 PX4 local position 构造独立 raw-visual evidence。两者都只能增加拒绝，dwell 只允许从 `{0.10,0.15,0.20,0.25,0.30}s` 在 design set 内按“满足 hard gates 的最大 dwell”一次性选择；held-out 不得参与 selection。两条 candidate 必须先分别通过 true-safe retention，再组合验证 false-open=`0`；qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
