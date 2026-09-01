@@ -590,7 +590,19 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   results/raw_visual_safe_altitude_capture_20260901/combined_s1
 ```
 
-预期 B0=`0.15157/0.24528 m/s`，O1(real corners+GT camera)=`0.03959/0.06006 m/s`，O2(ideal corners+PX4 camera)=`0.22198/0.25446 m/s`，O3(ideal corners+GT camera)=`0.03904/0.05723 m/s`。O1/O3 best lag 均为 `0.10 s`。由于 O3 未通过预注册 `0.02/0.04 m/s` 与 `0.05 s` numerical-sanity gate，结论必须保持 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`，不得直接改写为 camera-motion-dominant；下一步先诊断 `W=0.20 s` constant-twist 输出为何呈现 `W/2=0.10 s` endpoint-time 偏差。
+预期 B0=`0.15157/0.24528 m/s`，O1(real corners+GT camera)=`0.03959/0.06006 m/s`，O2(ideal corners+PX4 camera)=`0.22198/0.25446 m/s`，O3(ideal corners+GT camera)=`0.03904/0.05723 m/s`。O1/O3 best lag 均为 `0.10 s`。由于 O3 未通过预注册 `0.02/0.04 m/s` 与 `0.05 s` numerical-sanity gate，结论必须保持 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`，不得直接改写为 camera-motion-dominant。
+
+Constant-twist endpoint-time semantics diagnosis 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/diagnose_constant_twist_endpoint_time_semantics.py \
+  results/raw_visual_safe_altitude_capture_20260901/combined_s1
+```
+
+预期 conclusion=`CONSTANT_TWIST_MIDPOINT_SEMANTICS_AND_CA_ENDPOINT_HEADROOM_SUPPORTED`。O3 current RMSE/P95=`0.03904/0.05723 m/s`；对 `t-0.10 s` midpoint=`0.01401/0.02218 m/s`，对 exact trailing average=`0.001832/0.001541 m/s`；causal GT quadratic endpoint fit coverage=`99.80%`、RMSE/P95=`0.01322/0.02114 m/s`。该命令只允许读 `combined_s1` 做 offline semantics/model-class diagnosis，不得用于 production source 或读取 rigid held-out 调参。下一步必须另行预注册 constant-acceleration joint image-space endpoint-velocity candidate。
 
 ## 5. 下降和接触安全门
 

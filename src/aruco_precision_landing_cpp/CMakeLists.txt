@@ -722,6 +722,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME constant_twist_endpoint_time_semantics_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_constant_twist_endpoint_time_semantics.py
+  )
+  set_tests_properties(
+    constant_twist_endpoint_time_semantics_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME raw_visual_sensor_input_contract_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_raw_visual_sensor_input_contract.py
   )
