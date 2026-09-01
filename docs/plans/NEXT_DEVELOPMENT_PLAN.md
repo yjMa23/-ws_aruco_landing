@@ -453,7 +453,13 @@ NEW rigid seed1 的 first false-open 前 1.00 s 内，online/GT horizontal-error
 
 独立闭环 phase/trajectory 差异是触发条件：OLD/NEW first WAIT sim time 相差 `1.12 s`，且同一 `39.88–40.88 s` simulation phase 下 NEW 的物理轨迹更接近 readiness。但这只解释 NEW 为什么进入 near-ready 区域；把 GT-unsafe speed 误判为 online-safe 的直接机制仍是 relative-velocity phase/direction error。
 
-下一步不是修改 `0.15 m/s` 阈值，也不是直接把 fixed-lag reconstruction 接入 Landing Window。必须先另存并提交一个 **offline-only fixed-lag Landing Window relative-speed veto qualification** 计划，使用现有 frozen Bags 检查：固定 two-bin reconstruction 是否能在 NEW false-open dwell 提供 veto，同时在 static/rollpitch 与既有 dynamic held-out evidence 上不造成 material false-reject/regression。资格审查完成前不得新增 SITL、不得修改 production Landing Window、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+下一步不是修改 `0.15 m/s` 阈值，也不是直接把 fixed-lag reconstruction 接入 Landing Window。offline-only qualification 的独立计划已经冻结在：
+
+```text
+docs/plans/FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_QUALIFICATION.md
+```
+
+该计划固定使用 NEW rigid false-open Bag、9/1 clean static/rollpitch smoke 与 8/31 原六个 formal dynamic Bag，不生成新 SITL、不重新拟合系数。veto 只能增加拒绝、不能新增授权；必须消除 NEW rigid false-open，并同时通过 static/rollpitch retention、held-out true-safe false-veto `<=15%` aggregate / `<=25%` per-episode、candidate availability `>=95%` 和 worst P95 material-regression ratio `<=1.10`。资格审查完成前不得修改 production Landing Window、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
