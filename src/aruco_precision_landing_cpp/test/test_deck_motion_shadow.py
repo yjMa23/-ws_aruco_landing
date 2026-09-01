@@ -78,6 +78,7 @@ from analyze_estimator_confidence_regimes import (  # noqa: E402
     source_x_age_statistics,
     tail_channel_supported,
 )
+from run_deck_motion_shadow_experiments import start_command  # noqa: E402
 from replay_deck_motion_estimator import (  # noqa: E402
     ArucoRecord,
     EstimatorInputRecord,
@@ -101,6 +102,21 @@ from replay_deck_motion_estimator import (  # noqa: E402
 
 
 class DeckMotionShadowTests(unittest.TestCase):
+    def test_matrix_runner_camera_debug_passthrough(self) -> None:
+        command = start_command(
+            WORKSPACE_DIR,
+            "combined",
+            1,
+            Path("bag"),
+            "marine",
+            "PREDICTION_INFORMED_REFERENCE_MPC",
+            fixed_lag_innovation_mpc_control_authority_enabled=True,
+            record_camera_debug=True,
+        )
+        self.assertIn("--record-camera-debug", command)
+        self.assertEqual(command.count("--record-camera-debug"), 1)
+        self.assertIn("--enable-fixed-lag-innovation-mpc-control-authority", command)
+
     def test_ground_truth_frame_contract_preserves_gazebo_deck_axes(self) -> None:
         deck_to_ned = normalize_quaternion(
             quaternion_multiply(Q_NED_ENU, Q_BODY_DECK)

@@ -73,6 +73,7 @@ def start_command(
     rate_equivalent_40hz: bool = False,
     fixed_lag_innovation_mpc_shadow_enabled: bool = False,
     fixed_lag_innovation_mpc_control_authority_enabled: bool = False,
+    record_camera_debug: bool = False,
 ) -> list[str]:
     if environment not in {"legacy", "marine"}:
         raise ValueError(f"unsupported environment: {environment}")
@@ -97,6 +98,8 @@ def start_command(
         command.append("--enable-fixed-lag-innovation-mpc-shadow")
     if fixed_lag_innovation_mpc_control_authority_enabled:
         command.append("--enable-fixed-lag-innovation-mpc-control-authority")
+    if record_camera_debug:
+        command.append("--record-camera-debug")
     if rate_equivalent_40hz:
         command.extend([
             "--control-rate-hz", "40.0",
@@ -175,6 +178,7 @@ def run_episode(
     rate_equivalent_40hz: bool,
     fixed_lag_innovation_mpc_shadow_enabled: bool,
     fixed_lag_innovation_mpc_control_authority_enabled: bool,
+    record_camera_debug: bool,
     episode_suffix: str | None,
     git_commit: str,
     git_dirty: bool,
@@ -230,6 +234,7 @@ def run_episode(
         rate_equivalent_40hz,
         fixed_lag_innovation_mpc_shadow_enabled,
         fixed_lag_innovation_mpc_control_authority_enabled,
+        record_camera_debug,
     )
     manifest: dict[str, object] = {
         "episode_id": current_episode_id,
@@ -253,6 +258,7 @@ def run_episode(
         "rate_equivalent_40hz": rate_equivalent_40hz,
         "fixed_lag_innovation_mpc_shadow_enabled": fixed_lag_innovation_mpc_shadow_enabled,
         "fixed_lag_innovation_mpc_control_authority_enabled": fixed_lag_innovation_mpc_control_authority_enabled,
+        "record_camera_debug": record_camera_debug,
         "git_commit": git_commit,
         "git_dirty": git_dirty,
         "command": command,
@@ -399,6 +405,10 @@ def main() -> int:
         help="enable fixed-lag innovation Relative-MPC safe-altitude control authority",
     )
     parser.add_argument(
+        "--record-camera-debug", action="store_true",
+        help="record raw camera image, camera_info, and ArUco debug image via the existing start_sitl switch",
+    )
+    parser.add_argument(
         "--episode-suffix", choices=("baseline", "shadow", "control"), default=None,
         help="append a frozen validation suffix to each scenario/seed episode directory",
     )
@@ -536,6 +546,7 @@ def main() -> int:
                 args.rate_equivalent_40hz,
                 args.enable_fixed_lag_innovation_mpc_shadow,
                 args.enable_fixed_lag_innovation_mpc_control_authority,
+                args.record_camera_debug,
             ),
         }
         for scenario in args.scenarios
@@ -582,6 +593,7 @@ def main() -> int:
             args.rate_equivalent_40hz,
             args.enable_fixed_lag_innovation_mpc_shadow,
             args.enable_fixed_lag_innovation_mpc_control_authority,
+            args.record_camera_debug,
             args.episode_suffix,
             git_commit,
             git_dirty,
@@ -610,6 +622,7 @@ def main() -> int:
         "rate_equivalent_40hz": args.rate_equivalent_40hz,
         "fixed_lag_innovation_mpc_shadow_enabled": args.enable_fixed_lag_innovation_mpc_shadow,
         "fixed_lag_innovation_mpc_control_authority_enabled": args.enable_fixed_lag_innovation_mpc_control_authority,
+        "record_camera_debug": args.record_camera_debug,
         "episode_suffix": args.episode_suffix,
         "git_commit": git_commit,
         "git_dirty": git_dirty,
