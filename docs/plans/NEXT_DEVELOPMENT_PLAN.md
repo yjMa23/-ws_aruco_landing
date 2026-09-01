@@ -451,15 +451,15 @@ FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS
 
 runtime strict replay 同时保持两份 Bag `600/600` candidate exact、shadow first-control error=`0`、runtime Ground Truth/future-horizontal-twist usage=`0`。fresh regression=`483 tests, 0 errors, 0 failures, 0 skipped`。
 
-下一阶段不得直接沿用旧 cross-run exact comparator；必须先新建并提交独立 dynamic safe-altitude validation 计划：
+dynamic safe-altitude validation 的独立计划已经冻结在：
 
 ```text
 docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md
 ```
 
-该计划只允许 `combined/rigid_body_motion` safe-altitude shadow，固定从 seed1 开始，seed1 全门 PASS 后才扩展 seed2-3。dynamic validation 的 production-isolation 证据由已通过的 same-input solver/history gate + source/data-flow contract 继承；新闭环 Bag 用于 Safety/Planar/GT-false-open、runtime strict replay、solver failure/deadline regression 和 shadow usefulness/readiness counterfactual，不再要求两次独立闭环 run 的 production command 数值逐点相同。
+该计划只允许 `combined/rigid_body_motion` safe-altitude shadow，固定从 seed1 开始，seed1 全门 PASS 后才扩展 seed2-3；并预注册 baseline/shadow tracking RMSE `<=1.10×` material-regression guard、runtime strict replay、dynamic same-input isolation 与原 held-out usefulness gate。production-isolation 证据由已通过的 same-input solver/history gate + source/data-flow contract 继承；新闭环 Bag 不再要求两次独立闭环 run 的 production command 数值逐点相同。
 
-在该新计划提交前不得新增 dynamic Bag，也不得获得 command authority。
+计划提交前不得新增 dynamic Bag；validation 通过前不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
