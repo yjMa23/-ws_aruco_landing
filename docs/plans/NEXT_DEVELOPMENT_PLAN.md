@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：causal acceleration-evolution diagnosis
+### 5.2 下一最高价值任务：DeckMotionEstimator acceleration source architecture diagnosis
 
 当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
 
@@ -469,15 +469,17 @@ shared-sequence preview robustness diagnosis 已完成并冻结 `SHARED_SEQUENCE
 
 online predictor `0.20 s` horizontal-acceleration qualification 已完成并冻结 `ONLINE_0P20S_ACCELERATION_FORECAST_CONTROL_OVERLAP_NOT_SUPPORTED`。两个场景 full-future cohort 精确复现 `127/114`，causal forecast availability=`100%`、future-published usage=`0`、nonfinite=`0`；trajectory 与 control 几乎同周期且 origin-age=`0`。但 production trajectory 的 0–150 ms acceleration 在 qualifying samples 内始终常值，combined/rigid pooled acceleration-vector RMSE=`0.9861/1.0272 m/s²`、P95=`1.3358/1.4089 m/s²`，actual-vs-online shared/full-future 只有 `3/127=2.36% / 1/114=0.88%`，远低于 `80%`。因此当前 trajectory acceleration 不允许进入 sequence controller，也不应扩大 preview horizon救结果。
 
-当前唯一下一任务转为 causal acceleration-evolution diagnosis；计划、理论与构建说明已先保存于：
+causal acceleration-evolution diagnosis 已完成并冻结 `CAUSAL_0P20S_JERK_FORECAST_NOT_SUPPORTED`。full-future cohort 与 E0 baseline 精确复现 `127/114`、`3/1`；E1 availability=`99.21%/100%`，但 backward-jerk norm P95=`7.41/7.56 m/s³`，combined/rigid pooled acceleration RMSE 从 E0 `0.9861/1.0272` 恶化到 `1.2141/1.3185 m/s²`（`1.231×/1.284×`），shared/full-future 仅 `5/127=3.94% / 1/114=0.88%`。因此不得继续调 history window/filter/gain/clipping；简单 production-acceleration-history route 到此关闭。
+
+当前唯一下一任务转为 DeckMotionEstimator acceleration source architecture diagnosis；计划、理论与构建说明已先保存于：
 
 ```text
-docs/plans/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md
-docs/reference/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md
-docs/guides/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS_BUILD.md
+docs/plans/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS.md
+docs/reference/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS.md
+docs/guides/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS_BUILD.md
 ```
 
-该阶段继续只读取两个 control Bag，不运行新 SITL、不读取 seed2/3。E0 必须精确复现当前 production acceleration ZOH 的 shared count `3/1`；唯一新 offline candidate E1 使用 production acceleration history 的固定 `0.20 s` backward difference 构造 jerk，按 `a_hat(τ)=a0+j_hat τ` 预测 `0/0.05/0.10/0.15 s`，之后 ZOH，不允许 window/gain/filter/clipping 调参。只有 E1 每场景 availability `>=95%`、shared/full-future `>=80%`，且 pooled acceleration RMSE 在两个场景都优于 E0，才允许进入 shadow sequence design。
+该阶段只允许增加 read-only diagnostic accessor 与 replay-only acceleration-source provenance，不改 `estimate()/predict()`、ROS topic、YAML 或 controller。必须在相同 `127/114` cohort 上分离 `F0=0.30 s quadratic-fit acceleration` 与 `K0=underlying 9-state CA-KF acceleration`，F0 baseline 必须继续复现当前误差和 E0 shared `3/1`。只有 K0 在两个场景 RMSE 都达到 F0 的 `<=0.75×` 且 current-ZOH shared count 两场景都提高，才允许下一轮 K0-based causal forecast；否则进入 acceleration estimator architecture redesign。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 

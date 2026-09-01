@@ -527,7 +527,19 @@ source ~/ws_sensor_combined/install/setup.bash
 
 预期冻结负结论 `ONLINE_0P20S_ACCELERATION_FORECAST_CONTROL_OVERLAP_NOT_SUPPORTED`，脚本因此返回非零。两个场景 causal availability=`100%`、future-published usage=`0`、nonfinite=`0`，但 current production trajectory acceleration 在 0–150 ms 内完全常值；combined/rigid pooled acceleration-vector RMSE=`0.9861/1.0272 m/s²`，actual-vs-online shared/full-future 仅 `3/127=2.36% / 1/114=0.88%`。不得通过扩大 preview horizon 或放宽 gate 修复。
 
-下一步只允许按 `docs/plans/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md`，复用同一两个 Bag 和同一 cohort。E1 固定用 production acceleration history 的 `0.20 s` backward difference 构造 jerk，并线性预测 0–150 ms acceleration，禁止 history-window/gain/filter/clipping 搜索。完整理论与构建约束见 `docs/reference/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md` 与 `docs/guides/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS_BUILD.md`。不生成新 SITL、不读取 seed2/3；Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+causal acceleration-evolution diagnosis 可复现为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_dynamic_readiness_causal_acceleration_evolution.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+预期冻结负结论 `CAUSAL_0P20S_JERK_FORECAST_NOT_SUPPORTED`，脚本因此返回非零。E0 baseline 精确复现 shared=`3/1`；E1 availability=`99.21%/100%`，但 pooled acceleration RMSE 从 `0.9861/1.0272` 恶化到 `1.2141/1.3185 m/s²`，shared/full-future 只有 `5/127=3.94% / 1/114=0.88%`。不得调 history window、filter、gain、clipping 救结果。
+
+下一步只允许按 `docs/plans/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS.md` 分离 current quadratic-fit acceleration 与 underlying 9-state CA-KF acceleration。只允许 read-only diagnostic accessor 与 replay-only provenance；禁止改变 `estimate()/predict()`、ROS topic、YAML、controller。完整理论与构建约束见 `docs/reference/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS.md` 与 `docs/guides/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS_BUILD.md`。不生成新 SITL、不读取 seed2/3；Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 
