@@ -479,7 +479,19 @@ source ~/ws_sensor_combined/install/setup.bash
 
 冻结结论为 `DYNAMIC_READINESS_STRUCTURAL_CONTROL_HEADROOM_EXISTS`：在原 `1.5 m/s^2` acceleration、`0.25 m/s^2/cycle` slew、1.00 s horizon 下，combined/rigid OUTER feasible=`306/581=52.67% / 299/581=51.46%`，INNER feasible=`127/581=21.86% / 114/581=19.62%`。INNER 是真实 `0.15 m / 0.15 m/s` 二维圆约束的严格充分条件，因此当前 benchmark 不是 frozen control limits 下物理不可达；GT future deck acceleration 仍仅用于 offline feasibility oracle。
 
-下一步只允许按 `docs/plans/DYNAMIC_READINESS_MINIMUM_PREVIEW_HORIZON_DIAGNOSIS.md` 在同一两个 control Bag 上测试预注册 `H={0,0.10,0.20,0.30,0.40,0.55,0.70,1.00}s`，判断恢复 full-future INNER headroom 所需最小 preview 是否落在 `0.55 s` 内；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+minimum-preview diagnosis 可复现为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_dynamic_readiness_minimum_preview_horizon.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+冻结结论为 `DYNAMIC_READINESS_SHORT_PREVIEW_SUFFICIENT`：在 full-future INNER cohort 上，`H=0` current-GT-acceleration ZOH 已恢复 combined `126/127=99.21%`、rigid `114/114=100%`，因此 `H50=H80=0.00 s`；`H=1.00 s` 两场景均 100% 复现 full-future provenance。该结果只证明 ZOH forecast model 的可行性，不证明同一 command sequence 对真实 future disturbance 仍可行。
+
+下一步只允许按 `docs/plans/DYNAMIC_READINESS_CAUSAL_ZOH_SHARED_SEQUENCE_FEASIBILITY.md` 对同一 full-future INNER cohort 做 shared-sequence LP：actual-future 与 current-acceleration-ZOH 两套 state trajectory 共享同一 `u[0..19]`。不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 
