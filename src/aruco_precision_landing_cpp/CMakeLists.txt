@@ -542,6 +542,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME dynamic_readiness_online_predictor_0p20s_acceleration_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_dynamic_readiness_online_predictor_0p20s_acceleration.py
+  )
+  set_tests_properties(
+    dynamic_readiness_online_predictor_0p20s_acceleration_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME fixed_lag_innovation_mpc_same_input_isolation_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_innovation_mpc_same_input_isolation.py
   )

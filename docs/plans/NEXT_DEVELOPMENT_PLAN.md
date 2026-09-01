@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：online predictor 0.20 s acceleration qualification
+### 5.2 下一最高价值任务：causal acceleration-evolution diagnosis
 
 当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
 
@@ -467,13 +467,17 @@ causal-ZOH shared-sequence feasibility 已完成并冻结 `CURRENT_ACCELERATION_
 
 shared-sequence preview robustness diagnosis 已完成并冻结 `SHARED_SEQUENCE_ROBUSTNESS_SHORT_PREVIEW_SUFFICIENT`。H=0 精确复现 combined `83/127=65.35%`、rigid `75/114=65.79%`；H=0.10 s 提升到 `98/127=77.17% / 89/114=78.07%`；H=0.20 s 已达到 combined `126/127=99.21%`、rigid `114/114=100%`，因此 `SH50=0.00 s`、`SH80=SH90=0.20 s`。所需 robust disturbance anticipation 已被压缩到约 200 ms，不需要继续扩大到 0.55–1.00 s。
 
-当前唯一下一任务转为现有 online predictor 的 `0.20 s` horizontal-acceleration qualification，计划已保存于：
+online predictor `0.20 s` horizontal-acceleration qualification 已完成并冻结 `ONLINE_0P20S_ACCELERATION_FORECAST_CONTROL_OVERLAP_NOT_SUPPORTED`。两个场景 full-future cohort 精确复现 `127/114`，causal forecast availability=`100%`、future-published usage=`0`、nonfinite=`0`；trajectory 与 control 几乎同周期且 origin-age=`0`。但 production trajectory 的 0–150 ms acceleration 在 qualifying samples 内始终常值，combined/rigid pooled acceleration-vector RMSE=`0.9861/1.0272 m/s²`、P95=`1.3358/1.4089 m/s²`，actual-vs-online shared/full-future 只有 `3/127=2.36% / 1/114=0.88%`，远低于 `80%`。因此当前 trajectory acceleration 不允许进入 sequence controller，也不应扩大 preview horizon救结果。
+
+当前唯一下一任务转为 causal acceleration-evolution diagnosis；计划、理论与构建说明已先保存于：
 
 ```text
-docs/plans/DYNAMIC_READINESS_ONLINE_PREDICTOR_0P20S_ACCELERATION_QUALIFICATION.md
+docs/plans/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md
+docs/reference/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md
+docs/guides/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS_BUILD.md
 ```
 
-它继续只读取同一两个 control Bag 与同一 `127/114` full-future INNER cohort，不运行新 SITL、不读取 seed2/3；forecast 只能来自当时已经 causal 发布的 `/landing/deck_motion_shadow/trajectory`，提取 `0/0.05/0.10/0.15 s` horizontal acceleration，0.20 s 后 ZOH。必须同时满足每场景 causal forecast availability `>=95%`、future-published trajectory usage=`0`、nonfinite=`0`、actual-future 与 online-forecast shared/full-future feasible fraction `>=80%`，才允许进入 default-off safe-altitude shadow sequence design；仍不授权 runtime integration 或下降。
+该阶段继续只读取两个 control Bag，不运行新 SITL、不读取 seed2/3。E0 必须精确复现当前 production acceleration ZOH 的 shared count `3/1`；唯一新 offline candidate E1 使用 production acceleration history 的固定 `0.20 s` backward difference 构造 jerk，按 `a_hat(τ)=a0+j_hat τ` 预测 `0/0.05/0.10/0.15 s`，之后 ZOH，不允许 window/gain/filter/clipping 调参。只有 E1 每场景 availability `>=95%`、shared/full-future `>=80%`，且 pooled acceleration RMSE 在两个场景都优于 E0，才允许进入 shadow sequence design。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 

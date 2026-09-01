@@ -515,7 +515,19 @@ source ~/ws_sensor_combined/install/setup.bash
 
 冻结结论为 `SHARED_SEQUENCE_ROBUSTNESS_SHORT_PREVIEW_SUFFICIENT`：H=0 精确复现 combined/rigid shared=`83/75`，H=1.00 精确复现 full-future=`127/114`；H=0.10 s shared/full-future=`77.17%/78.07%`，H=0.20 s 已达到 `99.21%/100%`，所以 `SH50=0.00 s`、`SH80=SH90=0.20 s`。GT preview 仍只用于 offline upper-bound，不具 runtime 授权。
 
-下一步只允许按 `docs/plans/DYNAMIC_READINESS_ONLINE_PREDICTOR_0P20S_ACCELERATION_QUALIFICATION.md`，在同一两个 control Bag 上用当时已 causal 发布的 `/landing/deck_motion_shadow/trajectory` 替代 GT preview，检查 0.20 s horizontal-acceleration forecast coverage/causality/error 与 actual-vs-online-forecast shared-control-set overlap。必须每场景 availability `>=95%`、future-published usage=`0`、nonfinite=`0`、shared/full-future `>=80%` 才允许另立 shadow sequence controller 计划；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+online predictor 0.20 s acceleration qualification 可复现为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/evaluate_dynamic_readiness_online_predictor_0p20s_acceleration.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+预期冻结负结论 `ONLINE_0P20S_ACCELERATION_FORECAST_CONTROL_OVERLAP_NOT_SUPPORTED`，脚本因此返回非零。两个场景 causal availability=`100%`、future-published usage=`0`、nonfinite=`0`，但 current production trajectory acceleration 在 0–150 ms 内完全常值；combined/rigid pooled acceleration-vector RMSE=`0.9861/1.0272 m/s²`，actual-vs-online shared/full-future 仅 `3/127=2.36% / 1/114=0.88%`。不得通过扩大 preview horizon 或放宽 gate 修复。
+
+下一步只允许按 `docs/plans/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md`，复用同一两个 Bag 和同一 cohort。E1 固定用 production acceleration history 的 `0.20 s` backward difference 构造 jerk，并线性预测 0–150 ms acceleration，禁止 history-window/gain/filter/clipping 搜索。完整理论与构建约束见 `docs/reference/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS.md` 与 `docs/guides/DYNAMIC_READINESS_CAUSAL_ACCELERATION_EVOLUTION_DIAGNOSIS_BUILD.md`。不生成新 SITL、不读取 seed2/3；Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 
