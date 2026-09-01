@@ -441,23 +441,21 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Fitted-velocity measurement semantics diagnosis
+### 5.2 下一最高价值任务：DeckMotion velocity source architecture diagnosis
 
-VA0 velocity-assisted acceleration observer design 已完成并冻结 `VELOCITY_ASSISTED_ACCELERATION_OBSERVER_NOT_SUPPORTED`。两个 episode 都保持 `622/622` strict replay、`127/114` cohort、100% VA0 availability，且 future/sample/fit provenance mismatch 全为 0；但 VA0 current acceleration RMSE=`0.41481/0.38789 m/s²`，相对 K0 为 `1.04442×/1.04167×`，best lag 仍为固定 grid 上界 `0.30 s`，current-ZOH shared=`11/127=8.66% / 8/114=7.02%`。因此 VA0 结构关闭，不允许在同一 Bag 上调 Q/R scale、window 或 initialization。
+Fitted-velocity measurement semantics diagnosis 已完成并冻结 `FITTED_VELOCITY_SOURCE_INACCURATE_OR_LAGGED`。两个 episode strict replay=`622/622`、full-future cohort=`127/114`、source availability=`100%`、future usage/invalid variance=`0`。fitted velocity current RMSE=`0.24780/0.24053 m/s`，虽然 best lag=`0.15/0.10 s`，但均远高于预注册 `0.10 m/s` source-quality gate。与此同时 covariance 的确明显 over-conservative：两场景两轴 2σ coverage=`100%`，MSE/reported-variance ratio 只有 N=`0.0556/0.0482`、E=`0.00465/0.00830`。因此 manual R-scale rescue 仍禁止，fitted-velocity-assisted observer 路线关闭。
 
-VA0 同时暴露一个必须先区分的 measurement-semantics 问题：fitted velocity variance diagonal median 约 `0.972 (m/s)^2`，而 observer NIS 极低。下一阶段不直接缩放 R，而先独立判断 fitted velocity 本身是否足够准确/低延迟，以及 reported covariance 是否对真实 velocity error 明显过度保守。
-
-下一阶段计划、理论与构建说明已在执行前保存：
+下一阶段转为纯 source-architecture diagnosis：比较当前 quadratic-fit velocity `Fv` 与 underlying 9-state CA-KF velocity `Kv`，判断是否存在一个更准确的既有 causal velocity source。计划、理论与构建说明已在任何实现前保存：
 
 ```text
-docs/plans/DECK_MOTION_FITTED_VELOCITY_MEASUREMENT_SEMANTICS_DIAGNOSIS.md
-docs/reference/DECK_MOTION_FITTED_VELOCITY_MEASUREMENT_SEMANTICS_DIAGNOSIS.md
-docs/guides/DECK_MOTION_FITTED_VELOCITY_MEASUREMENT_SEMANTICS_DIAGNOSIS_BUILD.md
+docs/plans/DECK_MOTION_VELOCITY_SOURCE_ARCHITECTURE_DIAGNOSIS.md
+docs/reference/DECK_MOTION_VELOCITY_SOURCE_ARCHITECTURE_DIAGNOSIS.md
+docs/guides/DECK_MOTION_VELOCITY_SOURCE_ARCHITECTURE_DIAGNOSIS_BUILD.md
 ```
 
-仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，复用 read-only `KINEMATIC_SOURCE`。固定报告 current velocity RMSE、`0–0.30 s` lag profile、reported variance 与 per-axis empirical error calibration；不拟合 runtime correction、不输出 tuned R scale。
+仍只读取 `combined_s1_control + rigid_body_motion_s1_control`。只允许新增 Kv velocity/covariance const diagnostic getter 与 replay-only source record；Fv baseline 必须精确复现 `0.24780/0.24053 m/s` 与 best lag `0.15/0.10 s`。
 
-只有 fitted velocity 在两个场景都满足 `current RMSE<=0.10 m/s`、`best lag<=0.15 s`，且 covariance 同时满足预注册 over-conservative gate，才允许继续研究 online-only measurement-noise semantics；否则关闭 fitted-velocity-assisted acceleration observer 路线。Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
+只有 Kv 在两个场景同时达到 `RMSE<=0.75×Fv`、`RMSE<=0.15 m/s`、`best lag<=0.15 s`，才允许下一阶段研究 Kv history/innovation acceleration observer；否则关闭现有 DeckMotionEstimator velocity-source 路线。Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
 ### 5.3 本阶段退出门
 
