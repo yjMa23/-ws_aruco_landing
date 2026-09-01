@@ -314,7 +314,17 @@ python3 scripts/evaluate_fixed_lag_innovation_mpc_shadow_same_input_isolation.py
   results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/rollpitch_s1_shadow/bag
 ```
 
-该 evaluator 不读取 Ground Truth，并固定使用 `1e-12 m/s²` production control/previous-control equality tolerance，同时在 static replay index `200` 注入一次 shadow-only failure。当前 frozen 结果为 `1200/1200` same-input production cycles 零 mismatch、注入后 production mismatch=`0`，结论 `FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS`。后续 dynamic baseline prerequisite 已在 clean commit `9539a7b` 执行，但 shadow-off `rigid_body_motion_s1_baseline` 出现 1 次 Ground-Truth false-open（1.00 s dwell 内 relative speed 峰值 `0.20873 m/s > 0.15 m/s`），因此 runner 按冻结计划停止，未运行任何 dynamic shadow/seed2-3。当前必须先完成 baseline false-open reproducibility diagnosis；shadow 开关仍不得与任何下降/接触授权混用。
+该 evaluator 不读取 Ground Truth，并固定使用 `1e-12 m/s²` production control/previous-control equality tolerance，同时在 static replay index `200` 注入一次 shadow-only failure。当前 frozen 结果为 `1200/1200` same-input production cycles 零 mismatch、注入后 production mismatch=`0`，结论 `FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS`。后续 dynamic baseline prerequisite 已在 clean commit `9539a7b` 执行，但 shadow-off `rigid_body_motion_s1_baseline` 出现 1 次 Ground-Truth false-open，因此 runner 按冻结计划停止，未运行任何 dynamic shadow/seed2-3。false-open 的 frozen-Bag 诊断命令为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_landing_window_baseline_false_open_reproducibility.py \
+  results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s1 \
+  results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline
+```
+
+诊断冻结为 `ONLINE_RELATIVE_VELOCITY_ESTIMATION_FALSE_SAFE`：critical 1 s dwell 的 online/GT relative-speed max=`0.13525/0.20873 m/s`、direction cosine median约 `-0.021`，TargetStateEstimator deck-velocity vector error mean约 `0.205 m/s`，明显大于 PX4 UAV-velocity error约 `0.0676 m/s`。下一步只能先做 offline fixed-lag Landing Window relative-speed veto qualification；shadow 开关仍不得与任何下降/接触授权混用。
 
 ## 5. 下降和接触安全门
 

@@ -441,23 +441,19 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Landing Window baseline false-open reproducibility diagnosis
+### 5.2 下一最高价值任务：离线资格审查 fixed-lag Landing Window relative-speed veto
 
-deterministic same-input isolation 已按独立冻结计划完成并通过，结论保持：
-
-```text
-FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS
-```
-
-随后从 clean commit `9539a7b` 按冻结 dynamic validation 计划启动 seed1 baseline prerequisite。`combined_s1_baseline` Safety/Planar/GT-false-open 全 PASS；但尚未启用 fixed-lag shadow 的 `rigid_body_motion_s1_baseline` 出现 `1` 次 online Landing Window open，1.00 s Ground-Truth dwell 内最大水平误差=`0.14925 m`、最大水平相对速度=`0.20873 m/s > 0.15 m/s`，因此 false-open gate FAIL。runner 按计划立即停止，未生成任何 dynamic shadow Bag 或 seed2-3 Bag。冻结结论：
+baseline false-open reproducibility diagnosis 已完成，冻结分类为：
 
 ```text
-DYNAMIC_SAFE_ALTITUDE_SHADOW_VALIDATION_BLOCKED_BY_BASELINE_FALSE_OPEN_REPRODUCIBILITY
+ONLINE_RELATIVE_VELOCITY_ESTIMATION_FALSE_SAFE
 ```
 
-该失败不是 MPC solver collapse：新 rigid seed1 的 horizontal RMSE=`0.14066 m`、relative-velocity RMSE=`0.16871 m/s`、MPC fallback/deadline miss=`0/0`，且 `NAV_LAND/Disarm=0/0`。与 2026-08-31 冻结 rigid seed1 相比，tracking 反而更好，但 online Landing Window 从 `0` open 变为长时间满足并出现 false-open；GT speed+error counterfactual 最长 dwell 也只有约 `0.800 s < 1.00 s`。
+NEW rigid seed1 的 first false-open 前 1.00 s 内，online/GT horizontal-error max=`0.12598/0.14851 m`，两者都满足 `0.15 m`；online relative-speed max=`0.13525 m/s`，但 GT max=`0.20873 m/s`，所以 false-safe 必须由 RelativeSpeed 判据产生。critical dwell 中 online-vs-GT relative-velocity direction cosine mean=`0.133`、median=`-0.021`，TargetStateEstimator deck-velocity vector error mean=`0.205 m/s`，明显大于 PX4 UAV-velocity error mean=`0.0676 m/s`。两轮 estimator 均连续 update、无 reject/reset；NEW observation receipt-sample age还更低（约 `12 ms` vs OLD `24 ms`），不支持简单 stale-observation 解释。
 
-独立的 **baseline false-open reproducibility diagnosis** 计划已经冻结在 `docs/plans/LANDING_WINDOW_BASELINE_FALSE_OPEN_REPRODUCIBILITY_DIAGNOSIS.md`。该阶段只使用新旧 rigid seed1 frozen Bag 做离线对比，固定检查 config/hash、Landing Window reject-bit timeline、TargetStateEstimator/relative-velocity path、horizontal-position/reference path、state/scenario phase 和 production revision audit；禁止新增 SITL。诊断完成前不得重跑 rigid seed1、不得继续 dynamic shadow seed1/seed2-3、不得修改 `0.15 m / 0.15 m/s / 1.00 s` 安全门，也不得获得 command authority。
+独立闭环 phase/trajectory 差异是触发条件：OLD/NEW first WAIT sim time 相差 `1.12 s`，且同一 `39.88–40.88 s` simulation phase 下 NEW 的物理轨迹更接近 readiness。但这只解释 NEW 为什么进入 near-ready 区域；把 GT-unsafe speed 误判为 online-safe 的直接机制仍是 relative-velocity phase/direction error。
+
+下一步不是修改 `0.15 m/s` 阈值，也不是直接把 fixed-lag reconstruction 接入 Landing Window。必须先另存并提交一个 **offline-only fixed-lag Landing Window relative-speed veto qualification** 计划，使用现有 frozen Bags 检查：固定 two-bin reconstruction 是否能在 NEW false-open dwell 提供 veto，同时在 static/rollpitch 与既有 dynamic held-out evidence 上不造成 material false-reject/regression。资格审查完成前不得新增 SITL、不得修改 production Landing Window、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
