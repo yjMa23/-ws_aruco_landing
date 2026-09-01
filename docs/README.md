@@ -39,6 +39,7 @@
 - [Fixed-Lag Landing Window relative-speed veto qualification](results/FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_QUALIFICATION.md)
 - [Landing Window multi-channel false-safe causal diagnosis](results/LANDING_WINDOW_MULTI_CHANNEL_FALSE_SAFE_CAUSAL_DIAGNOSIS.md)
 - [Landing Window split-channel causal safety qualification](results/LANDING_WINDOW_SPLIT_CHANNEL_CAUSAL_SAFETY_QUALIFICATION.md)
+- [Landing Window marker-event position envelope qualification](results/LANDING_WINDOW_MARKER_EVENT_POSITION_ENVELOPE_QUALIFICATION.md)
 - [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)

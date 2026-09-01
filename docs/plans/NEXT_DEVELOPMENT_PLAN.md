@@ -441,24 +441,21 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：accepted-marker causal max-envelope position safety qualification
+### 5.2 下一最高价值任务：combined residual false-open causal diagnosis
 
-split-channel causal safety qualification 已按冻结 design/held-out split 完成。velocity channel 得到正结果：`T_v=0.20 s` 是 design hard gate 下最大的 passing dwell；六个 held-out episode candidate availability 均为 `100%`，baseline replay contract 全 PASS，augmented false-open=`0`，true-safe false-veto=`2/1050=0.1905%`，rollpitch GT-valid open retention=`100%`。因此冻结：
-
-```text
-LANDING_WINDOW_VELOCITY_PERSISTENT_CAUSAL_GUARD_SUPPORTED_FOR_LATER_SHADOW_DESIGN
-T_v = 0.20 s
-```
-
-position channel 则失败。NEW rigid 已知 horizontal-position false-open 前 1.00 s 中，raw marker candidate 20/20 available，baseline/raw/GT horizontal-error max=`0.13364/0.17158/0.20968 m`，raw candidate 明显比 estimator 更接近 unsafe；但 `raw>0.15 m` evidence 只出现在 `10/20` control cycles，并在 20 Hz control clock 上基本隔周期交替，因此冻结 dwell grid `{0.10,0.15,0.20,0.25,0.30}s` 全部无法形成 persistent hit。按预注册规则：
+accepted-marker causal max-envelope position qualification 已完成。固定 `W_env=0.10 s` 后，design 中所有 `T_p∈{0.10,0.15,0.20,0.25,0.30}s` 都能命中冻结的 horizontal-position false-open，且 design true-safe false-veto=`0`；按预注册规则选择最大 passing dwell：
 
 ```text
-LANDING_WINDOW_POSITION_CAUSAL_GUARD_NOT_SUPPORTED
-selected T_p = none
-combined promotion = blocked
+selected T_p = 0.30 s
 ```
 
-当前不能因 velocity channel 已通过就直接实现 production/shadow guard，因为 independent horizontal-position false-safe 仍未闭合。进一步时钟审计确认 accepted marker 约为 20 Hz，position evidence 隔周期变化来自 raw marker error 本身在 `~0.14/0.16 m` 附近交替，而不是缺帧或 control/event 频率不匹配。因此下一阶段已经冻结为 **accepted-marker causal max-envelope position safety qualification**：保持原 `0.15 m` 阈值不变，对每个 control query 仅使用最近 `0.10 s` 已接收 marker events 的 raw horizontal-error 最大值 `e_env=max(e_raw)` 作为额外 unsafe evidence，再按冻结 `{0.10,0.15,0.20,0.25,0.30}s` persistence grid 做 design-only 选择和 held-out retention。该 envelope 只会增加拒绝，不能新增授权；`T_v=0.20 s` 作为已通过证据冻结，不重新调参。position envelope qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+六个 held-out episode 的 position candidate availability=`100%`、position true-safe false-veto=`0/1050`、baseline replay contract 全 PASS，但 position-only held-out hard gate 因 `static_s1_shadow` 仍存在 1 次 GT relative-speed false-open 而失败。与已冻结 velocity `T_v=0.20 s` 组合后，六个 held-out episode augmented false-open=`0`、GT-valid open retention=`100%`、combined true-safe false-veto=`2/1050=0.1905%`；然而 PRIMARY NEW rigid 又出现 2 次后续 false-open：约 `1788229566.494 s` 为 GT horizontal-error exceeded (`0.18557 m`)，约 `1788229569.144 s` 为 GT relative-speed exceeded (`0.19437 m/s`)。因此冻结：
+
+```text
+LANDING_WINDOW_MARKER_EVENT_POSITION_ENVELOPE_GUARD_NOT_SUPPORTED
+```
+
+本结果说明当前问题不是单一 guard 缺失，而是 veto 后 unsafe dwell 会迁移到后续时间并在 HorizontalError / RelativeSpeed 两通道交替出现。下一步必须先另存并提交 **combined residual false-open causal diagnosis** 计划，只使用现有 PRIMARY frozen Bag，逐个对齐这两次 residual false-open 的 estimator/raw-marker/fixed-lag/PX4/GT 时序，判断是否存在共同的 causal state-source/timing mechanism。诊断完成前不得新增候选 guard、不得调整 `W_env/T_p/T_v`、不得修改 production Landing Window、不得新增 SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 

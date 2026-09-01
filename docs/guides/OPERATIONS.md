@@ -351,7 +351,24 @@ source ~/ws_sensor_combined/install/setup.bash
   --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s3/bag
 ```
 
-脚本按预注册规则在 position 未通过时返回非零。下一步只能先冻结 accepted-marker event-domain position safety qualification；velocity `T_v=0.20 s` 不重新调参，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
+脚本按预注册规则在 position 未通过时返回非零。随后 accepted-marker causal max-envelope qualification 已完成：固定 `W_env=0.10 s` 后 design 五个 `T_p` 均 PASS 并选择 diagnostic `T_p=0.30 s`；held-out position availability=`100%`、position true-safe false-veto=`0/1050`，但 position-only hard gate仍因 static GT speed false-open失败。与 frozen velocity `T_v=0.20 s` 组合后 held-out false-open=`0`、GT-valid open retention=`100%`、combined true-safe false-veto=`0.1905%`，PRIMARY NEW rigid仍出现后续 horizontal/speed 两次 residual false-open，因此冻结 `LANDING_WINDOW_MARKER_EVENT_POSITION_ENVELOPE_GUARD_NOT_SUPPORTED`。复现命令为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/evaluate_landing_window_marker_event_position_envelope_guard.py \
+  --primary-new-rigid results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline/bag \
+  --design-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s1/bag \
+  --design-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s1/bag \
+  --held-out-bag results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/static_s1_shadow/bag \
+  --held-out-bag results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/rollpitch_s1_shadow/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s2/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s3/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s2/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s3/bag
+```
+
+该 evaluator 按冻结 hard gate 返回非零。下一步只能先冻结 combined residual false-open causal diagnosis；`W_env/T_p/T_v` 均不得事后调参，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
 
 ## 5. 下降和接触安全门
 
