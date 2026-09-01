@@ -1035,7 +1035,9 @@ class DeckMotionShadowTests(unittest.TestCase):
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
         legacy_output = json.loads(completed.stdout)
-        self.assertEqual(set(legacy_output), {"episodes"})
+        self.assertEqual(set(legacy_output), {"git_commit", "git_dirty", "episodes"})
+        self.assertTrue(legacy_output["git_commit"])
+        self.assertIsInstance(legacy_output["git_dirty"], bool)
         episodes = legacy_output["episodes"]
         self.assertEqual(len(episodes), 12)
         self.assertTrue(

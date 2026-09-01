@@ -33,6 +33,23 @@ TRACKING_MODES = (
 )
 
 
+def episode_id(scenario: str, seed: int, suffix: str | None = None) -> str:
+    base = f"{scenario}_s{seed}"
+    return f"{base}_{suffix}" if suffix else base
+
+
+def git_provenance(workspace: Path) -> tuple[str, bool]:
+    commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=workspace, text=True
+    ).strip()
+    dirty = bool(
+        subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=workspace, text=True
+        ).strip()
+    )
+    return commit, dirty
+
+
 def start_command(
     workspace: Path,
     scenario: str,
@@ -54,6 +71,7 @@ def start_command(
     px4_mpc_xy_vel_p_acc: float | None = None,
     relative_mpc_use_deck_accel_disturbance: bool = True,
     rate_equivalent_40hz: bool = False,
+    fixed_lag_innovation_mpc_shadow_enabled: bool = False,
 ) -> list[str]:
     if environment not in {"legacy", "marine"}:
         raise ValueError(f"unsupported environment: {environment}")
@@ -74,6 +92,8 @@ def start_command(
         "--bag-output", str(bag),
         "--record",
     ]
+    if fixed_lag_innovation_mpc_shadow_enabled:
+        command.append("--enable-fixed-lag-innovation-mpc-shadow")
     if rate_equivalent_40hz:
         command.extend([
             "--control-rate-hz", "40.0",
@@ -150,11 +170,15 @@ def run_episode(
     px4_mpc_xy_vel_p_acc: float | None,
     relative_mpc_use_deck_accel_disturbance: bool,
     rate_equivalent_40hz: bool,
+    fixed_lag_innovation_mpc_shadow_enabled: bool,
+    episode_suffix: str | None,
+    git_commit: str,
+    git_dirty: bool,
     startup_timeout_s: float,
     record_duration_s: float,
 ) -> dict[str, object]:
-    episode_id = f"{scenario}_s{seed}"
-    episode_dir = output / episode_id
+    current_episode_id = episode_id(scenario, seed, episode_suffix)
+    episode_dir = output / current_episode_id
     if episode_dir.exists():
         raise FileExistsError(f"episode already exists: {episode_dir}")
     episode_dir.mkdir(parents=True)
@@ -200,9 +224,10 @@ def run_episode(
         px4_mpc_xy_vel_p_acc,
         relative_mpc_use_deck_accel_disturbance,
         rate_equivalent_40hz,
+        fixed_lag_innovation_mpc_shadow_enabled,
     )
     manifest: dict[str, object] = {
-        "episode_id": episode_id,
+        "episode_id": current_episode_id,
         "scenario": scenario,
         "seed": seed,
         "environment": environment,
@@ -221,6 +246,9 @@ def run_episode(
         "px4_mpc_xy_vel_p_acc": px4_mpc_xy_vel_p_acc,
         "relative_mpc_use_deck_accel_disturbance": relative_mpc_use_deck_accel_disturbance,
         "rate_equivalent_40hz": rate_equivalent_40hz,
+        "fixed_lag_innovation_mpc_shadow_enabled": fixed_lag_innovation_mpc_shadow_enabled,
+        "git_commit": git_commit,
+        "git_dirty": git_dirty,
         "command": command,
         "success": False,
     }
@@ -357,6 +385,18 @@ def main() -> int:
         help="run the pre-registered 40 Hz rate-equivalent MPC discretization (0.025 s, 40 steps, 0.125 m/s^2 per-cycle increment)",
     )
     parser.add_argument(
+        "--enable-fixed-lag-innovation-mpc-shadow", action="store_true",
+        help="enable the default-off fixed-lag innovation Relative-MPC production shadow",
+    )
+    parser.add_argument(
+        "--episode-suffix", choices=("baseline", "shadow"), default=None,
+        help="append a frozen validation suffix to each scenario/seed episode directory",
+    )
+    parser.add_argument(
+        "--require-clean-git", action="store_true",
+        help="refuse formal execution when the workspace has uncommitted changes",
+    )
+    parser.add_argument(
         "--velocity-ff-gain", type=float, default=None,
         help="optional single-variable deck velocity-feedforward gain override",
     )
@@ -455,15 +495,19 @@ def main() -> int:
         1.2 <= args.px4_mpc_xy_vel_p_acc <= 5.0
     ):
         parser.error("--px4-mpc-xy-vel-p-acc must satisfy official PX4 range 1.2 <= value <= 5.0")
+    git_commit, git_dirty = git_provenance(args.workspace)
+    if args.require_clean_git and git_dirty and not args.dry_run:
+        parser.error("--require-clean-git refuses a dirty workspace")
     matrix = [
         {
             "scenario": scenario,
             "seed": seed,
+            "episode_id": episode_id(scenario, seed, args.episode_suffix),
             "command": start_command(
                 args.workspace,
                 scenario,
                 seed,
-                args.output / f"{scenario}_s{seed}" / "bag",
+                args.output / episode_id(scenario, seed, args.episode_suffix) / "bag",
                 args.environment,
                 args.tracking_mode,
                 args.gnss_profile,
@@ -480,13 +524,18 @@ def main() -> int:
                 args.px4_mpc_xy_vel_p_acc,
                 not args.disable_relative_mpc_deck_accel_disturbance,
                 args.rate_equivalent_40hz,
+                args.enable_fixed_lag_innovation_mpc_shadow,
             ),
         }
         for scenario in args.scenarios
         for seed in args.seeds
     ]
     if args.dry_run:
-        dry_run: dict[str, object] = {"episodes": matrix}
+        dry_run: dict[str, object] = {
+            "git_commit": git_commit,
+            "git_dirty": git_dirty,
+            "episodes": matrix,
+        }
         if args.environment == "marine":
             dry_run.update({
                 "environment": args.environment,
@@ -496,7 +545,7 @@ def main() -> int:
         return 0
     if stale_processes():
         raise RuntimeError("refusing to start while matching PX4/Gazebo/landing processes exist")
-    args.output.mkdir(parents=True, exist_ok=False)
+    args.output.mkdir(parents=True, exist_ok=args.episode_suffix is not None)
     results = []
     for item in matrix:
         result = run_episode(
@@ -520,6 +569,10 @@ def main() -> int:
             args.px4_mpc_xy_vel_p_acc,
             not args.disable_relative_mpc_deck_accel_disturbance,
             args.rate_equivalent_40hz,
+            args.enable_fixed_lag_innovation_mpc_shadow,
+            args.episode_suffix,
+            git_commit,
+            git_dirty,
             args.startup_timeout,
             args.record_duration,
         )
@@ -543,6 +596,10 @@ def main() -> int:
         "px4_mpc_xy_vel_p_acc": args.px4_mpc_xy_vel_p_acc,
         "relative_mpc_use_deck_accel_disturbance": not args.disable_relative_mpc_deck_accel_disturbance,
         "rate_equivalent_40hz": args.rate_equivalent_40hz,
+        "fixed_lag_innovation_mpc_shadow_enabled": args.enable_fixed_lag_innovation_mpc_shadow,
+        "episode_suffix": args.episode_suffix,
+        "git_commit": git_commit,
+        "git_dirty": git_dirty,
         "scenarios": list(args.scenarios),
         "seeds": list(args.seeds),
         "episodes": results,
@@ -616,7 +673,13 @@ def main() -> int:
                 "passed": all(matrix_gates.values()),
             }
         )
-    (args.output / "manifest.json").write_text(
+    if args.episode_suffix:
+        scenario_tag = "-".join(args.scenarios)
+        seed_tag = "-".join(str(seed) for seed in args.seeds)
+        manifest_name = f"manifest_{args.episode_suffix}_{scenario_tag}_s{seed_tag}.json"
+    else:
+        manifest_name = "manifest.json"
+    (args.output / manifest_name).write_text(
         json.dumps(aggregate, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     print(json.dumps(aggregate, indent=2, ensure_ascii=False))

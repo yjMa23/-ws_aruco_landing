@@ -443,13 +443,13 @@ Landing Window required duration           = 1.00 s
 
 ### 5.2 下一最高价值任务：clean-commit safe-altitude fixed-lag MPC shadow 验证
 
-production-shadow 理论、构建说明和 default-off implementation 已完成；implementation commit 后只能从 clean tree 开始新的验证阶段。下一阶段第一项工作不是直接跑 SITL，而是先新建并保存独立的精确验证计划，文件固定为：
+production-shadow 理论、构建说明和 default-off implementation 已完成；safe-altitude validation 计划也已单独冻结在：
 
 ```text
 docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_SAFE_ALTITUDE_VALIDATION.md
 ```
 
-该计划必须在任何新 Bag 生成前冻结 scenario、seed、baseline/shadow 命令、bag 路径、evaluator 命令、数值容差和退出条件。验证仍只允许 safe-altitude，禁止 relative/final descent、真实接触、`NAV_LAND` 和 Disarm。
+当前最高优先级是先完成该计划的 validation-tooling preflight，并在 clean commit 上执行预注册 paired A/B。任何新 Bag 之前必须保持 scenario、seed、baseline/shadow 命令、bag 路径、evaluator、数值容差和退出条件不变。验证仍只允许 safe-altitude，禁止 relative/final descent、真实接触、`NAV_LAND` 和 Disarm。
 
 #### 5.2.1 必须继承的冻结实现
 

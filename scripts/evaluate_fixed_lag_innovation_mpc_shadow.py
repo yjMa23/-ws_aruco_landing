@@ -536,6 +536,10 @@ def evaluate_bag(bag: Path, helper: Path) -> dict[str, Any]:
     }
 
 
+def strict_exit_code(all_strict_replay_pass: bool) -> int:
+    return 0 if all_strict_replay_pass else 1
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bags", nargs="+", type=Path)
@@ -556,7 +560,7 @@ def main() -> int:
         "all_strict_replay_pass": all(result["strict_replay_pass"] for result in results),
     }
     print(json.dumps(output, indent=2, ensure_ascii=False, allow_nan=False))
-    return 0
+    return strict_exit_code(output["all_strict_replay_pass"])
 
 
 if __name__ == "__main__":

@@ -3,7 +3,9 @@
 
 from __future__ import annotations
 
+import json
 import math
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -19,6 +21,17 @@ from evaluate_fixed_lag_innovation_mpc_shadow import (  # noqa: E402
     FIELD_COUNT,
     FIELD_NAMES,
     parse_shadow_values,
+    strict_exit_code,
+)
+from compare_fixed_lag_innovation_mpc_shadow_ab import (  # noqa: E402
+    BagProductionTrace,
+    TimedControl,
+    TimedFallbackCount,
+    TimedState,
+    TimedStatus,
+    TimedTrajectorySetpoint,
+    compare_production_traces,
+    scalar_equal,
 )
 
 PACKAGE = WORKSPACE / "src" / "aruco_precision_landing_cpp"
@@ -163,6 +176,123 @@ class FixedLagInnovationMpcShadowContractTest(unittest.TestCase):
         ):
             self.assertIn(topic, source)
             self.assertIn(topic, recorder)
+
+    def test_strict_replay_evaluator_fails_closed(self) -> None:
+        self.assertEqual(strict_exit_code(True), 0)
+        self.assertNotEqual(strict_exit_code(False), 0)
+
+    def test_ab_comparator_ignores_timestamps_but_requires_exact_command_values(self) -> None:
+        self.assertTrue(scalar_equal(math.nan, math.nan))
+        self.assertFalse(scalar_equal(math.nan, 0.0))
+
+        def trace(offset: float, changed: bool = False) -> BagProductionTrace:
+            setpoints = tuple(
+                TimedTrajectorySetpoint(
+                    offset + float(index),
+                    1000 + index * 50,
+                    (
+                        float(index) + (0.01 if changed and index == 1 else 0.0),
+                        0.0,
+                        math.nan,
+                        0.2,
+                        0.0,
+                        math.nan,
+                        0.1,
+                        0.0,
+                        math.nan,
+                        0.0,
+                        math.nan,
+                    ),
+                )
+                for index in range(4)
+            )
+            return BagProductionTrace(
+                states=(
+                    TimedState(offset - 1.0, "TRACK_TARGET"),
+                    TimedState(offset, "WAIT_LANDING_WINDOW"),
+                ),
+                setpoints=setpoints,
+                mpc_status=tuple(
+                    TimedStatus(offset + float(index), "solved") for index in range(4)
+                ),
+                mpc_control=tuple(
+                    TimedControl(offset + float(index), 0.1, -0.1) for index in range(4)
+                ),
+                fallback_counts=tuple(
+                    TimedFallbackCount(offset + float(index), 0) for index in range(4)
+                ),
+            )
+
+        identical = compare_production_traces(trace(10.0), trace(100.0), formal_cycles=3)
+        self.assertTrue(identical["isolation_pass"])
+        self.assertEqual(identical["setpoint_value_mismatch_count"], 0)
+        changed = compare_production_traces(
+            trace(10.0), trace(100.0, changed=True), formal_cycles=3
+        )
+        self.assertFalse(changed["isolation_pass"])
+        self.assertEqual(changed["setpoint_value_mismatch_count"], 1)
+
+    def test_ab_comparator_fails_on_state_or_cycle_coverage_mismatch(self) -> None:
+        baseline = BagProductionTrace(
+            states=(TimedState(1.0, "WAIT_LANDING_WINDOW"),),
+            setpoints=(TimedTrajectorySetpoint(1.0, 1, (0.0,) * 11),),
+            mpc_status=(),
+            mpc_control=(),
+            fallback_counts=(),
+        )
+        missing_wait = BagProductionTrace(
+            states=(TimedState(1.0, "TRACK_TARGET"),),
+            setpoints=(TimedTrajectorySetpoint(1.0, 1, (0.0,) * 11),),
+            mpc_status=(),
+            mpc_control=(),
+            fallback_counts=(),
+        )
+        self.assertFalse(
+            compare_production_traces(baseline, missing_wait, formal_cycles=1)[
+                "isolation_pass"
+            ]
+        )
+        self.assertFalse(
+            compare_production_traces(baseline, baseline, formal_cycles=2)[
+                "isolation_pass"
+            ]
+        )
+
+    def test_formal_runner_supports_paired_shadow_suffix_and_clean_provenance(self) -> None:
+        runner = WORKSPACE / "scripts" / "run_deck_motion_shadow_experiments.py"
+        completed = subprocess.run(
+            [
+                str(runner),
+                "--environment", "marine",
+                "--tracking-mode", "PREDICTION_INFORMED_REFERENCE_MPC",
+                "--velocity-ff-gain", "0.25",
+                "--prediction-reference-lookahead", "0.45",
+                "--scenarios", "static",
+                "--seeds", "1",
+                "--episode-suffix", "shadow",
+                "--enable-fixed-lag-innovation-mpc-shadow",
+                "--require-clean-git",
+                "--output", "/tmp/fixed-lag-shadow-validation-dry",
+                "--dry-run",
+            ],
+            cwd=WORKSPACE,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        payload = json.loads(completed.stdout)
+        self.assertEqual(len(payload["episodes"]), 1)
+        episode = payload["episodes"][0]
+        self.assertEqual(episode["episode_id"], "static_s1_shadow")
+        self.assertIn("--enable-fixed-lag-innovation-mpc-shadow", episode["command"])
+        self.assertIn("static_s1_shadow/bag", " ".join(episode["command"]))
+        for unsafe_flag in (
+            "--enable-relative-descent",
+            "--enable-final-descent",
+            "--enable-terminal-contact-stabilization",
+        ):
+            self.assertNotIn(unsafe_flag, episode["command"])
 
 
 if __name__ == "__main__":

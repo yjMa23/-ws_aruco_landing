@@ -84,7 +84,7 @@ production /landing/relative_mpc/first_control values where available
 production Relative-MPC success/fallback status sequence
 ```
 
-Wall-clock rosbag write timestamps are not required to be bitwise equal. Production control values must match after deterministic logical-cycle pairing. If paired cycles cannot be established without ambiguity, command-isolation validation fails rather than relaxing the gate.
+Wall-clock rosbag write timestamps and PX4 message timestamps are provenance only and are not required to be bitwise equal. The formal A/B window is frozen to the **first 400 `/fmu/in/trajectory_setpoint` cycles at or after the first `WAIT_LANDING_WINDOW` observation** in each bag. Production command values are paired by ordinal logical cycle inside that fixed window and must match exactly, including finite/NaN enable semantics. Both bags must contain all 400 formal cycles. If the window or paired production streams cannot be established without ambiguity, command-isolation validation fails rather than relaxing the gate.
 
 The source/data-flow contract test remains a required independent proof that the shadow function does not call production setters, transition the state machine, overwrite production MPC state, or modify production fallback counters.
 
@@ -112,31 +112,32 @@ rollpitch_s1_baseline
 rollpitch_s1_shadow
 ```
 
-Baseline command template:
+Use the existing safe-altitude matrix runner so recording starts its fixed duration only after `TRACK_TARGET/WAIT_LANDING_WINDOW` is reached. The runner must record the clean Git commit/dirty flag in every episode manifest and must never add descent/contact flags.
+
+Baseline smoke command:
 
 ```bash
-timeout --signal=INT --kill-after=20s 60s \
-  ./scripts/start_sitl.sh \
+python3 scripts/run_deck_motion_shadow_experiments.py \
   --environment marine \
-  --scenario <SCENARIO> \
-  --seed 1 \
-  --rendezvous-altitude 7.0 \
   --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
   --prediction-reference-lookahead 0.45 \
   --velocity-ff-gain 0.25 \
-  --headless \
-  --auto-confirm-controller \
-  --record \
-  --bag-output results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/<RUN>/bag
+  --scenarios static rollpitch \
+  --seeds 1 \
+  --episode-suffix baseline \
+  --require-clean-git \
+  --record-duration 30 \
+  --output results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901
 ```
 
-Shadow command is identical plus exactly:
+Shadow smoke command is identical plus:
 
 ```text
+--episode-suffix shadow
 --enable-fixed-lag-innovation-mpc-shadow
 ```
 
-No descent/contact flag may appear.
+and omits `--episode-suffix baseline`. The generated underlying `start_sitl.sh` command must contain `--rendezvous-altitude 7.0`, `--headless`, `--auto-confirm-controller`, `--record`, and the frozen output path. No descent/contact flag may appear.
 
 Smoke gate:
 
@@ -178,7 +179,7 @@ rigid_body_motion_s1_baseline
 rigid_body_motion_s1_shadow
 ```
 
-Commands and gates are identical to 3.2 except for scenario.
+Use the same two runner invocations as 3.2 with `--scenarios combined rigid_body_motion --seeds 1`; baseline uses `--episode-suffix baseline`, while shadow uses `--episode-suffix shadow --enable-fixed-lag-innovation-mpc-shadow`. All other frozen options remain identical.
 
 In addition, each shadow bag must pass:
 
@@ -218,7 +219,7 @@ rigid_body_motion_s3_baseline
 rigid_body_motion_s3_shadow
 ```
 
-Do not add seeds, drop failing seeds, change scenario parameters, change the history model, or adjust tolerances after seeing results.
+Execute the held-out expansion with the same paired runner commands using `--scenarios combined rigid_body_motion --seeds 2 3`. Do not add seeds, drop failing seeds, change scenario parameters, change the history model, or adjust tolerances after seeing results.
 
 ## 4. Strict replay evaluator
 
@@ -282,7 +283,15 @@ shadow failure/terminal reset touches only shadow-owned solver/previous-control
 
 ### 5.2 Paired runtime proof
 
-For each baseline/shadow pair the A/B evaluator must establish:
+For each baseline/shadow pair run:
+
+```bash
+python3 scripts/compare_fixed_lag_innovation_mpc_shadow_ab.py \
+  results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/<SCENARIO>_s<SEED>_baseline/bag \
+  results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/<SCENARIO>_s<SEED>_shadow/bag
+```
+
+The A/B evaluator must establish on the frozen first-400-cycle formal window:
 
 ```text
 state-transition sequence difference = 0

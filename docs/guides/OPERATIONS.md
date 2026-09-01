@@ -280,7 +280,33 @@ Fixed-lag innovation MPC shadow 默认关闭，只允许在 Relative-MPC family 
 python3 scripts/evaluate_fixed_lag_innovation_mpc_shadow.py bags/<bag>
 ```
 
-该 evaluator 用 estimator receipt-time provenance 重建 history、candidate relative velocity、shadow previous control 与 shadow first control，并对 31-field numeric replay topic 做 strict equivalence；Ground Truth 不参与 strict replay。当前尚未完成新的 clean-commit SITL shadow validation，因此该开关不得与任何下降/接触授权混用。
+该 evaluator 用 estimator receipt-time provenance 重建 history、candidate relative velocity、shadow previous control 与 shadow first control，并对 31-field numeric replay topic 做 strict equivalence；Ground Truth 不参与 strict replay。strict replay 任一 Bag 失败时脚本返回非零。
+
+clean-commit paired validation 使用现有 safe-altitude runner 的 suffix/provenance 模式：
+
+```bash
+python3 scripts/run_deck_motion_shadow_experiments.py \
+  --environment marine \
+  --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
+  --prediction-reference-lookahead 0.45 \
+  --velocity-ff-gain 0.25 \
+  --scenarios static rollpitch \
+  --seeds 1 \
+  --episode-suffix baseline \
+  --require-clean-git \
+  --record-duration 30 \
+  --output results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901
+```
+
+shadow 配对运行将 suffix 改为 `shadow` 并增加 `--enable-fixed-lag-innovation-mpc-shadow`。runner 会在每个 episode manifest 中记录 Git commit/dirty 状态，并在进入 safe-altitude tracking 后固定录制 30 s。生产 command/state A/B 隔离使用：
+
+```bash
+python3 scripts/compare_fixed_lag_innovation_mpc_shadow_ab.py \
+  results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/<scenario>_s<seed>_baseline/bag \
+  results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/<scenario>_s<seed>_shadow/bag
+```
+
+比较器固定取每个 Bag 首次 `WAIT_LANDING_WINDOW` 后的前 400 个 production trajectory-setpoint cycle；rosbag/PX4 timestamp 不要求相等，但位置、速度、加速度、NaN enable semantics、production Relative-MPC control/status/fallback 和状态转换序列必须完全一致。当前尚未完成新的 clean-commit SITL shadow validation，因此该开关不得与任何下降/接触授权混用。
 
 ## 5. 下降和接触安全门
 
