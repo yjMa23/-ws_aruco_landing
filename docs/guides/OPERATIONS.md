@@ -314,7 +314,7 @@ python3 scripts/evaluate_fixed_lag_innovation_mpc_shadow_same_input_isolation.py
   results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/rollpitch_s1_shadow/bag
 ```
 
-该 evaluator 不读取 Ground Truth，并固定使用 `1e-12 m/s²` production control/previous-control equality tolerance，同时在 static replay index `200` 注入一次 shadow-only failure。当前 frozen 结果为 `1200/1200` same-input production cycles 零 mismatch、注入后 production mismatch=`0`，结论 `FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS`。该结论只允许后续另存计划继续 dynamic safe-altitude shadow validation；shadow 开关仍不得与任何下降/接触授权混用。
+该 evaluator 不读取 Ground Truth，并固定使用 `1e-12 m/s²` production control/previous-control equality tolerance，同时在 static replay index `200` 注入一次 shadow-only failure。当前 frozen 结果为 `1200/1200` same-input production cycles 零 mismatch、注入后 production mismatch=`0`，结论 `FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS`。后续 dynamic baseline prerequisite 已在 clean commit `9539a7b` 执行，但 shadow-off `rigid_body_motion_s1_baseline` 出现 1 次 Ground-Truth false-open（1.00 s dwell 内 relative speed 峰值 `0.20873 m/s > 0.15 m/s`），因此 runner 按冻结计划停止，未运行任何 dynamic shadow/seed2-3。当前必须先完成 baseline false-open reproducibility diagnosis；shadow 开关仍不得与任何下降/接触授权混用。
 
 ## 5. 下降和接触安全门
 

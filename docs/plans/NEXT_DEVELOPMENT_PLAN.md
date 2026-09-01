@@ -441,25 +441,23 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：恢复 dynamic safe-altitude shadow validation
+### 5.2 下一最高价值任务：Landing Window baseline false-open reproducibility diagnosis
 
-deterministic same-input isolation 已按独立冻结计划完成并通过：static/rollpitch 两份 shadow Bag 共 `1200` 个 production input cycle 上，production-only 与 production+shadow 双链 success/status/active constraints/reset mismatch 全为 0，production first-control 与 propagated previous-control max error 均为 `0.0`；static fixed index=`200` 的 shadow-only NaN 注入仅触发 shadow reset，并在下一周期恢复，production normal-vs-injected mismatch=`0`。冻结结论：
+deterministic same-input isolation 已按独立冻结计划完成并通过，结论保持：
 
 ```text
 FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS
 ```
 
-runtime strict replay 同时保持两份 Bag `600/600` candidate exact、shadow first-control error=`0`、runtime Ground Truth/future-horizontal-twist usage=`0`。fresh regression=`483 tests, 0 errors, 0 failures, 0 skipped`。
-
-dynamic safe-altitude validation 的独立计划已经冻结在：
+随后从 clean commit `9539a7b` 按冻结 dynamic validation 计划启动 seed1 baseline prerequisite。`combined_s1_baseline` Safety/Planar/GT-false-open 全 PASS；但尚未启用 fixed-lag shadow 的 `rigid_body_motion_s1_baseline` 出现 `1` 次 online Landing Window open，1.00 s Ground-Truth dwell 内最大水平误差=`0.14925 m`、最大水平相对速度=`0.20873 m/s > 0.15 m/s`，因此 false-open gate FAIL。runner 按计划立即停止，未生成任何 dynamic shadow Bag 或 seed2-3 Bag。冻结结论：
 
 ```text
-docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md
+DYNAMIC_SAFE_ALTITUDE_SHADOW_VALIDATION_BLOCKED_BY_BASELINE_FALSE_OPEN_REPRODUCIBILITY
 ```
 
-该计划只允许 `combined/rigid_body_motion` safe-altitude shadow，固定从 seed1 开始，seed1 全门 PASS 后才扩展 seed2-3；并预注册 baseline/shadow tracking RMSE `<=1.10×` material-regression guard、runtime strict replay、dynamic same-input isolation 与原 held-out usefulness gate。production-isolation 证据由已通过的 same-input solver/history gate + source/data-flow contract 继承；新闭环 Bag 不再要求两次独立闭环 run 的 production command 数值逐点相同。
+该失败不是 MPC solver collapse：新 rigid seed1 的 horizontal RMSE=`0.14066 m`、relative-velocity RMSE=`0.16871 m/s`、MPC fallback/deadline miss=`0/0`，且 `NAV_LAND/Disarm=0/0`。与 2026-08-31 冻结 rigid seed1 相比，tracking 反而更好，但 online Landing Window 从 `0` open 变为长时间满足并出现 false-open；GT speed+error counterfactual 最长 dwell 也只有约 `0.800 s < 1.00 s`。
 
-计划提交前不得新增 dynamic Bag；validation 通过前不得获得 command authority。
+下一阶段必须先另存并提交独立的 **baseline false-open reproducibility diagnosis** 计划，只使用新旧 rigid seed1 frozen Bag 做离线对比，优先定位 Landing Window 输入值/拒绝位、TargetStateEstimator 时序、参数/config provenance、状态切换时序和真实闭环轨迹差异。诊断完成前不得重跑 rigid seed1、不得继续 dynamic shadow seed1/seed2-3、不得修改 `0.15 m / 0.15 m/s / 1.00 s` 安全门，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 

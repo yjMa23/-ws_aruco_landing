@@ -30,6 +30,7 @@
 - [Causal Fixed-Lag Innovation Reconstruction frozen replay](results/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION_REPLAY.md)
 - [Fixed-Lag Innovation MPC Shadow safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_SAFE_ALTITUDE_VALIDATION.md)
 - [Fixed-Lag Innovation MPC Shadow deterministic same-input isolation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION.md)
+- [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)
 - [Marine scene 构建与验证](guides/MARINE_SCENE_BUILD.md)
