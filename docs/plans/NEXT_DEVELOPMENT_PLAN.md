@@ -441,47 +441,23 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：DeckMotionEstimator acceleration source architecture diagnosis
+### 5.2 下一最高价值任务：DeckMotionEstimator KF acceleration causal forecast diagnosis
 
-当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
+当前未完成任务已经从“acceleration source 是谁”收敛为“更准确的 underlying CA-KF acceleration 能否提供足够的 0.20 s 因果 evolution 信息”。source architecture diagnosis 已作为已验证事实移入 `SYSTEM_OVERVIEW` 和结果文档，不再作为本计划中的待办项。
 
-仍值得验证的正证据只保留在**控制侧**：frozen fixed-lag reconstruction 的 held-out state accuracy、receipt-time compatibility、same-input shadow isolation，以及 sequential oracle 对 multi-cycle current-relative-velocity correction 的 command leverage。下一任务因此是只在约 `5 m` safe altitude 给该 candidate 有限水平 Relative-MPC command authority，Landing Window/state machine 仍使用 production estimator，不启用任何下降/接触路径。
-
-完整预注册计划已经保存于：
+下一阶段的计划、理论与构建说明已经在执行前保存：
 
 ```text
-docs/plans/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md
+docs/plans/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS.md
+docs/reference/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS.md
+docs/guides/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS_BUILD.md
 ```
 
-理论/接口文档、构建说明和 default-off implementation 已完成并通过 `19/19` static/runtime-free contract 与全工作区 `491 tests, 0 errors, 0 failures, 0 skipped`。clean implementation commit `deb7818` 上的 design A/B 也已完成：velocity-only candidate 在 combined/rigid 的 horizontal-position RMSE 分别改善 `13.20%/13.58%`，relative-velocity RMSE 改善 `2.02%/4.74%`；formal GT readiness 为 combined `0.69989→0.70031 s`、rigid `0.50018→0.80029 s`。但 `rigid_body_motion_s1_control` 的 Planar hard gate 因 `1/1425` pose-source diagnostic frame 未配对而 FAIL，因此按预注册 Gate B 冻结 `FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_DESIGN_GATE_REJECTED`，held-out seed2/3 不得继续，该 velocity-only route 不允许 rerun/tuning rescue。
+该阶段只读取同一 `combined_s1_control + rigid_body_motion_s1_control` 两个 frozen episode，并复用 read-only `ACCEL_SOURCE` replay provenance。冻结 baseline `KZ0` 为 current K0 acceleration ZOH；唯一候选 `KJ1` 使用过去 `0.20 s` K0 history、minimum `4` samples、minimum span `0.15 s` 的 through-current-anchor least-squares jerk，预测 `0/0.05/0.10/0.15 s` acceleration，之后保持末值到 1 s shared-control LP horizon。不得搜索 history window、gain、filter 或 clipping。
 
-只读 residual-readiness diagnosis 已完成并冻结 `FIXED_LAG_POSITION_CONTROL_INCREMENT_NOT_SUPPORTED`。在两个 active-control design Bag 上 residual tail cohort=`122` samples / `2` episodes，position reconstruction availability=`100%`，ROS-free helper provenance、solve 与 command contract 全部通过；但 frozen position correction 相对 velocity-only V0 的 aggregate mean one-step horizontal-error reduction 只有 `2.4412e-05 m`，material improving fraction=`0%`，远低于预注册 `0.005 m` effect gate，因此不得实现 joint position+velocity control-state candidate，也不得调 position coefficients/history/MPC position weight 或 slew limits救结果。
+只有两场景同时达到 `KJ1 availability>=95%`、future usage=`0`、pooled forecast RMSE `<=0.90×KZ0`、shared count 严格提高且 `shared/full-future>=80%`，才允许进入 default-off safe-altitude sequence-controller shadow design。否则转入 acceleration estimator architecture redesign；不得通过 seed2/3、新 SITL、放宽 `0.15 m / 0.15 m/s / 1.00 s` readiness 门或第二候选调参救结果。
 
-residual speed-headroom diagnosis 也已完成并冻结 `RESIDUAL_SPEED_CONTROL_AUTHORITY_LIMITED`。两个 control Bag 共 `122` tail samples，V0 helper provenance PASS；O1 oracle current relative velocity、O2 oracle deck acceleration、O3 两者同时 oracle 的 aggregate mean one-step true-speed reduction 分别只有 `0.0024265 / 0.0014776 / 0.0024521 m/s`，material improving fraction=`20.49% / 15.57% / 25.41%`，全部未达到 `mean>=0.005 m/s + improving>=70%`。O3 acceleration-or-increment binding=`63.93%`，因此 current-state/current-disturbance 信息再改进也没有足够 command-level leverage，fixed-lag current-input control-authority 分支到此关闭。
-
-dynamic readiness constrained oracle feasibility 已完成并冻结 `DYNAMIC_READINESS_STRUCTURAL_CONTROL_HEADROOM_EXISTS`。在冻结 `1.5 m/s^2` acceleration、`0.25 m/s^2/cycle` slew 和 1.00 s horizon 下，combined/rigid 的 OUTER feasible starts=`306/581=52.67% / 299/581=51.46%`，INNER feasible starts=`127/581=21.86% / 114/581=19.62%`。INNER 是真实 `0.15 m / 0.15 m/s` 圆约束的严格充分条件，因此现有 dynamic benchmark 并非在 frozen control limits 下物理不可达；问题收敛为有限 acceleration/slew budget 的**序列 anticipation / timing structure**。
-
-minimum preview horizon diagnosis 已完成并冻结 `DYNAMIC_READINESS_SHORT_PREVIEW_SUFFICIENT`。在上一阶段 full-future INNER feasible cohort 上，`H=0`（仅使用 start-time current GT deck acceleration，并在整个 1 s horizon ZOH）已经恢复 combined `126/127=99.21%`、rigid `114/114=100%`；`H50=H80=0.00 s`，`H=1.00 s` provenance recovery 为两场景 `100%`。因此瓶颈不是需要超过 `0.55 s` 的 future disturbance preview；对预测模型的结构可行性而言 current acceleration ZOH 已几乎足够。
-
-causal-ZOH shared-sequence feasibility 已完成并冻结 `CURRENT_ACCELERATION_ZOH_SHARED_SEQUENCE_PARTIAL`。full-future INNER cohort 精确复现 combined `127`、rigid `114`；H=0 ZOH-only feasible count 复现 `126/114`。要求 actual-future 与 current-ZOH 两套 trajectory 共享同一 legal `u[0..19]` 后，shared feasible 只剩 combined `83/127=65.35%`、rigid `75/114=65.79%`。两个场景都 `>=50%` 但 `<80%`，说明 current-ZOH feasible-control set 与真实 future set 有稳定交集，却不足以直接支持 runtime controller。
-
-shared-sequence preview robustness diagnosis 已完成并冻结 `SHARED_SEQUENCE_ROBUSTNESS_SHORT_PREVIEW_SUFFICIENT`。H=0 精确复现 combined `83/127=65.35%`、rigid `75/114=65.79%`；H=0.10 s 提升到 `98/127=77.17% / 89/114=78.07%`；H=0.20 s 已达到 combined `126/127=99.21%`、rigid `114/114=100%`，因此 `SH50=0.00 s`、`SH80=SH90=0.20 s`。所需 robust disturbance anticipation 已被压缩到约 200 ms，不需要继续扩大到 0.55–1.00 s。
-
-online predictor `0.20 s` horizontal-acceleration qualification 已完成并冻结 `ONLINE_0P20S_ACCELERATION_FORECAST_CONTROL_OVERLAP_NOT_SUPPORTED`。两个场景 full-future cohort 精确复现 `127/114`，causal forecast availability=`100%`、future-published usage=`0`、nonfinite=`0`；trajectory 与 control 几乎同周期且 origin-age=`0`。但 production trajectory 的 0–150 ms acceleration 在 qualifying samples 内始终常值，combined/rigid pooled acceleration-vector RMSE=`0.9861/1.0272 m/s²`、P95=`1.3358/1.4089 m/s²`，actual-vs-online shared/full-future 只有 `3/127=2.36% / 1/114=0.88%`，远低于 `80%`。因此当前 trajectory acceleration 不允许进入 sequence controller，也不应扩大 preview horizon救结果。
-
-causal acceleration-evolution diagnosis 已完成并冻结 `CAUSAL_0P20S_JERK_FORECAST_NOT_SUPPORTED`。full-future cohort 与 E0 baseline 精确复现 `127/114`、`3/1`；E1 availability=`99.21%/100%`，但 backward-jerk norm P95=`7.41/7.56 m/s³`，combined/rigid pooled acceleration RMSE 从 E0 `0.9861/1.0272` 恶化到 `1.2141/1.3185 m/s²`（`1.231×/1.284×`），shared/full-future 仅 `5/127=3.94% / 1/114=0.88%`。因此不得继续调 history window/filter/gain/clipping；简单 production-acceleration-history route 到此关闭。
-
-当前唯一下一任务转为 DeckMotionEstimator acceleration source architecture diagnosis；计划、理论与构建说明已先保存于：
-
-```text
-docs/plans/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS.md
-docs/reference/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS.md
-docs/guides/DECK_MOTION_ACCELERATION_SOURCE_ARCHITECTURE_DIAGNOSIS_BUILD.md
-```
-
-该阶段只允许增加 read-only diagnostic accessor 与 replay-only acceleration-source provenance，不改 `estimate()/predict()`、ROS topic、YAML 或 controller。必须在相同 `127/114` cohort 上分离 `F0=0.30 s quadratic-fit acceleration` 与 `K0=underlying 9-state CA-KF acceleration`，F0 baseline 必须继续复现当前误差和 E0 shared `3/1`。只有 K0 在两个场景 RMSE 都达到 F0 的 `<=0.75×` 且 current-ZOH shared count 两场景都提高，才允许下一轮 K0-based causal forecast；否则进入 acceleration estimator architecture redesign。
-
-本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
+Landing Window/state machine 继续使用 production estimator；future horizontal twist、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
 ### 5.3 本阶段退出门
 

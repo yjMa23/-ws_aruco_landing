@@ -154,6 +154,26 @@ public:
   bool translation_fit_valid() const;
 
   /**
+   * @brief 返回底层 9-state CA-KF 的平移加速度状态，仅供只读离线诊断。
+   *
+   * 该值不受 quadratic-fit override 影响；调用不会改变 estimator 状态或 production
+   * `estimate()/predict()` 输出。未初始化时返回内部零初值。
+   *
+   * @return local NED 轴表达的甲板加速度，单位 m/s²。
+   */
+  Eigen::Vector3d translation_filter_acceleration_ned_mps2_for_diagnostics() const;
+
+  /**
+   * @brief 返回 causal quadratic-fit 的平移加速度内部值，仅供只读离线诊断。
+   *
+   * 即使当前 fit 尚未有效，也只返回内部缓存值，不改变 source selection；有效性必须结合
+   * `translation_fit_valid()` 判断。
+   *
+   * @return local NED 轴表达的 fitted 甲板加速度，单位 m/s²。
+   */
+  Eigen::Vector3d fitted_translation_acceleration_ned_mps2_for_diagnostics() const;
+
+  /**
    * @brief 从最后观测外推到当前时刻并生成受限预测轨迹。
    *
    * @param now_s 与图像采样时间相同 ROS 时间域的当前时间。

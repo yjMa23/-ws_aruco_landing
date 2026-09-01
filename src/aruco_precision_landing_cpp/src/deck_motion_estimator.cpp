@@ -408,6 +408,16 @@ bool DeckMotionEstimator::translation_fit_valid() const
   return translation_fit_valid_;
 }
 
+Eigen::Vector3d DeckMotionEstimator::translation_filter_acceleration_ned_mps2_for_diagnostics() const
+{
+  return translation_state_.segment<3>(6);
+}
+
+Eigen::Vector3d DeckMotionEstimator::fitted_translation_acceleration_ned_mps2_for_diagnostics() const
+{
+  return fitted_deck_acceleration_ned_mps2_;
+}
+
 std::optional<DeckMotionPrediction> DeckMotionEstimator::predict(double now_s) const
 {
   const auto current = estimate();

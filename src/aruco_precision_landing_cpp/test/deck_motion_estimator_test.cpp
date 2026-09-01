@@ -169,6 +169,50 @@ TEST(DeckMotionEstimatorTest, EstimateCovarianceQueryDoesNotMutatePrediction)
   }
 }
 
+TEST(DeckMotionEstimatorTest, AccelerationSourceDiagnosticsAreReadOnly)
+{
+  DeckMotionEstimator estimator(precise_parameters());
+  const Eigen::Vector3d initial_position{0.2, -0.4, 2.5};
+  const Eigen::Vector3d velocity{0.1, 0.05, -0.02};
+  const Eigen::Vector3d acceleration{0.06, -0.03, 0.01};
+  for (int sample = 0; sample <= 20; ++sample) {
+    const double time_s = sample * 0.05;
+    const auto result = estimator.update(
+      constant_acceleration_pose(
+        time_s, initial_position, velocity, acceleration, 0.02, 0.0),
+      Eigen::Vector3d::Zero(), 0, time_s);
+    ASSERT_TRUE(
+      result.status == DeckMotionUpdateStatus::kInitialized ||
+      result.status == DeckMotionUpdateStatus::kUpdated);
+  }
+
+  ASSERT_TRUE(estimator.translation_fit_valid());
+  const auto before = estimator.predict(1.0);
+  const auto estimate = estimator.estimate();
+  ASSERT_TRUE(before.has_value());
+  ASSERT_TRUE(estimate.has_value());
+
+  const Eigen::Vector3d kf_acceleration =
+    estimator.translation_filter_acceleration_ned_mps2_for_diagnostics();
+  const Eigen::Vector3d fitted_acceleration =
+    estimator.fitted_translation_acceleration_ned_mps2_for_diagnostics();
+  EXPECT_TRUE(kf_acceleration.allFinite());
+  EXPECT_TRUE(fitted_acceleration.allFinite());
+  EXPECT_TRUE(estimate->acceleration_ned_mps2.isApprox(fitted_acceleration, 0.0));
+
+  const auto after = estimator.predict(1.0);
+  ASSERT_TRUE(after.has_value());
+  ASSERT_EQ(before->points.size(), after->points.size());
+  for (std::size_t index = 0; index < before->points.size(); ++index) {
+    EXPECT_TRUE(before->points[index].position_ned_m.isApprox(
+      after->points[index].position_ned_m, 0.0));
+    EXPECT_TRUE(before->points[index].velocity_ned_mps.isApprox(
+      after->points[index].velocity_ned_mps, 0.0));
+    EXPECT_TRUE(before->points[index].acceleration_ned_mps2.isApprox(
+      after->points[index].acceleration_ned_mps2, 0.0));
+  }
+}
+
 TEST(DeckMotionEstimatorTest, CompensatesUavMotionAndPredictsFromFrozenOrigin)
 {
   DeckMotionEstimator estimator(precise_parameters());

@@ -154,6 +154,45 @@ void emit_regime(std::size_t index, const ReplayState & state)
             << '\t' << (fit_valid ? "QUADRATIC_FIT" : "KALMAN") << '\n';
 }
 
+/**
+ * @brief 只读输出 estimator 内部 acceleration source，供 replay-only 架构诊断。
+ *
+ * selected acceleration 仍来自 production `estimate()`；KF/fitted 值只通过 const accessor
+ * 暴露，不推进 estimator，也不改变后续 prediction/event ordering。
+ */
+void emit_acceleration_source(std::size_t index, const ReplayState & state)
+{
+  const auto estimate = state.estimator->estimate();
+  if (!estimate.has_value()) {
+    std::cout << "A\t" << index << "\t0\n";
+    return;
+  }
+  const bool fit_valid = state.estimator->translation_fit_valid();
+  const Eigen::Vector3d kf_acceleration =
+    state.estimator->translation_filter_acceleration_ned_mps2_for_diagnostics();
+  const Eigen::Vector3d fitted_acceleration =
+    state.estimator->fitted_translation_acceleration_ned_mps2_for_diagnostics();
+  if (!kf_acceleration.allFinite() || !fitted_acceleration.allFinite() ||
+    !estimate->acceleration_ned_mps2.allFinite())
+  {
+    std::cout << "A\t" << index << "\t0\n";
+    return;
+  }
+
+  std::cout << std::setprecision(17)
+            << "A\t" << index << "\t1\t" << estimate->sample_time_s
+            << '\t' << (fit_valid ? 1 : 0);
+  for (const double value : {
+      kf_acceleration.x(), kf_acceleration.y(), kf_acceleration.z(),
+      fitted_acceleration.x(), fitted_acceleration.y(), fitted_acceleration.z(),
+      estimate->acceleration_ned_mps2.x(), estimate->acceleration_ned_mps2.y(),
+      estimate->acceleration_ned_mps2.z()})
+  {
+    std::cout << '\t' << value;
+  }
+  std::cout << '\n';
+}
+
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
 
@@ -372,6 +411,16 @@ int main()
         return 2;
       }
       emit_regime(index, state);
+      continue;
+    }
+
+    if (event == "ACCEL_SOURCE") {
+      std::size_t index = 0U;
+      if (!(stream >> index)) {
+        std::cerr << "invalid ACCEL_SOURCE line\n";
+        return 2;
+      }
+      emit_acceleration_source(index, state);
       continue;
     }
 
