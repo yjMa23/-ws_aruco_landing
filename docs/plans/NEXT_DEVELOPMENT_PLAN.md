@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Joint image-space multi-frame corner-reprojection pose/twist estimator
+### 5.2 下一最高价值任务：Joint visual-twist error-source oracle decomposition
 
 Raw visual evidence semantics audit 已完成并冻结 `RAW_VISUAL_SENSOR_INPUT_SUFFICIENT_WITHOUT_DEBUG_OUTPUT`。代码/数据流审计确认：raw image 与 camera_info 是 image-space reconstruction 的底层 sensor evidence；detector config/Planar Board 几何和 camera-to-body extrinsic 是 static config；PX4 vehicle odometry 是 local-NED/sample-time runtime state；`/aruco/debug_image`、`/aruco/pose`、marker count/reprojection 等均为可由底层输入重算的 derived diagnostics。combined capture同时保存了 1426 raw images、1426 camera_info、4679 vehicle-odometry records，episode detector/controller config与repo完全一致，因此 lower-level reconstruction inputs齐全。原 `RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_DEBUG_PAIRING_GATE_FAILED` 继续保留，不能改写为旧 contract PASS。
 
@@ -451,7 +451,9 @@ Raw visual evidence semantics audit 已完成并冻结 `RAW_VISUAL_SENSOR_INPUT_
 
 第一版 raw-image multi-frame Planar Board velocity qualification 已按独立 plan/reference/build 完成并冻结 `RAW_IMAGE_MULTIFRAME_PLANAR_BOARD_VELOCITY_NOT_SUPPORTED`。它从 raw image 重新检测 Board、逐帧执行 production-style IPPE/LM PnP、再对 local-NED deck origin 做 causal trailing linear derivative；design `combined_s1` 的四个预注册 `W=0.08/0.12/0.16/0.20 s` coverage 均=`99.80%`、best lag均=`0.00 s`，但最好 `W=0.20 s` 的 horizontal velocity RMSE/P95 仍为 `0.15154/0.24537 m/s`，未通过冻结 `0.10/0.20 m/s` 精度门。因为 design gate 失败，held-out `rigid_body_motion_s1` 没有被读取或评分；禁止继续密化/延长 W、调 smoothing/gain/clipping 或把该 source 注入 CA。
 
-下一结构必须改变信息利用方式而不是继续 framewise pose differentiation：先单独保存 **joint image-space multi-frame corner-reprojection pose/twist** 的 plan/reference/build，然后只在 raw corner observations 上联合估计当前 deck pose 与 constant body/world twist，并显式纳入每帧已知 camera motion；候选生成阶段仍禁止 Ground Truth。第一版继续固定 design=`combined_s1`、held-out=`rigid_body_motion_s1`，所有窗口、优化变量、loss、初始化、迭代上限和 promotion gate 必须在读取 held-out 前冻结。只有 design 通过才允许读取 held-out；不允许以 held-out 结果选择窗口或优化权重。
+Joint image-space multi-frame corner-reprojection pose/twist qualification 也已按独立 plan/reference/build 完成并冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`。design `combined_s1` 的 `W=0.10/0.15/0.20 s` coverage 均=`99.80%`、solver/nonfinite failure=`0`、best lag均=`0.00 s`、reprojection P95=`0.622/0.640/0.712 px`；但 horizontal velocity RMSE/P95 最优 `W=0.20 s` 仍仅=`0.15157/0.24528 m/s`，几乎与前一 framewise route 的 `0.15154/0.24537 m/s` 相同。design gate 失败后 held-out 仍未访问；禁止继续改 W、loss、optimizer tolerance、regularization、gain 或把 joint source 注入 CA。
+
+下一阶段只允许先做 **joint visual-twist error-source oracle decomposition**，目标是区分约 `0.15 m/s` 精度地板主要来自 raw image/Board observation、sample-time UAV/camera pose compensation，还是两者交互。该阶段必须先保存 plan/reference/build，再在 `combined_s1` 上预注册并比较至少：recorded raw corners+PX4 camera motion baseline、raw corners+GT UAV-pose oracle、ideal GT-consistent corners+PX4 camera-motion oracle、ideal corners+GT camera-motion numerical upper bound。Ground Truth 仅用于离线 oracle decomposition，不得产生 production 候选、不得读取 rigid held-out 做调参；只有根因得到明确分离后才允许提出下一种 runtime-observable source architecture。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 

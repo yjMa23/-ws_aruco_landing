@@ -565,7 +565,20 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   --held-out results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1
 ```
 
-预期 evaluator 在 design 阶段即返回 exit code `2` 与 `RAW_IMAGE_MULTIFRAME_PLANAR_BOARD_VELOCITY_NOT_SUPPORTED`，`selected_window_s=null`、`held_out_accessed_for_promotion=false`。四个 W 的 coverage 均约 `99.80%`、best lag均 `0.00 s`；最优 `W=0.20 s` RMSE/P95=`0.15154/0.24537 m/s`。不要通过延长/密化 window、平滑或 gain 调节救援该结果；下一路线必须另行冻结 joint image-space corner-reprojection pose/twist plan。
+预期 evaluator 在 design 阶段即返回 exit code `2` 与 `RAW_IMAGE_MULTIFRAME_PLANAR_BOARD_VELOCITY_NOT_SUPPORTED`，`selected_window_s=null`、`held_out_accessed_for_promotion=false`。四个 W 的 coverage 均约 `99.80%`、best lag均 `0.00 s`；最优 `W=0.20 s` RMSE/P95=`0.15154/0.24537 m/s`。不要通过延长/密化 window、平滑或 gain 调节救援该结果。
+
+Joint image-space Planar Board pose/twist qualification 同样已冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`。复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_joint_image_space_planar_board_pose_twist.py \
+  --design results/raw_visual_safe_altitude_capture_20260901/combined_s1 \
+  --held-out results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1
+```
+
+预期在 design 阶段返回 exit code `2`，`selected_window_s=null`、`held_out=null`、`held_out_accessed_for_promotion=false`。`W=0.10/0.15/0.20 s` coverage 均约 `99.80%`、best lag均 `0.00 s`、solver/nonfinite failure=`0`，reprojection P95=`0.622/0.640/0.712 px`；但 velocity RMSE/P95 最优仅 `0.15157/0.24528 m/s`，仍未通过 `0.10/0.20 m/s` gate。不要调 loss、solver tolerance、regularization 或窗口救援；下一路线只能先做 GT-offline error-source oracle decomposition，区分 raw image/Board 与 sample-time camera-motion compensation 的误差贡献。
 
 ## 5. 下降和接触安全门
 

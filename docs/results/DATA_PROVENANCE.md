@@ -158,6 +158,8 @@ results/pirmpc_vff025_truth_gated_marine_20260831_*
 
 Raw-image multi-frame Planar Board velocity qualification 使用 plan-only commit `346c1ea` 后的代码，只读取既有 design `results/raw_visual_safe_altitude_capture_20260901/combined_s1`。候选生成阶段不读取 Ground Truth；Ground Truth 仅在完整 source 生成后单独重开 Bag 做评分。design raw image=`1426`、accepted multi-board pose=`984`，`W=0.08/0.12/0.16/0.20 s` coverage 均=`99.80%`、best lag均=`0.00 s`，但 RMSE/P95 最优仅 `0.15154/0.24537 m/s`，因此冻结 `RAW_IMAGE_MULTIFRAME_PLANAR_BOARD_VELOCITY_NOT_SUPPORTED`。由于 design gate 失败，`results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1` 未被 evaluator 打开用于 promotion；没有 held-out retuning、追加 seed 或重跑。
 
+Joint image-space Planar Board pose/twist qualification 使用 plan-only commit `f3f61dd` 后的实现，仍只在相同 `combined_s1` design Bag 上做候选生成与评分。raw-corner source generation 无 Ground Truth 参数，GT 仅在 separate scoring pass 中读取。`W=0.10/0.15/0.20 s` 分别得到 velocity RMSE/P95=`0.15861/0.25509`、`0.15581/0.25121`、`0.15157/0.24528 m/s`，三者 coverage 均=`99.80%`、best lag均=`0.00 s`、solver/nonfinite failure=`0`，reprojection P95 均 `<0.72 px`。因 absolute velocity gate 全部失败，冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`；machine-readable `selected_window_s=null`、`held_out=null`、`held_out_accessed_for_promotion=false`，rigid held-out 仍未被用于 promotion。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：
