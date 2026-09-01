@@ -455,7 +455,7 @@ TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_NOT_SUPPO
 
 fixed-lag velocity safety-confidence discrimination diagnosis 已按冻结边界执行，但在 feature scoring 前触发 `FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_DIAGNOSIS_INSUFFICIENT_COHORT`：只读 `combined_s1 + rigid_body_motion_s1 + PRIMARY` 后，`HAZARD_FALSE_SAFE=101`（3/3 episode）满足门，`TRUE_SAFE_RECON_FALSE_REJECT=12`（combined_s1=7、rigid_s1=5、PRIMARY=0）低于冻结 `>=20`，因此没有计算 AUC、没有选择 feature，更没有读取任何 reserved Bag。
 
-下一阶段如继续该路线，必须先另存并提交 **velocity safety-confidence cohort-expansion diagnosis** 计划。允许把此前 reserved 的 `combined_s2 + rigid_body_motion_s2` 明确转为 expanded diagnosis/design；`combined_s3 + rigid_body_motion_s3 + static_s1_shadow + rollpitch_s1_shadow` 必须继续保持完全未读，留作后续独立 guard qualification。新计划提交前不得读取 s2，且任何 expansion 仍只允许 threshold-free feature discrimination，不得选择 runtime threshold/dwell、不得实现 guard、不得新增 SITL、不得获得 command authority或下降授权。
+velocity safety-confidence cohort-expansion diagnosis 计划已经冻结在 `docs/plans/FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_COHORT_EXPANSION_DIAGNOSIS.md`：只新增 `combined_s2 + rigid_body_motion_s2` 到 diagnosis/design，原 `combined_s1 + rigid_s1 + PRIMARY` 保留；`combined_s3 + rigid_s3 + static_s1_shadow + rollpitch_s1_shadow` 继续完全未读，留作后续独立 guard qualification。cohort 定义、9 个 feature、AUC 门均不变，仅把 cohort episode coverage 门提升为 `>=3/5`、LOEO 要求为至少 4/5 folds evaluable。计划提交并完成 expanded diagnosis 前不得读取 s3/static/rollpitch、不得选择 runtime threshold/dwell、不得实现 guard、不得新增 SITL、不得获得 command authority或下降授权。
 
 ### 5.3 本阶段退出门
 
