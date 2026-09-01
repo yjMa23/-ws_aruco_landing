@@ -45,6 +45,7 @@
 - [TargetStateEstimator joint fixed-lag innovation state reconstruction 理论](reference/TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION.md)
 - [TargetStateEstimator joint fixed-lag innovation state reconstruction 构建与验证](guides/TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_BUILD.md)
 - [TargetStateEstimator joint fixed-lag innovation state reconstruction qualification 计划](plans/TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_QUALIFICATION.md)
+- [TargetStateEstimator joint fixed-lag innovation state reconstruction qualification 结果](results/TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION.md)
 - [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)

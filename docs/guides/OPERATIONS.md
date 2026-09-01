@@ -377,7 +377,24 @@ source ~/ws_sensor_combined/install/setup.bash
   --bag results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline/bag
 ```
 
-下一步只能先冻结 TargetStateEstimator state-error causal correction qualification；`W_env/T_p/T_v` 均不得事后调参，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
+TargetStateEstimator joint fixed-lag innovation state reconstruction qualification 随后完成并冻结 `TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_NOT_SUPPORTED`。position state accuracy 本身通过全部 held-out gate：`w_p_recent=0.2412413368420786`、`w_p_old=-0.09532652847865214`，position P95 ratio=`0.808–0.847`、aggregate RMSE ratio=`0.8111`；PRIMARY/static/rollpitch GT false-open均为 `0`。但 held-out true-safe false-reject=`138/285=48.42%`，velocity channel 参与 `135` 个，因此 reconstructed velocity 仍不得直接进入 Landing Window hard threshold。复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/evaluate_target_state_estimator_joint_fixed_lag_innovation_state_reconstruction.py \
+  --design-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s1/bag \
+  --design-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s1/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s2/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s3/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s2/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s3/bag \
+  --primary-new-rigid results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline/bag \
+  --static-challenge results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/static_s1_shadow/bag \
+  --rollpitch-challenge results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/rollpitch_s1_shadow/bag
+```
+
+该 evaluator 按冻结 safety gate 返回非零。下一步必须先保存并提交 fixed-lag velocity safety-confidence discrimination diagnosis 计划；不得根据本结果重拟合 velocity coefficients、放宽 `0.15 m/s` 或 false-reject gate，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
 
 ## 5. 下降和接触安全门
 

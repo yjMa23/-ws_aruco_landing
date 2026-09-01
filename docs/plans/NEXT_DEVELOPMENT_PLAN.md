@@ -441,17 +441,19 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：TargetStateEstimator state-error causal correction qualification
+### 5.2 下一最高价值任务：fixed-lag velocity safety-confidence discrimination diagnosis
 
-combined residual false-open causal diagnosis 已完成并冻结：
+TargetStateEstimator joint fixed-lag innovation state reconstruction 已按冻结 split 完成 qualification，并冻结：
 
 ```text
-COMMON_TARGET_STATE_ESTIMATOR_STATE_ERROR
+TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_NOT_SUPPORTED
 ```
 
-在 PRIMARY combined-guard replay 的两个 residual false-open 中，candidate availability 都是 `100%`、estimator update/status/timing 都正常，但对应 candidate unsafe evidence 只有 position `6/20=30%`、velocity `2/20=10%`，不满足预注册 `>=70%` persistence-dropout 条件。source attribution 则在两个 residual 都满足 deck-state dominance：position dwell 的 TargetStateEstimator/PX4 UAV position-error median=`0.10396/0.05018 m`、20/20 样本 deck error 更大；velocity dwell 的 deck/UAV velocity-error median=`0.20406/0.03457 m/s`、20/20 deck error 更大。relative-state reconstruction error median 仅 `0.00510 m / 0.00309 m/s`，说明 downstream Landing Window/replay 算术基本忠实，主要误差来自 upstream deck-state estimation。
+这不是 state-accuracy failure。9 个 Bag 的 production CV-KF exact replay 全 PASS；position design-only fit 得到 `w_p_recent=0.2412413368420786`、`w_p_old=-0.09532652847865214`、`rank=2`、`condition=3.1613`。四个 historical held-out episode joint availability=`100%`，position P95 ratio=`0.808–0.847`、aggregate position RMSE ratio=`0.8111`、position mean 4/4 改善，继承的 velocity P95 ratio=`0.820–0.886`，全部通过 state-error gate。PRIMARY/static/rollpitch candidate replay 也全部 GT false-open=`0`，rollpitch GT-valid production-open retention=`100%`。
 
-因此下一步不再继续叠加 downstream veto timer。TargetStateEstimator joint fixed-lag innovation state reconstruction 的理论、构建与 qualification 计划已经冻结：position 只使用 production KF 的 accepted measurement innovation，按 `0.40 s` history / `0.20 s` two-bin 做 zero-intercept shared-N/E reconstruction；velocity 继续严格使用已冻结 `1.0841008128249028/-0.24123558180605872`，不重新拟合。position coefficients 只能由历史 `combined_s1 + rigid_body_motion_s1` 识别，PRIMARY、seed2-3、static/rollpitch 全部是 challenge/held-out。完整计划见 `docs/plans/TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_QUALIFICATION.md`。资格审查完成前不得调 process/measurement noise、不得改 `W_env/T_p/T_v`、不得修改 production estimator/Landing Window、不得新增 SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+真正失败的是 held-out true-safe false-reject：`138/285=48.42%`，四轮分别 `39.66–57.97%`，远超冻结 aggregate `15%` / per-episode `25%`。其中 velocity channel 参与 `135` 个 false-reject，position channel 只参与 `10` 个（两者重叠 `7`）。因此 position innovation reconstruction 保留为强离线正证据，但“把 reconstructed velocity 直接作为 Landing Window hard-threshold state”继续明确禁止。
+
+下一阶段必须先另存并提交 **fixed-lag velocity safety-confidence discrimination diagnosis**：只用现有 frozen Bags，把 held-out true-safe direct-reconstruction false-reject cohort 与 PRIMARY 已知 velocity false-safe/residual cohort 做因果特征对照，检查 production-vs-reconstruction vector disagreement、direction cosine、correction magnitude、innovation-history activity/age 等 online-available量是否存在跨 episode 可复现分离。该阶段只诊断，不选择新阈值、不拟合 guard、不生成新 SITL；诊断完成前不得实现 position estimator shadow、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority或下降授权。
 
 ### 5.3 本阶段退出门
 

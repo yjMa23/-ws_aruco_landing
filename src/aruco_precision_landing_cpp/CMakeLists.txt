@@ -551,6 +551,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME target_state_estimator_joint_fixed_lag_innovation_state_reconstruction_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_target_state_estimator_joint_fixed_lag_innovation_state_reconstruction.py
+  )
+  set_tests_properties(
+    target_state_estimator_joint_fixed_lag_innovation_state_reconstruction_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME paper_results_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_paper_results.py
   )
