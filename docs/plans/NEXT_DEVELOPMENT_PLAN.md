@@ -441,23 +441,23 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：DeckMotionEstimator KF acceleration temporal error structure diagnosis
+### 5.2 下一最高价值任务：Velocity-assisted acceleration observer design
 
-K0 causal forecast diagnosis 已完成并冻结 `KF_CAUSAL_ACCELERATION_FORECAST_NOT_SUPPORTED`。两个 episode 的 provenance、`127/114` cohort 与 KZ0 baseline 均精确复现；KJ1 availability=`100%`、future usage=`0`，但 pooled RMSE 相对 KZ0 恶化到 `1.0990×/1.0967×`，shared/full-future 仅 `17/127=13.39%`、`11/114=9.65%`，rigid shared count 还从 KZ0 的 `15` 降到 `11`。因此不得继续在同一 K0 history 上调 window/gain/filter/clipping，也不进入 sequence-controller shadow。
+K0 temporal error structure diagnosis 已完成并冻结 `KF_ACCELERATION_TEMPORAL_LAG_DOMINANT`。两个 episode 都精确复现 `622/622` replay 与 `127/114` cohort；zero-lag K0 RMSE=`0.39717/0.37237 m/s²`，在固定 lag grid 上随 lag 单调下降，到上界 `0.30 s` 时为 `0.28414/0.26923 m/s²`，best/zero ratio=`0.71543/0.72303`、direction cosine median=`0.92434/0.94207`。由于 minimum 落在 grid 上界，只能解释为至少约 `0.30 s` 量级的稳定 lag-dominant 成分，不能声称精确 delay=0.30 s。scalar-gain correction 未达到 amplitude-dominant 门。
 
-下一阶段计划、理论与构建说明已经在执行前保存：
+下一阶段模型计划、理论与构建说明已在任何实现前保存：
 
 ```text
-docs/plans/DECK_MOTION_KF_ACCELERATION_TEMPORAL_ERROR_STRUCTURE_DIAGNOSIS.md
-docs/reference/DECK_MOTION_KF_ACCELERATION_TEMPORAL_ERROR_STRUCTURE_DIAGNOSIS.md
-docs/guides/DECK_MOTION_KF_ACCELERATION_TEMPORAL_ERROR_STRUCTURE_DIAGNOSIS_BUILD.md
+docs/plans/DECK_MOTION_VELOCITY_ASSISTED_ACCELERATION_OBSERVER_DESIGN.md
+docs/reference/DECK_MOTION_VELOCITY_ASSISTED_ACCELERATION_OBSERVER_DESIGN.md
+docs/guides/DECK_MOTION_VELOCITY_ASSISTED_ACCELERATION_OBSERVER_DESIGN_BUILD.md
 ```
 
-该阶段仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，复用 exact K0 replay 与 offline physical Ground Truth。固定诊断 lag grid=`{0,0.05,...,0.30}s`，只判断 K0 error 是否主要由稳定 causal lag、幅值衰减或无法由低阶时间结构解释；diagnostic lag/gain 不得进入 runtime。
+唯一候选 VA0 是 horizontal `[v,a]` 两状态 causal observer：沿用 production white-jerk process model，但把已有 causal quadratic-fit velocity 及其 fitted covariance 作为直接 velocity measurement；fitted acceleration 不进入 observer。实现只允许 read-only fitted-velocity/covariance diagnostics 与 offline observer，不改 production estimator/controller。
 
-只有两个场景对同一误差机制给出一致、达到预注册效果门的证据，才允许据此设计下一版 acceleration observer architecture。否则冻结 low-order temporal structure unsupported，进入固定结构 acceleration-state observer redesign；禁止通过 seed2/3、新 SITL 或参数搜索救结果。
+Design 仍只读取 `combined_s1_control + rigid_body_motion_s1_control`。只有两场景同时达到 availability、current RMSE、best lag 和 current-ZOH shared-count 的预注册门，才允许后续 seed2/3 held-out replay；本阶段不得读取 held-out、不调 Q/R scale/window/initialization。
 
-Landing Window/state machine 继续使用 production estimator；future horizontal twist、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
+Landing Window/state machine 继续使用 production estimator；future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
 ### 5.3 本阶段退出门
 
