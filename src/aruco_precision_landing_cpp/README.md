@@ -91,7 +91,9 @@ shadow-only replay provenance topic，并完成 replay-observable Marine 正式 
 
 Raw-image multi-frame Planar Board velocity offline qualification 已冻结 `RAW_IMAGE_MULTIFRAME_PLANAR_BOARD_VELOCITY_NOT_SUPPORTED`。design `combined_s1` 通过 raw image 重新检测与 production-style planar PnP 得到 `984` 个合法 pose，四个预注册 trailing window 的 velocity coverage 均 `99.80%`、best lag均 `0 s`，但最优 `W=0.20 s` RMSE/P95=`0.15154/0.24537 m/s`，因此没有 design-qualified window，rigid held-out 未读取。
 
-Joint image-space Planar Board pose/twist offline qualification 随后冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`。`W=0.10/0.15/0.20 s` coverage 均 `99.80%`，solver/nonfinite failure=`0`、best lag=`0 s`、reprojection P95 `<0.72 px`，但最优 horizontal velocity RMSE/P95仍只有 `0.15157/0.24528 m/s`；design 未选出 window，rigid held-out 继续未访问。两个 evaluator 均不修改本包 production node/config；下一步仅允许 offline oracle decomposition 定位 image/Board 与 PX4 sample-time camera-motion compensation 的误差来源。
+Joint image-space Planar Board pose/twist offline qualification 随后冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`。`W=0.10/0.15/0.20 s` coverage 均 `99.80%`，solver/nonfinite failure=`0`、best lag=`0 s`、reprojection P95 `<0.72 px`，但最优 horizontal velocity RMSE/P95仍只有 `0.15157/0.24528 m/s`；design 未选出 window，rigid held-out 继续未访问。
+
+GT-offline joint visual-twist error-source decomposition 随后冻结 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`。B0=`0.15157/0.24528`、O1 real-corners+GT-camera=`0.03959/0.06006`、O2 ideal-corners+PX4-camera=`0.22198/0.25446`、O3 ideal+GT=`0.03904/0.05723 m/s`；O1/O3 best lag均=`0.10 s=W/2`。由于 O3 numerical-sanity gate 失败，sensor-layer 四分类未正式生效。所有 evaluator 均不修改本包 production node/config；下一步只允许诊断 constant-twist trailing-window endpoint/midpoint 时间语义。
 
 ## 主要状态
 

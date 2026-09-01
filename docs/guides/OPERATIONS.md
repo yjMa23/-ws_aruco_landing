@@ -578,7 +578,19 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   --held-out results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1
 ```
 
-预期在 design 阶段返回 exit code `2`，`selected_window_s=null`、`held_out=null`、`held_out_accessed_for_promotion=false`。`W=0.10/0.15/0.20 s` coverage 均约 `99.80%`、best lag均 `0.00 s`、solver/nonfinite failure=`0`，reprojection P95=`0.622/0.640/0.712 px`；但 velocity RMSE/P95 最优仅 `0.15157/0.24528 m/s`，仍未通过 `0.10/0.20 m/s` gate。不要调 loss、solver tolerance、regularization 或窗口救援；下一路线只能先做 GT-offline error-source oracle decomposition，区分 raw image/Board 与 sample-time camera-motion compensation 的误差贡献。
+预期在 design 阶段返回 exit code `2`，`selected_window_s=null`、`held_out=null`、`held_out_accessed_for_promotion=false`。`W=0.10/0.15/0.20 s` coverage 均约 `99.80%`、best lag均 `0.00 s`、solver/nonfinite failure=`0`，reprojection P95=`0.622/0.640/0.712 px`；但 velocity RMSE/P95 最优仅 `0.15157/0.24528 m/s`，仍未通过 `0.10/0.20 m/s` gate。不要调 loss、solver tolerance、regularization 或窗口救援。
+
+Joint visual-twist error-source oracle decomposition 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/diagnose_joint_visual_twist_error_source_oracle.py \
+  results/raw_visual_safe_altitude_capture_20260901/combined_s1
+```
+
+预期 B0=`0.15157/0.24528 m/s`，O1(real corners+GT camera)=`0.03959/0.06006 m/s`，O2(ideal corners+PX4 camera)=`0.22198/0.25446 m/s`，O3(ideal corners+GT camera)=`0.03904/0.05723 m/s`。O1/O3 best lag 均为 `0.10 s`。由于 O3 未通过预注册 `0.02/0.04 m/s` 与 `0.05 s` numerical-sanity gate，结论必须保持 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`，不得直接改写为 camera-motion-dominant；下一步先诊断 `W=0.20 s` constant-twist 输出为何呈现 `W/2=0.10 s` endpoint-time 偏差。
 
 ## 5. 下降和接触安全门
 

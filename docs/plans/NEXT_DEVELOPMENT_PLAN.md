@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Joint visual-twist error-source oracle decomposition
+### 5.2 下一最高价值任务：Constant-twist endpoint-time semantics diagnosis
 
 Raw visual evidence semantics audit 已完成并冻结 `RAW_VISUAL_SENSOR_INPUT_SUFFICIENT_WITHOUT_DEBUG_OUTPUT`。代码/数据流审计确认：raw image 与 camera_info 是 image-space reconstruction 的底层 sensor evidence；detector config/Planar Board 几何和 camera-to-body extrinsic 是 static config；PX4 vehicle odometry 是 local-NED/sample-time runtime state；`/aruco/debug_image`、`/aruco/pose`、marker count/reprojection 等均为可由底层输入重算的 derived diagnostics。combined capture同时保存了 1426 raw images、1426 camera_info、4679 vehicle-odometry records，episode detector/controller config与repo完全一致，因此 lower-level reconstruction inputs齐全。原 `RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_DEBUG_PAIRING_GATE_FAILED` 继续保留，不能改写为旧 contract PASS。
 
@@ -453,7 +453,9 @@ Raw visual evidence semantics audit 已完成并冻结 `RAW_VISUAL_SENSOR_INPUT_
 
 Joint image-space multi-frame corner-reprojection pose/twist qualification 也已按独立 plan/reference/build 完成并冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`。design `combined_s1` 的 `W=0.10/0.15/0.20 s` coverage 均=`99.80%`、solver/nonfinite failure=`0`、best lag均=`0.00 s`、reprojection P95=`0.622/0.640/0.712 px`；但 horizontal velocity RMSE/P95 最优 `W=0.20 s` 仍仅=`0.15157/0.24528 m/s`，几乎与前一 framewise route 的 `0.15154/0.24537 m/s` 相同。design gate 失败后 held-out 仍未访问；禁止继续改 W、loss、optimizer tolerance、regularization、gain 或把 joint source 注入 CA。
 
-下一阶段只允许先做 **joint visual-twist error-source oracle decomposition**，目标是区分约 `0.15 m/s` 精度地板主要来自 raw image/Board observation、sample-time UAV/camera pose compensation，还是两者交互。该阶段必须先保存 plan/reference/build，再在 `combined_s1` 上预注册并比较至少：recorded raw corners+PX4 camera motion baseline、raw corners+GT UAV-pose oracle、ideal GT-consistent corners+PX4 camera-motion oracle、ideal corners+GT camera-motion numerical upper bound。Ground Truth 仅用于离线 oracle decomposition，不得产生 production 候选、不得读取 rigid held-out 做调参；只有根因得到明确分离后才允许提出下一种 runtime-observable source architecture。
+Joint visual-twist error-source oracle decomposition 已按 plan-only commit `26a6c05` 完成，但预注册 O3 numerical sanity gate失败，因此正式冻结 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`，没有越过规则直接宣称 sensor-layer dominant。B0 精确复现 `0.15157/0.24528 m/s`；O1 real-corners+GT-camera 降到 RMSE/P95=`0.03959/0.06006 m/s`，O2 ideal-corners+PX4-camera 为 `0.22198/0.25446 m/s`，O3 ideal-corners+GT-camera 为 `0.03904/0.05723 m/s`。O1/O3 均 best lag=`0.10 s`，恰好等于 frozen `W=0.20 s` 的一半；O3 因未达到预注册 `<=0.02/0.04 m/s` 且 lag `<=0.05 s` sanity gate，使 planned O1/O2 四分类不得生效。rigid held-out 未访问。
+
+下一阶段只允许先做 **constant-twist endpoint-time semantics diagnosis**：固定 O3 ideal corners + GT camera motion，不改 raw sensor/source，不读取 held-out，预注册比较当前 joint solver 输出与 GT current velocity、GT trailing-window average/midpoint velocity、以及 constant-acceleration endpoint fit 的 oracle 关系，验证 `best lag=W/2` 是否确由 trailing constant-twist model 的 midpoint/average semantics 导致。若该假设被证实，才允许另行规划 constant-acceleration joint image-space endpoint-velocity candidate；若不成立，则回到 GT time/frame/coordinate consistency 诊断，禁止直接继续 runtime estimator 调参。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 

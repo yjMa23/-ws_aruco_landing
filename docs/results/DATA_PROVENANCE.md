@@ -160,6 +160,8 @@ Raw-image multi-frame Planar Board velocity qualification 使用 plan-only commi
 
 Joint image-space Planar Board pose/twist qualification 使用 plan-only commit `f3f61dd` 后的实现，仍只在相同 `combined_s1` design Bag 上做候选生成与评分。raw-corner source generation 无 Ground Truth 参数，GT 仅在 separate scoring pass 中读取。`W=0.10/0.15/0.20 s` 分别得到 velocity RMSE/P95=`0.15861/0.25509`、`0.15581/0.25121`、`0.15157/0.24528 m/s`，三者 coverage 均=`99.80%`、best lag均=`0.00 s`、solver/nonfinite failure=`0`，reprojection P95 均 `<0.72 px`。因 absolute velocity gate 全部失败，冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`；machine-readable `selected_window_s=null`、`held_out=null`、`held_out_accessed_for_promotion=false`，rigid held-out 仍未被用于 promotion。
 
+Joint visual-twist error-source oracle decomposition 使用 plan-only commit `26a6c05` 后的代码，只读取 `combined_s1`。common cohort=`984`，GT pose missing=`0`，ideal projection failure=`0`。B0 精确复现 `0.15157/0.24528 m/s`；O1(real corners+GT camera)=`0.03959/0.06006 m/s`，O2(ideal corners+PX4 camera)=`0.22198/0.25446 m/s`，O3(ideal corners+GT camera)=`0.03904/0.05723 m/s`。O1/O3 best lag均=`0.10 s`。由于 O3 未通过预注册 `RMSE<=0.02/P95<=0.04/best-lag<=0.05` numerical-sanity gate，冻结 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`；planned O1/O2 sensor-layer classification 未正式生效。rigid held-out 未访问，GT 仅用于 offline oracle decomposition。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：
