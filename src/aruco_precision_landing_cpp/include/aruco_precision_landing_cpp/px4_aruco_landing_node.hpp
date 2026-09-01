@@ -9,6 +9,7 @@
 #include "aruco_precision_landing_cpp/deck_motion_estimator.hpp"
 #include "aruco_precision_landing_cpp/deck_plane_geometry.hpp"
 #include "aruco_precision_landing_cpp/final_descent_controller.hpp"
+#include "aruco_precision_landing_cpp/fixed_lag_innovation_reconstruction.hpp"
 #include "aruco_precision_landing_cpp/gnss_rendezvous_guidance.hpp"
 #include "aruco_precision_landing_cpp/landing_window.hpp"
 #include "aruco_precision_landing_cpp/predictive_landing_window.hpp"
@@ -217,6 +218,12 @@ private:
   void publish_predicted_deck_pose(const rclcpp::Time & now);
   void publish_tracking_velocity_setpoint(const rclcpp::Time & now);
   void publish_relative_mpc_debug(const rclcpp::Time & now);
+  void reset_fixed_lag_innovation_mpc_shadow_solver();
+  void update_fixed_lag_innovation_mpc_shadow(
+    const rclcpp::Time & now,
+    bool terminal_phase,
+    TrackingControlMode tracking_mode,
+    const RelativeMpcInput & production_input);
   void publish_effective_relative_velocity_gain();
   void publish_estimated_deck_acceleration(const rclcpp::Time & now);
   void publish_estimated_deck_attitude();
@@ -371,6 +378,7 @@ private:
   double relative_mpc_time_limit_s_{0.02};
   bool relative_mpc_warm_start_enabled_{true};
   double relative_mpc_active_constraint_tolerance_{1.0e-3};
+  bool fixed_lag_innovation_mpc_shadow_enabled_{false};
   double deck_attitude_filter_gain_{0.20};
   double deck_attitude_minimum_upward_normal_component_{0.50};
   bool deck_plane_geometry_enabled_{true};
@@ -614,6 +622,10 @@ private:
   bool relative_mpc_debug_valid_{false};
   std::uint32_t relative_mpc_fallback_count_{0U};
   Eigen::Vector2d last_relative_mpc_control_xy_{Eigen::Vector2d::Zero()};
+  FixedLagInnovationQueryResult fixed_lag_innovation_shadow_query_{};
+  RelativeMpcResult fixed_lag_innovation_shadow_mpc_result_{};
+  Eigen::Vector2d last_fixed_lag_innovation_shadow_control_xy_{Eigen::Vector2d::Zero()};
+  std::uint64_t fixed_lag_innovation_shadow_control_sequence_{0U};
 
   std::unique_ptr<GnssRendezvousGuidance> gnss_guidance_;
   std::unique_ptr<VisualHandoverGuidance> visual_guidance_;
@@ -622,12 +634,14 @@ private:
   std::uint64_t deck_motion_shadow_replay_event_sequence_{0U};
   std::uint64_t target_state_estimator_replay_sequence_{0U};
   std::unique_ptr<TargetStateEstimator> target_state_estimator_;
+  std::unique_ptr<FixedLagInnovationReconstruction> fixed_lag_innovation_reconstruction_;
   std::unique_ptr<DeckMotionEstimator> deck_motion_estimator_;
   std::unique_ptr<VerticalStateEstimator> vertical_state_estimator_;
   std::unique_ptr<MotionPredictor> motion_predictor_;
   std::unique_ptr<MovingTargetTrackingController> tracking_controller_;
   std::unique_ptr<MovingTargetTrackingController> rule_based_fallback_controller_;
   std::unique_ptr<RelativeMpcController> relative_mpc_controller_;
+  std::unique_ptr<RelativeMpcController> fixed_lag_innovation_shadow_mpc_controller_;
   std::unique_ptr<VehiclePoseHistory> vehicle_pose_history_;
   std::unique_ptr<DeckAttitudeEstimator> deck_attitude_estimator_;
   std::unique_ptr<DeckAttitudeEstimator> deck_plane_shadow_attitude_estimator_;
@@ -677,6 +691,10 @@ private:
   rclcpp::Publisher<std_msgs::msg::UInt32>::SharedPtr relative_mpc_active_constraints_pub_;
   rclcpp::Publisher<nav_msgs::msg::Odometry>::SharedPtr relative_mpc_state_pub_;
   rclcpp::Publisher<nav_msgs::msg::Path>::SharedPtr relative_mpc_predicted_path_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
+    fixed_lag_innovation_shadow_control_replay_pub_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr
+    fixed_lag_innovation_shadow_status_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr
     effective_relative_velocity_gain_pub_;
   rclcpp::Publisher<geometry_msgs::msg::TwistStamped>::SharedPtr

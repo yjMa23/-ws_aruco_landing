@@ -27,6 +27,8 @@ Options:
   --camera-model px4-default|close-range Select camera near clip profile (default: close-range)
   --gnss-profile ideal|noisy             Select deck GNSS sensor profile (default: ideal; historical-compatible)
   --tracking-mode MODE                   Override tracking.mode
+  --enable-fixed-lag-innovation-mpc-shadow
+                                         Enable default-off fixed-lag innovation MPC shadow diagnostics only
   --prediction-horizon SEC               Override additional prediction horizon
   --prediction-reference-lookahead SEC   Override prediction-informed horizontal reference lookahead (max: 0.55)
   --velocity-ff-gain GAIN                Override deck velocity feedforward gain
@@ -99,6 +101,7 @@ auto_confirm_controller="false"
 camera_model_profile="close-range"
 gnss_profile="ideal"
 tracking_mode="PREDICTED_POSITION_VELOCITY_FF"
+fixed_lag_innovation_mpc_shadow_enabled="false"
 control_rate_hz="20.0"
 relative_mpc_sample_period_s="0.05"
 relative_mpc_horizon_steps="20"
@@ -209,6 +212,10 @@ while (($#)); do
       tracking_mode="$2"
       tuning_override="true"
       shift 2
+      ;;
+    --enable-fixed-lag-innovation-mpc-shadow)
+      fixed_lag_innovation_mpc_shadow_enabled="true"
+      shift
       ;;
     --control-rate-hz)
       (($# >= 2)) || die "--control-rate-hz requires a value"
@@ -818,6 +825,7 @@ if [[ "$dry_run" == "true" ]]; then
   echo "gnss_profile=$gnss_profile"
   echo "rendezvous_altitude_m=$rendezvous_altitude_m"
   echo "tracking_mode=$tracking_mode"
+  echo "fixed_lag_innovation_mpc_shadow_enabled=$fixed_lag_innovation_mpc_shadow_enabled"
   echo "control_rate_hz=$control_rate_hz"
   echo "relative_mpc_sample_period_s=$relative_mpc_sample_period_s"
   echo "relative_mpc_horizon_steps=$relative_mpc_horizon_steps"
@@ -1272,6 +1280,8 @@ if [[ "$record" == "true" ]]; then
     /landing/relative_mpc/active_constraints
     /landing/relative_mpc/current_state
     /landing/relative_mpc/predicted_path
+    /landing/fixed_lag_innovation_mpc_shadow/replay_provenance/control
+    /landing/fixed_lag_innovation_mpc_shadow/status
     /landing/effective_relative_velocity_gain
     /landing/estimated_deck_acceleration
     /landing/estimated_deck_attitude
@@ -1364,6 +1374,7 @@ start_process "landing controller" ros2 launch \
   use_sim_time:=true \
   "rendezvous_altitude_m:=$rendezvous_altitude_m" \
   "tracking_mode:=$tracking_mode" \
+  "fixed_lag_innovation_mpc_shadow_enabled:=$fixed_lag_innovation_mpc_shadow_enabled" \
   "control_rate_hz:=$control_rate_hz" \
   "relative_mpc_sample_period_s:=$relative_mpc_sample_period_s" \
   "relative_mpc_horizon_steps:=$relative_mpc_horizon_steps" \

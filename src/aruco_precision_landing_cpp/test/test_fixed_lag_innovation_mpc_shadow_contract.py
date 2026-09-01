@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Static/runtime-free contracts for the default-off fixed-lag MPC shadow integration."""
+
+from __future__ import annotations
+
+import math
+import sys
+import unittest
+from pathlib import Path
+
+import yaml
+
+WORKSPACE = Path(__file__).resolve().parents[3]
+SCRIPTS = WORKSPACE / "scripts"
+if str(SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS))
+
+from evaluate_fixed_lag_innovation_mpc_shadow import (  # noqa: E402
+    FIELD_COUNT,
+    FIELD_NAMES,
+    parse_shadow_values,
+)
+
+PACKAGE = WORKSPACE / "src" / "aruco_precision_landing_cpp"
+NODE = PACKAGE / "src" / "px4_aruco_landing_node.cpp"
+HEADER = PACKAGE / "include" / "aruco_precision_landing_cpp" / "fixed_lag_innovation_reconstruction.hpp"
+CONFIG = PACKAGE / "config" / "px4_aruco_landing.yaml"
+START_SITL = WORKSPACE / "scripts" / "start_sitl.sh"
+
+
+class FixedLagInnovationMpcShadowContractTest(unittest.TestCase):
+    def test_numeric_replay_schema_is_exactly_31_finite_fields(self) -> None:
+        self.assertEqual(FIELD_COUNT, 31)
+        self.assertEqual(FIELD_NAMES[0], "sequence")
+        self.assertEqual(FIELD_NAMES[-1], "tracking_mode")
+        values = [0.0] * FIELD_COUNT
+        values[2] = 1.0
+        values[4] = 1.0
+        values[21] = 1.0
+        values[25] = 1.0
+        values[28] = 1.0
+        record = parse_shadow_values(values, 1.0)
+        self.assertTrue(record.flag("candidate_valid"))
+        with self.assertRaisesRegex(ValueError, "expected 31"):
+            parse_shadow_values(values[:-1], 1.0)
+        bad = values.copy()
+        bad[12] = math.nan
+        with self.assertRaisesRegex(ValueError, "finite"):
+            parse_shadow_values(bad, 1.0)
+
+    def test_yaml_default_is_false_and_only_enable_is_runtime_parameter(self) -> None:
+        config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))[
+            "px4_aruco_landing_node"
+        ]["ros__parameters"]
+        self.assertIs(config["fixed_lag_innovation_mpc_shadow.enabled"], False)
+        self.assertEqual(
+            [key for key in config if key.startswith("fixed_lag_innovation_mpc_shadow.")],
+            ["fixed_lag_innovation_mpc_shadow.enabled"],
+        )
+        source = NODE.read_text(encoding="utf-8")
+        self.assertEqual(source.count('"fixed_lag_innovation_mpc_shadow.enabled"'), 1)
+        for forbidden_parameter in (
+            "fixed_lag_innovation_mpc_shadow.history_window",
+            "fixed_lag_innovation_mpc_shadow.recent_boundary",
+            "fixed_lag_innovation_mpc_shadow.w_recent",
+            "fixed_lag_innovation_mpc_shadow.w_old",
+        ):
+            self.assertNotIn(forbidden_parameter, source)
+
+    def test_frozen_constants_live_only_in_ros_free_reconstruction_class(self) -> None:
+        header = HEADER.read_text(encoding="utf-8")
+        self.assertIn("kHistoryWindowS = 0.40", header)
+        self.assertIn("kRecentBoundaryS = 0.20", header)
+        self.assertIn("kLatestEventMaxAgeS = 0.20", header)
+        self.assertIn("kRecentWeight = 1.0841008128249028", header)
+        self.assertIn("kOldWeight = -0.24123558180605872", header)
+
+    def test_shadow_solver_is_independent_and_only_created_when_enabled(self) -> None:
+        source = NODE.read_text(encoding="utf-8")
+        construction = source.index("if (fixed_lag_innovation_mpc_shadow_enabled_)")
+        shadow_create = source.index(
+            "fixed_lag_innovation_shadow_mpc_controller_ =", construction
+        )
+        production_create = source.index("relative_mpc_controller_ =")
+        self.assertLess(production_create, construction)
+        self.assertLess(construction, shadow_create)
+        self.assertIn(
+            "std::make_unique<RelativeMpcController>(mpc_parameters)",
+            source[shadow_create : shadow_create + 300],
+        )
+
+    def test_shadow_update_copies_production_input_and_has_no_production_command_write(self) -> None:
+        source = NODE.read_text(encoding="utf-8")
+        start = source.index("void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow(")
+        end = source.index("void Px4ArucoLandingNode::publish_relative_mpc_debug", start)
+        body = source[start:end]
+        self.assertIn("RelativeMpcInput shadow_input = production_input;", body)
+        self.assertIn(
+            "shadow_input.relative_state.tail<2>() =\n      fixed_lag_innovation_shadow_query_.shadow_relative_velocity_xy;",
+            body,
+        )
+        self.assertIn(
+            "shadow_input.previous_control_xy = shadow_previous_control_xy;", body
+        )
+        self.assertNotIn("set_horizontal_acceleration_feedforward", body)
+        self.assertNotIn("set_velocity_feedforward", body)
+        self.assertNotIn("set_target(", body)
+        self.assertNotIn("transition_to(", body)
+        self.assertNotIn("relative_mpc_result_ =", body)
+        self.assertNotIn("last_relative_mpc_control_xy_ =", body)
+        self.assertNotIn("relative_mpc_fallback_count_", body)
+        self.assertNotIn("landing_window_", body)
+
+    def test_failure_and_terminal_paths_reset_only_shadow_solver_state(self) -> None:
+        source = NODE.read_text(encoding="utf-8")
+        reset_start = source.index(
+            "void Px4ArucoLandingNode::reset_fixed_lag_innovation_mpc_shadow_solver()"
+        )
+        update_start = source.index(
+            "void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow(", reset_start
+        )
+        reset_body = source[reset_start:update_start]
+        self.assertIn("last_fixed_lag_innovation_shadow_control_xy_.setZero();", reset_body)
+        self.assertIn("fixed_lag_innovation_shadow_mpc_controller_->reset();", reset_body)
+        for forbidden in (
+            "relative_mpc_controller_->reset()",
+            "last_relative_mpc_control_xy_",
+            "relative_mpc_fallback_count_",
+        ):
+            self.assertNotIn(forbidden, reset_body)
+        update_end = source.index("void Px4ArucoLandingNode::publish_relative_mpc_debug", update_start)
+        update_body = source[update_start:update_end]
+        self.assertIn("if (terminal_phase)", update_body)
+        self.assertIn("kTerminalPhase", update_body)
+        self.assertGreaterEqual(
+            update_body.count("reset_fixed_lag_innovation_mpc_shadow_solver();"), 4
+        )
+
+    def test_history_uses_same_estimator_sequence_and_resets_with_estimator(self) -> None:
+        source = NODE.read_text(encoding="utf-8")
+        self.assertIn(
+            "const std::uint64_t estimator_replay_sequence = "
+            "target_state_estimator_replay_sequence_++;",
+            source,
+        )
+        observe = source.index("fixed_lag_innovation_reconstruction_->observe(")
+        replay = source.index("target_estimator_replay_msg.data = {", observe)
+        self.assertIn("estimator_replay_sequence,", source[observe:replay])
+        self.assertIn(
+            "static_cast<double>(estimator_replay_sequence)", source[replay : replay + 250]
+        )
+        self.assertEqual(
+            source.count("fixed_lag_innovation_reconstruction_->reset();"),
+            source.count("target_state_estimator_->reset();"),
+        )
+
+    def test_shadow_topics_are_published_and_recorded(self) -> None:
+        source = NODE.read_text(encoding="utf-8")
+        recorder = START_SITL.read_text(encoding="utf-8")
+        for topic in (
+            "/landing/fixed_lag_innovation_mpc_shadow/replay_provenance/control",
+            "/landing/fixed_lag_innovation_mpc_shadow/status",
+        ):
+            self.assertIn(topic, source)
+            self.assertIn(topic, recorder)
+
+
+if __name__ == "__main__":
+    unittest.main()

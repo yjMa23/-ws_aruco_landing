@@ -16,6 +16,8 @@ if str(SCRIPTS) not in sys.path:
 from analyze_causal_fixed_lag_innovation_reconstruction import (  # noqa: E402
     DESIGN_EPISODES,
     HELD_OUT_EPISODES,
+    FROZEN_W_OLD,
+    FROZEN_W_RECENT,
     MAX_DESIGN_CONDITION,
     NOT_IDENTIFIABLE,
     NOT_SUPPORTED,
@@ -24,8 +26,10 @@ from analyze_causal_fixed_lag_innovation_reconstruction import (  # noqa: E402
     FixedLagFit,
     ReconstructionCandidate,
     TwoBinFeature,
+    build_causal_history_index,
     conclusion_for,
     fit_fixed_lag_coefficients,
+    frozen_applied_fit,
     held_out_gate,
     reconstruction_candidate,
     run_sequence,
@@ -50,11 +54,13 @@ def event(
     sequence: int,
     bag_time: float,
     *,
+    receipt_time: float | None = None,
     sample_time: float | None = None,
     status: int = STATUS_UPDATED,
     correction: tuple[float, float] | None = (0.01, 0.0),
     valid: bool = True,
 ) -> EstimatorReplayEvent:
+    receipt_time = bag_time if receipt_time is None else receipt_time
     sample_time = bag_time if sample_time is None else sample_time
     correction_valid = valid and status == STATUS_UPDATED and correction is not None
     cx = correction[0] if correction is not None else None
@@ -62,7 +68,7 @@ def event(
     return EstimatorReplayEvent(
         sequence=sequence,
         bag_time_s=bag_time,
-        receipt_time_s=bag_time,
+        receipt_time_s=receipt_time,
         sample_time_s=sample_time,
         status=status,
         estimate_valid=valid,
@@ -185,6 +191,43 @@ class CausalFixedLagInnovationReconstructionTest(unittest.TestCase):
         self.assertTrue(feature.valid)
         self.assertAlmostEqual(feature.recent_x, 9.0)
         self.assertAlmostEqual(feature.old_x, 1.0)
+
+    def test_receipt_time_mode_separates_commit_visibility_from_age_time(self) -> None:
+        events = [
+            event(0, 10.00, receipt_time=0.00, correction=(0.0, 0.0)),
+            event(1, 10.10, receipt_time=0.10, correction=(1.0, 0.0)),
+            event(2, 10.20, receipt_time=0.20, correction=(2.0, 0.0)),
+            event(3, 10.30, receipt_time=0.30, correction=(3.0, 0.0)),
+            # Receipt metadata is already old enough for the query, but this update has
+            # not been committed/published at the control-cycle bag time yet.
+            event(4, 10.50, receipt_time=0.35, correction=(100.0, 0.0)),
+        ]
+        index = build_causal_history_index(events, "receipt")
+        feature = two_bin_feature(
+            sample(10.40), index, query_time_s=0.40, availability_time_s=10.40
+        )
+        self.assertTrue(feature.valid)
+        self.assertAlmostEqual(feature.recent_x, 2.0 + 3.0)
+        self.assertAlmostEqual(feature.old_x, 1.0)
+        self.assertNotIn(100.0, (feature.recent_x, feature.old_x))
+        with self.assertRaisesRegex(ValueError, "event time source"):
+            build_causal_history_index(events, "unknown")
+
+    def test_receipt_time_compatibility_applies_frozen_coefficients(self) -> None:
+        matrix = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, -1.0]]
+        targets = [3.0, 4.0, 7.0, 2.0]
+        diagnostic = fit_fixed_lag_coefficients(matrix, targets)
+        self.assertTrue(diagnostic.identifiable)
+        applied = frozen_applied_fit(matrix, targets, diagnostic)
+        self.assertAlmostEqual(applied.w_recent or 0.0, FROZEN_W_RECENT, places=15)
+        self.assertAlmostEqual(applied.w_old or 0.0, FROZEN_W_OLD, places=15)
+        self.assertEqual(applied.rank, diagnostic.rank)
+        self.assertEqual(applied.singular_values, diagnostic.singular_values)
+        self.assertAlmostEqual(
+            applied.condition_number or 0.0,
+            diagnostic.condition_number or 0.0,
+            places=15,
+        )
 
     def test_shared_zero_intercept_ols_recovers_known_coefficients(self) -> None:
         matrix = [[1.0, 0.0], [0.0, 1.0], [1.0, 1.0], [2.0, -1.0], [-1.0, 2.0]]

@@ -255,6 +255,33 @@ RELATIVE_MPC_PREFIX=/actual/osqp-osqpeigen-prefix \
 
 MPC 求解失败或进入接触敏感终端阶段时自动使用规则式跟踪。启用 MPC 不会自动打开下降。
 
+Fixed-lag innovation MPC shadow 默认关闭，只允许在 Relative-MPC family 的 safe-altitude 诊断中显式开启：
+
+```bash
+./scripts/start_sitl.sh \
+  --environment marine \
+  --scenario combined \
+  --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
+  --enable-fixed-lag-innovation-mpc-shadow \
+  --headless \
+  --record
+```
+
+该开关只创建独立 shadow solver，并记录：
+
+```text
+/landing/fixed_lag_innovation_mpc_shadow/replay_provenance/control
+/landing/fixed_lag_innovation_mpc_shadow/status
+```
+
+默认 YAML 参数为 `fixed_lag_innovation_mpc_shadow.enabled=false`。历史窗 `0.40 s`、recent/old 边界以及 `w_recent=1.0841008128249028`、`w_old=-0.24123558180605872` 都是冻结常量，不提供启动参数。正式验证使用：
+
+```bash
+python3 scripts/evaluate_fixed_lag_innovation_mpc_shadow.py bags/<bag>
+```
+
+该 evaluator 用 estimator receipt-time provenance 重建 history、candidate relative velocity、shadow previous control 与 shadow first control，并对 31-field numeric replay topic 做 strict equivalence；Ground Truth 不参与 strict replay。当前尚未完成新的 clean-commit SITL shadow validation，因此该开关不得与任何下降/接触授权混用。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：

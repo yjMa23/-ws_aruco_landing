@@ -21,7 +21,7 @@ import numpy as np
 
 from analyze_causal_relative_velocity_innovation_history import (
     HISTORY_WINDOW_S, LATEST_EVENT_MAX_AGE_S, SEQUENTIAL_WINDOW_S, TAIL_S,
-    TIME_TOLERANCE_S, HistoryIndex, build_history_index, event_is_continuous_update,
+    TIME_TOLERANCE_S, event_is_continuous_update,
 )
 from analyze_causal_relative_velocity_innovation_lead import (
     PROVENANCE_P95_LIMIT_MPS, SequencePoint, cosine, finite,
@@ -32,6 +32,7 @@ from analyze_readiness_acceleration_direction_governor import (
     MAX_ACCELERATION_MPS2, MAX_INCREMENT_MPS2, episode_name, load_rows, scenario_name,
 )
 from analyze_readiness_break_local_dynamics import interpolate_physical
+from analyze_prediction_informed_mpc_reference_counterfactual import nearest_index
 from analyze_readiness_relative_mpc_oracle_decomposition import (
     SampleInput, load_samples, one_step_true_speed, projection_along_true_vrel,
 )
@@ -39,6 +40,7 @@ from analyze_readiness_sequential_oracle_command_history import (
     event_window_samples, single_helper_solver, speed_break_events,
 )
 from dynamic_physical_truth import load_physical_truth
+from evaluate_deck_motion_shadow import load_ros_modules
 
 RECENT_BOUNDARY_S = 0.20
 MAX_DESIGN_CONDITION = 1.0e4
@@ -47,6 +49,11 @@ MAX_WORSENING_FRACTION = 0.15
 MIN_MEAN_REDUCTION_MPS = 0.005
 MAX_RELATIVE_VELOCITY_P95_RATIO = 1.10
 LIMIT_TOLERANCE = 1.0e-6
+FROZEN_W_RECENT = 1.0841008128249028
+FROZEN_W_OLD = -0.24123558180605872
+EVENT_TIME_SOURCES = ("bag", "receipt")
+MPC_STATE_TOPIC = "/landing/relative_mpc/current_state"
+CONTROL_QUERY_PAIR_TOLERANCE_S = 0.03
 
 DESIGN_EPISODES = frozenset({"combined_s1", "rigid_body_motion_s1"})
 HELD_OUT_EPISODES = frozenset({
@@ -107,16 +114,95 @@ class ReconstructionCandidate:
     deck_velocity_y: float
 
 
+@dataclass(frozen=True)
+class CausalHistoryIndex:
+    events: tuple[Any, ...]
+    availability_times: tuple[float, ...]
+    event_times: tuple[float, ...]
+    prefix_correction_x: tuple[float, ...]
+    prefix_correction_y: tuple[float, ...]
+    prefix_valid_count: tuple[int, ...]
+    segment_start_time_s: tuple[float | None, ...]
+
+
+def build_causal_history_index(
+    events: Sequence[Any], event_time_source: str,
+) -> CausalHistoryIndex:
+    if not events:
+        raise ValueError("history index requires at least one replay event")
+    if event_time_source not in EVENT_TIME_SOURCES:
+        raise ValueError(f"unknown event time source: {event_time_source}")
+    event_times = [
+        event.bag_time_s if event_time_source == "bag" else event.receipt_time_s
+        for event in events
+    ]
+    availability_times = [event.bag_time_s for event in events]
+    if not finite(event_times) or not finite(availability_times):
+        raise ValueError("history event times must be finite")
+    if any(event_times[i] < event_times[i - 1] - TIME_TOLERANCE_S for i in range(1, len(event_times))):
+        raise ValueError("selected history event time must be monotonic")
+    if any(availability_times[i] < availability_times[i - 1] - TIME_TOLERANCE_S for i in range(1, len(availability_times))):
+        raise ValueError("history availability time must be monotonic")
+
+    prefix_x = [0.0]
+    prefix_y = [0.0]
+    prefix_count = [0]
+    segment_starts: list[float | None] = []
+    active_start: float | None = None
+    previous: Any | None = None
+    for event, event_time_s in zip(events, event_times):
+        if previous is not None:
+            if event.sequence != previous.sequence + 1:
+                raise ValueError("replay sequence must remain contiguous")
+            if event.sample_time_s <= previous.sample_time_s + TIME_TOLERANCE_S:
+                active_start = None
+        valid = event_is_continuous_update(event)
+        if valid:
+            if active_start is None:
+                active_start = event_time_s
+            prefix_x.append(prefix_x[-1] + float(event.correction_x))
+            prefix_y.append(prefix_y[-1] + float(event.correction_y))
+            prefix_count.append(prefix_count[-1] + 1)
+            segment_starts.append(active_start)
+        else:
+            active_start = None
+            prefix_x.append(prefix_x[-1])
+            prefix_y.append(prefix_y[-1])
+            prefix_count.append(prefix_count[-1])
+            segment_starts.append(None)
+        previous = event
+    return CausalHistoryIndex(
+        events=tuple(events),
+        availability_times=tuple(availability_times),
+        event_times=tuple(event_times),
+        prefix_correction_x=tuple(prefix_x),
+        prefix_correction_y=tuple(prefix_y),
+        prefix_valid_count=tuple(prefix_count),
+        segment_start_time_s=tuple(segment_starts),
+    )
+
+
 def _pd(prefix: Sequence[float | int], left: int, right: int) -> float:
     return float(prefix[right] - prefix[left])
 
 
-def two_bin_feature(sample: SampleInput, index: HistoryIndex) -> TwoBinFeature:
-    latest_index = bisect.bisect_right(index.bag_times, sample.time_s + TIME_TOLERANCE_S) - 1
+def two_bin_feature(
+    sample: SampleInput, index: Any, query_time_s: float | None = None,
+    availability_time_s: float | None = None,
+) -> TwoBinFeature:
+    query_time_s = sample.time_s if query_time_s is None else float(query_time_s)
+    availability_time_s = sample.time_s if availability_time_s is None else float(availability_time_s)
+    event_times = index.event_times if hasattr(index, "event_times") else index.bag_times
+    availability_times = (
+        index.availability_times if hasattr(index, "availability_times") else index.bag_times
+    )
+    latest_index = bisect.bisect_right(
+        availability_times, availability_time_s + TIME_TOLERANCE_S
+    ) - 1
     if latest_index < 0:
         return TwoBinFeature(False, None, 0.0, 0.0, 0.0, 0.0, 0, 0)
     latest = index.events[latest_index]
-    age_s = sample.time_s - latest.bag_time_s
+    age_s = query_time_s - event_times[latest_index]
     if not (
         event_is_continuous_update(latest)
         and math.isfinite(age_s)
@@ -124,15 +210,19 @@ def two_bin_feature(sample: SampleInput, index: HistoryIndex) -> TwoBinFeature:
     ):
         return TwoBinFeature(False, age_s if math.isfinite(age_s) else None, 0.0, 0.0, 0.0, 0.0, 0, 0)
 
-    oldest_boundary = sample.time_s - HISTORY_WINDOW_S
+    oldest_boundary = query_time_s - HISTORY_WINDOW_S
     segment_start = index.segment_start_time_s[latest_index]
     if segment_start is None or segment_start > oldest_boundary + TIME_TOLERANCE_S:
         return TwoBinFeature(False, age_s, 0.0, 0.0, 0.0, 0.0, 0, 0)
 
     # Inherited history: t-0.40 < event <= t. Exact age 0.20 belongs to recent.
-    oldest_left = bisect.bisect_right(index.bag_times, oldest_boundary + TIME_TOLERANCE_S)
-    recent_boundary = sample.time_s - RECENT_BOUNDARY_S
-    recent_left = bisect.bisect_left(index.bag_times, recent_boundary - TIME_TOLERANCE_S)
+    oldest_left = bisect.bisect_right(
+        event_times, oldest_boundary + TIME_TOLERANCE_S, 0, latest_index + 1
+    )
+    recent_boundary = query_time_s - RECENT_BOUNDARY_S
+    recent_left = bisect.bisect_left(
+        event_times, recent_boundary - TIME_TOLERANCE_S, 0, latest_index + 1
+    )
     recent_left = max(oldest_left, min(recent_left, latest_index + 1))
     right = latest_index + 1
 
@@ -211,16 +301,67 @@ def validate_episode_roles(bags: Sequence[Path]) -> dict[str, Path]:
     return mapping
 
 
-def load_episode_context(bag: Path) -> dict[str, Any]:
+def load_control_query_clock(bag: Path) -> list[tuple[float, float]]:
+    rosbag2_py, deserialize_message, get_message, StorageOptions, ConverterOptions = load_ros_modules()
+    reader = rosbag2_py.SequentialReader()
+    reader.open(
+        StorageOptions(uri=str(bag), storage_id="sqlite3"),
+        ConverterOptions(input_serialization_format="cdr", output_serialization_format="cdr"),
+    )
+    topic_types = {item.name: item.type for item in reader.get_all_topics_and_types()}
+    if MPC_STATE_TOPIC not in topic_types:
+        raise RuntimeError(f"{bag}: missing {MPC_STATE_TOPIC}")
+    message_type = get_message(topic_types[MPC_STATE_TOPIC])
+    pairs: list[tuple[float, float]] = []
+    while reader.has_next():
+        topic, serialized, timestamp_ns = reader.read_next()
+        if topic != MPC_STATE_TOPIC:
+            continue
+        message = deserialize_message(serialized, message_type)
+        query_time_s = float(message.header.stamp.sec) + 1.0e-9 * float(message.header.stamp.nanosec)
+        bag_time_s = timestamp_ns * 1.0e-9
+        if not finite((bag_time_s, query_time_s)):
+            raise ValueError("control query clock fields must be finite")
+        pairs.append((bag_time_s, query_time_s))
+    if not pairs:
+        raise RuntimeError(f"{bag}: no {MPC_STATE_TOPIC} query clock samples")
+    return pairs
+
+
+def query_time_map(
+    samples: Sequence[SampleInput], bag: Path, event_time_source: str,
+) -> dict[int, float]:
+    if event_time_source == "bag":
+        return {sample.row_index: sample.time_s for sample in samples}
+    pairs = load_control_query_clock(bag)
+    bag_times = [pair[0] for pair in pairs]
+    output: dict[int, float] = {}
+    for sample in samples:
+        index = nearest_index(bag_times, sample.time_s)
+        if index is None or abs(bag_times[index] - sample.time_s) > CONTROL_QUERY_PAIR_TOLERANCE_S:
+            raise RuntimeError(f"{bag}: no control query clock near sample {sample.row_index}")
+        output[sample.row_index] = pairs[index][1]
+    return output
+
+
+def load_episode_context(bag: Path, event_time_source: str = "bag") -> dict[str, Any]:
     rows = load_rows(bag)
     samples = load_samples(bag)
     events = load_replay_events(bag)
-    index = build_history_index(events)
-    features = {s.row_index: two_bin_feature(s, index) for s in samples}
+    index = build_causal_history_index(events, event_time_source)
+    query_times = query_time_map(samples, bag, event_time_source)
+    features = {
+        s.row_index: two_bin_feature(
+            s, index, query_times[s.row_index], availability_time_s=s.time_s
+        )
+        for s in samples
+    }
     physical_deck, _physical_uav = load_physical_truth(bag)
     provenance_errors: list[float] = []
     for sample in samples:
-        i = bisect.bisect_right(index.bag_times, sample.time_s + TIME_TOLERANCE_S) - 1
+        i = bisect.bisect_right(
+            index.availability_times, sample.time_s + TIME_TOLERANCE_S
+        ) - 1
         if i >= 0 and index.events[i].estimate_valid:
             event = index.events[i]
             provenance_errors.append(math.hypot(
@@ -233,10 +374,28 @@ def load_episode_context(bag: Path) -> dict[str, Any]:
         "bag": bag, "episode": episode_name(bag), "scenario": scenario_name(bag),
         "rows": rows, "samples": samples,
         "sample_map": {s.row_index: s for s in samples},
-        "features": features, "physical_deck": physical_deck,
-        "event_count": len(events), "provenance": provenance,
+        "features": features, "query_times": query_times, "physical_deck": physical_deck,
+        "event_count": len(events), "event_time_source": event_time_source,
+        "provenance": provenance,
         "provenance_pass": bool(p95 is not None and float(p95) <= PROVENANCE_P95_LIMIT_MPS),
     }
+
+
+def frozen_applied_fit(
+    matrix: Sequence[Sequence[float]], targets: Sequence[float], design_fit: FixedLagFit,
+) -> FixedLagFit:
+    if not design_fit.identifiable:
+        return design_fit
+    x = np.asarray(matrix, dtype=float)
+    y = np.asarray(targets, dtype=float)
+    coeff = np.asarray([FROZEN_W_RECENT, FROZEN_W_OLD], dtype=float)
+    residual = x @ coeff - y
+    return FixedLagFit(
+        True, design_fit.row_count, design_fit.rank, design_fit.singular_values,
+        design_fit.condition_number, FROZEN_W_RECENT, FROZEN_W_OLD,
+        float(math.sqrt(float(np.mean(residual * residual)))),
+        float(np.percentile(np.abs(residual), 95.0)),
+    )
 
 
 def build_design_matrix(contexts: Sequence[dict[str, Any]]) -> tuple[list[list[float]], list[float], dict[str, int]]:
@@ -496,29 +655,42 @@ def fit_dict(fit: FixedLagFit, counts: dict[str, int]) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bags", nargs="+", type=Path)
+    parser.add_argument("--event-time-source", choices=EVENT_TIME_SOURCES, default="bag")
     parser.add_argument("--helper", type=Path, default=Path("build/aruco_precision_landing_cpp/relative_mpc_reference_counterfactual"))
     args = parser.parse_args()
     helper = args.helper.resolve()
     if not helper.exists(): parser.error(f"counterfactual helper not found: {helper}")
     try: mapping = validate_episode_roles(args.bags)
     except ValueError as error: parser.error(str(error))
-    contexts = {name: load_episode_context(path) for name, path in mapping.items()}
+    contexts = {
+        name: load_episode_context(path, args.event_time_source)
+        for name, path in mapping.items()
+    }
     matrix, targets, counts = build_design_matrix([contexts[name] for name in sorted(DESIGN_EPISODES)])
     fit = fit_fixed_lag_coefficients(matrix, targets)
+    applied_fit = fit if args.event_time_source == "bag" else frozen_applied_fit(matrix, targets, fit)
     result: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "model": "two-bin shared-axis zero-intercept causal fixed-lag innovation reconstruction",
+        "event_time_source": args.event_time_source,
         "history_window_s": HISTORY_WINDOW_S, "recent_boundary_s": RECENT_BOUNDARY_S,
         "oldest_boundary_inclusive": False, "latest_event_max_age_s": LATEST_EVENT_MAX_AGE_S,
         "design_episodes": sorted(DESIGN_EPISODES), "held_out_episodes": sorted(HELD_OUT_EPISODES),
         "ground_truth_usage": "design-only deck-velocity residual identification plus offline scoring/oracle; never candidate feature/runtime input",
         "future_horizontal_twist_usage": "none", "production_change": False,
         "design_fit": fit_dict(fit, counts),
+        "applied_coefficients": {
+            "source": "design_fit" if args.event_time_source == "bag" else "frozen_bag_time_design",
+            "w_recent": applied_fit.w_recent,
+            "w_old": applied_fit.w_old,
+            "residual_rmse_mps_on_selected_timebase": applied_fit.residual_rmse_mps,
+            "residual_p95_mps_on_selected_timebase": applied_fit.residual_p95_mps,
+        },
     }
     if not fit.identifiable:
         result.update({"held_out_evaluated": False, "supported": False, "conclusion": conclusion_for(fit, False)})
         print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)); return 0
-    episodes = [evaluate_context(contexts[name], fit, helper) for name in sorted(ALL_EPISODES)]
+    episodes = [evaluate_context(contexts[name], applied_fit, helper) for name in sorted(ALL_EPISODES)]
     design = [e for e in episodes if e["role"] == "design"]
     held = [e for e in episodes if e["role"] == "held_out"]
     held_est = aggregate_estimator(held)

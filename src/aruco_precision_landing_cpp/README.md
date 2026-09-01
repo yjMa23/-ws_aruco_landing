@@ -43,6 +43,11 @@ export RELATIVE_MPC_PREFIX=/actual/osqp-osqpeigen-prefix
 ./scripts/start_sitl.sh --tracking-mode RELATIVE_MPC
 ./scripts/start_sitl.sh --environment marine --scenario combined \
   --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC
+
+# default-off fixed-lag innovation MPC shadow，仅增加独立诊断 solve，不接管 command
+./scripts/start_sitl.sh --environment marine --scenario combined \
+  --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
+  --enable-fixed-lag-innovation-mpc-shadow
 ```
 
 ## 安全默认值
@@ -53,6 +58,7 @@ final descent: disabled
 NAV_LAND: disabled
 automatic Disarm: disabled
 terminal contact stabilization: disabled
+fixed-lag innovation MPC shadow: disabled
 ```
 
 负固定倾角、动态 `rollpitch`、`combined` 和 `rigid_body_motion` 不允许下降或真实接触。6-DoF shadow 在控制 setpoint 发布后运行，不修改状态机、窗口、MPC 或下降参考。
@@ -72,7 +78,7 @@ Board 门 `12/12`、全性能硬门 `0/12`；static current-normal 已通过冻�
 ROS receipt-time provenance 未通过冻结 equivalence gate。当前已新增共享 `Px4RosTimeMapper` 与
 shadow-only replay provenance topic，并完成 replay-observable Marine 正式 4×3 freeze：
 12/12 Safety/Planar Board/timing/event-ordering/strict-equivalence PASS，`7464/7464` origins 配对，
-六项 estimator field 的 matrix worst P95 均为 0。随后 replay executable 仅增加 read-only covariance query 与 `REGIME` source query，在 frozen `_07` 上完成 `7384` 个 0.5 s future origin 的 confidence validation/regime extension。Translation 最终为 `DIAGNOSTIC_ONLY`：`7347/7384` 样本已是 `QUADRATIC_FIT`，fit 内 Spearman 仍为 `-0.045`，observation-age Spearman 仅 `-0.0047`，per-axis secondary 也没有 scenario-stable confidence。Rotation 最终为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`：angular-acceleration / future angular-velocity Q5 P90/P95 tail 均在三个 dynamic scenario 稳定增强，但 normal/yaw 不支持 full-rotation confidence。shared confidence law=`NOT_SUPPORTED`。随后已基于 frozen 4×3 prediction-horizon evidence 冻结 production 使用量：future normal/tilt trusted horizon=`0.70 s`，future vertical/angular velocity 继续只保留诊断，不进入第一版窗口。Predictive Landing Window 已实现为 Reactive Window 之后的 shadow-only future veto，并加入由 frozen normal-error 最大 episode P95 上包络导出的 `0.5°→2.0°` 线性 tilt guard margin。2026-08-31 新 Marine 4×3 production-shadow Safety=`12/12`；static 3/3 retention=`100%`，rollpitch 3/3 `false-safe=0`、unsafe-window rejection=`100%`。随后 prediction-informed reference 已完成 shadow 4×3 与 production safe-altitude 接入，并与 Relative MPC 组合。当前 formal strongest tracker 为 `PREDICTION_INFORMED_REFERENCE_MPC`：dynamic combined/rigid six-seed Planar/GT-false-open gate 全部通过，solver fallback/non-solved/deadline miss 均为 0，solve P95=`0.216–0.259 ms`；combined/rigid mean horizontal RMSE 约 `0.179/0.170 m`，relative-speed RMSE 约 `0.290/0.292 m/s`。但 Ground-Truth counterfactual 的最大 true-readiness dwell 仍只有 `0.40–0.60 s < 1.00 s`，所以 dynamic descent 继续禁止，当前授权任务为 dynamic landing readiness closure；NMPC 仍未授权。
+六项 estimator field 的 matrix worst P95 均为 0。随后 replay executable 仅增加 read-only covariance query 与 `REGIME` source query，在 frozen `_07` 上完成 `7384` 个 0.5 s future origin 的 confidence validation/regime extension。Translation 最终为 `DIAGNOSTIC_ONLY`：`7347/7384` 样本已是 `QUADRATIC_FIT`，fit 内 Spearman 仍为 `-0.045`，observation-age Spearman 仅 `-0.0047`，per-axis secondary 也没有 scenario-stable confidence。Rotation 最终为 `ANGULAR_MOTION_TAIL_ALARM_ONLY`：angular-acceleration / future angular-velocity Q5 P90/P95 tail 均在三个 dynamic scenario 稳定增强，但 normal/yaw 不支持 full-rotation confidence。shared confidence law=`NOT_SUPPORTED`。随后已基于 frozen 4×3 prediction-horizon evidence 冻结 production 使用量：future normal/tilt trusted horizon=`0.70 s`，future vertical/angular velocity 继续只保留诊断，不进入第一版窗口。Predictive Landing Window 已实现为 Reactive Window 之后的 shadow-only future veto，并加入由 frozen normal-error 最大 episode P95 上包络导出的 `0.5°→2.0°` 线性 tilt guard margin。2026-08-31 新 Marine 4×3 production-shadow Safety=`12/12`；static 3/3 retention=`100%`，rollpitch 3/3 `false-safe=0`、unsafe-window rejection=`100%`。随后 prediction-informed reference 已完成 shadow 4×3 与 production safe-altitude 接入，并与 Relative MPC 组合。当前 formal strongest tracker 为 `PREDICTION_INFORMED_REFERENCE_MPC`：dynamic combined/rigid six-seed Planar/GT-false-open gate 全部通过，solver fallback/non-solved/deadline miss 均为 0，solve P95=`0.216–0.259 ms`；combined/rigid mean horizontal RMSE 约 `0.179/0.170 m`，relative-speed RMSE 约 `0.290/0.292 m/s`。但 Ground-Truth counterfactual 的最大 true-readiness dwell 仍只有 `0.30–0.65 s < 1.00 s`。针对该瓶颈，two-bin fixed-lag innovation reconstruction 已完成 receipt-time compatibility 和 default-off MPC-only implementation：冻结 `0.40 s` history、`w_recent=1.0841008128249028`、`w_old=-0.24123558180605872`，在线 history 与 estimator replay 共 sequence，shadow 使用独立 Relative-MPC solver/previous-control，只替换 copied MPC input 的 current relative velocity，并发布固定 31-field replay telemetry。默认参数 `fixed_lag_innovation_mpc_shadow.enabled=false`；当前只授权 clean-commit safe-altitude shadow validation，dynamic descent 继续禁止，NMPC 仍未授权。
 
 ## 主要状态
 

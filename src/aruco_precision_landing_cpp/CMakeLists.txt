@@ -27,6 +27,7 @@ add_library(
   src/gnss_rendezvous_guidance.cpp
   src/visual_handover_guidance.cpp
   src/target_state_estimator.cpp
+  src/fixed_lag_innovation_reconstruction.cpp
   src/motion_predictor.cpp
   src/moving_target_tracking_controller.cpp
   src/adaptive_relative_velocity_gain.cpp
@@ -197,6 +198,12 @@ if(BUILD_TESTING)
     test/target_state_estimator_test.cpp
   )
   target_link_libraries(target_state_estimator_test aruco_landing_math)
+
+  ament_add_gtest(
+    fixed_lag_innovation_reconstruction_test
+    test/test_fixed_lag_innovation_reconstruction.cpp
+  )
+  target_link_libraries(fixed_lag_innovation_reconstruction_test aruco_landing_math)
 
   ament_add_gtest(
     motion_predictor_test
@@ -460,6 +467,15 @@ if(BUILD_TESTING)
   )
   set_tests_properties(
     causal_fixed_lag_innovation_reconstruction_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
+    NAME fixed_lag_innovation_mpc_shadow_contract_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_innovation_mpc_shadow_contract.py
+  )
+  set_tests_properties(
+    fixed_lag_innovation_mpc_shadow_contract_tests
     PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
   )
 

@@ -178,6 +178,43 @@ python3 scripts/analyze_causal_fixed_lag_innovation_reconstruction.py \
   results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s3/bag
 ```
 
-## 9. Safety boundary and next action
+### 8.1 Receipt-time compatibility replay used before online implementation
 
-This is still offline evidence. The reconstruction has not yet been inserted into the production estimator or controller and has not been exercised in SITL. The next stage must first freeze a separate theory/build plan for a **default-off MPC-only production shadow** that preserves the current production state, command path, Ground Truth isolation, fallback semantics, and dynamic-descent prohibition. Only after that documentation commit may production-shadow code be considered.
+The implementation stage did not reinterpret the historical result silently. The default evaluator timebase remains rosbag publish time; an explicit `--event-time-source receipt` mode was added only to verify that the frozen online event-age semantics remain compatible before C++ integration.
+
+The same six bags and the same design/held-out split produce:
+
+```text
+event_time_source                            = receipt
+diagnostic refit w_recent / w_old           = 1.0596495 / -0.2368394
+diagnostic rank / kappa2                     = 2 / 3.1575
+applied online coefficients                  = 1.0841008128249028 / -0.24123558180605872
+held-out candidate availability              = 100%
+held-out worst-P95 ratio                     = 0.7424
+held-out improving / worsening               = 76.47% / 0%
+held-out mean one-step true-speed reduction  = 0.01027 m/s
+positive held-out episode effects            = 4/4
+strict solve / command-contract failures     = 0 / 0
+conclusion                                   = FIXED_LAG_INNOVATION_RECONSTRUCTION_SUPPORTED_FOR_PRODUCTION_SHADOW_DESIGN
+```
+
+The diagnostic receipt-time refit is reported only as compatibility provenance and is **not** used to change the frozen online constants.
+
+Reproduce the compatibility check with the same six paths and:
+
+```bash
+python3 scripts/analyze_causal_fixed_lag_innovation_reconstruction.py \
+  --event-time-source receipt \
+  results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s1/bag \
+  results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s2/bag \
+  results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s3/bag \
+  results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s1/bag \
+  results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s2/bag \
+  results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s3/bag
+```
+
+## 9. Implementation status and safety boundary
+
+The compatibility gate authorized a **default-off, MPC-only production shadow implementation**, not command authority. The implementation now contains a ROS-free fixed-lag history/reconstruction class, receipt-time online history updates sharing the estimator replay sequence, an independent shadow `RelativeMpcController` and previous-control state, the fixed 31-field numeric replay topic, a human-readable status topic, and `scripts/evaluate_fixed_lag_innovation_mpc_shadow.py` for later strict replay validation. The only runtime switch is `fixed_lag_innovation_mpc_shadow.enabled`, default `false`; the history window, bin boundary and two frozen coefficients are not ROS parameters.
+
+No new SITL bag was generated during implementation. The next allowed stage is a separate clean-commit safe-altitude shadow validation that must first prove strict history/solver replay equivalence and production command/state isolation. Dynamic descent, contact, `NAV_LAND`, and automatic Disarm remain unauthorized.

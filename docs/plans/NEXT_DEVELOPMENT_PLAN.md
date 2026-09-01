@@ -441,57 +441,46 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：default-off MPC-only fixed-lag reconstruction production shadow 实现
+### 5.2 下一最高价值任务：clean-commit safe-altitude fixed-lag MPC shadow 验证
 
-production-shadow 理论与构建前置已经冻结在：
+production-shadow 理论、构建说明和 default-off implementation 已完成；implementation commit 后只能从 clean tree 开始新的验证阶段。下一阶段第一项工作不是直接跑 SITL，而是先新建并保存独立的精确验证计划，文件固定为：
 
 ```text
-docs/reference/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW.md
-docs/guides/CAUSAL_FIXED_LAG_INNOVATION_MPC_SHADOW_BUILD.md
+docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_SAFE_ALTITUDE_VALIDATION.md
 ```
 
-下一 implementation-only stage 必须严格按 build guide 顺序执行，并且**第一步先做 receipt-time frozen-bag compatibility replay**。只有同一六个冻结 Bag 在 `event_time_s=receipt_time_s` 语义下仍通过原 held-out promotion gate，才允许开始 production C++ shadow 集成。该阶段不运行新 SITL。
+该计划必须在任何新 Bag 生成前冻结 scenario、seed、baseline/shadow 命令、bag 路径、evaluator 命令、数值容差和退出条件。验证仍只允许 safe-altitude，禁止 relative/final descent、真实接触、`NAV_LAND` 和 Disarm。
 
-#### 5.2.1 下一阶段必须继承的冻结模型
+#### 5.2.1 必须继承的冻结实现
 
-模型保持为两个固定 age bin：
+在线模型不得再调参：
 
 ```text
-S_recent = Σ Δv_j,  0.00 <= age_j <= 0.20 s
-S_old    = Σ Δv_j,  0.20 <  age_j <  0.40 s
-
-δv_recon = w_recent * S_recent + w_old * S_old
-v_rel,recon = v_rel,production + δv_recon
+history window = 0.40 s
+recent bin     = [t-0.20, t]
+old bin        = (t-0.40, t-0.20)
+w_recent       = 1.0841008128249028
+w_old          = -0.24123558180605872
+parameter      = fixed_lag_innovation_mpc_shadow.enabled=false
 ```
 
-`w_recent / w_old` 为 N/E 共享 scalar coefficient，无 intercept、无 cross-axis mixing。下一阶段必须固定为离线已识别值 `w_recent=1.0841008128249028`、`w_old=-0.24123558180605872`，禁止 runtime refit、参数 sweep 或按 scenario/seed 改系数。原始 identification split 仅作为 provenance：
+shadow 只允许修改 copied Relative-MPC input 的 current relative velocity，并保持独立 solver / previous-control state；production estimator、production MPC、最终 setpoint、Landing Window、state machine 与 safety monitor 均不可被 shadow 写入。Ground Truth 和 future horizontal twist 继续禁止进入 runtime candidate。
+
+#### 5.2.2 safe-altitude validation 的执行顺序
+
+新阶段计划至少按以下顺序冻结并执行：
+
+1. clean commit 上做 launch `--dry-run`，证明 shadow 默认关闭、显式开关能透传且下降安全门仍关闭；
+2. 先跑 `static seed1` 与 `rollpitch seed1` 的 shadow-enabled safe-altitude smoke，证明无生产行为退化；
+3. smoke PASS 后跑 `combined seed1` 与 `rigid_body_motion seed1`，用 31-field topic 做 candidate/history/solver strict replay；
+4. seed1 全门通过后，再扩展 `combined/rigid_body_motion seed2-3`，不得因为结果不好换 seed、窗口、系数或 gate；
+5. 每个正式 Bag 必须记录 commit、dirty=false、scenario、seed、启动命令和 evaluator 输出；
+6. 阶段结束前同步系统总览、数据 provenance、结果文档和下一计划，并单独提交 validation commit。
+
+必须同时满足：
 
 ```text
-design/train = combined_s1 + rigid_body_motion_s1
-held-out     = combined_s2 + combined_s3 + rigid_body_motion_s2 + rigid_body_motion_s3
-```
-
-production shadow 只允许生成 `v_rel,shadow = v_rel,production + w_recent*S_recent + w_old*S_old`，并且只替换 **shadow Relative-MPC solve** 的 current relative-velocity 输入。production `TargetStateEstimator` 输出、production Relative-MPC 输入、最终 setpoint、Landing Window、状态机和 safety gate 必须保持原样；Ground Truth、future horizontal twist 和 offline residual 均禁止进入 runtime candidate。
-
-#### 5.2.2 Implementation-only 范围与 default-off 约束
-
-固定执行顺序：
-
-1. 扩展 frozen evaluator，增加明确的 `receipt` event-time replay 模式，同时保持既有 `bag` 语义结果可复现；
-2. 在冻结 design/held-out split 上重跑完整 gate；若失败立即冻结负结果并停止；
-3. PASS 后新增 ROS-free fixed-lag history/reconstruction class 和普通 C++ 单元测试；
-4. node 中加入唯一新参数 `fixed_lag_innovation_mpc_shadow.enabled=false`、独立 shadow Relative-MPC solver/previous-control state 和固定 31-field replay telemetry；
-5. shadow 只允许替换 copied MPC input 的 current relative velocity，禁止写 production estimator、production MPC、setpoint、Landing Window、状态机和 safety monitor；
-6. 完成 full build/test、文档同步并提交 implementation commit；本阶段禁止新 SITL。
-
-history 在 initialize/reinitialize/reject/sequence gap/non-monotonic sample time/nonfinite/stale 时必须 fail closed；完整 `0.40 s` history 不可用时 candidate identity fallback。shadow solver failure/nonfinite/contract violation 只能 reset shadow-owned state，不得触发 production fallback。
-
-#### 5.2.3 implementation commit 之后的独立 validation gate
-
-implementation commit 完成且工作树 clean 后，下一阶段才允许保存并执行 safe-altitude shadow validation 计划。必须至少证明：
-
-```text
-production command/setpoint difference with shadow enabled = exactly 0
+production command/setpoint difference caused by shadow = exactly 0
 production state-transition difference caused by shadow = 0
 Ground Truth runtime leakage = 0
 future horizontal twist usage = 0
@@ -502,7 +491,11 @@ production Relative-MPC fallback/deadline regression = 0
 static/rollpitch production behavior regression = 0
 ```
 
-只有 causal equivalence 和 command isolation 先通过，才允许把 shadow first-control 的 tracking/readiness counterfactual 作为后续 command-authority 设计依据。即使 shadow 指标改善，也不能直接解锁下降；仍必须按 5.3 的 Dynamic Landing Readiness Closure 退出门判断。
+若任何 isolation/equivalence gate 失败，立即冻结负结果并停止扩展 seed；不得用 shadow 指标改善作为继续运行或获得 command authority 的理由。
+
+#### 5.2.3 validation 通过后的边界
+
+只有 causal equivalence 和 command/state isolation 先通过，才允许读取 shadow first-control 的 tracking/readiness counterfactual 指标，并据此判断是否值得设计下一版 command-authority A/B。即使 safe-altitude shadow 指标改善，也不能直接解锁下降；仍必须满足 5.3 的 Dynamic Landing Readiness Closure 退出门。
 
 ### 5.3 本阶段退出门
 
