@@ -623,6 +623,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME deck_motion_singer_acceleration_model_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_deck_motion_singer_acceleration_model.py
+  )
+  set_tests_properties(
+    deck_motion_singer_acceleration_model_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME fixed_lag_innovation_mpc_same_input_isolation_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_innovation_mpc_same_input_isolation.py
   )

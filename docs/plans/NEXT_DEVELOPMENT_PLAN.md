@@ -441,21 +441,17 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Horizontal motion spectral structure diagnosis
+### 5.2 下一最高价值任务：Ideal relative-position measurement information upper-bound diagnosis
 
 Position-innovation acceleration information diagnosis 已完成并冻结 `POSITION_INNOVATION_ACCELERATION_INFORMATION_NOT_SUPPORTED`。两个 episode strict replay=`622/622`、full-future INNER=`127/114`、innovation availability=`100%`、future usage=`0`，median query age 仅约 `0.028 s`；但 directional-improving 只有 `39.37%/47.37%`，即使允许每样本使用 Ground-Truth nonnegative projection oracle，current RMSE/K0 也只有 `0.89088/0.85507`，两场景均未通过预注册 `>=70%` 与 `<=0.70` information gate。
 
-因此“现有 Fv/Kv velocity source reuse”和“current position innovation 直接修正 acceleration”两条局部 observer 路线均关闭；禁止继续在相同两个 Bag 上搜索 gain/window/clipping。下一阶段改为结构性 model-selection diagnosis：先判断 dynamic horizontal deck motion 本身是否存在跨场景稳定、可由 causal position history 识别的窄带/周期结构。只有结构证据成立，才允许设计最小 harmonic/oscillator state model；否则不继续人为增加 estimator 状态。
+结构路线审计同时确认 harmonic/spectral 方向已经在 commit `8992dff` 中做过更强的 oracle-frequency upper bound：即使离线 fit 直接获得仿真真实 NED 周期 `[6,10] s`，best velocity worst-P95 仍约 `0.266 m/s`，当时已明确不推进 online frequency identification。因此不得重复 spectral/harmonic model-selection。
 
-下一阶段开始前必须先单独保存：
+Singer / first-order Gauss-Markov acceleration model 已按固定共享 tau grid 完成并冻结 `SINGER_ACCELERATION_MODEL_NOT_SUPPORTED`：10 个 episode×tau best-lag 结果全部仍为 `0.30 s`，combined/rigid 最小 current acceleration RMSE 仅为 `0.35150/0.33857 m/s²`（`0.885×/0.909×K0`），current-ZOH shared 最多 `18/127`、`18/114`。因此现阶段不再增加 motion-model 状态或参数。
 
-```text
-docs/plans/DECK_MOTION_HORIZONTAL_SPECTRAL_STRUCTURE_DIAGNOSIS.md
-docs/reference/DECK_MOTION_HORIZONTAL_SPECTRAL_STRUCTURE_DIAGNOSIS.md
-docs/guides/DECK_MOTION_HORIZONTAL_SPECTRAL_STRUCTURE_DIAGNOSIS_BUILD.md
-```
+下一阶段开始前必须先单独保存 ideal-position information upper-bound 的 plan/reference/build 三份文档，然后才能实现 scorer。
 
-第一步仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3。必须同时报告 physical deck horizontal motion 的 offline spectrum 与由 replay-observable position history 得到的 causal spectrum/频率估计；Ground Truth 只允许用于 offline intrinsic-structure/scoring，不能用于 candidate frequency input。设计门必须预注册并同时约束 dominant-band energy、时间分段稳定性、两个 scenario 的频率一致性以及 sensor-observable frequency error。只有 design gate 两场景同时 PASS，才允许下一阶段构造固定架构 harmonic observer 并进入 held-out seed2/3；否则冻结 structural-model route，不修改 production estimator。
+第一步仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3。保持 formal accepted sample timing、marker/update sequence、UAV velocity input、UAV-origin compensation、production CA-KF F/Q、measurement covariance 和 process noise 完全不变，只把 horizontal relative-position measurement 替换成同 sample time 的离线 Ground-Truth deck−UAV relative position。若 ideal-position replay 显著降低 current RMSE、best lag 和 shared-control gap，则瓶颈归因到视觉 relative-position measurement 质量/带宽；若约 `0.30 s` lag 仍保留，则 position-only CA observation architecture 本身是主要瓶颈。Ground Truth 只用于 offline oracle measurement，不得进入 runtime。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
