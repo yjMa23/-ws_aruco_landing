@@ -441,15 +441,15 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Raw visual evidence contract + minimal safe-altitude capture
+### 5.2 下一最高价值任务：Minimal clean raw-visual safe-altitude capture
 
-Visual first-derivative DeckMotion CA qualification 已完成并冻结 `VISUAL_FIRST_DERIVATIVE_SOURCE_QUALITY_INSUFFICIENT`。固定 `0.20 s` trailing quadratic derivative 的 deck-velocity source在 combined/rigid 上 coverage=`99.46%/99.47%`、best lag=`0.00/0.00 s`，但 RMSE=`0.15631/0.16588 m/s`、P95=`0.25401/0.27725 m/s`，两个 source-quality gate都失败。按冻结 `sigma_v=0.10 m/s` 注入原 9-state CA 后，D0 acceleration RMSE反而恶化为 `0.75707/0.80470 m/s²`（`1.906×/2.161×K0`）、best lag仍=`0.30/0.30 s`、shared降到 `4/1`。因此 simple ArUco relative-position polynomial differentiation route正式关闭，不得在同一 frozen Bag继续搜索 window、R/Q、smoothing、gain或clipping。
+Raw visual evidence capture contract 已实现。项目原有 `--record-camera-debug` 已能额外录制 raw image、camera_info 与 `/aruco/debug_image`，无需修改 detector runtime；新增 validator 固定检查 header stamp单调性、raw image有效频率、image↔camera_info/debug 配对覆盖率。纯时间/配对 regression=`12/12 PASS`，并已对旧 formal Bag得到 machine-readable `RAW_VISUAL_EVIDENCE_CAPTURE_CONTRACT_FAIL`，正确识别其三个 raw visual topic全部缺失。
 
-对现有两个 formal control Bag 的 topic audit 进一步确认：Bag中没有 raw camera image，也没有 marker corner coordinates；只保留 `/aruco/pose`、`board_marker_count`、`board_reprojection_rmse_px`、`selected_corner_area_px2`、`selected_border_margin_px` 等 pose/aggregate diagnostics。这些信息不足以离线重建 image-space marker-corner flow 或真正的 multi-frame pose/twist estimator，因此下一步不能直接在旧 Bag 上实现新的视觉 twist source。
+下一阶段只生成两份最小 clean safe-altitude raw-visual Bag：`combined seed1` 与 `rigid_body_motion seed1`。必须从本 contract 的 clean commit运行，显式 `--record-camera-debug`，继承当前 `PREDICTION_INFORMED_REFERENCE_MPC` safe-altitude配置（marine、GNSS ideal、rendezvous altitude 7 m、velocity feedforward gain 0.25、prediction lookahead 0.45 s），不启用 relative/final descent、contact、NAV_LAND或automatic Disarm，也不重新启用已被 Design Gate拒绝的 fixed-lag control-authority candidate。
 
-下一阶段先建立**raw visual evidence contract**，优先选择最小、标准 ROS message的数据路径：记录相机 raw image + camera_info（若现有 camera topic可直接录制，则优先仅修改 bag record list，不改 detector runtime行为）；只有 raw image不可稳定录制或成本不可接受时，才考虑新增 header-stamped corner-level provenance。阶段必须先保存独立 plan/reference/build，明确 topic、sample-time、磁盘/带宽、安全边界、clean-commit provenance和离线复现方法。完成 contract 后只允许生成最小 safe-altitude `combined_s1 + rigid_body_motion_s1` 数据，不开放下降/contact。
+capture开始前必须单独保存 capture plan，冻结结果根目录、两个scenario/seed、controller参数和验收门。每个新 Bag必须同时满足：manifest `git_dirty=false`；existing Safety/Planar/evaluation gate PASS；raw image/camera_info/debug count>0；raw image rate>=20 Hz；camera_info pairing>=99%；debug pairing>=95%；header stamp无backward；no descent/contact/NAV_LAND/Disarm；Ground Truth runtime leakage=0。任一 Bag失败则停止，不追加seed、不调camera rate或pairing threshold救结果。
 
-新数据只有在 image/camera-info coverage、timestamp monotonicity、frame pairing、Safety/Planar、no-descent/no-contact、Ground Truth runtime leakage全部通过后，才允许下一阶段设计 image-space multi-frame visual twist estimator。不得从 Ground Truth合成 runtime measurement。
+只有两份 raw-visual capture均通过后，才允许下一阶段保存独立 plan/reference/build并研究 image-space multi-frame ArUco corner/pose-twist source。Ground Truth不得用于生成该runtime source。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
