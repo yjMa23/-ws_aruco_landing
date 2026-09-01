@@ -453,7 +453,9 @@ TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_NOT_SUPPO
 
 真正失败的是 held-out true-safe false-reject：`138/285=48.42%`，四轮分别 `39.66–57.97%`，远超冻结 aggregate `15%` / per-episode `25%`。其中 velocity channel 参与 `135` 个 false-reject，position channel 只参与 `10` 个（两者重叠 `7`）。因此 position innovation reconstruction 保留为强离线正证据，但“把 reconstructed velocity 直接作为 Landing Window hard-threshold state”继续明确禁止。
 
-下一阶段已经冻结为 **fixed-lag velocity safety-confidence discrimination diagnosis**，完整计划见 `docs/plans/FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_DISCRIMINATION_DIAGNOSIS.md`。只使用 `combined_s1 + rigid_body_motion_s1 + PRIMARY`，六个 `seed2/3 + static/rollpitch` Bag 明确保留为后续独立 qualification；诊断对比 GT-unsafe production false-safe 与 GT-safe reconstruction false-reject 两类样本在 9 个预注册 online-only disagreement/history 特征上的 threshold-free AUC 分离能力。该阶段只诊断，不选择新阈值、不拟合 guard、不生成新 SITL；诊断完成前不得实现 position estimator shadow、不得读取保留 held-out、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority或下降授权。
+fixed-lag velocity safety-confidence discrimination diagnosis 已按冻结边界执行，但在 feature scoring 前触发 `FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_DIAGNOSIS_INSUFFICIENT_COHORT`：只读 `combined_s1 + rigid_body_motion_s1 + PRIMARY` 后，`HAZARD_FALSE_SAFE=101`（3/3 episode）满足门，`TRUE_SAFE_RECON_FALSE_REJECT=12`（combined_s1=7、rigid_s1=5、PRIMARY=0）低于冻结 `>=20`，因此没有计算 AUC、没有选择 feature，更没有读取任何 reserved Bag。
+
+下一阶段如继续该路线，必须先另存并提交 **velocity safety-confidence cohort-expansion diagnosis** 计划。允许把此前 reserved 的 `combined_s2 + rigid_body_motion_s2` 明确转为 expanded diagnosis/design；`combined_s3 + rigid_body_motion_s3 + static_s1_shadow + rollpitch_s1_shadow` 必须继续保持完全未读，留作后续独立 guard qualification。新计划提交前不得读取 s2，且任何 expansion 仍只允许 threshold-free feature discrimination，不得选择 runtime threshold/dwell、不得实现 guard、不得新增 SITL、不得获得 command authority或下降授权。
 
 ### 5.3 本阶段退出门
 

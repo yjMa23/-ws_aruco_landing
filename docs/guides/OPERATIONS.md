@@ -394,7 +394,18 @@ source ~/ws_sensor_combined/install/setup.bash
   --rollpitch-challenge results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/rollpitch_s1_shadow/bag
 ```
 
-该 evaluator 按冻结 safety gate 返回非零。下一步必须先保存并提交 fixed-lag velocity safety-confidence discrimination diagnosis 计划；不得根据本结果重拟合 velocity coefficients、放宽 `0.15 m/s` 或 false-reject gate，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
+该 evaluator 按冻结 safety gate 返回非零。随后 fixed-lag velocity safety-confidence discrimination diagnosis 严格只读取 `combined_s1 + rigid_body_motion_s1 + PRIMARY`，并触发 `FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_DIAGNOSIS_INSUFFICIENT_COHORT`：`HAZARD_FALSE_SAFE=101`，但 `TRUE_SAFE_RECON_FALSE_REJECT=12 < 20`，因此没有计算 feature AUC/LOEO，也没有读取任何 seed2/3/static/rollpitch reserved Bag。复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_fixed_lag_velocity_safety_confidence_discrimination.py \
+  --diagnosis-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s1/bag \
+  --diagnosis-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s1/bag \
+  --diagnosis-bag results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline/bag
+```
+
+该诊断按冻结 cohort gate 返回非零。下一步如果继续，必须先保存并提交 cohort-expansion diagnosis 计划；在新计划提交前不得读取 s2，且 `combined_s3 + rigid_s3 + static + rollpitch` 必须继续保留给后续独立 qualification。不得重拟合 velocity coefficients、放宽 `0.15 m/s` 或 false-reject gate，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
 
 ## 5. 下降和接触安全门
 

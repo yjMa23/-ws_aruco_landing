@@ -560,6 +560,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME fixed_lag_velocity_safety_confidence_discrimination_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_velocity_safety_confidence_discrimination.py
+  )
+  set_tests_properties(
+    fixed_lag_velocity_safety_confidence_discrimination_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME paper_results_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_paper_results.py
   )
