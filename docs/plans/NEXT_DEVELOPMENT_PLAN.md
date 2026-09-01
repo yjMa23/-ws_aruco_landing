@@ -441,21 +441,17 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：combined residual false-open causal diagnosis
+### 5.2 下一最高价值任务：TargetStateEstimator state-error causal correction qualification
 
-accepted-marker causal max-envelope position qualification 已完成。固定 `W_env=0.10 s` 后，design 中所有 `T_p∈{0.10,0.15,0.20,0.25,0.30}s` 都能命中冻结的 horizontal-position false-open，且 design true-safe false-veto=`0`；按预注册规则选择最大 passing dwell：
-
-```text
-selected T_p = 0.30 s
-```
-
-六个 held-out episode 的 position candidate availability=`100%`、position true-safe false-veto=`0/1050`、baseline replay contract 全 PASS，但 position-only held-out hard gate 因 `static_s1_shadow` 仍存在 1 次 GT relative-speed false-open 而失败。与已冻结 velocity `T_v=0.20 s` 组合后，六个 held-out episode augmented false-open=`0`、GT-valid open retention=`100%`、combined true-safe false-veto=`2/1050=0.1905%`；然而 PRIMARY NEW rigid 又出现 2 次后续 false-open：约 `1788229566.494 s` 为 GT horizontal-error exceeded (`0.18557 m`)，约 `1788229569.144 s` 为 GT relative-speed exceeded (`0.19437 m/s`)。因此冻结：
+combined residual false-open causal diagnosis 已完成并冻结：
 
 ```text
-LANDING_WINDOW_MARKER_EVENT_POSITION_ENVELOPE_GUARD_NOT_SUPPORTED
+COMMON_TARGET_STATE_ESTIMATOR_STATE_ERROR
 ```
 
-本结果说明当前问题不是单一 guard 缺失，而是 veto 后 unsafe dwell 会迁移到后续时间并在 HorizontalError / RelativeSpeed 两通道交替出现。combined residual false-open causal diagnosis 的独立计划已经冻结在 `docs/plans/LANDING_WINDOW_COMBINED_RESIDUAL_FALSE_OPEN_CAUSAL_DIAGNOSIS.md`：只使用现有 PRIMARY frozen Bag，固定分析约 `1788229566.494 s` 的 horizontal residual 与 `1788229569.144 s` 的 speed residual，逐个对齐 estimator/raw-marker/fixed-lag/PX4/GT 时序，并按预注册分类判断共同 state-source error、guard evidence persistence dropout、独立交替 false-safe 或 PX4 UAV-state dominance。诊断完成前不得新增候选 guard、不得调整 `W_env/T_p/T_v`、不得修改 production Landing Window、不得新增 SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+在 PRIMARY combined-guard replay 的两个 residual false-open 中，candidate availability 都是 `100%`、estimator update/status/timing 都正常，但对应 candidate unsafe evidence 只有 position `6/20=30%`、velocity `2/20=10%`，不满足预注册 `>=70%` persistence-dropout 条件。source attribution 则在两个 residual 都满足 deck-state dominance：position dwell 的 TargetStateEstimator/PX4 UAV position-error median=`0.10396/0.05018 m`、20/20 样本 deck error 更大；velocity dwell 的 deck/UAV velocity-error median=`0.20406/0.03457 m/s`、20/20 deck error 更大。relative-state reconstruction error median 仅 `0.00510 m / 0.00309 m/s`，说明 downstream Landing Window/replay 算术基本忠实，主要误差来自 upstream deck-state estimation。
+
+因此下一步不再继续叠加 downstream veto timer，而必须先另存并提交 **TargetStateEstimator state-error causal correction qualification** 计划。该阶段只能使用现有 frozen design/held-out Bags，先检查 accepted marker innovation / posterior state 在 position 与 velocity 两通道是否存在一个共享、完全 causal、可 held-out 验证的 state correction；任何 correction 必须先 offline-only，不得直接替换 production estimator。资格审查前不得调 process/measurement noise、不得改 `W_env/T_p/T_v`、不得修改 production Landing Window、不得新增 SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 

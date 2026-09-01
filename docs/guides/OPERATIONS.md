@@ -368,7 +368,16 @@ source ~/ws_sensor_combined/install/setup.bash
   --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s3/bag
 ```
 
-该 evaluator 按冻结 hard gate 返回非零。下一步只能先冻结 combined residual false-open causal diagnosis；`W_env/T_p/T_v` 均不得事后调参，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
+该 evaluator 按冻结 hard gate 返回非零。combined residual false-open causal diagnosis 随后冻结 `COMMON_TARGET_STATE_ESTIMATOR_STATE_ERROR`：position residual 的 deck/UAV position-error median=`0.10396/0.05018 m`，velocity residual 的 deck/UAV velocity-error median=`0.20406/0.03457 m/s`，两次 residual 都是 20/20 deck error 更大；candidate availability=`100%` 但 unsafe evidence 只有 `30%/10%`，不满足 persistence-dropout 条件。复现命令为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_landing_window_combined_residual_false_open.py \
+  --bag results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline/bag
+```
+
+下一步只能先冻结 TargetStateEstimator state-error causal correction qualification；`W_env/T_p/T_v` 均不得事后调参，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
 
 ## 5. 下降和接触安全门
 
