@@ -465,7 +465,21 @@ source ~/ws_sensor_combined/install/setup.bash
   results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
 ```
 
-冻结结论为 `RESIDUAL_SPEED_CONTROL_AUTHORITY_LIMITED`：O1/O2/O3 mean one-step true-speed reduction=`0.0024265/0.0014776/0.0024521 m/s`，O3 material gate FAIL 且 binding=`63.93%`。因此不再实现 current-state/current-disturbance correction candidate。下一步只允许按 `docs/plans/DYNAMIC_READINESS_CONSTRAINED_ORACLE_FEASIBILITY.md` 在相同两个 control Bag 上做冻结 control limits 的 1 s offline feasibility；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+冻结结论为 `RESIDUAL_SPEED_CONTROL_AUTHORITY_LIMITED`：O1/O2/O3 mean one-step true-speed reduction=`0.0024265/0.0014776/0.0024521 m/s`，O3 material gate FAIL 且 binding=`63.93%`。因此不再实现 current-state/current-disturbance correction candidate。
+
+constrained-oracle feasibility 可复现为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/evaluate_dynamic_readiness_constrained_oracle_feasibility.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+冻结结论为 `DYNAMIC_READINESS_STRUCTURAL_CONTROL_HEADROOM_EXISTS`：在原 `1.5 m/s^2` acceleration、`0.25 m/s^2/cycle` slew、1.00 s horizon 下，combined/rigid OUTER feasible=`306/581=52.67% / 299/581=51.46%`，INNER feasible=`127/581=21.86% / 114/581=19.62%`。INNER 是真实 `0.15 m / 0.15 m/s` 二维圆约束的严格充分条件，因此当前 benchmark 不是 frozen control limits 下物理不可达；GT future deck acceleration 仍仅用于 offline feasibility oracle。
+
+下一步只允许按 `docs/plans/DYNAMIC_READINESS_MINIMUM_PREVIEW_HORIZON_DIAGNOSIS.md` 在同一两个 control Bag 上测试预注册 `H={0,0.10,0.20,0.30,0.40,0.55,0.70,1.00}s`，判断恢复 full-future INNER headroom 所需最小 preview 是否落在 `0.55 s` 内；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 

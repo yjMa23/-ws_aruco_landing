@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：dynamic readiness constrained oracle feasibility
+### 5.2 下一最高价值任务：dynamic readiness minimum preview horizon diagnosis
 
 当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
 
@@ -459,13 +459,15 @@ docs/plans/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md
 
 residual speed-headroom diagnosis 也已完成并冻结 `RESIDUAL_SPEED_CONTROL_AUTHORITY_LIMITED`。两个 control Bag 共 `122` tail samples，V0 helper provenance PASS；O1 oracle current relative velocity、O2 oracle deck acceleration、O3 两者同时 oracle 的 aggregate mean one-step true-speed reduction 分别只有 `0.0024265 / 0.0014776 / 0.0024521 m/s`，material improving fraction=`20.49% / 15.57% / 25.41%`，全部未达到 `mean>=0.005 m/s + improving>=70%`。O3 acceleration-or-increment binding=`63.93%`，因此 current-state/current-disturbance 信息再改进也没有足够 command-level leverage，fixed-lag current-input control-authority 分支到此关闭。
 
-当前唯一下一任务转为 dynamic readiness **constrained oracle feasibility**，计划已保存于：
+dynamic readiness constrained oracle feasibility 已完成并冻结 `DYNAMIC_READINESS_STRUCTURAL_CONTROL_HEADROOM_EXISTS`。在冻结 `1.5 m/s^2` acceleration、`0.25 m/s^2/cycle` slew 和 1.00 s horizon 下，combined/rigid 的 OUTER feasible starts=`306/581=52.67% / 299/581=51.46%`，INNER feasible starts=`127/581=21.86% / 114/581=19.62%`。INNER 是真实 `0.15 m / 0.15 m/s` 圆约束的严格充分条件，因此现有 dynamic benchmark 并非在 frozen control limits 下物理不可达；问题收敛为有限 acceleration/slew budget 的**序列 anticipation / timing structure**。
+
+当前唯一下一任务转为 minimum preview horizon diagnosis，计划已保存于：
 
 ```text
-docs/plans/DYNAMIC_READINESS_CONSTRAINED_ORACLE_FEASIBILITY.md
+docs/plans/DYNAMIC_READINESS_MINIMUM_PREVIEW_HORIZON_DIAGNOSIS.md
 ```
 
-它只读取两个现有 control Bag，不运行新 SITL、不读取 seed2/3；使用 Ground Truth 仅作为 offline initial state 与 future deck-acceleration oracle，在冻结 `1.5 m/s^2` acceleration、`0.25 m/s^2/cycle` slew、`dt=0.05 s` 和 `1.00 s` horizon 下，对真实 `0.15 m / 0.15 m/s` 圆约束构造 component-wise OUTER 必要条件与 INNER 充分条件。目标是区分：当前 dynamic benchmark 在冻结 control limits 下物理不可达、仍存在明确结构控制 headroom、按 scenario 混合，或双包络仍不足以定论。该结果完成前不再提出新的 estimator/current-state correction candidate。
+它继续只读取两个现有 control Bag，不运行新 SITL、不读取 seed2/3；在 full-future INNER feasible starts 上按预注册 `H={0,0.10,0.20,0.30,0.40,0.55,0.70,1.00}s` 构造“perfect H-second GT acceleration preview + 后段 ZOH” disturbance forecast，寻找两个 episode 都能恢复 `>=80%` full-future INNER headroom 的最小 `H80`。该结果用于判断所需 anticipation 时尺度是否落在当前 `0.55 s` horizontal-position trusted horizon 内；future Ground Truth acceleration 仍禁止进入 runtime。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 
