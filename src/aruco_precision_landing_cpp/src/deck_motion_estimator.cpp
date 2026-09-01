@@ -428,6 +428,16 @@ Eigen::Vector3d DeckMotionEstimator::fitted_translation_velocity_variance_ned_mp
   return fitted_kinematic_covariance_.diagonal().head<3>();
 }
 
+Eigen::Vector3d DeckMotionEstimator::translation_filter_velocity_ned_mps_for_diagnostics() const
+{
+  return translation_state_.segment<3>(3);
+}
+
+Eigen::Vector3d DeckMotionEstimator::translation_filter_velocity_variance_ned_mps2_for_diagnostics() const
+{
+  return translation_covariance_.diagonal().segment<3>(3);
+}
+
 std::optional<DeckMotionPrediction> DeckMotionEstimator::predict(double now_s) const
 {
   const auto current = estimate();

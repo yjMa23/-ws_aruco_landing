@@ -191,6 +191,23 @@ public:
   Eigen::Vector3d fitted_translation_velocity_variance_ned_mps2_for_diagnostics() const;
 
   /**
+   * @brief 返回底层 9-state CA-KF 的平移速度状态，仅供只读离线诊断。
+   *
+   * 该值不受 quadratic-fit velocity override 影响；调用不会改变 estimator 状态或
+   * production `estimate()/predict()` 输出。
+   *
+   * @return local NED 轴表达的甲板速度，单位 m/s。
+   */
+  Eigen::Vector3d translation_filter_velocity_ned_mps_for_diagnostics() const;
+
+  /**
+   * @brief 返回底层 CA-KF velocity covariance 对角线，仅供只读离线诊断。
+   *
+   * @return N/E/D velocity variance，单位 m²/s²。
+   */
+  Eigen::Vector3d translation_filter_velocity_variance_ned_mps2_for_diagnostics() const;
+
+  /**
    * @brief 从最后观测外推到当前时刻并生成受限预测轨迹。
    *
    * @param now_s 与图像采样时间相同 ROS 时间域的当前时间。

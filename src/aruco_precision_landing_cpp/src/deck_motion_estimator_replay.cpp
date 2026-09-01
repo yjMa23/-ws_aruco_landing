@@ -230,6 +230,45 @@ void emit_kinematic_source(std::size_t index, const ReplayState & state)
   std::cout << '\n';
 }
 
+/**
+ * @brief 只读输出 underlying CA-KF / fitted 两种 velocity source，供 source architecture 诊断。
+ *
+ * 只调用 const accessor；不会改变 production `estimate()` source selection 或 replay event order。
+ */
+void emit_velocity_source(std::size_t index, const ReplayState & state)
+{
+  const auto estimate = state.estimator->estimate();
+  if (!estimate.has_value()) {
+    std::cout << "V\t" << index << "\t0\n";
+    return;
+  }
+  const bool fit_valid = state.estimator->translation_fit_valid();
+  const Eigen::Vector3d kf_velocity =
+    state.estimator->translation_filter_velocity_ned_mps_for_diagnostics();
+  const Eigen::Vector3d kf_velocity_variance =
+    state.estimator->translation_filter_velocity_variance_ned_mps2_for_diagnostics();
+  const Eigen::Vector3d fitted_velocity =
+    state.estimator->fitted_translation_velocity_ned_mps_for_diagnostics();
+  if (!kf_velocity.allFinite() || !kf_velocity_variance.allFinite() ||
+    !fitted_velocity.allFinite() || (kf_velocity_variance.array() < 0.0).any())
+  {
+    std::cout << "V\t" << index << "\t0\n";
+    return;
+  }
+
+  std::cout << std::setprecision(17)
+            << "V\t" << index << "\t1\t" << estimate->sample_time_s
+            << '\t' << (fit_valid ? 1 : 0);
+  for (const double value : {
+      kf_velocity.x(), kf_velocity.y(), kf_velocity.z(),
+      kf_velocity_variance.x(), kf_velocity_variance.y(), kf_velocity_variance.z(),
+      fitted_velocity.x(), fitted_velocity.y(), fitted_velocity.z()})
+  {
+    std::cout << '\t' << value;
+  }
+  std::cout << '\n';
+}
+
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
 
@@ -468,6 +507,16 @@ int main()
         return 2;
       }
       emit_kinematic_source(index, state);
+      continue;
+    }
+
+    if (event == "VELOCITY_SOURCE") {
+      std::size_t index = 0U;
+      if (!(stream >> index)) {
+        std::cerr << "invalid VELOCITY_SOURCE line\n";
+        return 2;
+      }
+      emit_velocity_source(index, state);
       continue;
     }
 

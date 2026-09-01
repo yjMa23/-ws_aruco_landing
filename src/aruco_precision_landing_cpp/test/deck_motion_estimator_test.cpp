@@ -158,6 +158,13 @@ TEST(DeckMotionEstimatorTest, EstimateCovarianceQueryDoesNotMutatePrediction)
   EXPECT_TRUE(fitted_velocity.isApprox(covariance_query->velocity_ned_mps, 0.0));
   EXPECT_TRUE(fitted_velocity_variance.isApprox(
     covariance_query->translation_covariance.diagonal().segment<3>(3), 0.0));
+  const Eigen::Vector3d kf_velocity =
+    estimator.translation_filter_velocity_ned_mps_for_diagnostics();
+  const Eigen::Vector3d kf_velocity_variance =
+    estimator.translation_filter_velocity_variance_ned_mps2_for_diagnostics();
+  EXPECT_TRUE(kf_velocity.allFinite());
+  EXPECT_TRUE(kf_velocity_variance.allFinite());
+  EXPECT_TRUE((kf_velocity_variance.array() >= 0.0).all());
   const auto after = estimator.predict(1.50);
   ASSERT_TRUE(after.has_value());
   ASSERT_EQ(before->points.size(), after->points.size());

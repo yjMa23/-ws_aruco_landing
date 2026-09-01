@@ -441,21 +441,23 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：DeckMotion velocity source architecture diagnosis
+### 5.2 下一最高价值任务：Position-innovation / dedicated acceleration-state observer redesign
 
-Fitted-velocity measurement semantics diagnosis 已完成并冻结 `FITTED_VELOCITY_SOURCE_INACCURATE_OR_LAGGED`。两个 episode strict replay=`622/622`、full-future cohort=`127/114`、source availability=`100%`、future usage/invalid variance=`0`。fitted velocity current RMSE=`0.24780/0.24053 m/s`，虽然 best lag=`0.15/0.10 s`，但均远高于预注册 `0.10 m/s` source-quality gate。与此同时 covariance 的确明显 over-conservative：两场景两轴 2σ coverage=`100%`，MSE/reported-variance ratio 只有 N=`0.0556/0.0482`、E=`0.00465/0.00830`。因此 manual R-scale rescue 仍禁止，fitted-velocity-assisted observer 路线关闭。
+Velocity source architecture diagnosis 已完成并冻结 `UNDERLYING_KF_VELOCITY_NOT_SUPPORTED`。两个 episode strict replay=`622/622`、full-future cohort=`127/114`、Kv/Fv source availability=`100%`、future usage/invalid variance=`0`，Fv baseline 也精确复现。underlying CA-KF velocity Kv 虽优于 Fv，但 current RMSE 仍为 `0.19697/0.19519 m/s`，Kv/Fv=`0.79489/0.81148`、best lag=`0.15/0.15 s`，两场景均未通过预注册 `RMSE<=0.75×Fv` 与 `RMSE<=0.15 m/s` dominance gate。
 
-下一阶段转为纯 source-architecture diagnosis：比较当前 quadratic-fit velocity `Fv` 与 underlying 9-state CA-KF velocity `Kv`，判断是否存在一个更准确的既有 causal velocity source。计划、理论与构建说明已在任何实现前保存：
+因此现有 DeckMotionEstimator velocity-source reuse route 已关闭；禁止继续通过 Fv/Kv source switch、手工 covariance/R scale、history/window/gain 调参来构造 acceleration observer。下一阶段应从 position measurement/innovation 本身重新回答“当前 horizontal acceleration 是否具有可因果观测的信息”，并在任何 production 修改前比较最小 dedicated acceleration-state observer 架构。
+
+下一阶段开始前必须先单独保存：
 
 ```text
-docs/plans/DECK_MOTION_VELOCITY_SOURCE_ARCHITECTURE_DIAGNOSIS.md
-docs/reference/DECK_MOTION_VELOCITY_SOURCE_ARCHITECTURE_DIAGNOSIS.md
-docs/guides/DECK_MOTION_VELOCITY_SOURCE_ARCHITECTURE_DIAGNOSIS_BUILD.md
+docs/plans/DECK_MOTION_POSITION_INNOVATION_ACCELERATION_OBSERVER_REDESIGN.md
+docs/reference/DECK_MOTION_POSITION_INNOVATION_ACCELERATION_OBSERVER_REDESIGN.md
+docs/guides/DECK_MOTION_POSITION_INNOVATION_ACCELERATION_OBSERVER_REDESIGN_BUILD.md
 ```
 
-仍只读取 `combined_s1_control + rigid_body_motion_s1_control`。只允许新增 Kv velocity/covariance const diagnostic getter 与 replay-only source record；Fv baseline 必须精确复现 `0.24780/0.24053 m/s` 与 best lag `0.15/0.10 s`。
+第一步仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3。优先做纯 offline causal observability/lag diagnosis：使用真实 replay event timing 下的 accepted position measurement、predicted position、position innovation 与其历史，Ground Truth 只用于 scoring。只有固定设计在两个场景同时显著优于 K0 zero-lag acceleration，并保持 causal/future-usage=`0`，才允许进入 held-out seed2/3 qualification；否则继续收缩 observer 架构，不修改 production estimator。
 
-只有 Kv 在两个场景同时达到 `RMSE<=0.75×Fv`、`RMSE<=0.15 m/s`、`best lag<=0.15 s`，才允许下一阶段研究 Kv history/innovation acceleration observer；否则关闭现有 DeckMotionEstimator velocity-source 路线。Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
+Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
 ### 5.3 本阶段退出门
 
