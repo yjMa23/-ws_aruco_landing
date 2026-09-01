@@ -552,7 +552,7 @@ source install/setup.bash
 
 预期冻结正结论 `QUADRATIC_FIT_OVERRIDE_DOMINANT_ACCELERATION_ERROR`。两场景 formal replay 均 `622/622` origins strict-equivalent，full-future cohort=`127/114`、F0 shared=`3/1` 精确复现；K0 availability=`100%`，horizontal acceleration RMSE 从 F0 `0.96665/1.01012` 降到 `0.39717/0.37237 m/s²`，RMSE ratio=`0.41087/0.36864`，current-ZOH shared count=`10/15`。这只定位 production quadratic-fit override 是主要 acceleration error layer，不授权直接 source switch。
 
-下一步只允许按 `docs/plans/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS.md` 执行 K0 causal 0.20 s forecast diagnosis；理论与构建约束见 `docs/reference/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS.md` 与 `docs/guides/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS_BUILD.md`。仍不生成新 SITL、不读取 seed2/3、不修改 production estimator/controller；Landing Window/state machine 继续保持 production estimator，future horizontal twist、relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+K0 causal 0.20 s forecast diagnosis 已冻结 `KF_CAUSAL_ACCELERATION_FORECAST_NOT_SUPPORTED`：KJ1 availability=`100%` 且 provenance PASS，但 combined/rigid pooled RMSE 相对 KZ0 为 `1.0990×/1.0967×`，shared/full-future 仅 `13.39%/9.65%`。不得继续调 K0 history/window/gain/filter/clipping，也不得进入 sequence-controller shadow。下一步只允许按 `docs/plans/DECK_MOTION_KF_ACCELERATION_TEMPORAL_ERROR_STRUCTURE_DIAGNOSIS.md` 执行 fixed-lag-grid 的 read-only temporal error diagnosis；理论与构建约束见对应 reference/build 文档。仍不生成新 SITL、不读取 seed2/3、不修改 production estimator/controller；Landing Window/state machine 继续保持 production estimator，future horizontal twist、relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 

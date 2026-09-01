@@ -441,21 +441,21 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：DeckMotionEstimator KF acceleration causal forecast diagnosis
+### 5.2 下一最高价值任务：DeckMotionEstimator KF acceleration temporal error structure diagnosis
 
-当前未完成任务已经从“acceleration source 是谁”收敛为“更准确的 underlying CA-KF acceleration 能否提供足够的 0.20 s 因果 evolution 信息”。source architecture diagnosis 已作为已验证事实移入 `SYSTEM_OVERVIEW` 和结果文档，不再作为本计划中的待办项。
+K0 causal forecast diagnosis 已完成并冻结 `KF_CAUSAL_ACCELERATION_FORECAST_NOT_SUPPORTED`。两个 episode 的 provenance、`127/114` cohort 与 KZ0 baseline 均精确复现；KJ1 availability=`100%`、future usage=`0`，但 pooled RMSE 相对 KZ0 恶化到 `1.0990×/1.0967×`，shared/full-future 仅 `17/127=13.39%`、`11/114=9.65%`，rigid shared count 还从 KZ0 的 `15` 降到 `11`。因此不得继续在同一 K0 history 上调 window/gain/filter/clipping，也不进入 sequence-controller shadow。
 
-下一阶段的计划、理论与构建说明已经在执行前保存：
+下一阶段计划、理论与构建说明已经在执行前保存：
 
 ```text
-docs/plans/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS.md
-docs/reference/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS.md
-docs/guides/DECK_MOTION_KF_ACCELERATION_CAUSAL_FORECAST_DIAGNOSIS_BUILD.md
+docs/plans/DECK_MOTION_KF_ACCELERATION_TEMPORAL_ERROR_STRUCTURE_DIAGNOSIS.md
+docs/reference/DECK_MOTION_KF_ACCELERATION_TEMPORAL_ERROR_STRUCTURE_DIAGNOSIS.md
+docs/guides/DECK_MOTION_KF_ACCELERATION_TEMPORAL_ERROR_STRUCTURE_DIAGNOSIS_BUILD.md
 ```
 
-该阶段只读取同一 `combined_s1_control + rigid_body_motion_s1_control` 两个 frozen episode，并复用 read-only `ACCEL_SOURCE` replay provenance。冻结 baseline `KZ0` 为 current K0 acceleration ZOH；唯一候选 `KJ1` 使用过去 `0.20 s` K0 history、minimum `4` samples、minimum span `0.15 s` 的 through-current-anchor least-squares jerk，预测 `0/0.05/0.10/0.15 s` acceleration，之后保持末值到 1 s shared-control LP horizon。不得搜索 history window、gain、filter 或 clipping。
+该阶段仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，复用 exact K0 replay 与 offline physical Ground Truth。固定诊断 lag grid=`{0,0.05,...,0.30}s`，只判断 K0 error 是否主要由稳定 causal lag、幅值衰减或无法由低阶时间结构解释；diagnostic lag/gain 不得进入 runtime。
 
-只有两场景同时达到 `KJ1 availability>=95%`、future usage=`0`、pooled forecast RMSE `<=0.90×KZ0`、shared count 严格提高且 `shared/full-future>=80%`，才允许进入 default-off safe-altitude sequence-controller shadow design。否则转入 acceleration estimator architecture redesign；不得通过 seed2/3、新 SITL、放宽 `0.15 m / 0.15 m/s / 1.00 s` readiness 门或第二候选调参救结果。
+只有两个场景对同一误差机制给出一致、达到预注册效果门的证据，才允许据此设计下一版 acceleration observer architecture。否则冻结 low-order temporal structure unsupported，进入固定结构 acceleration-state observer redesign；禁止通过 seed2/3、新 SITL 或参数搜索救结果。
 
 Landing Window/state machine 继续使用 production estimator；future horizontal twist、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
