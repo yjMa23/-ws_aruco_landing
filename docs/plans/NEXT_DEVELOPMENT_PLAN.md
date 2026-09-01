@@ -441,13 +441,15 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Held-out rigid raw-sensor-input capture
+### 5.2 下一最高价值任务：Image-space multi-frame ArUco corner/pose-twist estimator
 
 Raw visual evidence semantics audit 已完成并冻结 `RAW_VISUAL_SENSOR_INPUT_SUFFICIENT_WITHOUT_DEBUG_OUTPUT`。代码/数据流审计确认：raw image 与 camera_info 是 image-space reconstruction 的底层 sensor evidence；detector config/Planar Board 几何和 camera-to-body extrinsic 是 static config；PX4 vehicle odometry 是 local-NED/sample-time runtime state；`/aruco/debug_image`、`/aruco/pose`、marker count/reprojection 等均为可由底层输入重算的 derived diagnostics。combined capture同时保存了 1426 raw images、1426 camera_info、4679 vehicle-odometry records，episode detector/controller config与repo完全一致，因此 lower-level reconstruction inputs齐全。原 `RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_DEBUG_PAIRING_GATE_FAILED` 继续保留，不能改写为旧 contract PASS。
 
 独立 raw-sensor-input contract 的 plan/reference/build 与 implementation 已完成。旧 `validate_raw_visual_evidence_capture.py` 保持不变，新脚本 `validate_raw_visual_sensor_input_contract.py` 冻结为：raw image>=20 Hz且header monotonic；image↔camera_info coverage>=99% within 0.05 s；saved detector/controller config存在；vehicle_odometry存在；manifest `git_dirty=false`；existing Safety/Planar/GT false-open PASS；no descent/contact/NAV_LAND/Disarm。debug/pose diagnostics只报告、不作为mandatory gate。targeted regression=`13/13 PASS`，旧validator regression=`12/12 PASS`，fresh full-workspace regression=`516 tests, 0 errors, 0 failures, 0 skipped`。
 
-同一 combined Bag 的 design validation 已形成预期双结论：旧 contract 继续 `RAW_VISUAL_EVIDENCE_CAPTURE_CONTRACT_FAIL`（debug pairing=`86.4656%<95%`），新 contract 为 `RAW_VISUAL_SENSOR_INPUT_CONTRACT_PASS`。下一步只允许从新 contract implementation 的 clean commit 运行一个 `rigid_body_motion seed1` held-out raw-visual capture，并用完全相同阈值验证；若 held-out new-contract FAIL则停止，不追加seed、不rerun抹除失败、不调阈值。只有 design combined + held-out rigid 都满足新 raw-sensor-input contract后，才允许下一阶段保存 image-space multi-frame ArUco corner/pose-twist estimator 的 plan/reference/build并开始算法实现。
+同一 combined Bag 的 design validation 已形成预期双结论：旧 contract 继续 `RAW_VISUAL_EVIDENCE_CAPTURE_CONTRACT_FAIL`（debug pairing=`86.4656%<95%`），新 contract 为 `RAW_VISUAL_SENSOR_INPUT_CONTRACT_PASS`。随后从 clean commit `0c3cad49b38b318d3f434a2c8c1a839f96198a81` 只运行了预注册的 `rigid_body_motion seed1` held-out capture：episode `success/evaluation/Safety/Planar/GT false-open` 全 PASS，raw image=`982 @26.9505 Hz`、camera_info=`979 @26.8947 Hz`、image↔camera_info=`100%`、vehicle_odometry=`3207`，new contract=`RAW_VISUAL_SENSOR_INPUT_CONTRACT_PASS`；旧 contract 同一 Bag 仍因 debug pairing=`88.0855%<95%` FAIL。runner 顶层因单 episode 未覆盖 matrix aggregate marker-count `{2,3,4}` 而 exit 1，该事实保留且未 rerun，但不属于新 sensor-input contract gate。design combined + held-out rigid 因而均已满足冻结的新 contract。
+
+下一阶段必须先单独保存 image-space multi-frame ArUco corner/pose-twist estimator 的 plan/reference/build，再实现 offline-only evaluator。第一版不得修改 production detector/controller/state machine；只允许从两份已冻结 raw-image Bag 重算 marker corners/Planar Board pose，结合 camera_info、camera-to-body extrinsic 与 sample-time PX4 odometry，形成 causal deck horizontal velocity/twist candidate。Ground Truth 只允许在 candidate 完全生成后做 offline scoring。必须预注册 design=`combined_s1`、held-out=`rigid_body_motion_s1` 的参数隔离与 promotion gate，不得根据 held-out 结果调 window/filter/gain。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 

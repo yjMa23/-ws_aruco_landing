@@ -139,6 +139,7 @@
 - [Raw visual sensor-input contract 理论](reference/RAW_VISUAL_SENSOR_INPUT_CONTRACT.md)
 - [Raw visual sensor-input contract 构建与验证](guides/RAW_VISUAL_SENSOR_INPUT_CONTRACT_BUILD.md)
 - [Raw visual sensor-input contract implementation 结果](results/RAW_VISUAL_SENSOR_INPUT_CONTRACT_IMPLEMENTATION.md)
+- [Raw visual sensor-input held-out capture 结果](results/RAW_VISUAL_SENSOR_INPUT_HELD_OUT_CAPTURE.md)
 - [Raw visual safe-altitude capture validation 计划](plans/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)
 - [Raw visual matrix runner camera-debug passthrough 结果](results/RAW_VISUAL_MATRIX_RUNNER_CAMERA_DEBUG_PASSTHROUGH.md)
 - [Raw visual safe-altitude capture validation 结果](results/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)
