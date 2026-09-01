@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：dynamic readiness shared-sequence preview robustness diagnosis
+### 5.2 下一最高价值任务：online predictor 0.20 s acceleration qualification
 
 当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
 
@@ -465,13 +465,15 @@ minimum preview horizon diagnosis 已完成并冻结 `DYNAMIC_READINESS_SHORT_PR
 
 causal-ZOH shared-sequence feasibility 已完成并冻结 `CURRENT_ACCELERATION_ZOH_SHARED_SEQUENCE_PARTIAL`。full-future INNER cohort 精确复现 combined `127`、rigid `114`；H=0 ZOH-only feasible count 复现 `126/114`。要求 actual-future 与 current-ZOH 两套 trajectory 共享同一 legal `u[0..19]` 后，shared feasible 只剩 combined `83/127=65.35%`、rigid `75/114=65.79%`。两个场景都 `>=50%` 但 `<80%`，说明 current-ZOH feasible-control set 与真实 future set 有稳定交集，却不足以直接支持 runtime controller。
 
-当前唯一下一任务转为 shared-sequence preview robustness diagnosis，计划已保存于：
+shared-sequence preview robustness diagnosis 已完成并冻结 `SHARED_SEQUENCE_ROBUSTNESS_SHORT_PREVIEW_SUFFICIENT`。H=0 精确复现 combined `83/127=65.35%`、rigid `75/114=65.79%`；H=0.10 s 提升到 `98/127=77.17% / 89/114=78.07%`；H=0.20 s 已达到 combined `126/127=99.21%`、rigid `114/114=100%`，因此 `SH50=0.00 s`、`SH80=SH90=0.20 s`。所需 robust disturbance anticipation 已被压缩到约 200 ms，不需要继续扩大到 0.55–1.00 s。
+
+当前唯一下一任务转为现有 online predictor 的 `0.20 s` horizontal-acceleration qualification，计划已保存于：
 
 ```text
-docs/plans/DYNAMIC_READINESS_SHARED_SEQUENCE_PREVIEW_ROBUSTNESS_DIAGNOSIS.md
+docs/plans/DYNAMIC_READINESS_ONLINE_PREDICTOR_0P20S_ACCELERATION_QUALIFICATION.md
 ```
 
-它继续只读取同一两个 control Bag 与同一 `127/114` cohort，不运行新 SITL、不读取 seed2/3；严格复用 `H={0,0.10,0.20,0.30,0.40,0.55,0.70,1.00}s`，对每个 H 建立 actual-future 与 `H` 秒 GT prefix + ZOH forecast 两套 trajectory，共享同一 legal control sequence，寻找两个场景 shared/full-future 都达到 `>=80%` 的最小 `SH80`。只有 `SH80<=0.55 s` 才允许下一阶段检查现有在线 predictor 在对应时尺度上的 forecast/shared-set overlap；仍不授权 runtime integration。
+它继续只读取同一两个 control Bag 与同一 `127/114` full-future INNER cohort，不运行新 SITL、不读取 seed2/3；forecast 只能来自当时已经 causal 发布的 `/landing/deck_motion_shadow/trajectory`，提取 `0/0.05/0.10/0.15 s` horizontal acceleration，0.20 s 后 ZOH。必须同时满足每场景 causal forecast availability `>=95%`、future-published trajectory usage=`0`、nonfinite=`0`、actual-future 与 online-forecast shared/full-future feasible fraction `>=80%`，才允许进入 default-off safe-altitude shadow sequence design；仍不授权 runtime integration 或下降。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 

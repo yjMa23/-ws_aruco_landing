@@ -503,7 +503,19 @@ source ~/ws_sensor_combined/install/setup.bash
 
 冻结结论为 `CURRENT_ACCELERATION_ZOH_SHARED_SEQUENCE_PARTIAL`：full-future INNER cohort 精确复现 `127/114`，H=0 ZOH-only feasible=`126/114`；要求 actual-future 与 current-ZOH 共享同一 legal `u[0..19]` 后，combined shared=`83/127=65.35%`、rigid=`75/114=65.79%`。因此 current-ZOH 与真实 future 的 feasible-control sets 有稳定交集，但未达到预注册 `80%` runtime-design 前置门。
 
-下一步只允许按 `docs/plans/DYNAMIC_READINESS_SHARED_SEQUENCE_PREVIEW_ROBUSTNESS_DIAGNOSIS.md`，严格复用 `H={0,0.10,0.20,0.30,0.40,0.55,0.70,1.00}s`，计算 actual-future 与 H-second-preview+ZOH forecast 的 shared-sequence recovery curve 与 `SH80`；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+shared-sequence preview robustness diagnosis 可复现为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_dynamic_readiness_shared_sequence_preview_robustness.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+冻结结论为 `SHARED_SEQUENCE_ROBUSTNESS_SHORT_PREVIEW_SUFFICIENT`：H=0 精确复现 combined/rigid shared=`83/75`，H=1.00 精确复现 full-future=`127/114`；H=0.10 s shared/full-future=`77.17%/78.07%`，H=0.20 s 已达到 `99.21%/100%`，所以 `SH50=0.00 s`、`SH80=SH90=0.20 s`。GT preview 仍只用于 offline upper-bound，不具 runtime 授权。
+
+下一步只允许按 `docs/plans/DYNAMIC_READINESS_ONLINE_PREDICTOR_0P20S_ACCELERATION_QUALIFICATION.md`，在同一两个 control Bag 上用当时已 causal 发布的 `/landing/deck_motion_shadow/trajectory` 替代 GT preview，检查 0.20 s horizontal-acceleration forecast coverage/causality/error 与 actual-vs-online-forecast shared-control-set overlap。必须每场景 availability `>=95%`、future-published usage=`0`、nonfinite=`0`、shared/full-future `>=80%` 才允许另立 shadow sequence controller 计划；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 
