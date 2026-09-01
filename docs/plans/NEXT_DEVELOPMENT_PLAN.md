@@ -457,7 +457,7 @@ DYNAMIC_SAFE_ALTITUDE_SHADOW_VALIDATION_BLOCKED_BY_BASELINE_FALSE_OPEN_REPRODUCI
 
 该失败不是 MPC solver collapse：新 rigid seed1 的 horizontal RMSE=`0.14066 m`、relative-velocity RMSE=`0.16871 m/s`、MPC fallback/deadline miss=`0/0`，且 `NAV_LAND/Disarm=0/0`。与 2026-08-31 冻结 rigid seed1 相比，tracking 反而更好，但 online Landing Window 从 `0` open 变为长时间满足并出现 false-open；GT speed+error counterfactual 最长 dwell 也只有约 `0.800 s < 1.00 s`。
 
-下一阶段必须先另存并提交独立的 **baseline false-open reproducibility diagnosis** 计划，只使用新旧 rigid seed1 frozen Bag 做离线对比，优先定位 Landing Window 输入值/拒绝位、TargetStateEstimator 时序、参数/config provenance、状态切换时序和真实闭环轨迹差异。诊断完成前不得重跑 rigid seed1、不得继续 dynamic shadow seed1/seed2-3、不得修改 `0.15 m / 0.15 m/s / 1.00 s` 安全门，也不得获得 command authority。
+独立的 **baseline false-open reproducibility diagnosis** 计划已经冻结在 `docs/plans/LANDING_WINDOW_BASELINE_FALSE_OPEN_REPRODUCIBILITY_DIAGNOSIS.md`。该阶段只使用新旧 rigid seed1 frozen Bag 做离线对比，固定检查 config/hash、Landing Window reject-bit timeline、TargetStateEstimator/relative-velocity path、horizontal-position/reference path、state/scenario phase 和 production revision audit；禁止新增 SITL。诊断完成前不得重跑 rigid seed1、不得继续 dynamic shadow seed1/seed2-3、不得修改 `0.15 m / 0.15 m/s / 1.00 s` 安全门，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
