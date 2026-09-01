@@ -441,52 +441,25 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：deterministic same-input command-isolation validation
+### 5.2 下一最高价值任务：恢复 dynamic safe-altitude shadow validation
 
-safe-altitude smoke 已按预注册计划执行并停止在 isolation gate：`static/rollpitch seed1 × baseline/shadow` 四轮 Safety/Planar 均 PASS，两份 shadow Bag 的 causal history / reconstruction / shadow Relative-MPC strict replay 均 PASS，但两次独立闭环 SITL 没有共同的 production-input 时间序列，无法满足预注册的 exact command-value pairing。该负结果已经冻结为：
-
-```text
-FIXED_LAG_INNOVATION_MPC_SHADOW_CROSS_RUN_COMMAND_ISOLATION_NOT_ESTABLISHED
-```
-
-不得通过事后选择 cycle shift、放宽数值容差或继续 dynamic seed 来绕过这一结果。deterministic same-input isolation 的独立执行计划已冻结在：
+deterministic same-input isolation 已按独立冻结计划完成并通过：static/rollpitch 两份 shadow Bag 共 `1200` 个 production input cycle 上，production-only 与 production+shadow 双链 success/status/active constraints/reset mismatch 全为 0，production first-control 与 propagated previous-control max error 均为 `0.0`；static fixed index=`200` 的 shadow-only NaN 注入仅触发 shadow reset，并在下一周期恢复，production normal-vs-injected mismatch=`0`。冻结结论：
 
 ```text
-docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION.md
+FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS
 ```
 
-该计划要求只复用现有 static/rollpitch shadow Bag、禁止新增 SITL，并以同一 production input 驱动 production-only 与 production+shadow 双链。计划提交前不得开始实现；same-input isolation PASS 前不得读取 shadow usefulness/readiness 作为 promotion 证据。
+runtime strict replay 同时保持两份 Bag `600/600` candidate exact、shadow first-control error=`0`、runtime Ground Truth/future-horizontal-twist usage=`0`。fresh regression=`483 tests, 0 errors, 0 failures, 0 skipped`。
 
-#### 5.2.1 必须继承的冻结实现与证据
+下一阶段不得直接沿用旧 cross-run exact comparator；必须先新建并提交独立 dynamic safe-altitude validation 计划：
 
 ```text
-history window = 0.40 s
-recent bin     = [t-0.20, t]
-old bin        = (t-0.40, t-0.20)
-w_recent       = 1.0841008128249028
-w_old          = -0.24123558180605872
-shadow default = off
-static/rollpitch shadow strict replay = PASS, 600/600 each
-shadow first-control strict error = 0
-runtime Ground Truth leakage = 0
-runtime future horizontal twist usage = 0
+docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md
 ```
 
-已有 source/data-flow contract 继续是独立安全证据：shadow solve 不得写 production `RelativeMpcController` state、`last_relative_mpc_control_xy_`、fallback counter、setpoint、Landing Window 或 state machine。
+该计划只允许 `combined/rigid_body_motion` safe-altitude shadow，固定从 seed1 开始，seed1 全门 PASS 后才扩展 seed2-3。dynamic validation 的 production-isolation 证据由已通过的 same-input solver/history gate + source/data-flow contract 继承；新闭环 Bag 用于 Safety/Planar/GT-false-open、runtime strict replay、solver failure/deadline regression 和 shadow usefulness/readiness counterfactual，不再要求两次独立闭环 run 的 production command 数值逐点相同。
 
-#### 5.2.2 新计划必须解决的问题
-
-新的 isolation gate 必须让 production-only 与 production+shadow 两条路径消费**完全同一组、同一顺序、同一 previous-control 初值的冻结 production MPC 输入**，而不是比较两次独立闭环仿真。至少需要：
-
-1. 从已有 clean-commit shadow Bag 提取每周期 production `RelativeMpcInput` 所需的 state/reference/deck velocity/deck acceleration/previous-control；
-2. ROS-free 同输入 replay 中维护两个独立 production controller：A 只解 production QP，B 先解同一个 production QP，再运行完全独立 shadow QP；
-3. A/B production first-control、success/status、active constraints 和 propagated production previous-control 必须逐周期 strict equal；
-4. shadow solver failure/reset 只能改变 shadow-owned state；注入 synthetic shadow failure 后 production A/B 仍必须 exact equal；
-5. 结合 source contract 证明 state machine/setpoint path 无 shadow write；
-6. 用现有 smoke Bag 证明 runtime shadow telemetry strict replay 与 solver failure count=0；
-7. 只有 same-input isolation PASS 后，才允许另存计划恢复 `combined/rigid_body_motion` safe-altitude validation。
-
-不允许为该验证修改 frozen reconstruction 系数、MPC 参数、Landing Window threshold 或动态下降安全边界。
+在该新计划提交前不得新增 dynamic Bag，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 

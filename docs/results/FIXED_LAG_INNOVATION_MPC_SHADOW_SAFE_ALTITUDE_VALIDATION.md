@@ -186,3 +186,15 @@ The next stage must not repeat independent closed-loop A/B and then attempt post
 State-machine/setpoint isolation must continue to be covered independently by source/data-flow contracts, while closed-loop SITL is used only for safety/regression and runtime-timing evidence rather than exact cross-run numeric identity.
 
 No command authority or dynamic descent may be considered until this deterministic isolation gap is closed by a separately saved and committed plan.
+
+## 8. Follow-up resolution
+
+The separately frozen deterministic same-input stage subsequently closed this validation-method gap without generating new SITL. On the unchanged static/rollpitch shadow bags, production-only and production+independent-shadow chains were driven by exactly the same reconstructed production MPC inputs for `600 + 600` cycles. Production success/status/active constraints/reset decisions matched exactly, production first-control and propagated previous-control maximum error were both `0.0`, and a shadow-only NaN injection at fixed index `200` caused one shadow reset followed by recovery while production normal-vs-injected mismatch remained `0`.
+
+The follow-up conclusion is:
+
+```text
+FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS
+```
+
+Full evidence is frozen in [`FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION.md`](FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION.md). This resolves the exact solver/history isolation ambiguity but still does not authorize command authority or dynamic descent/contact.

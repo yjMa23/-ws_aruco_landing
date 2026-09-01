@@ -306,7 +306,15 @@ python3 scripts/compare_fixed_lag_innovation_mpc_shadow_ab.py \
   results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/<scenario>_s<seed>_shadow/bag
 ```
 
-比较器固定取每个 Bag 首次 `WAIT_LANDING_WINDOW` 后的前 400 个 production trajectory-setpoint cycle。2026-09-01 clean-commit smoke 已证明该跨独立闭环比较方式不能形成无歧义同输入：static/rollpitch baseline-shadow 的首个 formal PX4 setpoint sim timestamp 分别错开 `1.060 s / 0.332 s`，400-cycle 窗内共同 timestamp 均为 0，因此 exact command isolation gate 按预注册规则失败并停止 dynamic seed 扩展。该工具保留为负结果复现，不得通过事后 cycle shift 或放宽容差用于 promotion。下一验证必须使用 deterministic same-input replay；在此之前 shadow 开关不得与任何下降/接触授权混用。
+比较器固定取每个 Bag 首次 `WAIT_LANDING_WINDOW` 后的前 400 个 production trajectory-setpoint cycle。2026-09-01 clean-commit smoke 已证明该跨独立闭环比较方式不能形成无歧义同输入：static/rollpitch baseline-shadow 的首个 formal PX4 setpoint sim timestamp 分别错开 `1.060 s / 0.332 s`，400-cycle 窗内共同 timestamp 均为 0，因此 exact command isolation gate 按预注册规则失败并停止 dynamic seed 扩展。该工具保留为负结果复现，不得通过事后 cycle shift 或放宽容差用于 promotion。deterministic same-input isolation 已另行通过；复现命令为：
+
+```bash
+python3 scripts/evaluate_fixed_lag_innovation_mpc_shadow_same_input_isolation.py \
+  results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/static_s1_shadow/bag \
+  results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/rollpitch_s1_shadow/bag
+```
+
+该 evaluator 不读取 Ground Truth，并固定使用 `1e-12 m/s²` production control/previous-control equality tolerance，同时在 static replay index `200` 注入一次 shadow-only failure。当前 frozen 结果为 `1200/1200` same-input production cycles 零 mismatch、注入后 production mismatch=`0`，结论 `FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION_PASS`。该结论只允许后续另存计划继续 dynamic safe-altitude shadow validation；shadow 开关仍不得与任何下降/接触授权混用。
 
 ## 5. 下降和接触安全门
 

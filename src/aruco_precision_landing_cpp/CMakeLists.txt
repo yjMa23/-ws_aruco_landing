@@ -84,6 +84,13 @@ target_compile_features(relative_mpc_reference_counterfactual PUBLIC cxx_std_17)
 target_link_libraries(relative_mpc_reference_counterfactual aruco_landing_math)
 
 add_executable(
+  fixed_lag_innovation_mpc_same_input_isolation
+  src/fixed_lag_innovation_mpc_same_input_isolation.cpp
+)
+target_compile_features(fixed_lag_innovation_mpc_same_input_isolation PUBLIC cxx_std_17)
+target_link_libraries(fixed_lag_innovation_mpc_same_input_isolation aruco_landing_math)
+
+add_executable(
   relative_mpc_capture_weight_counterfactual
   src/relative_mpc_capture_weight_counterfactual.cpp
 )
@@ -147,6 +154,7 @@ install(
     px4_aruco_landing_node
     deck_motion_estimator_replay
     relative_mpc_reference_counterfactual
+    fixed_lag_innovation_mpc_same_input_isolation
     relative_mpc_capture_weight_counterfactual
     relative_mpc_capture_balance_counterfactual
     relative_mpc_speed_envelope_counterfactual
@@ -476,6 +484,15 @@ if(BUILD_TESTING)
   )
   set_tests_properties(
     fixed_lag_innovation_mpc_shadow_contract_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
+    NAME fixed_lag_innovation_mpc_same_input_isolation_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_innovation_mpc_same_input_isolation.py
+  )
+  set_tests_properties(
+    fixed_lag_innovation_mpc_same_input_isolation_tests
     PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
   )
 
