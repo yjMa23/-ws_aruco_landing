@@ -449,13 +449,13 @@ safe-altitude smoke 已按预注册计划执行并停止在 isolation gate：`st
 FIXED_LAG_INNOVATION_MPC_SHADOW_CROSS_RUN_COMMAND_ISOLATION_NOT_ESTABLISHED
 ```
 
-不得通过事后选择 cycle shift、放宽数值容差或继续 dynamic seed 来绕过这一结果。下一阶段必须先新建并提交独立计划：
+不得通过事后选择 cycle shift、放宽数值容差或继续 dynamic seed 来绕过这一结果。deterministic same-input isolation 的独立执行计划已冻结在：
 
 ```text
 docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION.md
 ```
 
-计划完成并提交前不得新增 SITL Bag、不得读取 shadow usefulness/readiness 作为 promotion 证据。
+该计划要求只复用现有 static/rollpitch shadow Bag、禁止新增 SITL，并以同一 production input 驱动 production-only 与 production+shadow 双链。计划提交前不得开始实现；same-input isolation PASS 前不得读取 shadow usefulness/readiness 作为 promotion 证据。
 
 #### 5.2.1 必须继承的冻结实现与证据
 
