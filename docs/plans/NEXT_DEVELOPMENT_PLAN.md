@@ -441,17 +441,15 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：UAV-origin compensation input-consistency upper-bound diagnosis
+### 5.2 下一最高价值任务：Ideal deck-velocity observation information upper-bound diagnosis
 
-Position-innovation acceleration information diagnosis 已完成并冻结 `POSITION_INNOVATION_ACCELERATION_INFORMATION_NOT_SUPPORTED`。两个 episode strict replay=`622/622`、full-future INNER=`127/114`、innovation availability=`100%`、future usage=`0`，median query age 仅约 `0.028 s`；但 directional-improving 只有 `39.37%/47.37%`，即使允许每样本使用 Ground-Truth nonnegative projection oracle，current RMSE/K0 也只有 `0.89088/0.85507`，两场景均未通过预注册 `>=70%` 与 `<=0.70` information gate。
+UAV-origin compensation input-consistency upper-bound 已完成并冻结 `POSITION_UAV_ORIGIN_CA_PATH_NOT_SUFFICIENT`。recorded UAV horizontal velocity 相对 physical oracle 的 RMSE约 `0.08271/0.07920 m/s`，accepted-interval trapezoid displacement RMSE约 `2.760/2.629 mm`；ideal UAV velocity 将该 displacement mismatch 降到约 `0.215/0.103 mm`。但 U0（recorded position + ideal UAV velocity + production R）current RMSE仍为 `0.37232/0.35111 m/s²`、best lag=`0.30/0.30 s`、shared=`14/16`，说明 UAV-origin error存在但不是主要 phase-lag source。
 
-结构路线审计同时确认 harmonic/spectral 方向已经在 commit `8992dff` 中做过更强的 oracle-frequency upper bound：即使离线 fit 直接获得仿真真实 NED 周期 `[6,10] s`，best velocity worst-P95 仍约 `0.266 m/s`，当时已明确不推进 online frequency identification。因此不得重复 spectral/harmonic model-selection。
+U1（ideal position + ideal UAV velocity + production R）进一步把 combined/rigid current RMSE降到 `0.21603/0.20034 m/s²`（`0.54392×/0.53801×K0`），shared=`30/127`、`34/114`，但 best lag仍为 `0.30 s`；U2（U1 + offline near-exact position R）把 lag降到 `0.00/0.05 s`、shared=`58/61`，却继续出现 acceleration spike，RMSE=`1.12990/0.41098 m/s²`。因此 position value 与 UAV-origin consistency都有正贡献，但 sampled position-only CA path仍存在明确 bandwidth/noise trade-off；不得继续靠缩 R、调 Q、Singer 或 origin-only rescue。
 
-Singer / first-order Gauss-Markov acceleration model 已按固定共享 tau grid 完成并冻结 `SINGER_ACCELERATION_MODEL_NOT_SUPPORTED`。随后 ideal relative-position information upper-bound diagnosis 也已完成并冻结 `POSITION_ONLY_CA_INFORMATION_PATH_NOT_SUFFICIENT`：O1（ideal physical relative position + production R + recorded UAV velocity）把 current RMSE 降到 `0.24767/0.22928 m/s²`、shared 提到 `26/127`、`30/114`，但 best lag 仍为 `0.30 s`；O2 再把 offline horizontal std 固定为 `1e-6 m` 后 best lag=`0.00 s`、shared=`46/127`、`45/114`，却产生 acceleration spike，RMSE 恶化到 `1.15360/0.48343 m/s²`。
+当前尚未被这些负结果覆盖、且直接针对该 trade-off 的最小信息架构问题是：**增加与 sample time 对齐的 deck horizontal velocity observation，是否能在不把 position bandwidth推到 near-exact 的情况下解除 acceleration lag**。下一阶段只做 offline ideal deck-velocity information upper bound，不实现 runtime source。固定候选应至少区分：production-input CA + ideal deck velocity observation、U1-consistent input + ideal deck velocity observation，以及 near-exact velocity-observation upper bound；velocity measurement std必须在 plan 中预注册为少量固定值，不做 grid search。
 
-该结果说明 ideal position value 本身有明显正贡献，但 high-bandwidth update 暴露了 relative-position derivative 与 recorded UAV-origin velocity input 的一致性问题。下一阶段不调 R，而是固定比较同 sample time 的 physical UAV horizontal velocity oracle：至少包含“recorded position + ideal UAV velocity”“ideal position + ideal UAV velocity + production R”“ideal position + ideal UAV velocity + near-exact offline R”三个固定 candidate，继续保持 production accepted timing/status、CA F/Q 与其它输入不变。
-
-下一阶段开始前必须先单独保存 UAV-origin input-consistency diagnosis 的 plan/reference/build 三份文档，然后才能实现 scorer。仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3；Ground Truth 只用于 offline same-sample oracle，不得进入 runtime。只有该阶段先证明 UAV-origin input consistency 是 O2 spike/lag trade-off 的主因，才允许研究可运行的 UAV-state alignment 或 measurement-bandwidth 方案。
+开始实现前必须先单独保存该 velocity-observation diagnosis 的 plan/reference/build 三份文档。第一步仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3；Ground Truth 只构造 offline same-sample deck-velocity oracle。只有该 information architecture 在两个 design episode 同时通过预注册 RMSE/lag/shared gate，才允许下一步研究可运行 velocity source；否则停止在 position/velocity low-order observer 上继续局部 rescue。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
