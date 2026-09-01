@@ -441,13 +441,13 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Visual first-derivative evidence coverage audit
+### 5.2 下一最高价值任务：Visual first-derivative DeckMotion CA information qualification
 
-DeckMotion CA causal fixed-lag/OOS GNSS qualification 已完成并冻结 `DECK_MOTION_FIXED_LAG_OOS_GNSS_VELOCITY_NOT_SUPPORTED`。在 raw GNSS value error=`0`、future release/sample usage=`0`、duplicate/replay/nonfinite failure=`0` 的前提下，OOS0 combined/rigid acceleration RMSE=`0.17180/0.16845 m/s²`（`0.43256×/0.45237×K0`）、current-ZOH shared=`48/127`、`46/114`，但 best lag均仍为 `0.30 s`。因此把已经到达的 5 Hz GNSS measurement插回 header sample time并不能恢复 ideal same-sample V0；当前 5 Hz GNSS first-derivative route关闭，不再做 runtime shadow、R/noise/history/delay/fusion tuning。
+Visual first-derivative evidence coverage audit 已完成并冻结 `VISUAL_FIRST_DERIVATIVE_DECK_MOTION_CA_NOT_YET_COVERED`。历史 direct visual candidate 只对 `d/dt(p_deck-p_uav)` 的 relative-velocity P95 做资格判断；Fv/Kv 只覆盖既有 velocity source accuracy；VA0 使用独立 `[v,a]` observer；two-bin reconstruction 只修改 copied Relative-MPC current relative velocity。现有任何结果都没有把高频视觉 first derivative构造成 deck velocity后，作为 `H_v` observation 注入原 9-state DeckMotion CA，并用当前 frozen acceleration RMSE/lag/shared gate评价。因此该 architecture-level 问题仍是未验证项，而不是既有负结论的重复。
 
-下一步不能直接再造一种视觉速度滤波器。仓库已经存在至少三类相关负证据：direct frame-invariant visual relative-velocity quadratic fit、DeckMotion fitted velocity Fv、underlying CA-KF velocity Kv，但它们的评价对象分别涉及旧 readiness/control velocity、production fitted source 或 K0 internal source。必须先做一个 **只读 evidence coverage audit**，逐项核对这些历史实验的输入、sample/release time、坐标语义、是否构造 deck velocity、是否真正作为 9-state DeckMotion CA velocity observation 注入、以及评价指标是否包含当前 frozen acceleration RMSE/lag/shared gate。
+下一阶段只允许一个无调参 frozen-data qualification。固定复用历史 direct-visual 方法中的 `0.20 s` trailing quadratic relative-position derivative，不重新扫描 window；在每个 production-accepted visual sample 处构造 `v_deck,visual = d/dt(p_deck-p_uav) + v_uav,recorded`，并用与 ideal V0 完全相同的 `sigma_v=0.10 m/s` 做 2D deck-velocity Joseph update。仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，Ground Truth 只用于 source value/lag 与最终 acceleration/shared scoring，不得进入 candidate generation。
 
-审计开始前必须先保存独立 plan。若已有历史证据在 architecture-level 上等价覆盖“高频视觉 first derivative → DeckMotion CA velocity observation”，则停止 estimator-local visual rescue并转向新的非-GNSS first-derivative sensing/input architecture；若历史证据只覆盖 velocity-P95/control层而未覆盖当前 CA observation architecture，才允许随后单独保存 plan/reference/build，使用现有 frozen visual INPUT 做一个预注册、无调参的 visual first-derivative information qualification。不得因为 ideal V0 PASS 就默认任何视觉导数 source可用。
+开始实现前必须先单独保存 plan/reference/build 三份文档，并冻结：历史窗口=`0.20 s`、minimum samples=`6`、fit span requirement=`>=0.15 s`、measurement std=`0.10 m/s`、与 V0 相同的 material-recovery gate。若两个 design episode均通过，则才允许下一阶段讨论 default-off runtime shadow/production estimator integration；若失败，则关闭基于现有 ArUco relative-position first derivative 的 estimator-local rescue，转向新的独立高频 first-derivative sensing/input architecture，不得再在同一 frozen Bag 上搜索 window、filter、R/Q 或 clipping。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 

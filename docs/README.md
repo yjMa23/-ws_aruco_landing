@@ -125,6 +125,8 @@
 - [DeckMotion fixed-lag/OOS GNSS velocity CA qualification 理论](reference/DECK_MOTION_FIXED_LAG_OOS_GNSS_VELOCITY_CA_QUALIFICATION.md)
 - [DeckMotion fixed-lag/OOS GNSS velocity CA qualification 构建与验证](guides/DECK_MOTION_FIXED_LAG_OOS_GNSS_VELOCITY_CA_QUALIFICATION_BUILD.md)
 - [DeckMotion fixed-lag/OOS GNSS velocity CA qualification 结果](results/DECK_MOTION_FIXED_LAG_OOS_GNSS_VELOCITY_CA_QUALIFICATION.md)
+- [Visual first-derivative evidence coverage audit 计划](plans/DECK_MOTION_VISUAL_FIRST_DERIVATIVE_EVIDENCE_COVERAGE_AUDIT.md)
+- [Visual first-derivative evidence coverage audit 结果](results/DECK_MOTION_VISUAL_FIRST_DERIVATIVE_EVIDENCE_COVERAGE_AUDIT.md)
 - [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)
