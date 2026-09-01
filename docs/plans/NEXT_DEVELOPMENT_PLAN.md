@@ -441,13 +441,13 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Raw visual evidence semantics audit
+### 5.2 下一最高价值任务：Raw visual sensor-input contract + held-out rigid capture
 
-最小 raw-visual capture 已从 clean commit `4904237` 开始执行，并严格在 `combined seed1` 首个 mandatory failure 后停止。该 episode 的 runner `success/evaluation/Safety/Planar/dynamic-GT-false-open` 全部 PASS，manifest `git_dirty=false`，fixed-lag control-authority保持关闭；raw image=`1426` frames、`30.3037 Hz`、无 backward/duplicate，image↔camera_info coverage=`100%`。但 `/aruco/debug_image` 仅 `694` frames、约 `14.7887 Hz`，image↔debug coverage=`86.4656% < 95%`，因此冻结 `RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_DEBUG_PAIRING_GATE_FAILED`，`rigid_body_motion seed1` 未运行，不能通过放宽 95% 门或直接 rerun 救结果。
+Raw visual evidence semantics audit 已完成并冻结 `RAW_VISUAL_SENSOR_INPUT_SUFFICIENT_WITHOUT_DEBUG_OUTPUT`。代码/数据流审计确认：raw image 与 camera_info 是 image-space reconstruction 的底层 sensor evidence；detector config/Planar Board 几何和 camera-to-body extrinsic 是 static config；PX4 vehicle odometry 是 local-NED/sample-time runtime state；`/aruco/debug_image`、`/aruco/pose`、marker count/reprojection 等均为可由底层输入重算的 derived diagnostics。combined capture同时保存了 1426 raw images、1426 camera_info、4679 vehicle-odometry records，episode detector/controller config与repo完全一致，因此 lower-level reconstruction inputs齐全。原 `RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_DEBUG_PAIRING_GATE_FAILED` 继续保留，不能改写为旧 contract PASS。
 
-只读代码审计已确认 `/aruco/debug_image` 是 `handleImage()` 完成图像转换、marker detection、selection、pose estimation和绘制后的**派生 detector output**；它不提供超出 raw image + camera_info 的独立 sensor information。下一阶段必须先单独保存 evidence-semantics audit plan，回答 offline image-space multi-frame reconstruction 的最低充分 evidence 是否应定义为 raw image + camera_info，而 debug/pose diagnostics仅作 derived processing evidence。不得在该 audit 完成前运行 rigid、修改 detector性能、降低 pairing threshold或实现新的 visual-twist estimator。
+下一阶段必须先保存独立 raw-sensor-input contract 的 plan/reference/build，并使用新的 conclusion/script 名称；不得修改旧 validator或删掉旧 95% debug gate。新 contract只允许围绕不可替代的 sensor/runtime/config证据冻结：raw image存在且>=20 Hz、header monotonic；image↔camera_info coverage>=99% within 0.05 s；saved detector/controller config存在；vehicle_odometry存在；manifest `git_dirty=false`；existing Safety/Planar/GT false-open PASS；no descent/contact/NAV_LAND/Disarm。debug/pose diagnostics可报告但不得再作为 sensor-evidence mandatory gate。
 
-若独立审计确认 debug image不是 sensor-evidence 必需项，则必须先冻结一个新的、语义驱动而非结果驱动的 raw-input contract，再决定是否允许将 combined Bag作为 design evidence并运行一个新的 held-out raw-visual capture；原 `86.47%` debug-pairing 失败结论继续保留，不能被改写为旧 contract PASS。若审计认为 debug stream是必需证据，则下一步只能诊断 detector throughput/同步瓶颈并在新 plan 后实现最小修复。
+新 contract实现并提交后，可用已经失败旧 contract的 combined Bag作为**design evidence**验证新 sensor-input语义，但必须明确其旧 contract仍 FAIL。随后只运行一个 clean-commit `rigid_body_motion seed1` held-out raw-visual capture；若 held-out new-contract FAIL则停止，不追加seed或调阈值。只有 design combined + held-out rigid 都满足新 raw-sensor-input contract后，才允许下一阶段保存 image-space multi-frame ArUco corner/pose-twist estimator 的 plan/reference/build并开始算法实现。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
