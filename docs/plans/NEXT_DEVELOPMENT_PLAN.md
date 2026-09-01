@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：accepted-marker event-domain position safety qualification
+### 5.2 下一最高价值任务：accepted-marker causal max-envelope position safety qualification
 
 split-channel causal safety qualification 已按冻结 design/held-out split 完成。velocity channel 得到正结果：`T_v=0.20 s` 是 design hard gate 下最大的 passing dwell；六个 held-out episode candidate availability 均为 `100%`，baseline replay contract 全 PASS，augmented false-open=`0`，true-safe false-veto=`2/1050=0.1905%`，rollpitch GT-valid open retention=`100%`。因此冻结：
 
@@ -458,7 +458,7 @@ selected T_p = none
 combined promotion = blocked
 ```
 
-当前不能因 velocity channel 已通过就直接实现 production/shadow guard，因为 independent horizontal-position false-safe 仍未闭合。下一阶段必须先另存并提交 **accepted-marker event-domain position safety qualification** 计划：保持原 `0.15 m` 阈值和 raw marker candidate 不变，只把 persistence clock 从 20 Hz control cycle 改成 accepted marker event sequence，预注册连续 event-count / max-gap 语义并在 design set 选择后再做 held-out retention。`T_v=0.20 s` 作为已通过证据冻结，不重新调参。position event-domain qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+当前不能因 velocity channel 已通过就直接实现 production/shadow guard，因为 independent horizontal-position false-safe 仍未闭合。进一步时钟审计确认 accepted marker 约为 20 Hz，position evidence 隔周期变化来自 raw marker error 本身在 `~0.14/0.16 m` 附近交替，而不是缺帧或 control/event 频率不匹配。因此下一阶段已经冻结为 **accepted-marker causal max-envelope position safety qualification**：保持原 `0.15 m` 阈值不变，对每个 control query 仅使用最近 `0.10 s` 已接收 marker events 的 raw horizontal-error 最大值 `e_env=max(e_raw)` 作为额外 unsafe evidence，再按冻结 `{0.10,0.15,0.20,0.25,0.30}s` persistence grid 做 design-only 选择和 held-out retention。该 envelope 只会增加拒绝，不能新增授权；`T_v=0.20 s` 作为已通过证据冻结，不重新调参。position envelope qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
