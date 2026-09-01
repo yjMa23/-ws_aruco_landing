@@ -224,6 +224,15 @@ private:
     bool terminal_phase,
     TrackingControlMode tracking_mode,
     const RelativeMpcInput & production_input);
+  void publish_fixed_lag_innovation_mpc_control_authority(
+    const rclcpp::Time & now,
+    bool terminal_phase,
+    TrackingControlMode tracking_mode,
+    const RelativeMpcInput & production_input,
+    const RelativeMpcResult & production_result,
+    bool candidate_contract_valid,
+    bool candidate_active,
+    const Eigen::Vector2d & selected_control_xy);
   void publish_effective_relative_velocity_gain();
   void publish_estimated_deck_acceleration(const rclcpp::Time & now);
   void publish_estimated_deck_attitude();
@@ -379,6 +388,7 @@ private:
   bool relative_mpc_warm_start_enabled_{true};
   double relative_mpc_active_constraint_tolerance_{1.0e-3};
   bool fixed_lag_innovation_mpc_shadow_enabled_{false};
+  bool fixed_lag_innovation_mpc_control_authority_enabled_{false};
   double deck_attitude_filter_gain_{0.20};
   double deck_attitude_minimum_upward_normal_component_{0.50};
   bool deck_plane_geometry_enabled_{true};
@@ -626,6 +636,7 @@ private:
   RelativeMpcResult fixed_lag_innovation_shadow_mpc_result_{};
   Eigen::Vector2d last_fixed_lag_innovation_shadow_control_xy_{Eigen::Vector2d::Zero()};
   std::uint64_t fixed_lag_innovation_shadow_control_sequence_{0U};
+  std::uint64_t fixed_lag_innovation_control_authority_sequence_{0U};
 
   std::unique_ptr<GnssRendezvousGuidance> gnss_guidance_;
   std::unique_ptr<VisualHandoverGuidance> visual_guidance_;
@@ -695,6 +706,10 @@ private:
     fixed_lag_innovation_shadow_control_replay_pub_;
   rclcpp::Publisher<std_msgs::msg::String>::SharedPtr
     fixed_lag_innovation_shadow_status_pub_;
+  rclcpp::Publisher<std_msgs::msg::Float64MultiArray>::SharedPtr
+    fixed_lag_innovation_control_authority_replay_pub_;
+  rclcpp::Publisher<std_msgs::msg::String>::SharedPtr
+    fixed_lag_innovation_control_authority_status_pub_;
   rclcpp::Publisher<std_msgs::msg::Float64>::SharedPtr
     effective_relative_velocity_gain_pub_;
   rclcpp::Publisher<geometry_msgs::msg::TwistStamped>::SharedPtr

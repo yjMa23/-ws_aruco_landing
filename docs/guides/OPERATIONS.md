@@ -418,7 +418,28 @@ python3 scripts/diagnose_fixed_lag_velocity_safety_confidence_discrimination.py 
   --diagnosis-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s2/bag
 ```
 
-预期返回冻结负结论 `FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_FEATURE_SEPARATION_NOT_SUPPORTED`：cohort sufficiency PASS，但九个 feature 无一达到 pooled/LOEO gate。该非零退出是预期结果，不应通过选择 threshold/dwell、组合 feature 或重拟合 velocity coefficients“修复”。reconstructed velocity 继续禁止直接进入 Landing Window hard threshold。下一阶段若继续，只允许按 `docs/plans/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md` 在约 `5 m` safe altitude 研究其 Relative-MPC control-state 价值；Landing Window/state machine 保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
+预期返回冻结负结论 `FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_FEATURE_SEPARATION_NOT_SUPPORTED`：cohort sufficiency PASS，但九个 feature 无一达到 pooled/LOEO gate。该非零退出是预期结果，不应通过选择 threshold/dwell、组合 feature 或重拟合 velocity coefficients“修复”。reconstructed velocity 继续禁止直接进入 Landing Window hard threshold。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
+
+safe-altitude control-authority implementation 已完成，但默认关闭且尚未获得 active closed-loop 证据。启动候选只能使用：
+
+```bash
+./scripts/start_sitl.sh \
+  --environment marine \
+  --scenario combined \
+  --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
+  --rendezvous-altitude 7.0 \
+  --velocity-ff-gain 0.25 \
+  --prediction-reference-lookahead 0.45 \
+  --enable-fixed-lag-innovation-mpc-control-authority
+```
+
+脚本会拒绝非 Marine、非 `PREDICTION_INFORMED_REFERENCE_MPC`、`rendezvous-altitude < 7.0`、任何 relative/final descent 或 terminal-contact control/rehearsal 组合。active provenance 可用下列 Ground-Truth-free evaluator 检查：
+
+```bash
+python3 scripts/evaluate_fixed_lag_innovation_mpc_control_authority.py <bag>
+```
+
+正式 design A/B 必须从 clean implementation commit 通过 `scripts/run_deck_motion_shadow_experiments.py` 生成 `combined_s1 + rigid_body_motion_s1` 的 `baseline/control` 配对；在 Gate B 通过前不得运行 held-out seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 

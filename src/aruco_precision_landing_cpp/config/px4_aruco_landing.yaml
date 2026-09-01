@@ -173,6 +173,8 @@ px4_aruco_landing_node:
 
     # default-off production shadow：只替换独立 shadow MPC 的当前相对速度输入，不写生产控制。
     fixed_lag_innovation_mpc_shadow.enabled: false
+    # default-off safe-altitude control authority：只允许 reconstructed velocity 驱动水平 Relative MPC。
+    fixed_lag_innovation_mpc_control_authority.enabled: false
 
     deck_attitude.filter_gain: 0.20
     deck_attitude.minimum_upward_normal_component: 0.50

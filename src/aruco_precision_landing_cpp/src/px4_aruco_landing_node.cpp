@@ -209,7 +209,9 @@ Px4ArucoLandingNode::Px4ArucoLandingNode()
         "RELATIVE_MPC was explicitly selected but OSQP initialization failed; "
         "adaptive rule-based tracking fallback will remain active");
     }
-    if (fixed_lag_innovation_mpc_shadow_enabled_) {
+    if (fixed_lag_innovation_mpc_shadow_enabled_ ||
+      fixed_lag_innovation_mpc_control_authority_enabled_)
+    {
       fixed_lag_innovation_shadow_mpc_controller_ =
         std::make_unique<RelativeMpcController>(mpc_parameters);
       if (!fixed_lag_innovation_shadow_mpc_controller_->initialize()) {
@@ -727,6 +729,8 @@ void Px4ArucoLandingNode::declare_and_load_parameters()
     "relative_mpc.active_constraint_tolerance", 1.0e-3);
   fixed_lag_innovation_mpc_shadow_enabled_ = declare_parameter<bool>(
     "fixed_lag_innovation_mpc_shadow.enabled", false);
+  fixed_lag_innovation_mpc_control_authority_enabled_ = declare_parameter<bool>(
+    "fixed_lag_innovation_mpc_control_authority.enabled", false);
   deck_attitude_filter_gain_ = declare_parameter<double>(
     "deck_attitude.filter_gain", 0.20);
   deck_attitude_minimum_upward_normal_component_ = declare_parameter<double>(
@@ -1446,6 +1450,34 @@ void Px4ArucoLandingNode::validate_parameters() const
     *tracking_mode == TrackingControlMode::kGnssVisualRelativeVelocity;
   const bool acceleration_only_relative_mpc_tracking =
     *tracking_mode == TrackingControlMode::kRelativeMpcAccelerationOnlyXy;
+  if (fixed_lag_innovation_mpc_control_authority_enabled_) {
+    if (*tracking_mode != TrackingControlMode::kPredictionInformedReferenceMpc) {
+      throw std::invalid_argument(
+              "fixed_lag_innovation_mpc_control_authority.enabled requires PREDICTION_INFORMED_REFERENCE_MPC");
+    }
+    if (prediction_informed_reference_shadow_only_) {
+      throw std::invalid_argument(
+              "fixed-lag MPC control authority requires production prediction-informed reference");
+    }
+    if (relative_descent_enabled_ || final_descent_enabled_) {
+      throw std::invalid_argument(
+              "fixed-lag MPC control authority is safe-altitude-only and forbids descent");
+    }
+    if (terminal_contact_stabilization_enabled_ ||
+      terminal_contact_stabilization_rehearsal_enabled_)
+    {
+      throw std::invalid_argument(
+              "fixed-lag MPC control authority forbids terminal contact control/rehearsal");
+    }
+    if (enable_auto_land_) {
+      throw std::invalid_argument(
+              "fixed-lag MPC control authority forbids NAV_LAND/automatic landing");
+    }
+    if (!std::isfinite(rendezvous_altitude_m_) || rendezvous_altitude_m_ < 7.0) {
+      throw std::invalid_argument(
+              "fixed-lag MPC control authority requires rendezvous_altitude_m >= 7.0");
+    }
+  }
   if (prediction_informed_tracking) {
     if (prediction_informed_reference_shadow_only_) {
       throw std::invalid_argument(
@@ -1725,6 +1757,14 @@ void Px4ArucoLandingNode::create_ros_interfaces()
     rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
   fixed_lag_innovation_shadow_status_pub_ = create_publisher<std_msgs::msg::String>(
     "/landing/fixed_lag_innovation_mpc_shadow/status",
+    rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
+  fixed_lag_innovation_control_authority_replay_pub_ =
+    create_publisher<std_msgs::msg::Float64MultiArray>(
+    "/landing/fixed_lag_innovation_mpc_control_authority/replay_provenance/control",
+    rclcpp::QoS(rclcpp::KeepLast(50)).reliable());
+  fixed_lag_innovation_control_authority_status_pub_ =
+    create_publisher<std_msgs::msg::String>(
+    "/landing/fixed_lag_innovation_mpc_control_authority/status",
     rclcpp::QoS(rclcpp::KeepLast(10)).reliable());
   effective_relative_velocity_gain_pub_ = create_publisher<std_msgs::msg::Float64>(
     "/landing/effective_relative_velocity_gain",
@@ -3049,11 +3089,15 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
           tracking_mode == TrackingControlMode::kRelativeMpc ||
           tracking_mode == TrackingControlMode::kRelativeMpcAccelerationOnlyXy ||
           tracking_mode == TrackingControlMode::kPredictionInformedReferenceMpc;
-        if (fixed_lag_innovation_mpc_shadow_enabled_ && !relative_mpc_family) {
+        if ((fixed_lag_innovation_mpc_shadow_enabled_ ||
+          fixed_lag_innovation_mpc_control_authority_enabled_) && !relative_mpc_family)
+        {
           reset_fixed_lag_innovation_mpc_shadow_solver();
-          std_msgs::msg::String shadow_status_msg;
-          shadow_status_msg.data = "NOT_SOLVED_NON_RELATIVE_MPC_MODE";
-          fixed_lag_innovation_shadow_status_pub_->publish(shadow_status_msg);
+          if (fixed_lag_innovation_mpc_shadow_enabled_) {
+            std_msgs::msg::String shadow_status_msg;
+            shadow_status_msg.data = "NOT_SOLVED_NON_RELATIVE_MPC_MODE";
+            fixed_lag_innovation_shadow_status_pub_->publish(shadow_status_msg);
+          }
         }
         if (relative_mpc_family) {
           const bool terminal_phase =
@@ -3097,6 +3141,39 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
           } else {
             relative_mpc_result_ = relative_mpc_controller_ ?
               relative_mpc_controller_->solve(mpc_input) : RelativeMpcResult{};
+            const RelativeMpcResult production_mpc_result = relative_mpc_result_;
+            bool candidate_contract_valid = false;
+            bool candidate_active = false;
+            if (fixed_lag_innovation_mpc_shadow_enabled_ ||
+              fixed_lag_innovation_mpc_control_authority_enabled_)
+            {
+              update_fixed_lag_innovation_mpc_shadow(
+                now, terminal_phase, tracking_mode, mpc_input);
+              const bool candidate_result_finite =
+                std::isfinite(fixed_lag_innovation_shadow_mpc_result_.solve_time_ms) &&
+                fixed_lag_innovation_shadow_mpc_result_.first_control_xy.allFinite();
+              if (fixed_lag_innovation_shadow_mpc_result_.success && candidate_result_finite) {
+                const Eigen::Vector2d candidate_delta =
+                  fixed_lag_innovation_shadow_mpc_result_.first_control_xy -
+                  mpc_input.previous_control_xy;
+                constexpr double kControlContractTolerance = 1.0e-9;
+                candidate_contract_valid =
+                  fixed_lag_innovation_shadow_mpc_result_.first_control_xy.cwiseAbs().maxCoeff() <=
+                  relative_mpc_maximum_acceleration_mps2_ + kControlContractTolerance &&
+                  candidate_delta.cwiseAbs().maxCoeff() <=
+                  relative_mpc_maximum_acceleration_increment_mps2_ +
+                  kControlContractTolerance;
+              }
+              candidate_active =
+                fixed_lag_innovation_mpc_control_authority_enabled_ &&
+                production_mpc_result.success &&
+                production_mpc_result.first_control_xy.allFinite() &&
+                fixed_lag_innovation_shadow_query_.valid &&
+                candidate_contract_valid;
+              if (candidate_active) {
+                relative_mpc_result_ = fixed_lag_innovation_shadow_mpc_result_;
+              }
+            }
             relative_mpc_debug_valid_ = true;
             const bool acceleration_allowed =
               RelativeMpcController::acceleration_feedforward_allowed(
@@ -3118,6 +3195,9 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
               if (relative_mpc_controller_) {
                 relative_mpc_controller_->reset();
               }
+              if (fixed_lag_innovation_mpc_control_authority_enabled_) {
+                reset_fixed_lag_innovation_mpc_shadow_solver();
+              }
               if (rule_based_command.has_value()) {
                 horizontal_command = &*rule_based_command;
               }
@@ -3126,10 +3206,14 @@ void Px4ArucoLandingNode::run_state_machine(const rclcpp::Time & now, double dt)
                 "RELATIVE_MPC fallback to adaptive rule-based tracking: %s",
                 relative_mpc_result_.fallback_reason.c_str());
             }
-          }
-          if (fixed_lag_innovation_mpc_shadow_enabled_) {
-            update_fixed_lag_innovation_mpc_shadow(
-              now, terminal_phase, tracking_mode, mpc_input);
+            if (fixed_lag_innovation_mpc_control_authority_enabled_) {
+              const Eigen::Vector2d selected_control_xy =
+                acceleration_allowed ? relative_mpc_result_.first_control_xy :
+                Eigen::Vector2d::Zero();
+              publish_fixed_lag_innovation_mpc_control_authority(
+                now, terminal_phase, tracking_mode, mpc_input, production_mpc_result,
+                candidate_contract_valid, candidate_active, selected_control_xy);
+            }
           }
         }
 
@@ -4980,7 +5064,9 @@ void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow(
   TrackingControlMode tracking_mode,
   const RelativeMpcInput & production_input)
 {
-  if (!fixed_lag_innovation_mpc_shadow_enabled_) {
+  if (!fixed_lag_innovation_mpc_shadow_enabled_ &&
+    !fixed_lag_innovation_mpc_control_authority_enabled_)
+  {
     return;
   }
 
@@ -4990,8 +5076,10 @@ void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow(
     production_relative_velocity_xy = production_input.relative_state.tail<2>();
   }
   const Eigen::Vector2d shadow_previous_control_xy =
-    last_fixed_lag_innovation_shadow_control_xy_.allFinite() ?
-    last_fixed_lag_innovation_shadow_control_xy_ : Eigen::Vector2d::Zero();
+    fixed_lag_innovation_mpc_control_authority_enabled_ ?
+    production_input.previous_control_xy :
+    (last_fixed_lag_innovation_shadow_control_xy_.allFinite() ?
+    last_fixed_lag_innovation_shadow_control_xy_ : Eigen::Vector2d::Zero());
 
   FixedLagInnovationFallbackReason fallback_reason =
     FixedLagInnovationFallbackReason::kNoEstimatorEvent;
@@ -5021,12 +5109,17 @@ void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow(
     shadow_input.relative_state.tail<2>() =
       fixed_lag_innovation_shadow_query_.shadow_relative_velocity_xy;
     shadow_input.previous_control_xy = shadow_previous_control_xy;
-    if (fallback_reason == FixedLagInnovationFallbackReason::kProductionInputInvalid) {
+    if (fallback_reason == FixedLagInnovationFallbackReason::kProductionInputInvalid ||
+      (fixed_lag_innovation_mpc_control_authority_enabled_ &&
+      !fixed_lag_innovation_shadow_query_.valid))
+    {
       fixed_lag_innovation_shadow_mpc_result_ = RelativeMpcResult{};
       fixed_lag_innovation_shadow_mpc_result_.status = RelativeMpcStatus::kInvalidInput;
       fixed_lag_innovation_shadow_mpc_result_.solver_status =
         relative_mpc_status_name(fixed_lag_innovation_shadow_mpc_result_.status);
-      fixed_lag_innovation_shadow_mpc_result_.fallback_reason = "production_input_invalid";
+      fixed_lag_innovation_shadow_mpc_result_.fallback_reason =
+        fallback_reason == FixedLagInnovationFallbackReason::kProductionInputInvalid ?
+        "production_input_invalid" : "reconstruction_unavailable";
       reset_fixed_lag_innovation_mpc_shadow_solver();
     } else {
       fixed_lag_innovation_shadow_mpc_result_ =
@@ -5056,11 +5149,15 @@ void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow(
       } else if (!command_contract_valid) {
         fallback_reason = FixedLagInnovationFallbackReason::kShadowCommandContractViolation;
         reset_fixed_lag_innovation_mpc_shadow_solver();
-      } else {
+      } else if (!fixed_lag_innovation_mpc_control_authority_enabled_) {
         last_fixed_lag_innovation_shadow_control_xy_ =
           fixed_lag_innovation_shadow_mpc_result_.first_control_xy;
       }
     }
+  }
+
+  if (!fixed_lag_innovation_mpc_shadow_enabled_) {
+    return;
   }
 
   const auto finite_or_zero = [](double value) {
@@ -5114,6 +5211,90 @@ void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow(
   status_msg.data += ":fallback_reason=" +
     std::to_string(static_cast<int>(fallback_reason));
   fixed_lag_innovation_shadow_status_pub_->publish(status_msg);
+}
+
+void Px4ArucoLandingNode::publish_fixed_lag_innovation_mpc_control_authority(
+  const rclcpp::Time & now,
+  bool terminal_phase,
+  TrackingControlMode tracking_mode,
+  const RelativeMpcInput & production_input,
+  const RelativeMpcResult & production_result,
+  bool candidate_contract_valid,
+  bool candidate_active,
+  const Eigen::Vector2d & selected_control_xy)
+{
+  if (!fixed_lag_innovation_mpc_control_authority_enabled_) {
+    return;
+  }
+
+  const auto finite_or_zero = [](double value) {
+      return std::isfinite(value) ? value : 0.0;
+    };
+  Eigen::Vector2d production_relative_velocity_xy = Eigen::Vector2d::Zero();
+  if (production_input.relative_state.tail<2>().allFinite()) {
+    production_relative_velocity_xy = production_input.relative_state.tail<2>();
+  }
+  const Eigen::Vector2d production_control_xy =
+    production_result.first_control_xy.allFinite() ?
+    production_result.first_control_xy : Eigen::Vector2d::Zero();
+  const Eigen::Vector2d candidate_control_xy =
+    fixed_lag_innovation_shadow_mpc_result_.first_control_xy.allFinite() ?
+    fixed_lag_innovation_shadow_mpc_result_.first_control_xy : Eigen::Vector2d::Zero();
+  const Eigen::Vector2d previous_actual_control_xy =
+    production_input.previous_control_xy.allFinite() ?
+    production_input.previous_control_xy : Eigen::Vector2d::Zero();
+
+  std_msgs::msg::Float64MultiArray replay_msg;
+  replay_msg.data = {
+    static_cast<double>(fixed_lag_innovation_control_authority_sequence_++),
+    finite_or_zero(now.seconds()),
+    1.0,
+    fixed_lag_innovation_shadow_query_.valid ? 1.0 : 0.0,
+    static_cast<double>(static_cast<int>(fixed_lag_innovation_shadow_query_.fallback_reason)),
+    finite_or_zero(production_relative_velocity_xy.x()),
+    finite_or_zero(production_relative_velocity_xy.y()),
+    finite_or_zero(fixed_lag_innovation_shadow_query_.reconstruction_xy.x()),
+    finite_or_zero(fixed_lag_innovation_shadow_query_.reconstruction_xy.y()),
+    finite_or_zero(fixed_lag_innovation_shadow_query_.shadow_relative_velocity_xy.x()),
+    finite_or_zero(fixed_lag_innovation_shadow_query_.shadow_relative_velocity_xy.y()),
+    finite_or_zero(previous_actual_control_xy.x()),
+    finite_or_zero(previous_actual_control_xy.y()),
+    production_result.success ? 1.0 : 0.0,
+    finite_or_zero(production_control_xy.x()),
+    finite_or_zero(production_control_xy.y()),
+    fixed_lag_innovation_shadow_mpc_result_.success ? 1.0 : 0.0,
+    static_cast<double>(static_cast<int>(fixed_lag_innovation_shadow_mpc_result_.status)),
+    finite_or_zero(candidate_control_xy.x()),
+    finite_or_zero(candidate_control_xy.y()),
+    finite_or_zero(fixed_lag_innovation_shadow_mpc_result_.solve_time_ms),
+    candidate_contract_valid ? 1.0 : 0.0,
+    candidate_active ? 1.0 : 0.0,
+    finite_or_zero(selected_control_xy.x()),
+    finite_or_zero(selected_control_xy.y()),
+    terminal_phase ? 1.0 : 0.0,
+    static_cast<double>(static_cast<int>(tracking_mode))};
+  fixed_lag_innovation_control_authority_replay_pub_->publish(replay_msg);
+
+  std_msgs::msg::String status_msg;
+  if (candidate_active) {
+    status_msg.data = "ACTIVE_CANDIDATE";
+  } else if (terminal_phase) {
+    status_msg.data = "FALLBACK_TERMINAL_PHASE";
+  } else if (!fixed_lag_innovation_shadow_query_.valid) {
+    status_msg.data = "FALLBACK_RECONSTRUCTION:" +
+      std::to_string(static_cast<int>(fixed_lag_innovation_shadow_query_.fallback_reason));
+  } else if (!production_result.success || !production_result.first_control_xy.allFinite()) {
+    status_msg.data = "FALLBACK_PRODUCTION_MPC_FAILED";
+  } else if (!fixed_lag_innovation_shadow_mpc_result_.success ||
+    !fixed_lag_innovation_shadow_mpc_result_.first_control_xy.allFinite())
+  {
+    status_msg.data = "FALLBACK_CANDIDATE_MPC_FAILED";
+  } else if (!candidate_contract_valid) {
+    status_msg.data = "FALLBACK_CANDIDATE_COMMAND_CONTRACT";
+  } else {
+    status_msg.data = "FALLBACK_PRODUCTION_MPC";
+  }
+  fixed_lag_innovation_control_authority_status_pub_->publish(status_msg);
 }
 
 void Px4ArucoLandingNode::publish_relative_mpc_debug(const rclcpp::Time & now)

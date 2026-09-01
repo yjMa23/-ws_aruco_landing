@@ -72,6 +72,7 @@ def start_command(
     relative_mpc_use_deck_accel_disturbance: bool = True,
     rate_equivalent_40hz: bool = False,
     fixed_lag_innovation_mpc_shadow_enabled: bool = False,
+    fixed_lag_innovation_mpc_control_authority_enabled: bool = False,
 ) -> list[str]:
     if environment not in {"legacy", "marine"}:
         raise ValueError(f"unsupported environment: {environment}")
@@ -94,6 +95,8 @@ def start_command(
     ]
     if fixed_lag_innovation_mpc_shadow_enabled:
         command.append("--enable-fixed-lag-innovation-mpc-shadow")
+    if fixed_lag_innovation_mpc_control_authority_enabled:
+        command.append("--enable-fixed-lag-innovation-mpc-control-authority")
     if rate_equivalent_40hz:
         command.extend([
             "--control-rate-hz", "40.0",
@@ -171,6 +174,7 @@ def run_episode(
     relative_mpc_use_deck_accel_disturbance: bool,
     rate_equivalent_40hz: bool,
     fixed_lag_innovation_mpc_shadow_enabled: bool,
+    fixed_lag_innovation_mpc_control_authority_enabled: bool,
     episode_suffix: str | None,
     git_commit: str,
     git_dirty: bool,
@@ -225,6 +229,7 @@ def run_episode(
         relative_mpc_use_deck_accel_disturbance,
         rate_equivalent_40hz,
         fixed_lag_innovation_mpc_shadow_enabled,
+        fixed_lag_innovation_mpc_control_authority_enabled,
     )
     manifest: dict[str, object] = {
         "episode_id": current_episode_id,
@@ -247,6 +252,7 @@ def run_episode(
         "relative_mpc_use_deck_accel_disturbance": relative_mpc_use_deck_accel_disturbance,
         "rate_equivalent_40hz": rate_equivalent_40hz,
         "fixed_lag_innovation_mpc_shadow_enabled": fixed_lag_innovation_mpc_shadow_enabled,
+        "fixed_lag_innovation_mpc_control_authority_enabled": fixed_lag_innovation_mpc_control_authority_enabled,
         "git_commit": git_commit,
         "git_dirty": git_dirty,
         "command": command,
@@ -389,7 +395,11 @@ def main() -> int:
         help="enable the default-off fixed-lag innovation Relative-MPC production shadow",
     )
     parser.add_argument(
-        "--episode-suffix", choices=("baseline", "shadow"), default=None,
+        "--enable-fixed-lag-innovation-mpc-control-authority", action="store_true",
+        help="enable fixed-lag innovation Relative-MPC safe-altitude control authority",
+    )
+    parser.add_argument(
+        "--episode-suffix", choices=("baseline", "shadow", "control"), default=None,
         help="append a frozen validation suffix to each scenario/seed episode directory",
     )
     parser.add_argument(
@@ -525,6 +535,7 @@ def main() -> int:
                 not args.disable_relative_mpc_deck_accel_disturbance,
                 args.rate_equivalent_40hz,
                 args.enable_fixed_lag_innovation_mpc_shadow,
+                args.enable_fixed_lag_innovation_mpc_control_authority,
             ),
         }
         for scenario in args.scenarios
@@ -570,6 +581,7 @@ def main() -> int:
             not args.disable_relative_mpc_deck_accel_disturbance,
             args.rate_equivalent_40hz,
             args.enable_fixed_lag_innovation_mpc_shadow,
+            args.enable_fixed_lag_innovation_mpc_control_authority,
             args.episode_suffix,
             git_commit,
             git_dirty,
@@ -597,6 +609,7 @@ def main() -> int:
         "relative_mpc_use_deck_accel_disturbance": not args.disable_relative_mpc_deck_accel_disturbance,
         "rate_equivalent_40hz": args.rate_equivalent_40hz,
         "fixed_lag_innovation_mpc_shadow_enabled": args.enable_fixed_lag_innovation_mpc_shadow,
+        "fixed_lag_innovation_mpc_control_authority_enabled": args.enable_fixed_lag_innovation_mpc_control_authority,
         "episode_suffix": args.episode_suffix,
         "git_commit": git_commit,
         "git_dirty": git_dirty,

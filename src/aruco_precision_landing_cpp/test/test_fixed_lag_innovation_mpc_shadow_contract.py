@@ -33,11 +33,17 @@ from compare_fixed_lag_innovation_mpc_shadow_ab import (  # noqa: E402
     compare_production_traces,
     scalar_equal,
 )
+from evaluate_fixed_lag_innovation_mpc_control_authority import (  # noqa: E402
+    FIELD_COUNT as AUTHORITY_FIELD_COUNT,
+    evaluate_records as evaluate_authority_records,
+    parse_authority_values,
+)
 
 PACKAGE = WORKSPACE / "src" / "aruco_precision_landing_cpp"
 NODE = PACKAGE / "src" / "px4_aruco_landing_node.cpp"
 HEADER = PACKAGE / "include" / "aruco_precision_landing_cpp" / "fixed_lag_innovation_reconstruction.hpp"
 CONFIG = PACKAGE / "config" / "px4_aruco_landing.yaml"
+LAUNCH = PACKAGE / "launch" / "px4_aruco_landing.launch.py"
 START_SITL = WORKSPACE / "scripts" / "start_sitl.sh"
 
 
@@ -68,6 +74,32 @@ class FixedLagInnovationMpcShadowContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite"):
             parse_shadow_values(bad, 1.0)
 
+    def test_control_authority_numeric_schema_and_contract_evaluator(self) -> None:
+        self.assertEqual(AUTHORITY_FIELD_COUNT, 27)
+        values = [0.0] * AUTHORITY_FIELD_COUNT
+        values[2] = 1.0  # enabled
+        values[3] = 1.0  # query valid
+        values[13] = 1.0  # production success
+        values[14] = 0.10
+        values[15] = -0.10
+        values[16] = 1.0  # candidate success
+        values[18] = 0.20
+        values[19] = -0.20
+        values[20] = 0.2
+        values[21] = 1.0  # contract valid
+        values[22] = 1.0  # candidate active
+        values[23] = 0.20
+        values[24] = -0.20
+        record = parse_authority_values(values, 1.0)
+        result = evaluate_authority_records([record])
+        self.assertTrue(result["hard_gate_pass"])
+        self.assertEqual(result["candidate_active_count"], 1)
+        bad = values.copy()
+        bad[23] = 0.10
+        bad_result = evaluate_authority_records([parse_authority_values(bad, 1.0)])
+        self.assertFalse(bad_result["hard_gate_pass"])
+        self.assertEqual(bad_result["active_selection_mismatch_count"], 1)
+
     def test_yaml_default_is_false_and_only_enable_is_runtime_parameter(self) -> None:
         config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))[
             "px4_aruco_landing_node"
@@ -95,9 +127,12 @@ class FixedLagInnovationMpcShadowContractTest(unittest.TestCase):
         self.assertIn("kRecentWeight = 1.0841008128249028", header)
         self.assertIn("kOldWeight = -0.24123558180605872", header)
 
-    def test_shadow_solver_is_independent_and_only_created_when_enabled(self) -> None:
+    def test_candidate_solver_is_independent_and_created_for_shadow_or_authority(self) -> None:
         source = NODE.read_text(encoding="utf-8")
-        construction = source.index("if (fixed_lag_innovation_mpc_shadow_enabled_)")
+        construction = source.index(
+            "if (fixed_lag_innovation_mpc_shadow_enabled_ ||\n"
+            "      fixed_lag_innovation_mpc_control_authority_enabled_)"
+        )
         shadow_create = source.index(
             "fixed_lag_innovation_shadow_mpc_controller_ =", construction
         )
@@ -174,15 +209,119 @@ class FixedLagInnovationMpcShadowContractTest(unittest.TestCase):
             source.count("target_state_estimator_->reset();"),
         )
 
-    def test_shadow_topics_are_published_and_recorded(self) -> None:
+    def test_shadow_and_control_authority_topics_are_published_and_recorded(self) -> None:
         source = NODE.read_text(encoding="utf-8")
         recorder = START_SITL.read_text(encoding="utf-8")
         for topic in (
             "/landing/fixed_lag_innovation_mpc_shadow/replay_provenance/control",
             "/landing/fixed_lag_innovation_mpc_shadow/status",
+            "/landing/fixed_lag_innovation_mpc_control_authority/replay_provenance/control",
+            "/landing/fixed_lag_innovation_mpc_control_authority/status",
         ):
             self.assertIn(topic, source)
             self.assertIn(topic, recorder)
+
+    def test_control_authority_defaults_off_and_has_startup_interlocks(self) -> None:
+        config = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))[
+            "px4_aruco_landing_node"
+        ]["ros__parameters"]
+        key = "fixed_lag_innovation_mpc_control_authority.enabled"
+        self.assertIs(config[key], False)
+        self.assertEqual([name for name in config if name.startswith(key.rsplit(".", 1)[0])], [key])
+
+        source = NODE.read_text(encoding="utf-8")
+        self.assertEqual(source.count(f'"{key}"'), 1)
+        validation = source[source.index("if (fixed_lag_innovation_mpc_control_authority_enabled_)") :]
+        for required in (
+            "TrackingControlMode::kPredictionInformedReferenceMpc",
+            "prediction_informed_reference_shadow_only_",
+            "relative_descent_enabled_ || final_descent_enabled_",
+            "terminal_contact_stabilization_enabled_",
+            "terminal_contact_stabilization_rehearsal_enabled_",
+            "enable_auto_land_",
+            "rendezvous_altitude_m_ < 7.0",
+        ):
+            self.assertIn(required, validation)
+
+        launch = LAUNCH.read_text(encoding="utf-8")
+        self.assertIn('"fixed_lag_innovation_mpc_control_authority_enabled"', launch)
+        self.assertIn(f'"{key}"', launch)
+
+    def test_control_authority_uses_actual_previous_command_and_fails_to_production(self) -> None:
+        source = NODE.read_text(encoding="utf-8")
+        update_start = source.index(
+            "void Px4ArucoLandingNode::update_fixed_lag_innovation_mpc_shadow("
+        )
+        update_end = source.index(
+            "void Px4ArucoLandingNode::publish_fixed_lag_innovation_mpc_control_authority(",
+            update_start,
+        )
+        update_body = source[update_start:update_end]
+        self.assertIn(
+            "fixed_lag_innovation_mpc_control_authority_enabled_ ?\n"
+            "    production_input.previous_control_xy",
+            update_body,
+        )
+        self.assertIn(
+            "fixed_lag_innovation_mpc_control_authority_enabled_ &&\n"
+            "      !fixed_lag_innovation_shadow_query_.valid",
+            update_body,
+        )
+
+        control_marker = "const RelativeMpcResult production_mpc_result = relative_mpc_result_;"
+        control_start = source.index(control_marker)
+        control_end = source.index("horizontal_position_setpoint_enabled_ =", control_start)
+        control_body = source[control_start:control_end]
+        self.assertIn("mpc_input.previous_control_xy", control_body)
+        self.assertIn("fixed_lag_innovation_shadow_query_.valid", control_body)
+        self.assertIn("candidate_contract_valid", control_body)
+        self.assertIn("relative_mpc_result_ = fixed_lag_innovation_shadow_mpc_result_;", control_body)
+        self.assertIn("const RelativeMpcResult production_mpc_result", control_body)
+
+    def test_landing_window_remains_on_production_estimator_path(self) -> None:
+        source = NODE.read_text(encoding="utf-8")
+        start = source.index("void Px4ArucoLandingNode::update_landing_window(")
+        end = source.index(
+            "std::optional<RelativeDescentOutput> Px4ArucoLandingNode::update_relative_descent(",
+            start,
+        )
+        body = source[start:end]
+        self.assertIn("estimate->velocity_ned.head<2>() - *uav_velocity_xy", body)
+        self.assertNotIn("fixed_lag_innovation", body)
+        self.assertNotIn("candidate", body)
+
+    def test_control_authority_runner_dry_run_enforces_safe_altitude(self) -> None:
+        base = [
+            str(START_SITL),
+            "--dry-run",
+            "--environment", "marine",
+            "--scenario", "combined",
+            "--tracking-mode", "PREDICTION_INFORMED_REFERENCE_MPC",
+            "--prediction-reference-lookahead", "0.45",
+            "--velocity-ff-gain", "0.25",
+            "--enable-fixed-lag-innovation-mpc-control-authority",
+        ]
+        passing = subprocess.run(
+            [*base, "--rendezvous-altitude", "7.0"],
+            cwd=WORKSPACE,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(passing.returncode, 0, passing.stderr)
+        self.assertIn(
+            "fixed_lag_innovation_mpc_control_authority_enabled=true",
+            passing.stdout,
+        )
+        failing = subprocess.run(
+            [*base, "--rendezvous-altitude", "5.0"],
+            cwd=WORKSPACE,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertNotEqual(failing.returncode, 0)
+        self.assertIn("requires --rendezvous-altitude >= 7.0", failing.stderr)
 
     def test_strict_replay_evaluator_fails_closed(self) -> None:
         self.assertEqual(strict_exit_code(True), 0)
@@ -264,6 +403,38 @@ class FixedLagInnovationMpcShadowContractTest(unittest.TestCase):
                 "isolation_pass"
             ]
         )
+
+    def test_formal_runner_supports_control_authority_suffix(self) -> None:
+        runner = WORKSPACE / "scripts" / "run_deck_motion_shadow_experiments.py"
+        completed = subprocess.run(
+            [
+                str(runner),
+                "--environment", "marine",
+                "--tracking-mode", "PREDICTION_INFORMED_REFERENCE_MPC",
+                "--velocity-ff-gain", "0.25",
+                "--prediction-reference-lookahead", "0.45",
+                "--scenarios", "combined",
+                "--seeds", "1",
+                "--episode-suffix", "control",
+                "--enable-fixed-lag-innovation-mpc-control-authority",
+                "--output", "/tmp/fixed-lag-control-validation-dry",
+                "--dry-run",
+            ],
+            cwd=WORKSPACE,
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        payload = json.loads(completed.stdout)
+        episode = payload["episodes"][0]
+        self.assertEqual(episode["episode_id"], "combined_s1_control")
+        self.assertIn(
+            "--enable-fixed-lag-innovation-mpc-control-authority",
+            episode["command"],
+        )
+        self.assertIn("--rendezvous-altitude", episode["command"])
+        self.assertIn("7.0", episode["command"])
 
     def test_formal_runner_supports_paired_shadow_suffix_and_clean_provenance(self) -> None:
         runner = WORKSPACE / "scripts" / "run_deck_motion_shadow_experiments.py"

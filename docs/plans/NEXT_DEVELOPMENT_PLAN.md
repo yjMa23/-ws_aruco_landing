@@ -453,13 +453,14 @@ Landing Window required duration           = 1.00 s
 docs/plans/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md
 ```
 
-执行顺序必须为：
+理论/接口文档、构建说明和 default-off implementation 已完成并通过 `19/19` static/runtime-free contract 与全工作区 `491 tests, 0 errors, 0 failures, 0 skipped`；当前没有 active-controller closed-loop 证据。
 
-1. 先冻结 active candidate 的理论/接口文档与构建/验证说明；
-2. 再实现 default-off、带启动互锁和 invalid/stale fallback 的最小 control-authority path；
-3. 先跑 `combined_s1 + rigid_body_motion_s1` baseline/candidate safe-altitude design A/B；
-4. 只有 design gate 通过才运行预注册 held-out dynamic seed2/3；
-5. dynamic evidence 为正后再做 static/rollpitch safe-altitude regression。
+剩余执行顺序唯一为：
+
+1. 从 clean implementation commit 运行 `combined_s1 + rigid_body_motion_s1` baseline/candidate safe-altitude design A/B；
+2. 只有 design Gate B 通过才运行预注册 held-out dynamic seed2/3；
+3. dynamic evidence 为正后再做 static/rollpitch safe-altitude regression；
+4. 若任一冻结 gate 失败，冻结负结果并停止该 control-authority route，不调 coefficient、threshold、seed 或 scenario。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 

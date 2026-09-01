@@ -29,6 +29,8 @@ Options:
   --tracking-mode MODE                   Override tracking.mode
   --enable-fixed-lag-innovation-mpc-shadow
                                          Enable default-off fixed-lag innovation MPC shadow diagnostics only
+  --enable-fixed-lag-innovation-mpc-control-authority
+                                         Enable fixed-lag innovation Relative-MPC control authority at safe altitude only
   --prediction-horizon SEC               Override additional prediction horizon
   --prediction-reference-lookahead SEC   Override prediction-informed horizontal reference lookahead (max: 0.55)
   --velocity-ff-gain GAIN                Override deck velocity feedforward gain
@@ -102,6 +104,7 @@ camera_model_profile="close-range"
 gnss_profile="ideal"
 tracking_mode="PREDICTED_POSITION_VELOCITY_FF"
 fixed_lag_innovation_mpc_shadow_enabled="false"
+fixed_lag_innovation_mpc_control_authority_enabled="false"
 control_rate_hz="20.0"
 relative_mpc_sample_period_s="0.05"
 relative_mpc_horizon_steps="20"
@@ -215,6 +218,10 @@ while (($#)); do
       ;;
     --enable-fixed-lag-innovation-mpc-shadow)
       fixed_lag_innovation_mpc_shadow_enabled="true"
+      shift
+      ;;
+    --enable-fixed-lag-innovation-mpc-control-authority)
+      fixed_lag_innovation_mpc_control_authority_enabled="true"
       shift
       ;;
     --control-rate-hz)
@@ -641,6 +648,21 @@ then
   die "GNSS capture damping requires PREDICTION_INFORMED_REFERENCE_MPC"
 fi
 
+if [[ "$fixed_lag_innovation_mpc_control_authority_enabled" == "true" ]]; then
+  [[ "$environment" == "marine" ]] ||
+    die "fixed-lag MPC control authority requires --environment marine"
+  [[ "$tracking_mode" == "PREDICTION_INFORMED_REFERENCE_MPC" ]] ||
+    die "fixed-lag MPC control authority requires PREDICTION_INFORMED_REFERENCE_MPC"
+  [[ "$relative_descent_enabled" == "false" ]] ||
+    die "fixed-lag MPC control authority forbids relative descent"
+  [[ "$final_descent_enabled" == "false" ]] ||
+    die "fixed-lag MPC control authority forbids final descent"
+  [[ "$terminal_contact_stabilization_mode" == "disabled" ]] ||
+    die "fixed-lag MPC control authority forbids terminal contact control/rehearsal"
+  awk -v value="$rendezvous_altitude_m" 'BEGIN {exit !(value >= 7.0)}' ||
+    die "fixed-lag MPC control authority requires --rendezvous-altitude >= 7.0"
+fi
+
 if [[ "$tracking_mode" == "RELATIVE_MPC" ]] ||
   [[ "$tracking_mode" == "RELATIVE_MPC_ACCELERATION_ONLY_XY" ]] ||
   [[ "$tracking_mode" == "PREDICTION_INFORMED_REFERENCE_MPC" ]]
@@ -826,6 +848,7 @@ if [[ "$dry_run" == "true" ]]; then
   echo "rendezvous_altitude_m=$rendezvous_altitude_m"
   echo "tracking_mode=$tracking_mode"
   echo "fixed_lag_innovation_mpc_shadow_enabled=$fixed_lag_innovation_mpc_shadow_enabled"
+  echo "fixed_lag_innovation_mpc_control_authority_enabled=$fixed_lag_innovation_mpc_control_authority_enabled"
   echo "control_rate_hz=$control_rate_hz"
   echo "relative_mpc_sample_period_s=$relative_mpc_sample_period_s"
   echo "relative_mpc_horizon_steps=$relative_mpc_horizon_steps"
@@ -1282,6 +1305,8 @@ if [[ "$record" == "true" ]]; then
     /landing/relative_mpc/predicted_path
     /landing/fixed_lag_innovation_mpc_shadow/replay_provenance/control
     /landing/fixed_lag_innovation_mpc_shadow/status
+    /landing/fixed_lag_innovation_mpc_control_authority/replay_provenance/control
+    /landing/fixed_lag_innovation_mpc_control_authority/status
     /landing/effective_relative_velocity_gain
     /landing/estimated_deck_acceleration
     /landing/estimated_deck_attitude
@@ -1375,6 +1400,7 @@ start_process "landing controller" ros2 launch \
   "rendezvous_altitude_m:=$rendezvous_altitude_m" \
   "tracking_mode:=$tracking_mode" \
   "fixed_lag_innovation_mpc_shadow_enabled:=$fixed_lag_innovation_mpc_shadow_enabled" \
+  "fixed_lag_innovation_mpc_control_authority_enabled:=$fixed_lag_innovation_mpc_control_authority_enabled" \
   "control_rate_hz:=$control_rate_hz" \
   "relative_mpc_sample_period_s:=$relative_mpc_sample_period_s" \
   "relative_mpc_horizon_steps:=$relative_mpc_horizon_steps" \

@@ -37,6 +37,11 @@ def generate_launch_description():
                 description="Enable the default-off fixed-lag innovation MPC production shadow diagnostics.",
             ),
             DeclareLaunchArgument(
+                "fixed_lag_innovation_mpc_control_authority_enabled",
+                default_value="false",
+                description="Enable fixed-lag innovation Relative-MPC control authority at safe altitude only.",
+            ),
+            DeclareLaunchArgument(
                 "control_rate_hz",
                 default_value="20.0",
                 description="High-level landing controller update rate.",
@@ -350,6 +355,12 @@ def generate_launch_description():
                         ),
                         "fixed_lag_innovation_mpc_shadow.enabled": ParameterValue(
                             LaunchConfiguration("fixed_lag_innovation_mpc_shadow_enabled"),
+                            value_type=bool,
+                        ),
+                        "fixed_lag_innovation_mpc_control_authority.enabled": ParameterValue(
+                            LaunchConfiguration(
+                                "fixed_lag_innovation_mpc_control_authority_enabled"
+                            ),
                             value_type=bool,
                         ),
                         "control_rate_hz": ParameterValue(
