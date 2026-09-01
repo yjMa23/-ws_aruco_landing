@@ -441,17 +441,17 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Ideal relative-position measurement information upper-bound diagnosis
+### 5.2 下一最高价值任务：UAV-origin compensation input-consistency upper-bound diagnosis
 
 Position-innovation acceleration information diagnosis 已完成并冻结 `POSITION_INNOVATION_ACCELERATION_INFORMATION_NOT_SUPPORTED`。两个 episode strict replay=`622/622`、full-future INNER=`127/114`、innovation availability=`100%`、future usage=`0`，median query age 仅约 `0.028 s`；但 directional-improving 只有 `39.37%/47.37%`，即使允许每样本使用 Ground-Truth nonnegative projection oracle，current RMSE/K0 也只有 `0.89088/0.85507`，两场景均未通过预注册 `>=70%` 与 `<=0.70` information gate。
 
 结构路线审计同时确认 harmonic/spectral 方向已经在 commit `8992dff` 中做过更强的 oracle-frequency upper bound：即使离线 fit 直接获得仿真真实 NED 周期 `[6,10] s`，best velocity worst-P95 仍约 `0.266 m/s`，当时已明确不推进 online frequency identification。因此不得重复 spectral/harmonic model-selection。
 
-Singer / first-order Gauss-Markov acceleration model 已按固定共享 tau grid 完成并冻结 `SINGER_ACCELERATION_MODEL_NOT_SUPPORTED`：10 个 episode×tau best-lag 结果全部仍为 `0.30 s`，combined/rigid 最小 current acceleration RMSE 仅为 `0.35150/0.33857 m/s²`（`0.885×/0.909×K0`），current-ZOH shared 最多 `18/127`、`18/114`。因此现阶段不再增加 motion-model 状态或参数。
+Singer / first-order Gauss-Markov acceleration model 已按固定共享 tau grid 完成并冻结 `SINGER_ACCELERATION_MODEL_NOT_SUPPORTED`。随后 ideal relative-position information upper-bound diagnosis 也已完成并冻结 `POSITION_ONLY_CA_INFORMATION_PATH_NOT_SUFFICIENT`：O1（ideal physical relative position + production R + recorded UAV velocity）把 current RMSE 降到 `0.24767/0.22928 m/s²`、shared 提到 `26/127`、`30/114`，但 best lag 仍为 `0.30 s`；O2 再把 offline horizontal std 固定为 `1e-6 m` 后 best lag=`0.00 s`、shared=`46/127`、`45/114`，却产生 acceleration spike，RMSE 恶化到 `1.15360/0.48343 m/s²`。
 
-下一阶段开始前必须先单独保存 ideal-position information upper-bound 的 plan/reference/build 三份文档，然后才能实现 scorer。
+该结果说明 ideal position value 本身有明显正贡献，但 high-bandwidth update 暴露了 relative-position derivative 与 recorded UAV-origin velocity input 的一致性问题。下一阶段不调 R，而是固定比较同 sample time 的 physical UAV horizontal velocity oracle：至少包含“recorded position + ideal UAV velocity”“ideal position + ideal UAV velocity + production R”“ideal position + ideal UAV velocity + near-exact offline R”三个固定 candidate，继续保持 production accepted timing/status、CA F/Q 与其它输入不变。
 
-第一步仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3。保持 formal accepted sample timing、marker/update sequence、UAV velocity input、UAV-origin compensation、production CA-KF F/Q、measurement covariance 和 process noise 完全不变，只把 horizontal relative-position measurement 替换成同 sample time 的离线 Ground-Truth deck−UAV relative position。若 ideal-position replay 显著降低 current RMSE、best lag 和 shared-control gap，则瓶颈归因到视觉 relative-position measurement 质量/带宽；若约 `0.30 s` lag 仍保留，则 position-only CA observation architecture 本身是主要瓶颈。Ground Truth 只用于 offline oracle measurement，不得进入 runtime。
+下一阶段开始前必须先单独保存 UAV-origin input-consistency diagnosis 的 plan/reference/build 三份文档，然后才能实现 scorer。仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3；Ground Truth 只用于 offline same-sample oracle，不得进入 runtime。只有该阶段先证明 UAV-origin input consistency 是 O2 spike/lag trade-off 的主因，才允许研究可运行的 UAV-state alignment 或 measurement-bandwidth 方案。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
