@@ -451,7 +451,13 @@ FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_NOT_SUPPORTED
 
 该 candidate 在 NEW rigid first false-open 前 1.00 s 为 `20/20` available，candidate speed max=`0.21871 m/s`、GT max=`0.20873 m/s`，7 个周期能打断原 speed-false-safe dwell；但 augmented replay 在约 `1788229560.994 s` 又出现 1 次 Ground-Truth false-open，这次失败来自 horizontal error (`GT max=0.20968 m > 0.15 m`)。四个 held-out dynamic episode candidate availability 均为 `100%`，speed P95 error worst ratio=`0.8037`，但 physically-safe cohort 的 direct-veto false-reject 为 `134/281=47.69%`，四个 episode 各自均超过预注册 `25%` 上限，因此不能把该 fixed-lag reconstruction 直接用于 Landing Window safety threshold。
 
-这说明当前瓶颈已经不是单一 RelativeSpeed bit，而是 **Landing Window 多通道 estimator false-safe**：速度 veto 打断第一处 unsafe dwell 后，horizontal-position 估计仍可独立产生后续 false-open。下一阶段必须先另存并提交独立的 multi-channel false-safe causal diagnosis 计划，只使用现有 frozen Bags，系统比较 HorizontalError / RelativeSpeed 两通道的 online-vs-GT 方向、相位、误差协方差、reject-bit 交替与连续 dwell；不得直接设计新阈值、margin、融合权重或重新拟合 fixed-lag 系数。诊断计划提交前不得修改 production Landing Window、不得新增 SITL、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+这说明当前瓶颈已经不是单一 RelativeSpeed bit，而是 **Landing Window 多通道 estimator false-safe**：速度 veto 打断第一处 unsafe dwell 后，horizontal-position 估计仍可独立产生后续 false-open。multi-channel false-safe causal diagnosis 的独立计划已经冻结在：
+
+```text
+docs/plans/LANDING_WINDOW_MULTI_CHANNEL_FALSE_SAFE_CAUSAL_DIAGNOSIS.md
+```
+
+该计划只使用现有 frozen Bags，固定比较 HorizontalError / RelativeSpeed 两通道的 online-vs-GT 方向、相位、deck-vs-UAV state error attribution、estimator covariance calibration、reject-bit 交替与连续 false-safe dwell，并以预注册 `1.5× median + 70% sample dominance` 规则分类根因。诊断阶段不得直接设计新阈值、margin、融合权重或重新拟合 fixed-lag 系数；不得修改 production Landing Window、不得新增 SITL、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
