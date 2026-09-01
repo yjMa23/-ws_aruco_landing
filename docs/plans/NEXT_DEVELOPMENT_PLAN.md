@@ -441,15 +441,13 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Minimal clean raw-visual safe-altitude capture
+### 5.2 下一最高价值任务：Raw visual evidence semantics audit
 
-Raw visual evidence capture contract 已实现。项目原有 `--record-camera-debug` 已能额外录制 raw image、camera_info 与 `/aruco/debug_image`，无需修改 detector runtime；新增 validator 固定检查 header stamp单调性、raw image有效频率、image↔camera_info/debug 配对覆盖率。纯时间/配对 regression=`12/12 PASS`，并已对旧 formal Bag得到 machine-readable `RAW_VISUAL_EVIDENCE_CAPTURE_CONTRACT_FAIL`，正确识别其三个 raw visual topic全部缺失。
+最小 raw-visual capture 已从 clean commit `4904237` 开始执行，并严格在 `combined seed1` 首个 mandatory failure 后停止。该 episode 的 runner `success/evaluation/Safety/Planar/dynamic-GT-false-open` 全部 PASS，manifest `git_dirty=false`，fixed-lag control-authority保持关闭；raw image=`1426` frames、`30.3037 Hz`、无 backward/duplicate，image↔camera_info coverage=`100%`。但 `/aruco/debug_image` 仅 `694` frames、约 `14.7887 Hz`，image↔debug coverage=`86.4656% < 95%`，因此冻结 `RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_DEBUG_PAIRING_GATE_FAILED`，`rigid_body_motion seed1` 未运行，不能通过放宽 95% 门或直接 rerun 救结果。
 
-matrix runner 已增加最小 `--record-camera-debug` 透传并完成 regression/dry-run；capture plan 也已单独保存。下一阶段只生成两份最小 clean safe-altitude raw-visual Bag：`combined seed1` 与 `rigid_body_motion seed1`。必须从 runner-pass-through clean commit运行，显式 `--record-camera-debug`，继承当前 `PREDICTION_INFORMED_REFERENCE_MPC` safe-altitude配置（marine、GNSS ideal、rendezvous altitude 7 m、velocity feedforward gain 0.25、prediction lookahead 0.45 s），不启用 relative/final descent、contact、NAV_LAND或automatic Disarm，也不重新启用已被 Design Gate拒绝的 fixed-lag control-authority candidate。
+只读代码审计已确认 `/aruco/debug_image` 是 `handleImage()` 完成图像转换、marker detection、selection、pose estimation和绘制后的**派生 detector output**；它不提供超出 raw image + camera_info 的独立 sensor information。下一阶段必须先单独保存 evidence-semantics audit plan，回答 offline image-space multi-frame reconstruction 的最低充分 evidence 是否应定义为 raw image + camera_info，而 debug/pose diagnostics仅作 derived processing evidence。不得在该 audit 完成前运行 rigid、修改 detector性能、降低 pairing threshold或实现新的 visual-twist estimator。
 
-capture开始前必须单独保存 capture plan，冻结结果根目录、两个scenario/seed、controller参数和验收门。每个新 Bag必须同时满足：manifest `git_dirty=false`；existing Safety/Planar/evaluation gate PASS；raw image/camera_info/debug count>0；raw image rate>=20 Hz；camera_info pairing>=99%；debug pairing>=95%；header stamp无backward；no descent/contact/NAV_LAND/Disarm；Ground Truth runtime leakage=0。任一 Bag失败则停止，不追加seed、不调camera rate或pairing threshold救结果。
-
-只有两份 raw-visual capture均通过后，才允许下一阶段保存独立 plan/reference/build并研究 image-space multi-frame ArUco corner/pose-twist source。Ground Truth不得用于生成该runtime source。
+若独立审计确认 debug image不是 sensor-evidence 必需项，则必须先冻结一个新的、语义驱动而非结果驱动的 raw-input contract，再决定是否允许将 combined Bag作为 design evidence并运行一个新的 held-out raw-visual capture；原 `86.47%` debug-pairing 失败结论继续保留，不能被改写为旧 contract PASS。若审计认为 debug stream是必需证据，则下一步只能诊断 detector throughput/同步瓶颈并在新 plan 后实现最小修复。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 

@@ -137,6 +137,7 @@
 - [Raw visual evidence capture contract implementation 结果](results/RAW_VISUAL_EVIDENCE_CAPTURE_CONTRACT_IMPLEMENTATION.md)
 - [Raw visual safe-altitude capture validation 计划](plans/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)
 - [Raw visual matrix runner camera-debug passthrough 结果](results/RAW_VISUAL_MATRIX_RUNNER_CAMERA_DEBUG_PASSTHROUGH.md)
+- [Raw visual safe-altitude capture validation 结果](results/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)
 - [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)
