@@ -455,7 +455,7 @@ selected T_p = 0.30 s
 LANDING_WINDOW_MARKER_EVENT_POSITION_ENVELOPE_GUARD_NOT_SUPPORTED
 ```
 
-本结果说明当前问题不是单一 guard 缺失，而是 veto 后 unsafe dwell 会迁移到后续时间并在 HorizontalError / RelativeSpeed 两通道交替出现。下一步必须先另存并提交 **combined residual false-open causal diagnosis** 计划，只使用现有 PRIMARY frozen Bag，逐个对齐这两次 residual false-open 的 estimator/raw-marker/fixed-lag/PX4/GT 时序，判断是否存在共同的 causal state-source/timing mechanism。诊断完成前不得新增候选 guard、不得调整 `W_env/T_p/T_v`、不得修改 production Landing Window、不得新增 SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+本结果说明当前问题不是单一 guard 缺失，而是 veto 后 unsafe dwell 会迁移到后续时间并在 HorizontalError / RelativeSpeed 两通道交替出现。combined residual false-open causal diagnosis 的独立计划已经冻结在 `docs/plans/LANDING_WINDOW_COMBINED_RESIDUAL_FALSE_OPEN_CAUSAL_DIAGNOSIS.md`：只使用现有 PRIMARY frozen Bag，固定分析约 `1788229566.494 s` 的 horizontal residual 与 `1788229569.144 s` 的 speed residual，逐个对齐 estimator/raw-marker/fixed-lag/PX4/GT 时序，并按预注册分类判断共同 state-source error、guard evidence persistence dropout、独立交替 false-safe 或 PX4 UAV-state dominance。诊断完成前不得新增候选 guard、不得调整 `W_env/T_p/T_v`、不得修改 production Landing Window、不得新增 SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
