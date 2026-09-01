@@ -441,13 +441,15 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Visual first-derivative DeckMotion CA information qualification
+### 5.2 下一最高价值任务：Raw visual evidence contract + minimal safe-altitude capture
 
-Visual first-derivative evidence coverage audit 已完成并冻结 `VISUAL_FIRST_DERIVATIVE_DECK_MOTION_CA_NOT_YET_COVERED`。历史 direct visual candidate 只对 `d/dt(p_deck-p_uav)` 的 relative-velocity P95 做资格判断；Fv/Kv 只覆盖既有 velocity source accuracy；VA0 使用独立 `[v,a]` observer；two-bin reconstruction 只修改 copied Relative-MPC current relative velocity。现有任何结果都没有把高频视觉 first derivative构造成 deck velocity后，作为 `H_v` observation 注入原 9-state DeckMotion CA，并用当前 frozen acceleration RMSE/lag/shared gate评价。因此该 architecture-level 问题仍是未验证项，而不是既有负结论的重复。
+Visual first-derivative DeckMotion CA qualification 已完成并冻结 `VISUAL_FIRST_DERIVATIVE_SOURCE_QUALITY_INSUFFICIENT`。固定 `0.20 s` trailing quadratic derivative 的 deck-velocity source在 combined/rigid 上 coverage=`99.46%/99.47%`、best lag=`0.00/0.00 s`，但 RMSE=`0.15631/0.16588 m/s`、P95=`0.25401/0.27725 m/s`，两个 source-quality gate都失败。按冻结 `sigma_v=0.10 m/s` 注入原 9-state CA 后，D0 acceleration RMSE反而恶化为 `0.75707/0.80470 m/s²`（`1.906×/2.161×K0`）、best lag仍=`0.30/0.30 s`、shared降到 `4/1`。因此 simple ArUco relative-position polynomial differentiation route正式关闭，不得在同一 frozen Bag继续搜索 window、R/Q、smoothing、gain或clipping。
 
-下一阶段只允许一个无调参 frozen-data qualification。固定复用历史 direct-visual 方法中的 `0.20 s` trailing quadratic relative-position derivative，不重新扫描 window；在每个 production-accepted visual sample 处构造 `v_deck,visual = d/dt(p_deck-p_uav) + v_uav,recorded`，并用与 ideal V0 完全相同的 `sigma_v=0.10 m/s` 做 2D deck-velocity Joseph update。仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，Ground Truth 只用于 source value/lag 与最终 acceleration/shared scoring，不得进入 candidate generation。
+对现有两个 formal control Bag 的 topic audit 进一步确认：Bag中没有 raw camera image，也没有 marker corner coordinates；只保留 `/aruco/pose`、`board_marker_count`、`board_reprojection_rmse_px`、`selected_corner_area_px2`、`selected_border_margin_px` 等 pose/aggregate diagnostics。这些信息不足以离线重建 image-space marker-corner flow 或真正的 multi-frame pose/twist estimator，因此下一步不能直接在旧 Bag 上实现新的视觉 twist source。
 
-开始实现前必须先单独保存 plan/reference/build 三份文档，并冻结：历史窗口=`0.20 s`、minimum samples=`6`、fit span requirement=`>=0.15 s`、measurement std=`0.10 m/s`、与 V0 相同的 material-recovery gate。若两个 design episode均通过，则才允许下一阶段讨论 default-off runtime shadow/production estimator integration；若失败，则关闭基于现有 ArUco relative-position first derivative 的 estimator-local rescue，转向新的独立高频 first-derivative sensing/input architecture，不得再在同一 frozen Bag 上搜索 window、filter、R/Q 或 clipping。
+下一阶段先建立**raw visual evidence contract**，优先选择最小、标准 ROS message的数据路径：记录相机 raw image + camera_info（若现有 camera topic可直接录制，则优先仅修改 bag record list，不改 detector runtime行为）；只有 raw image不可稳定录制或成本不可接受时，才考虑新增 header-stamped corner-level provenance。阶段必须先保存独立 plan/reference/build，明确 topic、sample-time、磁盘/带宽、安全边界、clean-commit provenance和离线复现方法。完成 contract 后只允许生成最小 safe-altitude `combined_s1 + rigid_body_motion_s1` 数据，不开放下降/contact。
+
+新数据只有在 image/camera-info coverage、timestamp monotonicity、frame pairing、Safety/Planar、no-descent/no-contact、Ground Truth runtime leakage全部通过后，才允许下一阶段设计 image-space multi-frame visual twist estimator。不得从 Ground Truth合成 runtime measurement。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
