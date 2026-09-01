@@ -441,25 +441,17 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：离线资格审查 fixed-lag Landing Window relative-speed veto
+### 5.2 下一最高价值任务：Landing Window 多通道 false-safe causal diagnosis
 
-baseline false-open reproducibility diagnosis 已完成，冻结分类为：
-
-```text
-ONLINE_RELATIVE_VELOCITY_ESTIMATION_FALSE_SAFE
-```
-
-NEW rigid seed1 的 first false-open 前 1.00 s 内，online/GT horizontal-error max=`0.12598/0.14851 m`，两者都满足 `0.15 m`；online relative-speed max=`0.13525 m/s`，但 GT max=`0.20873 m/s`，所以 false-safe 必须由 RelativeSpeed 判据产生。critical dwell 中 online-vs-GT relative-velocity direction cosine mean=`0.133`、median=`-0.021`，TargetStateEstimator deck-velocity vector error mean=`0.205 m/s`，明显大于 PX4 UAV-velocity error mean=`0.0676 m/s`。两轮 estimator 均连续 update、无 reject/reset；NEW observation receipt-sample age还更低（约 `12 ms` vs OLD `24 ms`），不支持简单 stale-observation 解释。
-
-独立闭环 phase/trajectory 差异是触发条件：OLD/NEW first WAIT sim time 相差 `1.12 s`，且同一 `39.88–40.88 s` simulation phase 下 NEW 的物理轨迹更接近 readiness。但这只解释 NEW 为什么进入 near-ready 区域；把 GT-unsafe speed 误判为 online-safe 的直接机制仍是 relative-velocity phase/direction error。
-
-下一步不是修改 `0.15 m/s` 阈值，也不是直接把 fixed-lag reconstruction 接入 Landing Window。offline-only qualification 的独立计划已经冻结在：
+baseline false-open reproducibility diagnosis 已冻结 `ONLINE_RELATIVE_VELOCITY_ESTIMATION_FALSE_SAFE`。随后按独立计划完成 frozen fixed-lag relative-speed veto offline qualification，最终结论为：
 
 ```text
-docs/plans/FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_QUALIFICATION.md
+FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_NOT_SUPPORTED
 ```
 
-该计划固定使用 NEW rigid false-open Bag、9/1 clean static/rollpitch smoke 与 8/31 原六个 formal dynamic Bag，不生成新 SITL、不重新拟合系数。veto 只能增加拒绝、不能新增授权；必须消除 NEW rigid false-open，并同时通过 static/rollpitch retention、held-out true-safe false-veto `<=15%` aggregate / `<=25%` per-episode、candidate availability `>=95%` 和 worst P95 material-regression ratio `<=1.10`。资格审查完成前不得修改 production Landing Window、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+该 candidate 在 NEW rigid first false-open 前 1.00 s 为 `20/20` available，candidate speed max=`0.21871 m/s`、GT max=`0.20873 m/s`，7 个周期能打断原 speed-false-safe dwell；但 augmented replay 在约 `1788229560.994 s` 又出现 1 次 Ground-Truth false-open，这次失败来自 horizontal error (`GT max=0.20968 m > 0.15 m`)。四个 held-out dynamic episode candidate availability 均为 `100%`，speed P95 error worst ratio=`0.8037`，但 physically-safe cohort 的 direct-veto false-reject 为 `134/281=47.69%`，四个 episode 各自均超过预注册 `25%` 上限，因此不能把该 fixed-lag reconstruction 直接用于 Landing Window safety threshold。
+
+这说明当前瓶颈已经不是单一 RelativeSpeed bit，而是 **Landing Window 多通道 estimator false-safe**：速度 veto 打断第一处 unsafe dwell 后，horizontal-position 估计仍可独立产生后续 false-open。下一阶段必须先另存并提交独立的 multi-channel false-safe causal diagnosis 计划，只使用现有 frozen Bags，系统比较 HorizontalError / RelativeSpeed 两通道的 online-vs-GT 方向、相位、误差协方差、reject-bit 交替与连续 dwell；不得直接设计新阈值、margin、融合权重或重新拟合 fixed-lag 系数。诊断计划提交前不得修改 production Landing Window、不得新增 SITL、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 

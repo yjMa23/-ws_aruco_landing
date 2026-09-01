@@ -324,7 +324,9 @@ source ~/ws_sensor_combined/install/setup.bash
   results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline
 ```
 
-诊断冻结为 `ONLINE_RELATIVE_VELOCITY_ESTIMATION_FALSE_SAFE`：critical 1 s dwell 的 online/GT relative-speed max=`0.13525/0.20873 m/s`、direction cosine median约 `-0.021`，TargetStateEstimator deck-velocity vector error mean约 `0.205 m/s`，明显大于 PX4 UAV-velocity error约 `0.0676 m/s`。下一步只能先做 offline fixed-lag Landing Window relative-speed veto qualification；shadow 开关仍不得与任何下降/接触授权混用。
+诊断冻结为 `ONLINE_RELATIVE_VELOCITY_ESTIMATION_FALSE_SAFE`：critical 1 s dwell 的 online/GT relative-speed max=`0.13525/0.20873 m/s`、direction cosine median约 `-0.021`，TargetStateEstimator deck-velocity vector error mean约 `0.205 m/s`，明显大于 PX4 UAV-velocity error约 `0.0676 m/s`。随后 fixed-lag direct relative-speed veto offline qualification 冻结为 `FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_NOT_SUPPORTED`：candidate 能打断原 speed false-safe dwell，但 augmented replay 后续仍出现 GT horizontal-error false-open，且 held-out physically-safe direct-veto false-reject=`47.69%`。该结构不得接入 production Landing Window；下一步只能先冻结 multi-channel false-safe causal diagnosis 计划，shadow 开关仍不得与任何下降/接触授权混用。
+
+离线资格审查可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；脚本失败时返回非零，Ground Truth 仅用于 offline scoring。
 
 ## 5. 下降和接触安全门
 

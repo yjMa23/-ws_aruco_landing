@@ -506,6 +506,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME fixed_lag_landing_window_relative_speed_veto_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_landing_window_relative_speed_veto.py
+  )
+  set_tests_properties(
+    fixed_lag_landing_window_relative_speed_veto_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME paper_results_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_paper_results.py
   )

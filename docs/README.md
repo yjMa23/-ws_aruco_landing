@@ -30,6 +30,8 @@
 - [Causal Fixed-Lag Innovation Reconstruction frozen replay](results/CAUSAL_FIXED_LAG_INNOVATION_RECONSTRUCTION_REPLAY.md)
 - [Fixed-Lag Innovation MPC Shadow safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_SAFE_ALTITUDE_VALIDATION.md)
 - [Fixed-Lag Innovation MPC Shadow deterministic same-input isolation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION.md)
+- [Landing Window baseline false-open reproducibility diagnosis](results/LANDING_WINDOW_BASELINE_FALSE_OPEN_REPRODUCIBILITY_DIAGNOSIS.md)
+- [Fixed-Lag Landing Window relative-speed veto qualification](results/FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_QUALIFICATION.md)
 - [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [Landing Window baseline false-open reproducibility diagnosis](results/LANDING_WINDOW_BASELINE_FALSE_OPEN_REPRODUCIBILITY_DIAGNOSIS.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
