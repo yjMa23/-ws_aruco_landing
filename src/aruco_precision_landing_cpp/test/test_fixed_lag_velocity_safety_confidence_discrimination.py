@@ -49,23 +49,38 @@ class VelocitySafetyConfidenceDiscriminationTest(unittest.TestCase):
         self.assertAlmostEqual(auc, 0.0)
         self.assertAlmostEqual(sep, 1.0)
 
-    def test_validate_paths_rejects_reserved_episode_or_duplicate(self) -> None:
-        valid = [
+    def test_validate_paths_accepts_only_frozen_initial_or_expanded_sets(self) -> None:
+        initial = [
             Path("x/combined_s1/bag"),
             Path("x/rigid_body_motion_s1/bag"),
             Path("x/rigid_body_motion_s1_baseline/bag"),
         ]
-        validate_paths(valid)
+        episodes, minimum_episode_count, minimum_loeo_folds, mode = validate_paths(initial)
+        self.assertEqual(mode, "initial")
+        self.assertEqual(len(episodes), 3)
+        self.assertEqual(minimum_episode_count, 2)
+        self.assertEqual(minimum_loeo_folds, 2)
+
+        expanded = initial + [
+            Path("x/combined_s2/bag"),
+            Path("x/rigid_body_motion_s2/bag"),
+        ]
+        episodes, minimum_episode_count, minimum_loeo_folds, mode = validate_paths(expanded)
+        self.assertEqual(mode, "expanded")
+        self.assertEqual(len(episodes), 5)
+        self.assertEqual(minimum_episode_count, 3)
+        self.assertEqual(minimum_loeo_folds, 4)
+
         with self.assertRaises(ValueError):
             validate_paths(
                 [
-                    Path("x/combined_s2/bag"),
+                    Path("x/combined_s3/bag"),
                     Path("x/rigid_body_motion_s1/bag"),
                     Path("x/rigid_body_motion_s1_baseline/bag"),
                 ]
             )
         with self.assertRaises(ValueError):
-            validate_paths([valid[0], valid[0], valid[2]])
+            validate_paths([initial[0], initial[0], initial[2]])
 
 
 if __name__ == "__main__":

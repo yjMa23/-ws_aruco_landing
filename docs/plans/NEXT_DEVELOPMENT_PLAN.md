@@ -441,21 +441,27 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：fixed-lag velocity safety-confidence discrimination diagnosis
+### 5.2 下一最高价值任务：fixed-lag Innovation MPC safe-altitude control-authority qualification
 
-TargetStateEstimator joint fixed-lag innovation state reconstruction 已按冻结 split 完成 qualification，并冻结：
+当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
+
+仍值得验证的正证据只保留在**控制侧**：frozen fixed-lag reconstruction 的 held-out state accuracy、receipt-time compatibility、same-input shadow isolation，以及 sequential oracle 对 multi-cycle current-relative-velocity correction 的 command leverage。下一任务因此是只在约 `5 m` safe altitude 给该 candidate 有限水平 Relative-MPC command authority，Landing Window/state machine 仍使用 production estimator，不启用任何下降/接触路径。
+
+完整预注册计划已经保存于：
 
 ```text
-TARGET_STATE_ESTIMATOR_JOINT_FIXED_LAG_INNOVATION_STATE_RECONSTRUCTION_NOT_SUPPORTED
+docs/plans/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md
 ```
 
-这不是 state-accuracy failure。9 个 Bag 的 production CV-KF exact replay 全 PASS；position design-only fit 得到 `w_p_recent=0.2412413368420786`、`w_p_old=-0.09532652847865214`、`rank=2`、`condition=3.1613`。四个 historical held-out episode joint availability=`100%`，position P95 ratio=`0.808–0.847`、aggregate position RMSE ratio=`0.8111`、position mean 4/4 改善，继承的 velocity P95 ratio=`0.820–0.886`，全部通过 state-error gate。PRIMARY/static/rollpitch candidate replay 也全部 GT false-open=`0`，rollpitch GT-valid production-open retention=`100%`。
+执行顺序必须为：
 
-真正失败的是 held-out true-safe false-reject：`138/285=48.42%`，四轮分别 `39.66–57.97%`，远超冻结 aggregate `15%` / per-episode `25%`。其中 velocity channel 参与 `135` 个 false-reject，position channel 只参与 `10` 个（两者重叠 `7`）。因此 position innovation reconstruction 保留为强离线正证据，但“把 reconstructed velocity 直接作为 Landing Window hard-threshold state”继续明确禁止。
+1. 先冻结 active candidate 的理论/接口文档与构建/验证说明；
+2. 再实现 default-off、带启动互锁和 invalid/stale fallback 的最小 control-authority path；
+3. 先跑 `combined_s1 + rigid_body_motion_s1` baseline/candidate safe-altitude design A/B；
+4. 只有 design gate 通过才运行预注册 held-out dynamic seed2/3；
+5. dynamic evidence 为正后再做 static/rollpitch safe-altitude regression。
 
-fixed-lag velocity safety-confidence discrimination diagnosis 已按冻结边界执行，但在 feature scoring 前触发 `FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_DIAGNOSIS_INSUFFICIENT_COHORT`：只读 `combined_s1 + rigid_body_motion_s1 + PRIMARY` 后，`HAZARD_FALSE_SAFE=101`（3/3 episode）满足门，`TRUE_SAFE_RECON_FALSE_REJECT=12`（combined_s1=7、rigid_s1=5、PRIMARY=0）低于冻结 `>=20`，因此没有计算 AUC、没有选择 feature，更没有读取任何 reserved Bag。
-
-velocity safety-confidence cohort-expansion diagnosis 计划已经冻结在 `docs/plans/FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_COHORT_EXPANSION_DIAGNOSIS.md`：只新增 `combined_s2 + rigid_body_motion_s2` 到 diagnosis/design，原 `combined_s1 + rigid_s1 + PRIMARY` 保留；`combined_s3 + rigid_s3 + static_s1_shadow + rollpitch_s1_shadow` 继续完全未读，留作后续独立 guard qualification。cohort 定义、9 个 feature、AUC 门均不变，仅把 cohort episode coverage 门提升为 `>=3/5`、LOEO 要求为至少 4/5 folds evaluable。计划提交并完成 expanded diagnosis 前不得读取 s3/static/rollpitch、不得选择 runtime threshold/dwell、不得实现 guard、不得新增 SITL、不得获得 command authority或下降授权。
+本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 
 ### 5.3 本阶段退出门
 

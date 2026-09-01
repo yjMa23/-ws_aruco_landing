@@ -30,15 +30,27 @@ RELATIVE_SPEED_BIT = 1 << 5
 TARGET_BITS = HORIZONTAL_ERROR_BIT | RELATIVE_SPEED_BIT
 VECTOR_EPSILON = 1.0e-6
 MIN_COHORT_COUNT = 20
-MIN_COHORT_EPISODES = 2
+INITIAL_MIN_COHORT_EPISODES = 2
+EXPANDED_MIN_COHORT_EPISODES = 3
 MIN_FEATURE_COVERAGE = 0.95
 MIN_POOLED_SEPARATION_AUC = 0.80
 MIN_LOEO_SEPARATION_AUC = 0.75
-MIN_EVALUABLE_LOEO_FOLDS = 2
+INITIAL_MIN_EVALUABLE_LOEO_FOLDS = 2
+EXPANDED_MIN_EVALUABLE_LOEO_FOLDS = 4
 
-DIAGNOSIS_EPISODES = frozenset(
+INITIAL_DIAGNOSIS_EPISODES = frozenset(
     {"combined_s1", "rigid_body_motion_s1", "rigid_body_motion_s1_baseline"}
 )
+EXPANDED_DIAGNOSIS_EPISODES = frozenset(
+    {
+        "combined_s1",
+        "rigid_body_motion_s1",
+        "rigid_body_motion_s1_baseline",
+        "combined_s2",
+        "rigid_body_motion_s2",
+    }
+)
+AUTHORIZED_DIAGNOSIS_EPISODES = EXPANDED_DIAGNOSIS_EPISODES
 
 HAZARD = "HAZARD_FALSE_SAFE"
 FALSE_REJECT = "TRUE_SAFE_RECON_FALSE_REJECT"
@@ -51,6 +63,9 @@ SUPPORTED = (
 )
 NOT_SUPPORTED = "FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_FEATURE_SEPARATION_NOT_SUPPORTED"
 INSUFFICIENT = "FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_DIAGNOSIS_INSUFFICIENT_COHORT"
+INSUFFICIENT_EXPANDED = (
+    "FIXED_LAG_VELOCITY_SAFETY_CONFIDENCE_DIAGNOSIS_INSUFFICIENT_COHORT_EXPANDED"
+)
 
 FEATURES = (
     "correction_norm_mps",
@@ -195,7 +210,7 @@ def feature_values(
 def build_rows(bag: Path) -> list[DiagnosticRow]:
     context = load_episode_context(bag, event_time_source="receipt")
     episode = str(context["episode"])
-    if episode not in DIAGNOSIS_EPISODES:
+    if episode not in AUTHORIZED_DIAGNOSIS_EPISODES:
         raise ValueError(f"reserved/non-diagnosis episode may not be read: {episode}")
     rows: list[DiagnosticRow] = []
     for sample in context["samples"]:
@@ -307,7 +322,12 @@ def cohort_counts(rows: Sequence[DiagnosticRow]) -> dict[str, Any]:
     return output
 
 
-def diagnose_feature(rows: Sequence[DiagnosticRow], feature: str) -> dict[str, Any]:
+def diagnose_feature(
+    rows: Sequence[DiagnosticRow],
+    feature: str,
+    diagnosis_episodes: frozenset[str],
+    minimum_evaluable_loeo_folds: int,
+) -> dict[str, Any]:
     hazard_rows = [row for row in rows if row.cohort == HAZARD]
     false_rows = [row for row in rows if row.cohort == FALSE_REJECT]
     hazard = values_for(rows, HAZARD, feature)
@@ -317,7 +337,7 @@ def diagnose_feature(rows: Sequence[DiagnosticRow], feature: str) -> dict[str, A
     false_coverage = fraction(len(false_reject), len(false_rows))
 
     per_episode: dict[str, Any] = {}
-    for episode in sorted(DIAGNOSIS_EPISODES):
+    for episode in sorted(diagnosis_episodes):
         ep_rows = [row for row in rows if row.episode == episode]
         pos = values_for(ep_rows, HAZARD, feature)
         neg = values_for(ep_rows, FALSE_REJECT, feature)
@@ -333,7 +353,7 @@ def diagnose_feature(rows: Sequence[DiagnosticRow], feature: str) -> dict[str, A
 
     loeo: dict[str, Any] = {}
     loeo_sep: list[float] = []
-    for excluded in sorted(DIAGNOSIS_EPISODES):
+    for excluded in sorted(diagnosis_episodes):
         fold_rows = [row for row in rows if row.episode != excluded]
         pos = values_for(fold_rows, HAZARD, feature)
         neg = values_for(fold_rows, FALSE_REJECT, feature)
@@ -355,7 +375,7 @@ def diagnose_feature(rows: Sequence[DiagnosticRow], feature: str) -> dict[str, A
     )
     pooled_pass = bool(auc_sep is not None and auc_sep >= MIN_POOLED_SEPARATION_AUC)
     loeo_pass = bool(
-        len(loeo_sep) >= MIN_EVALUABLE_LOEO_FOLDS
+        len(loeo_sep) >= minimum_evaluable_loeo_folds
         and min(loeo_sep) >= MIN_LOEO_SEPARATION_AUC
     )
     robust = bool(coverage_pass and pooled_pass and loeo_pass)
@@ -376,15 +396,26 @@ def diagnose_feature(rows: Sequence[DiagnosticRow], feature: str) -> dict[str, A
     }
 
 
-def validate_paths(paths: Sequence[Path]) -> None:
-    if len(paths) != 3:
-        raise ValueError("exactly three --diagnosis-bag values are required")
-    names = {episode_name(path) for path in paths}
-    if names != DIAGNOSIS_EPISODES:
-        raise ValueError(f"diagnosis episodes must be {sorted(DIAGNOSIS_EPISODES)}")
+def validate_paths(paths: Sequence[Path]) -> tuple[frozenset[str], int, int, str]:
+    names = frozenset(episode_name(path) for path in paths)
+    if names == INITIAL_DIAGNOSIS_EPISODES and len(paths) == len(INITIAL_DIAGNOSIS_EPISODES):
+        diagnosis_episodes = INITIAL_DIAGNOSIS_EPISODES
+        minimum_cohort_episodes = INITIAL_MIN_COHORT_EPISODES
+        minimum_loeo_folds = INITIAL_MIN_EVALUABLE_LOEO_FOLDS
+        mode = "initial"
+    elif names == EXPANDED_DIAGNOSIS_EPISODES and len(paths) == len(EXPANDED_DIAGNOSIS_EPISODES):
+        diagnosis_episodes = EXPANDED_DIAGNOSIS_EPISODES
+        minimum_cohort_episodes = EXPANDED_MIN_COHORT_EPISODES
+        minimum_loeo_folds = EXPANDED_MIN_EVALUABLE_LOEO_FOLDS
+        mode = "expanded"
+    else:
+        raise ValueError(
+            "diagnosis bags must be exactly the frozen initial 3-Bag set or expanded 5-Bag set"
+        )
     resolved = [str(path.resolve()) for path in paths]
     if len(resolved) != len(set(resolved)):
         raise ValueError("diagnosis bags must be unique")
+    return diagnosis_episodes, minimum_cohort_episodes, minimum_loeo_folds, mode
 
 
 def episode_name(path: Path) -> str:
@@ -395,7 +426,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--diagnosis-bag", action="append", type=Path, default=[])
     args = parser.parse_args()
-    validate_paths(args.diagnosis_bag)
+    diagnosis_episodes, minimum_cohort_episodes, minimum_loeo_folds, mode = validate_paths(
+        args.diagnosis_bag
+    )
 
     rows: list[DiagnosticRow] = []
     for bag in args.diagnosis_bag:
@@ -404,16 +437,19 @@ def main() -> int:
     sufficient = bool(
         int(counts[HAZARD]["count"]) >= MIN_COHORT_COUNT
         and int(counts[FALSE_REJECT]["count"]) >= MIN_COHORT_COUNT
-        and int(counts[HAZARD]["episode_count"]) >= MIN_COHORT_EPISODES
-        and int(counts[FALSE_REJECT]["episode_count"]) >= MIN_COHORT_EPISODES
+        and int(counts[HAZARD]["episode_count"]) >= minimum_cohort_episodes
+        and int(counts[FALSE_REJECT]["episode_count"]) >= minimum_cohort_episodes
     )
 
-    feature_results = [diagnose_feature(rows, feature) for feature in FEATURES] if sufficient else []
+    feature_results = [
+        diagnose_feature(rows, feature, diagnosis_episodes, minimum_loeo_folds)
+        for feature in FEATURES
+    ] if sufficient else []
     supported_features = [
         item["feature"] for item in feature_results if item["robustly_discriminative"]
     ]
     if not sufficient:
-        conclusion = INSUFFICIENT
+        conclusion = INSUFFICIENT_EXPANDED if mode == "expanded" else INSUFFICIENT
     elif supported_features:
         conclusion = SUPPORTED
     else:
@@ -431,14 +467,15 @@ def main() -> int:
             "enter_horizontal_error_m": ENTER_HORIZONTAL_ERROR_M,
             "enter_relative_speed_mps": ENTER_RELATIVE_SPEED_MPS,
             "minimum_cohort_count": MIN_COHORT_COUNT,
-            "minimum_cohort_episode_count": MIN_COHORT_EPISODES,
+            "minimum_cohort_episode_count": minimum_cohort_episodes,
             "minimum_feature_coverage": MIN_FEATURE_COVERAGE,
             "minimum_pooled_separation_auc": MIN_POOLED_SEPARATION_AUC,
             "minimum_loeo_separation_auc": MIN_LOEO_SEPARATION_AUC,
-            "minimum_evaluable_loeo_folds": MIN_EVALUABLE_LOEO_FOLDS,
+            "minimum_evaluable_loeo_folds": minimum_loeo_folds,
             "features": list(FEATURES),
         },
-        "diagnosis_episodes": sorted(DIAGNOSIS_EPISODES),
+        "diagnosis_mode": mode,
+        "diagnosis_episodes": sorted(diagnosis_episodes),
         "cohorts": counts,
         "cohort_sufficiency_gate_pass": sufficient,
         "features": feature_results,
