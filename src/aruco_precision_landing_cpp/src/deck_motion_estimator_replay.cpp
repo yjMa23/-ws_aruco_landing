@@ -269,6 +269,43 @@ void emit_velocity_source(std::size_t index, const ReplayState & state)
   std::cout << '\n';
 }
 
+/**
+ * @brief 输出下一次 measurement update 前的 translation filter state，仅供 replay 离线诊断。
+ *
+ * query 只读取当前 posterior position、underlying KF velocity/acceleration；scorer 将其与紧随其后的
+ * formal INPUT 组合，按 production UAV-origin compensation 语义重建 position innovation。
+ */
+void emit_filter_state(std::size_t index, const ReplayState & state)
+{
+  const auto estimate = state.estimator->estimate();
+  if (!estimate.has_value()) {
+    std::cout << "S\t" << index << "\t0\n";
+    return;
+  }
+  const Eigen::Vector3d kf_velocity =
+    state.estimator->translation_filter_velocity_ned_mps_for_diagnostics();
+  const Eigen::Vector3d kf_acceleration =
+    state.estimator->translation_filter_acceleration_ned_mps2_for_diagnostics();
+  if (!estimate->position_ned_m.allFinite() || !kf_velocity.allFinite() ||
+    !kf_acceleration.allFinite())
+  {
+    std::cout << "S\t" << index << "\t0\n";
+    return;
+  }
+
+  std::cout << std::setprecision(17)
+            << "S\t" << index << "\t1\t" << estimate->sample_time_s;
+  for (const double value : {
+      estimate->position_ned_m.x(), estimate->position_ned_m.y(),
+      estimate->position_ned_m.z(), kf_velocity.x(), kf_velocity.y(),
+      kf_velocity.z(), kf_acceleration.x(), kf_acceleration.y(),
+      kf_acceleration.z()})
+  {
+    std::cout << '\t' << value;
+  }
+  std::cout << '\n';
+}
+
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
 
@@ -517,6 +554,16 @@ int main()
         return 2;
       }
       emit_velocity_source(index, state);
+      continue;
+    }
+
+    if (event == "FILTER_STATE") {
+      std::size_t index = 0U;
+      if (!(stream >> index)) {
+        std::cerr << "invalid FILTER_STATE line\n";
+        return 2;
+      }
+      emit_filter_state(index, state);
       continue;
     }
 

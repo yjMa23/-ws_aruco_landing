@@ -441,21 +441,21 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Position-innovation / dedicated acceleration-state observer redesign
+### 5.2 下一最高价值任务：Horizontal motion spectral structure diagnosis
 
-Velocity source architecture diagnosis 已完成并冻结 `UNDERLYING_KF_VELOCITY_NOT_SUPPORTED`。两个 episode strict replay=`622/622`、full-future cohort=`127/114`、Kv/Fv source availability=`100%`、future usage/invalid variance=`0`，Fv baseline 也精确复现。underlying CA-KF velocity Kv 虽优于 Fv，但 current RMSE 仍为 `0.19697/0.19519 m/s`，Kv/Fv=`0.79489/0.81148`、best lag=`0.15/0.15 s`，两场景均未通过预注册 `RMSE<=0.75×Fv` 与 `RMSE<=0.15 m/s` dominance gate。
+Position-innovation acceleration information diagnosis 已完成并冻结 `POSITION_INNOVATION_ACCELERATION_INFORMATION_NOT_SUPPORTED`。两个 episode strict replay=`622/622`、full-future INNER=`127/114`、innovation availability=`100%`、future usage=`0`，median query age 仅约 `0.028 s`；但 directional-improving 只有 `39.37%/47.37%`，即使允许每样本使用 Ground-Truth nonnegative projection oracle，current RMSE/K0 也只有 `0.89088/0.85507`，两场景均未通过预注册 `>=70%` 与 `<=0.70` information gate。
 
-因此现有 DeckMotionEstimator velocity-source reuse route 已关闭；禁止继续通过 Fv/Kv source switch、手工 covariance/R scale、history/window/gain 调参来构造 acceleration observer。下一阶段应从 position measurement/innovation 本身重新回答“当前 horizontal acceleration 是否具有可因果观测的信息”，并在任何 production 修改前比较最小 dedicated acceleration-state observer 架构。
+因此“现有 Fv/Kv velocity source reuse”和“current position innovation 直接修正 acceleration”两条局部 observer 路线均关闭；禁止继续在相同两个 Bag 上搜索 gain/window/clipping。下一阶段改为结构性 model-selection diagnosis：先判断 dynamic horizontal deck motion 本身是否存在跨场景稳定、可由 causal position history 识别的窄带/周期结构。只有结构证据成立，才允许设计最小 harmonic/oscillator state model；否则不继续人为增加 estimator 状态。
 
 下一阶段开始前必须先单独保存：
 
 ```text
-docs/plans/DECK_MOTION_POSITION_INNOVATION_ACCELERATION_OBSERVER_REDESIGN.md
-docs/reference/DECK_MOTION_POSITION_INNOVATION_ACCELERATION_OBSERVER_REDESIGN.md
-docs/guides/DECK_MOTION_POSITION_INNOVATION_ACCELERATION_OBSERVER_REDESIGN_BUILD.md
+docs/plans/DECK_MOTION_HORIZONTAL_SPECTRAL_STRUCTURE_DIAGNOSIS.md
+docs/reference/DECK_MOTION_HORIZONTAL_SPECTRAL_STRUCTURE_DIAGNOSIS.md
+docs/guides/DECK_MOTION_HORIZONTAL_SPECTRAL_STRUCTURE_DIAGNOSIS_BUILD.md
 ```
 
-第一步仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3。优先做纯 offline causal observability/lag diagnosis：使用真实 replay event timing 下的 accepted position measurement、predicted position、position innovation 与其历史，Ground Truth 只用于 scoring。只有固定设计在两个场景同时显著优于 K0 zero-lag acceleration，并保持 causal/future-usage=`0`，才允许进入 held-out seed2/3 qualification；否则继续收缩 observer 架构，不修改 production estimator。
+第一步仍只读取 `combined_s1_control + rigid_body_motion_s1_control`，不生成新 SITL、不读取 seed2/3。必须同时报告 physical deck horizontal motion 的 offline spectrum 与由 replay-observable position history 得到的 causal spectrum/频率估计；Ground Truth 只允许用于 offline intrinsic-structure/scoring，不能用于 candidate frequency input。设计门必须预注册并同时约束 dominant-band energy、时间分段稳定性、两个 scenario 的频率一致性以及 sensor-observable frequency error。只有 design gate 两场景同时 PASS，才允许下一阶段构造固定架构 harmonic observer 并进入 held-out seed2/3；否则冻结 structural-model route，不修改 production estimator。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
