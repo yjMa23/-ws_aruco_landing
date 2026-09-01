@@ -453,7 +453,19 @@ source ~/ws_sensor_combined/install/setup.bash
   results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
 ```
 
-预期非零退出：position reconstruction 在两个 control residual tail 上 `122/122` 可用、helper provenance/solve/contract PASS，但 aggregate one-step horizontal-error reduction 仅 `2.4412e-05 m`，不允许继续实现 joint position+velocity candidate。下一步只允许按 `docs/plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_SPEED_HEADROOM_DIAGNOSIS.md` 对两个现有 control Bag 做 offline speed-headroom oracle decomposition；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+预期非零退出：position reconstruction 在两个 control residual tail 上 `122/122` 可用、helper provenance/solve/contract PASS，但 aggregate one-step horizontal-error reduction 仅 `2.4412e-05 m`，不允许继续实现 joint position+velocity candidate。
+
+residual speed-headroom diagnosis 可复现为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_fixed_lag_control_authority_residual_speed_headroom.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+冻结结论为 `RESIDUAL_SPEED_CONTROL_AUTHORITY_LIMITED`：O1/O2/O3 mean one-step true-speed reduction=`0.0024265/0.0014776/0.0024521 m/s`，O3 material gate FAIL 且 binding=`63.93%`。因此不再实现 current-state/current-disturbance correction candidate。下一步只允许按 `docs/plans/DYNAMIC_READINESS_CONSTRAINED_ORACLE_FEASIBILITY.md` 在相同两个 control Bag 上做冻结 control limits 的 1 s offline feasibility；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 
