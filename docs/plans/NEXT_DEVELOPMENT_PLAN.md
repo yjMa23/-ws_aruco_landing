@@ -441,15 +441,13 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：DeckMotion CA causal fixed-lag/OOS GNSS velocity update qualification
+### 5.2 下一最高价值任务：Visual first-derivative evidence coverage audit
 
-Raw deck-GNSS velocity qualification 已完成并冻结 `RAW_GNSS_VELOCITY_TIMING_OR_RATE_INSUFFICIENT`。两份 design Bag 的 manifest 均明确 `gnss_profile=ideal`，raw `/deck/gps/velocity` value相对 physical deck velocity误差为 `0`，formal causal availability=`100%`、future receipt usage=`0`。但 nominal 5 Hz source在 visual INPUT上的 sample-age P95均约 `0.176 s`；每条 GNSS record最多 update一次时，combined/rigid acceleration RMSE=`0.15737/0.16745 m/s²`（`0.39623×/0.44970×K0`）且 current-ZOH shared=`51/127`、`46/114`，只有 best lag仍为 `0.25/0.30 s`，未达到 `<=0.15 s` gate。
+DeckMotion CA causal fixed-lag/OOS GNSS qualification 已完成并冻结 `DECK_MOTION_FIXED_LAG_OOS_GNSS_VELOCITY_NOT_SUPPORTED`。在 raw GNSS value error=`0`、future release/sample usage=`0`、duplicate/replay/nonfinite failure=`0` 的前提下，OOS0 combined/rigid acceleration RMSE=`0.17180/0.16845 m/s²`（`0.43256×/0.45237×K0`）、current-ZOH shared=`48/127`、`46/114`，但 best lag均仍为 `0.30 s`。因此把已经到达的 5 Hz GNSS measurement插回 header sample time并不能恢复 ideal same-sample V0；当前 5 Hz GNSS first-derivative route关闭，不再做 runtime shadow、R/noise/history/delay/fusion tuning。
 
-因此 raw GNSS value quality 已被排除为本轮失败原因，瓶颈收敛到 **5 Hz measurement arrival后按当前时刻直接更新** 的 timing/rate 语义。不能通过重复注入同一 measurement、缩小 R、平滑、extrapolation或融合权重搜索救结果。
+下一步不能直接再造一种视觉速度滤波器。仓库已经存在至少三类相关负证据：direct frame-invariant visual relative-velocity quadratic fit、DeckMotion fitted velocity Fv、underlying CA-KF velocity Kv，但它们的评价对象分别涉及旧 readiness/control velocity、production fitted source 或 K0 internal source。必须先做一个 **只读 evidence coverage audit**，逐项核对这些历史实验的输入、sample/release time、坐标语义、是否构造 deck velocity、是否真正作为 9-state DeckMotion CA velocity observation 注入、以及评价指标是否包含当前 frozen acceleration RMSE/lag/shared gate。
 
-仓库历史 `analyze_delayed_gnss_velocity_fusion.py` 做过 fixed-lag/OOS GNSS velocity，但对象是 6-state constant-velocity `TargetStateEstimator`，评价目标是 deck-velocity P95；它没有验证当前 9-state `DeckMotionEstimator` CA acceleration path。因此下一阶段只允许做一个新的、边界明确的 frozen-data qualification：GNSS measurement 只有在真实 release 后才可用；一旦 release，将该 velocity measurement插回其 header sample time，并重放之后已经因果接收的 DeckMotion position/UAV-origin events到当前 visual sample，再评价 acceleration RMSE、best lag与current-ZOH shared。固定 `σ_v=0.10 m/s`，不做 alpha、delay、noise或history grid search。
-
-开始实现前必须先单独保存 DeckMotion CA fixed-lag/OOS velocity update 的 plan/reference/build 三份文档。只有两个 design episode均通过与 ideal-V0相同的 material-recovery gate，才允许后续考虑 default-off runtime shadow architecture；否则停止当前 5 Hz GNSS first-derivative route，转向新的传感/状态输入架构。
+审计开始前必须先保存独立 plan。若已有历史证据在 architecture-level 上等价覆盖“高频视觉 first derivative → DeckMotion CA velocity observation”，则停止 estimator-local visual rescue并转向新的非-GNSS first-derivative sensing/input architecture；若历史证据只覆盖 velocity-P95/control层而未覆盖当前 CA observation architecture，才允许随后单独保存 plan/reference/build，使用现有 frozen visual INPUT 做一个预注册、无调参的 visual first-derivative information qualification。不得因为 ideal V0 PASS 就默认任何视觉导数 source可用。
 
 Landing Window/state machine、future horizontal twist、sequence-controller shadow、relative/final descent、touchdown/contact、`NAV_LAND` 与 automatic Disarm 均未授权。
 
