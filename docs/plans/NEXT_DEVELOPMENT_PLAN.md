@@ -441,19 +441,23 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：clean-commit safe-altitude fixed-lag MPC shadow 验证
+### 5.2 下一最高价值任务：deterministic same-input command-isolation validation
 
-production-shadow 理论、构建说明和 default-off implementation 已完成；safe-altitude validation 计划也已单独冻结在：
+safe-altitude smoke 已按预注册计划执行并停止在 isolation gate：`static/rollpitch seed1 × baseline/shadow` 四轮 Safety/Planar 均 PASS，两份 shadow Bag 的 causal history / reconstruction / shadow Relative-MPC strict replay 均 PASS，但两次独立闭环 SITL 没有共同的 production-input 时间序列，无法满足预注册的 exact command-value pairing。该负结果已经冻结为：
 
 ```text
-docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_SAFE_ALTITUDE_VALIDATION.md
+FIXED_LAG_INNOVATION_MPC_SHADOW_CROSS_RUN_COMMAND_ISOLATION_NOT_ESTABLISHED
 ```
 
-当前最高优先级是先完成该计划的 validation-tooling preflight，并在 clean commit 上执行预注册 paired A/B。任何新 Bag 之前必须保持 scenario、seed、baseline/shadow 命令、bag 路径、evaluator、数值容差和退出条件不变。验证仍只允许 safe-altitude，禁止 relative/final descent、真实接触、`NAV_LAND` 和 Disarm。
+不得通过事后选择 cycle shift、放宽数值容差或继续 dynamic seed 来绕过这一结果。下一阶段必须先新建并提交独立计划：
 
-#### 5.2.1 必须继承的冻结实现
+```text
+docs/plans/FIXED_LAG_INNOVATION_MPC_SHADOW_SAME_INPUT_ISOLATION.md
+```
 
-在线模型不得再调参：
+计划完成并提交前不得新增 SITL Bag、不得读取 shadow usefulness/readiness 作为 promotion 证据。
+
+#### 5.2.1 必须继承的冻结实现与证据
 
 ```text
 history window = 0.40 s
@@ -461,41 +465,28 @@ recent bin     = [t-0.20, t]
 old bin        = (t-0.40, t-0.20)
 w_recent       = 1.0841008128249028
 w_old          = -0.24123558180605872
-parameter      = fixed_lag_innovation_mpc_shadow.enabled=false
+shadow default = off
+static/rollpitch shadow strict replay = PASS, 600/600 each
+shadow first-control strict error = 0
+runtime Ground Truth leakage = 0
+runtime future horizontal twist usage = 0
 ```
 
-shadow 只允许修改 copied Relative-MPC input 的 current relative velocity，并保持独立 solver / previous-control state；production estimator、production MPC、最终 setpoint、Landing Window、state machine 与 safety monitor 均不可被 shadow 写入。Ground Truth 和 future horizontal twist 继续禁止进入 runtime candidate。
+已有 source/data-flow contract 继续是独立安全证据：shadow solve 不得写 production `RelativeMpcController` state、`last_relative_mpc_control_xy_`、fallback counter、setpoint、Landing Window 或 state machine。
 
-#### 5.2.2 safe-altitude validation 的执行顺序
+#### 5.2.2 新计划必须解决的问题
 
-新阶段计划至少按以下顺序冻结并执行：
+新的 isolation gate 必须让 production-only 与 production+shadow 两条路径消费**完全同一组、同一顺序、同一 previous-control 初值的冻结 production MPC 输入**，而不是比较两次独立闭环仿真。至少需要：
 
-1. clean commit 上做 launch `--dry-run`，证明 shadow 默认关闭、显式开关能透传且下降安全门仍关闭；
-2. 先跑 `static seed1` 与 `rollpitch seed1` 的 shadow-enabled safe-altitude smoke，证明无生产行为退化；
-3. smoke PASS 后跑 `combined seed1` 与 `rigid_body_motion seed1`，用 31-field topic 做 candidate/history/solver strict replay；
-4. seed1 全门通过后，再扩展 `combined/rigid_body_motion seed2-3`，不得因为结果不好换 seed、窗口、系数或 gate；
-5. 每个正式 Bag 必须记录 commit、dirty=false、scenario、seed、启动命令和 evaluator 输出；
-6. 阶段结束前同步系统总览、数据 provenance、结果文档和下一计划，并单独提交 validation commit。
+1. 从已有 clean-commit shadow Bag 提取每周期 production `RelativeMpcInput` 所需的 state/reference/deck velocity/deck acceleration/previous-control；
+2. ROS-free 同输入 replay 中维护两个独立 production controller：A 只解 production QP，B 先解同一个 production QP，再运行完全独立 shadow QP；
+3. A/B production first-control、success/status、active constraints 和 propagated production previous-control 必须逐周期 strict equal；
+4. shadow solver failure/reset 只能改变 shadow-owned state；注入 synthetic shadow failure 后 production A/B 仍必须 exact equal；
+5. 结合 source contract 证明 state machine/setpoint path 无 shadow write；
+6. 用现有 smoke Bag 证明 runtime shadow telemetry strict replay 与 solver failure count=0；
+7. 只有 same-input isolation PASS 后，才允许另存计划恢复 `combined/rigid_body_motion` safe-altitude validation。
 
-必须同时满足：
-
-```text
-production command/setpoint difference caused by shadow = exactly 0
-production state-transition difference caused by shadow = 0
-Ground Truth runtime leakage = 0
-future horizontal twist usage = 0
-shadow history/reconstruction strict replay equivalence = PASS
-shadow Relative-MPC strict replay equivalence = PASS
-shadow solve failures / nonfinite / command-contract violations = 0
-production Relative-MPC fallback/deadline regression = 0
-static/rollpitch production behavior regression = 0
-```
-
-若任何 isolation/equivalence gate 失败，立即冻结负结果并停止扩展 seed；不得用 shadow 指标改善作为继续运行或获得 command authority 的理由。
-
-#### 5.2.3 validation 通过后的边界
-
-只有 causal equivalence 和 command/state isolation 先通过，才允许读取 shadow first-control 的 tracking/readiness counterfactual 指标，并据此判断是否值得设计下一版 command-authority A/B。即使 safe-altitude shadow 指标改善，也不能直接解锁下降；仍必须满足 5.3 的 Dynamic Landing Readiness Closure 退出门。
+不允许为该验证修改 frozen reconstruction 系数、MPC 参数、Landing Window threshold 或动态下降安全边界。
 
 ### 5.3 本阶段退出门
 

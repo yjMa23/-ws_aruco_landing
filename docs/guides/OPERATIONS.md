@@ -306,7 +306,7 @@ python3 scripts/compare_fixed_lag_innovation_mpc_shadow_ab.py \
   results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/<scenario>_s<seed>_shadow/bag
 ```
 
-比较器固定取每个 Bag 首次 `WAIT_LANDING_WINDOW` 后的前 400 个 production trajectory-setpoint cycle；rosbag/PX4 timestamp 不要求相等，但位置、速度、加速度、NaN enable semantics、production Relative-MPC control/status/fallback 和状态转换序列必须完全一致。当前尚未完成新的 clean-commit SITL shadow validation，因此该开关不得与任何下降/接触授权混用。
+比较器固定取每个 Bag 首次 `WAIT_LANDING_WINDOW` 后的前 400 个 production trajectory-setpoint cycle。2026-09-01 clean-commit smoke 已证明该跨独立闭环比较方式不能形成无歧义同输入：static/rollpitch baseline-shadow 的首个 formal PX4 setpoint sim timestamp 分别错开 `1.060 s / 0.332 s`，400-cycle 窗内共同 timestamp 均为 0，因此 exact command isolation gate 按预注册规则失败并停止 dynamic seed 扩展。该工具保留为负结果复现，不得通过事后 cycle shift 或放宽容差用于 promotion。下一验证必须使用 deterministic same-input replay；在此之前 shadow 开关不得与任何下降/接触授权混用。
 
 ## 5. 下降和接触安全门
 

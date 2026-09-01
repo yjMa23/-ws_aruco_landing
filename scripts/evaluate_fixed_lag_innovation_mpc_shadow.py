@@ -469,7 +469,7 @@ def evaluate_bag(bag: Path, helper: Path) -> dict[str, Any]:
             record.value("shadow_vrel_e_mps"),
             deck_velocity.x,
             deck_velocity.y,
-            1.0 if acceleration_valid else 0.0,
+            1 if acceleration_valid else 0,
             acceleration.x,
             acceleration.y,
             record.value("shadow_previous_control_n_mps2"),

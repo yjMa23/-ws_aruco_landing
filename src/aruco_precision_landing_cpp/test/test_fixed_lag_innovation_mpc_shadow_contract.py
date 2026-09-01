@@ -42,6 +42,13 @@ START_SITL = WORKSPACE / "scripts" / "start_sitl.sh"
 
 
 class FixedLagInnovationMpcShadowContractTest(unittest.TestCase):
+    def test_helper_acceleration_valid_is_serialized_as_integer_token(self) -> None:
+        evaluator_source = (
+            WORKSPACE / "scripts" / "evaluate_fixed_lag_innovation_mpc_shadow.py"
+        ).read_text(encoding="utf-8")
+        self.assertIn("1 if acceleration_valid else 0,", evaluator_source)
+        self.assertNotIn("1.0 if acceleration_valid else 0.0,", evaluator_source)
+
     def test_numeric_replay_schema_is_exactly_31_finite_fields(self) -> None:
         self.assertEqual(FIELD_COUNT, 31)
         self.assertEqual(FIELD_NAMES[0], "sequence")
