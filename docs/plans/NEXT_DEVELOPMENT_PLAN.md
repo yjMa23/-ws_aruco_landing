@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：dynamic readiness causal-ZOH shared-sequence feasibility
+### 5.2 下一最高价值任务：dynamic readiness shared-sequence preview robustness diagnosis
 
 当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
 
@@ -463,13 +463,15 @@ dynamic readiness constrained oracle feasibility 已完成并冻结 `DYNAMIC_REA
 
 minimum preview horizon diagnosis 已完成并冻结 `DYNAMIC_READINESS_SHORT_PREVIEW_SUFFICIENT`。在上一阶段 full-future INNER feasible cohort 上，`H=0`（仅使用 start-time current GT deck acceleration，并在整个 1 s horizon ZOH）已经恢复 combined `126/127=99.21%`、rigid `114/114=100%`；`H50=H80=0.00 s`，`H=1.00 s` provenance recovery 为两场景 `100%`。因此瓶颈不是需要超过 `0.55 s` 的 future disturbance preview；对预测模型的结构可行性而言 current acceleration ZOH 已几乎足够。
 
-但 H=0 的高 recovery 只证明 **ZOH forecast model 中存在 admissible sequence**，并没有证明同一 sequence 在真实 future disturbance 下仍满足 INNER readiness。当前唯一下一任务因此转为 causal-ZOH shared-sequence feasibility，计划已保存于：
+causal-ZOH shared-sequence feasibility 已完成并冻结 `CURRENT_ACCELERATION_ZOH_SHARED_SEQUENCE_PARTIAL`。full-future INNER cohort 精确复现 combined `127`、rigid `114`；H=0 ZOH-only feasible count 复现 `126/114`。要求 actual-future 与 current-ZOH 两套 trajectory 共享同一 legal `u[0..19]` 后，shared feasible 只剩 combined `83/127=65.35%`、rigid `75/114=65.79%`。两个场景都 `>=50%` 但 `<80%`，说明 current-ZOH feasible-control set 与真实 future set 有稳定交集，却不足以直接支持 runtime controller。
+
+当前唯一下一任务转为 shared-sequence preview robustness diagnosis，计划已保存于：
 
 ```text
-docs/plans/DYNAMIC_READINESS_CAUSAL_ZOH_SHARED_SEQUENCE_FEASIBILITY.md
+docs/plans/DYNAMIC_READINESS_SHARED_SEQUENCE_PREVIEW_ROBUSTNESS_DIAGNOSIS.md
 ```
 
-它继续只读取两个现有 control Bag 与同一个 full-future INNER cohort，不运行新 SITL、不读取 seed2/3；对每个 start 建立 actual-future 与 current-acceleration-ZOH 两套 state trajectory，但共享同一 `u[0..19]` 和 frozen `1.5/0.25` control limits，直接测试两套 disturbance 下的 INNER feasible-control sets 是否有足够大的交集。只有 combined/rigid shared/full-future 均 `>=80%`，才允许下一阶段研究 causal online state/disturbance 下的 readiness-constrained sequence selection；仍不授权 runtime integration。
+它继续只读取同一两个 control Bag 与同一 `127/114` cohort，不运行新 SITL、不读取 seed2/3；严格复用 `H={0,0.10,0.20,0.30,0.40,0.55,0.70,1.00}s`，对每个 H 建立 actual-future 与 `H` 秒 GT prefix + ZOH forecast 两套 trajectory，共享同一 legal control sequence，寻找两个场景 shared/full-future 都达到 `>=80%` 的最小 `SH80`。只有 `SH80<=0.55 s` 才允许下一阶段检查现有在线 predictor 在对应时尺度上的 forecast/shared-set overlap；仍不授权 runtime integration。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 

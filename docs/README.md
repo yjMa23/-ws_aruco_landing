@@ -64,6 +64,8 @@
 - [Dynamic readiness minimum preview horizon diagnosis 计划](plans/DYNAMIC_READINESS_MINIMUM_PREVIEW_HORIZON_DIAGNOSIS.md)
 - [Dynamic readiness minimum preview horizon diagnosis 结果](results/DYNAMIC_READINESS_MINIMUM_PREVIEW_HORIZON_DIAGNOSIS.md)
 - [Dynamic readiness causal-ZOH shared-sequence feasibility 计划](plans/DYNAMIC_READINESS_CAUSAL_ZOH_SHARED_SEQUENCE_FEASIBILITY.md)
+- [Dynamic readiness causal-ZOH shared-sequence feasibility 结果](results/DYNAMIC_READINESS_CAUSAL_ZOH_SHARED_SEQUENCE_FEASIBILITY.md)
+- [Dynamic readiness shared-sequence preview robustness diagnosis 计划](plans/DYNAMIC_READINESS_SHARED_SEQUENCE_PREVIEW_ROBUSTNESS_DIAGNOSIS.md)
 - [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)

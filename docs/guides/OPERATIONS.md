@@ -491,7 +491,19 @@ source ~/ws_sensor_combined/install/setup.bash
 
 冻结结论为 `DYNAMIC_READINESS_SHORT_PREVIEW_SUFFICIENT`：在 full-future INNER cohort 上，`H=0` current-GT-acceleration ZOH 已恢复 combined `126/127=99.21%`、rigid `114/114=100%`，因此 `H50=H80=0.00 s`；`H=1.00 s` 两场景均 100% 复现 full-future provenance。该结果只证明 ZOH forecast model 的可行性，不证明同一 command sequence 对真实 future disturbance 仍可行。
 
-下一步只允许按 `docs/plans/DYNAMIC_READINESS_CAUSAL_ZOH_SHARED_SEQUENCE_FEASIBILITY.md` 对同一 full-future INNER cohort 做 shared-sequence LP：actual-future 与 current-acceleration-ZOH 两套 state trajectory 共享同一 `u[0..19]`。不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+causal-ZOH shared-sequence feasibility 可复现为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/evaluate_dynamic_readiness_causal_zoh_shared_sequence_feasibility.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+冻结结论为 `CURRENT_ACCELERATION_ZOH_SHARED_SEQUENCE_PARTIAL`：full-future INNER cohort 精确复现 `127/114`，H=0 ZOH-only feasible=`126/114`；要求 actual-future 与 current-ZOH 共享同一 legal `u[0..19]` 后，combined shared=`83/127=65.35%`、rigid=`75/114=65.79%`。因此 current-ZOH 与真实 future 的 feasible-control sets 有稳定交集，但未达到预注册 `80%` runtime-design 前置门。
+
+下一步只允许按 `docs/plans/DYNAMIC_READINESS_SHARED_SEQUENCE_PREVIEW_ROBUSTNESS_DIAGNOSIS.md`，严格复用 `H={0,0.10,0.20,0.30,0.40,0.55,0.70,1.00}s`，计算 actual-future 与 H-second-preview+ZOH forecast 的 shared-sequence recovery curve 与 `SH80`；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 
