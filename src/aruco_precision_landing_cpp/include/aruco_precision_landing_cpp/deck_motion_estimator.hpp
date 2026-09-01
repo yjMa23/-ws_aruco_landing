@@ -174,6 +174,23 @@ public:
   Eigen::Vector3d fitted_translation_acceleration_ned_mps2_for_diagnostics() const;
 
   /**
+   * @brief 返回 causal quadratic-fit 的平移速度内部值，仅供只读离线诊断。
+   *
+   * @return local NED 轴表达的 fitted 甲板速度，单位 m/s。
+   */
+  Eigen::Vector3d fitted_translation_velocity_ned_mps_for_diagnostics() const;
+
+  /**
+   * @brief 返回 fitted velocity covariance 的对角线，仅供只读离线诊断。
+   *
+   * 有效性必须结合 `translation_fit_valid()` 判断。调用不会改变 estimator 状态或
+   * production source selection。
+   *
+   * @return N/E/D fitted velocity variance，单位 m²/s²。
+   */
+  Eigen::Vector3d fitted_translation_velocity_variance_ned_mps2_for_diagnostics() const;
+
+  /**
    * @brief 从最后观测外推到当前时刻并生成受限预测轨迹。
    *
    * @param now_s 与图像采样时间相同 ROS 时间域的当前时间。

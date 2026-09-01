@@ -193,6 +193,43 @@ void emit_acceleration_source(std::size_t index, const ReplayState & state)
   std::cout << '\n';
 }
 
+/**
+ * @brief 只读输出 fitted velocity 及其 variance，供 VA0 offline observer 设计。
+ *
+ * 该 query 不调用 update/predict，不改变 estimator source selection 或 event ordering。
+ */
+void emit_kinematic_source(std::size_t index, const ReplayState & state)
+{
+  const auto estimate = state.estimator->estimate();
+  if (!estimate.has_value()) {
+    std::cout << "K\t" << index << "\t0\n";
+    return;
+  }
+  const bool fit_valid = state.estimator->translation_fit_valid();
+  const Eigen::Vector3d fitted_velocity =
+    state.estimator->fitted_translation_velocity_ned_mps_for_diagnostics();
+  const Eigen::Vector3d fitted_velocity_variance =
+    state.estimator->fitted_translation_velocity_variance_ned_mps2_for_diagnostics();
+  if (!fitted_velocity.allFinite() || !fitted_velocity_variance.allFinite() ||
+    (fitted_velocity_variance.array() < 0.0).any())
+  {
+    std::cout << "K\t" << index << "\t0\n";
+    return;
+  }
+
+  std::cout << std::setprecision(17)
+            << "K\t" << index << "\t1\t" << estimate->sample_time_s
+            << '\t' << (fit_valid ? 1 : 0);
+  for (const double value : {
+      fitted_velocity.x(), fitted_velocity.y(), fitted_velocity.z(),
+      fitted_velocity_variance.x(), fitted_velocity_variance.y(),
+      fitted_velocity_variance.z()})
+  {
+    std::cout << '\t' << value;
+  }
+  std::cout << '\n';
+}
+
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
 
@@ -421,6 +458,16 @@ int main()
         return 2;
       }
       emit_acceleration_source(index, state);
+      continue;
+    }
+
+    if (event == "KINEMATIC_SOURCE") {
+      std::size_t index = 0U;
+      if (!(stream >> index)) {
+        std::cerr << "invalid KINEMATIC_SOURCE line\n";
+        return 2;
+      }
+      emit_kinematic_source(index, state);
       continue;
     }
 
