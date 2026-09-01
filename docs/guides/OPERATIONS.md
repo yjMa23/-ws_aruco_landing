@@ -334,7 +334,24 @@ source ~/ws_sensor_combined/install/setup.bash
   --new-episode results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline
 ```
 
-下一步只能先冻结 split-channel causal safety qualification 计划，shadow 开关仍不得与任何下降/接触授权混用。离线 speed-veto 资格审查可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；脚本失败时返回非零，Ground Truth 仅用于 offline scoring。
+split-channel offline qualification 已完成：velocity persistent guard 冻结 `T_v=0.20 s` 并通过全部 held-out gate（availability=`100%`、false-open=`0`、true-safe false-veto=`0.1905%`）；position control-cycle guard 因 raw marker unsafe evidence 在 20 Hz control clock 上仅隔周期出现而无任何 frozen dwell 命中 mandatory horizontal false-open，冻结 `LANDING_WINDOW_POSITION_CAUSAL_GUARD_NOT_SUPPORTED`。完整复现命令为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/evaluate_landing_window_split_channel_causal_safety_guard.py \
+  --primary-new-rigid results/fixed_lag_innovation_mpc_shadow_dynamic_safe_altitude_20260901/rigid_body_motion_s1_baseline/bag \
+  --design-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s1/bag \
+  --design-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s1/bag \
+  --held-out-bag results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/static_s1_shadow/bag \
+  --held-out-bag results/fixed_lag_innovation_mpc_shadow_safe_altitude_20260901/rollpitch_s1_shadow/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s2/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_combined/combined_s3/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s2/bag \
+  --held-out-bag results/pirmpc_vff025_truth_gated_marine_20260831_rigid/rigid_body_motion_s3/bag
+```
+
+脚本按预注册规则在 position 未通过时返回非零。下一步只能先冻结 accepted-marker event-domain position safety qualification；velocity `T_v=0.20 s` 不重新调参，shadow 开关仍不得与任何下降/接触授权混用。离线 direct speed-veto 资格审查仍可用 `scripts/evaluate_fixed_lag_landing_window_relative_speed_veto.py` 复现；Ground Truth 仅用于 offline scoring。
 
 ## 5. 下降和接触安全门
 

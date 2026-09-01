@@ -524,6 +524,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME landing_window_split_channel_causal_safety_guard_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_landing_window_split_channel_causal_safety_guard.py
+  )
+  set_tests_properties(
+    landing_window_split_channel_causal_safety_guard_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME paper_results_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_paper_results.py
   )

@@ -441,27 +441,24 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Landing Window split-channel causal safety qualification
+### 5.2 下一最高价值任务：accepted-marker event-domain position safety qualification
 
-multi-channel false-safe causal diagnosis 已完成并冻结：
-
-```text
-TARGET_STATE_ESTIMATOR_VELOCITY_DOMINANT_WITH_INDEPENDENT_POSITION_ERROR
-```
-
-NEW rigid 的 `RelativeSpeed` false-safe cohort 中，TargetStateEstimator deck-velocity error median=`0.18695 m/s`、PX4 UAV-velocity error median=`0.04473 m/s`，且 `100%` 样本 deck error 更大，按预注册 `1.5× median + 70% sample` 规则分类为 `DECK`；四个 held-out dynamic episode 的 velocity false-safe 也全部为 `DECK`。相反，`HorizontalError` false-safe 在 NEW rigid 中 deck/UAV position-error median=`0.09818/0.08354 m`、deck>UAV 仅 `52%`，四个 held-out dynamic episode也全部为 `MIXED`。position false-safe 最长连续区间 NEW rigid=`3.20 s`，held-out dynamic=`1.20–1.45 s`，足以独立超过 frozen `1.00 s` dwell。
-
-原 production false-open 的 1 s dwell 是 `position=20/20 TRUE_SAFE`、`velocity=10 FALSE_SAFE + 10 TRUE_SAFE`；fixed-lag speed-veto 打断后出现的 augmented false-open 则是 `position=20/20 FALSE_SAFE`，证明两通道可以独立形成 unsafe authorization。position covariance 也不能直接用于 safety margin：NEW rigid position false-safe 1/2/3σ coverage=`3.6%/18.8%/45.2%`，Spearman(error,sigma)=`0.0525`；velocity covariance虽 coverage 更好，但 Spearman=`-0.1118`，同样缺少 error-discriminative ordering。
-
-下一步不是继续调 fixed-lag 系数，也不是加统一 covariance margin。split-channel causal safety guard 的理论、构建说明与独立 qualification 计划已经冻结在：
+split-channel causal safety qualification 已按冻结 design/held-out split 完成。velocity channel 得到正结果：`T_v=0.20 s` 是 design hard gate 下最大的 passing dwell；六个 held-out episode candidate availability 均为 `100%`，baseline replay contract 全 PASS，augmented false-open=`0`，true-safe false-veto=`2/1050=0.1905%`，rollpitch GT-valid open retention=`100%`。因此冻结：
 
 ```text
-docs/reference/LANDING_WINDOW_SPLIT_CHANNEL_CAUSAL_SAFETY_GUARD.md
-docs/guides/LANDING_WINDOW_SPLIT_CHANNEL_CAUSAL_SAFETY_GUARD_BUILD.md
-docs/plans/LANDING_WINDOW_SPLIT_CHANNEL_CAUSAL_SAFETY_QUALIFICATION.md
+LANDING_WINDOW_VELOCITY_PERSISTENT_CAUSAL_GUARD_SUPPORTED_FOR_LATER_SHADOW_DESIGN
+T_v = 0.20 s
 ```
 
-velocity channel 固定使用 frozen fixed-lag reconstruction 作为 persistent disagreement evidence；position channel 固定使用 latest accepted raw `marker_pose_ned` 与 PX4 local position 构造独立 raw-visual evidence。两者都只能增加拒绝，dwell 只允许从 `{0.10,0.15,0.20,0.25,0.30}s` 在 design set 内按“满足 hard gates 的最大 dwell”一次性选择；held-out 不得参与 selection。两条 candidate 必须先分别通过 true-safe retention，再组合验证 false-open=`0`；qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+position channel 则失败。NEW rigid 已知 horizontal-position false-open 前 1.00 s 中，raw marker candidate 20/20 available，baseline/raw/GT horizontal-error max=`0.13364/0.17158/0.20968 m`，raw candidate 明显比 estimator 更接近 unsafe；但 `raw>0.15 m` evidence 只出现在 `10/20` control cycles，并在 20 Hz control clock 上基本隔周期交替，因此冻结 dwell grid `{0.10,0.15,0.20,0.25,0.30}s` 全部无法形成 persistent hit。按预注册规则：
+
+```text
+LANDING_WINDOW_POSITION_CAUSAL_GUARD_NOT_SUPPORTED
+selected T_p = none
+combined promotion = blocked
+```
+
+当前不能因 velocity channel 已通过就直接实现 production/shadow guard，因为 independent horizontal-position false-safe 仍未闭合。下一阶段必须先另存并提交 **accepted-marker event-domain position safety qualification** 计划：保持原 `0.15 m` 阈值和 raw marker candidate 不变，只把 persistence clock 从 20 Hz control cycle 改成 accepted marker event sequence，预注册连续 event-count / max-gap 语义并在 design set 选择后再做 held-out retention。`T_v=0.20 s` 作为已通过证据冻结，不重新调参。position event-domain qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
