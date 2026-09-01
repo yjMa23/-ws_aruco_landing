@@ -54,6 +54,8 @@
 - [Fixed-Lag Innovation MPC safe-altitude control-authority 理论](reference/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md)
 - [Fixed-Lag Innovation MPC safe-altitude control-authority 构建与验证](guides/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_BUILD.md)
 - [Fixed-Lag Innovation MPC safe-altitude control-authority implementation](results/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_IMPLEMENTATION.md)
+- [Fixed-Lag Innovation MPC safe-altitude control-authority design A/B](results/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_DESIGN_AB.md)
+- [Fixed-Lag control-authority residual readiness diagnosis 计划](plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_READINESS_DIAGNOSIS.md)
 - [Fixed-Lag Innovation MPC Shadow dynamic safe-altitude validation](results/FIXED_LAG_INNOVATION_MPC_SHADOW_DYNAMIC_SAFE_ALTITUDE_VALIDATION.md)
 - [ArUco 检测公式](reference/aruco_detector_formulas.md)
 - [安装、启动、实验和排障](guides/OPERATIONS.md)

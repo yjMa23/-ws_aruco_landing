@@ -439,7 +439,9 @@ safe-altitude control-authority implementation 已完成，但默认关闭且尚
 python3 scripts/evaluate_fixed_lag_innovation_mpc_control_authority.py <bag>
 ```
 
-正式 design A/B 必须从 clean implementation commit 通过 `scripts/run_deck_motion_shadow_experiments.py` 生成 `combined_s1 + rigid_body_motion_s1` 的 `baseline/control` 配对；在 Gate B 通过前不得运行 held-out seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+正式 design A/B 已从 clean implementation commit `deb7818` 生成 `combined_s1 + rigid_body_motion_s1` 的 `baseline/control` 配对。两个 control Bag 的 active contract 都 PASS，但 `rigid_body_motion_s1_control` 因 Planar `diagnostic_frames_paired=false`（1425 个 diagnostic frame 中 1 个 pose-source frame 未配对）触发 Design Gate B FAIL，因此 held-out seed2/3 明确禁止继续，也不得 rerun seed1 搜索更有利 realization。tracking/readiness 结果与冻结结论见 `docs/results/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_DESIGN_AB.md`。
+
+当前只允许按 `docs/plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_READINESS_DIAGNOSIS.md` 对这 4 个 design Bag 做离线 residual-readiness diagnosis；不生成新 SITL。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 

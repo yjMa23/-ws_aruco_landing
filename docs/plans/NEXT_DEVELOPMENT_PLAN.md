@@ -453,14 +453,15 @@ Landing Window required duration           = 1.00 s
 docs/plans/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md
 ```
 
-理论/接口文档、构建说明和 default-off implementation 已完成并通过 `19/19` static/runtime-free contract 与全工作区 `491 tests, 0 errors, 0 failures, 0 skipped`；当前没有 active-controller closed-loop 证据。
+理论/接口文档、构建说明和 default-off implementation 已完成并通过 `19/19` static/runtime-free contract 与全工作区 `491 tests, 0 errors, 0 failures, 0 skipped`。clean implementation commit `deb7818` 上的 design A/B 也已完成：velocity-only candidate 在 combined/rigid 的 horizontal-position RMSE 分别改善 `13.20%/13.58%`，relative-velocity RMSE 改善 `2.02%/4.74%`；formal GT readiness 为 combined `0.69989→0.70031 s`、rigid `0.50018→0.80029 s`。但 `rigid_body_motion_s1_control` 的 Planar hard gate 因 `1/1425` pose-source diagnostic frame 未配对而 FAIL，因此按预注册 Gate B 冻结 `FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_DESIGN_GATE_REJECTED`，held-out seed2/3 不得继续，该 velocity-only route 不允许 rerun/tuning rescue。
 
-剩余执行顺序唯一为：
+当前唯一下一任务改为只读 residual-readiness diagnosis，计划已保存于：
 
-1. 从 clean implementation commit 运行 `combined_s1 + rigid_body_motion_s1` baseline/candidate safe-altitude design A/B；
-2. 只有 design Gate B 通过才运行预注册 held-out dynamic seed2/3；
-3. dynamic evidence 为正后再做 static/rollpitch safe-altitude regression；
-4. 若任一冻结 gate 失败，冻结负结果并停止该 control-authority route，不调 coefficient、threshold、seed 或 scenario。
+```text
+docs/plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_READINESS_DIAGNOSIS.md
+```
+
+它只允许读取 `combined/rigid seed1 × baseline/control` 这 4 个 clean-commit design Bag，禁止新 SITL，目标是判断 velocity-only active control 后剩余 `<1.00 s` readiness 是否主要由独立 position-state error 主导，并用冻结 position reconstruction 做同周期离线增量-control leverage 诊断。只有该预注册 gate 通过，才允许另立 joint position+velocity control-state candidate 计划；否则停止 fixed-lag control-state family。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 
