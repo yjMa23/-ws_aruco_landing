@@ -441,23 +441,19 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：Landing Window 多通道 false-safe causal diagnosis
+### 5.2 下一最高价值任务：Landing Window split-channel causal safety qualification
 
-baseline false-open reproducibility diagnosis 已冻结 `ONLINE_RELATIVE_VELOCITY_ESTIMATION_FALSE_SAFE`。随后按独立计划完成 frozen fixed-lag relative-speed veto offline qualification，最终结论为：
-
-```text
-FIXED_LAG_LANDING_WINDOW_RELATIVE_SPEED_VETO_NOT_SUPPORTED
-```
-
-该 candidate 在 NEW rigid first false-open 前 1.00 s 为 `20/20` available，candidate speed max=`0.21871 m/s`、GT max=`0.20873 m/s`，7 个周期能打断原 speed-false-safe dwell；但 augmented replay 在约 `1788229560.994 s` 又出现 1 次 Ground-Truth false-open，这次失败来自 horizontal error (`GT max=0.20968 m > 0.15 m`)。四个 held-out dynamic episode candidate availability 均为 `100%`，speed P95 error worst ratio=`0.8037`，但 physically-safe cohort 的 direct-veto false-reject 为 `134/281=47.69%`，四个 episode 各自均超过预注册 `25%` 上限，因此不能把该 fixed-lag reconstruction 直接用于 Landing Window safety threshold。
-
-这说明当前瓶颈已经不是单一 RelativeSpeed bit，而是 **Landing Window 多通道 estimator false-safe**：速度 veto 打断第一处 unsafe dwell 后，horizontal-position 估计仍可独立产生后续 false-open。multi-channel false-safe causal diagnosis 的独立计划已经冻结在：
+multi-channel false-safe causal diagnosis 已完成并冻结：
 
 ```text
-docs/plans/LANDING_WINDOW_MULTI_CHANNEL_FALSE_SAFE_CAUSAL_DIAGNOSIS.md
+TARGET_STATE_ESTIMATOR_VELOCITY_DOMINANT_WITH_INDEPENDENT_POSITION_ERROR
 ```
 
-该计划只使用现有 frozen Bags，固定比较 HorizontalError / RelativeSpeed 两通道的 online-vs-GT 方向、相位、deck-vs-UAV state error attribution、estimator covariance calibration、reject-bit 交替与连续 false-safe dwell，并以预注册 `1.5× median + 70% sample dominance` 规则分类根因。诊断阶段不得直接设计新阈值、margin、融合权重或重新拟合 fixed-lag 系数；不得修改 production Landing Window、不得新增 SITL、不得继续 dynamic shadow seed1/seed2-3，也不得获得 command authority。
+NEW rigid 的 `RelativeSpeed` false-safe cohort 中，TargetStateEstimator deck-velocity error median=`0.18695 m/s`、PX4 UAV-velocity error median=`0.04473 m/s`，且 `100%` 样本 deck error 更大，按预注册 `1.5× median + 70% sample` 规则分类为 `DECK`；四个 held-out dynamic episode 的 velocity false-safe 也全部为 `DECK`。相反，`HorizontalError` false-safe 在 NEW rigid 中 deck/UAV position-error median=`0.09818/0.08354 m`、deck>UAV 仅 `52%`，四个 held-out dynamic episode也全部为 `MIXED`。position false-safe 最长连续区间 NEW rigid=`3.20 s`，held-out dynamic=`1.20–1.45 s`，足以独立超过 frozen `1.00 s` dwell。
+
+原 production false-open 的 1 s dwell 是 `position=20/20 TRUE_SAFE`、`velocity=10 FALSE_SAFE + 10 TRUE_SAFE`；fixed-lag speed-veto 打断后出现的 augmented false-open 则是 `position=20/20 FALSE_SAFE`，证明两通道可以独立形成 unsafe authorization。position covariance 也不能直接用于 safety margin：NEW rigid position false-safe 1/2/3σ coverage=`3.6%/18.8%/45.2%`，Spearman(error,sigma)=`0.0525`；velocity covariance虽 coverage 更好，但 Spearman=`-0.1118`，同样缺少 error-discriminative ordering。
+
+下一步不是继续调 fixed-lag 系数，也不是加统一 covariance margin。必须先另存并提交 **split-channel causal safety qualification** 计划：velocity channel 只围绕 deck-state estimator causal correction；position channel 同时审查 deck position estimate 与 PX4 UAV position contribution。两条 candidate 必须先分别通过 true-safe retention，再组合验证 false-open=`0`；qualification 前不得修改 production Landing Window、不得新增 dynamic SITL、不得恢复 dynamic shadow seed1/seed2-3，也不得获得 command authority。
 
 ### 5.3 本阶段退出门
 
