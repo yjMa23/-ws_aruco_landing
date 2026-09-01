@@ -441,7 +441,19 @@ python3 scripts/evaluate_fixed_lag_innovation_mpc_control_authority.py <bag>
 
 正式 design A/B 已从 clean implementation commit `deb7818` 生成 `combined_s1 + rigid_body_motion_s1` 的 `baseline/control` 配对。两个 control Bag 的 active contract 都 PASS，但 `rigid_body_motion_s1_control` 因 Planar `diagnostic_frames_paired=false`（1425 个 diagnostic frame 中 1 个 pose-source frame 未配对）触发 Design Gate B FAIL，因此 held-out seed2/3 明确禁止继续，也不得 rerun seed1 搜索更有利 realization。tracking/readiness 结果与冻结结论见 `docs/results/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_DESIGN_AB.md`。
 
-当前只允许按 `docs/plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_READINESS_DIAGNOSIS.md` 对这 4 个 design Bag 做离线 residual-readiness diagnosis；不生成新 SITL。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
+residual-readiness diagnosis 已完成并冻结 `FIXED_LAG_POSITION_CONTROL_INCREMENT_NOT_SUPPORTED`。复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+/usr/bin/python3 scripts/diagnose_fixed_lag_control_authority_residual_readiness.py \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_baseline/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/combined_s1_control/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_baseline/bag \
+  results/fixed_lag_innovation_mpc_control_authority_design_20260901/rigid_body_motion_s1_control/bag
+```
+
+预期非零退出：position reconstruction 在两个 control residual tail 上 `122/122` 可用、helper provenance/solve/contract PASS，但 aggregate one-step horizontal-error reduction 仅 `2.4412e-05 m`，不允许继续实现 joint position+velocity candidate。下一步只允许按 `docs/plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_SPEED_HEADROOM_DIAGNOSIS.md` 对两个现有 control Bag 做 offline speed-headroom oracle decomposition；不生成新 SITL、不读取 seed2/3。Landing Window/state machine 继续保持 production estimator，relative/final descent、touchdown/contact、`NAV_LAND` 和 automatic Disarm 仍禁止。
 
 ## 5. 下降和接触安全门
 

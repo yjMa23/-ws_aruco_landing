@@ -488,6 +488,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME fixed_lag_control_authority_residual_readiness_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_control_authority_residual_readiness.py
+  )
+  set_tests_properties(
+    fixed_lag_control_authority_residual_readiness_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME fixed_lag_innovation_mpc_same_input_isolation_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_fixed_lag_innovation_mpc_same_input_isolation.py
   )

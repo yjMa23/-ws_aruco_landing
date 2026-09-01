@@ -441,7 +441,7 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：fixed-lag Innovation MPC safe-altitude control-authority qualification
+### 5.2 下一最高价值任务：fixed-lag control-authority residual speed headroom diagnosis
 
 当前未完成任务不再继续 fixed-lag velocity safety-confidence feature/threshold 路线。expanded diagnosis 已证明 5-Bag cohort 足够，但 9 个预注册 online-only scalar feature 均未达到冻结的 pooled/LOEO separation gate；因此 reconstructed velocity 继续禁止直接作为 Landing Window hard-threshold state，也禁止在同一 diagnosis 数据上追加 threshold/dwell/feature-combination 调参。
 
@@ -455,13 +455,15 @@ docs/plans/FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY.md
 
 理论/接口文档、构建说明和 default-off implementation 已完成并通过 `19/19` static/runtime-free contract 与全工作区 `491 tests, 0 errors, 0 failures, 0 skipped`。clean implementation commit `deb7818` 上的 design A/B 也已完成：velocity-only candidate 在 combined/rigid 的 horizontal-position RMSE 分别改善 `13.20%/13.58%`，relative-velocity RMSE 改善 `2.02%/4.74%`；formal GT readiness 为 combined `0.69989→0.70031 s`、rigid `0.50018→0.80029 s`。但 `rigid_body_motion_s1_control` 的 Planar hard gate 因 `1/1425` pose-source diagnostic frame 未配对而 FAIL，因此按预注册 Gate B 冻结 `FIXED_LAG_INNOVATION_MPC_SAFE_ALTITUDE_CONTROL_AUTHORITY_DESIGN_GATE_REJECTED`，held-out seed2/3 不得继续，该 velocity-only route 不允许 rerun/tuning rescue。
 
-当前唯一下一任务改为只读 residual-readiness diagnosis，计划已保存于：
+只读 residual-readiness diagnosis 已完成并冻结 `FIXED_LAG_POSITION_CONTROL_INCREMENT_NOT_SUPPORTED`。在两个 active-control design Bag 上 residual tail cohort=`122` samples / `2` episodes，position reconstruction availability=`100%`，ROS-free helper provenance、solve 与 command contract 全部通过；但 frozen position correction 相对 velocity-only V0 的 aggregate mean one-step horizontal-error reduction 只有 `2.4412e-05 m`，material improving fraction=`0%`，远低于预注册 `0.005 m` effect gate，因此不得实现 joint position+velocity control-state candidate，也不得调 position coefficients/history/MPC position weight 或 slew limits救结果。
+
+residual event 本身仍明显由 relative-speed break 主导：combined control 为 `POSITION_ONLY=2 / SPEED_ONLY=10 / NON_TARGET=1`，rigid control 为 `POSITION_ONLY=2 / SPEED_ONLY=11`。因此当前唯一下一任务改为 residual **speed** headroom diagnosis，计划已保存于：
 
 ```text
-docs/plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_READINESS_DIAGNOSIS.md
+docs/plans/FIXED_LAG_CONTROL_AUTHORITY_RESIDUAL_SPEED_HEADROOM_DIAGNOSIS.md
 ```
 
-它只允许读取 `combined/rigid seed1 × baseline/control` 这 4 个 clean-commit design Bag，禁止新 SITL，目标是判断 velocity-only active control 后剩余 `<1.00 s` readiness 是否主要由独立 position-state error 主导，并用冻结 position reconstruction 做同周期离线增量-control leverage 诊断。只有该预注册 gate 通过，才允许另立 joint position+velocity control-state candidate 计划；否则停止 fixed-lag control-state family。
+它只读取两个现有 control Bag，不运行新 SITL，不读取 seed2/3；保持 production position、上一周期真实 acceleration、MPC cost/constraints 与 Landing Window 不变，比较 V0 runtime fixed-lag velocity candidate 与 O1 oracle current relative velocity、O2 oracle deck acceleration、O3 两者同时 oracle 的 command/one-step true-speed headroom，用固定规则区分 reconstruction-limited、disturbance-model-limited、control-authority-limited 或 no-actionable-current-input-headroom。只有该诊断得到清晰 material headroom，才允许另立最小 runtime candidate 计划；否则关闭当前 fixed-lag current-input control-authority 分支。
 
 本任务不得修改 `0.15 m / 0.15 m/s / 1.00 s` Landing Window 门，不得读取 Ground Truth 到 runtime，不得启用 future horizontal twist，不得启用 relative/final descent、touchdown/contact、`NAV_LAND` 或 automatic Disarm。即使 controller candidate 通过，也只表示 safe-altitude tracking 候选成立；dynamic descent 仍需后续独立 safety qualification。
 
