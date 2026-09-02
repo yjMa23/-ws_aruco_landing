@@ -217,6 +217,8 @@ Coherent runtime camera relative-motion implementation/qualification 使用 plan
 
 Instantaneous camera-twist visual deck-velocity theory/build 使用 plan `b4bf46e` 完成并冻结 `INSTANTANEOUS_CAMERA_TWIST_VISUAL_DECK_VELOCITY_ARCHITECTURE_READY_FOR_OFFLINE_IMPLEMENTATION`。新候选不重建 historical camera pose，只使用 current Board geometry、adjacent-frame KLT flow 与 latest-prior 同一 VehicleOdometry record 的 body attitude/NED velocity/body-FRD angular rate；motion sample age<=24 ms，future receipt/sample usage=0。design gate预注册 coverage>=99%、RMSE/P95<=0.10/0.20 m/s、abs(lag)<=0.05 s、5/5 blocks、worst-block<=0.12 m/s。reserved rigid held-out 未访问。
 
+Instantaneous camera-twist implementation/qualification 使用 plan `1e91654`，仍只读 `results/runtime_attitude_source_capture_20260902/combined_s1`。runtime candidate=`983/983=100%`，future image/odometry/receipt/sample-time usage=`0/0/0/0`，motion age P95/max=`13.942/14.597 ms`，construction/solve/nonfinite failure=`0`；GT仅在 candidate freeze 后用于 score。horizontal RMSE/P95=`0.105894/0.190690 m/s`、best lag=`0`、pixel residual P95=`0.223767 px`、worst 5-block RMSE=`0.121140 m/s`。coverage/P95/lag/pixel/block-count gate PASS，但 RMSE与worst-block略超预注册 `0.10/0.12 m/s`，因此冻结 `INSTANTANEOUS_CAMERA_TWIST_VISUAL_DECK_VELOCITY_DESIGN_NOT_SUPPORTED`，reserved rigid held-out 未访问、无 production/SITL/Landing Window/下降修改。targeted regression=`10/10 PASS`、tracked predecessor=`12/12 PASS`；fresh 全工作区回归=`546 tests, 0 errors, 0 failures, 0 skipped`、`git diff --check=PASS`。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：

@@ -947,6 +947,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME instantaneous_camera_twist_visual_deck_velocity_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_instantaneous_camera_twist_visual_deck_velocity.py
+  )
+  set_tests_properties(
+    instantaneous_camera_twist_visual_deck_velocity_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME coherent_runtime_camera_relative_motion_source_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_coherent_runtime_camera_relative_motion_source.py
   )
