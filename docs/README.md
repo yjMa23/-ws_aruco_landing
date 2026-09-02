@@ -217,6 +217,7 @@
 - [VehicleAngularVelocity export/capture/source qualification 理论](reference/VEHICLE_ANGULAR_VELOCITY_EXPORT_CAPTURE_SOURCE_QUALIFICATION.md)
 - [VehicleAngularVelocity export/capture/source qualification 构建与验证](guides/VEHICLE_ANGULAR_VELOCITY_EXPORT_CAPTURE_SOURCE_QUALIFICATION_BUILD.md)
 - [VehicleAngularVelocity DDS export + recorder implementation](results/VEHICLE_ANGULAR_VELOCITY_EXPORT_RECORDER_IMPLEMENTATION.md)
+- [VehicleAngularVelocity clean capture storage recovery 计划](plans/VEHICLE_ANGULAR_VELOCITY_CAPTURE_STORAGE_RECOVERY.md)
 - [Raw visual safe-altitude capture validation 计划](plans/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)
 - [Raw visual matrix runner camera-debug passthrough 结果](results/RAW_VISUAL_MATRIX_RUNNER_CAMERA_DEBUG_PASSTHROUGH.md)
 - [Raw visual safe-altitude capture validation 结果](results/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)
