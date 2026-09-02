@@ -893,6 +893,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME historical_raw_board_orientation_temporal_structure_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_historical_raw_board_orientation_temporal_structure.py
+  )
+  set_tests_properties(
+    historical_raw_board_orientation_temporal_structure_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME raw_visual_sensor_input_contract_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_raw_visual_sensor_input_contract.py
   )
