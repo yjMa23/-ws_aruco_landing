@@ -690,6 +690,18 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`VELOCITY_ASSISTED_CA_HISTORICAL_RELATIVE_ATTITUDE_DOMINANT`。B0=`0.167836/0.283222 m/s`；H1 固定 production current attitude、只替换 GT historical relative rotation 后=`0.087603/0.146596 m/s` 并 PASS；C1 只校正 current absolute attitude、保持 production relative history 后=`0.167769/0.285369 m/s`、FAIL；A1 full GT=`0.086700/0.147286 m/s`、PASS。共同 cohort=`980` 且 construction invariant全 PASS。该命令只允许读取 combined design；rigid held-out、GT runtime correction、production source switch均禁止。
 
+Runtime historical-relative-attitude source inventory audit 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/audit_runtime_historical_relative_attitude_sources.py \
+  results/raw_visual_safe_altitude_capture_20260901/combined_s1
+```
+
+预期 conclusion=`RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ALTERNATE_SOURCE_NOT_RECORDED`。当前 recorder rotational contract 和 frozen Bag 都只包含 `/fmu/out/vehicle_odometry`；`VehicleAttitude`、`VehicleAngularVelocity`、`SensorCombined` 均未录制。VehicleOdometry baseline 为 `4679` records、sample timestamp coverage=`100%`、P50/P95 period=`8/16 ms`、approx rate=`125 Hz`、invalid quaternion/nonfinite rate=`0/0`，但已评估 family 不计 alternate source。该命令不加载 GT、不得打开 rigid held-out，也不得据此修改 production subscription；下一步必须先独立规划 recorder contract 扩展和 clean safe-altitude capture。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：

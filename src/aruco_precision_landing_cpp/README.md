@@ -110,6 +110,8 @@ VehicleOdometry angular-rate-assisted camera-attitude-history qualification 随�
 
 Velocity-assisted CA attitude anchor/history oracle decomposition 随后冻结 `VELOCITY_ASSISTED_CA_HISTORICAL_RELATIVE_ATTITUDE_DOMINANT`。H1 保持 production current camera-attitude anchor、只导入 GT historical relative rotation 后 RMSE/P95=`0.087603/0.146596 m/s`、完整 gate PASS；C1 只把 current absolute attitude 对齐 GT、保持 production relative history 后仍=`0.167769/0.285369 m/s`、FAIL；A1 full GT 正对照=`0.086700/0.147286 m/s`、PASS。共同 cohort=`980` 且 branch invariant全 PASS，因此 remaining camera-attitude mechanism 已定位到 trailing-window historical relative rotation，而不是 current absolute anchor。本包 production node/config仍未修改，rigid held-out未读取。
 
+Runtime historical-relative-attitude source inventory audit 随后冻结 `RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ALTERNATE_SOURCE_NOT_RECORDED`。当前 rosbag recorder 与 frozen `combined_s1` 都只保存 `/fmu/out/vehicle_odometry` 这一 rotational family，未保存 `VehicleAttitude`、`VehicleAngularVelocity` 或 `SensorCombined`。VehicleOdometry `4679` records 的 sample timestamp coverage=`100%`、约 `125 Hz`、quaternion/rate finite contract PASS，但它已被前序 source qualification使用，不算独立候选。因此现有 Bag 无法继续验证新的 historical-relative-attitude source；production subscription仍未修改。
+
 ## 主要状态
 
 ```text
