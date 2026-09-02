@@ -116,7 +116,9 @@ Recorder-only runtime attitude-source contract 已实现并完成 clean design c
 
 VehicleAttitude historical-relative-attitude design qualification 随后冻结 `VEHICLE_ATTITUDE_HISTORICAL_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。P0/V1 windows=`981/981`、coverage=`100%`，VehicleAttitude causal mapped=`2310`、reset/support failure=`0`、current-anchor/non-attitude invariant全 PASS；但 pooled relative-rotation RMSE ratio=`0.999207`、oldest ratio=`0.999433`，远未达到冻结 `<=0.75×` material gate，因此 V1 CA未运行、rigid held-out未访问。本包 production node/config仍未修改。
 
-SensorCombined gyro historical-relative-attitude source qualification 随后冻结 `SENSOR_COMBINED_GYRO_HISTORICAL_RELATIVE_ATTITUDE_PROVENANCE_MISMATCH`。raw gyro=`11731 @约250 Hz`、timestamp/finite=`100%`、clipping=`0`、calibration稳定、`gyro_integral_dt=4 ms`，但 current odometry-timing mapping 后 `981/981` P0 windows 全出现 interval support gap，G1 coverage=`0%`，因此 GT source scoring、CA 和 held-out 均未运行。本包 production node/config仍未修改；下一步只允许独立诊断 PX4-native gyro time 与 image-query time consistency，禁止调 gap tolerance/timing offset/gain/bias。
+SensorCombined gyro historical-relative-attitude source qualification 随后冻结 `SENSOR_COMBINED_GYRO_HISTORICAL_RELATIVE_ATTITUDE_PROVENANCE_MISMATCH`。raw gyro=`11731 @约250 Hz`、timestamp/finite=`100%`、clipping=`0`、calibration稳定、`gyro_integral_dt=4 ms`，但 current odometry-timing mapping 后 `981/981` P0 windows 全出现 interval support gap，G1 coverage=`0%`，因此 GT source scoring、CA 和 held-out 均未运行。本包 production node/config仍未修改。
+
+SensorCombined gyro PX4-native-time / image-time consistency diagnosis 随后冻结 `SENSOR_COMBINED_GYRO_ANCHOR_MAPPING_DISCONTINUITY_DOMINANT_NATIVE_QUERY_SUPPORTED`。native interval pairs=`11730` 仅 1 个真实 `4 ms` gap；mapped domain positive gaps=`2245`，其中 `99.9555%` 由 timing-anchor jump产生。P0 query mapping=`4904/4904=100%`，native continuous windows=`977/981=99.5923%`，通过结构门；诊断不读 GT、不积分 attitude、不运行 CA。本包 production node/config仍未修改；下一步只允许单独预注册 native-time SensorCombined gyro physical source qualification。
 
 ## 主要状态
 

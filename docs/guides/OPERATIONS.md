@@ -745,7 +745,19 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   results/runtime_attitude_source_capture_20260902/combined_s1
 ```
 
-预期 conclusion=`SENSOR_COMBINED_GYRO_HISTORICAL_RELATIVE_ATTITUDE_PROVENANCE_MISMATCH`。raw SensorCombined=`11731`、valid timestamp/finite gyro=`100%`、clipping=`0`、calibration count恒定、`gyro_integral_dt=4 ms`；但 current odometry-timing mapping 后 gyro endpoint spacing P95=`4.110 ms`、max=`8 ms`，P0 windows=`981` 中 G1 accepted=`0`、support-gap rejected=`981`。因此 evaluator 必须在 physical GT source score 与 CA solver前返回。该结果不能解释为 gyro value accuracy FAIL，也禁止直接增大 interval tolerance、搜索 timing offset、调 gain/bias 或切 production source；下一步只允许独立诊断 PX4-native gyro time 与 image-query time consistency。
+预期 conclusion=`SENSOR_COMBINED_GYRO_HISTORICAL_RELATIVE_ATTITUDE_PROVENANCE_MISMATCH`。raw SensorCombined=`11731`、valid timestamp/finite gyro=`100%`、clipping=`0`、calibration count恒定、`gyro_integral_dt=4 ms`；但 current odometry-timing mapping 后 gyro endpoint spacing P95=`4.110 ms`、max=`8 ms`，P0 windows=`981` 中 G1 accepted=`0`、support-gap rejected=`981`。因此 evaluator 必须在 physical GT source score 与 CA solver前返回。该结果不能解释为 gyro value accuracy FAIL，也禁止直接增大 interval tolerance、搜索 timing offset、调 gain/bias 或切 production source。
+
+SensorCombined gyro PX4-native-time / image-time consistency diagnosis 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/diagnose_sensor_combined_gyro_image_time_consistency.py \
+  results/runtime_attitude_source_capture_20260902/combined_s1
+```
+
+预期 conclusion=`SENSOR_COMBINED_GYRO_ANCHOR_MAPPING_DISCONTINUITY_DOMINANT_NATIVE_QUERY_SUPPORTED`。native `11730` interval pairs 中仅 `1` 个真实 `4 ms` gap；mapped domain 正 gap=`2245`，其中 anchor-jump attribution=`2244/2245=99.9555%`。P0 frame queries=`4904/4904` 可因果映射回 PX4 native time，native continuous windows=`977/981=99.5923%`，通过冻结 `>=99%` structural gate。该命令不加载 GT、不积分姿态、不运行 CA；禁止 free timing offset、gap tolerance扩张或 source blend。
 
 ## 5. 下降和接触安全门
 
