@@ -70,17 +70,19 @@ NAV_LAND                                 = forbidden
 automatic Disarm                         = forbidden
 ```
 
-Output root is frozen before running:
+Output root is frozen before running. The repository lives on `/home`, which had only 4.9 GB free at the preflight check while recent raw captures require about 5.1–7.5 GB. To avoid consuming the single authorized acquisition with an ENOSPC failure, store this one raw held-out capture on the root filesystem (`/`, 74 GB free at preflight) without changing any experiment parameter:
 
 ```text
-results/causal_multiframe_board_orientation_heldout_capture_20260902
+/var/tmp/ws_aruco_landing_capture/causal_multiframe_board_orientation_heldout_capture_20260902
 ```
 
 Expected episode path:
 
 ```text
-results/causal_multiframe_board_orientation_heldout_capture_20260902/rigid_body_motion_s1
+/var/tmp/ws_aruco_landing_capture/causal_multiframe_board_orientation_heldout_capture_20260902/rigid_body_motion_s1
 ```
+
+This is a storage-location-only infrastructure correction made before any formal acquisition. It does not authorize parameter tuning or a second usable capture.
 
 Formal command:
 
@@ -89,7 +91,7 @@ source /opt/ros/humble/setup.bash
 source ~/ws_sensor_combined/install/setup.bash
 
 python3 scripts/run_deck_motion_shadow_experiments.py \
-  --output results/causal_multiframe_board_orientation_heldout_capture_20260902 \
+  --output /var/tmp/ws_aruco_landing_capture/causal_multiframe_board_orientation_heldout_capture_20260902 \
   --environment marine \
   --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
   --gnss-profile ideal \
