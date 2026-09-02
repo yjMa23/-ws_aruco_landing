@@ -826,6 +826,33 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 runtime provenance 为 historical occurrences=`3907`、unique frames=`982`、duplicates=`2925`、duplicate mismatch=`0`；camera-relative PnP duplicate invariant 使用已有 `1e-12 m / 1e-7 rad` 数值容差，而 raw intrinsics/object/image evidence仍要求 exact equal。expanded physical orientation-error P95必须精确复现 `0.007280286890194448 rad`。五个预注册 feature 的 pooled/worst-block AUC分别约为：reprojection=`0.2823/0.1044`、fronto-parallel=`0.7084/0.3862`、IPPE ambiguity=`0.3987/0.2548`、inverse corner spread=`0.8036/0.6202`、marker scarcity=`0.7100/0.5000`。虽然 inverse corner spread pooled AUC 超过 `0.80`，worst chronological block 未达到冻结 `0.75` gate，因此预期 conclusion=`FRAMEWISE_BOARD_ORIENTATION_RUNTIME_QUALITY_SIGNAL_NOT_SUPPORTED`。不得据 pooled 结果事后选择 scalar reject/downweight threshold、组合 feature 或访问 rigid held-out rescue；下一方向只能先预注册 causal multi-frame raw-image Board-orientation estimator design。
 
+Causal multi-frame raw-image Board-orientation estimator 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  src/aruco_precision_landing_cpp/test/test_causal_multiframe_board_orientation_estimator.py
+
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_causal_multiframe_board_orientation_estimator.py \
+  results/runtime_attitude_source_capture_20260902/combined_s1
+```
+
+Design 预期 candidate raw-image coverage=`982/984=99.7967%`；historical Board RMSE/P95=`0.00322967/0.00512933 rad`，相对 raw RMSE ratio=`0.72256`；unchanged G2/VI0 后 pooled/oldest RMSE=`0.00178452/0.00255825 rad`，相对 B0 ratio=`0.42166/0.62993`；5-block worst ratio=`0.46272`。design conclusion 应为 `CAUSAL_MULTIFRAME_BOARD_ORIENTATION_DESIGN_SUPPORTED_FOR_HELDOUT`。
+
+预注册旧 held-out 路径为：
+
+```bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_causal_multiframe_board_orientation_estimator.py \
+  results/runtime_attitude_source_capture_20260902/combined_s1 \
+  --held-out results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1
+```
+
+该旧 Bag 的 raw-image candidate coverage=`540/546=98.9011%<99%`，且缺 `/fmu/out/sensor_combined`，因此 downstream frozen G2/VI0 不可评分；evaluator 必须 fail closed，最终 promotion 为 `CAUSAL_MULTIFRAME_BOARD_ORIENTATION_HELDOUT_NOT_SUPPORTED`。不得把 design PASS 写成 held-out/production PASS，也不得在该旧 Bag 上调 W/loss/weights/threshold 或更换 seed rescue。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：

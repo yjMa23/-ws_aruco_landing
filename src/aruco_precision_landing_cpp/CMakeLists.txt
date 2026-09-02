@@ -911,6 +911,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME causal_multiframe_board_orientation_estimator_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_causal_multiframe_board_orientation_estimator.py
+  )
+  set_tests_properties(
+    causal_multiframe_board_orientation_estimator_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME raw_visual_sensor_input_contract_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_raw_visual_sensor_input_contract.py
   )
