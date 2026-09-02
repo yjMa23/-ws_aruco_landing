@@ -627,7 +627,19 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   results/raw_visual_safe_altitude_capture_20260901/combined_s1
 ```
 
-预期 classification=`TIMING_NOT_DOMINANT`。冻结 `H=0.20 s`、offset grid=`{-100,-75,-50,-25,0,+25,+50,+75,+100} ms`；camera motion-equivalent zero-offset RMSE=`0.11596 m/s`，best=`-25 ms -> 0.11220 m/s`，ratio=`0.96755`，不满足 `<=0.70` material gate。zero-offset body/camera RMSE=`0.11588/0.11596 m/s`，relative-rotation RMSE均约 `0.00438 rad`。禁止通过加密 offset grid 或改 H 救援；下一步只允许另行预注册 VehicleOdometry translational-motion value/source consistency diagnosis。
+预期 classification=`TIMING_NOT_DOMINANT`。冻结 `H=0.20 s`、offset grid=`{-100,-75,-50,-25,0,+25,+50,+75,+100} ms`；camera motion-equivalent zero-offset RMSE=`0.11596 m/s`，best=`-25 ms -> 0.11220 m/s`，ratio=`0.96755`，不满足 `<=0.70` material gate。zero-offset body/camera RMSE=`0.11588/0.11596 m/s`，relative-rotation RMSE均约 `0.00438 rad`。禁止通过加密 offset grid 或改 H 救援。
+
+VehicleOdometry translational-motion source consistency diagnosis 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/diagnose_vehicle_odometry_translational_motion_source_consistency.py \
+  results/raw_visual_safe_altitude_capture_20260901/combined_s1
+```
+
+预期 conclusion=`VEHICLE_ODOMETRY_VELOCITY_MOTION_SOURCE_SUPPORTED_FOR_HELDOUT_QUALIFICATION`。P0 position-difference 精确复现 `984/984` coverage、RMSE/P95=`0.1158798/0.1983115 m/s`；V0 对同一 `H=0.20 s` 直接积分 mapped `VELOCITY_FRAME_NED` velocity 后得到 coverage=`100%`、RMSE/P95=`0.0804354/0.1282892 m/s`、V0/P0 ratio=`0.694128`。该命令只允许读取 combined design；不得读取 rigid held-out、调 H、平滑/融合 P0/V0 或据此直接切 production camera-motion source。下一步必须先另行预注册 velocity-assisted camera-motion held-out qualification。
 
 ## 5. 下降和接触安全门
 

@@ -98,7 +98,9 @@ Constant-twist endpoint-time diagnosis 随后冻结 `CONSTANT_TWIST_MIDPOINT_SEM
 
 Constant-acceleration joint image-space endpoint-velocity qualification 随后冻结 `CONSTANT_ACCELERATION_JOINT_IMAGE_SPACE_ENDPOINT_VELOCITY_NOT_SUPPORTED`：design `combined_s1` 的 `W=0.15/0.20 s` coverage均=`99.59%`、solver/nonfinite failure=`0`、best lag均=`0 s`、reprojection P95=`0.611/0.620 px`，但 endpoint velocity RMSE/P95=`0.17588/0.28717` 与 `0.18045/0.29543 m/s`，均未通过冻结 `0.10/0.20 m/s` gate。design 失败后 rigid held-out 未访问。
 
-Runtime camera-motion consistency diagnosis 随后冻结 `TIMING_NOT_DOMINANT`：`H=0.20 s` 下 zero-offset camera motion-equivalent RMSE=`0.11596 m/s`，九点 timing grid 最佳 `-25 ms` 仅=`0.11220 m/s`、ratio=`0.96755`；zero-offset body/camera RMSE=`0.11588/0.11596 m/s`，relative-rotation RMSE均=`0.00438 rad`。因此 fixed timing offset 与 camera lever-arm propagation 不是 dominant source，下一步收敛到 VehicleOdometry translational-motion value/source consistency。所有这些 evaluator 均不修改本包 production node/config，rigid held-out继续未访问。
+Runtime camera-motion consistency diagnosis 随后冻结 `TIMING_NOT_DOMINANT`：`H=0.20 s` 下 zero-offset camera motion-equivalent RMSE=`0.11596 m/s`，九点 timing grid 最佳 `-25 ms` 仅=`0.11220 m/s`、ratio=`0.96755`；zero-offset body/camera RMSE=`0.11588/0.11596 m/s`，relative-rotation RMSE均=`0.00438 rad`。
+
+VehicleOdometry translational-motion source consistency diagnosis 随后冻结 `VEHICLE_ODOMETRY_VELOCITY_MOTION_SOURCE_SUPPORTED_FOR_HELDOUT_QUALIFICATION`：P0 在 `984/984` image cohort 精确复现 RMSE/P95=`0.11588/0.19831 m/s`，V0 对 mapped NED velocity 做固定 `0.20 s` 梯形积分后 coverage=`100%`、RMSE/P95=`0.08044/0.12829 m/s`、V0/P0 ratio=`0.69413`，全部通过预注册 gate。该结果只授权下一步另行计划 rigid held-out camera-motion qualification；所有这些 evaluator 均不修改本包 production node/config，rigid held-out当前仍未访问。
 
 ## 主要状态
 
