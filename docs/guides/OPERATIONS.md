@@ -615,7 +615,19 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   --held-out results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1
 ```
 
-预期 design 阶段即返回 exit code `2` 与 `CONSTANT_ACCELERATION_JOINT_IMAGE_SPACE_ENDPOINT_VELOCITY_NOT_SUPPORTED`，并记录 `held_out_accessed_for_promotion=false`。`W=0.15/0.20 s` coverage均约 `99.59%`、best lag均=`0.00 s`、reprojection P95=`0.611/0.620 px`；endpoint velocity RMSE/P95分别=`0.17588/0.28717`、`0.18045/0.29543 m/s`，均未通过冻结 `0.10/0.20 m/s` gate。不要通过新增 window、robust loss、regularization、gain、clipping 或重跑 seed 救援该结果。下一步只能另行预注册 runtime camera-motion compensation consistency diagnosis。
+预期 design 阶段即返回 exit code `2` 与 `CONSTANT_ACCELERATION_JOINT_IMAGE_SPACE_ENDPOINT_VELOCITY_NOT_SUPPORTED`，并记录 `held_out_accessed_for_promotion=false`。`W=0.15/0.20 s` coverage均约 `99.59%`、best lag均=`0.00 s`、reprojection P95=`0.611/0.620 px`；endpoint velocity RMSE/P95分别=`0.17588/0.28717`、`0.18045/0.29543 m/s`，均未通过冻结 `0.10/0.20 m/s` gate。不要通过新增 window、robust loss、regularization、gain、clipping 或重跑 seed 救援该结果。
+
+Runtime camera-motion compensation consistency diagnosis 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/diagnose_runtime_camera_motion_compensation_consistency.py \
+  results/raw_visual_safe_altitude_capture_20260901/combined_s1
+```
+
+预期 classification=`TIMING_NOT_DOMINANT`。冻结 `H=0.20 s`、offset grid=`{-100,-75,-50,-25,0,+25,+50,+75,+100} ms`；camera motion-equivalent zero-offset RMSE=`0.11596 m/s`，best=`-25 ms -> 0.11220 m/s`，ratio=`0.96755`，不满足 `<=0.70` material gate。zero-offset body/camera RMSE=`0.11588/0.11596 m/s`，relative-rotation RMSE均约 `0.00438 rad`。禁止通过加密 offset grid 或改 H 救援；下一步只允许另行预注册 VehicleOdometry translational-motion value/source consistency diagnosis。
 
 ## 5. 下降和接触安全门
 
