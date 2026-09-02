@@ -814,6 +814,18 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`VEHICLE_ANGULAR_VELOCITY_DESIGN_CAPTURE_SOURCE_CONTRACT_FAILED`。VehicleAngularVelocity=`11426 @250 Hz`、timestamp/xyz/derivative=`100%` finite/valid、P95 period=`4 ms`，但 max period=`1.016 s`，违反 frozen `<=20 ms` capture source gate，因此 evaluator 在 physical GT score 前早停；不得以 `938/939=99.8935%` runtime-window coverage 为由绕过该 gate。现有 PX4 rotational-topic 枚举已关闭，后续必须转向 higher-level historical attitude / visual-inertial relative-rotation architecture。
 
+Framewise Board-orientation runtime-quality discrimination 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/diagnose_framewise_board_orientation_runtime_quality.py \
+  results/runtime_attitude_source_capture_20260902/combined_s1
+```
+
+预期 runtime provenance 为 historical occurrences=`3907`、unique frames=`982`、duplicates=`2925`、duplicate mismatch=`0`；camera-relative PnP duplicate invariant 使用已有 `1e-12 m / 1e-7 rad` 数值容差，而 raw intrinsics/object/image evidence仍要求 exact equal。expanded physical orientation-error P95必须精确复现 `0.007280286890194448 rad`。五个预注册 feature 的 pooled/worst-block AUC分别约为：reprojection=`0.2823/0.1044`、fronto-parallel=`0.7084/0.3862`、IPPE ambiguity=`0.3987/0.2548`、inverse corner spread=`0.8036/0.6202`、marker scarcity=`0.7100/0.5000`。虽然 inverse corner spread pooled AUC 超过 `0.80`，worst chronological block 未达到冻结 `0.75` gate，因此预期 conclusion=`FRAMEWISE_BOARD_ORIENTATION_RUNTIME_QUALITY_SIGNAL_NOT_SUPPORTED`。不得据 pooled 结果事后选择 scalar reject/downweight threshold、组合 feature 或访问 rigid held-out rescue；下一方向只能先预注册 causal multi-frame raw-image Board-orientation estimator design。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：
