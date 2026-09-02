@@ -735,6 +735,18 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`VEHICLE_ATTITUDE_HISTORICAL_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。P0/V1 runtime windows=`981/981`、V1 coverage=`100%`，VehicleAttitude causal mapped=`2310`、timestamp/quaternion validity=`100%`、reset crossing=`0`、current-anchor/non-attitude invariant全 PASS；但 pooled relative-rotation RMSE ratio=`0.999207`、oldest ratio=`0.999433`，未通过冻结 `<=0.75×` material gate，因此 evaluator 必须在 source gate 后返回，不能运行 V1 CA、打开 rigid held-out 或切换到 SensorCombined rescue branch。禁止 timing-offset search、bias/gain fit、smoothing、source blend或修改 CA window。
 
+SensorCombined gyro historical-relative-attitude source qualification 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_sensor_combined_gyro_historical_relative_attitude.py \
+  results/runtime_attitude_source_capture_20260902/combined_s1
+```
+
+预期 conclusion=`SENSOR_COMBINED_GYRO_HISTORICAL_RELATIVE_ATTITUDE_PROVENANCE_MISMATCH`。raw SensorCombined=`11731`、valid timestamp/finite gyro=`100%`、clipping=`0`、calibration count恒定、`gyro_integral_dt=4 ms`；但 current odometry-timing mapping 后 gyro endpoint spacing P95=`4.110 ms`、max=`8 ms`，P0 windows=`981` 中 G1 accepted=`0`、support-gap rejected=`981`。因此 evaluator 必须在 physical GT source score 与 CA solver前返回。该结果不能解释为 gyro value accuracy FAIL，也禁止直接增大 interval tolerance、搜索 timing offset、调 gain/bias 或切 production source；下一步只允许独立诊断 PX4-native gyro time 与 image-query time consistency。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：
