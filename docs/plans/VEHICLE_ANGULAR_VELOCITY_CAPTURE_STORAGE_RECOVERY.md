@@ -49,20 +49,15 @@ results/vehicle_angular_velocity_source_capture_20260902
 
 Do not delete any previous frozen dataset.
 
-Because `/tmp` is on a different filesystem with sufficient free space, create the new physical capture directory under:
+Because `/tmp` is on a different filesystem with sufficient free space, the infrastructure retry will write directly to:
 
 ```text
 /tmp/vehicle_angular_velocity_source_capture_20260902
 ```
 
-and expose it at the frozen logical project path with a symlink:
+The workspace interface used for this project does not expose a supported symlink-creation operation, so the retry path itself is the only pre-registered infrastructure difference from the original command. All experiment arguments remain unchanged. The failed project's logical directory is retained only as compact failure evidence after its unscorable partial SQLite payload is zeroed; it must never be used by the evaluator.
 
-```text
-results/vehicle_angular_velocity_source_capture_20260902
--> /tmp/vehicle_angular_velocity_source_capture_20260902
-```
-
-The runner CLI and manifest command must still use the frozen logical path `results/vehicle_angular_velocity_source_capture_20260902`.
+The completed retry's manifest, evaluator output and final result document must record the `/tmp` physical evidence path and the original failed logical path explicitly. This storage-path change is not a source/model degree of freedom.
 
 ## 4. Retry rule
 
@@ -77,9 +72,9 @@ Before retry:
 ```text
 baseline git status clean
 PX4 acquisition commit remains 2ba5840a19ab00f92ce66ee5c09060745d3c6725
-logical output path resolves to /tmp storage
+retry output path is exactly /tmp/vehicle_angular_velocity_source_capture_20260902
 /tmp free space >= 20 GB
-failed partial directory is no longer used
+failed partial project directory contains only compact failure evidence and is never scored
 ```
 
 After retry, continue the original `VEHICLE_ANGULAR_VELOCITY_EXPORT_CAPTURE_SOURCE_QUALIFICATION` plan unchanged.
