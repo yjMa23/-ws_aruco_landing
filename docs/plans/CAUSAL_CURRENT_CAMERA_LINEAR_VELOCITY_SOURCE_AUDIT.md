@@ -36,7 +36,7 @@ Inspect `/simulation/uav/ground_truth_pose` (`nav_msgs/msg/Odometry`) for:
 - `header.frame_id` / `child_frame_id` consistency;
 - empirical frame semantics of linear twist.
 
-Before using GT twist as a physical camera-linear-velocity oracle, validate its frame/sign by comparing it on the previously supportable pose-difference cohort against finite-difference GT camera velocity. No frame convention may be assumed solely from message type.
+Before using GT twist as a physical camera-linear-velocity oracle, validate its frame/sign against central finite differences of GT pose. Test both hypotheses explicitly: (1) twist linear already expressed in world ENU; (2) twist linear expressed in child `base_link` FLU and rotated through the recorded pose. Accept the child/body hypothesis only if horizontal linear RMSE `<=0.05 m/s` and `<=0.50x` the world-hypothesis RMSE. Validate body angular twist against central relative-rotation finite difference with RMSE `<=0.05 rad/s`. No frame convention may be assumed solely from message type.
 
 ### B. Runtime-observable source inventory
 
@@ -57,7 +57,17 @@ For each candidate record:
 - current-image latest-prior age distribution;
 - reset/discontinuity indicators where available.
 
-Do not blend sources in this audit.
+Do not blend body-linear velocity sources in this audit. Camera lever-arm correction for both runtime candidates must retain the same latest-prior VehicleOdometry attitude/angular-rate treatment so the comparison changes only the body-linear velocity source.
+
+### C. VLP time mapping
+
+`VehicleLocalPosition.timestamp_sample` shares the PX4 boot-time clock used by VehicleOdometry. Map each VLP sample causally using the latest already-published `odometry_timing` mapper state at or before the VLP Bag receipt:
+
+```text
+sample_time_s = VLP.timestamp_sample * 1e-6 + latest_prior_filtered_offset_s
+```
+
+No future mapper state may be used. Require mapper coverage `>=99%`; report filtered-offset variation and mapped sample-age distribution. This mapping is audit-only and does not authorize a production VLP subscription/source switch.
 
 ## Physical camera velocity construction
 
