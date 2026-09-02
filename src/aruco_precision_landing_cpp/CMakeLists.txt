@@ -875,6 +875,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME visual_inertial_relative_rotation_error_source_oracle_decomposition_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_visual_inertial_relative_rotation_error_source_oracle_decomposition.py
+  )
+  set_tests_properties(
+    visual_inertial_relative_rotation_error_source_oracle_decomposition_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME raw_visual_sensor_input_contract_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_raw_visual_sensor_input_contract.py
   )
