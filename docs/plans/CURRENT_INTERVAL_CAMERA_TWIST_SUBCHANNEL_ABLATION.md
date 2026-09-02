@@ -43,6 +43,8 @@ Before classification require:
 ```text
 B0 candidate count = 983
 I1 candidate count = 983
+all six branches candidate count = 983
+all runtime/branch failure counts = 0
 B0 RMSE/P95 = 0.10589398982189309 / 0.1906898839081743 m/s
 B0 best lag = 0.00 s
 I1 RMSE/P95 = 0.21916857005467524 / 0.3649865518145685 m/s
@@ -51,6 +53,12 @@ absolute reproduction tolerance = 1e-9
 future receipt/sample usage = 0
 held-out access = 0
 ```
+
+### Single-I/O provenance amendment
+
+The first formal invocation exceeded the 300 s tool limit before producing any score because it independently executed the committed instantaneous evaluator, the committed interval evaluator, and then a third reconstruction pass over the same large Bag. No branch score from that invocation is admissible.
+
+To preserve the frozen formulas without redundant Bag I/O, the diagnostic must now read the common runtime origin/support cohort only once and reconstruct B0/I1 directly with the already committed instantaneous/interval helper functions. Provenance is accepted only when the reconstructed B0 and I1 each contain all `983` origins with zero runtime/branch failures and reproduce the committed authoritative RMSE/P95/best-lag scalars above within `1e-9`. This amendment changes only I/O strategy; branch formulas, timestamps, source support, gates and classification are unchanged.
 
 Any mismatch freezes `CURRENT_INTERVAL_CAMERA_TWIST_ABLATION_PROVENANCE_MISMATCH`.
 
