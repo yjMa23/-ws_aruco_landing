@@ -731,6 +731,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME constant_acceleration_joint_image_space_endpoint_velocity_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_constant_acceleration_joint_image_space_endpoint_velocity.py
+  )
+  set_tests_properties(
+    constant_acceleration_joint_image_space_endpoint_velocity_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME raw_visual_sensor_input_contract_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_raw_visual_sensor_input_contract.py
   )

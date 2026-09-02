@@ -94,7 +94,9 @@ Raw-image multi-frame Planar Board velocity offline qualification 已冻结 `RAW
 Joint image-space Planar Board pose/twist offline qualification 随后冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`。`W=0.10/0.15/0.20 s` coverage 均 `99.80%`，solver/nonfinite failure=`0`、best lag=`0 s`、reprojection P95 `<0.72 px`，但最优 horizontal velocity RMSE/P95仍只有 `0.15157/0.24528 m/s`；design 未选出 window，rigid held-out 继续未访问。
 
 GT-offline joint visual-twist error-source decomposition 随后冻结 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`。B0=`0.15157/0.24528`、O1 real-corners+GT-camera=`0.03959/0.06006`、O2 ideal-corners+PX4-camera=`0.22198/0.25446`、O3 ideal+GT=`0.03904/0.05723 m/s`；O1/O3 best lag均=`0.10 s=W/2`。由于 O3 numerical-sanity gate 失败，sensor-layer 四分类未正式生效。
-Constant-twist endpoint-time diagnosis 随后冻结 `CONSTANT_TWIST_MIDPOINT_SEMANTICS_AND_CA_ENDPOINT_HEADROOM_SUPPORTED`：O3 对 current/midpoint/exact trailing-average 的 RMSE=`0.03904/0.01401/0.001832 m/s`；同 causal cohort 的 GT quadratic endpoint fit RMSE/P95=`0.01322/0.02114 m/s`、coverage=`99.80%`。因此下一允许结构是另行预注册 constant-acceleration joint image-space endpoint-velocity candidate。所有这些 evaluator 均不修改本包 production node/config。
+Constant-twist endpoint-time diagnosis 随后冻结 `CONSTANT_TWIST_MIDPOINT_SEMANTICS_AND_CA_ENDPOINT_HEADROOM_SUPPORTED`：O3 对 current/midpoint/exact trailing-average 的 RMSE=`0.03904/0.01401/0.001832 m/s`；同 causal cohort 的 GT quadratic endpoint fit RMSE/P95=`0.01322/0.02114 m/s`、coverage=`99.80%`。
+
+Constant-acceleration joint image-space endpoint-velocity qualification 随后冻结 `CONSTANT_ACCELERATION_JOINT_IMAGE_SPACE_ENDPOINT_VELOCITY_NOT_SUPPORTED`：design `combined_s1` 的 `W=0.15/0.20 s` coverage均=`99.59%`、solver/nonfinite failure=`0`、best lag均=`0 s`、reprojection P95=`0.611/0.620 px`，但 endpoint velocity RMSE/P95=`0.17588/0.28717` 与 `0.18045/0.29543 m/s`，均未通过冻结 `0.10/0.20 m/s` gate。design 失败后 rigid held-out 未访问。下一步只允许另行预注册 runtime camera-motion compensation consistency diagnosis；不得继续调 CA window/loss/regularization。所有这些 evaluator 均不修改本包 production node/config。
 
 ## 主要状态
 

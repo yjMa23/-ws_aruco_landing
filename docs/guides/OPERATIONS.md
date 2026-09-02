@@ -602,7 +602,20 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   results/raw_visual_safe_altitude_capture_20260901/combined_s1
 ```
 
-预期 conclusion=`CONSTANT_TWIST_MIDPOINT_SEMANTICS_AND_CA_ENDPOINT_HEADROOM_SUPPORTED`。O3 current RMSE/P95=`0.03904/0.05723 m/s`；对 `t-0.10 s` midpoint=`0.01401/0.02218 m/s`，对 exact trailing average=`0.001832/0.001541 m/s`；causal GT quadratic endpoint fit coverage=`99.80%`、RMSE/P95=`0.01322/0.02114 m/s`。该命令只允许读 `combined_s1` 做 offline semantics/model-class diagnosis，不得用于 production source 或读取 rigid held-out 调参。下一步必须另行预注册 constant-acceleration joint image-space endpoint-velocity candidate。
+预期 conclusion=`CONSTANT_TWIST_MIDPOINT_SEMANTICS_AND_CA_ENDPOINT_HEADROOM_SUPPORTED`。O3 current RMSE/P95=`0.03904/0.05723 m/s`；对 `t-0.10 s` midpoint=`0.01401/0.02218 m/s`，对 exact trailing average=`0.001832/0.001541 m/s`；causal GT quadratic endpoint fit coverage=`99.80%`、RMSE/P95=`0.01322/0.02114 m/s`。该命令只允许读 `combined_s1` 做 offline semantics/model-class diagnosis，不得用于 production source 或读取 rigid held-out 调参。
+
+Constant-acceleration joint image-space endpoint-velocity qualification 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_constant_acceleration_joint_image_space_endpoint_velocity.py \
+  --design results/raw_visual_safe_altitude_capture_20260901/combined_s1 \
+  --held-out results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1
+```
+
+预期 design 阶段即返回 exit code `2` 与 `CONSTANT_ACCELERATION_JOINT_IMAGE_SPACE_ENDPOINT_VELOCITY_NOT_SUPPORTED`，并记录 `held_out_accessed_for_promotion=false`。`W=0.15/0.20 s` coverage均约 `99.59%`、best lag均=`0.00 s`、reprojection P95=`0.611/0.620 px`；endpoint velocity RMSE/P95分别=`0.17588/0.28717`、`0.18045/0.29543 m/s`，均未通过冻结 `0.10/0.20 m/s` gate。不要通过新增 window、robust loss、regularization、gain、clipping 或重跑 seed 救援该结果。下一步只能另行预注册 runtime camera-motion compensation consistency diagnosis。
 
 ## 5. 下降和接触安全门
 
