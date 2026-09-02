@@ -974,6 +974,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME current_interval_camera_twist_subchannel_ablation_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_current_interval_camera_twist_subchannel_ablation.py
+  )
+  set_tests_properties(
+    current_interval_camera_twist_subchannel_ablation_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME coherent_runtime_camera_relative_motion_source_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_coherent_runtime_camera_relative_motion_source.py
   )
