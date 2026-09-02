@@ -106,6 +106,8 @@ Velocity-assisted camera-motion qualification 随后冻结 `VEHICLE_ODOMETRY_VEL
 
 Velocity-assisted CA endpoint residual oracle decomposition 随后冻结 `VELOCITY_ASSISTED_CA_ENDPOINT_CAMERA_ATTITUDE_DOMINANT`：B0 精确复现 `0.16784/0.28322 m/s`；A1 只替换 physical GT camera attitude/history 后达到 `0.08670/0.14729 m/s` 并通过 frozen gate，I1 ideal corners 与 P1 GT initialization 均未恢复，S0 full physical sanity=`0.01318/0.02110 m/s`、PASS。该结论只定位 runtime camera-attitude/history channel 为下一诊断方向；rigid held-out未读取，本包 production node/config仍未修改。
 
+VehicleOdometry angular-rate-assisted camera-attitude-history qualification 随后冻结 `VEHICLE_ODOMETRY_ANGULAR_RATE_ATTITUDE_HISTORY_SOURCE_NOT_SUPPORTED`。固定 `W=0.15 s`，R0 以 production current attitude 为 endpoint anchor并仅用 causal body-FRD angular rate反向积分；`980/980` origins 有效、support/nonfinite failure=`0`、anchor mismatch=`0`。但 pooled/oldest relative-rotation RMSE 从 production P0 `0.0020593/0.0029826 rad` 恶化到 R0 `0.0025310/0.0036602 rad`（ratio=`1.2291/1.2272`），P95 同样恶化，因此 source gate失败并按规则停止在 R0 CA/held-out之前。本包 production node/config仍未修改；禁止基于同一 design Bag继续调 rate gain/bias、timing、history horizon或直接切 attitude source。
+
 ## 主要状态
 
 ```text

@@ -666,6 +666,18 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`VELOCITY_ASSISTED_CA_ENDPOINT_CAMERA_ATTITUDE_DOMINANT`，exit code=`0`。B0 必须精确复现 `W=0.15 s` endpoint RMSE/P95=`0.167836/0.283222 m/s`；共同 cohort=`980` 且 oracle support missing=`0`。A1 仅替换 camera attitude/history 后 RMSE/P95=`0.086700/0.147286 m/s` 并 PASS；I1 ideal corners=`0.166608/0.281383 m/s`、FAIL；P1 GT pose initialization 仅 `512/980` solve、FAIL；S0 full physical sanity=`0.013176/0.021097 m/s`、PASS。该命令只允许读取 combined design；不得改为 rigid held-out 输入，也不得据 oracle 结果直接切 production attitude source、拟合 GT gain/bias 或开放下降。
 
+VehicleOdometry angular-rate-assisted camera-attitude-history qualification 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_vehicle_odometry_angular_rate_assisted_camera_attitude_history.py \
+  results/raw_visual_safe_altitude_capture_20260901/combined_s1
+```
+
+预期 conclusion=`VEHICLE_ODOMETRY_ANGULAR_RATE_ATTITUDE_HISTORY_SOURCE_NOT_SUPPORTED`，exit code=`0`。P0 必须精确复现 endpoint RMSE/P95=`0.167836/0.283222 m/s`；R0 `980/980` origins 可用、angular-rate support failure=`0`、current-anchor mismatch=`0 rad`，但 pooled relative-rotation RMSE 从 P0 `0.0020593 rad` 恶化到 R0 `0.0025310 rad`（ratio=`1.2291`），oldest-frame RMSE 从 `0.0029826` 恶化到 `0.0036602 rad`（ratio=`1.2272`），因此 source gate FAIL，R0 CA 按规则不运行且 rigid held-out 不得读取。禁止通过 angular-rate gain/bias、timing offset、integration horizon、smoothing 或 production source switch 对该负结果进行同数据救援。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：
