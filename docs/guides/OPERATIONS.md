@@ -700,7 +700,28 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   results/raw_visual_safe_altitude_capture_20260901/combined_s1
 ```
 
-预期 conclusion=`RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ALTERNATE_SOURCE_NOT_RECORDED`。当前 recorder rotational contract 和 frozen Bag 都只包含 `/fmu/out/vehicle_odometry`；`VehicleAttitude`、`VehicleAngularVelocity`、`SensorCombined` 均未录制。VehicleOdometry baseline 为 `4679` records、sample timestamp coverage=`100%`、P50/P95 period=`8/16 ms`、approx rate=`125 Hz`、invalid quaternion/nonfinite rate=`0/0`，但已评估 family 不计 alternate source。该命令不加载 GT、不得打开 rigid held-out，也不得据此修改 production subscription；下一步必须先独立规划 recorder contract 扩展和 clean safe-altitude capture。
+预期 conclusion=`RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ALTERNATE_SOURCE_NOT_RECORDED`。当前 recorder rotational contract 和 frozen Bag 都只包含 `/fmu/out/vehicle_odometry`；`VehicleAttitude`、`VehicleAngularVelocity`、`SensorCombined` 均未录制。VehicleOdometry baseline 为 `4679` records、sample timestamp coverage=`100%`、P50/P95 period=`8/16 ms`、approx rate=`125 Hz`、invalid quaternion/nonfinite rate=`0/0`，但已评估 family 不计 alternate source。该命令不加载 GT、不得打开 rigid held-out，也不得据此修改 production subscription。
+
+当前 recorder 已新增只读 `/fmu/out/vehicle_attitude` 与 `/fmu/out/sensor_combined` 录制，未新增 production subscription。正式 runtime attitude-source design capture 仅允许从 clean commit 执行：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+python3 scripts/run_deck_motion_shadow_experiments.py \
+  --output results/runtime_attitude_source_capture_20260902 \
+  --environment marine \
+  --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
+  --gnss-profile ideal \
+  --record-camera-debug \
+  --require-clean-git \
+  --velocity-ff-gain 0.25 \
+  --prediction-reference-lookahead 0.45 \
+  --scenarios combined \
+  --seeds 1 \
+  --record-duration 30
+```
+
+capture 后先运行 raw sensor-input validator，再对新 `combined_s1` 运行 `audit_runtime_historical_relative_attitude_sources.py`，必须得到 `RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ORIENTATION_SOURCE_AVAILABLE_FOR_QUALIFICATION` 才允许进入 VehicleAttitude accuracy qualification。不得在 capture 命令中启用 fixed-lag control authority、relative/final descent 或 terminal contact。
 
 ## 5. 下降和接触安全门
 

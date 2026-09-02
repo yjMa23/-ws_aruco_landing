@@ -1380,6 +1380,8 @@ if [[ "$record" == "true" ]]; then
     /fmu/out/vehicle_local_position_v1
     /fmu/out/vehicle_land_detected
     /fmu/out/vehicle_odometry
+    /fmu/out/vehicle_attitude
+    /fmu/out/sensor_combined
     /fmu/in/trajectory_setpoint
     /fmu/in/vehicle_command
   )
