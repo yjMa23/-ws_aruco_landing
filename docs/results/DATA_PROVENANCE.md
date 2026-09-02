@@ -215,6 +215,8 @@ Coherent runtime camera relative-motion source theory/build 使用 plan `0a7448e
 
 Coherent runtime camera relative-motion implementation/qualification 使用 plan `0a097ab`，仍只读 `results/runtime_attitude_source_capture_20260902/combined_s1`。B0 runtime origin=`983` 且 measurement-time/velocity exact replay mismatch=`0/0`；统一 v+omega source candidate=`983/983=100%`，future image/odometry/receipt/sample-time usage=`0/0/0/0`，boundary/reset/support-gap/integration/anchor/twist failure=`0`，mapped motion samples=`4600`。GT/C0 仅在 runtime source freeze 后用于评分：coherent camera-motion RMSE/P95=`0.218933/0.369085 m/s`，B0 camera-motion RMSE=`0.171686 m/s`，ratio=`1.27519`，因此 frozen camera-motion accuracy gates FAIL。unchanged tracked deck-velocity RMSE/P95=`0.217277/0.361743 m/s`、best lag=`0`、worst-block=`0.235633 m/s`，同样 FAIL；最终冻结 `COHERENT_RUNTIME_CAMERA_RELATIVE_MOTION_SOURCE_DESIGN_NOT_SUPPORTED`。reserved rigid held-out 未访问、无新 SITL、无 production source/Landing Window/下降修改。targeted regression=`10/10 PASS`，tracked-velocity predecessor=`12/12 PASS`；fresh 全工作区回归=`545 tests, 0 errors, 0 failures, 0 skipped`、`git diff --check=PASS`。
 
+Instantaneous camera-twist visual deck-velocity theory/build 使用 plan `b4bf46e` 完成并冻结 `INSTANTANEOUS_CAMERA_TWIST_VISUAL_DECK_VELOCITY_ARCHITECTURE_READY_FOR_OFFLINE_IMPLEMENTATION`。新候选不重建 historical camera pose，只使用 current Board geometry、adjacent-frame KLT flow 与 latest-prior 同一 VehicleOdometry record 的 body attitude/NED velocity/body-FRD angular rate；motion sample age<=24 ms，future receipt/sample usage=0。design gate预注册 coverage>=99%、RMSE/P95<=0.10/0.20 m/s、abs(lag)<=0.05 s、5/5 blocks、worst-block<=0.12 m/s。reserved rigid held-out 未访问。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：
