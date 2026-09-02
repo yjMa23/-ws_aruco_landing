@@ -231,6 +231,8 @@ Causal current-image camera linear-velocity source audit 使用 plan `1c08655` �
 
 Pose-derived physical camera linear-velocity oracle theory/build 使用 plan `640554a`，只读已提交 GT pose/extrinsic/visual-origin contract，不评分 VehicleOdometry/VLP、不访问 held-out。每个 GT UAV pose先转换为 NED/FRD并 compose frozen `T_BC` 得到 physical camera position；visual query固定选择5个最近 sample且>=2 before/2 after、full span<=100 ms、max query distance<=60 ms，做 centered unregularized quadratic fit，`a1` 为 current-time `v_NC`。<=25 ms nearest bracketing camera-position chord仅作为 independent derivative sanity。mandatory gate冻结为 oracle coverage>=99%、support P95/max<=90/100 ms、position fit residual P95/max<=5/15 mm、quad-vs-chord RMSE/P95<=0.10/0.20 m/s、chord common coverage>=95%、5/5 blocks、worst block<=0.12 m/s。冻结 `POSE_DERIVED_PHYSICAL_CAMERA_LINEAR_VELOCITY_ORACLE_ARCHITECTURE_READY_FOR_OFFLINE_IMPLEMENTATION`。
 
+Pose-derived physical camera linear-velocity oracle formal qualification 使用 implementation plan `693808d`，仍只读 `combined_s1`，不读取/评分 VehicleOdometry/VLP accuracy。oracle=`983/983=100%`、finite=`100%`、support P95/max=`80/84 ms`、max query distance P95/max=`48/52 ms`、fit residual P95/max=`0.0359/3.264 mm`。strict <=25 ms chord仅在 `782/983=79.5524%` origins可构造；其 common cohort 上 quad-vs-chord RMSE/P95=`0.028317/0.014561 m/s`、5/5 blocks、worst block=`0.057316 m/s`，accuracy/stability均强 PASS，但预注册 chord common coverage gate=`>=95%` FAIL。按 stop rule冻结 `POSE_DERIVED_PHYSICAL_CAMERA_LINEAR_VELOCITY_ORACLE_NOT_SUPPORTED`，不放宽 gate、不访问 rigid held-out、不做 runtime source scoring。targeted regression=`11/11 + 9/9 PASS`；fresh 全工作区回归=`551 tests, 0 errors, 0 failures, 0 skipped`、`git diff --check=PASS`。
+
 ## 排除的历史批次
 
 以下目录保留为失败或缺陷证据，但生成器会拒绝把它们作为论文输入：
