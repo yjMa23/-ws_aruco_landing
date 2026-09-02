@@ -29,8 +29,8 @@ class RuntimeAttitudeSourceRecordingContractTest(unittest.TestCase):
     def test_sensor_combined_is_recorded(self) -> None:
         self.assertIn("/fmu/out/sensor_combined", self.recorder_topics)
 
-    def test_vehicle_angular_velocity_is_not_required(self) -> None:
-        self.assertNotIn("/fmu/out/vehicle_angular_velocity", self.recorder_topics)
+    def test_vehicle_angular_velocity_is_recorded_once(self) -> None:
+        self.assertEqual(self.recorder_topics.count("/fmu/out/vehicle_angular_velocity"), 1)
 
     def test_camera_debug_topics_are_still_optional_append(self) -> None:
         self.assertIn("/world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/image", self.start_sitl_text)
@@ -60,7 +60,7 @@ class RuntimeAttitudeSourceRecordingContractTest(unittest.TestCase):
         self.assertNotIn("--enable-final-descent", command)
         self.assertNotIn("--enable-terminal-contact-stabilization", command)
 
-    def test_production_node_has_no_new_attitude_or_sensor_combined_subscription(self) -> None:
+    def test_production_node_has_no_new_rotational_source_subscription(self) -> None:
         header = (WORKSPACE / "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/px4_aruco_landing_node.hpp").read_text(
             encoding="utf-8"
         )
@@ -70,8 +70,10 @@ class RuntimeAttitudeSourceRecordingContractTest(unittest.TestCase):
         combined = header + source
         self.assertNotIn("px4_msgs/msg/vehicle_attitude.hpp", combined)
         self.assertNotIn("px4_msgs/msg/sensor_combined.hpp", combined)
+        self.assertNotIn("px4_msgs/msg/vehicle_angular_velocity.hpp", combined)
         self.assertNotIn('"/fmu/out/vehicle_attitude"', combined)
         self.assertNotIn('"/fmu/out/sensor_combined"', combined)
+        self.assertNotIn('"/fmu/out/vehicle_angular_velocity"', combined)
 
     def test_nav_land_and_automatic_disarm_are_not_added_by_recorder_change(self) -> None:
         recorder_block = self.start_sitl_text[

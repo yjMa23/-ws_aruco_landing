@@ -122,7 +122,9 @@ SensorCombined gyro PX4-native-time / image-time consistency diagnosis 随后冻
 
 SensorCombined native-time gyro physical relative-attitude qualification 随后冻结 `SENSOR_COMBINED_NATIVE_TIME_GYRO_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。G2 coverage=`977/981=99.5923%`，pooled/oldest RMSE ratio=`0.85737/0.85529`、P95均改善，但冻结 `<=0.75×` material gate失败；CA与rigid held-out未运行/访问。本包 production node/config仍未修改。
 
-PX4 `VehicleAngularVelocity` upstream provenance / information-independence audit 随后冻结 `VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。PX4 commit `6f5be87b4c` 的源码确认该 topic 直接订阅 `sensor_gyro/sensor_gyro_fifo`，经独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 后发布 direct gyro `timestamp_sample`；因此与已评估的 `SensorCombined.gyro_rad` interval-average 路径及 `VehicleOdometry.angular_velocity` EKF accumulator 路径具有独立信息。uXRCE-DDS 已保留 commented `/fmu/out/vehicle_angular_velocity` entry；审计未修改 PX4、未读 GT/rigid held-out、未运行 SITL/new Bag。本包下一步只允许先另立 minimal DDS export + recorder + clean safe-altitude capture/source qualification 计划，仍不授权 production source switch、CA、Landing Window 或动态下降。
+PX4 `VehicleAngularVelocity` upstream provenance / information-independence audit 随后冻结 `VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。PX4 commit `6f5be87b4c` 的源码确认该 topic 直接订阅 `sensor_gyro/sensor_gyro_fifo`，经独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 后发布 direct gyro `timestamp_sample`；因此与已评估的 `SensorCombined.gyro_rad` interval-average 路径及 `VehicleOdometry.angular_velocity` EKF accumulator 路径具有独立信息。
+
+`VehicleAngularVelocity` acquisition checkpoint 已实施：PX4 commit `2ba5840a19` 仅启用已有 uXRCE-DDS output；baseline static recorder 新增 `/fmu/out/vehicle_angular_velocity`，原 VehicleOdometry/VehicleAttitude/SensorCombined 保留。recorder regression=`8/8 PASS`，safe-altitude combined dry-run仍无 fixed-lag authority/relative/final descent/contact，且本包 production node没有新 VehicleAngularVelocity subscription。下一步只允许一次 clean capture + source-only qualification，未 PASS 前不进入 CA、Landing Window 或动态下降。
 
 ## 主要状态
 

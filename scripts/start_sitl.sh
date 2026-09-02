@@ -1381,6 +1381,7 @@ if [[ "$record" == "true" ]]; then
     /fmu/out/vehicle_land_detected
     /fmu/out/vehicle_odometry
     /fmu/out/vehicle_attitude
+    /fmu/out/vehicle_angular_velocity
     /fmu/out/sensor_combined
     /fmu/in/trajectory_setpoint
     /fmu/in/vehicle_command

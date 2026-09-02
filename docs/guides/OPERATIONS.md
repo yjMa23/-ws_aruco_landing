@@ -779,7 +779,28 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   --output /tmp/vehicle_angular_velocity_upstream_provenance_audit_20260902.json
 ```
 
-预期 conclusion=`VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。当前 PX4 source 证明 `VehicleAngularVelocity` 直接来自 `sensor_gyro/sensor_gyro_fifo`，包含独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 与 direct gyro `timestamp_sample`；它不同于 `SensorCombined.gyro_rad` 的 `vehicle_imu.delta_angle/dt` 路径和 `VehicleOdometry.angular_velocity` 的 EKF delta-angle accumulator。uXRCE-DDS 配置已经包含被注释的 `/fmu/out/vehicle_angular_velocity` entry。运行前后必须比较 PX4 HEAD 与 `git status --short`，审计不得改动 PX4；本结论只允许另立 minimal DDS export + recorder + clean safe-altitude capture/source qualification 计划，不直接授权 source switch、CA、Landing Window、下降或接触。
+预期 conclusion=`VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。当前 PX4 source 证明 `VehicleAngularVelocity` 直接来自 `sensor_gyro/sensor_gyro_fifo`，包含独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 与 direct gyro `timestamp_sample`；它不同于 `SensorCombined.gyro_rad` 的 `vehicle_imu.delta_angle/dt` 路径和 `VehicleOdometry.angular_velocity` 的 EKF delta-angle accumulator。
+
+acquisition checkpoint 已完成：PX4 commit=`2ba5840a19ab00f92ce66ee5c09060745d3c6725` 已启用 uXRCE-DDS `/fmu/out/vehicle_angular_velocity`，baseline recorder 同步加入该 topic。PX4 `modules__uxrce_dds_client` 与 `px4` target build PASS，baseline recorder regression=`8/8 PASS`。baseline checkpoint 提交并 clean 后，唯一允许的 capture 命令为：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+python3 scripts/run_deck_motion_shadow_experiments.py \
+  --output results/vehicle_angular_velocity_source_capture_20260902 \
+  --environment marine \
+  --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
+  --gnss-profile ideal \
+  --record-camera-debug \
+  --require-clean-git \
+  --velocity-ff-gain 0.25 \
+  --prediction-reference-lookahead 0.45 \
+  --scenarios combined \
+  --seeds 1 \
+  --record-duration 30
+```
+
+该命令只能执行一次用于 frozen design capture；不得启用 fixed-lag authority、relative/final descent/contact，也不得换 seed/阈值重跑救援。
 
 ## 5. 下降和接触安全门
 
