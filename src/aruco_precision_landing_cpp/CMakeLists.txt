@@ -857,6 +857,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME vehicle_angular_velocity_historical_relative_attitude_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_vehicle_angular_velocity_historical_relative_attitude.py
+  )
+  set_tests_properties(
+    vehicle_angular_velocity_historical_relative_attitude_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME raw_visual_sensor_input_contract_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_raw_visual_sensor_input_contract.py
   )

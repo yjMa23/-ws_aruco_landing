@@ -124,7 +124,9 @@ SensorCombined native-time gyro physical relative-attitude qualification 随后�
 
 PX4 `VehicleAngularVelocity` upstream provenance / information-independence audit 随后冻结 `VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。PX4 commit `6f5be87b4c` 的源码确认该 topic 直接订阅 `sensor_gyro/sensor_gyro_fifo`，经独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 后发布 direct gyro `timestamp_sample`；因此与已评估的 `SensorCombined.gyro_rad` interval-average 路径及 `VehicleOdometry.angular_velocity` EKF accumulator 路径具有独立信息。
 
-`VehicleAngularVelocity` acquisition checkpoint 已实施：PX4 commit `2ba5840a19` 仅启用已有 uXRCE-DDS output；baseline static recorder 新增 `/fmu/out/vehicle_angular_velocity`，原 VehicleOdometry/VehicleAttitude/SensorCombined 保留。recorder regression=`8/8 PASS`，safe-altitude combined dry-run仍无 fixed-lag authority/relative/final descent/contact，且本包 production node没有新 VehicleAngularVelocity subscription。下一步只允许一次 clean capture + source-only qualification，未 PASS 前不进入 CA、Landing Window 或动态下降。
+`VehicleAngularVelocity` acquisition checkpoint 已实施：PX4 commit `2ba5840a19` 仅启用已有 uXRCE-DDS output；baseline static recorder 新增 `/fmu/out/vehicle_angular_velocity`，原 VehicleOdometry/VehicleAttitude/SensorCombined 保留。recorder regression=`8/8 PASS`，safe-altitude combined dry-run仍无 fixed-lag authority/relative/final descent/contact，且本包 production node没有新 VehicleAngularVelocity subscription。
+
+clean capture/source qualification 随后冻结 `VEHICLE_ANGULAR_VELOCITY_DESIGN_CAPTURE_SOURCE_CONTRACT_FAILED`。首次 attempt 因 `/home` ENOSPC 未完成；按预注册 storage recovery 在 `/tmp` 完成唯一 retry，episode Safety/Planar/GT-false-open/raw-input均 PASS。VehicleAngularVelocity=`11426 @250 Hz`、timestamp/xyz/derivative coverage=`100%`、P95 period=`4 ms`，但 max period=`1.016 s`、`>20 ms` gaps=`3`，违反 frozen source contract；尽管 runtime window coverage=`938/939=99.8935%`，物理 GT score仍按 precedence未运行。本包 production node/config未切 source，CA与rigid held-out未访问；下一步停止 PX4 rotational-topic枚举，转向 higher-level historical attitude / visual-inertial relative-rotation architecture。
 
 ## 主要状态
 

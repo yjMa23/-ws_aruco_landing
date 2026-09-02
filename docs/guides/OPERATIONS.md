@@ -781,13 +781,15 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。当前 PX4 source 证明 `VehicleAngularVelocity` 直接来自 `sensor_gyro/sensor_gyro_fifo`，包含独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 与 direct gyro `timestamp_sample`；它不同于 `SensorCombined.gyro_rad` 的 `vehicle_imu.delta_angle/dt` 路径和 `VehicleOdometry.angular_velocity` 的 EKF delta-angle accumulator。
 
-acquisition checkpoint 已完成：PX4 commit=`2ba5840a19ab00f92ce66ee5c09060745d3c6725` 已启用 uXRCE-DDS `/fmu/out/vehicle_angular_velocity`，baseline recorder 同步加入该 topic。PX4 `modules__uxrce_dds_client` 与 `px4` target build PASS，baseline recorder regression=`8/8 PASS`。baseline checkpoint 提交并 clean 后，唯一允许的 capture 命令为：
+acquisition checkpoint 已完成：PX4 commit=`2ba5840a19ab00f92ce66ee5c09060745d3c6725` 已启用 uXRCE-DDS `/fmu/out/vehicle_angular_velocity`，baseline recorder 同步加入该 topic。PX4 `modules__uxrce_dds_client` 与 `px4` target build PASS，baseline recorder regression=`8/8 PASS`。
+
+首次 clean capture 仍使用原 frozen project output path，但因 `/home` ENOSPC 导致 rosbag SQLite `database or disk is full`，该 attempt 未完成且不评分。storage-recovery plan 在重试前单独提交，保持所有实验参数和 source gate不变；唯一授权 retry 改为物理输出 `/tmp/vehicle_angular_velocity_source_capture_20260902`。完成的 retry 命令为：
 
 ```bash
 source /opt/ros/humble/setup.bash
 source ~/ws_sensor_combined/install/setup.bash
 python3 scripts/run_deck_motion_shadow_experiments.py \
-  --output results/vehicle_angular_velocity_source_capture_20260902 \
+  --output /tmp/vehicle_angular_velocity_source_capture_20260902 \
   --environment marine \
   --tracking-mode PREDICTION_INFORMED_REFERENCE_MPC \
   --gnss-profile ideal \
@@ -800,7 +802,17 @@ python3 scripts/run_deck_motion_shadow_experiments.py \
   --record-duration 30
 ```
 
-该命令只能执行一次用于 frozen design capture；不得启用 fixed-lag authority、relative/final descent/contact，也不得换 seed/阈值重跑救援。
+retry episode hard gates 全 PASS；runner exit 1 仅来自单 episode marker-count `{2,4}` 未覆盖矩阵 aggregate `{2,3,4}`。source qualification 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_vehicle_angular_velocity_historical_relative_attitude.py \
+  /tmp/vehicle_angular_velocity_source_capture_20260902/combined_s1
+```
+
+预期 conclusion=`VEHICLE_ANGULAR_VELOCITY_DESIGN_CAPTURE_SOURCE_CONTRACT_FAILED`。VehicleAngularVelocity=`11426 @250 Hz`、timestamp/xyz/derivative=`100%` finite/valid、P95 period=`4 ms`，但 max period=`1.016 s`，违反 frozen `<=20 ms` capture source gate，因此 evaluator 在 physical GT score 前早停；不得以 `938/939=99.8935%` runtime-window coverage 为由绕过该 gate。现有 PX4 rotational-topic 枚举已关闭，后续必须转向 higher-level historical attitude / visual-inertial relative-rotation architecture。
 
 ## 5. 下降和接触安全门
 
