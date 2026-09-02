@@ -678,6 +678,18 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`VEHICLE_ODOMETRY_ANGULAR_RATE_ATTITUDE_HISTORY_SOURCE_NOT_SUPPORTED`，exit code=`0`。P0 必须精确复现 endpoint RMSE/P95=`0.167836/0.283222 m/s`；R0 `980/980` origins 可用、angular-rate support failure=`0`、current-anchor mismatch=`0 rad`，但 pooled relative-rotation RMSE 从 P0 `0.0020593 rad` 恶化到 R0 `0.0025310 rad`（ratio=`1.2291`），oldest-frame RMSE 从 `0.0029826` 恶化到 `0.0036602 rad`（ratio=`1.2272`），因此 source gate FAIL，R0 CA 按规则不运行且 rigid held-out 不得读取。禁止通过 angular-rate gain/bias、timing offset、integration horizon、smoothing 或 production source switch 对该负结果进行同数据救援。
 
+Velocity-assisted CA attitude anchor/history oracle decomposition 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/diagnose_velocity_assisted_ca_attitude_anchor_history_oracle.py \
+  results/raw_visual_safe_altitude_capture_20260901/combined_s1
+```
+
+预期 conclusion=`VELOCITY_ASSISTED_CA_HISTORICAL_RELATIVE_ATTITUDE_DOMINANT`。B0=`0.167836/0.283222 m/s`；H1 固定 production current attitude、只替换 GT historical relative rotation 后=`0.087603/0.146596 m/s` 并 PASS；C1 只校正 current absolute attitude、保持 production relative history 后=`0.167769/0.285369 m/s`、FAIL；A1 full GT=`0.086700/0.147286 m/s`、PASS。共同 cohort=`980` 且 construction invariant全 PASS。该命令只允许读取 combined design；rigid held-out、GT runtime correction、production source switch均禁止。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：

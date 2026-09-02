@@ -108,6 +108,8 @@ Velocity-assisted CA endpoint residual oracle decomposition 随后冻结 `VELOCI
 
 VehicleOdometry angular-rate-assisted camera-attitude-history qualification 随后冻结 `VEHICLE_ODOMETRY_ANGULAR_RATE_ATTITUDE_HISTORY_SOURCE_NOT_SUPPORTED`。固定 `W=0.15 s`，R0 以 production current attitude 为 endpoint anchor并仅用 causal body-FRD angular rate反向积分；`980/980` origins 有效、support/nonfinite failure=`0`、anchor mismatch=`0`。但 pooled/oldest relative-rotation RMSE 从 production P0 `0.0020593/0.0029826 rad` 恶化到 R0 `0.0025310/0.0036602 rad`（ratio=`1.2291/1.2272`），P95 同样恶化，因此 source gate失败并按规则停止在 R0 CA/held-out之前。本包 production node/config仍未修改；禁止基于同一 design Bag继续调 rate gain/bias、timing、history horizon或直接切 attitude source。
 
+Velocity-assisted CA attitude anchor/history oracle decomposition 随后冻结 `VELOCITY_ASSISTED_CA_HISTORICAL_RELATIVE_ATTITUDE_DOMINANT`。H1 保持 production current camera-attitude anchor、只导入 GT historical relative rotation 后 RMSE/P95=`0.087603/0.146596 m/s`、完整 gate PASS；C1 只把 current absolute attitude 对齐 GT、保持 production relative history 后仍=`0.167769/0.285369 m/s`、FAIL；A1 full GT 正对照=`0.086700/0.147286 m/s`、PASS。共同 cohort=`980` 且 branch invariant全 PASS，因此 remaining camera-attitude mechanism 已定位到 trailing-window historical relative rotation，而不是 current absolute anchor。本包 production node/config仍未修改，rigid held-out未读取。
+
 ## 主要状态
 
 ```text
