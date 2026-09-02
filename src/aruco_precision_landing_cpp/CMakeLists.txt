@@ -983,6 +983,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME causal_current_camera_linear_velocity_source_audit_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_causal_current_camera_linear_velocity_source_audit.py
+  )
+  set_tests_properties(
+    causal_current_camera_linear_velocity_source_audit_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME coherent_runtime_camera_relative_motion_source_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_coherent_runtime_camera_relative_motion_source.py
   )
