@@ -24,14 +24,15 @@ Generate all runtime candidate families before loading Ground Truth.
 Because the interval architecture changed both camera-twist temporal construction and output measurement timestamp, include a timestamp-only control.
 
 ```text
-B0 = current linear + current angular camera twist, sample time=current image
-T0 = current linear + current angular camera twist, sample time=frame midpoint
-L1 = interval-average linear + current angular camera twist, sample time=frame midpoint
-A1 = current linear + interval-average angular camera twist, sample time=frame midpoint
-I1 = interval-average linear + interval-average angular camera twist, sample time=frame midpoint
+B0 = current linear + current angular, latest-prior odometry camera-rotation anchor, sample time=current image
+T0 = B0 values/anchor, sample time=frame midpoint
+R1 = current linear + current angular physical vectors, current-image runtime camera-rotation anchor, sample time=frame midpoint
+L1 = interval-average linear + current angular physical vector, current-image runtime anchor, sample time=frame midpoint
+A1 = current linear + interval-average angular physical vector, current-image runtime anchor, sample time=frame midpoint
+I1 = interval-average linear + interval-average angular, current-image runtime anchor, sample time=frame midpoint
 ```
 
-Release time is always the current image.
+Release time is always the current image. `R1` is required because the committed instantaneous and interval implementations use different camera-rotation anchors for expressing angular velocity and mapping relative deck velocity back to NED; omitting it would confound anchor error with averaging error.
 
 `B0` must reproduce the committed instantaneous source; `I1` must reproduce the committed frame-pair interval source.
 
@@ -66,16 +67,17 @@ Evaluate:
 
 ```text
 timestamp material = T0 / B0
-linear material    = L1 / T0
-angular material   = A1 / T0
+anchor material    = R1 / T0
+linear material    = L1 / R1
+angular material   = A1 / R1
 full material      = I1 / T0
 ```
 
 Classification precedence after provenance PASS:
 
 1. if full material is false -> `CURRENT_INTERVAL_CAMERA_TWIST_FULL_DEGRADATION_NOT_REPRODUCED`;
-2. if timestamp, linear and angular are all false -> `CURRENT_INTERVAL_CAMERA_TWIST_INTERACTION_DOMINANT`;
-3. if exactly one of timestamp/linear/angular is material -> corresponding `..._TIMESTAMP_DOMINANT`, `..._LINEAR_AVERAGING_DOMINANT`, or `..._ANGULAR_AVERAGING_DOMINANT`;
+2. if timestamp, anchor, linear and angular are all false -> `CURRENT_INTERVAL_CAMERA_TWIST_INTERACTION_DOMINANT`;
+3. if exactly one of timestamp/anchor/linear/angular is material -> corresponding `..._TIMESTAMP_DOMINANT`, `..._ROTATION_ANCHOR_DOMINANT`, `..._LINEAR_AVERAGING_DOMINANT`, or `..._ANGULAR_AVERAGING_DOMINANT`;
 4. if multiple single factors are material -> `CURRENT_INTERVAL_CAMERA_TWIST_MULTICHANNEL_DEGRADATION`.
 
 The classification is diagnostic only; it does not authorize a new runtime source.
