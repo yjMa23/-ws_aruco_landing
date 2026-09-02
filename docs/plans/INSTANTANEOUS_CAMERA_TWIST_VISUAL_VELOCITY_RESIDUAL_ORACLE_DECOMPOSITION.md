@@ -67,6 +67,20 @@ Use physical camera linear twist + physical camera angular twist + physical same
 
 I0 is offline-only and cannot become a runtime correction.
 
+## Frozen physical-oracle construction
+
+Physical camera instantaneous twist is reconstructed only offline from the nearest Ground-Truth UAV camera poses bracketing the current image time. Require both sides and total bracket span `<=0.025 s`. Let `R_lo,R_q,R_hi` be camera-to-NED rotations and `p_lo,p_hi` camera positions:
+
+```text
+v_C^N = (p_hi - p_lo) / (t_hi - t_lo)
+omega_lo^C = Log(R_lo^T R_hi) / (t_hi - t_lo)
+omega_C^C(q) = R_q^T R_lo omega_lo^C
+```
+
+No smoothing/window sweep or fitted derivative is allowed.
+
+F0/I0 exact physical same-corner normalized observations use interpolated physical deck and UAV/camera poses at the exact previous/current image timestamps, the saved calibrated Board corner identity and the existing projection convention. Runtime PnP metric points/origin remain unchanged for L0/A0/F0 as specified above.
+
 ## Scoring
 
 For B0/L0/A0/F0/I0 report:
