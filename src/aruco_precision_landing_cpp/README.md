@@ -100,7 +100,9 @@ Constant-acceleration joint image-space endpoint-velocity qualification 随后�
 
 Runtime camera-motion consistency diagnosis 随后冻结 `TIMING_NOT_DOMINANT`：`H=0.20 s` 下 zero-offset camera motion-equivalent RMSE=`0.11596 m/s`，九点 timing grid 最佳 `-25 ms` 仅=`0.11220 m/s`、ratio=`0.96755`；zero-offset body/camera RMSE=`0.11588/0.11596 m/s`，relative-rotation RMSE均=`0.00438 rad`。
 
-VehicleOdometry translational-motion source consistency diagnosis 随后冻结 `VEHICLE_ODOMETRY_VELOCITY_MOTION_SOURCE_SUPPORTED_FOR_HELDOUT_QUALIFICATION`：P0 在 `984/984` image cohort 精确复现 RMSE/P95=`0.11588/0.19831 m/s`，V0 对 mapped NED velocity 做固定 `0.20 s` 梯形积分后 coverage=`100%`、RMSE/P95=`0.08044/0.12829 m/s`、V0/P0 ratio=`0.69413`，全部通过预注册 gate。该结果只授权下一步另行计划 rigid held-out camera-motion qualification；所有这些 evaluator 均不修改本包 production node/config，rigid held-out当前仍未访问。
+VehicleOdometry translational-motion source consistency diagnosis 随后冻结 `VEHICLE_ODOMETRY_VELOCITY_MOTION_SOURCE_SUPPORTED_FOR_HELDOUT_QUALIFICATION`：P0 在 `984/984` image cohort 精确复现 RMSE/P95=`0.11588/0.19831 m/s`，V0 对 mapped NED velocity 做固定 `0.20 s` 梯形积分后 coverage=`100%`、RMSE/P95=`0.08044/0.12829 m/s`、V0/P0 ratio=`0.69413`，全部通过预注册 gate。
+
+Velocity-assisted camera-motion qualification 随后冻结 `VEHICLE_ODOMETRY_VELOCITY_ASSISTED_CAMERA_MOTION_DESIGN_SUPPORTED_CA_ENDPOINT_NOT_SUPPORTED`：design motion layer 将 camera motion-equivalent RMSE/P95 从 `0.11596/0.19731` 改善到 `0.08142/0.13049 m/s`、ratio=`0.70213`，但同一 assisted history 输入 frozen CA solver 后，`W=0.15/0.20 s` endpoint velocity RMSE/P95仍=`0.16784/0.28322`、`0.17254/0.29100 m/s`，两窗都未过 accuracy gate。`selected_window_s=null`，rigid held-out未读取；这些 evaluator 不修改本包 production node/config，也不授权 velocity source switch。
 
 ## 主要状态
 

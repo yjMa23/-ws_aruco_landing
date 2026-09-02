@@ -639,7 +639,20 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   results/raw_visual_safe_altitude_capture_20260901/combined_s1
 ```
 
-预期 conclusion=`VEHICLE_ODOMETRY_VELOCITY_MOTION_SOURCE_SUPPORTED_FOR_HELDOUT_QUALIFICATION`。P0 position-difference 精确复现 `984/984` coverage、RMSE/P95=`0.1158798/0.1983115 m/s`；V0 对同一 `H=0.20 s` 直接积分 mapped `VELOCITY_FRAME_NED` velocity 后得到 coverage=`100%`、RMSE/P95=`0.0804354/0.1282892 m/s`、V0/P0 ratio=`0.694128`。该命令只允许读取 combined design；不得读取 rigid held-out、调 H、平滑/融合 P0/V0 或据此直接切 production camera-motion source。下一步必须先另行预注册 velocity-assisted camera-motion held-out qualification。
+预期 conclusion=`VEHICLE_ODOMETRY_VELOCITY_MOTION_SOURCE_SUPPORTED_FOR_HELDOUT_QUALIFICATION`。P0 position-difference 精确复现 `984/984` coverage、RMSE/P95=`0.1158798/0.1983115 m/s`；V0 对同一 `H=0.20 s` 直接积分 mapped `VELOCITY_FRAME_NED` velocity 后得到 coverage=`100%`、RMSE/P95=`0.0804354/0.1282892 m/s`、V0/P0 ratio=`0.694128`。该命令只允许读取 combined design；不得读取 rigid held-out、调 H、平滑/融合 P0/V0 或据此直接切 production camera-motion source。
+
+Velocity-assisted camera-motion qualification 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_vehicle_odometry_velocity_assisted_camera_motion.py \
+  --design results/raw_visual_safe_altitude_capture_20260901/combined_s1 \
+  --held-out results/raw_visual_sensor_input_heldout_20260902/rigid_body_motion_s1
+```
+
+预期 conclusion=`VEHICLE_ODOMETRY_VELOCITY_ASSISTED_CAMERA_MOTION_DESIGN_SUPPORTED_CA_ENDPOINT_NOT_SUPPORTED`，exit code=`2`，且 `held_out_accessed=false`。design motion layer coverage=`100%`，production/assisted camera motion-equivalent RMSE=`0.115961/0.081419 m/s`、assisted P95=`0.130495 m/s`、ratio=`0.702126`，motion gate 全 PASS；随后 frozen CA `W=0.15/0.20 s` 的 endpoint-velocity RMSE/P95=`0.167836/0.283222` 与 `0.172543/0.291003 m/s`，两窗 accuracy gate FAIL，所以 evaluator 必须在 design 阶段返回，不能打开 rigid。禁止通过改 H/W、gain、bias、smooth、timing offset 或 held-out 选择来救援该结果。
 
 ## 5. 下降和接触安全门
 
