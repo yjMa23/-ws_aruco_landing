@@ -74,6 +74,7 @@ def start_command(
     fixed_lag_innovation_mpc_shadow_enabled: bool = False,
     fixed_lag_innovation_mpc_control_authority_enabled: bool = False,
     record_camera_debug: bool = False,
+    record_uav_gt_velocity: bool = False,
 ) -> list[str]:
     if environment not in {"legacy", "marine"}:
         raise ValueError(f"unsupported environment: {environment}")
@@ -100,6 +101,8 @@ def start_command(
         command.append("--enable-fixed-lag-innovation-mpc-control-authority")
     if record_camera_debug:
         command.append("--record-camera-debug")
+    if record_uav_gt_velocity:
+        command.append("--record-uav-gt-velocity")
     if rate_equivalent_40hz:
         command.extend([
             "--control-rate-hz", "40.0",
@@ -179,6 +182,7 @@ def run_episode(
     fixed_lag_innovation_mpc_shadow_enabled: bool,
     fixed_lag_innovation_mpc_control_authority_enabled: bool,
     record_camera_debug: bool,
+    record_uav_gt_velocity: bool,
     episode_suffix: str | None,
     git_commit: str,
     git_dirty: bool,
@@ -235,6 +239,7 @@ def run_episode(
         fixed_lag_innovation_mpc_shadow_enabled,
         fixed_lag_innovation_mpc_control_authority_enabled,
         record_camera_debug,
+        record_uav_gt_velocity,
     )
     manifest: dict[str, object] = {
         "episode_id": current_episode_id,
@@ -259,6 +264,7 @@ def run_episode(
         "fixed_lag_innovation_mpc_shadow_enabled": fixed_lag_innovation_mpc_shadow_enabled,
         "fixed_lag_innovation_mpc_control_authority_enabled": fixed_lag_innovation_mpc_control_authority_enabled,
         "record_camera_debug": record_camera_debug,
+        "record_uav_gt_velocity": record_uav_gt_velocity,
         "git_commit": git_commit,
         "git_dirty": git_dirty,
         "command": command,
@@ -409,6 +415,10 @@ def main() -> int:
         help="record raw camera image, camera_info, and ArUco debug image via the existing start_sitl switch",
     )
     parser.add_argument(
+        "--record-uav-gt-velocity", action="store_true",
+        help="record simulator-native UAV Ground-Truth odometry for offline validation only",
+    )
+    parser.add_argument(
         "--episode-suffix", choices=("baseline", "shadow", "control"), default=None,
         help="append a frozen validation suffix to each scenario/seed episode directory",
     )
@@ -547,6 +557,7 @@ def main() -> int:
                 args.enable_fixed_lag_innovation_mpc_shadow,
                 args.enable_fixed_lag_innovation_mpc_control_authority,
                 args.record_camera_debug,
+                args.record_uav_gt_velocity,
             ),
         }
         for scenario in args.scenarios
@@ -594,6 +605,7 @@ def main() -> int:
             args.enable_fixed_lag_innovation_mpc_shadow,
             args.enable_fixed_lag_innovation_mpc_control_authority,
             args.record_camera_debug,
+            args.record_uav_gt_velocity,
             args.episode_suffix,
             git_commit,
             git_dirty,
@@ -623,6 +635,7 @@ def main() -> int:
         "fixed_lag_innovation_mpc_shadow_enabled": args.enable_fixed_lag_innovation_mpc_shadow,
         "fixed_lag_innovation_mpc_control_authority_enabled": args.enable_fixed_lag_innovation_mpc_control_authority,
         "record_camera_debug": args.record_camera_debug,
+        "record_uav_gt_velocity": args.record_uav_gt_velocity,
         "episode_suffix": args.episode_suffix,
         "git_commit": git_commit,
         "git_dirty": git_dirty,

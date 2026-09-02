@@ -20,6 +20,7 @@ Options:
   --dry-run                              Validate arguments and safety gates without starting processes
   --record                               Record evaluation and ArUco diagnostics topics
   --record-camera-debug                  Record a bag and additionally include raw camera topics
+  --record-uav-gt-velocity               Record simulator-native UAV Ground-Truth odometry (offline evidence only)
   --bag-output PATH                      Write rosbag to this exact directory (implies --record)
   --seed SEED                            Deterministic deck/GNSS seed (default: 1)
   --rendezvous-altitude METERS           PX4 local altitude target (default: 5.0; 7.0 gives about 5 m above this deck)
@@ -96,6 +97,7 @@ headless="false"
 dry_run="false"
 record="false"
 record_camera_debug="false"
+record_uav_gt_velocity="false"
 bag_output=""
 random_seed="1"
 rendezvous_altitude_m="5.0"
@@ -178,6 +180,11 @@ while (($#)); do
     --record-camera-debug)
       record="true"
       record_camera_debug="true"
+      shift
+      ;;
+    --record-uav-gt-velocity)
+      record="true"
+      record_uav_gt_velocity="true"
       shift
       ;;
     --bag-output)
@@ -933,6 +940,12 @@ case "$camera_model_profile" in
     export GZ_SIM_RESOURCE_PATH="$project_camera_models_dir:$PX4_GZ_MODELS:$PX4_GZ_WORLDS${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
     ;;
 esac
+if [[ "$record_uav_gt_velocity" == "true" ]]; then
+  gt_velocity_models_dir="$deck_share/models_gt_velocity"
+  gt_velocity_model_path="$gt_velocity_models_dir/x500_mono_cam_down/model.sdf"
+  [[ -f "$gt_velocity_model_path" ]] || die "GT velocity model overlay not found: $gt_velocity_model_path"
+  export GZ_SIM_RESOURCE_PATH="$gt_velocity_models_dir:$GZ_SIM_RESOURCE_PATH"
+fi
 [[ -f "$camera_model_path" ]] || die "camera model not found: $camera_model_path"
 camera_near_clip="$(awk -F'[<>]' '/<near>/{gsub(/[[:space:]]/, "", $3); print $3; exit}' "$camera_model_path")"
 [[ -n "$camera_near_clip" ]] || die "camera near clip not found in: $camera_model_path"
@@ -948,6 +961,9 @@ echo "Camera model profile: $camera_model_profile"
 echo "Camera model path: $camera_model_path"
 echo "Camera near clip: $camera_near_clip m"
 echo "Gazebo model priority: ${GZ_SIM_RESOURCE_PATH%%:*}"
+if [[ "$record_uav_gt_velocity" == "true" ]]; then
+  echo "Simulator GT velocity capture: enabled (/simulation/uav/ground_truth_odometry)"
+fi
 [[ "$headless" == "true" ]] || echo "Gazebo Qt platform: $QT_QPA_PLATFORM"
 
 stale_pattern='MicroXRCEAgent|(^|/)px4( |$)|gz sim|moving_deck_controller|deck_gnss_simulator|parameter_bridge|aruco_detector_node|px4_aruco_landing_node|mavlink_gcs_heartbeat.py'
@@ -1153,6 +1169,10 @@ start_process "moving deck ($environment/$scenario)" ros2 launch \
 start_process "camera bridge" ros2 run ros_gz_bridge parameter_bridge \
   '/world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/image@sensor_msgs/msg/Image[gz.msgs.Image' \
   '/world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/camera_info@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo'
+if [[ "$record_uav_gt_velocity" == "true" ]]; then
+  start_process "GT odometry bridge" ros2 run ros_gz_bridge parameter_bridge \
+    '/simulation/uav/ground_truth_odometry@nav_msgs/msg/Odometry[gz.msgs.Odometry'
+fi
 start_process "ArUco detector" ros2 launch aruco_detector aruco_detector.launch.py \
   "config_file:=$aruco_detector_config_path" \
   use_sim_time:=true
@@ -1392,6 +1412,9 @@ if [[ "$record" == "true" ]]; then
       /world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/camera_info
       /aruco/debug_image
     )
+  fi
+  if [[ "$record_uav_gt_velocity" == "true" ]]; then
+    bag_topics+=(/simulation/uav/ground_truth_odometry)
   fi
   start_process "rosbag ($bag_path)" ros2 bag record -o "$bag_path" "${bag_topics[@]}"
   recorder_pid="${child_pids[${#child_pids[@]}-1]}"

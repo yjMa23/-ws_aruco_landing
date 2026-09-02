@@ -1001,6 +1001,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME simulator_gt_velocity_capture_contract_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_simulator_gt_velocity_capture_contract.py
+  )
+  set_tests_properties(
+    simulator_gt_velocity_capture_contract_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME coherent_runtime_camera_relative_motion_source_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_coherent_runtime_camera_relative_motion_source.py
   )
