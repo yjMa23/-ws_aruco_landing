@@ -721,7 +721,19 @@ python3 scripts/run_deck_motion_shadow_experiments.py \
   --record-duration 30
 ```
 
-该 capture 已生成 `results/runtime_attitude_source_capture_20260902/combined_s1`，raw sensor-input validator=`PASS`；rotational inventory=`RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ORIENTATION_SOURCE_AVAILABLE_FOR_QUALIFICATION`。VehicleAttitude=`2346 @50 Hz`、timestamp/quaternion coverage=`100%`，SensorCombined=`11731 @250 Hz`、gyro clipping=`0`；no descent/contact/NAV_LAND/Disarm。runner 顶层 exit 1 仅来自单 episode marker-count `{2,4}` 未覆盖 matrix aggregate `{2,3,4}`，episode hard gates 全 PASS，未重跑。下一步只允许按独立预注册计划做 VehicleAttitude offline accuracy qualification；不得在 capture 命令中启用 fixed-lag control authority、relative/final descent 或 terminal contact。
+该 capture 已生成 `results/runtime_attitude_source_capture_20260902/combined_s1`，raw sensor-input validator=`PASS`；rotational inventory=`RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ORIENTATION_SOURCE_AVAILABLE_FOR_QUALIFICATION`。VehicleAttitude=`2346 @50 Hz`、timestamp/quaternion coverage=`100%`，SensorCombined=`11731 @250 Hz`、gyro clipping=`0`；no descent/contact/NAV_LAND/Disarm。runner 顶层 exit 1 仅来自单 episode marker-count `{2,4}` 未覆盖 matrix aggregate `{2,3,4}`，episode hard gates 全 PASS，未重跑。不得在 capture 命令中启用 fixed-lag control authority、relative/final descent 或 terminal contact。
+
+VehicleAttitude historical-relative-attitude design qualification 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_vehicle_attitude_historical_relative_attitude_ca.py \
+  results/runtime_attitude_source_capture_20260902/combined_s1
+```
+
+预期 conclusion=`VEHICLE_ATTITUDE_HISTORICAL_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。P0/V1 runtime windows=`981/981`、V1 coverage=`100%`，VehicleAttitude causal mapped=`2310`、timestamp/quaternion validity=`100%`、reset crossing=`0`、current-anchor/non-attitude invariant全 PASS；但 pooled relative-rotation RMSE ratio=`0.999207`、oldest ratio=`0.999433`，未通过冻结 `<=0.75×` material gate，因此 evaluator 必须在 source gate 后返回，不能运行 V1 CA、打开 rigid held-out 或切换到 SensorCombined rescue branch。禁止 timing-offset search、bias/gain fit、smoothing、source blend或修改 CA window。
 
 ## 5. 下降和接触安全门
 
