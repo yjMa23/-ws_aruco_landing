@@ -24,9 +24,10 @@ Only changes needed for this capture contract:
 
 1. project-owned GT-velocity model overlay and package installation;
 2. `scripts/start_sitl.sh` opt-in flag, model-search path, one-way odometry bridge and rosbag topic;
-3. offline GT-velocity capture validator;
-4. deterministic regression + CTest registration;
-5. result/docs/README synchronization.
+3. `scripts/run_deck_motion_shadow_experiments.py` pass-through of the same opt-in flag plus one manifest field, solely so the formal capture preserves the existing clean-commit provenance contract;
+4. offline GT-velocity capture validator;
+5. deterministic regression + CTest registration;
+6. result/docs/README synchronization.
 
 Production landing node/controller/config/topic subscriptions must remain unchanged.
 
@@ -48,6 +49,8 @@ When enabled:
 - keep all normal safe-altitude controller gates unchanged.
 
 When disabled, startup/model/topic behavior must remain unchanged.
+
+The matrix runner may expose one matching opt-in argument. It must only append `--record-uav-gt-velocity` to `start_sitl.sh` and persist the boolean in the episode manifest; it must not change scenario, seed, controller tuning, safety flags, thresholds, or evaluation logic.
 
 ## Overlay contract
 
