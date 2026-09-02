@@ -1,0 +1,168 @@
+{
+  "px4_repo": "/home/j/PX4-Autopilot",
+  "px4_head": "6f5be87b4cb764d7d2d7956ac4d052e4e4e94fa2",
+  "px4_branch": "main",
+  "px4_dirty_before": true,
+  "px4_status_before": [
+    "m Tools/simulation/flightgear/flightgear_bridge",
+    " m Tools/simulation/jsbsim/jsbsim_bridge",
+    " m boards/modalai/voxl2/src/lib/mpa/libmodal-json",
+    " m platforms/nuttx/NuttX/apps"
+  ],
+  "px4_status_after": [
+    "m Tools/simulation/flightgear/flightgear_bridge",
+    " m Tools/simulation/jsbsim/jsbsim_bridge",
+    " m boards/modalai/voxl2/src/lib/mpa/libmodal-json",
+    " m platforms/nuttx/NuttX/apps"
+  ],
+  "px4_head_after": "6f5be87b4cb764d7d2d7956ac4d052e4e4e94fa2",
+  "gates": {
+    "provenance_resolved": true,
+    "bias_correction": true,
+    "filtering": true,
+    "direct_sensor_source": true,
+    "distinct_sample_timestamp": true,
+    "sensor_combined_from_vehicle_imu": true,
+    "vehicle_odometry_bias_corrected_accumulator": true,
+    "information_independent": true,
+    "dds_vehicle_angular_velocity_entry_present": true,
+    "export_feasible_with_minimal_topic_change": true
+  },
+  "evidence": {
+    "vehicle_angular_velocity": [
+      {
+        "path": "src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.hpp",
+        "line": 104,
+        "snippet": "uORB::Subscription _estimator_sensor_bias_sub{ORB_ID(estimator_sensor_bias)};"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.hpp",
+        "line": 113,
+        "snippet": "uORB::SubscriptionCallbackWorkItem _sensor_sub{this, ORB_ID(sensor_gyro)};"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.hpp",
+        "line": 114,
+        "snippet": "uORB::SubscriptionCallbackWorkItem _sensor_gyro_fifo_sub{this, ORB_ID(sensor_gyro_fifo)};"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp",
+        "line": 206,
+        "snippet": "void VehicleAngularVelocity::SensorBiasUpdate(bool force)"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp",
+        "line": 725,
+        "snippet": "float VehicleAngularVelocity::FilterAngularVelocity(int axis, float data[], int N)"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp",
+        "line": 929,
+        "snippet": "angular_velocity.timestamp_sample = timestamp_sample;"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp",
+        "line": 932,
+        "snippet": "_angular_velocity = _calibration.Correct(angular_velocity_uncalibrated) - _bias;"
+      }
+    ],
+    "sensor_combined": [
+      {
+        "path": "src/modules/sensors/vehicle_imu/VehicleIMU.cpp",
+        "line": 557,
+        "snippet": "const Vector3f angular_velocity{_gyro_calibration.Correct(delta_angle / gyro_dt_s)};"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_imu/VehicleIMU.cpp",
+        "line": 654,
+        "snippet": "imu.timestamp_sample = _gyro_timestamp_sample_last;"
+      },
+      {
+        "path": "src/modules/sensors/vehicle_imu/VehicleIMU.cpp",
+        "line": 657,
+        "snippet": "delta_angle_corrected.copyTo(imu.delta_angle);"
+      },
+      {
+        "path": "src/modules/sensors/voted_sensors_update.cpp",
+        "line": 144,
+        "snippet": "vehicle_imu_s imu_report;"
+      },
+      {
+        "path": "src/modules/sensors/voted_sensors_update.cpp",
+        "line": 232,
+        "snippet": "memcpy(&raw.gyro_rad, &_last_sensor_data[gyro_best_index].gyro_rad, sizeof(raw.gyro_rad));"
+      },
+      {
+        "path": "src/modules/sensors/voted_sensors_update.cpp",
+        "line": 238,
+        "snippet": "raw.gyro_integral_dt = _last_sensor_data[gyro_best_index].gyro_integral_dt;"
+      }
+    ],
+    "vehicle_odometry": [
+      {
+        "path": "src/modules/ekf2/EKF2.cpp",
+        "line": 1837,
+        "snippet": "_ekf.getAngularVelocityAndResetAccumulator().copyTo(odom.angular_velocity);"
+      },
+      {
+        "path": "src/modules/ekf2/EKF/output_predictor/output_predictor.cpp",
+        "line": 253,
+        "snippet": "const Quatf delta_quat_unaided = Quatf(AxisAnglef(delta_angle - delta_angle_bias_scaled));"
+      },
+      {
+        "path": "src/modules/ekf2/EKF/output_predictor/output_predictor.cpp",
+        "line": 262,
+        "snippet": "_delta_angle_sum *= delta_quat_unaided;"
+      },
+      {
+        "path": "src/modules/ekf2/EKF/output_predictor/output_predictor.cpp",
+        "line": 429,
+        "snippet": "angular_velocity = AxisAnglef(_delta_angle_sum) / _delta_angle_sum_dt;"
+      }
+    ],
+    "message_contract": [
+      {
+        "path": "msg/versioned/VehicleAngularVelocity.msg",
+        "line": 4,
+        "snippet": "uint64 timestamp_sample # timestamp of the data sample on which this message is based (microseconds)"
+      },
+      {
+        "path": "msg/versioned/VehicleAngularVelocity.msg",
+        "line": 6,
+        "snippet": "float32[3] xyz # Bias corrected angular velocity about the FRD body frame XYZ-axis in rad/s"
+      }
+    ],
+    "dds": [
+      {
+        "path": "src/modules/uxrce_dds_client/dds_topics.yaml",
+        "line": 46,
+        "snippet": "- topic: /fmu/out/sensor_combined"
+      },
+      {
+        "path": "src/modules/uxrce_dds_client/dds_topics.yaml",
+        "line": 56,
+        "snippet": "# - topic: /fmu/out/vehicle_angular_velocity"
+      },
+      {
+        "path": "src/modules/uxrce_dds_client/dds_topics.yaml",
+        "line": 86,
+        "snippet": "- topic: /fmu/out/vehicle_odometry"
+      }
+    ]
+  },
+  "information_independence": {
+    "value": true,
+    "reasons": [
+      "VehicleAngularVelocity consumes sensor_gyro/sensor_gyro_fifo directly instead of SensorCombined/vehicle_imu output.",
+      "VehicleAngularVelocity applies its own causal notch/low-pass filtering before publication.",
+      "VehicleAngularVelocity applies runtime estimator_sensor_bias subtraction after calibration.",
+      "VehicleAngularVelocity preserves the direct gyro sample timestamp_sample, whereas VehicleOdometry publishes a downsampled EKF delta-angle accumulator and SensorCombined publishes vehicle_imu interval averages."
+    ]
+  },
+  "export_feasible_with_minimal_topic_change": true,
+  "ground_truth_accessed": false,
+  "held_out_accessed": false,
+  "px4_modified": false,
+  "new_capture_run": false,
+  "conclusion": "VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN"
+}

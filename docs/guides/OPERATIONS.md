@@ -769,7 +769,17 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
   results/runtime_attitude_source_capture_20260902/combined_s1
 ```
 
-预期 conclusion=`SENSOR_COMBINED_NATIVE_TIME_GYRO_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。G2 coverage=`977/981=99.5923%`、query mapping=`100%`，4 个 window 跨真实 native gap而 fail closed；pooled RMSE ratio=`0.857372`、oldest ratio=`0.855291`，P95均改善但两个冻结 `<=0.75×` material gate失败。因此不得运行 CA、打开 rigid held-out、调 gyro gain/bias/timing/gap tolerance 或做 source blend。下一步只允许先审计 PX4 `VehicleAngularVelocity` upstream provenance，再决定是否值得启用 DDS export/capture。
+预期 conclusion=`SENSOR_COMBINED_NATIVE_TIME_GYRO_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。G2 coverage=`977/981=99.5923%`、query mapping=`100%`，4 个 window 跨真实 native gap而 fail closed；pooled RMSE ratio=`0.857372`、oldest ratio=`0.855291`，P95均改善但两个冻结 `<=0.75×` material gate失败。因此不得运行 CA、打开 rigid held-out、调 gyro gain/bias/timing/gap tolerance 或做 source blend。
+
+`VehicleAngularVelocity` upstream provenance / information-independence audit 复现命令：
+
+```bash
+/usr/bin/python3 scripts/audit_vehicle_angular_velocity_upstream_provenance.py \
+  --px4-root /home/j/PX4-Autopilot \
+  --output /tmp/vehicle_angular_velocity_upstream_provenance_audit_20260902.json
+```
+
+预期 conclusion=`VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。当前 PX4 source 证明 `VehicleAngularVelocity` 直接来自 `sensor_gyro/sensor_gyro_fifo`，包含独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 与 direct gyro `timestamp_sample`；它不同于 `SensorCombined.gyro_rad` 的 `vehicle_imu.delta_angle/dt` 路径和 `VehicleOdometry.angular_velocity` 的 EKF delta-angle accumulator。uXRCE-DDS 配置已经包含被注释的 `/fmu/out/vehicle_angular_velocity` entry。运行前后必须比较 PX4 HEAD 与 `git status --short`，审计不得改动 PX4；本结论只允许另立 minimal DDS export + recorder + clean safe-altitude capture/source qualification 计划，不直接授权 source switch、CA、Landing Window、下降或接触。
 
 ## 5. 下降和接触安全门
 

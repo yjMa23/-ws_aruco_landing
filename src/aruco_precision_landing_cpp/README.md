@@ -120,7 +120,9 @@ SensorCombined gyro historical-relative-attitude source qualification 随后冻�
 
 SensorCombined gyro PX4-native-time / image-time consistency diagnosis 随后冻结 `SENSOR_COMBINED_GYRO_ANCHOR_MAPPING_DISCONTINUITY_DOMINANT_NATIVE_QUERY_SUPPORTED`。native interval pairs=`11730` 仅 1 个真实 `4 ms` gap；mapped domain positive gaps=`2245`，其中 `99.9555%` 由 timing-anchor jump产生。P0 query mapping=`4904/4904=100%`，native continuous windows=`977/981=99.5923%`，通过结构门；诊断不读 GT、不积分 attitude、不运行 CA。本包 production node/config仍未修改。
 
-SensorCombined native-time gyro physical relative-attitude qualification 随后冻结 `SENSOR_COMBINED_NATIVE_TIME_GYRO_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。G2 coverage=`977/981=99.5923%`，pooled/oldest RMSE ratio=`0.85737/0.85529`、P95均改善，但冻结 `<=0.75×` material gate失败；CA与rigid held-out未运行/访问。本包 production node/config仍未修改；下一步只允许先审计 PX4 `VehicleAngularVelocity` upstream provenance，确认其是否有独立信息再决定 DDS export/capture。
+SensorCombined native-time gyro physical relative-attitude qualification 随后冻结 `SENSOR_COMBINED_NATIVE_TIME_GYRO_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。G2 coverage=`977/981=99.5923%`，pooled/oldest RMSE ratio=`0.85737/0.85529`、P95均改善，但冻结 `<=0.75×` material gate失败；CA与rigid held-out未运行/访问。本包 production node/config仍未修改。
+
+PX4 `VehicleAngularVelocity` upstream provenance / information-independence audit 随后冻结 `VEHICLE_ANGULAR_VELOCITY_INDEPENDENT_SOURCE_SUPPORTED_FOR_EXPORT_CAPTURE_PLAN`。PX4 commit `6f5be87b4c` 的源码确认该 topic 直接订阅 `sensor_gyro/sensor_gyro_fifo`，经独立 notch/low-pass filter state、Gyroscope calibration、runtime `estimator_sensor_bias` subtraction 后发布 direct gyro `timestamp_sample`；因此与已评估的 `SensorCombined.gyro_rad` interval-average 路径及 `VehicleOdometry.angular_velocity` EKF accumulator 路径具有独立信息。uXRCE-DDS 已保留 commented `/fmu/out/vehicle_angular_velocity` entry；审计未修改 PX4、未读 GT/rigid held-out、未运行 SITL/new Bag。本包下一步只允许先另立 minimal DDS export + recorder + clean safe-altitude capture/source qualification 计划，仍不授权 production source switch、CA、Landing Window 或动态下降。
 
 ## 主要状态
 
