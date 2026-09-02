@@ -104,6 +104,8 @@ VehicleOdometry translational-motion source consistency diagnosis 随后冻结 `
 
 Velocity-assisted camera-motion qualification 随后冻结 `VEHICLE_ODOMETRY_VELOCITY_ASSISTED_CAMERA_MOTION_DESIGN_SUPPORTED_CA_ENDPOINT_NOT_SUPPORTED`：design motion layer 将 camera motion-equivalent RMSE/P95 从 `0.11596/0.19731` 改善到 `0.08142/0.13049 m/s`、ratio=`0.70213`，但同一 assisted history 输入 frozen CA solver 后，`W=0.15/0.20 s` endpoint velocity RMSE/P95仍=`0.16784/0.28322`、`0.17254/0.29100 m/s`，两窗都未过 accuracy gate。`selected_window_s=null`，rigid held-out未读取；这些 evaluator 不修改本包 production node/config，也不授权 velocity source switch。
 
+Velocity-assisted CA endpoint residual oracle decomposition 随后冻结 `VELOCITY_ASSISTED_CA_ENDPOINT_CAMERA_ATTITUDE_DOMINANT`：B0 精确复现 `0.16784/0.28322 m/s`；A1 只替换 physical GT camera attitude/history 后达到 `0.08670/0.14729 m/s` 并通过 frozen gate，I1 ideal corners 与 P1 GT initialization 均未恢复，S0 full physical sanity=`0.01318/0.02110 m/s`、PASS。该结论只定位 runtime camera-attitude/history channel 为下一诊断方向；rigid held-out未读取，本包 production node/config仍未修改。
+
 ## 主要状态
 
 ```text
