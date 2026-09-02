@@ -759,6 +759,18 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`SENSOR_COMBINED_GYRO_ANCHOR_MAPPING_DISCONTINUITY_DOMINANT_NATIVE_QUERY_SUPPORTED`。native `11730` interval pairs 中仅 `1` 个真实 `4 ms` gap；mapped domain 正 gap=`2245`，其中 anchor-jump attribution=`2244/2245=99.9555%`。P0 frame queries=`4904/4904` 可因果映射回 PX4 native time，native continuous windows=`977/981=99.5923%`，通过冻结 `>=99%` structural gate。该命令不加载 GT、不积分姿态、不运行 CA；禁止 free timing offset、gap tolerance扩张或 source blend。
 
+SensorCombined native-time gyro physical source qualification 复现命令：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/evaluate_sensor_combined_native_time_gyro_relative_attitude.py \
+  results/runtime_attitude_source_capture_20260902/combined_s1
+```
+
+预期 conclusion=`SENSOR_COMBINED_NATIVE_TIME_GYRO_RELATIVE_ATTITUDE_SOURCE_NOT_SUPPORTED`。G2 coverage=`977/981=99.5923%`、query mapping=`100%`，4 个 window 跨真实 native gap而 fail closed；pooled RMSE ratio=`0.857372`、oldest ratio=`0.855291`，P95均改善但两个冻结 `<=0.75×` material gate失败。因此不得运行 CA、打开 rigid held-out、调 gyro gain/bias/timing/gap tolerance 或做 source blend。下一步只允许先审计 PX4 `VehicleAngularVelocity` upstream provenance，再决定是否值得启用 DDS export/capture。
+
 ## 5. 下降和接触安全门
 
 相对下降必须显式启用：
