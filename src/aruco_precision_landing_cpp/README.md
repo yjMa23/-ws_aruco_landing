@@ -93,6 +93,8 @@ Raw-image multi-frame Planar Board velocity offline qualification 已冻结 `RAW
 
 Joint image-space Planar Board pose/twist offline qualification 随后冻结 `JOINT_IMAGE_SPACE_PLANAR_BOARD_POSE_TWIST_NOT_SUPPORTED`。`W=0.10/0.15/0.20 s` coverage 均 `99.80%`，solver/nonfinite failure=`0`、best lag=`0 s`、reprojection P95 `<0.72 px`，但最优 horizontal velocity RMSE/P95仍只有 `0.15157/0.24528 m/s`；design 未选出 window，rigid held-out 继续未访问。
 
+Tracked Board optical-flow deck-velocity offline qualification 随后冻结 `TRACKED_BOARD_OPTICAL_FLOW_DECK_VELOCITY_DESIGN_NOT_SUPPORTED`。相邻 raw frame 的同一 far-Board corner 采用固定 forward/backward KLT，current Planar Board PnP 只提供 metric plane/scale，mapped VehicleOdometry previous/current camera pose用于 ego-motion compensation，最终仅做 unregularized 6-state linear twist solve。`combined_s1` candidate=`983/984=99.8984%`，FB error P95=`0.00803 px`、scaled condition P95=`3.779`、pixel residual P95=`0.22319 px`，但 horizontal velocity RMSE/P95=`0.172329/0.299951 m/s`、best lag=`+0.10 s`、worst 5-block RMSE=`0.185425 m/s`，因此 accuracy/timing/stability gate FAIL；rigid held-out 未访问，本包 production node/config未修改。
+
 GT-offline joint visual-twist error-source decomposition 随后冻结 `JOINT_VISUAL_TWIST_ORACLE_DECOMPOSITION_MODEL_INCONSISTENT`。B0=`0.15157/0.24528`、O1 real-corners+GT-camera=`0.03959/0.06006`、O2 ideal-corners+PX4-camera=`0.22198/0.25446`、O3 ideal+GT=`0.03904/0.05723 m/s`；O1/O3 best lag均=`0.10 s=W/2`。由于 O3 numerical-sanity gate 失败，sensor-layer 四分类未正式生效。
 Constant-twist endpoint-time diagnosis 随后冻结 `CONSTANT_TWIST_MIDPOINT_SEMANTICS_AND_CA_ENDPOINT_HEADROOM_SUPPORTED`：O3 对 current/midpoint/exact trailing-average 的 RMSE=`0.03904/0.01401/0.001832 m/s`；同 causal cohort 的 GT quadratic endpoint fit RMSE/P95=`0.01322/0.02114 m/s`、coverage=`99.80%`。
 
