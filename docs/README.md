@@ -192,6 +192,7 @@
 - [Runtime attitude-source recording contract and design capture 参考](reference/RUNTIME_ATTITUDE_SOURCE_RECORDING_CONTRACT_AND_DESIGN_CAPTURE.md)
 - [Runtime attitude-source recording contract and design capture 构建与验证](guides/RUNTIME_ATTITUDE_SOURCE_RECORDING_CONTRACT_AND_DESIGN_CAPTURE_BUILD.md)
 - [Runtime attitude-source recording contract implementation 结果](results/RUNTIME_ATTITUDE_SOURCE_RECORDING_CONTRACT_IMPLEMENTATION.md)
+- [Runtime attitude-source clean design capture 结果](results/RUNTIME_ATTITUDE_SOURCE_DESIGN_CAPTURE.md)
 - [Raw visual safe-altitude capture validation 计划](plans/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)
 - [Raw visual matrix runner camera-debug passthrough 结果](results/RAW_VISUAL_MATRIX_RUNNER_CAMERA_DEBUG_PASSTHROUGH.md)
 - [Raw visual safe-altitude capture validation 结果](results/RAW_VISUAL_SAFE_ALTITUDE_CAPTURE_VALIDATION.md)

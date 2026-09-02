@@ -702,7 +702,7 @@ PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
 
 预期 conclusion=`RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ALTERNATE_SOURCE_NOT_RECORDED`。当前 recorder rotational contract 和 frozen Bag 都只包含 `/fmu/out/vehicle_odometry`；`VehicleAttitude`、`VehicleAngularVelocity`、`SensorCombined` 均未录制。VehicleOdometry baseline 为 `4679` records、sample timestamp coverage=`100%`、P50/P95 period=`8/16 ms`、approx rate=`125 Hz`、invalid quaternion/nonfinite rate=`0/0`，但已评估 family 不计 alternate source。该命令不加载 GT、不得打开 rigid held-out，也不得据此修改 production subscription。
 
-当前 recorder 已新增只读 `/fmu/out/vehicle_attitude` 与 `/fmu/out/sensor_combined` 录制，未新增 production subscription。正式 runtime attitude-source design capture 仅允许从 clean commit 执行：
+当前 recorder 已新增只读 `/fmu/out/vehicle_attitude` 与 `/fmu/out/sensor_combined` 录制，未新增 production subscription。正式 runtime attitude-source design capture 已从 clean commit `b4925f1` 按下列命令唯一执行一次；该命令保留作复现合同，禁止用新 seed/阈值重跑救援：
 
 ```bash
 source /opt/ros/humble/setup.bash
@@ -721,7 +721,7 @@ python3 scripts/run_deck_motion_shadow_experiments.py \
   --record-duration 30
 ```
 
-capture 后先运行 raw sensor-input validator，再对新 `combined_s1` 运行 `audit_runtime_historical_relative_attitude_sources.py`，必须得到 `RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ORIENTATION_SOURCE_AVAILABLE_FOR_QUALIFICATION` 才允许进入 VehicleAttitude accuracy qualification。不得在 capture 命令中启用 fixed-lag control authority、relative/final descent 或 terminal contact。
+该 capture 已生成 `results/runtime_attitude_source_capture_20260902/combined_s1`，raw sensor-input validator=`PASS`；rotational inventory=`RUNTIME_HISTORICAL_RELATIVE_ATTITUDE_ORIENTATION_SOURCE_AVAILABLE_FOR_QUALIFICATION`。VehicleAttitude=`2346 @50 Hz`、timestamp/quaternion coverage=`100%`，SensorCombined=`11731 @250 Hz`、gyro clipping=`0`；no descent/contact/NAV_LAND/Disarm。runner 顶层 exit 1 仅来自单 episode marker-count `{2,4}` 未覆盖 matrix aggregate `{2,3,4}`，episode hard gates 全 PASS，未重跑。下一步只允许按独立预注册计划做 VehicleAttitude offline accuracy qualification；不得在 capture 命令中启用 fixed-lag control authority、relative/final descent 或 terminal contact。
 
 ## 5. 下降和接触安全门
 
