@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import inspect
 import sys
 import unittest
 
@@ -16,6 +17,11 @@ import audit_causal_current_camera_linear_velocity_sources as subject  # noqa: E
 
 
 class CausalCurrentCameraLinearVelocitySourceAuditTest(unittest.TestCase):
+    def test_evaluate_accepts_explicit_gt_topic_without_changing_legacy_default(self) -> None:
+        parameter = inspect.signature(subject.evaluate).parameters.get("gt_topic")
+        self.assertIsNotNone(parameter)
+        self.assertEqual(parameter.default, subject.GT_TOPIC)
+
     def test_gt_orientation_conversion_returns_unit_quaternion(self) -> None:
         q = subject.orientation_enu_flu_to_ned_frd((1.0, 0.0, 0.0, 0.0))
         self.assertAlmostEqual(sum(value * value for value in q), 1.0, places=12)

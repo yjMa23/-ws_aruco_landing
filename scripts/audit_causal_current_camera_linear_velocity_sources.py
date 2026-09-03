@@ -231,7 +231,7 @@ def _deduplicate_vlp(samples: Sequence[VlpSample]) -> list[VlpSample]:
     return result
 
 
-def load_gt_vlp_mapper_support(episode_root: Path) -> dict[str, Any]:
+def load_gt_vlp_mapper_support(episode_root: Path, gt_topic: str = GT_TOPIC) -> dict[str, Any]:
     bag_path = baseline.resolve_bag_uri(episode_root / "bag")
     rosbag2_py, deserialize_message, get_message, StorageOptions, ConverterOptions = baseline.load_ros_modules()
     reader = rosbag2_py.SequentialReader()
@@ -240,7 +240,7 @@ def load_gt_vlp_mapper_support(episode_root: Path) -> dict[str, Any]:
         ConverterOptions(input_serialization_format="cdr", output_serialization_format="cdr"),
     )
     topic_types = {item.name: item.type for item in reader.get_all_topics_and_types()}
-    required = {GT_TOPIC, VLP_TOPIC, ODOMETRY_TIMING_TOPIC}
+    required = {gt_topic, VLP_TOPIC, ODOMETRY_TIMING_TOPIC}
     missing = required - topic_types.keys()
     if missing:
         raise RuntimeError("bag is missing current linear-velocity audit topics: " + ", ".join(sorted(missing)))
@@ -567,13 +567,13 @@ def _period_summary(times: Sequence[float]) -> dict[str, Any]:
     return summary
 
 
-def evaluate(episode_root: Path) -> dict[str, Any]:
+def evaluate(episode_root: Path, gt_topic: str = GT_TOPIC) -> dict[str, Any]:
     runtime = oracle.generate_oracle_origins(episode_root)
     origins: list[oracle.OracleOrigin] = runtime["origins"]
     motion_support = instant.load_motion_release_support(episode_root)
     odom_samples: list[instant.MotionSample] = motion_support["samples"]
     image_receipts: dict[int, int] = motion_support["image_receipts"]
-    audit = load_gt_vlp_mapper_support(episode_root)
+    audit = load_gt_vlp_mapper_support(episode_root, gt_topic)
     gt: list[GtSample] = audit["gt"]
     vlp_samples: list[VlpSample] = audit["vlp"]
     camera_translation = np.asarray(runtime["camera_translation"], dtype=np.float64)
@@ -606,6 +606,7 @@ def evaluate(episode_root: Path) -> dict[str, Any]:
             "physical_coverage": physical_coverage,
             "physical_frame_validation": frame_validation,
             "gt_provenance": {
+                "topic": gt_topic,
                 "counts": audit["counts"],
                 "frame_distribution": audit["gt_frame_distribution"],
                 "child_frame_distribution": audit["gt_child_distribution"],
@@ -704,6 +705,7 @@ def evaluate(episode_root: Path) -> dict[str, Any]:
         "physical_coverage": physical_coverage,
         "physical_frame_validation": frame_validation,
         "gt_provenance": {
+            "topic": gt_topic,
             "counts": audit["counts"],
             "frame_distribution": audit["gt_frame_distribution"],
             "child_frame_distribution": audit["gt_child_distribution"],
@@ -735,8 +737,13 @@ def evaluate(episode_root: Path) -> dict[str, Any]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit causal current-image camera linear velocity sources.")
     parser.add_argument("episode", type=Path)
+    parser.add_argument(
+        "--gt-topic",
+        default=GT_TOPIC,
+        help="Ground-Truth odometry topic used only for offline physical scoring",
+    )
     args = parser.parse_args()
-    result = evaluate(args.episode)
+    result = evaluate(args.episode, gt_topic=args.gt_topic)
     print(json.dumps(result, indent=2, sort_keys=False))
     return 0
 
