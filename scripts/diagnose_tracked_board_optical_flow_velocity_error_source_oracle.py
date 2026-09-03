@@ -40,6 +40,7 @@ from evaluate_tracked_board_optical_flow_deck_velocity import (
     RAW_IMAGE_TOPIC,
     RawFrameState,
     TrackObservation,
+    TrackSeed,
     TwistSolve,
     VelocityCandidate,
     calibrated_corner_seeds,
@@ -97,6 +98,8 @@ class OracleOrigin:
     b0_deck_origin_ned: np.ndarray
     b0_previous_normalized: tuple[np.ndarray, ...]
     b0_solve: TwistSolve
+    previous_detector_seeds: tuple[TrackSeed, ...] = ()
+    current_detector_seeds: tuple[TrackSeed, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -334,6 +337,8 @@ def generate_oracle_origins(episode_root: Path) -> dict[str, Any]:
                 np.asarray(deck_origin_ned, dtype=np.float64),
                 tuple(np.asarray(item, dtype=np.float64) for item in previous_normalized),
                 solve,
+                tuple(previous_frame.seeds),
+                tuple(seeds),
             )
         )
         previous_frame = current_frame
