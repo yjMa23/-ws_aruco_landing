@@ -8,7 +8,7 @@ INSTANTANEOUS_VISUAL_FLOW_ENDPOINT_INTERACTION_SUPPORTED
 
 Under the frozen coherent physical C0 camera twist and runtime current Board geometry, neither single-endpoint replacement recovers the instantaneous visual deck-velocity estimate. Replacing only the previous endpoint (P0) or only the current endpoint (Q0) instead creates very large errors, while replacing both endpoints together (F0) exactly reproduces the previously qualified physical-flow recovery.
 
-Therefore the remaining blocker is not independently attributable to the previous tracked endpoint or the current runtime PnP/projected endpoint. The evidence supports an endpoint-pair consistency interaction: the two normalized endpoints must be treated as one coherent two-frame measurement construction.
+Therefore the remaining blocker is not independently attributable to one absolute endpoint in isolation. The evidence supports an endpoint-pair interaction: mixing one measured absolute projection with one physical absolute projection is incompatible, while replacing the pair coherently recovers. A subsequent semantic audit confirmed that the runtime current normalized endpoint is already the measured current KLT ray to machine precision; the PnP Board pose is used to lift that ray into metric current geometry, not to create an independent current normalized measurement.
 
 ## Frozen provenance
 
@@ -105,7 +105,7 @@ branch solve failures      = 0 for C0/P0/Q0/F0
 
 All branches freeze the same coherent physical C0 camera twist, runtime current Board geometry, track identities, solver and gates.
 
-### C0 — measured previous + runtime current
+### C0 — measured KLT previous + measured KLT current through runtime current geometry
 
 ```text
 RMSE             = 0.1282414207 m/s
@@ -199,11 +199,9 @@ INSTANTANEOUS_VISUAL_FLOW_ENDPOINT_INTERACTION_SUPPORTED
 
 ## Interpretation
 
-The result rules out the planned single-endpoint branches as the next development route. The approximately 7–8× RMSE blow-up from either mixed physical/runtime endpoint pair shows that endpoint origin is not separable in this finite-difference flow construction.
+The result rules out the planned single-absolute-endpoint branches as a causal decomposition. The approximately 7–8× RMSE blow-up from either mixed physical/measured endpoint pair shows that the pair carries a large common absolute projection offset that cannot be split safely.
 
-The next highest-value runtime-admissible diagnosis is a **same-measurement two-frame endpoint pair**. The existing tracked-board pipeline already carries KLT observations for both `previous_pixel_px` and `current_pixel_px`; therefore the next stage should test a coherent measured KLT previous/current normalized pair under the same frozen C0 camera twist and runtime current geometry, rather than mixing a measured previous endpoint with a PnP-projected current endpoint.
-
-That next stage must remain offline-first and must not tune KLT/PnP thresholds, lag, gains, smoothing or solver gates. Only if the same-measurement endpoint pair passes the frozen absolute/material gates may a production visual-flow source architecture be planned.
+A subsequent frozen diagnosis, `INSTANTANEOUS_VISUAL_FLOW_DIFFERENTIAL_ERROR_CONFIRMED`, established that C0 already uses the same KLT measurement pair and that the solver is anchor-invariant: retaining either measured absolute endpoint while injecting only the physical two-frame differential reproduces F0 to numerical precision. The correct next variable is therefore `dq_measured - dq_physical`, not a separate previous/current absolute endpoint replacement. See [`INSTANTANEOUS_VISUAL_FLOW_ENDPOINT_SEMANTICS_DIFFERENTIAL_ERROR_DIAGNOSIS.md`](INSTANTANEOUS_VISUAL_FLOW_ENDPOINT_SEMANTICS_DIFFERENTIAL_ERROR_DIAGNOSIS.md).
 
 ## Safety boundary
 
