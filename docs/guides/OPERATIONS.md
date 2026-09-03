@@ -1003,6 +1003,34 @@ pgrep -af 'px4|gz sim|MicroXRCEAgent|ros2 bag|aruco|moving_deck'
 
 不要使用宽泛的递归删除或对整个工作区执行 `pkill -9`。只终止本轮明确记录的进程。
 
+### Simulator-native GT velocity capture qualification
+
+当前唯一 usable formal design capture 保存在：
+
+```text
+/tmp/simulator_gt_velocity_capture_20260903_retry/combined_s1
+```
+
+该路径属于 2026-09-03 storage-recovery provenance，不是新的默认输出目录。禁止为复现该结论再次运行 capture；只允许读取既有 Bag：
+
+```bash
+source /opt/ros/humble/setup.bash
+source ~/ws_sensor_combined/install/setup.bash
+PYTHONPATH=scripts:$PYTHONPATH /usr/bin/python3 \
+  scripts/validate_simulator_gt_velocity_capture.py \
+  /tmp/simulator_gt_velocity_capture_20260903_retry/combined_s1
+```
+
+当前 frozen 结果为：Bag 可正常打开，但 `/simulation/uav/ground_truth_odometry` Count=`0`，validator 在任何 frame/time/derivative/accuracy score 前返回 `RuntimeError: GT odometry topic contains no samples`。因此正式结论是 `EXPLICIT_SIMULATOR_GT_VELOCITY_CAPTURE_CONTRACT_NOT_SUPPORTED`，含义仅为 simulator-native source existence/capture contract 失败，不是 GT twist accuracy FAIL。
+
+只读检查可用：
+
+```bash
+ros2 bag info /tmp/simulator_gt_velocity_capture_20260903_retry/combined_s1/bag
+```
+
+应保留以下事实：Safety/Planar/GT false-open/raw-sensor-input 全 PASS，descent/contact/NAV_LAND/Disarm=`0/0/0/0`；GT bridge 与 recorder subscription存在，但目标 topic消息为0。不要调 100 Hz plugin rate、frame、30 ms derivative span或 frozen gates，也不要将该 GT topic接入 production。下一步见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)中的 zero-sample publisher-chain diagnosis。
+
 ## 11. 常见问题
 
 ### 找不到 OSQP/OsqpEigen
