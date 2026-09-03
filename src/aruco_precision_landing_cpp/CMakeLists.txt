@@ -1082,6 +1082,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME offline_gt_pose_origin_alignment_oracle_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_offline_gt_pose_origin_alignment_oracle.py
+  )
+  set_tests_properties(
+    offline_gt_pose_origin_alignment_oracle_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME pose_derived_physical_camera_linear_velocity_oracle_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_pose_derived_physical_camera_linear_velocity_oracle.py
   )
