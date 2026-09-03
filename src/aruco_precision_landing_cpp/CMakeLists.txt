@@ -1091,6 +1091,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME corrected_pose_camera_twist_reference_point_consistency_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_corrected_pose_camera_twist_reference_point_consistency.py
+  )
+  set_tests_properties(
+    corrected_pose_camera_twist_reference_point_consistency_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME pose_derived_physical_camera_linear_velocity_oracle_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_pose_derived_physical_camera_linear_velocity_oracle.py
   )
