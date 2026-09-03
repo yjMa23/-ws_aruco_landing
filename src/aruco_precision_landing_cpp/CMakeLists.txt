@@ -1055,6 +1055,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME instantaneous_visual_flow_current_anchor_relative_motion_reanchor_diagnosis_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_instantaneous_visual_flow_current_anchor_relative_motion_reanchor_diagnosis.py
+  )
+  set_tests_properties(
+    instantaneous_visual_flow_current_anchor_relative_motion_reanchor_diagnosis_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME pose_derived_physical_camera_linear_velocity_oracle_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_pose_derived_physical_camera_linear_velocity_oracle.py
   )
