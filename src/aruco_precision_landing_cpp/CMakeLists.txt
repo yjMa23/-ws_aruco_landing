@@ -1100,6 +1100,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME corrected_physical_flow_measured_differential_rebaseline_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_corrected_physical_flow_measured_differential_rebaseline.py
+  )
+  set_tests_properties(
+    corrected_physical_flow_measured_differential_rebaseline_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME pose_derived_physical_camera_linear_velocity_oracle_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_pose_derived_physical_camera_linear_velocity_oracle.py
   )
