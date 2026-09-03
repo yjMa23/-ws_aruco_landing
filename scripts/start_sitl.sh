@@ -910,6 +910,7 @@ source "$workspace_setup"
 # shellcheck disable=SC1090
 source "$px4_gz_env"
 set -u
+px4_gz_models_upstream="$PX4_GZ_MODELS"
 
 for command in ros2 python3 MicroXRCEAgent make setsid pgrep ps tail grep awk realpath; do
   command -v "$command" >/dev/null || die "required command not found: $command"
@@ -933,11 +934,11 @@ project_camera_model_path="$project_camera_models_dir/mono_cam/model.sdf"
 case "$camera_model_profile" in
   px4-default)
     camera_model_path="$px4_camera_model_path"
-    export GZ_SIM_RESOURCE_PATH="$PX4_GZ_MODELS:$PX4_GZ_WORLDS${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
+    export GZ_SIM_RESOURCE_PATH="$px4_gz_models_upstream:$PX4_GZ_WORLDS${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
     ;;
   close-range)
     camera_model_path="$project_camera_model_path"
-    export GZ_SIM_RESOURCE_PATH="$project_camera_models_dir:$PX4_GZ_MODELS:$PX4_GZ_WORLDS${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
+    export GZ_SIM_RESOURCE_PATH="$project_camera_models_dir:$px4_gz_models_upstream:$PX4_GZ_WORLDS${GZ_SIM_RESOURCE_PATH:+:$GZ_SIM_RESOURCE_PATH}"
     ;;
 esac
 if [[ "$record_uav_gt_velocity" == "true" ]]; then
@@ -945,6 +946,7 @@ if [[ "$record_uav_gt_velocity" == "true" ]]; then
   gt_velocity_model_path="$gt_velocity_models_dir/x500_mono_cam_down/model.sdf"
   [[ -f "$gt_velocity_model_path" ]] || die "GT velocity model overlay not found: $gt_velocity_model_path"
   export GZ_SIM_RESOURCE_PATH="$gt_velocity_models_dir:$GZ_SIM_RESOURCE_PATH"
+  export PX4_GZ_MODELS="$gt_velocity_models_dir"
 fi
 [[ -f "$camera_model_path" ]] || die "camera model not found: $camera_model_path"
 camera_near_clip="$(awk -F'[<>]' '/<near>/{gsub(/[[:space:]]/, "", $3); print $3; exit}' "$camera_model_path")"

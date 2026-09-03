@@ -56,6 +56,18 @@ class SimulatorGtVelocityCaptureContractTest(unittest.TestCase):
         )
         self.assertIn("/simulation/uav/ground_truth_odometry", self.start_text)
 
+    def test_start_sitl_gt_velocity_redirects_only_top_level_px4_model_root(self) -> None:
+        self.assertIn('px4_gz_models_upstream="$PX4_GZ_MODELS"', self.start_text)
+        self.assertIn(
+            'export GZ_SIM_RESOURCE_PATH="$px4_gz_models_upstream:$PX4_GZ_WORLDS',
+            self.start_text,
+        )
+        self.assertIn(
+            'export GZ_SIM_RESOURCE_PATH="$project_camera_models_dir:$px4_gz_models_upstream:$PX4_GZ_WORLDS',
+            self.start_text,
+        )
+        self.assertIn('export PX4_GZ_MODELS="$gt_velocity_models_dir"', self.start_text)
+
     def test_runner_only_adds_gt_flag_when_requested(self) -> None:
         default = start_command(WORKSPACE, "combined", 1, Path("bag"), environment="marine")
         enabled = start_command(
