@@ -320,6 +320,132 @@ wave spectrum / configured motion spectrum
 7. prediction-error / confidence calibration 图。
 8. 典型成功案例与失败案例。
 
+### 强传统 MPC 基线与难度递增对照
+
+**目标：**先把传统方案在“可预测、水平、匀速移动甲板”上的能力做强并量化，再逐级增加速度变化、升沉和姿态运动，形成能够公平支撑后续预测/RL方法的传统强基线。该工作流参考已有移动平台 MPC 文献的实验组织方式，但不机械复现其绝对状态 MPC、roll/pitch 直接控制或单一水平降落逻辑；当前项目继续保留相对状态 MPC、PX4 内环、独立 Landing Window、恢复状态机和 Ground-Truth 隔离边界。
+
+#### 基线方法冻结原则
+
+传统 MPC 主体继续采用当前 relative MPC：
+
+```text
+state = [e_x, e_y, v_rel_x, v_rel_y]
+e     = p_deck - p_uav
+v_rel = v_deck - v_uav
+input = UAV horizontal acceleration
+```
+
+不为了“对齐论文”退回 UAV 绝对位置/速度 MPC，也不把 MPC 直接改成 roll/pitch 输出。当前结构更符合“移动甲板相对跟踪 + PX4 低层复用”的论文主线。
+
+第一版只允许做可解释的 horizon/能力边界实验，不默认引入 NMPC、额外积分器或复杂 disturbance observer。持续风扰若确实形成稳态偏差，再单独论证 offset-free MPC / disturbance-state 是否必要；不得在未观察到 steady-state bias 前叠加第二个积分环节。
+
+#### 高速水平匀速 benchmark
+
+保留已有回归工况：
+
+```text
+constant02 = 0.2 m/s
+constant   = 0.4 m/s
+```
+
+不得覆盖、改名或重新解释已有冻结结果。另行新增高速 benchmark 候选：
+
+```text
+constant2 = 2.0 m/s
+constant4 = 4.0 m/s
+constant6 = 6.0 m/s
+```
+
+`2/4/6 m/s` 当前只是待资格化的论文实验速度，不是已经证明可安全运行的能力。正式运行前必须先完成控制能力包络审计，因为当前默认配置至少存在以下硬限制：
+
+```text
+max_rendezvous_speed_mps                = 2.0
+tracking.max_position_target_speed_mps = 2.0
+tracking.max_velocity_feedforward_mps  = 1.5
+relative_mpc.maximum_uav_speed_mps     = 2.0
+relative_mpc.maximum_acceleration_mps2 = 1.5
+relative_mpc.maximum_acceleration_increment_mps2 = 0.25
+```
+
+因此严禁只把 deck profile 改成 `4/6 m/s` 后直接将失败解释成“MPC 不适合高速移动甲板”。必须同时审计 PX4 自身的水平速度、加速度、jerk/tilt 限制、Offboard setpoint 语义、GNSS rendezvous 捕获能力、视觉接管时的相对速度包络和 Landing Window 阈值。
+
+高速 benchmark 应使用**独立 profile/参数快照**，默认参数保持不变。待验证的第一版能力范围可以围绕以下量级预注册，但不得直接当作最终参数：
+
+```text
+rendezvous / target-reference speed envelope : 7~8 m/s candidate
+velocity feedforward ceiling                 : 6.5~7 m/s candidate
+relative-MPC UAV speed envelope              : 7~8 m/s candidate
+relative-MPC horizontal acceleration         : about 3 m/s^2 candidate
+velocity-FF acceleration slew                : about 2~3 m/s^2 candidate
+relative-MPC delta-acceleration               : about 0.4~0.5 m/s^2/cycle candidate
+```
+
+任何上限必须由 PX4/SITL 实际可达能力和安全 smoke 资格化后冻结，不能为了跑通 `6 m/s` 事后无限放宽。
+
+#### MPC horizon 消融
+
+在高速匀速 qualification 通过后，允许对同一固定工况/seed 比较：
+
+```text
+0.30 s  # 对齐经典短时移动平台 MPC 的量级
+0.50 s
+1.00 s  # 当前 0.05 s × 20 steps
+```
+
+比较时固定其余控制权重和安全门，只评价 horizon 本身的影响。至少报告：horizontal tracking RMSE/P95、relative horizontal velocity RMSE/P95、control saturation ratio、MPC solve mean/P95/max、solver fallback/deadline miss，以及 rendezvous/capture/landing-window 状态停留时间。
+
+#### 难度递增实验梯度
+
+传统方案最终论文工况按“速度能力”和“运动不可预测/姿态复杂度”两个维度拆开：
+
+```text
+Static
+→ Constant 0.2 / 0.4 m/s regression
+→ Constant 2 / 4 / 6 m/s high-speed translation
+→ Sinusoidal XY
+→ Heave
+→ Roll/Pitch
+→ Combined / rigid-body 6-DoF
+```
+
+论文解释必须区分：
+
+- 高速匀速失败：优先归因于控制能力/速度包络/捕获能力，不得直接归因于“甲板不可预测”。
+- sinusoidal/combined 退化：重点分析速度反转、加速度、heave、deck normal/tilt、Landing Window 可用时间和状态估计/预测误差。
+- `NOT_APPLICABLE`：仍表示安全门未授权，不能统计成 touchdown failure。
+- 只有真正获得 dynamic descent/contact 授权并执行过的 episode，才可进入“动态甲板 touchdown success rate”统计。
+
+期望形成的论文叙事是：传统 relative MPC 在可预测匀速移动甲板上建立强基线；随着速度变化、升沉和姿态运动叠加，tracking readiness 与安全 Landing Window 明显变差；随后再用预测方法或后续 RL 方法证明在相同固定 benchmark 下的增益，而不是故意把传统基线参数设弱。
+
+#### 噪声与风扰鲁棒性
+
+参考移动平台 MPC 文献的实验组织，传统基线至少应额外包含：
+
+- nominal measurement noise；
+- 增强位置/速度测量噪声；
+- 持续水平风扰或等价外部扰动；
+- 必要时的组合 noise + wind。
+
+先测是否存在可重复 steady-state horizontal bias。只有 bias 被固定数据证明后，才允许另行计划 offset-free MPC / disturbance-state / integral augmentation；必须检查与 PX4 内环积分是否重复，并加入 anti-windup/饱和诊断。
+
+#### 强传统基线退出条件
+
+该工作流至少满足以下条件后，才可把“高速匀速传统 MPC”作为论文正式强基线：
+
+```text
+默认 0.2/0.4 m/s 回归无 material regression
+2/4/6 m/s 每档先完成 >=3 seeds smoke
+所有实际运行速度均处于已资格化 PX4 + outer-loop control envelope 内
+Ground Truth leakage = 0
+solver nonfinite / unsafe fallback = 0
+速度/加速度/tilt saturation 全量记录
+固定 seed / 参数快照 / evaluator / provenance
+成功率报告 Wilson 95% CI
+连续指标报告 mean / P95 / bootstrap 95% CI
+```
+
+若 `6 m/s` 超出平台可解释控制能力，则允许依据资格化结果将正式最高速度下调，并在论文中明确写成“系统能力边界”，而不是通过隐藏失败或继续放宽限制获得漂亮结果。
+
 ### HIL / 物理验证
 
 **最低毕业级目标：**完成实际硬件链路验证，不要求必须上真实海船。
@@ -569,7 +695,9 @@ Corrected-oracle runtime camera-twist decomposition 已按 plan `398d87b` 完成
 
 Corrected-oracle runtime camera linear-velocity source re-qualification 已按 plan `130a349` 完成并冻结 `CORRECTED_CAMERA_LINEAR_RECORDED_RUNTIME_SOURCES_LIMITED`。982/982 origins、native-GT corrected reference-point、VO0 predecessor与 L0 positive control均 replay PASS，VLP mapper=`100%`、missing/future/branch failure=`0`。VO0 corrected source RMSE/P95=`0.08300/0.12899 m/s`，VLP0=`0.08319/0.12713 m/s`，两者均仅因 source RMSE 高于冻结 `0.08 m/s` gate而 FAIL；VO0 measured-KLT deck branch=`0.10572/0.20998/0.12400 m/s RMSE/P95/worst, lag=-0.05 s`，VLP0=`0.10598/0.20998/0.12365 m/s`，两者也都 FAIL。VLP相对VO无 source/deck material improvement，L0 corrected physical linear positive control仍为 `0.06316/0.13490/0.07019 m/s, lag=0`。因此现有 recorded runtime source族关闭，不能通过简单 VO→VLP source switch解锁 held-out。targeted regression=`5/5 + 5/5 + 10/10 + 9/9 PASS`；fresh full workspace=`567 tests, 0 errors, 0 failures, 0 skipped`、`git diff --check=PASS`。完整证据见 `docs/results/CORRECTED_ORACLE_RUNTIME_CAMERA_LINEAR_VELOCITY_SOURCE_REQUALIFICATION.md`。
 
-当前下一最高价值任务改为 **runtime-only causal camera linear-velocity estimator design + design qualification**。必须先保存并提交独立 theory/build/qualification plan；只允许使用当前已经录制、因果可释放的 PX4/ROS runtime state构造最小 estimator，不得使用 Ground Truth输入或 held-out tuning。优先围绕 VehicleOdometry/VLP 已有速度序列做时间对齐、短历史稳健估计或同源融合，不重新打开 KLT/angular/attitude。candidate 必须先在 corrected camera point-velocity oracle 下通过 source accuracy/causality gate，再在 measured-KLT deck branch通过 `0.10/0.20/0.12 m/s` 与 lag gate；只有 design-qualified runtime-only estimator 才允许另行计划 rigid held-out qualification。
+当前 Dynamic Landing Readiness 子线的下一最高价值任务仍是 **runtime-only causal camera linear-velocity estimator design + design qualification**。必须先保存并提交独立 theory/build/qualification plan；只允许使用当前已经录制、因果可释放的 PX4/ROS runtime state构造最小 estimator，不得使用 Ground Truth输入或 held-out tuning。优先围绕 VehicleOdometry/VLP 已有速度序列做时间对齐、短历史稳健估计或同源融合，不重新打开 KLT/angular/attitude。candidate 必须先在 corrected camera point-velocity oracle 下通过 source accuracy/causality gate，再在 measured-KLT deck branch通过 `0.10/0.20/0.12 m/s` 与 lag gate；只有 design-qualified runtime-only estimator 才允许另行计划 rigid held-out qualification。
+
+同时新增一个**论文传统基线强化子线**，近期第一任务为 **High-Speed Constant-Velocity Relative-MPC Benchmark Design & Control-Envelope Qualification**。该任务不修改 Dynamic Landing Readiness 已冻结结论，也不授权 dynamic descent/contact；目标只是先建立 `2/4/6 m/s` 高速匀速工况能否被当前 PX4 + outer-loop 控制结构公平测试的能力边界。必须先输出理论/构建/验收计划并提交，再允许新增 scenario/profile 或调整独立高速 benchmark 参数快照。
 
 ### 5.3 本阶段退出门
 
