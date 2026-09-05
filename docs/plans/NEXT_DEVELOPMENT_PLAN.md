@@ -560,20 +560,20 @@ Landing Window required duration           = 1.00 s
 - trusted future-position trajectory MPC objective；
 - PX4 `MPC_XY_VEL_P_ACC` 单参数调节或 40 Hz MPC；
 - GNSS velocity-only control、noisy/fixed-lag GNSS velocity fusion；
-- TargetKF process-noise-only、position-fit/CA、direct visual relative-velocity 等 estimator-only 修复；
+- TargetKF process-noise-only、position-fit/CA、基于位姿历史二次拟合的 direct visual relative-velocity 等 estimator-only 修复（不包括新通过资格化的瞬时KLT相对twist）；
 - 静态 closed-loop linear correction、fixed-lag ARX、online-input ARX 等未通过 held-out rollout 的模型修正。
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：瞬时视觉相对速度独立采集与资格化
+### 5.2 下一最高价值任务：C++相对twist核心与分工等价性
 
-执行 [瞬时视觉相对速度独立采集与资格化](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_CAPTURE_QUALIFICATION.md)：held-out评分模式的实现提交后，使用干净隔离worktree构建、回归并新增一次marine rigid_body_motion seed1、7 m安全高度、30 s追踪采集。
+执行 [视觉相对twist C++核心与分工等价性](VISUAL_RELATIVE_TWIST_CPP_CORE_AND_STAGING_PARITY.md)：先提交理论/构建计划，test-first移植ROS-free视觉端twist核心，验证无gyro视觉解加角速度项后与冻结R0相同。
 
-先通过原始传感器输入、native-GT及episode Safety/Planar/false-open gate，再对唯一固定R0评分。保持relative RMSE/P95/worst-block `<=0.10/0.20/0.12 m/s`、coverage `>=99%`、固定lag门；不得根据held-out调参、换seed或重采。原reserved held-out不读取。
+复用detector已有OpenCV，核心不输入PX4/GT/绝对线速度；不修改现有PnP/KLT阈值或生产回调。先在冻结design的982个origin验证C++/Python及代数等价，design parity通过后才在新prospective held-out的994个origin执行相同实现检查。不得在held-out上调参，不读取旧reserved held-out。
 
-通过后才另行设计production shadow和真实image callback/control-time时序记录；当前跨storage/simulation时钟的端到端延迟仍为NOT_MEASURED。source通过不能替代安全高度闭环连续readiness、动态下降参考或触地验收。
+核心通过后，另行完整设计标准ROS消息、真实image callback/publish/consumer/control时序和default-off production shadow。当前端到端延迟仍为NOT_MEASURED；现有VehiclePoseHistory不含角速度/release信息，不能把其插值查询直接当成已资格化的latest-prior source。
 
-GT只用于离线relative真值评分；绝对甲板速度/加速度的预测问题继续保留。不搜索同源平滑/融合参数，不重新打开已失败的位姿quadratic-fit、KLT或角速度/姿态调参路线。
+随后仍需同输入隔离、在线source覆盖与精度、运行时资源和static/rollpitch回归，再计划安全高度控制A/B及连续true readiness>=1 s。绝对甲板预测、动态下降参考与combined触地继续保留；本轮不新增SITL或production控制权限。
 
 同时新增一个**论文传统基线强化子线**，近期第一任务为 **High-Speed Constant-Velocity Relative-MPC Benchmark Design & Control-Envelope Qualification**。该任务不修改 Dynamic Landing Readiness 已冻结结论，也不授权 dynamic descent/contact；目标只是先建立 `2/4/6 m/s` 高速匀速工况能否被当前 PX4 + outer-loop 控制结构公平测试的能力边界。必须先输出理论/构建/验收计划并提交，再允许新增 scenario/profile 或调整独立高速 benchmark 参数快照。
 

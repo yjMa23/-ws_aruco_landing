@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "episode": "/tmp/instantaneous_relative_velocity_heldout_20260906/rigid_body_motion_s1",
+  "plan_commit": "1e8fc4b",
+  "generation_commit": "23325f5cf879fdc8ce3c8ee6d7c07d26a37daa76",
+  "input_manifest_sha256": "7977868e89169125bd8d4e1ee259183968cf886dc49c327183d30533eef0325b",
+  "held_out_accessed": true,
+  "ground_truth_offline_only": true,
+  "provenance": {
+    "origin_count": 994,
+    "baseline_replay": {
+      "B0": "NOT_APPLICABLE_NEW_EPISODE",
+      "L0": "NOT_APPLICABLE_NEW_EPISODE"
+    },
+    "absolute_replay_max_error_mps": 0.0,
+    "relative_cancellation_max_error_mps": 4.585973723508303e-16,
+    "native_gt_frame": {
+      "body_hypothesis_horizontal_error_mps": {
+        "count": 3990,
+        "mean": 0.022003160252832787,
+        "rmse": 0.028230527188043517,
+        "p50": 0.02146632614194747,
+        "p95": 0.050512030619949515,
+        "max": 0.07419961631561095
+      },
+      "world_hypothesis_horizontal_error_mps": {
+        "count": 3990,
+        "mean": 0.04101345260971578,
+        "rmse": 0.059822329019566634,
+        "p50": 0.03462049409323879,
+        "p95": 0.10022386514137778,
+        "max": 0.29827703950498674
+      },
+      "body_vs_world_rmse_ratio": 0.4719061870494873,
+      "angular_body_error_radps": {
+        "count": 3990,
+        "mean": 0.030858106595877552,
+        "rmse": 0.04184213946991829,
+        "p50": 0.02797603563914159,
+        "p95": 0.07944586906215284,
+        "max": 0.11053720160156066
+      },
+      "central_difference_span_s": {
+        "count": 3990,
+        "mean": 0.024000000000000497,
+        "rmse": 0.02400000000000083,
+        "p50": 0.02400000000000091,
+        "p95": 0.02400000000000091,
+        "max": 0.02400000000000091
+      },
+      "passed": true
+    },
+    "reference_point": {
+      "sample_count": 3992,
+      "summaries": {
+        "native_pose_fd_vs_native_linear": {
+          "count": 3990,
+          "mean": 0.02200316025283277,
+          "rms": 0.02823052718804355,
+          "p95": 0.050512030619949515,
+          "max": 0.07419961631561095
+        },
+        "aligned_body_fd_vs_uncorrected_native_linear": {
+          "count": 3990,
+          "mean": 0.07611513914590554,
+          "rms": 0.09942974163769408,
+          "p95": 0.1783272752155575,
+          "max": 0.2192631614740602
+        },
+        "aligned_body_fd_vs_corrected_body_linear": {
+          "count": 3990,
+          "mean": 0.0155855813849646,
+          "rms": 0.02002767060708297,
+          "p95": 0.035674426321365436,
+          "max": 0.06132228387672214
+        },
+        "aligned_camera_fd_vs_corrected_camera_linear": {
+          "count": 3990,
+          "mean": 0.01924962119872311,
+          "rms": 0.02465605128089182,
+          "p95": 0.04428753282122161,
+          "max": 0.06844629784412788
+        },
+        "body_origin_cross_term_horizontal_mps": {
+          "count": 3990,
+          "mean": 0.07326369345209616,
+          "rms": 0.09616435793037345,
+          "p95": 0.1726772816389517,
+          "max": 0.21462542897203507
+        },
+        "body_then_camera_vs_direct_camera_mps": {
+          "count": 3990,
+          "mean": 4.0428866539652757e-17,
+          "rms": 8.678439875455578e-17,
+          "p95": 2.220446049250313e-16,
+          "max": 4.475989973903898e-16
+        },
+        "central_difference_span_s": {
+          "count": 3990,
+          "mean": 0.023999999999999997,
+          "rms": 0.023999999999999997,
+          "p95": 0.02400000000000091,
+          "max": 0.02400000000000091
+        }
+      },
+      "corrected_physical_consistency_pass": true,
+      "body_reference_point_material_recovery_pass": true,
+      "passed": true
+    },
+    "missing_gt": 0,
+    "passed": true
+  },
+  "failures": {},
+  "future_use_count": 0,
+  "motion_age_s": {
+    "count": 994,
+    "mean": 0.0056426699578882205,
+    "rms": 0.006770436388891928,
+    "p95": 0.013917531013489182,
+    "max": 0.0142426261901889
+  },
+  "frame_pair_dt_s": {
+    "count": 994,
+    "mean": 0.03299798792756539,
+    "rms": 0.03304335302408711,
+    "p95": 0.036000000000001364,
+    "max": 0.036000000000001364
+  },
+  "image_receipt_age_s": {
+    "status": "NOT_MEASURED",
+    "reason": "rosbag storage timestamps and image simulation timestamps have no qualified clock mapping"
+  },
+  "absolute_provenance_scores": {
+    "B0": {
+      "status": "SCORED",
+      "metrics": {
+        "candidate_count": 994,
+        "coverage_ratio_vs_b0": 1.0,
+        "valid_origin_count": 994,
+        "gt_missing_origin_count": 0,
+        "horizontal_velocity_error_mps": {
+          "count": 994,
+          "mean": 0.08981059385523268,
+          "rmse": 0.10705466074740734,
+          "p50": 0.07664423051443994,
+          "p95": 0.2110906625700795,
+          "max": 0.36312724532946095
+        },
+        "horizontal_velocity_rmse_mps": 0.10705466074740733,
+        "horizontal_velocity_p95_mps": 0.2110906625700795,
+        "rmse_ratio_vs_b0": 0.6212217496443448,
+        "lag_rmse_mps": {
+          "-0.10": 0.11716437193668454,
+          "-0.05": 0.10940902745658579,
+          "+0.00": 0.10705466074740733,
+          "+0.05": 0.1104499848696743,
+          "+0.10": 0.11910143016630234
+        },
+        "best_lag_s": 0.0,
+        "best_lag_rmse_mps": 0.10705466074740733,
+        "chronological_blocks": [
+          {
+            "block": 0,
+            "count": 199,
+            "rmse_mps": 0.12281893118769671,
+            "p95_mps": 0.2606963089132847
+          },
+          {
+            "block": 1,
+            "count": 199,
+            "rmse_mps": 0.12362725167145958,
+            "p95_mps": 0.2260007179429832
+          },
+          {
+            "block": 2,
+            "count": 199,
+            "rmse_mps": 0.09955197026613653,
+            "p95_mps": 0.18296298844462477
+          },
+          {
+            "block": 3,
+            "count": 199,
+            "rmse_mps": 0.09032927120784896,
+            "p95_mps": 0.15608021635321304
+          },
+          {
+            "block": 4,
+            "count": 198,
+            "rmse_mps": 0.09408631588538896,
+            "p95_mps": 0.18370568864177422
+          }
+        ],
+        "worst_block_rmse_mps": 0.12362725167145958
+      },
+      "failure_count": 0,
+      "passed": false
+    },
+    "L0": {
+      "status": "SCORED",
+      "metrics": {
+        "candidate_count": 994,
+        "coverage_ratio_vs_b0": 1.0,
+        "valid_origin_count": 994,
+        "gt_missing_origin_count": 0,
+        "horizontal_velocity_error_mps": {
+          "count": 994,
+          "mean": 0.053278827503497855,
+          "rmse": 0.06843624796087049,
+          "p50": 0.04121991954427941,
+          "p95": 0.14475704629308847,
+          "max": 0.37258426160726354
+        },
+        "horizontal_velocity_rmse_mps": 0.06843624796087049,
+        "horizontal_velocity_p95_mps": 0.14475704629308847,
+        "rmse_ratio_vs_b0": 0.3971250331422474,
+        "lag_rmse_mps": {
+          "-0.10": 0.08258550972176988,
+          "-0.05": 0.07203946875010657,
+          "+0.00": 0.06843624796087049,
+          "+0.05": 0.07282043746662024,
+          "+0.10": 0.08394765531538435
+        },
+        "best_lag_s": 0.0,
+        "best_lag_rmse_mps": 0.06843624796087049,
+        "chronological_blocks": [
+          {
+            "block": 0,
+            "count": 199,
+            "rmse_mps": 0.054679905573651405,
+            "p95_mps": 0.1143999610315676
+          },
+          {
+            "block": 1,
+            "count": 199,
+            "rmse_mps": 0.07990591323429974,
+            "p95_mps": 0.16619918145982446
+          },
+          {
+            "block": 2,
+            "count": 199,
+            "rmse_mps": 0.06494768311755249,
+            "p95_mps": 0.14436873980156578
+          },
+          {
+            "block": 3,
+            "count": 199,
+            "rmse_mps": 0.06467632598614373,
+            "p95_mps": 0.127598198258165
+          },
+          {
+            "block": 4,
+            "count": 198,
+            "rmse_mps": 0.07514228404946552,
+            "p95_mps": 0.16023892761611525
+          }
+        ],
+        "worst_block_rmse_mps": 0.07990591323429974
+      },
+      "failure_count": 0,
+      "passed": true
+    }
+  },
+  "relative_velocity_scores": {
+    "quantity": "deck_minus_body_velocity_local_ned",
+    "candidate_count": 994,
+    "coverage": 1.0,
+    "gt_missing_count": 0,
+    "relative_velocity_rmse_mps": 0.06894143207345506,
+    "relative_velocity_p95_mps": 0.14736105723459333,
+    "chronological_blocks": [
+      {
+        "block": 0,
+        "count": 199,
+        "rmse_mps": 0.054939635366495446
+      },
+      {
+        "block": 1,
+        "count": 199,
+        "rmse_mps": 0.0798026217661864
+      },
+      {
+        "block": 2,
+        "count": 199,
+        "rmse_mps": 0.06559856546078825
+      },
+      {
+        "block": 3,
+        "count": 199,
+        "rmse_mps": 0.06563039761662379
+      },
+      {
+        "block": 4,
+        "count": 198,
+        "rmse_mps": 0.07597621575933494
+      }
+    ],
+    "worst_block_rmse_mps": 0.0798026217661864,
+    "lag_rmse_mps": {
+      "-0.10": 0.14286714072008733,
+      "-0.05": 0.09965741361104549,
+      "+0.00": 0.06894143207345506,
+      "+0.05": 0.07186210904580739,
+      "+0.10": 0.10580062334143787
+    },
+    "best_lag_s": 0.0,
+    "best_lag_rmse_mps": 0.06894143207345506
+  },
+  "relative_source_pass": true,
+  "conclusion": "INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_SUPPORTED",
+  "capture_contract": {
+    "manifest_gates": {
+      "scenario": true,
+      "seed": true,
+      "environment": true,
+      "clean_commit": true,
+      "record_camera_debug": true,
+      "record_uav_gt_velocity": true,
+      "safety_passed": true,
+      "planar_board_passed": true,
+      "dynamic_landing_window_truth_gate_passed": true
+    },
+    "raw_sensor": {
+      "schema_version": 1,
+      "episode": "/tmp/instantaneous_relative_velocity_heldout_20260906/rigid_body_motion_s1",
+      "bag": "/tmp/instantaneous_relative_velocity_heldout_20260906/rigid_body_motion_s1/bag",
+      "ground_truth_usage": "none; only precomputed safety/GT-false-open gate booleans are read",
+      "topics": {
+        "raw_image": "/world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/image",
+        "camera_info": "/world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/camera_info",
+        "vehicle_odometry": "/fmu/out/vehicle_odometry",
+        "optional_debug_image": "/aruco/debug_image",
+        "optional_pose": "/aruco/pose"
+      },
+      "missing_mandatory_topics": [],
+      "gate_thresholds": {
+        "pairing_tolerance_s": 0.05,
+        "minimum_camera_info_coverage": 0.99,
+        "minimum_raw_image_rate_hz": 20.0,
+        "debug_image_gate": null,
+        "pose_gate": null
+      },
+      "raw_image_sequence": {
+        "count": 1452,
+        "finite_count": 1452,
+        "invalid_count": 0,
+        "nonpositive_count": 0,
+        "backward_count": 0,
+        "duplicate_count": 0,
+        "first_stamp_s": 6.832,
+        "last_stamp_s": 54.716,
+        "duration_s": 47.884,
+        "effective_rate_hz": 30.302397460529612,
+        "pass": true
+      },
+      "camera_info_sequence": {
+        "count": 1451,
+        "finite_count": 1451,
+        "invalid_count": 0,
+        "nonpositive_count": 0,
+        "backward_count": 0,
+        "duplicate_count": 0,
+        "first_stamp_s": 6.868,
+        "last_stamp_s": 54.716,
+        "duration_s": 47.848,
+        "effective_rate_hz": 30.304296940310987,
+        "pass": true
+      },
+      "raw_image_to_camera_info": {
+        "reference_count": 1452,
+        "candidate_count": 1451,
+        "paired_count": 1452,
+        "missing_count": 0,
+        "coverage": 1.0,
+        "absolute_dt_s": {
+          "count": 1452,
+          "mean": 2.4793388429752394e-05,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0.036000000000000476
+        },
+        "tolerance_s": 0.05
+      },
+      "topic_counts": {
+        "/world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/image": 1452,
+        "/world/aruco/model/x500_mono_cam_down_0/link/camera_link/sensor/camera/camera_info": 1451,
+        "/fmu/out/vehicle_odometry": 4769,
+        "/aruco/debug_image": 716,
+        "/aruco/pose": 514
+      },
+      "optional_diagnostics": {
+        "debug_image_count": 716,
+        "pose_count": 514,
+        "mandatory_gate": false
+      },
+      "config_status": {
+        "detector_config": true,
+        "controller_config": true
+      },
+      "manifest_provenance": {
+        "git_commit": "23325f5cf879fdc8ce3c8ee6d7c07d26a37daa76",
+        "git_dirty": false,
+        "safety_passed": true,
+        "planar_board_passed": true,
+        "dynamic_landing_window_truth_gate_passed": true
+      },
+      "safety_counts": {
+        "descent_state": 0,
+        "contact": 0,
+        "nav_land": 0,
+        "disarm": 0
+      },
+      "gates": {
+        "raw_image_sequence": true,
+        "camera_info_sequence": true,
+        "raw_image_rate": true,
+        "camera_info_pairing": true,
+        "vehicle_odometry_present": true,
+        "detector_config_present": true,
+        "controller_config_present": true,
+        "git_clean": true,
+        "safety_gate_passed": true,
+        "planar_gate_passed": true,
+        "gt_false_open_gate_passed": true,
+        "no_descent_state": true,
+        "no_contact": true,
+        "no_nav_land": true,
+        "no_disarm": true
+      },
+      "conclusion": "RAW_VISUAL_SENSOR_INPUT_CONTRACT_PASS"
+    },
+    "native_gt": {
+      "schema_version": 1,
+      "episode": "/tmp/instantaneous_relative_velocity_heldout_20260906/rigid_body_motion_s1",
+      "runtime_source_accuracy_scored": false,
+      "topic": "/simulation/uav/ground_truth_odometry",
+      "raw_count": 3992,
+      "finite_ratio": 1.0,
+      "frame_exact": true,
+      "timestamp_strictly_monotonic": true,
+      "source_timing": {
+        "rate_hz": 83.33333333333334,
+        "period_s": {
+          "count": 3991,
+          "rmse": 0.012,
+          "p50": 0.012000000000000455,
+          "p95": 0.012000000000000455,
+          "max": 0.012000000000000455
+        }
+      },
+      "visual_origin_coverage": {
+        "image_count": 1452,
+        "latest_coverage": 0.9993112947658402,
+        "bracket_coverage": 0.9993112947658402,
+        "latest_age_s": {
+          "count": 1451,
+          "rmse": 0.004899542166264889,
+          "p50": 0.0039999999999995595,
+          "p95": 0.008000000000002672,
+          "max": 0.008000000000002672
+        },
+        "bracket_span_s": {
+          "count": 1451,
+          "rmse": 0.011999999999999999,
+          "p50": 0.012000000000000455,
+          "p95": 0.012000000000000455,
+          "max": 0.012000000000000455
+        }
+      },
+      "twist_semantics": {
+        "selected_twist_frame": "body",
+        "semantic_pass": true,
+        "hypothesis_pass": {
+          "world": false,
+          "body": true
+        },
+        "scores": {
+          "world": {
+            "linear": {
+              "count": 3990,
+              "rmse": 0.09115680177619255,
+              "p50": 0.05441437760677749,
+              "p95": 0.19635137494304575,
+              "max": 0.31283997211870457
+            },
+            "angular": {
+              "count": 3990,
+              "rmse": 0.05765691618838492,
+              "p50": 0.04720398668935988,
+              "p95": 0.10664653103509067,
+              "max": 0.13849772304504032
+            }
+          },
+          "body": {
+            "linear": {
+              "count": 3990,
+              "rmse": 0.03209275700103182,
+              "p50": 0.024718966225325177,
+              "p95": 0.052439639300553245,
+              "max": 0.12543786713923677
+            },
+            "angular": {
+              "count": 3990,
+              "rmse": 0.041842139469918306,
+              "p50": 0.02797603563914173,
+              "p95": 0.07944586906215276,
+              "max": 0.11053720160156019
+            }
+          }
+        },
+        "derivative_support_count": 3990,
+        "derivative_span_s": {
+          "count": 3990,
+          "rmse": 0.023999999999999997,
+          "p50": 0.02400000000000091,
+          "p95": 0.02400000000000091,
+          "max": 0.02400000000000091
+        },
+        "chronological_blocks": [
+          {
+            "block": 0,
+            "count": 798,
+            "rmse": 0.013635473995713111
+          },
+          {
+            "block": 1,
+            "count": 798,
+            "rmse": 0.03802774250508482
+          },
+          {
+            "block": 2,
+            "count": 798,
+            "rmse": 0.03545492995441396
+          },
+          {
+            "block": 3,
+            "count": 798,
+            "rmse": 0.03318679678128671
+          },
+          {
+            "block": 4,
+            "count": 798,
+            "rmse": 0.03404811844787842
+          }
+        ],
+        "worst_block_linear_rmse": 0.03802774250508482
+      },
+      "nondegenerate_linear": true,
+      "nondegenerate_angular": true,
+      "safety": {
+        "passed": true,
+        "shadow_safety_passed": true,
+        "planar_board_passed": true,
+        "dynamic_false_open_gate_passed": true,
+        "nav_land_count": 0,
+        "disarm_count": 0
+      },
+      "gates": {
+        "finite": true,
+        "nondegenerate_linear": true,
+        "nondegenerate_angular": true,
+        "source_rate": true,
+        "period_p95": true,
+        "latest_coverage": true,
+        "bracket_coverage": true,
+        "semantic": true,
+        "linear_rmse": true,
+        "linear_p95": true,
+        "angular_rmse": true,
+        "angular_p95": true,
+        "block_count": true,
+        "worst_block_linear_rmse": true,
+        "safety": true
+      },
+      "conclusion": "EXPLICIT_SIMULATOR_GT_VELOCITY_CAPTURE_CONTRACT_SUPPORTED_FOR_RUNTIME_SOURCE_SCORING"
+    },
+    "origin_support": {
+      "accepted_origins": 994,
+      "upstream_failure_counts": {
+        "missing_receipt": 0,
+        "motion_sample": 0,
+        "camera_twist": 0,
+        "b0_solve": 0
+      },
+      "input_count": 994,
+      "retention": 1.0,
+      "passed": true
+    }
+  }
+}

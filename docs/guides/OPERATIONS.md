@@ -1119,3 +1119,13 @@ python3 scripts/qualify_instantaneous_visual_relative_velocity.py \
 ```
 
 入口先检查manifest，再调用既有raw sensor/native-GT validators；失败即停止source评分。合格数据至少500个accepted origins，上游retention>=99%，再检查逐origin消去恒等式和原relative source精度门。新场景不要求回放design的固定982个origin或绝对误差，原design默认模式保持不变。capture/support/provenance失败exit2；完整支持/不支持结论exit0。R0公式、KLT和参数均不修改。
+
+持久归档：`results/instantaneous_relative_velocity_heldout_20260906.tar.gz`（1397346916 bytes，Git忽略）。SHA256=`7f5bd032691d2a5e0a5f36b833796cff22a9f947a046a8a6c5bc138ee8202b5e`。压缩后完整读回并逐一核对9个采集文件哈希，全部一致；归档包含validation日志与PX4参数快照。
+
+在仓库根目录核对归档后解包到新目录；解包后的episode可直接用于上面的评分命令：
+
+```bash
+sha256sum results/instantaneous_relative_velocity_heldout_20260906.tar.gz
+RELATIVE_RESTORE_DIR=$(mktemp -d)
+tar -xzf results/instantaneous_relative_velocity_heldout_20260906.tar.gz -C "$RELATIVE_RESTORE_DIR"
+```

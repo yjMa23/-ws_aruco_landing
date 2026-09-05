@@ -1,0 +1,38 @@
+{
+  "rigid_body_motion_s1/controller_config.yaml": {
+    "sha256": "418cc9a9358c2cdfc15fbc9595384557d61251d00750b8d3dbef2d0246665350",
+    "size_bytes": 16702
+  },
+  "rigid_body_motion_s1/detector_config.yaml": {
+    "sha256": "b9109f04b0cc71a9bff5edc5915d9f91cd910789142e191856b6b31be899ebd3",
+    "size_bytes": 1324
+  },
+  "rigid_body_motion_s1/dynamic_landing_window_truth_gate.json": {
+    "sha256": "5f0abf4cda8c346d990627cb7126a7c24c38dc024eb08f83c9126acfe37ee597",
+    "size_bytes": 313
+  },
+  "rigid_body_motion_s1/run.log": {
+    "sha256": "fcbb779b3b2967e533066b60b74b690519bf7f5f90f37f8a50beaca332a9ea09",
+    "size_bytes": 95623
+  },
+  "rigid_body_motion_s1/evaluation.json": {
+    "sha256": "bb0e0a4b016309c62618fec8aefadaadfecf5beb459af4313a4faf9377154b9f",
+    "size_bytes": 6668
+  },
+  "rigid_body_motion_s1/manifest.json": {
+    "sha256": "7977868e89169125bd8d4e1ee259183968cf886dc49c327183d30533eef0325b",
+    "size_bytes": 2336
+  },
+  "rigid_body_motion_s1/scenario_config.yaml": {
+    "sha256": "34525f1c74860900867eb241763ce98f5c4f5ae265f8abc2c5bf5461d6dda8a4",
+    "size_bytes": 444
+  },
+  "rigid_body_motion_s1/bag/metadata.yaml": {
+    "sha256": "333131546a7bba81afe61b9af64e4f2d756720959c94bba32f3de5d334575588",
+    "size_bytes": 60518
+  },
+  "rigid_body_motion_s1/bag/bag_0.db3": {
+    "sha256": "a37d7950ff24394d5d478080442a9f9feeb6c29fc791ff80587f3f1e1dee24aa",
+    "size_bytes": 8028164096
+  }
+}

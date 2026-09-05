@@ -23,7 +23,7 @@ Planar Board 在 IPPE 双解消歧后加入同帧全角点 `solvePnPRefineLM`，
 ```
 
 
-当前瞬时视觉相对速度已通过design资格化：relative RMSE/P95=`0.06397/0.13773 m/s`，尚未held-out或production；干净隔离构建与全仓测试 `570/570` 通过。见 [资格化结果](docs/results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。
+当前瞬时视觉相对速度通过design及一次prospective rigid-body held-out：held-out relative RMSE/P95=`0.06894/0.14736 m/s`，994/994样本；尚未production接管或闭环readiness验证。隔离构建与全仓 `570/570` 通过。见 [独立资格化](docs/results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_QUALIFICATION.md)。
 离线evaluator支持显式 `--held-out`，先验证独立采集契约再评分；R0与design保持不变。
 
 ## ROS 2 包

@@ -502,6 +502,8 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 
 瞬时视觉relative evaluator新增显式default-off `--held-out`入口，要求rigid_body_motion seed1、clean marine manifest及raw/native-GT采集门通过后才评分；上游retention>=99%、accepted origins>=500，保留原relative精度门。R0恢复函数与design提交逐字一致，既有design JSON分类回归通过，新增manifest/支持率/早停检查。该变化仅用于离线独立数据资格化，不新增production订阅或控制输出。
 
+瞬时视觉relative source完成一次prospective rigid-body held-out：clean generation/evaluation commit `23325f5`，marine rigid_body_motion seed1、7 m安全高度、30 s追踪记录。原始传感器/native-GT及episode Safety/Planar/false-open均PASS，descent/contact/NAV_LAND/Disarm全0。994/994 origins及upstream retention=100%，R0 relative RMSE/P95/worst-block=`0.06894/0.14736/0.07980 m/s`、best lag=0、failure/future-use=0；corrected reference-point及逐origin消去通过。冻结 `INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_SUPPORTED`。该结果未接管控制，online window仍0 open；端到端延迟NOT_MEASURED。隔离构建与全仓570 tests通过。见 [独立资格化](../results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_QUALIFICATION.md)。
+
 ## 13. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。
