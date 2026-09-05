@@ -500,6 +500,8 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 
 瞬时视觉相对速度R0已按plan `5a5f9f9` 通过固定combined design资格化：982/982 origins，relative RMSE/P95/worst-block=`0.06397/0.13773/0.07118 m/s`、best lag=0，candidate failure/future-use=0。R0直接使用measured-KLT瞬时相对twist及相机杆臂，不输入绝对VO/VLP线速度；R0与B0减同源body velocity的消去误差max=`4.48e-16 m/s`，B0/L0及corrected reference-point回放PASS。冻结 `INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_DESIGN_SUPPORTED`；尚未held-out或production，不能外推成readiness或下降能力。image-receipt端到端延迟因时钟未对齐明确NOT_MEASURED；同数据诊断修正复核后所有精度不变。隔离构建及全仓测试570项通过。见 [结果](../results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。
 
+瞬时视觉relative evaluator新增显式default-off `--held-out`入口，要求rigid_body_motion seed1、clean marine manifest及raw/native-GT采集门通过后才评分；上游retention>=99%、accepted origins>=500，保留原relative精度门。R0恢复函数与design提交逐字一致，既有design JSON分类回归通过，新增manifest/支持率/早停检查。该变化仅用于离线独立数据资格化，不新增production订阅或控制输出。
+
 ## 13. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。

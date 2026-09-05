@@ -567,7 +567,7 @@ Landing Window required duration           = 1.00 s
 
 ### 5.2 下一最高价值任务：瞬时视觉相对速度独立采集与资格化
 
-执行 [瞬时视觉相对速度独立采集与资格化](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_CAPTURE_QUALIFICATION.md)：先提交计划，增加并测试显式held-out评分模式、保持R0候选逐字不变；实现提交后，使用干净隔离worktree新增一次marine rigid_body_motion seed1、7 m安全高度、30 s追踪采集。
+执行 [瞬时视觉相对速度独立采集与资格化](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_CAPTURE_QUALIFICATION.md)：held-out评分模式的实现提交后，使用干净隔离worktree构建、回归并新增一次marine rigid_body_motion seed1、7 m安全高度、30 s追踪采集。
 
 先通过原始传感器输入、native-GT及episode Safety/Planar/false-open gate，再对唯一固定R0评分。保持relative RMSE/P95/worst-block `<=0.10/0.20/0.12 m/s`、coverage `>=99%`、固定lag门；不得根据held-out调参、换seed或重采。原reserved held-out不读取。
 

@@ -308,3 +308,5 @@ python3 scripts/finalize_paper_results.py \
 
 
 瞬时视觉相对速度R0已按plan `5a5f9f9` 通过固定combined design资格化：982/982 origins，relative RMSE/P95/worst-block=`0.06397/0.13773/0.07118 m/s`、best lag=0，candidate failure/future-use=0。R0直接使用measured-KLT瞬时相对twist及相机杆臂，不输入绝对VO/VLP线速度；R0与B0减同源body velocity的消去误差max=`4.48e-16 m/s`，B0/L0及corrected reference-point回放PASS。冻结 `INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_DESIGN_SUPPORTED`；尚未held-out或production，不能外推成readiness或下降能力。image-receipt端到端延迟因时钟未对齐明确NOT_MEASURED；同数据诊断修正复核后所有精度不变。隔离构建及全仓测试570项通过。见 [结果与JSON](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。manifest SHA256=`e57bdc17a8348df56718a1ebc7a6aed6be0d99c8c0ff7ca88db29289525944aa`；最终评分JSON SHA256=`2b9421cf59a6943d61da32cea1fa3465befc6778736e98742bd35438cff571c0`。
+
+瞬时视觉relative held-out evaluator接口已按plan `1e8fc4b`实现：R0函数与design逐字一致，默认design模式与冻结JSON分类回归通过；9项unit检查及全仓570 tests通过。此实现检查点没有采集或读取held-out Bag，provenance/支持率门的合成失败不属于飞行失败。后续prospective采集与评分记录见 [独立资格化](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_QUALIFICATION.md)。

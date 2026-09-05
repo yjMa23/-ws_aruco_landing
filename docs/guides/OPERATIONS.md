@@ -1108,3 +1108,14 @@ python3 scripts/qualify_instantaneous_visual_relative_velocity.py \
 ```
 
 输出包含B0/L0绝对速度回放、R0=S0消去误差、明确的relative velocity主评分、固定lag诊断及source gate。lag诊断同时移动deck/body GT查询，主精度始终在原始图像采样时间评分。环境、隔离colcon构建/测试和退出码约定沿用前两节；计划见 [瞬时视觉相对速度资格化](../plans/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。
+
+### 瞬时视觉相对速度 held-out 模式
+
+独立采集必须先按 [采集与资格化计划](../plans/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_CAPTURE_QUALIFICATION.md) 完成干净worktree的rigid_body_motion seed1安全高度实验。评分显式启用：
+
+```bash
+python3 scripts/qualify_instantaneous_visual_relative_velocity.py \
+  "$HELDOUT_EPISODE_DIR" --held-out > "$HELDOUT_RESULT_JSON"
+```
+
+入口先检查manifest，再调用既有raw sensor/native-GT validators；失败即停止source评分。合格数据至少500个accepted origins，上游retention>=99%，再检查逐origin消去恒等式和原relative source精度门。新场景不要求回放design的固定982个origin或绝对误差，原design默认模式保持不变。capture/support/provenance失败exit2；完整支持/不支持结论exit0。R0公式、KLT和参数均不修改。

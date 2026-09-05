@@ -2,7 +2,9 @@
 from pathlib import Path
 from types import SimpleNamespace
 import inspect
+import json
 import sys
+import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -13,6 +15,38 @@ import qualify_instantaneous_visual_relative_velocity as subject
 
 
 class RelativeFlowTest(unittest.TestCase):
+    def test_heldout_manifest_requires_frozen_capture_and_safety(self):
+        manifest = {'scenario': 'rigid_body_motion', 'seed': 1, 'environment': 'marine',
+                    'git_dirty': False, 'git_commit': 'frozen', 'record_camera_debug': True,
+                    'record_uav_gt_velocity': True, 'safety_passed': True,
+                    'planar_board_passed': True, 'dynamic_landing_window_truth_gate_passed': True}
+        self.assertTrue(all(subject.heldout_manifest_gates(manifest).values()))
+        for key, value in [('seed', 2), ('git_dirty', True), ('scenario', 'combined'),
+                           ('record_uav_gt_velocity', False), ('safety_passed', False)]:
+            self.assertFalse(all(subject.heldout_manifest_gates({**manifest, key: value}).values()))
+        self.assertFalse(all(subject.heldout_manifest_gates({}).values()))
+
+    def test_heldout_support_uses_original_input_denominator(self):
+        self.assertTrue(subject.heldout_support_gate(500, {'motion_sample': 5})['passed'])
+        self.assertFalse(subject.heldout_support_gate(500, {'motion_sample': 6})['passed'])
+        self.assertFalse(subject.heldout_support_gate(499, {})['passed'])
+        self.assertAlmostEqual(subject.heldout_support_gate(500, {'motion_sample': 5})['retention'], 500 / 505)
+        self.assertFalse(subject.heldout_support_gate(500, {'motion_sample': -1})['passed'])
+
+    def test_heldout_manifest_failure_stops_before_bag_access(self):
+        with tempfile.TemporaryDirectory() as directory:
+            episode = Path(directory)
+            (episode / 'manifest.json').write_text('{}')
+            with patch.object(subject.residual, 'generate_runtime_origins', side_effect=AssertionError('no bag access')):
+                result = subject.evaluate(episode, held_out=True)
+        self.assertEqual(result['conclusion'], subject.HELDOUT_CAPTURE_FAILED)
+        self.assertEqual(result['relative_velocity_scores']['status'], 'NOT_RUN_CAPTURE_GATE')
+
+    def test_design_frozen_result_classification_unchanged(self):
+        result = json.loads((Path(__file__).resolve().parents[3] / 'docs/results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.json').read_text())
+        passed = subject.quality_pass(result['relative_velocity_scores'], sum(result['failures'].values()) + result['future_use_count'])
+        self.assertEqual(subject.classify(result['provenance']['passed'], passed), result['conclusion'])
+
     def test_translation_cancels_with_rotation_and_lever_arm(self):
         rotation = np.array([[0., -1., 0.], [1., 0., 0.], [0., 0., 1.]])
         u = np.array([.2, -.3, .1])

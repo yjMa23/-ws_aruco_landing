@@ -20,11 +20,39 @@ import diagnose_tracked_board_optical_flow_velocity_error_source_oracle as track
 import evaluate_instantaneous_camera_twist_visual_deck_velocity as instant
 import qualify_causal_camera_linear_velocity_smoothing_fusion as source_check
 import qualify_causal_vehicle_odometry_linear_velocity_extrapolator as predecessor
+import validate_raw_visual_sensor_input_contract as sensor_contract
+import validate_simulator_gt_velocity_capture as gt_contract
 from evaluate_raw_image_multiframe_planar_board_twist import quaternion_to_rotation_matrix
 
 PROVENANCE_MISMATCH = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_PROVENANCE_MISMATCH'
 DESIGN_SUPPORTED = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_DESIGN_SUPPORTED'
 NOT_SUPPORTED = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_NOT_SUPPORTED'
+HELDOUT_SUPPORTED = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_SUPPORTED'
+HELDOUT_NOT_SUPPORTED = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_NOT_SUPPORTED'
+HELDOUT_CAPTURE_FAILED = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_CAPTURE_CONTRACT_FAILED'
+HELDOUT_SUPPORT_FAILED = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_SUPPORT_FAILED'
+HELDOUT_PROVENANCE_FAILED = 'INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_PROVENANCE_MISMATCH'
+
+
+def heldout_manifest_gates(manifest):
+    return {
+        'scenario': manifest.get('scenario') == 'rigid_body_motion',
+        'seed': type(manifest.get('seed')) is int and manifest['seed'] == 1,
+        'environment': manifest.get('environment') == 'marine',
+        'clean_commit': manifest.get('git_dirty') is False and bool(manifest.get('git_commit')),
+        **{name: manifest.get(name) is True for name in (
+            'record_camera_debug', 'record_uav_gt_velocity', 'safety_passed',
+            'planar_board_passed', 'dynamic_landing_window_truth_gate_passed')},
+    }
+
+
+def heldout_support_gate(count, failures):
+    valid = all(type(value) is int and value >= 0 for value in failures.values())
+    total = count + sum(failures.values()) if valid else 0
+    retention = count / total if total > 0 else 0.
+    return {'accepted_origins': count, 'upstream_failure_counts': failures,
+            'input_count': total, 'retention': retention,
+            'passed': bool(valid and count >= 500 and retention >= .99)}
 
 
 def recover_relative_velocity(relative_camera_velocity, rotation_ned_camera, rotation_ned_body,
@@ -100,11 +128,32 @@ def classify(provenance_pass, source_pass):
     return PROVENANCE_MISMATCH if not provenance_pass else DESIGN_SUPPORTED if source_pass else NOT_SUPPORTED
 
 
-def evaluate(episode):
+def evaluate(episode, held_out=False):
+    manifest = episode / 'manifest.json'
+    capture = {}
+    if held_out:
+        capture['manifest_gates'] = heldout_manifest_gates(json.loads(manifest.read_text()))
+        if all(capture['manifest_gates'].values()):
+            capture['raw_sensor'] = sensor_contract.evaluate_episode(episode)
+            capture['native_gt'] = gt_contract.evaluate_episode(episode)
+            # This legacy validator has a fixed design-role label; role is owned by this caller.
+            capture['native_gt'].pop('held_out_accessed', None)
+        if (not all(capture['manifest_gates'].values())
+                or capture['raw_sensor']['conclusion'] != sensor_contract.PASS
+                or capture['native_gt']['conclusion'] != gt_contract.CONTRACT_SUPPORTED):
+            return {'episode': str(episode), 'held_out_accessed': True, 'capture_contract': capture,
+                    'relative_velocity_scores': {'status': 'NOT_RUN_CAPTURE_GATE'},
+                    'conclusion': HELDOUT_CAPTURE_FAILED}
     runtime = residual.generate_runtime_origins(episode)
     motion = instant.load_motion_release_support(episode)
     origins = runtime['origins']
     count = len(origins)
+    if held_out:
+        capture['origin_support'] = heldout_support_gate(count, runtime['failure_counts'])
+        if not capture['origin_support']['passed']:
+            return {'episode': str(episode), 'held_out_accessed': True, 'capture_contract': capture,
+                    'relative_velocity_scores': {'status': 'NOT_RUN_SUPPORT_GATE'},
+                    'conclusion': HELDOUT_SUPPORT_FAILED}
     translation = np.asarray(runtime['camera_translation'])
     rotation_body_camera = quaternion_to_rotation_matrix(runtime['camera_orientation'])
     relative_records, constructed = [], []
@@ -174,7 +223,7 @@ def evaluate(episode):
     replay = {}
     for name, old in [('B0', 'H0'), ('L0', 'L0')]:
         previous = expected['deck_velocity_scores'][old]
-        replay[name] = predecessor._metric_replay(
+        replay[name] = 'NOT_APPLICABLE_NEW_EPISODE' if held_out else predecessor._metric_replay(
             absolute_scores[name]['metrics'], previous['horizontal_velocity_rmse_mps'],
             previous['horizontal_velocity_p95_mps'], previous['worst_block_rmse_mps'], previous['best_lag_s'])
     frame = audit.validate_gt_twist_frame(support['gt'])
@@ -183,16 +232,17 @@ def evaluate(episode):
                   'absolute_replay_max_error_mps': absolute_replay_max,
                   'relative_cancellation_max_error_mps': cancellation_max,
                   'native_gt_frame': frame, 'reference_point': point, 'missing_gt': missing_gt}
-    provenance['passed'] = bool(count == 982 and all(replay.values()) and missing_gt == 0
+    provenance['passed'] = bool((held_out or (count == 982 and all(replay.values()))) and missing_gt == 0
                                 and frame.get('passed', False) and point.get('passed', False)
                                 and absolute_replay_max <= 1e-12 and cancellation_max <= 1e-12)
-    relative_scores = score_relative(relative_records, deck, support['gt'], count)
-    passed = quality_pass(relative_scores, sum(failures.values()) + future_use_count)
-    manifest = episode / 'manifest.json'
-    return {'schema_version': 1, 'episode': str(episode), 'plan_commit': '5a5f9f9',
+    relative_scores = (score_relative(relative_records, deck, support['gt'], count)
+                       if not held_out or provenance['passed'] else {'status': 'NOT_RUN_PROVENANCE_GATE'})
+    passed = ('coverage' in relative_scores
+              and quality_pass(relative_scores, sum(failures.values()) + future_use_count))
+    result = {'schema_version': 1, 'episode': str(episode), 'plan_commit': '1e8fc4b' if held_out else '5a5f9f9',
             'generation_commit': json.loads(manifest.read_text())['git_commit'],
             'input_manifest_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest(),
-            'held_out_accessed': False, 'ground_truth_offline_only': True,
+            'held_out_accessed': held_out, 'ground_truth_offline_only': True,
             'provenance': provenance, 'failures': dict(failures), 'future_use_count': future_use_count,
             'motion_age_s': source_check.scoring._summary(ages),
             'frame_pair_dt_s': source_check.scoring._summary(pair_dt),
@@ -203,14 +253,22 @@ def evaluate(episode):
             'absolute_provenance_scores': absolute_scores,
             'relative_velocity_scores': relative_scores, 'relative_source_pass': passed,
             'conclusion': classify(provenance['passed'], passed)}
+    if held_out:
+        result['capture_contract'] = capture
+        result['conclusion'] = (HELDOUT_PROVENANCE_FAILED if not provenance['passed']
+                                else HELDOUT_SUPPORTED if passed else HELDOUT_NOT_SUPPORTED)
+    return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('episode', type=Path)
-    result = evaluate(parser.parse_args().episode)
+    parser.add_argument('--held-out', action='store_true', help='qualify the pre-registered prospective rigid-body capture')
+    args = parser.parse_args()
+    result = evaluate(args.episode, held_out=args.held_out)
     print(json.dumps(result, indent=2, allow_nan=False))
-    return 2 if result['conclusion'] == PROVENANCE_MISMATCH else 0
+    return 2 if result['conclusion'] in (PROVENANCE_MISMATCH, HELDOUT_CAPTURE_FAILED,
+                                       HELDOUT_SUPPORT_FAILED, HELDOUT_PROVENANCE_FAILED) else 0
 
 
 if __name__ == '__main__':
