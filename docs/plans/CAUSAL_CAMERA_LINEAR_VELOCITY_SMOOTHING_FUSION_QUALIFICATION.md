@@ -14,7 +14,7 @@ VO 与 VLP 都是 PX4 状态输出，不假设独立、白噪声或无偏。短�
 
 所有线速度为 local NED，单位 m/s；角速度为 body FRD，单位 rad/s。使用既有 PX4→ROS mapper 和 effective release 次序。图像采样时刻为 `t_I`，收到图像时刻为 `r_I`。VO 样本含采样时间、release、NED velocity、rotation、angular velocity 和 reset_counter；VLP 样本及其 vxy/vz reset 使用既有 loader 的有效性契约。
 
-候选只能使用 `sample_time <= t_I` 且 `effective_release <= r_I` 的样本。历史严格递增、同一 reset 段、全部有限。VO latest age 不超过 `0.020 s`；N 样本总跨度不超过 `0.10 s`。M3/M5/M9 分别独立检查数量，不能因 M9 不可用否决 M3。VLP 沿用既有 latest-prior selector 的冻结有效期，不放宽 mapper 或时间门。
+候选只能使用 `sample_time <= t_I` 且 `effective_release <= r_I` 的样本。历史严格递增、同一 reset 段、全部有限。VO latest age 不超过 `0.020 s`；N 样本总跨度不超过 `0.10 s`。M3/M5/M9 分别独立检查数量，不能因 M9 不可用否决 M3。VLP 复用既有 latest-prior selector，但该 selector 本身不检查最大 age；本轮 F0 显式预注册 VLP age `<=0.030 s`，超时失效，不使用无限期 hold。不修改 mapper。
 
 输出是每个 origin 的候选相机 NED 线速度、有效性及失败原因；无效不作 baseline fallback 后冒充 candidate coverage。
 
