@@ -305,3 +305,6 @@ python3 scripts/finalize_paper_results.py \
 
 
 因果相机线速度平滑/融合资格化已按计划 `34cd261` 完成：M3/M5/M9/F0 coverage均100%，source RMSE分别为 `0.08317/0.08505/0.09359/0.08294 m/s`，均未通过 `0.08 m/s` 门；VO/VLP误差相关约 `0.991/0.993`。冻结 `CAUSAL_CAMERA_LINEAR_SMOOTHING_FUSION_NOT_SUPPORTED`，四个候选下游按规则未运行，未访问rigid held-out、未修改production。H0/L0与corrected reference-point replay通过；全新隔离构建及全仓测试 `569 tests, 0 errors, 0 failures, 0 skipped`。见 [结果与JSON](CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)。输入 manifest SHA256=`e57bdc17a8348df56718a1ebc7a6aed6be0d99c8c0ff7ca88db29289525944aa`；评分 JSON SHA256=`0eb0cf1fb25394fccba6d4dd9c1d888ae2bb0a0c2151f8b94ebea2c4a2944a6a`。
+
+
+瞬时视觉相对速度R0已按plan `5a5f9f9` 通过固定combined design资格化：982/982 origins，relative RMSE/P95/worst-block=`0.06397/0.13773/0.07118 m/s`、best lag=0，candidate failure/future-use=0。R0直接使用measured-KLT瞬时相对twist及相机杆臂，不输入绝对VO/VLP线速度；R0与B0减同源body velocity的消去误差max=`4.48e-16 m/s`，B0/L0及corrected reference-point回放PASS。冻结 `INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_DESIGN_SUPPORTED`；尚未held-out或production，不能外推成readiness或下降能力。image-receipt端到端延迟因时钟未对齐明确NOT_MEASURED；同数据诊断修正复核后所有精度不变。隔离构建及全仓测试570项通过。见 [结果与JSON](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。manifest SHA256=`e57bdc17a8348df56718a1ebc7a6aed6be0d99c8c0ff7ca88db29289525944aa`；最终评分JSON SHA256=`2b9421cf59a6943d61da32cea1fa3465befc6778736e98742bd35438cff571c0`。

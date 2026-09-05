@@ -3,7 +3,7 @@
 ROS 2 C++17 精准降落控制包，负责 PX4 Offboard、船舶 GNSS 会合、ArUco 视觉接管、甲板估计与预测、水平跟踪、相对下降、触地确认和接触后保持。
 
 
-当前因果相机线速度平滑/融合资格化已完成：四个候选均未通过source精度门，未运行候选下游或访问held-out；干净隔离构建与全仓测试 `569/569` 通过。见 [资格化结果](../../docs/results/CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)。
+当前瞬时视觉相对速度已通过design资格化：relative RMSE/P95=`0.06397/0.13773 m/s`，尚未held-out或production；干净隔离构建与全仓测试 `570/570` 通过。见 [资格化结果](../../docs/results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。
 
 ## 输入
 

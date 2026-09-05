@@ -565,15 +565,15 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：瞬时视觉相对速度资格化
+### 5.2 下一最高价值任务：瞬时视觉相对速度独立采集与资格化
 
-执行 [瞬时视觉相对速度的平移消去与设计资格化](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)：先提交计划，再实现和评分唯一固定 R0 候选。
+执行 [瞬时视觉相对速度独立采集与资格化](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_CAPTURE_QUALIFICATION.md)：先提交计划，增加并测试显式held-out评分模式、保持R0候选逐字不变；实现提交后，使用干净隔离worktree新增一次marine rigid_body_motion seed1、7 m安全高度、30 s追踪采集。
 
-本轮直接检验最终控制实际需要的 `v_deck-v_uav`：复用原始measured-KLT与瞬时刚体solver，用相机杆臂项恢复relative velocity，不经过绝对相机线速度。既有位姿历史quadratic-fit负结果保持关闭，不调整KLT、角速度、姿态或Board参数。
+先通过原始传感器输入、native-GT及episode Safety/Planar/false-open gate，再对唯一固定R0评分。保持relative RMSE/P95/worst-block `<=0.10/0.20/0.12 m/s`、coverage `>=99%`、固定lag门；不得根据held-out调参、换seed或重采。原reserved held-out不读取。
 
-必须先通过B0/L0回放和R0=S0平移消去数值契约；relative source保持 RMSE/P95/worst-block `<=0.10/0.20/0.12 m/s`、coverage `>=99%`、固定lag门。Design未通过不访问rigid held-out，通过后先提交独立held-out计划。独立数据和source通过也不能替代control-time对齐、production shadow、安全高度闭环readiness以及后续预测/下降/触地验收。
+通过后才另行设计production shadow和真实image callback/control-time时序记录；当前跨storage/simulation时钟的端到端延迟仍为NOT_MEASURED。source通过不能替代安全高度闭环连续readiness、动态下降参考或触地验收。
 
-GT仅用于离线relative真值评分，不进入候选或production。绝对甲板速度/加速度的精度与预测问题仍保留；不得将relative量通过解释成absolute预测已完成，也不继续搜索同源速度平滑或融合参数。
+GT只用于离线relative真值评分；绝对甲板速度/加速度的预测问题继续保留。不搜索同源平滑/融合参数，不重新打开已失败的位姿quadratic-fit、KLT或角速度/姿态调参路线。
 
 同时新增一个**论文传统基线强化子线**，近期第一任务为 **High-Speed Constant-Velocity Relative-MPC Benchmark Design & Control-Envelope Qualification**。该任务不修改 Dynamic Landing Readiness 已冻结结论，也不授权 dynamic descent/contact；目标只是先建立 `2/4/6 m/s` 高速匀速工况能否被当前 PX4 + outer-loop 控制结构公平测试的能力边界。必须先输出理论/构建/验收计划并提交，再允许新增 scenario/profile 或调整独立高速 benchmark 参数快照。
 

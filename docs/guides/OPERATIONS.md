@@ -1096,3 +1096,15 @@ python3 scripts/qualify_causal_camera_linear_velocity_smoothing_fusion.py \
 ```
 
 输出包含 H0/L0 replay、source/deck gate、平均历史年龄、VO/VLP 配对误差相关性和选择结果。`NOT_RUN_SOURCE_GATE` 表示源精度未通过，下游未运行；不能解释成下游成功或零误差。provenance 失败返回 exit 2，其余完整结论返回 exit 0。计划见 [平滑与融合资格化](../plans/CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)。
+
+### 瞬时视觉相对速度离线资格化
+
+此检查使用同一固定 design `EPISODE_DIR`，输出为deck-minus-body相对速度，不是absolute deck velocity。候选只使用瞬时相对光流、姿态/角速度和相机杆臂；GT仅作独立评分，不能将此检查通过视为下降授权。
+
+```bash
+python3 src/aruco_precision_landing_cpp/test/test_instantaneous_visual_relative_velocity.py
+python3 scripts/qualify_instantaneous_visual_relative_velocity.py \
+  "$EPISODE_DIR" > /tmp/instantaneous_relative_velocity_qualification.json
+```
+
+输出包含B0/L0绝对速度回放、R0=S0消去误差、明确的relative velocity主评分、固定lag诊断及source gate。lag诊断同时移动deck/body GT查询，主精度始终在原始图像采样时间评分。环境、隔离colcon构建/测试和退出码约定沿用前两节；计划见 [瞬时视觉相对速度资格化](../plans/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。

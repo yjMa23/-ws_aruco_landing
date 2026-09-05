@@ -498,6 +498,8 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 
 因果相机线速度平滑/融合资格化已按计划 `34cd261` 完成：M3/M5/M9/F0 coverage均100%，source RMSE分别为 `0.08317/0.08505/0.09359/0.08294 m/s`，均未通过 `0.08 m/s` 门；VO/VLP误差相关约 `0.991/0.993`。冻结 `CAUSAL_CAMERA_LINEAR_SMOOTHING_FUSION_NOT_SUPPORTED`，四个候选下游按规则未运行，未访问rigid held-out、未修改production。H0/L0与corrected reference-point replay通过；全新隔离构建及全仓测试 `569 tests, 0 errors, 0 failures, 0 skipped`。见 [资格化结果](../results/CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)。
 
+瞬时视觉相对速度R0已按plan `5a5f9f9` 通过固定combined design资格化：982/982 origins，relative RMSE/P95/worst-block=`0.06397/0.13773/0.07118 m/s`、best lag=0，candidate failure/future-use=0。R0直接使用measured-KLT瞬时相对twist及相机杆臂，不输入绝对VO/VLP线速度；R0与B0减同源body velocity的消去误差max=`4.48e-16 m/s`，B0/L0及corrected reference-point回放PASS。冻结 `INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_DESIGN_SUPPORTED`；尚未held-out或production，不能外推成readiness或下降能力。image-receipt端到端延迟因时钟未对齐明确NOT_MEASURED；同数据诊断修正复核后所有精度不变。隔离构建及全仓测试570项通过。见 [结果](../results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)。
+
 ## 13. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。
