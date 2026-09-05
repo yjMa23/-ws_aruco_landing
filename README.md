@@ -1,5 +1,7 @@
 # ws_aruco_landing
 
+视觉相对twist C++数学核心已通过design982和独立rigid994个样本的实现等价性验证，最大水平速度差异约1.06e-14 m/s；全仓575 tests通过。完整KLT在线前端、真实时序与控制接管仍未验证，见 [结果](docs/results/VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY.md)。
+
 基于 ROS 2 Humble、PX4 SITL 和 Gazebo Harmonic 的移动船舶无人机自主降落传统基线。
 
 系统已经实现船舶 GNSS 会合、ArUco 视觉接管、甲板状态估计与预测、移动目标跟踪、着陆窗口、相对高度下降、多源触地确认和接触后保持。水平控制默认使用加速度感知的规则式跟踪，也可显式启用四状态相对 MPC。

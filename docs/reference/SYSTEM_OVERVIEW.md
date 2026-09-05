@@ -504,6 +504,8 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 
 瞬时视觉relative source完成一次prospective rigid-body held-out：clean generation/evaluation commit `23325f5`，marine rigid_body_motion seed1、7 m安全高度、30 s追踪记录。原始传感器/native-GT及episode Safety/Planar/false-open均PASS，descent/contact/NAV_LAND/Disarm全0。994/994 origins及upstream retention=100%，R0 relative RMSE/P95/worst-block=`0.06894/0.14736/0.07980 m/s`、best lag=0、failure/future-use=0；corrected reference-point及逐origin消去通过。冻结 `INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_SUPPORTED`。该结果未接管控制，online window仍0 open；端到端延迟NOT_MEASURED。隔离构建与全仓570 tests通过。见 [独立资格化](../results/INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_QUALIFICATION.md)。
 
+瞬时视觉relative twist的ROS-free C++核心随后按plan `ffcbf12` 完成：复用OpenCV SVD，在detector求零gyro相机旋转系twist，再用原角速度/杆臂恢复R0。固定design982与prospective rigid994个origin全部有效；C++对Python水平差异max分别`8.53e-15/1.06e-14 m/s`，relative精度及best lag=0均保持，冻结 `VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY_PASS`。隔离三包构建与575 tests通过。没有改动PnP/KLT前端、ROS回调、MPC或安全门；端到端时序与在线source覆盖仍未验证。见 [C++等价性结果](../results/VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY.md)。
+
 ## 13. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。

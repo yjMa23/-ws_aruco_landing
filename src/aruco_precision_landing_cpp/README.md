@@ -1,5 +1,7 @@
 # aruco_precision_landing_cpp
 
+视觉相对twist C++数学核心已通过design982和独立rigid994个样本的实现等价性验证，最大水平速度差异约1.06e-14 m/s；全仓575 tests通过。完整KLT在线前端、真实时序与控制接管仍未验证，见 [结果](../../docs/results/VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY.md)。
+
 ROS 2 C++17 精准降落控制包，负责 PX4 Offboard、船舶 GNSS 会合、ArUco 视觉接管、甲板估计与预测、水平跟踪、相对下降、触地确认和接触后保持。
 
 

@@ -1129,3 +1129,38 @@ sha256sum results/instantaneous_relative_velocity_heldout_20260906.tar.gz
 RELATIVE_RESTORE_DIR=$(mktemp -d)
 tar -xzf results/instantaneous_relative_velocity_heldout_20260906.tar.gz -C "$RELATIVE_RESTORE_DIR"
 ```
+
+### 视觉相对 twist C++ 核心等价性
+
+此核心只处理已建立对应关系的角点，不改变 detector 回调或控制路径。C++17 使用已有 OpenCV 4.5.4 core；测试回放入口复用既有离线资格化模块，其测试依赖现已在 detector/package.xml 显式声明。Ubuntu 22.04 的已验证版本为 Python 3.10.12、NumPy 1.21.5、OpenCV Python 4.5.4、SciPy 1.8.0、PyYAML 5.4.1；均来自系统软件包，不新增 pip 环境：
+
+```bash
+sudo apt-get install libopencv-dev python3 python3-numpy python3-opencv python3-scipy python3-yaml
+```
+
+先按第1节设置并加载 ROS、PX4 messages 和 solver 前缀。从仓库根目录使用新建的隔离构建目录：
+
+```bash
+TWIST_VERIFY_ROOT=$(mktemp -d)
+colcon --log-base "$TWIST_VERIFY_ROOT/log" build \
+  --build-base "$TWIST_VERIFY_ROOT/build" --install-base "$TWIST_VERIFY_ROOT/install" \
+  --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+colcon --log-base "$TWIST_VERIFY_ROOT/log" test \
+  --build-base "$TWIST_VERIFY_ROOT/build" --install-base "$TWIST_VERIFY_ROOT/install"
+colcon test-result --test-result-base "$TWIST_VERIFY_ROOT/build" --verbose
+TWIST_PROBE="$TWIST_VERIFY_ROOT/build/aruco_detector/visual_relative_twist_replay"
+```
+
+预期产物为原三个包及 test-only `visual_relative_twist_replay`。探针仅在 BUILD_TESTING 时构建，不安装为 ROS 节点；传输格式为每origin的track数、dt、camera系deck-center三个数，随后每track的米制位置三个数及前后归一化像点各两个数。测试传输最多4096 tracks；解析或长度失败exit2，数值拒绝输出INVALID，成功输出OK及w/gamma/rank/condition。
+
+`DESIGN_EPISODE_DIR` 指向冻结 combined design，`HELDOUT_EPISODE_DIR` 指向 generation commit 23325f5 的prospective rigid episode。必须顺序执行，design失败不得执行held-out：
+
+```bash
+python3 scripts/qualify_visual_relative_twist_cpp_parity.py "$DESIGN_EPISODE_DIR" \
+  --probe "$TWIST_PROBE" > "$TWIST_VERIFY_ROOT/design.json" && \
+python3 scripts/qualify_visual_relative_twist_cpp_parity.py "$HELDOUT_EPISODE_DIR" \
+  --probe "$TWIST_PROBE" --held-out --design-result "$TWIST_VERIFY_ROOT/design.json" \
+  > "$TWIST_VERIFY_ROOT/heldout.json"
+```
+
+评分器先检查冻结manifest和原资格化回放，再检查982/994个原始origin。held-out入口在读数据前要求design通过且probe/evaluator哈希未变。C++候选固定后才加载GT评分；成功exit0、数值门失败exit2，其他契约失败抛错并非零退出。保存两份JSON、构建/测试日志和探针输入哈希；不得将数学等价性解释为完整视觉前端实时性或控制收益。

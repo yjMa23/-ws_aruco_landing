@@ -4,6 +4,8 @@
 
 当前默认配置面向 PX4 Gazebo `aruco` world 中的 `gz_x500_mono_cam_down` 下视单目相机。
 
+新增 ROS-free `visual_relative_twist` 核心，用已有 OpenCV SVD 从角点对应求相机旋转系相对 twist；design982及独立rigid994样本实现等价性已通过，最大水平速度差异约1.06e-14 m/s；尚未接入节点回调。接口与失败门见头文件，构建和固定数据回放见 [操作指南](../../docs/guides/OPERATIONS.md#视觉相对-twist-c-核心等价性)。
+
 ## 运行系统环境
 
 推荐 / 已验证的运行环境如下：

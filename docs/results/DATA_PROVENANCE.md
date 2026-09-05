@@ -315,3 +315,9 @@ python3 scripts/finalize_paper_results.py \
 瞬时视觉relative source完成一次prospective rigid-body held-out：clean generation/evaluation commit `23325f5`，marine rigid_body_motion seed1、7 m安全高度、30 s追踪记录。原始传感器/native-GT及episode Safety/Planar/false-open均PASS，descent/contact/NAV_LAND/Disarm全0。994/994 origins及upstream retention=100%，R0 relative RMSE/P95/worst-block=`0.06894/0.14736/0.07980 m/s`、best lag=0、failure/future-use=0；corrected reference-point及逐origin消去通过。冻结 `INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_SUPPORTED`。该结果未接管控制，online window仍0 open；端到端延迟NOT_MEASURED。隔离构建与全仓570 tests通过。见 [结果](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_QUALIFICATION.md)、[9文件数据哈希](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_HELDOUT_DATA_HASHES.json)。评分JSON SHA256=`458eddf88604b4e7e2d73fe75ffc119709ade38d756fd4860fdc14e6b781746c`。
 
 持久归档：`results/instantaneous_relative_velocity_heldout_20260906.tar.gz`（1397346916 bytes，Git忽略）。SHA256=`7f5bd032691d2a5e0a5f36b833796cff22a9f947a046a8a6c5bc138ee8202b5e`。压缩后完整读回并逐一核对9个采集文件哈希，全部一致；归档包含validation日志与PX4参数快照。
+
+视觉相对twist C++核心按plan `ffcbf12` 在原design982、再在prospective rigid994 origins完成STAGING_PARITY_PASS，原数据manifest未变。C++/Python水平差异max为8.53e-15/1.06e-14 m/s，原相对精度与lag保持。完整结果见 [C++等价性](VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY.md)，归档日志/实际probe/逐产物哈希位于 `results/visual_relative_twist_cpp_parity_20260906/`。隔离三包构建及575 tests通过，无新SITL或控制权限。
+
+`VISUAL_RELATIVE_TWIST_CPP_DESIGN_PARITY.json` SHA256=`63195add7afaa2f67a8d123f4bbd20304105153aee63937b3c50d410c42c9b1b`。
+
+`VISUAL_RELATIVE_TWIST_CPP_HELDOUT_PARITY.json` SHA256=`d7354537330a9bc85ad45dbf2f489ccf1d1803014c0c757de8166c8b18e3bf58`。

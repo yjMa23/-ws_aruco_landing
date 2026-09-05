@@ -565,15 +565,15 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：C++相对twist核心与分工等价性
+### 5.2 下一最高价值主线：在线视觉相对速度shadow与真实时序
 
-执行 [视觉相对twist C++核心与分工等价性](VISUAL_RELATIVE_TWIST_CPP_CORE_AND_STAGING_PARITY.md)：先提交理论/构建计划，test-first移植ROS-free视觉端twist核心，验证无gyro视觉解加角速度项后与冻结R0相同。
+先冻结完整的在线理论、接口、构建和分级验收计划，再实现默认关闭的Marine安全高度shadow。复用detector已有灰度图、角点、PnP及C++相对twist核心，移植原KLT前端并保留阈值与previous-frame/reset语义；landing端复用Px4RosTimeMapper，补齐latest-prior姿态/角速度的sample与release记录。不得复制PX4时间映射到detector，也不得改写现有生产位姿历史。
 
-复用detector已有OpenCV，核心不输入PX4/GT/绝对线速度；不修改现有PnP/KLT阈值或生产回调。先在冻结design的982个origin验证C++/Python及代数等价，design parity通过后才在新prospective held-out的994个origin执行相同实现检查。不得在held-out上调参，不读取旧reserved held-out。
+计划必须明确标准ROS消息及同一image stamp下的原子性/配对契约、真实image callback/publish/consumer/control时间、steady处理耗时、回调乱序、reset、缺失和stale行为。端到端延迟仍为NOT_MEASURED，不能用rosbag storage与simulation时间相减，也不能把VehiclePoseHistory插值当成已具备角速度查询。
 
-核心通过后，另行完整设计标准ROS消息、真实image callback/publish/consumer/control时序和default-off production shadow。当前端到端延迟仍为NOT_MEASURED；现有VehiclePoseHistory不含角速度/release信息，不能把其插值查询直接当成已资格化的latest-prior source。
+先证明完整视觉前端与冻结Python的一致性和同输入隔离，再验证在线覆盖、source精度、时序和资源；static/rollpitch回归通过后才计划dynamic safe-altitude控制A/B与连续true readiness>=1 s。分母必须同时包含全部图像、可处理frame-pair及最终有效source，避免用accepted-origin覆盖率替代任务级可用率。
 
-随后仍需同输入隔离、在线source覆盖与精度、运行时资源和static/rollpitch回归，再计划安全高度控制A/B及连续true readiness>=1 s。绝对甲板预测、动态下降参考与combined触地继续保留；本轮不新增SITL或production控制权限。
+shadow输出不得进入estimator/MPC/setpoint/Landing Window/state machine。绝对甲板预测、动态下降参考与combined触地仍是最终主线要求；本步不授予dynamic descent/contact、NAV_LAND或自动Disarm权限。
 
 同时新增一个**论文传统基线强化子线**，近期第一任务为 **High-Speed Constant-Velocity Relative-MPC Benchmark Design & Control-Envelope Qualification**。该任务不修改 Dynamic Landing Readiness 已冻结结论，也不授权 dynamic descent/contact；目标只是先建立 `2/4/6 m/s` 高速匀速工况能否被当前 PX4 + outer-loop 控制结构公平测试的能力边界。必须先输出理论/构建/验收计划并提交，再允许新增 scenario/profile 或调整独立高速 benchmark 参数快照。
 

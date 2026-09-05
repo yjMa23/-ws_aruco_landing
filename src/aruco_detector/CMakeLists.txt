@@ -21,6 +21,7 @@ add_library(
   src/marker_selector.cpp
   src/noncoplanar_board_pose.cpp
   src/planar_board_pose.cpp
+  src/visual_relative_twist.cpp
 )
 target_compile_features(aruco_detector_core PUBLIC cxx_std_17)
 target_include_directories(
@@ -69,6 +70,16 @@ install(DIRECTORY launch config
 
 if(BUILD_TESTING)
   find_package(ament_cmake_gtest REQUIRED)
+  ament_add_gtest(visual_relative_twist_test test/visual_relative_twist_test.cpp)
+  target_link_libraries(visual_relative_twist_test aruco_detector_core)
+  add_executable(visual_relative_twist_replay test/visual_relative_twist_replay.cpp)
+  target_link_libraries(visual_relative_twist_replay aruco_detector_core)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME visual_relative_twist_replay_contract
+    COMMAND ${Python3_EXECUTABLE}
+      ${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/qualify_visual_relative_twist_cpp_parity.py
+      --self-test --probe $<TARGET_FILE:visual_relative_twist_replay>)
+
   ament_add_gtest(marker_selector_test test/marker_selector_test.cpp)
   target_link_libraries(marker_selector_test aruco_detector_core)
 
