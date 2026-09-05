@@ -2,6 +2,9 @@
 
 ROS 2 C++17 精准降落控制包，负责 PX4 Offboard、船舶 GNSS 会合、ArUco 视觉接管、甲板估计与预测、水平跟踪、相对下降、触地确认和接触后保持。
 
+
+当前相机线速度外推资格化已完成：E3/E5/E9 均未通过 source/deck 精度门，未获得 production 或动态下降资格；干净隔离构建与全仓测试 `568/568` 通过。见 [资格化结果](../../docs/results/CAUSAL_VEHICLE_ODOMETRY_LINEAR_VELOCITY_EXTRAPOLATOR_QUALIFICATION.md)。
+
 ## 输入
 
 - PX4 `VehicleStatus`、`VehicleLocalPosition`、`VehicleOdometry`、`VehicleLandDetected`。

@@ -1057,3 +1057,30 @@ ros2 topic list | rg '^/fmu/'
 ### 动态场景无法下降
 
 这是当前安全门的预期行为。`rollpitch`、`combined` 和 `rigid_body_motion` 只允许安全高度 shadow，见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)。
+
+### 相机线速度外推离线资格化
+
+此检查只读取既有 combined design Bag，不运行 SITL、不访问 rigid held-out，也不授权 production 或下降。先按第 1 节配置 ROS、`PX4_MSGS_WS` 和 `RELATIVE_MPC_PREFIX`；`EPISODE_DIR` 指向既有 `simulator_gt_velocity_capture_requalification_20260903/combined_s1`（含 bag、manifest 和配置快照）。
+
+```bash
+python3 src/aruco_precision_landing_cpp/test/test_causal_vehicle_odometry_linear_velocity_extrapolator_qualification.py
+python3 scripts/qualify_causal_vehicle_odometry_linear_velocity_extrapolator.py \
+  "$EPISODE_DIR" > /tmp/causal_velocity_extrapolator_result.json
+```
+
+预期 provenance=`PASS`、982 origins、结论为 `CAUSAL_VEHICLE_ODOMETRY_LINEAR_EXTRAPOLATOR_NOT_SUPPORTED`、`selected_candidate=null`。算法未过精度门是完整负结果，不是脚本执行错误。固定数据与评分见 [结果及结构化 JSON](../results/CAUSAL_VEHICLE_ODOMETRY_LINEAR_VELOCITY_EXTRAPOLATOR_QUALIFICATION.md)。
+
+全新构建目录验证（不复用项目 build/install 缓存）：
+
+```bash
+VALIDATION_DIR=$(mktemp -d /tmp/aruco-velocity-validation.XXXXXX)
+colcon --log-base "$VALIDATION_DIR/log" build \
+  --build-base "$VALIDATION_DIR/build" --install-base "$VALIDATION_DIR/install" \
+  --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+source "$VALIDATION_DIR/install/setup.bash"
+colcon --log-base "$VALIDATION_DIR/log" test \
+  --build-base "$VALIDATION_DIR/build" --install-base "$VALIDATION_DIR/install"
+colcon test-result --test-result-base "$VALIDATION_DIR/build" --verbose
+```
+
+本次验证为三个包构建成功、568 tests、0 errors/failures/skipped；其中外推测试为七项边界与数学检查。

@@ -1127,6 +1127,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME causal_vehicle_odometry_linear_velocity_extrapolator_qualification_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_causal_vehicle_odometry_linear_velocity_extrapolator_qualification.py
+  )
+  set_tests_properties(
+    causal_vehicle_odometry_linear_velocity_extrapolator_qualification_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME pose_derived_physical_camera_linear_velocity_oracle_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_pose_derived_physical_camera_linear_velocity_oracle.py
   )

@@ -494,6 +494,8 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 
 固定正倾角的成功不能外推到负倾角、动态 `rollpitch` 或 `combined`。
 
+因果 VehicleOdometry 线速度外推已按 plan `2b4b1f2` 完成并冻结 `CAUSAL_VEHICLE_ODOMETRY_LINEAR_EXTRAPOLATOR_NOT_SUPPORTED`。固定 E3/E5/E9 均为 100% coverage、future-use=0，但 corrected camera source RMSE 为 `0.08360/0.08375/0.08423 m/s`，均高于 H0 `0.08300 m/s` 及 `0.08 m/s` 门。甲板速度 P95 虽降至约 `0.199 m/s`、best lag恢复为 0，RMSE和worst-block仍超过 `0.10/0.12 m/s`；selected candidate为空。仅使用已冻结 combined design Bag，未访问 rigid held-out、未修改 production。补齐非法角速度拒绝与独立 N 样本历史选择后，完整评分 JSON 与原评分逐字段一致；全新 build/install 隔离构建和全仓测试为 `568 tests, 0 errors, 0 failures, 0 skipped`。完整证据见 [外推资格化结果](../results/CAUSAL_VEHICLE_ODOMETRY_LINEAR_VELOCITY_EXTRAPOLATOR_QUALIFICATION.md)。
+
 ## 13. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。

@@ -297,3 +297,8 @@ python3 scripts/finalize_paper_results.py \
 ```
 
 生成器会核对成败计数、30 个 `NOT_APPLICABLE` 槽位、commit、dirty 状态、安全门、`NAV_LAND / Disarm = 0 / 0` 和排除批次。`results/` 不进入 Git；原始 Bag 外部归档和远端同步仍需单独授权。
+
+
+因果 VehicleOdometry 线速度外推已按 plan `2b4b1f2` 完成并冻结 `CAUSAL_VEHICLE_ODOMETRY_LINEAR_EXTRAPOLATOR_NOT_SUPPORTED`。固定 E3/E5/E9 均为 100% coverage、future-use=0，但 corrected camera source RMSE 为 `0.08360/0.08375/0.08423 m/s`，均高于 H0 `0.08300 m/s` 及 `0.08 m/s` 门。甲板速度 P95 虽降至约 `0.199 m/s`、best lag恢复为 0，RMSE和worst-block仍超过 `0.10/0.12 m/s`；selected candidate为空。仅使用已冻结 combined design Bag，未访问 rigid held-out、未修改 production。补齐非法角速度拒绝与独立 N 样本历史选择后，完整评分 JSON 与原评分逐字段一致；全新 build/install 隔离构建和全仓测试为 `568 tests, 0 errors, 0 failures, 0 skipped`。完整证据见 [外推资格化结果](CAUSAL_VEHICLE_ODOMETRY_LINEAR_VELOCITY_EXTRAPOLATOR_QUALIFICATION.md)。
+
+评分 JSON SHA256：`350bddfd44c9b2886db88763ac8e411b7e5a56cc5277eb3490a7dcc891022880`，文件为 [结构化评分](CAUSAL_VEHICLE_ODOMETRY_LINEAR_VELOCITY_EXTRAPOLATOR_QUALIFICATION.json)。输入为既有 `simulator_gt_velocity_capture_requalification_20260903/combined_s1`，generation commit `5bc2d893546bc0ad721d69422e3787dadc43885c`、generation dirty=false；本次不生成新 Bag。
