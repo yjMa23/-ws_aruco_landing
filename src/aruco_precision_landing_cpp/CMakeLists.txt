@@ -1127,6 +1127,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME causal_camera_linear_velocity_smoothing_fusion_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_causal_camera_linear_velocity_smoothing_fusion.py
+  )
+  set_tests_properties(
+    causal_camera_linear_velocity_smoothing_fusion_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME causal_vehicle_odometry_linear_velocity_extrapolator_qualification_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_causal_vehicle_odometry_linear_velocity_extrapolator_qualification.py
   )

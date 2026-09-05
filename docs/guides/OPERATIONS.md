@@ -1084,3 +1084,15 @@ colcon test-result --test-result-base "$VALIDATION_DIR/build" --verbose
 ```
 
 本次验证为三个包构建成功、568 tests、0 errors/failures/skipped；其中外推测试为七项边界与数学检查。
+
+### 因果相机线速度平滑与融合离线资格化
+
+环境、固定 design Bag 的 `EPISODE_DIR` 和隔离构建方法沿用上一节；不需要新依赖或新 SITL 数据。此实验冻结 M3/M5/M9 算术平均与 F0 等权 VO/VLP 融合，仅 source gate 通过者进入下游评分。
+
+```bash
+python3 src/aruco_precision_landing_cpp/test/test_causal_camera_linear_velocity_smoothing_fusion.py
+python3 scripts/qualify_causal_camera_linear_velocity_smoothing_fusion.py \
+  "$EPISODE_DIR" > /tmp/causal_smoothing_fusion_qualification.json
+```
+
+输出包含 H0/L0 replay、source/deck gate、平均历史年龄、VO/VLP 配对误差相关性和选择结果。`NOT_RUN_SOURCE_GATE` 表示源精度未通过，下游未运行；不能解释成下游成功或零误差。provenance 失败返回 exit 2，其余完整结论返回 exit 0。计划见 [平滑与融合资格化](../plans/CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)。

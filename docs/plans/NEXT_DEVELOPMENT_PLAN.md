@@ -565,19 +565,15 @@ Landing Window required duration           = 1.00 s
 
 这些结论必须保留为负结果，不能为了获得成功窗口换 seed、放宽 `0.15 m / 0.15 m/s / 1.00 s` 门或删除失败 episode。
 
-### 5.2 下一最高价值任务：因果相机线速度平滑与融合资格化
+### 5.2 下一最高价值任务：瞬时视觉相对速度资格化
 
-仅围绕已有 runtime VehicleOdometry / VehicleLocalPosition 速度构造少量预注册的因果平滑/融合候选；执行 [因果相机线速度平滑与融合资格化](CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)：计划提交后先实现并运行 unit test，再评分固定 design 数据。
+执行 [瞬时视觉相对速度的平移消去与设计资格化](INSTANTANEOUS_VISUAL_RELATIVE_VELOCITY_QUALIFICATION.md)：先提交计划，再实现和评分唯一固定 R0 候选。
 
-下一方案必须明确：
+本轮直接检验最终控制实际需要的 `v_deck-v_uav`：复用原始measured-KLT与瞬时刚体solver，用相机杆臂项恢复relative velocity，不经过绝对相机线速度。既有位姿历史quadratic-fit负结果保持关闭，不调整KLT、角速度、姿态或Board参数。
 
-1. 两个 PX4 速度输出的误差相关性，不能把同源 EKF 输出假定成独立传感器。
-2. 同源短历史平滑的噪声收益与时间滞后；时间戳、因果 release、reset 隔离、缺样和失效行为必须沿用已有契约。
-3. 固定候选集合与选择规则；不根据已见结果连续扩大窗口、改变阈值或搜索融合权重。
-4. 先在 corrected camera point-velocity oracle 下验收 source RMSE/P95 `<=0.08/0.15 m/s`，再验证 measured-KLT deck RMSE/P95/worst-block `<=0.10/0.20/0.12 m/s`、coverage `>=99%` 和 lag 门。
-5. design 未通过时保留负结果，不访问 rigid held-out；通过后先提交独立 held-out qualification plan。独立数据通过后，仍需依次验证 production shadow、约 `5 m` 甲板相对安全高度控制与本阶段退出门。
+必须先通过B0/L0回放和R0=S0平移消去数值契约；relative source保持 RMSE/P95/worst-block `<=0.10/0.20/0.12 m/s`、coverage `>=99%`、固定lag门。Design未通过不访问rigid held-out，通过后先提交独立held-out计划。独立数据和source通过也不能替代control-time对齐、production shadow、安全高度闭环readiness以及后续预测/下降/触地验收。
 
-不重新打开 KLT、detector、angular、attitude 分支；Ground Truth 仅作离线评分，不能进入候选输入或 production。高速匀速子线不能替代 combined/rigid readiness 和动态触地验收。
+GT仅用于离线relative真值评分，不进入候选或production。绝对甲板速度/加速度的精度与预测问题仍保留；不得将relative量通过解释成absolute预测已完成，也不继续搜索同源速度平滑或融合参数。
 
 同时新增一个**论文传统基线强化子线**，近期第一任务为 **High-Speed Constant-Velocity Relative-MPC Benchmark Design & Control-Envelope Qualification**。该任务不修改 Dynamic Landing Readiness 已冻结结论，也不授权 dynamic descent/contact；目标只是先建立 `2/4/6 m/s` 高速匀速工况能否被当前 PX4 + outer-loop 控制结构公平测试的能力边界。必须先输出理论/构建/验收计划并提交，再允许新增 scenario/profile 或调整独立高速 benchmark 参数快照。
 

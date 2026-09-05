@@ -23,7 +23,7 @@ Planar Board 在 IPPE 双解消歧后加入同帧全角点 `solvePnPRefineLM`，
 ```
 
 
-当前相机线速度外推资格化已完成：E3/E5/E9 均未通过 source/deck 精度门，未获得 production 或动态下降资格；干净隔离构建与全仓测试 `568/568` 通过。见 [资格化结果](docs/results/CAUSAL_VEHICLE_ODOMETRY_LINEAR_VELOCITY_EXTRAPOLATOR_QUALIFICATION.md)。
+当前因果相机线速度平滑/融合资格化已完成：四个候选均未通过source精度门，未运行候选下游或访问held-out；干净隔离构建与全仓测试 `569/569` 通过。见 [资格化结果](docs/results/CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)。
 
 ## ROS 2 包
 

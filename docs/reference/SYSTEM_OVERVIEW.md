@@ -496,6 +496,8 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 
 因果 VehicleOdometry 线速度外推已按 plan `2b4b1f2` 完成并冻结 `CAUSAL_VEHICLE_ODOMETRY_LINEAR_EXTRAPOLATOR_NOT_SUPPORTED`。固定 E3/E5/E9 均为 100% coverage、future-use=0，但 corrected camera source RMSE 为 `0.08360/0.08375/0.08423 m/s`，均高于 H0 `0.08300 m/s` 及 `0.08 m/s` 门。甲板速度 P95 虽降至约 `0.199 m/s`、best lag恢复为 0，RMSE和worst-block仍超过 `0.10/0.12 m/s`；selected candidate为空。仅使用已冻结 combined design Bag，未访问 rigid held-out、未修改 production。补齐非法角速度拒绝与独立 N 样本历史选择后，完整评分 JSON 与原评分逐字段一致；全新 build/install 隔离构建和全仓测试为 `568 tests, 0 errors, 0 failures, 0 skipped`。完整证据见 [外推资格化结果](../results/CAUSAL_VEHICLE_ODOMETRY_LINEAR_VELOCITY_EXTRAPOLATOR_QUALIFICATION.md)。
 
+因果相机线速度平滑/融合资格化已按计划 `34cd261` 完成：M3/M5/M9/F0 coverage均100%，source RMSE分别为 `0.08317/0.08505/0.09359/0.08294 m/s`，均未通过 `0.08 m/s` 门；VO/VLP误差相关约 `0.991/0.993`。冻结 `CAUSAL_CAMERA_LINEAR_SMOOTHING_FUSION_NOT_SUPPORTED`，四个候选下游按规则未运行，未访问rigid held-out、未修改production。H0/L0与corrected reference-point replay通过；全新隔离构建及全仓测试 `569 tests, 0 errors, 0 failures, 0 skipped`。见 [资格化结果](../results/CAUSAL_CAMERA_LINEAR_VELOCITY_SMOOTHING_FUSION_QUALIFICATION.md)。
+
 ## 13. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。
