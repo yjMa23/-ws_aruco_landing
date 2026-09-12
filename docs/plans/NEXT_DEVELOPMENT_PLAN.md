@@ -475,49 +475,15 @@ unsafe fallback      = 0
 
 ---
 
-# 6. Phase A–J
+# 6. Remaining Phase B–J
 
-## Phase A — Baseline Freeze、问题定义与终端安全包络
+后续阶段必须遵守以下已冻结 reference contract，不得在实现时静默重定义：
 
-### 目标
-
-把研究问题、baseline、接触几何、物理安全阈值和数据来源冻结，防止后续边做边改问题定义。
-
-### 必须完成
-
-1. 冻结 `BL0/BL1/BL2/BL3` 的 commit、参数和可运行场景。
-2. 从 UAV landing gear / deck geometry 明确：
-   - `r_Bc^B`；
-   - `r_Dc^D`；
-   - 可接受 touchdown footprint；
-   - minimum clearance；
-   - terminal attitude/rate envelope；
-   - relative normal/tangential velocity envelope。
-3. 冻结 dynamic touchdown 的 physical safety envelope，数值必须来自：
-   - 几何；
-   - PX4/UAV control authority；
-   - landing gear/contact model；
-   - 现有真实/仿真证据；
-   而不是从 proposed 结果反推。
-4. 冻结 formal scenario family 和 seed policy。
-5. 输出新理论文档：
-   - `contact-point relative-state` 几何与符号；
-   - 终端安全约束；
-   - uncertainty-aware landing feasibility 问题定义。
-6. 审计当前数据链中哪些量可以合法在线获得，哪些还需要新增 estimator/interface。
-
-### 验收条件
-
-- baseline snapshot 可复现；
-- 所有 terminal state 都有明确 frame、单位、timestamp 和 online source；
-- contact-point kinematics 通过 ROS-free numerical unit tests 设计审查；
-- 关键 safety envelope 不含 `TBD`；
-- Ground Truth online dependency 清单为空；
-- 新方法理论文档和构建说明完成后才允许进入 Phase B/C 实现。
-
-### 解锁
-
-只解锁 uncertainty calibration 和 contact-point model 离线实现；**不解锁 controller implementation 或 dynamic descent**。
+- `docs/reference/TRADITIONAL_BASELINE_FREEZE.md`
+- `docs/reference/CONTACT_POINT_TERMINAL_DYNAMICS.md`
+- `docs/reference/TERMINAL_TOUCHDOWN_SAFETY_ENVELOPE.md`
+- `docs/reference/UNCERTAINTY_AWARE_DYNAMIC_LANDING_WINDOW.md`
+- `docs/reference/TERMINAL_NMPC_CONTROL_INTERFACE.md`
 
 ---
 
@@ -529,7 +495,7 @@ unsafe fallback      = 0
 
 ### 必须完成
 
-1. 复用已有 replay-observable Marine 数据，并补充 Phase A 冻结后必要的新 capture。
+1. 复用已有 replay-observable Marine 数据，并在上述 frozen reference contracts 下补充必要的新 capture。
 2. 对以下 quantity 独立做 residual-vs-horizon 建模：
    - deck/contact-point position；
    - deck attitude / normal；
@@ -597,7 +563,7 @@ mean trajectory
 
 ### 验收条件
 
-- model forward simulation 与 SITL/UAV response 在 Phase A 冻结包络内达到预注册误差门；
+- model forward simulation 与 SITL/UAV response 在 `TERMINAL_TOUCHDOWN_SAFETY_ENVELOPE.md` 冻结包络内达到预注册误差门；
 - contact-point state reconstruction 数值闭合；
 - control interface 不与 PX4 内环形成明显重复/对抗；
 - solver contract 明确输入、输出、deadline、失败状态和 fallback；
@@ -790,7 +756,7 @@ A-ATT
 
 ### 验收条件
 
-- `rollpitch` 多 seed 可重复进入 Phase A 冻结 terminal envelope；
+- `rollpitch` 多 seed 可重复进入 `TERMINAL_TOUCHDOWN_SAFETY_ENVELOPE.md` 冻结 terminal envelope；
 - combined/rigid 至少一个场景多 seed 可重复进入 terminal envelope；
 - observed false-safe commit = `0`；
 - pre-contact penetration = `0`；
@@ -839,7 +805,7 @@ static touchdown regression
 - observed unsafe-contact event = `0`；
 - observed false-safe commit = `0`；
 - unauthorized NAV_LAND/Disarm = `0`；
-- touchdown terminal state 全部满足 Phase A 冻结安全 envelope，或失败被正确拒绝/恢复；
+- touchdown terminal state 全部满足 `TERMINAL_TOUCHDOWN_SAFETY_ENVELOPE.md` 冻结安全 envelope，或失败被正确拒绝/恢复；
 - solver deadline miss / nonfinite = `0`。
 
 若达不到 promotion gate，保持在 Phase H 诊断，不进入正式 robustness claim。
@@ -1090,7 +1056,7 @@ medium noise + model mismatch
 
 ## 8. 论文最终贡献点目标
 
-若 Phase A–J 证据成立，传统控制部分建议收敛为三个贡献点：
+若后续 Phase B–J 证据成立，传统控制部分建议收敛为三个贡献点：
 
 1. **面向移动海洋甲板的时间对齐 6DoF 相对状态估计、短时预测与 horizon-dependent uncertainty calibration。**
 2. **预测不确定性感知的 6DoF 动态着陆窗口：从 current-state threshold/veto 升级为未来 touchdown feasibility 与 commit interval selection。**
@@ -1102,7 +1068,7 @@ medium noise + model mismatch
 
 ## 9. 明确不作为默认研究主线的工作
 
-除非 Phase A–H 的数据明确证明必要，否则不默认加入：
+除非 frozen reference contracts 与后续 Phase B–H 数据明确证明必要，否则不默认加入：
 
 - 为了形式要求重写全部视觉前端；
 - CFD / 完整实时船舶水动力；
@@ -1120,32 +1086,42 @@ RL 最终应作为独立方法与完整传统 `P-FULL` 比较，而不是替代�
 
 ## 10. 当前授权下一任务
 
-当前只授权 **Phase A：Baseline Freeze、问题定义与终端安全包络**。
+当前优先授权 **Phase B：6DoF Prediction Uncertainty Calibration**；同时只允许 Phase C 中与 contact-point kinematics / PX4 interface qualification 直接相关的 ROS-free、safe-altitude 准备工作，不授权 Terminal NMPC controller implementation。
 
-下一步应先生成并冻结以下文档，不实现 controller：
+Phase B 下一步按以下顺序执行：
 
-1. contact-point relative-state 理论文档；
-2. terminal safety envelope / touchdown geometry 文档；
-3. uncertainty-aware 6DoF landing-feasibility 数学定义；
-4. current online-source / missing-source / PX4 terminal-interface gap analysis；
-5. baseline snapshot 与 formal scenario/seed registry。
+1. 建立 calibration dataset registry，区分历史 development `seed 1/2/3` 与新的 design/held-out namespace；历史反复使用的数据不得伪装成 pristine held-out。
+2. 审计现有 Marine replay 中可直接重建的 deck/contact-point position、orientation/normal、linear velocity、angular velocity truth/residual quantity；缺什么再按 frozen seed policy补 capture。
+3. 先实现 offline horizon-residual evaluator，不接 production controller；Ground Truth 只进入 evaluator label。
+4. 比较 existing covariance、empirical quantile bound、split-conformal/equivalent representation，并在 design set 冻结超参数。
+5. 在 held-out set 报告 horizon-wise coverage、bound width、P50/P90/P95/P99、tail violation、worst episode/scenario，冻结每个 production quantity 的 trusted horizon。
+6. 形成 online uncertainty I/O contract：`mean + uncertainty set + trusted horizon + invalid/stale/tail semantics`，但仍不连接 Dynamic Landing Window production path。
 
-在上述文档通过审查前：
+Phase C 允许并行的范围仅限：
 
 ```text
-禁止实现 terminal NMPC
-禁止修改 production tracking controller
-禁止开放 dynamic descent/contact
-禁止修改 Landing Window 安全阈值
-禁止根据未来 proposed 结果调整 baseline
+ROS-free contact-point kinematics implementation + analytic tests
+PX4 body-rate/thrust interface identification/qualification design
+safe-altitude command-interface smoke prerequisites
 ```
 
-Phase A 完成后，再按 B/C 可并行、D→E→F→G→H→I→J 的依赖关系推进：
+仍然禁止：
 
 ```text
-A
-├─ B: uncertainty calibration
-└─ C: contact dynamics / control interface / solver contract
+实现或接入 Terminal NMPC production controller
+修改 BL0/BL1/BL2 frozen 参数以适配 proposed
+把未校准 covariance 称为 safety probability
+开放 Dynamic Landing Window COMMIT 到下降状态机
+开放 dynamic descent/contact
+使用 Ground Truth 生成 online state/window/control command
+放宽 TERMINAL_TOUCHDOWN_SAFETY_ENVELOPE.md 的门限来跑通仿真
+```
+
+剩余依赖：
+
+```text
+B: uncertainty calibration
+C: contact dynamics / control interface / solver contract
 
 B + C
 → D: uncertainty-aware 6DoF landing window
@@ -1157,4 +1133,4 @@ B + C
 → J: HIL / physical validation / paper freeze
 ```
 
-任何阶段出现 Ground Truth leakage、false-safe promotion、nonfinite command、deadline-induced unsafe output、未解释的 contact instability 或 safety-threshold post-hoc tuning，立即停止并回退到上一已冻结阶段。
+任何阶段出现 Ground Truth leakage、false-safe promotion、nonfinite command、deadline-induced unsafe output、未解释的 contact instability 或 safety-threshold post-hoc tuning，立即停止并回退到上一已冻结 contract。
