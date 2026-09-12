@@ -136,6 +136,35 @@ void emit_covariance(std::size_t index, const ReplayState & state)
 }
 
 /**
+ * @brief 只读输出当前完整 9x9 translation/rotation covariance，供 Phase-B horizon calibration。
+ *
+ * 该 query 只调用 const `estimate()`，不推进 estimator/history/time mapper，也不改变
+ * production prediction。现有 `COVARIANCE` acceleration-block 协议保持不变。
+ */
+void emit_state_covariance(std::size_t index, const ReplayState & state)
+{
+  const auto estimate = state.estimator->estimate();
+  if (!estimate.has_value()) {
+    std::cout << "V\t" << index << "\t0\n";
+    return;
+  }
+
+  std::cout << std::setprecision(17)
+            << "V\t" << index << "\t1\t" << estimate->sample_time_s;
+  for (int row = 0; row < 9; ++row) {
+    for (int column = 0; column < 9; ++column) {
+      std::cout << '\t' << estimate->translation_covariance(row, column);
+    }
+  }
+  for (int row = 0; row < 9; ++row) {
+    for (int column = 0; column < 9; ++column) {
+      std::cout << '\t' << estimate->rotation_covariance(row, column);
+    }
+  }
+  std::cout << '\n';
+}
+
+/**
  * @brief 只读输出 translation covariance 来源，供 frozen replay regime 诊断。
  *
  * query 只读取 estimator 当前状态，不调用 update/predict，也不触碰 time mapper。
@@ -514,6 +543,16 @@ int main()
         return 2;
       }
       emit_covariance(index, state);
+      continue;
+    }
+
+    if (event == "STATE_COVARIANCE") {
+      std::size_t index = 0U;
+      if (!(stream >> index)) {
+        std::cerr << "invalid STATE_COVARIANCE line\n";
+        return 2;
+      }
+      emit_state_covariance(index, state);
       continue;
     }
 

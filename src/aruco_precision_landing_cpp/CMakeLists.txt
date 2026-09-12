@@ -371,6 +371,15 @@ if(BUILD_TESTING)
   )
 
   add_test(
+    NAME prediction_uncertainty_calibration_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_prediction_uncertainty_calibration.py
+  )
+  set_tests_properties(
+    prediction_uncertainty_calibration_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
     NAME predictive_landing_window_evaluator_tests
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_predictive_landing_window_evaluator.py
   )

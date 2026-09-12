@@ -23,6 +23,7 @@ from run_single_experiment import (
 
 SCENARIOS = ("static", "rollpitch", "combined", "rigid_body_motion")
 SEEDS = (1, 2, 3)
+UINT32_MAX = 2**32 - 1
 TRACKING_MODES = (
     "PREDICTED_POSITION_VELOCITY_FF",
     "PREDICTION_INFORMED_REFERENCE_FF",
@@ -31,6 +32,18 @@ TRACKING_MODES = (
     "PREDICTION_INFORMED_REFERENCE_MPC",
     "GNSS_VISUAL_RELATIVE_VELOCITY",
 )
+
+
+def parse_uint32_seed(value: str) -> int:
+    """Parse a deterministic simulator seed without restricting formal namespaces."""
+
+    try:
+        seed = int(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError("seed must be an integer") from error
+    if seed < 0 or seed > UINT32_MAX:
+        raise argparse.ArgumentTypeError("seed must fit in uint32")
+    return seed
 
 
 def episode_id(scenario: str, seed: int, suffix: str | None = None) -> str:
@@ -479,8 +492,11 @@ def main() -> int:
         help="run only the selected frozen scenarios; default is the full four-scenario matrix",
     )
     parser.add_argument(
-        "--seeds", nargs="+", type=int, choices=SEEDS, default=list(SEEDS),
-        help="run only the selected frozen seeds; default is 1 2 3",
+        "--seeds", nargs="+", type=parse_uint32_seed, default=list(SEEDS),
+        help=(
+            "run selected deterministic uint32 seeds; default remains historical 1 2 3; "
+            "Phase-B formal 30000+/40000+ namespaces are passed through unchanged"
+        ),
     )
     parser.add_argument("--startup-timeout", type=float, default=180.0)
     parser.add_argument("--record-duration", type=float, default=30.0)
