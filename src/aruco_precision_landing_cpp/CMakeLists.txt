@@ -47,6 +47,7 @@ add_library(
   src/relative_mpc_controller.cpp
   src/relative_velocity_mpc_controller.cpp
   src/terminal_contact_stabilization.cpp
+  src/runtime_control_ownership_state_machine.cpp
 )
 target_compile_features(aruco_landing_math PUBLIC cxx_std_17)
 target_include_directories(
@@ -314,6 +315,13 @@ if(BUILD_TESTING)
     test/relative_mpc_controller_test.cpp
   )
   target_link_libraries(relative_mpc_controller_test aruco_landing_math)
+
+  ament_add_gtest(
+    runtime_control_ownership_state_machine_test
+    test/runtime_control_ownership_state_machine_test.cpp
+    test/runtime_control_ownership_regression_test.cpp
+  )
+  target_link_libraries(runtime_control_ownership_state_machine_test aruco_landing_math)
 
   ament_add_gtest(
     relative_velocity_mpc_controller_test

@@ -506,7 +506,36 @@ Rotation primary uncertainty 继续固定为 `sqrt(trace(rotation_covariance[6:9
 
 瞬时视觉relative twist的ROS-free C++核心随后按plan `ffcbf12` 完成：复用OpenCV SVD，在detector求零gyro相机旋转系twist，再用原角速度/杆臂恢复R0。固定design982与prospective rigid994个origin全部有效；C++对Python水平差异max分别`8.53e-15/1.06e-14 m/s`，relative精度及best lag=0均保持，冻结 `VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY_PASS`。隔离三包构建与575 tests通过。没有改动PnP/KLT前端、ROS回调、MPC或安全门；端到端时序与在线source覆盖仍未验证。见 [C++等价性结果](../results/VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY.md)。
 
-## 13. 安全边界
+## 13. Runtime Control Ownership Contract
+
+2026-09-18 已在主目录验证 ROS-free `RuntimeControlOwnershipStateMachine`，它是唯一 ownership 状态真源，仅产生离线状态、意图和资格结果，不携带可发布命令。结论为 **OFFLINE_RUNTIME_CONTRACT_PASS**，同时 **RUNTIME_PX4_OWNERSHIP_NOT_VERIFIED**。该模块未接入 production 节点，不发送 PX4 rate/thrust command，不切换 PX4 mode，不实现 NMPC。
+
+已冻结的状态契约：
+
+```text
+IDLE
+APPROACH_CONTROL
+TERMINAL_READY
+HANDOVER_REQUESTED
+HANDOVER_CONFIRMED
+TERMINAL_CONTROL
+ABORT
+EXIT
+```
+
+接口约束：
+
+- ownership/requested/observed/local request-result 类型独立；本地 ACCEPTED 不是 PX4 body-rate ACK。反馈解码依据本机固定 VehicleStatus v4 / VehicleControlMode v0，OFFBOARD 本身不能证明 body-rate 激活。
+- handover 确认需要请求后严格新鲜的 status/control 双快照；确认后仍无 terminal eligibility，首命令必须通过完整守卫才能 active。
+- 旧 normalized thrust/FRD rate 与独立同语义 attitude reference 成对冻结；数值、四元数 q/-q、跳变、时间间隔、epoch/事件顺序和各来源年龄分别验证。全部阈值来自显式 synthetic fixture，不是飞行资格化值。
+- evaluate 在没有新命令时检查 deadline/source/command/state/feedback/owner；任何状态的过期 observed 缓存都退为 UNKNOWN。安全故障撤销资格、锁存 ABORT；普通非法事件按契约同态拒绝并留原因，不能概括为每次失败都切 ABORT。
+- 独立恢复意图不依赖 terminal solver，POSITION feedback 只置 recovery_confirmed，随后显式确认才返回 APPROACH；EXIT 仅本地关闭，不证明飞行器已恢复。
+
+新隔离目录 `build/runtime_contract_20260918_resume1454/`：继承的 66 case 重跑通过；新增 4 case 先复现失败，再修复；最终 70 case 在普通和 ASan/UBSan 构建通过。包级离线回归为 434 GTest case / 27 CTest target；colcon 原始汇总 461 tests，0 errors/failures/skipped，不能把 461 当作 GTest case 数。Python 实验测试和实时链路均未运行。
+
+[契约与构建入口](RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md)及[本轮验证报告](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)记录版本、来源与证据。真实唯一 owner、旧下游输出与 reference 来源、timestamp transport、请求后的真实模式反馈、切换空窗及独立 position recovery 均未验证；本轮不解锁 Q1、终端接管或动态下降/contact。当前 `TrajectorySetpoint` baseline 控制链保持不变。
+
+## 14. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。
 - `NAV_LAND / Automatic Disarm = 0 / 0`。

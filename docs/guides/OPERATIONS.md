@@ -1,5 +1,7 @@
 # 安装、运行与实验操作指南
 
+> Runtime Control Ownership 离线测试使用[独立 C++17 构建入口](../reference/RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md#9-构建与-ros-free-验证)，不需要启动本指南中的 ROS/PX4/Gazebo 流程。[2026-09-18 软件验收](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)不授权 Q1、terminal takeover、rate/thrust 发布或任何动态下降/contact；运行时 ownership 与独立恢复仍未验证。
+
 ## 1. 环境
 
 推荐环境：

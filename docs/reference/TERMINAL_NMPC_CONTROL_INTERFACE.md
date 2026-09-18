@@ -459,27 +459,19 @@ solver/control latency
 
 当前 node每周期固定发布 `position=true`。
 
-future terminal handover需要显式状态，例如：
-
-```text
-POSITION_BASELINE
--> TERMINAL_RATE_PREPARE
--> TERMINAL_RATE_ACTIVE
--> TERMINAL_RATE_RECOVER
--> POSITION_FALLBACK
-```
+当前离线 handover 只以 `RuntimeControlOwnershipStateMachine` 为 ownership 状态真源；完整八态、独立 requested/observed/local request-result、显式恢复/退出见 [Runtime Control Ownership Contract](RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md)。不再额外实现本文件早期设想的另一套五态 supervisor。该离线能力不改变当前 node 的 position publishing。
 
 Phase C 必须冻结：
 
-1. switch前 setpoint prestream；
-2. first thrust/body-rate command 如何从当前 PX4 state初始化；
+1. switch 前的入口所有权、首命令/旧缓存空窗及顺序；**禁止在 position 模式预发送 rate 命令**，不得将 position heartbeat/prestream 与低层 rate prestream 混淆；
+2. first thrust/body-rate command 如何从已验证的旧下游输出和独立同语义姿态 reference 初始化；不是将位置/加速度、测量姿态或默认 hover 数值冒充旧控制参考；
 3. position controller integrator/reference离开/重进的处理；
 4. OffboardControlMode同一周期只启用一个最高层级 flag；
 5. stale NMPC command如何触发 fallback；
 6. fallback时如何避免 thrust/rate/position command discontinuity；
 7. touchdown hold是否继续 rate mode还是退回其他模式。
 
-Phase A 不实现上述状态机。
+Phase A 只选择接口方向；2026-09-18 的单一 ownership 实现仅通过合成输入软件验证。真实切换、旧输出来源、命令采用、时间传输和独立恢复仍未资格化；离线 PASS 不构成运行授权。
 
 ## 13. Safety fallback
 

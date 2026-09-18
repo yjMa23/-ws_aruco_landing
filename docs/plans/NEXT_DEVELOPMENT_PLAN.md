@@ -1105,6 +1105,18 @@ PX4 body-rate/thrust interface identification/qualification design
 safe-altitude command-interface smoke prerequisites
 ```
 
+Runtime ownership 的下一项工作只聚焦**真实接口证据与受限切换前置设计**。软件已验证事实归档到 [SYSTEM_OVERVIEW](../reference/SYSTEM_OVERVIEW.md#13-runtime-control-ownership-contract) 与 [验证报告](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)，不在本节重复已完成任务。
+
+仍需完成：
+
+1. 冻结 runtime manifest：实际 PX4 executable / installed px4_msgs typesupport / Agent / 有效配置的版本、消息与时钟证据；VehicleStatus/VehicleControlMode 输出存在不等于已消费和配对验证。
+2. 证明唯一发布入口及内部 producer 生命周期；exclusive_owner fixture bool 不能代替进程/入口仲裁证据。禁止 position 模式预发 rate。
+3. 确定旧 normalized thrust/FRD rate、独立 attitude reference、实际采用时刻的可用来源；当前 DDS 只有低层 setpoint 输入，没有对应下游输出证据，不能以 TrajectorySetpoint、默认 0/hover 或测量姿态代替。
+4. 冻结 source/creation/send/receive/adoption 的 clock domain、epoch、offset/reset 和事件顺序；验证请求后真实 flags、首命令连续性与切换空窗/旧缓存处理。
+5. 证明独立 position recovery source、人工中止及有限 deadline 的退出能力；请求意图、反馈确认和实际恢复分开验收。
+
+这些剩余项解除并另获明确授权前，不启动 Q1，不执行真实 terminal takeover，不新增在线控制接入。2026-09-18 这一轮只收口离线软件并停止；上文长期 Phase B/C 任务不代表本轮已授权 capture、calibration、held-out 或 safe-altitude smoke。
+
 仍然禁止：
 
 ```text
