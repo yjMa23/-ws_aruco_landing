@@ -39,6 +39,8 @@ add_library(
   src/deck_attitude_estimator.cpp
   src/deck_motion_estimator.cpp
   src/deck_plane_geometry.cpp
+  src/contact_relative_state.cpp
+  src/terminal_nominal_model.cpp
   src/relative_descent_controller.cpp
   src/vertical_state_estimator.cpp
   src/touchdown_detector.cpp
@@ -279,6 +281,18 @@ if(BUILD_TESTING)
     test/deck_plane_geometry_test.cpp
   )
   target_link_libraries(deck_plane_geometry_test aruco_landing_math)
+
+  ament_add_gtest(
+    contact_relative_state_test
+    test/contact_relative_state_test.cpp
+  )
+  target_link_libraries(contact_relative_state_test aruco_landing_math)
+
+  ament_add_gtest(
+    terminal_nominal_model_test
+    test/terminal_nominal_model_test.cpp
+  )
+  target_link_libraries(terminal_nominal_model_test aruco_landing_math)
 
   ament_add_gtest(
     relative_descent_controller_test

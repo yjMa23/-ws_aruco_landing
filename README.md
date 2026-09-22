@@ -1,5 +1,7 @@
 # ws_aruco_landing
 
+2026-09-22：Terminal NMPC nominal/offline A-route 已冻结为 `OFFLINE_NMPC_IMPLEMENTATION_READY`。主 checkout 的 contact core、10D COM/RK4 nominal model、G↔B/contact closure、impact surrogate、CasADi generated C/Jacobian 与真实 acados C++ solver smoke 均已通过；包级本轮回归为 `622 tests, 0 errors, 0 failures, 0 skipped`。详细证据见 [Terminal NMPC implementation readiness](docs/results/TERMINAL_NMPC_IMPLEMENTATION_READINESS.md)。下一任务唯一指向 ROS-free、已知合成甲板轨迹驱动的 contact-point impact-aware Terminal NMPC 离线闭环；这不授权 PX4/Gazebo、在线 body-rate/thrust、动态接触或正式 uncertainty calibration。
+
 2026-09-18：Runtime Control Ownership [离线契约与构建入口](docs/reference/RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md)及[本次验证](docs/results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)已收口。70 个合成 ownership case 通过；真实 PX4 ownership 仍未验证，不授权 Q1、rate/thrust 发布或动态接触。下文其他模块的历史测试数不是本轮回归计数。
 
 视觉相对twist C++数学核心已通过design982和独立rigid994个样本的实现等价性验证，最大水平速度差异约1.06e-14 m/s；全仓575 tests通过。完整KLT在线前端、真实时序与控制接管仍未验证，见 [结果](docs/results/VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY.md)。

@@ -1,5 +1,7 @@
 # aruco_precision_landing_cpp
 
+2026-09-22：ROS-free Terminal NMPC nominal/offline A-route 已冻结为 `OFFLINE_NMPC_IMPLEMENTATION_READY`。包内新增并登记 `ContactRelativeState` 与 `TerminalNominalModel`，固定 10D COM + 4D thrust/body-rate、classical RK4、显式 G↔B 杆臂、39D contact、single-point impact/capture surrogate 与 synthetic development config；独立 offline harness 已验证 generated CasADi C/Jacobian 和真实 acados C++ solver。完整证据见 [readiness report](../../docs/results/TERMINAL_NMPC_IMPLEMENTATION_READINESS.md)。该模块仍未接 production PX4；`RUNTIME_PX4_OWNERSHIP_NOT_VERIFIED`、`TERMINAL_PX4_INTERFACE_NOT_QUALIFIED`、`DYNAMIC_DESCENT_CONTACT_NOT_AUTHORIZED` 与 `U_terminal^qual = EMPTY` 保持不变。
+
 2026-09-18：新增不接入 production 的 `RuntimeControlOwnershipStateMachine`，仅返回离线状态、意图与资格。独立 C++17/GTest 构建见[契约](../../docs/reference/RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md#9-构建与-ros-free-验证)，70-case 合成验证与本次包回归计数见[报告](../../docs/results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)。真实模式切换与恢复未验证；下文其他历史测试结果不计入本轮。
 
 视觉相对twist C++数学核心已通过design982和独立rigid994个样本的实现等价性验证，最大水平速度差异约1.06e-14 m/s；全仓575 tests通过。完整KLT在线前端、真实时序与控制接管仍未验证，见 [结果](../../docs/results/VISUAL_RELATIVE_TWIST_CPP_STAGING_PARITY.md)。

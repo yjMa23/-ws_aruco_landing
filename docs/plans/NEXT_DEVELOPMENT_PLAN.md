@@ -558,7 +558,7 @@ mean trajectory
    - contact normal/tangential velocity；
    - terminal attitude/rate；
    - nonpenetration before touchdown。
-7. benchmark nonlinear solver candidates；优先比较能稳定 C/C++ 部署、warm start 和 fixed-latency 的方案，例如 SQP-RTI/acados 类实现，但不预先锁死具体软件。
+7. A 路线唯一后端/配置以 TERMINAL_NMPC_PROBLEM_FORMULATION 为准：CasADi + 固定 acados 的 C 生成/ C++ 调用，不再泛化比较多个 solver；B 路线的真实执行 realtime 另验。
 8. 冻结 `T_ctrl`、prediction horizon 和 terminal activation envelope。
 
 ### 验收条件
@@ -572,7 +572,7 @@ mean trajectory
 
 ### 解锁
 
-解锁 Dynamic Landing Window 和 terminal NMPC 的 ROS-free 实现。
+本节真实执行模型/接口的验收解锁 B 路线后续资格，不再串联为所有 nominal ROS-free NMPC 编码前置。A 路线只由独立 TERMINAL_NMPC_IMPLEMENTATION_READINESS 必要门解锁；C 的 uncertainty-aware/window 安全消费继续要求相应 calibrated 证据。
 
 ---
 
@@ -1086,9 +1086,11 @@ RL 最终应作为独立方法与完整传统 `P-FULL` 比较，而不是替代�
 
 ## 10. 当前授权下一任务
 
-当前优先授权 **Phase B：6DoF Prediction Uncertainty Calibration**；同时只允许 Phase C 中与 contact-point kinematics / PX4 interface qualification 直接相关的 ROS-free、safe-altitude 准备工作，不授权 Terminal NMPC controller implementation。
+2026-09-22，**Terminal NMPC 离线实现准入包（A：nominal/offline route）已完成并冻结为 `OFFLINE_NMPC_IMPLEMENTATION_READY`**。主 checkout 的 ContactRelativeState、10D COM nominal model、classical RK4、G↔B/contact closure、单等效接触 impact surrogate、CasADi symbolic/generated-C contract、真实 acados C++ solver smoke 与受影响回归均已真实通过；完整证据见 [readiness report](../results/TERMINAL_NMPC_IMPLEMENTATION_READINESS.md)。该结论只解锁 deterministic ROS-free 数值开发，不代表 PX4、真实组合机动力学、预测不确定性或动态接触已资格化。
 
-Phase B 下一步按以下顺序执行：
+**当前唯一下一任务：实现 ROS-free、已知合成甲板轨迹驱动的 contact-point impact-aware Terminal NMPC，并进行离线闭环验证。** 直接复用 [冻结 OCP](../reference/TERMINAL_NMPC_PROBLEM_FORMULATION.md)、nominal model、ContactRelativeState、`EXACT_SYNTHETIC_NODES`、stage/terminal residual、constraints、impact surrogate 与已验证 acados backend，组装完整 landing OCP、receding-horizon solve loop、warm start 和 known synthetic deck trajectory closed loop。下一轮仍不启动 PX4 SITL/Gazebo，不接 production controller，不发布 body-rate/thrust，不开展 calibration/held-out capture，也不重新开启 Q0/runtime audit。真实接管、物理系统辨识、正式 prediction uncertainty calibration 与完整 Contact-Feasible Window 不是 nominal ROS-free NMPC 编码前置条件。
+
+独立 C 路线中的后续 calibration 工作（本轮不执行）：参考树首轮正式报告已经冻结 10/10 NOT_CALIBRATED、全部可信时域=0 s；不得再次把这批 held-out 当作新验证或用于救援调参。以下能力在新的独立协议/数据上另行完成，不是当前 nominal NMPC 编码前置：
 
 1. 建立 calibration dataset registry，区分历史 development `seed 1/2/3` 与新的 design/held-out namespace；历史反复使用的数据不得伪装成 pristine held-out。
 2. 审计现有 Marine replay 中可直接重建的 deck/contact-point position、orientation/normal、linear velocity、angular velocity truth/residual quantity；缺什么再按 frozen seed policy补 capture。
@@ -1097,15 +1099,18 @@ Phase B 下一步按以下顺序执行：
 5. 在 held-out set 报告 horizon-wise coverage、bound width、P50/P90/P95/P99、tail violation、worst episode/scenario，冻结每个 production quantity 的 trusted horizon。
 6. 形成 online uncertainty I/O contract：`mean + uncertainty set + trusted horizon + invalid/stale/tail semantics`，但仍不连接 Dynamic Landing Window production path。
 
-Phase C 允许并行的范围仅限：
+A/B/C 准入分离：
 
 ```text
-ROS-free contact-point kinematics implementation + analytic tests
-PX4 body-rate/thrust interface identification/qualification design
-safe-altitude command-interface smoke prerequisites
+A: nominal model + deterministic OCP + codegen/solver + offline regressions
+   -> synthetic ROS-free Terminal NMPC implementation and closed loop
+B: runtime ownership + active PX4 interface + execution model qualification
+C: calibrated uncertainty + closed-loop execution residual + contact-feasible decision
 ```
 
-Runtime ownership 的下一项工作只聚焦**真实接口证据与受限切换前置设计**。软件已验证事实归档到 [SYSTEM_OVERVIEW](../reference/SYSTEM_OVERVIEW.md#13-runtime-control-ownership-contract) 与 [验证报告](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)，不在本节重复已完成任务。
+A 的 NOMINAL_IDEAL_RATE、synthetic m/I/offset/阈值不是 B 的已辨识执行模型；C 未校准继续阻塞依赖它的真实安全决策，不阻塞确定性已知输入开发。本轮不开展 B/C 的真实实验。
+
+独立 B 路线后续仍聚焦**真实接口证据与受限切换前置设计**，但不是当前唯一下一任务。软件已验证事实归档到 [SYSTEM_OVERVIEW](../reference/SYSTEM_OVERVIEW.md#13-runtime-control-ownership-contract) 与 [验证报告](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)。
 
 仍需完成：
 
@@ -1115,7 +1120,7 @@ Runtime ownership 的下一项工作只聚焦**真实接口证据与受限切换
 4. 冻结 source/creation/send/receive/adoption 的 clock domain、epoch、offset/reset 和事件顺序；验证请求后真实 flags、首命令连续性与切换空窗/旧缓存处理。
 5. 证明独立 position recovery source、人工中止及有限 deadline 的退出能力；请求意图、反馈确认和实际恢复分开验收。
 
-这些剩余项解除并另获明确授权前，不启动 Q1，不执行真实 terminal takeover，不新增在线控制接入。2026-09-18 这一轮只收口离线软件并停止；上文长期 Phase B/C 任务不代表本轮已授权 capture、calibration、held-out 或 safe-altitude smoke。
+上述 runtime 剩余项解除并另获明确授权前，不启动 Q1，不执行真实 terminal takeover，不新增在线控制接入。这些是 B 的独立准入门，不阻塞已经获准开始的 A-route synthetic ROS-free Terminal NMPC 离线闭环实现；上文长期任务不代表已授权 capture/calibration/held-out 或 safe-altitude smoke。
 
 仍然禁止：
 
@@ -1132,17 +1137,17 @@ Runtime ownership 的下一项工作只聚焦**真实接口证据与受限切换
 剩余依赖：
 
 ```text
-B: uncertainty calibration
-C: contact dynamics / control interface / solver contract
+OFFLINE_NMPC_IMPLEMENTATION_READY (A)
+→ synthetic ROS-free contact-point impact-aware Terminal NMPC + nominal offline closed loop
+→ actual PX4 interface / execution-model qualification (B; independently preparable)
+→ known-trajectory SITL under separate authorization
+→ closed-loop touchdown-time / state residual qualification
+→ calibrated uncertainty + Contact-Feasible Window (C; calibration independently preparable)
+→ dynamic-contact qualification
+→ formal ablations / robustness / statistics
+→ HIL / controlled physical evidence / paper freeze
 
-B + C
-→ D: uncertainty-aware 6DoF landing window
-→ E: ROS-free terminal NMPC
-→ F: safe-altitude integration
-→ G: non-contact terminal synchronization
-→ H: progressive dynamic touchdown
-→ I: formal ablation / robustness / statistics
-→ J: HIL / physical validation / paper freeze
+No A/B/C PASS is inferred from another route; U_terminal^qual remains EMPTY until real qualification.
 ```
 
 任何阶段出现 Ground Truth leakage、false-safe promotion、nonfinite command、deadline-induced unsafe output、未解释的 contact instability 或 safety-threshold post-hoc tuning，立即停止并回退到上一已冻结 contract。

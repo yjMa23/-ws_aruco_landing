@@ -535,7 +535,24 @@ EXIT
 
 [契约与构建入口](RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md)及[本轮验证报告](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)记录版本、来源与证据。真实唯一 owner、旧下游输出与 reference 来源、timestamp transport、请求后的真实模式反馈、切换空窗及独立 position recovery 均未验证；本轮不解锁 Q1、终端接管或动态下降/contact。当前 `TrajectorySetpoint` baseline 控制链保持不变。
 
-## 14. 安全边界
+## 14. Terminal NMPC Offline Implementation Readiness
+
+2026-09-22，A 路线 nominal/offline 准入已冻结为 **`OFFLINE_NMPC_IMPLEMENTATION_READY`**。主 checkout 已登记并验证 ROS-free `ContactRelativeState` 与 `TerminalNominalModel`：状态固定为 10D COM `[p_G^N,v_G^N,q_NB]`，输入为物理 thrust + body-FRD rate，采用 Hamilton quaternion、NED gravity `+z`、FRD thrust `-z`、classical RK4 (`dt=0.05 s`, `N=20`)；G↔B 转换显式保留 `omega × r_BG`，contact/support-point 与单等效接触 impact/capture surrogate 均与冻结问题定义闭合。
+
+同一冻结数学已由 CasADi 3.6.7 生成 C：`w∈R70 -> y∈R186` 及 dense `186×70` Jacobian，并由独立 C++ generated-model test 与 nominal reference 比较、以 central finite difference 验证导数。真实 acados v0.4.0 commit `43354449192aa51557abda37d1bc17d907077354` 已完成 `DISCRETE + SQP + GAUSS_NEWTON + PARTIAL_CONDENSING_HPIPM + MERIT_BACKTRACKING` codegen/build 和 C++ solver smoke；cold/warm/repeated/perturbed solve、nonfinite pre-solver rejection 与 deliberately contradictory terminal constraints 均已覆盖。smoke solve time 只证明工具链可运行，不构成 production realtime qualification。
+
+当前参数证据仍为 **`SYNTHETIC_DEVELOPMENT`**，真实组合机继续保持 `COMPOSITE_VEHICLE_DYNAMICS_NOT_QUALIFIED`。A PASS 不推导 B/C PASS，以下状态保持不变：
+
+```text
+RUNTIME_PX4_OWNERSHIP_NOT_VERIFIED
+TERMINAL_PX4_INTERFACE_NOT_QUALIFIED
+DYNAMIC_DESCENT_CONTACT_NOT_AUTHORIZED
+U_terminal^qual = EMPTY
+```
+
+因此当前唯一下一任务是：**实现 ROS-free、已知合成甲板轨迹驱动的 contact-point impact-aware Terminal NMPC，并进行离线闭环验证**。不因 A-route readiness 启动 PX4/Gazebo、在线接管、动态下降/contact、正式 calibration 或 Contact-Feasible Window。详细准入证据见 [TERMINAL_NMPC_IMPLEMENTATION_READINESS](../results/TERMINAL_NMPC_IMPLEMENTATION_READINESS.md)。
+
+## 15. 安全边界
 
 - 默认 `descent.enabled=false`、final descent disabled。
 - `NAV_LAND / Automatic Disarm = 0 / 0`。

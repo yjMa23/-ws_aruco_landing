@@ -4,7 +4,15 @@
 
 本文审计当前 ROS2/PX4 控制链，并冻结 future Terminal NMPC 的 control-interface 方向。
 
-本文只做 interface selection/gap analysis，不实现 NMPC、不切换 PX4 mode、不开放 dynamic descent/contact。
+本文保留历史 interface selection/gap analysis，并于 2026-09-18 增加离线开发与在线执行的独立准入。本文不切换 PX4 mode、不开放 dynamic descent/contact。
+
+### 1.0 2026-09-18 开发顺序调整（不改历史资格结论）
+
+- **A / nominal-offline**：依据 [离线问题定义](TERMINAL_NMPC_PROBLEM_FORMULATION.md) 和 [实施准入计划](../plans/TERMINAL_NMPC_IMPLEMENTATION_READINESS_PLAN.md)，先交付已知合成节点下的 ROS-free 数学模型、OCP 和 C/C++ 工具链。允许 `NOMINAL_IDEAL_RATE` + `SYNTHETIC_DEVELOPMENT`，不代表 PX4 执行已辨识。准入全过后下一任务直接实现 synthetic ROS-free Terminal NMPC 与离线闭环；不等待真实接管或完整窗口。
+- **B / PX4 active interface**：真实控制权、thrust/rate 映射、执行动态、时间与恢复仍独立资格化；A 不解除这些门。本轮无 publisher、flight node、模式切换或命令。
+- **C / contact-feasible decision**：calibrated uncertainty、execution residual、contact/capture 与完整窗口继续独立验收。参考树首轮正式校准 `NOT_CALIBRATED`/零可信时域不因 A 改变；确定性 synthetic 模型不消费它。
+
+下文 Phase A 的 `NOT_AUTHORIZED` 历史结论保留为当时结论及当前 B/C 的边界；不能再把它泛化成 A 的所有数值编码均被禁止。真实 `U_terminal^qual=EMPTY`，dynamic descent/contact 始终未授权。
 
 Phase A 结论：
 
@@ -384,7 +392,7 @@ omega_B ≈ omega_sp
 omega_dot = f_rate(omega, omega_sp)
 ```
 
-禁止在 Phase C 前预设“body rate完美瞬时跟踪”。
+对真实 PX4 执行模型，禁止在资格化前预设“body rate完美瞬时跟踪”。A 路线则显式允许唯一 `NOMINAL_IDEAL_RATE` 合成模型，不将该假设写成实验结论；内部状态为 COM 的 `[p_G,v_G,q_NB]`，Hamilton `q_dot=0.5*q_NB⊗[0,omega_sp^B]`，显式 G↔B 变换见离线问题定义。
 
 physical→PX4 adapter：
 
@@ -398,7 +406,7 @@ T [N]
 
 ## 11. Candidate NMPC state/input/constraint space
 
-Phase A 冻结 candidate space，而非最终 solver formulation。
+本节保留 Phase A 的 candidate-space 历史分析，不是当前 A 路线的多候选实现。A 的唯一 10D COM 模型、14D 后端控制记忆、stage/terminal 角速度语义、33D 物理参数、19D 节点参数和 acados 配置已经由 [离线问题定义](TERMINAL_NMPC_PROBLEM_FORMULATION.md) 冻结；B 的实际执行模型仍待资格化。
 
 ### 11.1 Physical state candidate
 
@@ -414,7 +422,7 @@ x = [p_B^N, v_B^N, q_NB, omega_B^B]
 d(tau) = [p_D^N, v_D^N, R_N^D, omega_D^N, uncertainty]
 ```
 
-来自 Phase B calibrated predictor。
+上述含 uncertainty 的在线输入来自独立资格化的 calibrated predictor；A 路线仅使用 [离线问题定义](TERMINAL_NMPC_PROBLEM_FORMULATION.md) 冻结的 EXACT_SYNTHETIC_NODES，不接 Gazebo GT、仿真相位或真实 capture 的未来轨迹。
 
 ### 11.3 Control candidate
 
@@ -520,7 +528,7 @@ PX4 interface qualification可以使用 GT offline评分，但 GT不能生成 co
 
 ## 15. Phase C 必须识别/资格化的量
 
-在首次 terminal NMPC coding前，Phase C 至少必须得到：
+在首次 **PX4 active terminal command/interface qualification** 前，B 路线至少必须得到以下量；它们不是 A 路线确定性 synthetic ROS-free NMPC 编码的前置条件：
 
 ```text
 T -> normalized thrust eta_T mapping
