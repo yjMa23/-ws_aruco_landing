@@ -41,6 +41,10 @@ add_library(
   src/deck_plane_geometry.cpp
   src/contact_relative_state.cpp
   src/terminal_nominal_model.cpp
+  src/contact_uncertainty_tightening.cpp
+  src/contact_prediction_guard.cpp
+  src/contact_approach_coverage.cpp
+  src/contact_candidate_rollout.cpp
   src/relative_descent_controller.cpp
   src/vertical_state_estimator.cpp
   src/touchdown_detector.cpp
@@ -295,6 +299,30 @@ if(BUILD_TESTING)
   target_link_libraries(terminal_nominal_model_test aruco_landing_math)
 
   ament_add_gtest(
+    contact_approach_coverage_test
+    test/contact_approach_coverage_test.cpp
+  )
+  target_link_libraries(contact_approach_coverage_test aruco_landing_math)
+
+  ament_add_gtest(
+    contact_candidate_rollout_test
+    test/contact_candidate_rollout_test.cpp
+  )
+  target_link_libraries(contact_candidate_rollout_test aruco_landing_math)
+
+  ament_add_gtest(
+    contact_prediction_guard_test
+    test/contact_prediction_guard_test.cpp
+  )
+  target_link_libraries(contact_prediction_guard_test aruco_landing_math)
+
+  ament_add_gtest(
+    contact_uncertainty_tightening_test
+    test/contact_uncertainty_tightening_test.cpp
+  )
+  target_link_libraries(contact_uncertainty_tightening_test aruco_landing_math)
+
+  ament_add_gtest(
     relative_descent_controller_test
     test/relative_descent_controller_test.cpp
   )
@@ -389,6 +417,15 @@ if(BUILD_TESTING)
   )
   set_tests_properties(
     deck_motion_shadow_tests
+    PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
+  )
+
+  add_test(
+    NAME prediction_dataset_separation_tests
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/test_prediction_dataset_separation.py
+  )
+  set_tests_properties(
+    prediction_dataset_separation_tests
     PROPERTIES WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../..
   )
 

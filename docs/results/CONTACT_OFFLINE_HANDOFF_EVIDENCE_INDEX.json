@@ -1,0 +1,247 @@
+{
+  "purpose": "local offline handoff evidence pointers; archives and data remain outside Git",
+  "date": "2026-10-15",
+  "repository": "/home/j/ws_aruco_landing",
+  "precommit_head": "938943a70b11ba569341f5809e6c9a7b82c88e7e",
+  "offline_stage_achieved": false,
+  "actual_touchdown": false,
+  "runtime": false,
+  "real_H_s": 0,
+  "latest_run": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015",
+  "seal_receipt": {
+    "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/seal_complete.json",
+    "sha256": "874c4cdee9d46a4c3d5d2bcff34442ffaef16b66fe5c8c949ed3c5bf9d6724d5"
+  },
+  "counts": {
+    "uncommitted_boundary_trials": 45,
+    "actual_steps": 529777,
+    "generated_native_commands": 49779,
+    "adopted_native_commands": 49388,
+    "physically_consumed_adoptions": 51064,
+    "adopted_but_unexecuted": 4,
+    "generated_but_unadopted": 0,
+    "terminal_adoptions": 1289,
+    "planning_calls": 1524,
+    "recovery_adoptions": 391,
+    "recovery_steps": 3775,
+    "recovery_path_violating_samples": 0,
+    "recovery_gap_steps": 370,
+    "qualified_candidate_state_checks": 12266,
+    "solver_request_records": 1463,
+    "path_violating_samples": 149670,
+    "terminal_rejecting_samples": 529318
+  },
+  "complete_period_s": {
+    "count": 51142,
+    "mean": 0.0003186972956474131,
+    "p95": 0.00019690149999999993,
+    "p99": 0.009843578649999988,
+    "max": 0.054448765,
+    "miss_50ms": 1
+  },
+  "archives": {
+    "full": {
+      "persistent": {
+        "pass": true,
+        "path": "/var/tmp/contact_held_prediction_cold_execution_evidence_20261015/full.tar.xz",
+        "sha256": "749a71dacd5daeab8c5886ee76bab4c98ef6f3348e9142ff91d11fb0843bb07f",
+        "bytes": 301793484,
+        "payload_files": 6936,
+        "logical_bytes": 2551616937
+      },
+      "actual_restore": {
+        "pass": true,
+        "archive_sha256": "749a71dacd5daeab8c5886ee76bab4c98ef6f3348e9142ff91d11fb0843bb07f",
+        "files_actually_written_fsynced_read_sha": 6936,
+        "bounded_one_file_restore": true,
+        "full_dataset_simultaneously_restored": false
+      }
+    },
+    "tracking_only": {
+      "persistent": {
+        "pass": true,
+        "path": "/var/tmp/contact_held_prediction_cold_execution_evidence_20261015/tracking_only.tar.xz",
+        "sha256": "76a5709574101dab25596e6abea268251ac20088f5b360d0c73506ac320b21f8",
+        "bytes": 231034540,
+        "payload_files": 5958,
+        "logical_bytes": 1971744471
+      },
+      "actual_restore": {
+        "pass": true,
+        "archive_sha256": "76a5709574101dab25596e6abea268251ac20088f5b360d0c73506ac320b21f8",
+        "files_actually_written_fsynced_read_sha": 5958,
+        "bounded_one_file_restore": true,
+        "full_dataset_simultaneously_restored": false
+      }
+    },
+    "impact_capture_only": {
+      "persistent": {
+        "pass": true,
+        "path": "/var/tmp/contact_held_prediction_cold_execution_evidence_20261015/impact_capture_only.tar.xz",
+        "sha256": "5a06d47cb4aafb2d068bbd0bf59b5eb986c57f45dc175f0b120af96d91a113fb",
+        "bytes": 250663160,
+        "payload_files": 6010,
+        "logical_bytes": 1843868693
+      },
+      "actual_restore": {
+        "pass": true,
+        "archive_sha256": "5a06d47cb4aafb2d068bbd0bf59b5eb986c57f45dc175f0b120af96d91a113fb",
+        "files_actually_written_fsynced_read_sha": 6010,
+        "bounded_one_file_restore": true,
+        "full_dataset_simultaneously_restored": false
+      }
+    },
+    "study": {
+      "persistent": {
+        "pass": true,
+        "path": "/var/tmp/contact_held_prediction_cold_execution_evidence_20261015/study_evidence.tar.xz",
+        "sha256": "c13be8bcdb93b634eeb870aadfec94e944aee3a7d8ee81b69e1f5b471473a90c",
+        "bytes": 269454024,
+        "payload_files": 3602,
+        "logical_bytes": 1728684168
+      },
+      "actual_restore": {
+        "pass": true,
+        "files_written_fsynced_read_sha_verified": 3602,
+        "bounded_one_file_restore_verification": true,
+        "full_dataset_simultaneously_restored": false,
+        "archive_sha256": "c13be8bcdb93b634eeb870aadfec94e944aee3a7d8ee81b69e1f5b471473a90c",
+        "restored_directory": "/dev/shm/contact_held_prediction_cold_study_restore_20261015",
+        "old_archives_changed": false
+      }
+    },
+    "package": {
+      "persistent": {
+        "pass": true,
+        "path": "/var/tmp/contact_held_prediction_cold_execution_evidence_20261015/package_evidence.tar.xz",
+        "sha256": "f887daded8e39f233057674c5a88a2f600d05d7ba24f5a6d879645bd0dcd35ab",
+        "bytes": 9137520,
+        "payload_files": 1012,
+        "logical_bytes": 72615190
+      },
+      "actual_restore": {
+        "pass": true,
+        "files_written_fsynced_read_sha_verified": 1012,
+        "bounded_one_file_restore_verification": true,
+        "full_dataset_simultaneously_restored": false,
+        "archive_sha256": "f887daded8e39f233057674c5a88a2f600d05d7ba24f5a6d879645bd0dcd35ab",
+        "restored_directory": "/dev/shm/contact_held_prediction_cold_package_restore_verified_20261015",
+        "old_archives_changed": false
+      }
+    }
+  },
+  "metadata": {
+    "pass": true,
+    "path": "/var/tmp/contact_held_prediction_cold_execution_evidence_20261015/final_metadata.tar.xz",
+    "sha256": "1ea03b4384f1a0a558f7f5ed72f824add885e5985465570b7dcedb47699f23b9",
+    "bytes": 15261428,
+    "payload_files": 1009
+  },
+  "files": {
+    "matrix.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/matrix.json",
+      "sha256": "bf1cd8bde760c06a4a1280afdd8c592463881d6da887a305324bf052741ecb64"
+    },
+    "timing_all_boundaries.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/timing_all_boundaries.json",
+      "sha256": "4581c6a2d1059686c94acf5023180d055b409d264372b34e61aa7f24f5be6d20"
+    },
+    "solver_rejection_reason_counts.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/solver_rejection_reason_counts.json",
+      "sha256": "c2458704a17a9f81ee7f05a62daa7164cc257258f012b57c16efdd67ff84f2f3"
+    },
+    "remaining_deadline_manifest.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/remaining_deadline_manifest.json",
+      "sha256": "713d2f942c1eaa9420c4d12ee948cc7dd0a1c458e2e415bfce209896a5c4143e"
+    },
+    "execution_source_snapshot.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/execution_source_snapshot.json",
+      "sha256": "fe5e255dd2eace36c8fced72600010e53221a0f62d85bd894f13c56e37f3f0f5"
+    },
+    "related_compiled_graph.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/related_compiled_graph.json",
+      "sha256": "06d833e1d4bdded3bd468828a8b190776c60e6d0272838a33ff83eaa7a5d970a"
+    },
+    "package_current_objects_dependencies.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/package_current_objects_dependencies.json",
+      "sha256": "7a50a522dab45caef8864cf4105bc7670dfd9c37eaccc56236526fd1cf5d9f91"
+    },
+    "package_xml_independent.json": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/package_xml_independent.json",
+      "sha256": "bb81eaab978d2d8ee33fa2e46b6c42dc91d0cf7891581b314ab4bb5191289357"
+    },
+    "complete_period_samples.csv": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/complete_period_samples.csv",
+      "sha256": "b339b6d384314b071929ad3bc7e63d4269e852f5a40d6a88bfc9e82243cb368c"
+    },
+    "planning_solver_backend_samples.csv": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/planning_solver_backend_samples.csv",
+      "sha256": "88ffb88748f73b8999726ffdae916158332b4fa0bc507bf7ab7596d2cf3bb798"
+    },
+    "metrics_all_144.csv": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/metrics_all_144.csv",
+      "sha256": "c857df48997eeeba1c7813ca8615f47ea1d8969d42808c469d1a64fb3f039164"
+    },
+    "opportunity_accounting_all.csv": {
+      "path": "/var/tmp/contact_held_prediction_cold_reservation_run_20261015/opportunity_accounting_all.csv",
+      "sha256": "d9c162e8edce634fd06adcb740cac8693caadc9e0dcf3efd9bfdb7d210292a07"
+    }
+  },
+  "remaining_deadline": {
+    "source_archive_sha256": "5a06d47cb4aafb2d068bbd0bf59b5eb986c57f45dc175f0b120af96d91a113fb",
+    "files": [
+      {
+        "path": "remaining_deadline_impact/common_scene_4_tick_272.json",
+        "sha256": "3513f12bd3c4871d3f478c5fde4e27db675d9e00c3e35404420d41e790bb4c44",
+        "bytes": 69132
+      },
+      {
+        "path": "remaining_deadline_impact/method_6_scene_4_tick_272_attempt_0_request.json",
+        "sha256": "2fe74504d01f38a1c35889dc42ec52372199c640356e630630cd3fc3aa39c4b1",
+        "bytes": 17475
+      },
+      {
+        "path": "remaining_deadline_impact/method_6_scene_4_tick_272_attempt_0_result.json",
+        "sha256": "f88c4f83f26eed62bbabb74271f904dd49aa4ed4cc44fe0ec7083470b61d6f69",
+        "bytes": 8513500
+      }
+    ],
+    "original_complete_period_s": 0.054448765,
+    "not_repaired": true
+  },
+  "remaining_numerical_failures": [
+    {
+      "arm": "tracking_only",
+      "request": "method_5_scene_0_tick_290_attempt_0_request.json",
+      "sha256": "398c38aff1a601d59422f3fe9fb9ad86772f895c6461e78a2b21c995ff461787",
+      "prior_original_input_identical": true
+    },
+    {
+      "arm": "tracking_only",
+      "request": "method_5_scene_1_tick_292_attempt_0_request.json",
+      "sha256": "3da27753f0f8a6cd201300c120e02cd8bca938beb9de54195fe87e713e8e9358",
+      "prior_original_input_identical": true
+    },
+    {
+      "arm": "tracking_only",
+      "request": "method_5_scene_2_tick_291_attempt_0_request.json",
+      "sha256": "63b71318f3cde7879c43f905fdffdc3716510657a7f10763173afe55a9a33449",
+      "prior_original_input_identical": true
+    },
+    {
+      "arm": "tracking_only",
+      "request": "method_5_scene_3_tick_290_attempt_0_request.json",
+      "sha256": "bda79ed9065b3c0ec8306492831e6c098f44d579bdbbdedee22d6f14a8c6e080",
+      "prior_original_input_identical": true
+    },
+    {
+      "arm": "tracking_only",
+      "request": "method_7_scene_3_tick_278_attempt_0_request.json",
+      "sha256": "95bd640f23a7409d92badfde84022c49a620bc8b59db1f8af9e83e61fde9c211",
+      "prior_original_input_identical": true
+    }
+  ],
+  "data_scope": "known development/regression domain; independent mathematical replay is not unseen controller testing or real safety probability",
+  "historical_failures_retained": true,
+  "archival_verification": "all payload members actually written, fsynced and reread for SHA; bounded per-file for large payloads; full final metadata restored simultaneously"
+}

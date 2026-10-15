@@ -1,0 +1,16 @@
+{
+  "schema": "explicit-synthetic-postcapture-fixtures-v1",
+  "contact": {"stiffness_npm":4000,"damping_ns_pm":35,"friction":0.5,"tangent_epsilon_mps":0.005,"rate_time_constant_s":0.04},
+  "h_s": [0.001,0.0005,0.00025],
+  "cases": [
+    {"name":"NO_TOUCH","p":[0,0,-0.207],"v":[0,0,0],"roll":0,"u":[14.715,0,0,0],"window":[0,0.25],"touch":false,"rebound":false,"settle":false},
+    {"name":"LOW_SPEED_CAPTURE","p":[0,0,-0.198],"v":[0,0,0.015],"roll":0,"u":[14.615,0,0,0],"window":[0,0.25],"touch":true,"rebound":true,"settle":true},
+    {"name":"REBOUND","p":[0,0,-0.200],"v":[0,0,0.2],"roll":0,"u":[0,0,0,0],"window":[0,0.25],"touch":true,"rebound":false,"settle":true},
+    {"name":"SLIDING","p":[0,0,-0.198],"v":[0.1,0.05,0.04],"roll":0,"u":[0,0,0,0],"window":[0,0.25],"touch":true,"rebound":false,"settle":true},
+    {"name":"SINGLE_FOOT","p":[0,0,-0.204],"v":[0,0,0.04],"roll":0.03,"u":[0,0,0,0],"window":[0,0.25],"touch":true,"rebound":false,"settle":true},
+    {"name":"MOVING_DECK","p":[0,0,-0.210],"v":[0,0,0.03],"roll":0,"u":[0,0,0,0],"window":[0,0.25],"touch":true,"rebound":false,"settle":true,
+     "motion":{"mode":4,"translation":[0.2,-0.1,0],"heave":[0.005,1.2,0],"roll":[0.005,1,0],"pitch":[0.004,1.1,0.4]}},
+    {"name":"WINDOW_OUTSIDE","p":[0,0,-0.198],"v":[0,0,0.015],"roll":0,"u":[14.615,0,0,0],"window":[0.7,0.8],"touch":true,"rebound":false,"settle":true},
+    {"name":"OUTSIDE_DECK","p":[1.5,0,-0.198],"v":[0,0,0.02],"roll":0,"u":[0,0,0,0],"window":[0,0.25],"touch":false,"rebound":false,"settle":false,"failure":"OUTSIDE_DECK_FIRST_CROSSING"}
+  ]
+}

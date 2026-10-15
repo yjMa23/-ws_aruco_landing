@@ -1,0 +1,106 @@
+// Copyright 2026 user
+// SPDX-License-Identifier: Apache-2.0
+// 离线独立验证stream工具，无ROS、solver、plant或发布控制。
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include "aruco_precision_landing_cpp/contact_prediction_guard.hpp"
+using namespace aruco_precision_landing_cpp;
+int main()
+{
+  std::cout << std::setprecision(17);
+  std::string line;
+  while (std::getline(std::cin, line)) {
+    std::istringstream row(line);
+    int purpose, frame, scope, mask, valid, tail;
+    ContactPredictionPacket p; double now; std::size_t count;
+    row >> purpose >> frame; p.clock = ContactPredictionClock::kSynthetic;
+    p.position_frame = static_cast<ContactPredictionFrame>(frame);
+    for (auto & c : p.channels) {
+      row >> scope >> c.trusted_horizon_s; c.scope = static_cast<ContactPredictionScope>(scope);
+    }
+    row >> p.epoch >> p.sequence >> now >> p.observation_time_s >> p.origin_time_s >>
+      p.publish_time_s >> p.receive_time_s >> p.maximum_observation_age_s >> p.maximum_transport_age_s;
+    for (double & x : p.frozen_origin.position_body_origin_ned_m) {row >> x;}
+    row >> p.frozen_origin.position_error_m;
+    p.frozen_origin.sample_time_s = p.origin_time_s; p.frozen_origin.epoch = p.epoch;
+    p.frozen_origin.clock = p.clock; p.frozen_origin.valid = true;
+    row >> p.deck_motion.speed_mps >> p.deck_motion.acceleration_mps2 >>
+      p.deck_motion.angular_speed_radps >> p.deck_motion.angular_acceleration_radps2 >>
+      valid >> tail >> p.artifact_id >> p.artifact_sha256 >> count;
+    p.prediction_valid = valid; p.tail_or_ood = tail;
+    if (count > ContactPredictionGuard::kMaximumPoints) {std::cout << "INVALID_ROW\n"; continue;}
+    for (std::size_t k = 0; k < count; ++k) {
+      ContactPredictionPoint point; auto & d = point.mean; auto & b = point.error;
+      row >> d.relative_time_s;
+      for (double & x : d.position_ned_m) {row >> x;}
+      for (double & x : d.velocity_ned_mps) {row >> x;}
+      for (double & x : d.acceleration_ned_mps2) {row >> x;}
+      double w, x, y, z; row >> w >> x >> y >> z; d.orientation_deck_to_ned = {w, x, y, z};
+      for (double & v : d.angular_velocity_ned_radps) {row >> v;}
+      for (double & v : d.angular_acceleration_ned_radps2) {row >> v;}
+      row >> b.position_ned_m >> b.velocity_ned_mps >> b.orientation_rad >>
+        b.angular_velocity_ned_radps >> mask; point.required_channels = mask; p.points.push_back(point);
+    }
+    ContactPredictionUse u; u.epoch = p.epoch; u.clock = p.clock; u.source_sequence = p.sequence;
+    row >> u.point_index >> u.now_s >> u.execution_anchor_time_s >> u.interval_begin_s >>
+      u.interval_end_s >> u.relative_clock_error_s >> u.contact_time_error_s;
+    Eigen::Matrix<double, 90, 1> v;
+    for (double & x : v) {row >> x;}
+    std::string extra;
+    if (!row || (row >> extra)) {std::cout << "INVALID_ROW\n"; continue;}
+    ContactUncertaintyInput i;
+    i.state.position_com_ned_m = v.segment<3>(0);
+    i.state.velocity_com_ned_mps = v.segment<3>(3);
+    i.state.orientation_body_frd_to_ned = {v(6), v(7), v(8), v(9)};
+    i.control = {v(10), v.segment<3>(11)};
+    i.previous_control = {v(14), v.segment<3>(15)};
+    i.deck.position_ned_m = v.segment<3>(18); i.deck.velocity_ned_mps = v.segment<3>(21);
+    i.deck.orientation_deck_up_to_ned = {v(24), v(25), v(26), v(27)};
+    i.deck.angular_velocity_deck_radps = v.segment<3>(28);
+    i.deck.desired_contact_position_deck_m = v.segment<3>(31);
+    i.deck.desired_contact_velocity_deck_mps = v.segment<3>(34);
+    const auto physical = v.segment<33>(37).eval();
+    i.parameters.evidence = "SYNTHETIC_DEVELOPMENT";
+    i.parameters.mass_kg = physical(0); i.parameters.gravity_mps2 = physical(1);
+    i.parameters.inertia_com_body_kgm2 << physical(2), physical(5), physical(6), physical(5), physical(3), physical(7), physical(6), physical(7), physical(4);
+    i.parameters.r_bg_body_m = physical.segment<3>(8); i.parameters.r_bc_body_m = physical.segment<3>(11);
+    i.parameters.r_dc_deck_m = physical.segment<3>(14);
+    for (int k = 0; k < 4; ++k) {i.parameters.support_points_body_m[k] = physical.segment<3>(17 + 3 * k);}
+    i.parameters.deck_half_length_x_m = physical(29); i.parameters.deck_half_width_y_m = physical(30);
+    i.parameters.restitution = physical(31); i.parameters.smooth_positive_epsilon_mps = physical(32);
+    i.uav = {v(70), v(71), v(72), v(73)};
+    i.deck_error = {v(74), v(75), v(76), v(77)};
+    i.thrust_error_n = v(78); i.previous_thrust_error_n = v(79);
+    i.previous_rate_error_radps = v(80); i.time_error_s = v(81);
+    i.uav_motion = {v(82), v(83), v(84), v(85)};
+    i.deck_motion = {v(86), v(87), v(88), v(89)};
+    u.execution = i;
+    ContactPredictionGuard guard(p.epoch, p.clock, static_cast<ContactPredictionPurpose>(purpose));
+    const auto status = guard.ingest(p, now);
+    u.expected_generation = guard.generation(); const auto result = guard.prepare(u);
+    std::cout << static_cast<int>(status) << ' ' << static_cast<int>(result.status) << ' ' << result.runtime_qualified;
+    if (!result.contact_input) {std::cout << '\n'; continue;}
+    const auto & c = *result.contact_input; const auto & r = result.margins;
+    v.segment<3>(18) = c.deck.position_ned_m; v.segment<3>(21) = c.deck.velocity_ned_mps;
+    v.segment<4>(24) << c.deck.orientation_deck_up_to_ned.w(), c.deck.orientation_deck_up_to_ned.x(),
+      c.deck.orientation_deck_up_to_ned.y(), c.deck.orientation_deck_up_to_ned.z();
+    v.segment<3>(28) = c.deck.angular_velocity_deck_radps;
+    v.segment<3>(31) = c.deck.desired_contact_position_deck_m;
+    v.segment<3>(34) = c.deck.desired_contact_velocity_deck_mps;
+    v.segment<4>(74) << c.deck_error.position_m, c.deck_error.velocity_mps,
+      c.deck_error.orientation_rad, c.deck_error.angular_velocity_radps;
+    v(81) = c.time_error_s;
+    v.segment<4>(86) << c.deck_motion.speed_mps, c.deck_motion.acceleration_mps2,
+      c.deck_motion.angular_speed_radps, c.deck_motion.angular_acceleration_radps2;
+    for (double x : v) {std::cout << ' ' << x;}
+    std::cout << ' ' << r.feasible;
+    for (double x : r.path_lower) {std::cout << ' ' << x;}
+    for (double x : r.terminal_lower) {std::cout << ' ' << x;}
+    for (double x : r.position_error_bounds_m) {std::cout << ' ' << x;}
+    for (double x : r.velocity_error_bounds_mps) {std::cout << ' ' << x;}
+    std::cout << ' ' << r.attitude_error_upper_rad << ' ' << r.angular_error_upper_radps << ' '
+      << r.effective_mass_upper_kg << ' ' << r.normal_velocity_lower_mps << ' '
+      << r.normal_velocity_upper_mps << ' ' << r.numerically_resolved << '\n';
+  }
+}

@@ -268,3 +268,40 @@ Ground Truth false-open audit保留
 ```
 
 本阶段不修改 `SYSTEM_OVERVIEW.md`，直到上述 evaluator/数据实际实现和验证完成；实现事实改变后再同步。
+
+## 校准评分前数据登记守门（2026-10-11编码前）
+
+先读[数据分离合同](../reference/PREDICTION_DATASET_SEPARATION.md)。修改仅evaluate_prediction_uncertainty_calibration.py的前置验证/main/artifact traceability，复用原seed及标准库hash/json，无新增依赖。development旧命令不变；design/heldout必须显式加--dataset-registry /path/to/registry.json，registry须按理论所列identity/usage/schema和canonical SHA建立，不能将历史用过数据登记为UNUSED。数据原始文件只在离线evidence哈希/评分读取，GT不接入在线。旧artifact报告保留；缺新设计dataset evidence的v1不进入formal heldout。
+
+独立新RUN=build/prediction_dataset_separation_reproduction；export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1，/usr/bin/python3版本及原NumPy/PyYAML/ROS依赖沿本指南原环境，不升级。
+
+```bash
+/usr/bin/python3 src/aruco_precision_landing_cpp/test/test_prediction_dataset_separation.py
+/usr/bin/python3 src/aruco_precision_landing_cpp/test/test_prediction_uncertainty_calibration.py
+```
+
+新增prediction_dataset_separation_tests CTest入口；按AGENTS原source ROS和消息workspace、--symlink-install/-DCMAKE_EXPORT_COMPILE_COMMANDS=ON隔离build/install/log，33纯C++selector排除launch/节点/flight，并另-R '^(prediction_dataset_separation_tests|prediction_uncertainty_calibration_tests)$'运行两个metadata/math入口。包CMake仅增新测试，保留既有dirty内容。保存argv/env/exit/log及case输出；source guard失败不能创建output或生成新calibration。
+
+设计输出追加schema v2、design_dataset、dataset_registry_sha256；结果/使用receipt记录当前选中identity和role，外部registry使用登记由独立审计维护，不自动改外部文件。本功能仅数据分离guard，不等于实际calibration/H/WCET/安全概率，真实registry数据和H0另验。
+
+### 当前新入口复现与登记文件生成
+
+15新+10旧Python实际通过，新包metadata CTest2/2、隔离纯C++571/33/raw604通过；新正式CLI前置拒绝实测退出2/1，无输出。各run/环境/日志见build/prediction_dataset_separation_20261011；原数学门不变。当前真实registry、真实新校准及H仍未完成。
+
+registry中的episodes必须由已审计episode_evidence身份与split/usage组成，不包含残差评分。下列命令仅对已审计外部记录seal元数据，不代替独立来源/使用审计，也不读取Bag；输出必须新文件：
+
+```bash
+python3 - <<'PYCODE'
+import json, sys
+sys.path.insert(0, 'scripts')
+from evaluate_prediction_uncertainty_calibration import canonical_evidence_hash
+records = json.load(open('registered_episode_evidence.json', encoding='utf-8'))
+registry = {'schema': 'prediction_calibration_dataset_registry_v1', 'episodes': records}
+registry['registry_sha256'] = canonical_evidence_hash(registry)
+with open('dataset_registry.json', 'x', encoding='utf-8') as stream:
+    json.dump(registry, stream, indent=2, ensure_ascii=False)
+    stream.write('\n')
+PYCODE
+```
+
+运行formal命令时显式增加--dataset-registry dataset_registry.json；heldout再提供新v2 calibration_artifact。生成dataset_use_receipt后由外部审计更新usage，不自动覆写registry；冻结旧10个NOT_CALIBRATED报告/数据不能重新声明UNUSED。删改metadata或仅更换seed不能绕过同db3内容拒绝。

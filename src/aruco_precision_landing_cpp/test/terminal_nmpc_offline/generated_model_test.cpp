@@ -8,6 +8,9 @@
 #include <array>
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
+#include <cstring>
+#include <fstream>
 #include <limits>
 #include <sstream>
 #include <string>
@@ -388,6 +391,52 @@ TEST(GeneratedTerminalModelTest, AttitudeOptimizationSampleRemainsInside120Degre
   EXPECT_LT(phi.norm(), 2.0 * kPi / 3.0);
   EXPECT_TRUE(phi.allFinite());
 }
+
+#ifdef TERMINAL_EXACT_MATH_SAMPLES_PATH
+TEST(GeneratedTerminalModelTest, ExactReplayAndDiagnosticSamplesMatchFrozenCppReference)
+{
+  std::ifstream stream(TERMINAL_EXACT_MATH_SAMPLES_PATH);
+  ASSERT_TRUE(stream.good());
+  std::size_t count = 0;
+  ASSERT_TRUE(static_cast<bool>(stream >> count));
+  ASSERT_GT(count, 0U);
+  ASSERT_LT(count, 100U);
+  const auto parameters = TerminalNominalModel::synthetic_development_parameters();
+  for (std::size_t sample = 0; sample < count; ++sample) {
+    SCOPED_TRACE(sample);
+    std::vector<double> input(kInputDim);
+    for (auto & value : input) {
+      std::uint64_t bits = 0;
+      ASSERT_TRUE(static_cast<bool>(stream >> std::hex >> bits));
+      std::memcpy(&value, &bits, sizeof(value));
+      ASSERT_TRUE(std::isfinite(value));
+    }
+    TerminalNominalState state;
+    state.position_com_ned_m = Eigen::Map<const Eigen::Vector3d>(input.data());
+    state.velocity_com_ned_mps = Eigen::Map<const Eigen::Vector3d>(input.data() + 3);
+    state.orientation_body_frd_to_ned = Eigen::Quaterniond{input[6], input[7], input[8], input[9]};
+    TerminalNominalControl previous;
+    previous.collective_thrust_n = input[10];
+    previous.body_rate_sp_frd_radps = Eigen::Map<const Eigen::Vector3d>(input.data() + 11);
+    TerminalNominalControl control;
+    control.collective_thrust_n = input[14];
+    control.body_rate_sp_frd_radps = Eigen::Map<const Eigen::Vector3d>(input.data() + 15);
+    TerminalDeckNode deck;
+    deck.position_ned_m = Eigen::Map<const Eigen::Vector3d>(input.data() + 18);
+    deck.velocity_ned_mps = Eigen::Map<const Eigen::Vector3d>(input.data() + 21);
+    deck.orientation_deck_up_to_ned = Eigen::Quaterniond{input[24], input[25], input[26], input[27]};
+    deck.angular_velocity_deck_radps = Eigen::Map<const Eigen::Vector3d>(input.data() + 28);
+    deck.desired_contact_position_deck_m = Eigen::Map<const Eigen::Vector3d>(input.data() + 31);
+    deck.desired_contact_velocity_deck_mps = Eigen::Map<const Eigen::Vector3d>(input.data() + 34);
+    ASSERT_EQ(input, make_input(state, previous, control, deck, parameters));
+    const auto expected = reference_output(state, previous, control, deck, parameters);
+    const auto generated = call_casadi(terminal_all, terminal_all_work, input, kOutputDim);
+    expect_same(generated, expected, 1e-9);
+  }
+  std::string extra;
+  EXPECT_FALSE(static_cast<bool>(stream >> extra));
+}
+#endif
 
 }  // namespace
 }  // namespace aruco_precision_landing_cpp

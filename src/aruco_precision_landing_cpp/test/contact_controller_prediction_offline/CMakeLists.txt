@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(controller_prediction_offline LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(GTest REQUIRED)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${OBSERVED_RUNTIME_DIR}")
+enable_testing()
+add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../contact_observed_common_offline" observed)
+add_executable(controller_prediction_test controller_prediction_test.cpp
+  "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_nmpc_snapshot.cpp")
+target_include_directories(controller_prediction_test PRIVATE "${PACKAGE_ROOT}/test/contact_general_window_offline" "${PACKAGE_ROOT}/test/terminal_nmpc_offline")
+target_link_libraries(controller_prediction_test PRIVATE observed_common_source GTest::gtest_main)
+set_target_properties(controller_prediction_test PROPERTIES BUILD_RPATH "${TERMINAL_LANDING_DIR};${ACADOS_PREFIX}/lib")

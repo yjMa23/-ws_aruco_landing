@@ -1086,68 +1086,12 @@ RL 最终应作为独立方法与完整传统 `P-FULL` 比较，而不是替代�
 
 ## 10. 当前授权下一任务
 
-2026-09-22，**Terminal NMPC 离线实现准入包（A：nominal/offline route）已完成并冻结为 `OFFLINE_NMPC_IMPLEMENTATION_READY`**。主 checkout 的 ContactRelativeState、10D COM nominal model、classical RK4、G↔B/contact closure、单等效接触 impact surrogate、CasADi symbolic/generated-C contract、真实 acados C++ solver smoke 与受影响回归均已真实通过；完整证据见 [readiness report](../results/TERMINAL_NMPC_IMPLEMENTATION_READINESS.md)。该结论只解锁 deterministic ROS-free 数值开发，不代表 PX4、真实组合机动力学、预测不确定性或动态接触已资格化。
+**仅继续第一阶段完整离线链路验收。** 先按实际源码与封存核对新的共同三臂、冷预留、观测联合网格和postcapture evaluator；不stage/commit/push、不替换失败输入/放宽任何原门。所有旧FAIL、冻结baseline与dirty保护，SITL、online、真实动态接触、正式采集、实机禁令保持。下一工作：
 
-**当前唯一下一任务：实现 ROS-free、已知合成甲板轨迹驱动的 contact-point impact-aware Terminal NMPC，并进行离线闭环验证。** 直接复用 [冻结 OCP](../reference/TERMINAL_NMPC_PROBLEM_FORMULATION.md)、nominal model、ContactRelativeState、`EXACT_SYNTHETIC_NODES`、stage/terminal residual、constraints、impact surrogate 与已验证 acados backend，组装完整 landing OCP、receding-horizon solve loop、warm start 和 known synthetic deck trajectory closed loop。下一轮仍不启动 PX4 SITL/Gazebo，不接 production controller，不发布 body-rate/thrust，不开展 calibration/held-out capture，也不重新开启 Q0/runtime audit。真实接管、物理系统辨识、正式 prediction uncertainty calibration 与完整 Contact-Feasible Window 不是 nominal ROS-free NMPC 编码前置条件。
+1. 一般窗口和完整时限：原20端点全保留；先核对14.43保持预测冷预留三臂144实际/独立和封存；优先处理新冻结IMPACT A-PRED COMBINED tick272确认周期54.448765ms，当前1miss，原2个首N20超时证据保持；并处理TRACKING四Center N1和A-ATT ROLL N6的5个raw4；同原request/actual previous/donor history验证构造或必要不可达性，另21个raw0原硬约束/负gap/预留拒绝保留并独立分类。继续将有限软调度扩展到观测、非对齐时延和其他输入域的完整周期验收；原13/14及各组全部FAIL保留，不以新FULL/tmpfs0miss替代旧磁盘测量或宣称WCET。继续将已验证的默认0软搜索预算用于其他一般窗口/消融域，补齐非重叠机会、最小连续窗口、错失重选、同域fault组合；恢复后再次COMMIT仍需观测统计域和非对齐时延验收。不能删除候选/调门/长期WAIT制造PASS。继续处理原tracking/impact及其他剩余数值失败，沿同原actual请求/history做初始化或真实不可行性分类，不以绕过失败的再次搜索宣布输入已修复；将已验证的有界制动冷策略覆盖到必要消融的实际共同任务，保留每个first failed attempt与完整累计耗时。没有独立执行标签时不计算missed/false-safe率。
+2. 观测、联合不确定性与可信时域：原统计artifact仍仅finite episode/grid/Synthetic exact-odometry域；在已验证显式仿真消费接口基础上补closed-loop execution时间/状态残差，完成观测→原6DoF estimate→一般窗口→四态→NMPC→独立实际评价，并将已实现同源名义用途的实际候选50.026162/50.784741/53.847253/60.474485ms FAIL纳入共同deadline修复；同观测20与名义五原30s任务均止于approach预算，terminal未激活，不能以纯数学名义witness称共同终端已交付。在已实际验证的development proposed接近/immutable合格缓存/有限ABORT基础上，补齐长视觉失效后的粗传感器恢复与连续续接合同，再活化一般终端窗口和owner；新五任务在10.85–10.95s缓存耗尽后终止，尚未到.5m TestHeight。保持原H≤1与39/42，不用source标签/GT/更长预算填失效区间。补完整上游生成/事件输出/owner采用计时与新独立controller test；已看五test仅作回归。现位置球大于原5mm gap余量，必须完整保留空robust捕获集与finite WAIT/recovery/abort负结果；后续估计改进仅在development协议选择并锁定独立新cal/test，既有old/new heldout不得回调，不减noise/扩gap或转标known deterministic/真实概率。补齐GNSS粗会合、视觉观测、长失效恢复和全任务公平比较。
+3. 公平对照与必要消融：共同三臂已交付的是接触前捕获/恢复轨迹，不能当touchdown收益。完成P-DET/P-FULL、A-WIN/A-NMPC、Reactive/existing tilt-veto/deterministic/uncertainty专项，同共同观测/执行和真实first-touch窗口/impact模型输出完整轨迹、误差、39/42及contact约束、失败分类、完整mean/P95/P99/max/deadline。独立inner消融仍外full42筛选，不偷偷取消外门。保留canonical生成器/旧九raw2/全部历史timing FAIL。
+4. 连续恢复与执行域：在已验证known-synthetic两次采用/两Tc/两恢复及四故障输入基础上，补齐观测统计域的恢复后再次COMMIT、非对齐跨周期compute/adoption lag、抖动/异步过期和实际唯一消费者；不能扩大既有同步delay-prefix/真实缓存/20ms资格。保留原native ideal-double5e−5、reset→fresh1e−9、locked WAIT下降、TRANS26 cold、旧N8 MERIT/原protocol及各组deadline FAIL。现几何数值界/采样/解析ZOH不是全域formal SO3/Eigen/libm/ODE误差或真实接口证书。
+5. 接触与冲击后评价：将已独立资格化的test-only四足evaluator接入共同实际命令续段，建立capture endpoint与physical first-touch窗口/残差预算的明确合同；首次接触必须来自独立actual executed state，无nominal/GT endpoint注入、无投影/reset、不得事后延长原T。完成同域参数外/模型失配及真实采用命令的finite settle/false-safe/window-outside评价，首次impact proxy与含驻留支反力的全过程impulse分开。原错误fixture期望及数值FAIL保留，不改原precontact plant/39/42；只能称明确offline surrogate，不解除真实运行禁令。
 
-独立 C 路线中的后续 calibration 工作（本轮不执行）：参考树首轮正式报告已经冻结 10/10 NOT_CALIBRATED、全部可信时域=0 s；不得再次把这批 held-out 当作新验证或用于救援调参。以下能力在新的独立协议/数据上另行完成，不是当前 nominal NMPC 编码前置：
-
-1. 建立 calibration dataset registry，区分历史 development `seed 1/2/3` 与新的 design/held-out namespace；历史反复使用的数据不得伪装成 pristine held-out。
-2. 审计现有 Marine replay 中可直接重建的 deck/contact-point position、orientation/normal、linear velocity、angular velocity truth/residual quantity；缺什么再按 frozen seed policy补 capture。
-3. 先实现 offline horizon-residual evaluator，不接 production controller；Ground Truth 只进入 evaluator label。
-4. 比较 existing covariance、empirical quantile bound、split-conformal/equivalent representation，并在 design set 冻结超参数。
-5. 在 held-out set 报告 horizon-wise coverage、bound width、P50/P90/P95/P99、tail violation、worst episode/scenario，冻结每个 production quantity 的 trusted horizon。
-6. 形成 online uncertainty I/O contract：`mean + uncertainty set + trusted horizon + invalid/stale/tail semantics`，但仍不连接 Dynamic Landing Window production path。
-
-A/B/C 准入分离：
-
-```text
-A: nominal model + deterministic OCP + codegen/solver + offline regressions
-   -> synthetic ROS-free Terminal NMPC implementation and closed loop
-B: runtime ownership + active PX4 interface + execution model qualification
-C: calibrated uncertainty + closed-loop execution residual + contact-feasible decision
-```
-
-A 的 NOMINAL_IDEAL_RATE、synthetic m/I/offset/阈值不是 B 的已辨识执行模型；C 未校准继续阻塞依赖它的真实安全决策，不阻塞确定性已知输入开发。本轮不开展 B/C 的真实实验。
-
-独立 B 路线后续仍聚焦**真实接口证据与受限切换前置设计**，但不是当前唯一下一任务。软件已验证事实归档到 [SYSTEM_OVERVIEW](../reference/SYSTEM_OVERVIEW.md#13-runtime-control-ownership-contract) 与 [验证报告](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)。
-
-仍需完成：
-
-1. 冻结 runtime manifest：实际 PX4 executable / installed px4_msgs typesupport / Agent / 有效配置的版本、消息与时钟证据；VehicleStatus/VehicleControlMode 输出存在不等于已消费和配对验证。
-2. 证明唯一发布入口及内部 producer 生命周期；exclusive_owner fixture bool 不能代替进程/入口仲裁证据。禁止 position 模式预发 rate。
-3. 确定旧 normalized thrust/FRD rate、独立 attitude reference、实际采用时刻的可用来源；当前 DDS 只有低层 setpoint 输入，没有对应下游输出证据，不能以 TrajectorySetpoint、默认 0/hover 或测量姿态代替。
-4. 冻结 source/creation/send/receive/adoption 的 clock domain、epoch、offset/reset 和事件顺序；验证请求后真实 flags、首命令连续性与切换空窗/旧缓存处理。
-5. 证明独立 position recovery source、人工中止及有限 deadline 的退出能力；请求意图、反馈确认和实际恢复分开验收。
-
-上述 runtime 剩余项解除并另获明确授权前，不启动 Q1，不执行真实 terminal takeover，不新增在线控制接入。这些是 B 的独立准入门，不阻塞已经获准开始的 A-route synthetic ROS-free Terminal NMPC 离线闭环实现；上文长期任务不代表已授权 capture/calibration/held-out 或 safe-altitude smoke。
-
-仍然禁止：
-
-```text
-实现或接入 Terminal NMPC production controller
-修改 BL0/BL1/BL2 frozen 参数以适配 proposed
-把未校准 covariance 称为 safety probability
-开放 Dynamic Landing Window COMMIT 到下降状态机
-开放 dynamic descent/contact
-使用 Ground Truth 生成 online state/window/control command
-放宽 TERMINAL_TOUCHDOWN_SAFETY_ENVELOPE.md 的门限来跑通仿真
-```
-
-剩余依赖：
-
-```text
-OFFLINE_NMPC_IMPLEMENTATION_READY (A)
-→ synthetic ROS-free contact-point impact-aware Terminal NMPC + nominal offline closed loop
-→ actual PX4 interface / execution-model qualification (B; independently preparable)
-→ known-trajectory SITL under separate authorization
-→ closed-loop touchdown-time / state residual qualification
-→ calibrated uncertainty + Contact-Feasible Window (C; calibration independently preparable)
-→ dynamic-contact qualification
-→ formal ablations / robustness / statistics
-→ HIL / controlled physical evidence / paper freeze
-
-No A/B/C PASS is inferred from another route; U_terminal^qual remains EMPTY until real qualification.
-```
-
-任何阶段出现 Ground Truth leakage、false-safe promotion、nonfinite command、deadline-induced unsafe output、未解释的 contact instability 或 safety-threshold post-hoc tuning，立即停止并回退到上一已冻结 contract。
+续接首先核对 `build/contact_seeded_history_common_20261012` 新48actual/independent/metrics/timing/真实payload封存，与 `build/contact_observed_execution_20261012` 三臂144及 `build/contact_cold_common_execution_20261012` 原FAIL。再读 `build/contact_seeded_history_20261012`、`build/contact_variant_reservation_20261012`、`build/contact_cold_gap_reservation_20261012`（以真实存在名称为准）、`build/terminal_ablation_nominal_step_20261012`、`build/synthetic_joint_trajectory_uncertainty_20261012` 和postcapture专属RUN。另核对build/contact_simulation_joint_consumption_20261013、build/contact_recovery_recommit_20261013和build/contact_observed_common_20261013的actual/independent/全部旧新FAIL/持久封存与实际恢复；另核对build/contact_common_period_recording_20261013的完整结束周期重测/3711物理字节同/6267实际恢复与build/contact_observed_nominal_20261013的新同源用途、五实际任务、两deadline FAIL及相关回归；旧48结束周期计时更正不得遗漏。所有GTest/CTest/colcon PASS归其精确源码snapshot，parent后续变化需单独核对；真实H0、原stats continuous/execution资格未改变，完整离线未ACHIEVED，GOAL保持ACTIVE。

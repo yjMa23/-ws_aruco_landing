@@ -798,6 +798,90 @@ def dataset_evidence(episodes: Sequence[Path]) -> dict[str, Any]:
     return {"episodes": evidence, "dataset_sha256": hashlib.sha256(canonical.encode("utf-8")).hexdigest()}
 
 
+def canonical_evidence_hash(value: Any) -> str:
+    """Hash canonical offline metadata; consistency is not a signature or calibration proof."""
+    text = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def validate_dataset_registry(
+    registry: Mapping[str, Any], dataset: Mapping[str, Any], split: str,
+    design_dataset: Mapping[str, Any] | None = None,
+) -> str:
+    """Reject declared reuse/content overlap before scoring; never read bags or promote H.
+
+    Registry usage is externally maintained. New bytes from recoding/cropping, undeclared
+    shared captures and falsely declared UNUSED still require independent acquisition audit.
+    """
+    def require(condition: bool, reason: str) -> None:
+        if not condition:
+            raise ValueError("dataset registry: " + reason)
+
+    def identity(record: Mapping[str, Any]) -> dict[str, Any]:
+        keys = ("episode", "scenario", "seed", "file_sha256", "episode_sha256")
+        require(all(key in record for key in keys), "missing episode identity")
+        item = {key: record[key] for key in keys}
+        require(type(item["seed"]) is int, "seed must be an integer")
+        require(item["scenario"] in SCENARIO_INDEX, "unknown scenario")
+        require(parse_episode_name(item["episode"]) == (item["scenario"], item["seed"]), "episode identity mismatch")
+        files = item["file_sha256"]
+        require(isinstance(files, dict), "file hashes must be a map")
+        require({"manifest.json", "bag/metadata.yaml"} <= files.keys(), "missing source metadata hashes")
+        require(all(isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h) for h in files.values()), "invalid file SHA")
+        require(any(re.fullmatch(r"bag/[^/]+\.db3", name) for name in files), "missing raw db3 SHA")
+        expected = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+        require(item["episode_sha256"] == expected, "episode file-map hash mismatch")
+        return item
+
+    def checked_dataset(value: Mapping[str, Any]) -> list[dict[str, Any]]:
+        require(isinstance(value.get("episodes"), list) and bool(value["episodes"]), "empty dataset")
+        require(value.get("dataset_sha256") == canonical_evidence_hash(value["episodes"]), "dataset hash mismatch")
+        items = [identity(item) for item in value["episodes"]]
+        require(len({item["episode"] for item in items}) == len(items), "duplicate selected episode")
+        return items
+
+    require(split in {"development", "design", "heldout"}, "unknown requested split")
+    require(registry.get("schema") == "prediction_calibration_dataset_registry_v1", "unsupported schema")
+    body = {key: value for key, value in registry.items() if key != "registry_sha256"}
+    require(registry.get("registry_sha256") == canonical_evidence_hash(body), "registry hash mismatch")
+    require(isinstance(registry.get("episodes"), list), "missing records")
+    records: dict[str, tuple[str, str, dict[str, Any]]] = {}
+    raw_files: dict[str, str] = {}
+    roles: set[str] = set()
+    for entry in registry["episodes"]:
+        role, usage = entry.get("split"), entry.get("usage")
+        require(role in {"development", "design", "heldout"}, "unknown registered split")
+        allowed_usage = {"DEVELOPMENT"} if role == "development" else {"UNUSED", role.upper() + "_USED"}
+        require(usage in allowed_usage, "invalid usage declaration")
+        item = identity(entry)
+        if role == "development":
+            require(item["seed"] in (1, 2, 3), "historical development namespace mismatch")
+        else:
+            validate_phase_b_seed(item["seed"], role, item["scenario"])
+        require(item["episode"] not in records, "duplicate episode")
+        for name, digest in item["file_sha256"].items():
+            if re.fullmatch(r"bag/[^/]+\.db3", name):
+                require(digest not in raw_files, "raw db3 content reused: " + item["episode"])
+                raw_files[digest] = item["episode"]
+        records[item["episode"]] = (role, usage, item)
+        roles.add(role)
+    require({"development", "design"} <= roles, "development/design records required")
+    require(split in roles, "requested split not registered")
+    selected = checked_dataset(dataset)
+    for item in selected:
+        require(item["episode"] in records, "unregistered episode")
+        role, usage, registered = records[item["episode"]]
+        require(role == split and item == registered, "selected identity/split mismatch")
+        require(split == "development" or usage == "UNUSED", "formal episode already used")
+    if split == "heldout":
+        require(design_dataset is not None, "calibration lacks original design dataset evidence")
+        for item in checked_dataset(design_dataset):
+            require(item["episode"] in records, "design artifact episode unregistered")
+            role, _, registered = records[item["episode"]]
+            require(role == "design" and item == registered, "design artifact identity mismatch")
+    return str(registry["registry_sha256"])
+
+
 def score_statistics(values: Sequence[float]) -> dict[str, Any]:
     if not values:
         return {
@@ -878,7 +962,9 @@ def build_horizon_summary(
     return output
 
 
-def calibrate_design(samples: Sequence[HorizonSample], dataset: dict[str, Any]) -> dict[str, Any]:
+def calibrate_design(
+    samples: Sequence[HorizonSample], dataset: dict[str, Any], registry_sha256: str | None = None,
+) -> dict[str, Any]:
     valid = [sample for sample in samples if sample.status == "VALID"]
     ages = [sample.prediction_age_s for sample in valid]
     maximum_age = percentile(ages, 0.99)
@@ -900,7 +986,9 @@ def calibrate_design(samples: Sequence[HorizonSample], dataset: dict[str, Any]) 
                 "split_conformal_95": conformal_bound(scores),
             }
     artifact: dict[str, Any] = {
-        "schema": "prediction_uncertainty_calibration_v1",
+        "schema": "prediction_uncertainty_calibration_v2",
+        "design_dataset": json.loads(json.dumps(dataset)),
+        "dataset_registry_sha256": registry_sha256,
         "primary_representation": "split_conformal_horizon_scalar_bound",
         "coverage_semantics": "CALIBRATED_EMPIRICAL_MARGINAL_ORIGIN_COVERAGE",
         "alpha": ALPHA,
@@ -1113,6 +1201,7 @@ def main() -> int:
         ),
     )
     parser.add_argument("--calibration-artifact", type=Path)
+    parser.add_argument("--dataset-registry", type=Path)
     parser.add_argument("--workspace", type=Path, default=Path(__file__).resolve().parent.parent)
     args = parser.parse_args()
     if not args.replay_executable.is_file():
@@ -1121,15 +1210,30 @@ def main() -> int:
         parser.error("heldout mode requires --calibration-artifact")
     if args.mode in {"development", "design"} and args.calibration_artifact is not None:
         parser.error(f"{args.mode} mode must not consume a pre-existing calibration artifact")
-    args.output_dir.mkdir(parents=True, exist_ok=False)
+    if args.mode != "development" and args.dataset_registry is None:
+        parser.error("design/heldout require --dataset-registry before scoring")
     artifact: dict[str, Any] | None = None
     maximum_age: float | None = None
     if args.mode == "heldout":
         artifact = json.loads(args.calibration_artifact.read_text(encoding="utf-8"))
+        if artifact.get("schema") != "prediction_uncertainty_calibration_v2" or not re.fullmatch(
+            r"[0-9a-f]{64}", str(artifact.get("dataset_registry_sha256", "")),
+        ):
+            raise ValueError("heldout calibration lacks SHA-backed registry evidence")
+        body = {key: value for key, value in artifact.items() if key != "artifact_sha256"}
+        if artifact.get("artifact_sha256") != canonical_evidence_hash(body):
+            raise ValueError("heldout calibration artifact hash mismatch")
         maximum_age = float(artifact["maximum_calibrated_prediction_age_s"])
 
     episodes = discover_episode_dirs(args.dataset_root, args.mode)
     dataset = dataset_evidence(episodes)
+    registry_sha256 = None
+    if args.dataset_registry is not None:
+        registry = json.loads(args.dataset_registry.read_text(encoding="utf-8"))
+        registry_sha256 = validate_dataset_registry(
+            registry, dataset, args.mode, artifact.get("design_dataset") if artifact else None,
+        )
+    args.output_dir.mkdir(parents=True, exist_ok=False)
     all_samples: list[HorizonSample] = []
     attempted_by_episode: dict[str, dict[float, int]] = {}
     per_episode: dict[str, Any] = {}
@@ -1141,6 +1245,8 @@ def main() -> int:
         attempted_by_episode[episode.name] = attempted
         per_episode[episode.name] = provenance
 
+    if registry_sha256 is not None and dataset_evidence(episodes) != dataset:
+        raise RuntimeError("registered dataset changed during scoring; no calibration output")
     horizon_summary = build_horizon_summary(all_samples, attempted_by_episode)
     leakage = ground_truth_leakage_audit(args.workspace)
     if not leakage["pass"]:
@@ -1160,6 +1266,7 @@ def main() -> int:
         "schema": "prediction_uncertainty_calibration_evaluation_v1",
         "mode": args.mode,
         "dataset": dataset,
+        "dataset_registry_sha256": registry_sha256,
         "episode_count": len(episodes),
         "sample_count": len(all_samples),
         "status_counts": {
@@ -1171,7 +1278,7 @@ def main() -> int:
         "final_seed_namespace_used": False,
     }
     if args.mode == "design":
-        artifact = calibrate_design(all_samples, dataset)
+        artifact = calibrate_design(all_samples, dataset, registry_sha256)
         artifact_path = args.output_dir / "calibration_artifact.json"
         artifact_path.write_text(
             json.dumps(artifact, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
@@ -1197,6 +1304,14 @@ def main() -> int:
         result["calibration_dataset_sha256"] = artifact["dataset_sha256"]
         result["trusted_horizons"] = trusted
         result["representation_comparison_file"] = "representation_comparison.json"
+    if registry_sha256 is not None:
+        receipt = {"schema": "prediction_dataset_use_receipt_v1", "split": args.mode,
+                   "registry_sha256": registry_sha256, "dataset": dataset,
+                   "scored": True, "registry_usage_update_required": True,
+                   "runtime_qualified": False}
+        (args.output_dir / "dataset_use_receipt.json").write_text(
+            json.dumps(receipt, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8",
+        )
     (args.output_dir / "summary.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
         encoding="utf-8",

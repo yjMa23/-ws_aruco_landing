@@ -1,5 +1,63 @@
 # ws_aruco_landing
 
+2026-10-12：50ms延迟与两次显式合成机会的连续恢复已集成；原五场景各完整1.9s，合计1,985实际小步/85 terminal及85 native采用，新12/12与独立2/2通过。默认false相邻验证history及同请求全步收紧通过原失败请求，原门/失败/冻结基线保持；原NMPC22、默认delay11/2、zero轨迹10文件字节一致、包571/33通过。没有实际触地，真实H0/WCET未qualified。见[报告](docs/results/CONTACT_OPPORTUNITY_RECOVERY_VALIDATION.md)。
+
+
+2026-10-12：已实现50ms已采用控制前缀及同source未来N19候选，新10/10与独立2/2通过，55前缀/550步/5,500联合端点核验；原五场景实际轨迹/native字节相同，NMPC22与包571/33回归通过。没有新控制采用或plant推进；pending/receipt与完整带延迟任务尚待接入，原失败及禁令保持。见[最新报告](docs/results/CONTACT_DELAY_PREFIX_VALIDATION.md)。
+
+2026-10-12五原场景完整连续恢复及重新COMMIT通过：每场景1.95s/18条重采用terminal，合计2,040实际子区间、路径样本违反0；新8/8与独立2/2通过，原策略/window/NMPC回归保持。新增增量预留只收紧下界且默认false，首个TRANSLATION冻结请求原数据通过；原cold26/native double/reset及50ms失败保留。没有触地，真实H0/运行禁令保持。见[最新报告](docs/results/CONTACT_RECOVERY_SCENES_VALIDATION.md)。
+
+2026-10-12显式候选余量构造通过原10个冻结失败请求与完整恢复重新COMMIT：实际18条终端命令、完整1.95s、19/19新测试及独立复核通过；原window12/NMPC22/包571/33回归通过。默认构造不变；原名义恢复/native double/reset及50ms失败保留。足端仍正gap约9.736mm，没有触地，真实H0/运行禁令保持。见[最新报告](docs/results/CONTACT_CANDIDATE_RESERVATION_VALIDATION.md)。
+
+2026-10-12连续恢复空窗/原生恢复已核验：20ms重放旧已采用命令，实际爬升51.868mm后才返回WAIT，完整连续1.45s、304子步且路径违反0；10次重规划数值收敛但robust coverage全部拒绝，成功重新COMMIT验收FAIL保留（4/5 GTest，完整CTest14/17、exit8）。原window12/NMPC22/包571/33回归通过，真实H0/运行禁令保持；软件重放不证明真实PX4切换。见[报告](docs/results/CONTACT_RECOVERY_HANDOVER_VALIDATION.md)。
+
+2026-10-11已实现校准评分前数据分离守门：拒绝跨集合复制Bag、已登记使用数据及hash/身份污染；新15个单测、原10个校准单测、两个CTest及包571/33回归通过。仅合成metadata/mocked样本，真实新校准未进行、H0。冷实例/native double/50ms旧FAIL与运行禁令保留。见[报告](docs/results/PREDICTION_DATASET_SEPARATION_VALIDATION.md)。
+
+
+2026-10-11新增冻结源码Rule/Relative/PIRMPC离线桥接与central p/v/a杆臂转换：15段完整2s、600次native调用/6000步独立重放通过；相关math、原窗口12/12、NMPC22/22、包571/33回归通过。新bridge7/8：reset后与新实例的1e-9门失败，独立原类复现同1.029e-6差异；该门和原native double FAIL均保留，整体未qualified。完整任务公平比较/实际触地未完成，runtime/formal=false、真实H0，禁令保持。见[本轮报告](docs/results/CONTACT_FROZEN_BASELINE_BRIDGE_VALIDATION.md)。
+
+
+2026-10-11原生PX4离线执行适配已应用实际仓库并从空目录复现：9/9 GTest、四段完整2s/1,600步动力学重放通过；新增float32独立参考334条通过，最大差2.384e-7。原double门仍有23条rate超限，完整CTest为2/3、exit8，整体未qualified。审批通道已恢复，未stage/commit/push；冻结基线、公平对照、实际采用与接触验收仍未完成。runtime/formal=false、真实H0，禁令保持。见[本轮报告](docs/results/CONTACT_NATIVE_EXECUTION_VALIDATION.md)。
+
+
+2026-10-11新增离线能力 **CONTACT_WINDOW_MULTI_OPPORTUNITY_OFFLINE_PROTOCOL_VERIFIED**：五原场景实际多T搜索/固定T全1s、有限WAIT/候选漏列错失audit、人工/OOD/耗尽零推进已验证。新7/7、完整12/12（200 GTest）、原NMPC22及AGENTS symlink包565/33通过。168实际区间/1,680小步含112终端命令和20独立恢复命令；恢复检查点实际上升88.122mm，切换空窗未模拟，实际touch0。完整API max52.576ms，50ms miss1/153（旧56.582ms记录保留）；runtime/formal=false、真实H0、禁令保持。下一步公平冻结baseline/必要消融与不间断恢复切换/再规划。见[本轮报告](docs/results/CONTACT_WINDOW_OFFLINE_PROTOCOL_VALIDATION.md)。
+
+以下为此前各轮证据；当前未完成工作统一见NEXT §10。
+
+2026-10-11新增离线能力 **CONTACT_WINDOW_TASK_OFFLINE_PRECONTACT_VERIFIED**：有限实际候选搜索、同T迟滞/固定T重求解和WAIT/COMMIT/RECOVER/ABORT已实现；规划与原owner请求/反馈/首命令资格分开，失败清history/无命令。22/22新测试、10/10完整门、原NMPC22门及安全包565/33通过。五场景实际完整1s各20周期（2独立保持+18终端命令），不可达0命令/plant；独立1,000实际样本/解析重放通过，实际足端gap仍正，未触地。完整API max50.289ms，50ms错期1/101；runtime/formal=false、真实H=0，禁令保持。下一步多机会/窗口内外/错失/恢复完整物理任务、冻结baseline公平比较及必要消融。见[本轮报告](docs/results/CONTACT_WINDOW_TASK_VALIDATION.md)。
+
+以下为此前各轮证据；当前未完成工作统一见NEXT §10。
+
+2026-10-11新增离线能力 **CONTACT_TERMINAL_REQUEST_BOUND_WITNESSES_VERIFIED**：必要可达性筛选与同request/result/T/source/当前执行集合绑定已实现，类只接受自己的实际solve，失败清witness/history，无command/plant。23/23新GTest（22主入口+1相邻history补充）、6/6独立门、原NMPC22/22及包级565/565回归通过；400 Decimal可达球、8,000解析capture draw验证通过。同source两个不同T实际请求通过，原保守ROLL、large球及solver失败继续拒绝，未放宽门。尚无窗口四态任务或真实PX4/触地资格；下一步为有限opportunity选择与完整四态离线链。runtime/formal=false、真实H=0，运行禁令保持。见[本轮报告](docs/results/CONTACT_TERMINAL_CANDIDATE_VALIDATION.md)。
+
+以下保留此前证据；当前下一任务见NEXT §10。
+
+2026-10-11新增离线能力 **CONTACT_CANDIDATE_ROLLOUT_NUMERICAL_WITNESSES_VERIFIED**：从当前state重积分完整held controls并传播p/v/SO3联合球，密集预测来自新显式known-synthetic协议，未读取actual未来state。18/18新GTest、6/6独立CTest、包级565/565 GTest与33/33 CTest通过；9,920联合draw、300单调与58,240步Decimal/解析参考通过。原五可行场景每个request在零/小球下的新完整后缀witness正余量通过，大球全拒绝；A-CP全拒绝、A-PRED仅部分通过，原失败与471 cell/66 H拒绝不变。新solve/command/plant=0，尚无window/COMMIT或同result/source/generation任务资格；下一步为必要reachability/witness绑定与四态完整离线链。runtime联合资格EMPTY、真实H=0、formal flag=false，运行禁令保持。见[新报告](docs/results/CONTACT_CANDIDATE_ROLLOUT_VALIDATION.md)。
+
+下文为此前各轮证据，当前未完成工作统一见NEXT §10。
+
+2026-10-11新增离线能力 **CONTACT_APPROACH_NUMERICAL_COVERAGE_VERIFIED**：完整ZOH路径/控制切换左右极限/终端时间集合已有连续数值覆盖实现。23/23新GTest、5/5独立CTest、包级547/547 GTest与32/32 CTest通过；独立9,600个内部joint样本、1,008单调计划及Decimal严格h/M检查通过。原五可行场景actual完整1秒在零/小集合下连续path/terminal门通过，大集合拒绝；这是只读评价，新solve/command/plant=0。原495组candidate中471组严格超0.05s拒绝，其余24组path余量不足；未获得完整前瞻witness/COMMIT。下一步是候选细分与一致时间表达、可达性和四态完整离线链。runtime联合预测/执行资格EMPTY、真实H=0、formal_roundoff_qualified=false，PX4/接触等禁令保持。见[新报告](docs/results/CONTACT_APPROACH_COVERAGE_VALIDATION.md)。
+
+以下为此前各轮验证记录；其测试计数和当时下一步不与当前进度混用，当前剩余工作见NEXT §10。
+
+2026-10-11新增离线能力 **CONTACT_PREDICTION_INPUT_AND_TIME_TUBE_VERIFIED**：预测packet的帧/冻结body-origin、四渠道scope/H、age/clock/epoch/sequence与区间时间误差经过实际guard后进入接触集合收紧。25/25新GTest、4/4独立CTest、包级524/524 GTest与31/31 CTest通过；独立240组mean、7,200扰动、720单调参考通过。旧完整时段3,760点只读验证保留66个超H候选端点与1个原运动界异常拒绝；这些记录不代表全窗口可行。runtime联合预测/执行资格仍EMPTY，真实H=0，未运行新solve/command/plant或SITL。下一步为连续区间覆盖、可达性witness与四态完整离线链。见[新报告](docs/results/CONTACT_PREDICTION_CONTRACT_VALIDATION.md)。
+
+下文点收紧与名义NMPC是保留的既有证据，历史测试计数不与本轮重复累加。
+
+当前新增离线能力为 **CONTACT_UNCERTAINTY_POINTWISE_IMPLEMENTATION_VERIFIED**：不确定集合完整收紧原path39/terminal42，12/12单测、独立11,000扰动与1,440单调参考、旧全时段3,760点只读复核通过；新隔离包级499/499 GTest、30/30 CTest（包含同一12例）通过。五原可行场景actual点在小集合下通过、大集合拒绝；A-CP原失败和A-PRED零余量拒绝保留。点检查不证明连续窗口/COMMIT/实际触地或安全概率，新solve/command/plant advance=0；当前下一步为trusted-source、连续tube与四态离线链。见[本轮报告](docs/results/CONTACT_UNCERTAINTY_TIGHTENING_VALIDATION.md)。
+
+以下fixed-T名义NMPC资格仍保持，所列上一轮测试计数不是本轮再次执行。
+
+当前离线状态为 **`TERMINAL_NMPC_FIXED_T_PRECONTACT_CLOSED_LOOP_QUALIFIED`**：固定绝对终端时刻、N20→1的五个原可行场景均完成20次控制和完整1秒，独立连续plant的实际path39、terminal42、raw gap与数值区间包络通过。沿用EXACT/cond_ric0/PROJECT backing/tol1e-8及统一曲率guard；默认GN、guard默认OFF和BL0/BL1/BL2冻结基线保持。
+
+本轮原42/42与新增22/22 GTest、48/48原Python门通过；22个不同CTest包装在原回归/plant/完整场景三个阶段全部通过，其中新增22包含21例主阶段与3call模式/T失效补充门1例。安全包级487/487 GTest、29/29 CTest，独立ownership70/70、1/1通过。allN零solve数学162/162、故障1029/1029；177条实际backend记录的2100有效曲率事件通过独立NumPy复核，7个注入失败事件单列。
+
+完整四消融实际3/4到达precontact包络；A-CP在0.25秒raw2/NOT_CONVERGED，无失败命令或plant推进。所有完整场景请求含失败的max=270.373ms，只满足1秒离线开发门。当前证据根为`build/terminal_nmpc_full_duration_20261011/`；真实触地/碰撞/反弹、预测校准与窗口任务链、真实PX4和完整冻结baseline对照仍未完成，下一任务为独立接触可行窗口与四态离线模块。`U_terminal^qual=EMPTY`及既有运行禁令保持，未stage/commit/push。
+
+见[当前报告G节](docs/results/TERMINAL_NMPC_SYNTHETIC_CLOSED_LOOP_VALIDATION.md)、[构建指南§12](docs/guides/TERMINAL_NMPC_OFFLINE_BUILD.md)、[剩余计划](docs/plans/NEXT_DEVELOPMENT_PLAN.md)。
+
+以下保留历史阶段证据，不替代上述当前状态。
+
 2026-09-22：Terminal NMPC nominal/offline A-route 已冻结为 `OFFLINE_NMPC_IMPLEMENTATION_READY`。主 checkout 的 contact core、10D COM/RK4 nominal model、G↔B/contact closure、impact surrogate、CasADi generated C/Jacobian 与真实 acados C++ solver smoke 均已通过；包级本轮回归为 `622 tests, 0 errors, 0 failures, 0 skipped`。详细证据见 [Terminal NMPC implementation readiness](docs/results/TERMINAL_NMPC_IMPLEMENTATION_READINESS.md)。下一任务唯一指向 ROS-free、已知合成甲板轨迹驱动的 contact-point impact-aware Terminal NMPC 离线闭环；这不授权 PX4/Gazebo、在线 body-rate/thrust、动态接触或正式 uncertainty calibration。
 
 2026-09-18：Runtime Control Ownership [离线契约与构建入口](docs/reference/RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md)及[本次验证](docs/results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)已收口。70 个合成 ownership case 通过；真实 PX4 ownership 仍未验证，不授权 Q1、rate/thrust 发布或动态接触。下文其他模块的历史测试数不是本轮回归计数。
@@ -147,3 +205,45 @@ marine 已切换到官方 VRX WAM-V base mesh/PBR 资产，并启用 `waterlow.d
 - [论文结果](docs/results/PAPER_RESULTS.md)
 - [数据来源与哈希](docs/results/DATA_PROVENANCE.md)
 - [下一步计划](docs/plans/NEXT_DEVELOPMENT_PLAN.md)
+
+2026-10-12：显式50ms pending/独立receipt/tail的五原scene完整1s接触前离线链通过（1000实际小步/85采用，新11/2）；原四warm超时输入保持，显式offset1每请求cold通过原门。原zero-delay轨迹/native字节一致，NMPC22/包571通过。新planning最大23.807ms仅有限synthetic样本，历史FAIL/真实H0/运行禁令保持，无触地成功宣称；[证据与复现](docs/results/CONTACT_DELAYED_DISPATCH_VALIDATION.md)。
+
+2026-10-12：冻结Rule/Relative/PIRMPC新增视觉后原窗口/分段下降/终端停用/hold-last任务接线，15合成片段48,117实际步至模型接触边界，未提交碰撞、无着陆成功宣称。新7/8，原恢复WAIT重入锁安全FAIL由原类/scalar确认并保留；完整CTest8PASS/3FAIL/2NotRun，独立参考及包571/33通过。完整公平任务/实际接触尚欠，原节点/参数/失败门不改；[报告](docs/results/CONTACT_BASELINE_VERTICAL_TASK_VALIDATION.md)。
+
+2026-10-12：8方法×6原场景的共同输入离线任务已实际执行、独立重放170,552步并逐组统计封存；25完整周期超时拒绝、15预接触模型域终止、8预算到期，terminal采用0，成功率不可测。原三项FAIL和全部历史失败保留，NMPC22/固定ROLL/HEAVE及包571/33通过；完整计时含同步诊断写盘，不宣称实时或最终验收。SITL/实机及原禁令保持；[48组证据与复现](docs/results/CONTACT_COMMON_MISSION_VALIDATION.md)。
+
+2026-10-12：显式offline诊断深复制/任务后导出及实际POSITION确认锚点接通，原共同输入下82 terminal采用/819候选状态/173,995实际步独立验证；原含I/O的25FAIL与默认行为保留。final8完整超时和28 native恢复路径负样本仍FAIL，actual触地/成功率/WCET未验收。冻结三基线与原25首请求字节一致、NMPC22/固定ROLL/HEAVE/包571通过，SITL及实机禁令保持；[报告](docs/results/CONTACT_COMMAND_BOUNDARY_VALIDATION.md)。
+
+2026-10-12：原HEAVE N8同请求收紧显式FIXED通过，原MERIT raw2保留；13原请求字节不变/380候选状态独立核对。新共同输入48组full五场景各18terminal到原T、全组115采用/1,213候选状态/174,517实际步独立验证；仍6完整超时、42恢复slew负样本，原基线/全部FAIL保持。原ROLL/HEAVE/NMPC22/包571及旧delay-history回归通过，实际触地/WCET未验收，禁令保持；[报告](docs/results/CONTACT_VALIDATED_REFINEMENT_VALIDATION.md)。
+
+### 共同离线执行与连续恢复：2026-10-12
+
+显式默认OFF nominal全步/独立恢复策略在原固定48输入完成175,646实际小步、180终端采用及1,548恢复小步；完整max26.070ms/0miss、恢复path违规0，原六超时/42违规仍保留。一般20端点升序24超时/0采用，较长时域优先180采用但仍15完整超时；新当前core/owner/独立重放6/6通过。模拟观测数据120episode已交付但校准282/420行欠覆盖，保持UNQUALIFIED；独立tracking/impact消融仍九raw2及18个reported>50ms。完整轨迹、误差、39/42、失败和P99统计/复现/SHA见[共同执行报告](docs/results/CONTACT_OFFLINE_CHAIN_EXECUTION_VALIDATION.md)。无实际触地/着陆成功，真实H0/联合EMPTY及所有禁令保持，GOAL active；无stage/commit/push。
+
+2026-10-12共同tracking/impact三臂144离线实验及独立重放已交付，526454实际小步/1083terminal，但14完整deadline FAIL仍保留；模拟观测新995episode仅仿真joint-grid资格，宽位置球不能进入原0–10mm捕获带。接触前捕获/恢复不称着陆成功，运行禁令和GOAL ACTIVE保持。见[实际报告](docs/results/CONTACT_COMMON_IMPACT_ABLATION_VALIDATION.md)与[总览](docs/reference/SYSTEM_OVERVIEW.md)。
+
+2026-10-13有效相邻history新48共同任务实际/独立通过：450terminal及125恢复采用，17,034已记录周期max42.395ms/0miss（漏25个最终ACK周期，完整计时未验收），恢复违规0；本组tmpfs记录环境和全部旧FAIL单列。四足postcapture代理27条轨迹已独立资格化，但尚未接完整owner/物理触地任务。无着陆成功或WCET声明，GOAL ACTIVE；[新共同报告](docs/results/CONTACT_SEEDED_COMMON_EXECUTION_VALIDATION.md)、[代理评价报告](docs/results/CONTACT_POSTCAPTURE_EVALUATOR_VALIDATION.md)。
+
+2026-10-13显式仿真联合集合消费接口、新scope安全571/33回归及known域五运动两次实际采用/两Tc/两恢复通过独立重放。同观测三冻结baseline+P-FULL的20组任务全部30s预算退出、terminal未激活，正常approach6952个slew负样本保持；完整终端链仍未验收。原48的25个最终ACK漏计已撤回完整50ms资格，所有旧FAIL/真实H0/运行禁令保持，GOAL ACTIVE。[仿真消费报告](docs/results/CONTACT_SIMULATION_JOINT_CONSUMPTION_VALIDATION.md)、[连续恢复报告](docs/results/CONTACT_RECOVERY_RECOMMIT_VALIDATION.md)、[观测共同负结果](docs/results/CONTACT_OBSERVED_COMMON_VALIDATION.md)。
+
+2026-10-13：原48共同任务结束周期完整重测及独立恢复核验通过，17,059周期最大42.327485ms/0miss；物理轨迹字节不变，仅known离线边界，无触地。见[验收报告](docs/results/CONTACT_COMMON_PERIOD_RECORDING_VALIDATION.md)。GOAL ACTIVE。
+
+2026-10-13：新增同源观测的明确名义消费用途，原source/统计球不变；实际候选及200cell独立重放通过，50.784741/53.847253ms FAIL保留。五共同任务仍接近预算退出，无终端或着陆成功；见[报告](docs/results/CONTACT_OBSERVED_NOMINAL_CONSUMPTION_VALIDATION.md)。GOAL ACTIVE，原禁令保持。
+
+2026-10-13：控制器独立development五观测源/3005帧已实际生成、估计重放和独立验证/封存恢复；旧cal/test及噪声不改，新controller test尚未生成，source未授权guard消费。见[结果](docs/results/CONTACT_CONTROLLER_DEVELOPMENT_SOURCE_VALIDATION.md)。GOAL ACTIVE。
+
+2026-10-13：修复观测forecast来源身份不一致（共享一行），原请求/201点不变；Full必要空集和nominal实际候选/独立200cell通过，50.026162ms FAIL保留，无控制采用/着陆。见[结果](docs/results/CONTACT_OBSERVED_FORECAST_BINDING_VALIDATION.md)。GOAL ACTIVE。
+
+2026-10-14：独立development源的连续预测/消费完成，全401397点/6010配对输入/200cell独立验证；原统计球不重拟合，60.474485ms FAIL保留。尚无完整接近/cache控制或着陆资格；见[报告](docs/results/CONTACT_CONTROLLER_PREDICTION_INPUT_VALIDATION.md)。GOAL ACTIVE。
+
+2026-10-14：development proposed接近/原球路径验证/immutable缓存实际五任务及独立全量重放完成：11369步/799新控制/193缓存周期，长失效后全部有限ABORT，未到.5m或进入终端；旧回归FAIL保留。1098控制决策周期max14.435600ms只该API边界，不含上游生成。见[报告](docs/results/CONTACT_OBSERVED_APPROACH_EXECUTION_VALIDATION.md)。GOAL ACTIVE，离线未ACHIEVED。
+
+2026-10-14：原19恢复后raw4加bounded HEAVE同20请求经有界制动冷策略达到完整Coverage/50ms，所有first raw4保留。新实际五运动/四fault及独立全量通过，29326步/247terminal/81recovery，2827完整周期max37.267194ms/0miss；仍无触地。见[报告](docs/results/CONTACT_RECOMMIT_COLD_INITIALIZATION_VALIDATION.md)。GOAL ACTIVE，离线未ACHIEVED。
+
+2026-10-14：当前三目标库各48共同任务、526454实际步及独立全量重放封存完成；冻结baseline字节不变，恢复违规0，50824完整周期仍14miss、6短域raw4保留。三个标准档案逐文件恢复核SHA通过，所有结果仍接触前，无着陆成功。见[报告](docs/results/CONTACT_OBJECTIVE_COMMON_EXECUTION_VALIDATION.md)。GOAL ACTIVE，离线未ACHIEVED。
+
+2026-10-15：新增必要竖直可达性前置检查，同原六短域请求独立证明排除、无backend；当前三臂144实际任务/独立评价及新22低层、33/571/604安全包检查完成。恢复违规0，仍13完整周期超时；全部轨迹/失败/计时与恢复核SHA封存，接触前结果不称着陆成功。见[报告](docs/results/CONTACT_VERTICAL_CAPTURE_REACHABILITY_VALIDATION.md)。GOAL ACTIVE，离线未ACHIEVED。
+
+2026-10-15：显式有限机会调度/Center冷预留三臂144任务、529505实际步及双重独立评价封存；75首请求和冻结baseline字节同原。51116完整周期仍2miss，另5 raw4及21 raw0原门拒绝保持，恢复违规0。见[报告](docs/results/CONTACT_BOUNDED_COMMON_SEARCH_VALIDATION.md)；接触前结果不称着陆成功，GOAL ACTIVE、离线未ACHIEVED。
+
+2026-10-15 离线交接：当前事实见[系统总览 §14.43](docs/reference/SYSTEM_OVERVIEW.md#1443-保持预测冷预留共同任务)及[最新验证报告](docs/results/CONTACT_HELD_PREDICTION_COLD_RESERVATION_VALIDATION.md)。144组共同实验仍1次完整周期超时、5个raw4和21个raw0后原门拒绝；恢复违规0，离线未ACHIEVED。新对话使用[续接GOAL](docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md)，先核对[外部证据索引](docs/results/CONTACT_OFFLINE_HANDOFF_EVIDENCE_INDEX.json)；完整大数据在本地封存，不随Git提交。

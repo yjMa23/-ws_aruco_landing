@@ -98,6 +98,39 @@ std::optional<Pose3d> transform_marker_to_uav_centered_ned(
     camera_marker_pose);
 }
 
+std::optional<RigidPointKinematics> shift_rigid_body_point(
+  const RigidPointKinematics & reference, const Eigen::Quaterniond & body_to_ned,
+  const Eigen::Vector3d & angular_velocity_body_radps,
+  const Eigen::Vector3d & angular_acceleration_body_radps2,
+  const Eigen::Vector3d & offset_reference_to_point_body_m)
+{
+  const double q_norm = body_to_ned.norm();
+  if (!reference.position_ned_m.allFinite() || !reference.velocity_ned_mps.allFinite() ||
+    !reference.acceleration_ned_mps2.allFinite() || !quaternion_is_finite(body_to_ned) ||
+    !std::isfinite(q_norm) || std::abs(q_norm - 1.0) > 1.0e-8 ||
+    !angular_velocity_body_radps.allFinite() || !angular_acceleration_body_radps2.allFinite() ||
+    !offset_reference_to_point_body_m.allFinite())
+  {
+    return std::nullopt;
+  }
+  const Eigen::Matrix3d rotation = body_to_ned.toRotationMatrix();
+  const Eigen::Vector3d tangential_velocity =
+    angular_velocity_body_radps.cross(offset_reference_to_point_body_m);
+  RigidPointKinematics point;
+  point.position_ned_m = reference.position_ned_m + rotation * offset_reference_to_point_body_m;
+  point.velocity_ned_mps = reference.velocity_ned_mps + rotation * tangential_velocity;
+  // alpha的切向项与omega的向心项都依赖杆臂；COM输入不能直接冒充定位参考点。
+  point.acceleration_ned_mps2 = reference.acceleration_ned_mps2 + rotation *
+    (angular_acceleration_body_radps2.cross(offset_reference_to_point_body_m) +
+    angular_velocity_body_radps.cross(tangential_velocity));
+  if (!point.position_ned_m.allFinite() || !point.velocity_ned_mps.allFinite() ||
+    !point.acceleration_ned_mps2.allFinite())
+  {
+    return std::nullopt;
+  }
+  return point;
+}
+
 std::optional<Eigen::Vector3d> enu_to_ned(const Eigen::Vector3d & vector_enu)
 {
   if (!vector_is_finite(vector_enu)) {

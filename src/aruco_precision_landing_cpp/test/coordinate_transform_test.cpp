@@ -268,5 +268,83 @@ TEST(CoordinateTransformTest, EnuAndNedConversionsAreInverse)
   EXPECT_FALSE(ned_to_enu(invalid).has_value());
 }
 
+TEST(RigidPointKinematicsTest, ZeroOffsetKeepsAllReferenceChannels)
+{
+  RigidPointKinematics s;
+  s.position_ned_m = {1., -2., 3.}; s.velocity_ned_mps = {.1, .2, -.3};
+  s.acceleration_ned_mps2 = {.4, -.5, .6};
+  const auto p = shift_rigid_body_point(s, Eigen::Quaterniond::Identity(),
+    {1., 2., 3.}, {4., 5., 6.}, Eigen::Vector3d::Zero());
+  ASSERT_TRUE(p); expect_vector_near(p->position_ned_m, s.position_ned_m, 1e-12);
+  expect_vector_near(p->velocity_ned_mps, s.velocity_ned_mps, 1e-12);
+  expect_vector_near(p->acceleration_ned_mps2, s.acceleration_ned_mps2, 1e-12);
+}
+
+TEST(RigidPointKinematicsTest, RotationAndLeverArmSignsIncludeBothAccelerationTerms)
+{
+  const Eigen::Quaterniond q(Eigen::AngleAxisd(kPi / 2., Eigen::Vector3d::UnitZ()));
+  const auto p = shift_rigid_body_point({}, q, {0., 0., 2.}, {0., 0., 3.}, {1., 0., 0.});
+  ASSERT_TRUE(p); expect_vector_near(p->position_ned_m, {0., 1., 0.}, 1e-12);
+  expect_vector_near(p->velocity_ned_mps, {-2., 0., 0.}, 1e-12);
+  expect_vector_near(p->acceleration_ned_mps2, {-3., -4., 0.}, 1e-12);
+}
+
+TEST(RigidPointKinematicsTest, ForwardThenInversePreservesAllChannelsAndQuaternionAntipode)
+{
+  const Eigen::Quaterniond q(Eigen::AngleAxisd(.37, Eigen::Vector3d(1., 2., 3.).normalized()));
+  RigidPointKinematics s; s.position_ned_m = {1., 2., -3.}; s.velocity_ned_mps = {.4, .3, -.2};
+  s.acceleration_ned_mps2 = {-.2, .7, .1};
+  const Eigen::Vector3d w{.2, -.3, .4}, a{-.1, .5, .2}, r{.02, -.01, .03};
+  const auto p = shift_rigid_body_point(s, q, w, a, r); ASSERT_TRUE(p);
+  auto anti = q; anti.coeffs() *= -1.;
+  const auto back = shift_rigid_body_point(*p, anti, w, a, -r); ASSERT_TRUE(back);
+  expect_vector_near(back->position_ned_m, s.position_ned_m, 1e-12);
+  expect_vector_near(back->velocity_ned_mps, s.velocity_ned_mps, 1e-12);
+  expect_vector_near(back->acceleration_ned_mps2, s.acceleration_ned_mps2, 1e-12);
+}
+
+TEST(RigidPointKinematicsTest, IndependentPositionFiniteDifferencesRecoverVelocityAndAcceleration)
+{
+  const Eigen::Quaterniond q(Eigen::AngleAxisd(.2, Eigen::Vector3d(1., -2., 3.).normalized()));
+  RigidPointKinematics s; s.position_ned_m = {.1, -.2, -.5};
+  s.velocity_ned_mps = {.3, .1, -.1}; s.acceleration_ned_mps2 = {-.2, .3, .4};
+  const Eigen::Vector3d axis = Eigen::Vector3d(1., 2., -1.).normalized();
+  const Eigen::Vector3d r{.2, -.1, .3}; const double h = 1e-4;
+  const auto position = [&](double t) -> Eigen::Vector3d {
+      return s.position_ned_m + t * s.velocity_ned_mps + .5 * t * t * s.acceleration_ned_mps2 +
+             (q * Eigen::Quaterniond(Eigen::AngleAxisd(.7 * t + .5 * .4 * t * t, axis))) * r;
+    };
+  const auto p = shift_rigid_body_point(s, q, .7 * axis, .4 * axis, r); ASSERT_TRUE(p);
+  expect_vector_near(p->velocity_ned_mps, (position(h) - position(-h)) / (2. * h), 1e-6);
+  expect_vector_near(p->acceleration_ned_mps2,
+    (position(h) - 2. * position(0.) + position(-h)) / (h * h), 1e-6);
+}
+
+TEST(RigidPointKinematicsTest, RejectsNonFiniteChannelsAndInvalidQuaternion)
+{
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+  const double inf = std::numeric_limits<double>::infinity();
+  for (int k = 0; k < 8; ++k) {
+    RigidPointKinematics s; Eigen::Vector3d w = Eigen::Vector3d::Zero();
+    Eigen::Vector3d a = w, r = w; auto q = Eigen::Quaterniond::Identity();
+    if (k == 0) {s.position_ned_m.x() = nan;}
+    if (k == 1) {s.velocity_ned_mps.y() = inf;}
+    if (k == 2) {s.acceleration_ned_mps2.z() = -inf;}
+    if (k == 3) {w.x() = nan;}
+    if (k == 4) {a.y() = inf;}
+    if (k == 5) {r.z() = nan;}
+    if (k == 6) {q.w() = 1.01;}
+    if (k == 7) {q.coeffs().setZero();}
+    EXPECT_FALSE(shift_rigid_body_point(s, q, w, a, r)) << k;
+  }
+}
+
+TEST(RigidPointKinematicsTest, RejectsFiniteInputArithmeticOverflow)
+{
+  const double huge = std::numeric_limits<double>::max();
+  EXPECT_FALSE(shift_rigid_body_point({}, Eigen::Quaterniond::Identity(),
+    {0., 0., huge}, Eigen::Vector3d::Zero(), {huge, 0., 0.}));
+}
+
 }  // namespace
 }  // namespace aruco_precision_landing_cpp

@@ -82,6 +82,32 @@ std::optional<Pose3d> transform_marker_to_uav_centered_ned(
   const Pose3d & body_camera_pose,
   const Pose3d & camera_marker_pose);
 
+/** @brief 同采样时刻刚体参考点的NED位置m、速度m/s与加速度m/s²；不含估计或时间对齐。 */
+struct RigidPointKinematics
+{
+  Eigen::Vector3d position_ned_m{Eigen::Vector3d::Zero()};
+  Eigen::Vector3d velocity_ned_mps{Eigen::Vector3d::Zero()};
+  Eigen::Vector3d acceleration_ned_mps2{Eigen::Vector3d::Zero()};
+};
+
+/**
+ * @brief 沿固定FRD杆臂将同一刚体的参考点O运动学转到点P。
+ *
+ * 使用p_P=p_O+Rr、v_P=v_O+R(omega×r)、
+ * a_P=a_O+R(alpha×r+omega×(omega×r))，不省略切向或向心加速度。
+ * @param reference O点NED运动学；调用方负责同一采样时刻和参考点语义。
+ * @param body_to_ned Hamilton FRD→NED单位四元数，范数误差最多1e-8。
+ * @param angular_velocity_body_radps 当前FRD角速度rad/s。
+ * @param angular_acceleration_body_radps2 当前FRD角加速度rad/s²。
+ * @param offset_reference_to_point_body_m O→P固定FRD杆臂m，允许零杆臂。
+ * @return P点NED运动学；输入非有限、非法q或计算溢出时nullopt。无history或控制副作用。
+ */
+std::optional<RigidPointKinematics> shift_rigid_body_point(
+  const RigidPointKinematics & reference, const Eigen::Quaterniond & body_to_ned,
+  const Eigen::Vector3d & angular_velocity_body_radps,
+  const Eigen::Vector3d & angular_acceleration_body_radps2,
+  const Eigen::Vector3d & offset_reference_to_point_body_m);
+
 /**
  * @brief 将 Gazebo / ROS ENU 向量转换为 PX4 NED 向量。
  *

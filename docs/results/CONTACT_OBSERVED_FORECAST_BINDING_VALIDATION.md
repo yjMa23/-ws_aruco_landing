@@ -1,0 +1,9 @@
+# 观测forecast身份绑定验收
+
+2026-10-13，OBSERVED_FORECAST_TRACE_ID_BINDING_FIXED。理论/构建在修复前冻结，before adapter、原完整输入与FAIL保留。原共享adapter的packet.artifact_id为统计集合kind，trajectory.provenance为具体episode；实际Full/nominal均在元数据一致性门InvalidInput、无backend。仅共享构造一行改为同一provenance，统计资格仍由原artifact/proof/domain验证，所有物理/时间/均值/四球门保持。
+
+新空actual通过；独立确认before/after两个原request字节同、201点CSV字节同，仅packet trace id改变。Full正确进入ROBUST_GAP_NECESSARY_SET_EMPTY且零solver/witness；nominal原非零执行误差输入实际raw0/Bound、私有witness，60真实迭代状态独立动力学最大2.462325e−12，200完整cell独立原39/42重算，min path1.559257e−5/min terminal.001272116。该fixture当前状态显式离线由当前估计均值构造，不推进plant，不替换原5m实际失败输入。
+
+完整candidate工作流50.026162ms>50ms，新FAIL保持；原1s开发门的Bound不是50ms采用资格。原2个身份FAIL/请求/source/raw、所有旧FAIL不改。直接source4 GTest与独立3005帧/403005点/60100endpoint通过；273invalid/442非零age/534固定状态path拒绝/16严格H尾点19端点保持，GT读取0、controller/plant成功声明均false。core/原frozen算法未修改，本修复归新adapter snapshot；旧571/22证据不扩大为控制接近资格。
+
+RUN build/contact_observed_forecast_binding_20261013，完整命令/env/exit/log/input/source/library/依赖SHA保留。持久标准xz档案1878612B、SHA58c392a194a17d32cd495371da3257076eb55efd69775add1af2d32abfff2c10，163 payload实际完整同名写入与重新读SHA通过；不能用编译或C++PASS代替共同任务。离线安全接近、独立development来源的新proof接纳、H0/cache/恢复/实际终端全链和各消融仍在NEXT待验收。realH0/runtime=false，运行禁令保持，无stage/commit/push。

@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(observed_forecast_binding_offline LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(GTest REQUIRED)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${OBSERVED_RUNTIME_DIR}")
+enable_testing()
+add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../contact_observed_common_offline" observed)
+add_executable(observed_forecast_binding_test observed_forecast_binding_test.cpp
+  "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_nmpc_snapshot.cpp")
+target_include_directories(observed_forecast_binding_test PRIVATE "${PACKAGE_ROOT}/test/terminal_nmpc_offline")
+target_link_libraries(observed_forecast_binding_test PRIVATE observed_common_source GTest::gtest_main)
+set_target_properties(observed_forecast_binding_test PROPERTIES BUILD_RPATH "${TERMINAL_LANDING_DIR};${ACADOS_PREFIX}/lib")

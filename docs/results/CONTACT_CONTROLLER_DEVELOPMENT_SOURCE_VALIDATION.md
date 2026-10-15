@@ -1,0 +1,11 @@
+# 控制器独立开发观测源验收
+
+2026-10-13，CONTROLLER_DEVELOPMENT_SOURCE_REPLAYED_UNCONSUMED；GOAL ACTIVE。[理论](../reference/CONTACT_CONTROLLER_DEVELOPMENT_SOURCE.md)/[构建](../guides/CONTACT_CONTROLLER_DEVELOPMENT_SOURCE_BUILD.md)先于实现。只增加test-only sensor generator显式development入口，沿原canonical五profile、30s/.05s、旧bounded-uniform noise和原dropout模式，配置独立声明角色；没有减少noise、删除长失效或改旧calibration/test。
+
+五新seed1100000001..1100400001与旧120+995全部1115身份/seed无交集。实际3005观测、3005origin、1997supported、278invalid均保持；有效prediction residual57267行，所有21节点/原H0不丢。独立标准mt19937十整数向量及18035原uint32 draw、六noise/可见性/刚体truth/三轴body输入全量重算，最大sensor差2.220446e−16≤原1e−12。噪声和canonical参数与旧域逐字段相同，仅身份/角色改为development。
+
+原Estimator config2不变：preserved before binary与新binary对同3005输入的完整prediction文件逐字节一致，原11 GTest实际通过；这项byte comparison不冒充独立Estimator实现。原legacy config/episodes/observations三文件逐字节同旧已封存数据。原artifact1410/qualification d7 SHA及字节不变，未重新拟合统计球或选择参数。
+
+入口缺失实际exit2、source覆盖拒绝exit2、未开放controller-test入口exit2均保存；独立reader初次误将scene字符串按float校验的exit1与源码也保留，修正只跳过已明确字符串比较的scene，不改变任何sensor门或数据。覆盖拒绝前后七source文件SHA逐项相等；新test未生成。
+
+输出只有开发数据/原估计预测/support及独立残差，尚未以新derived-proof/domain登记供guard或控制器消费，不得拿旧五test bdc标签为它们授权、不得宣称统计或执行资格。接近、H0/cache/recovery和全链controller test仍待验收。所有旧数据/FAIL/dirty/禁令保留，realH0/runtime=false、无stage/commit/push。RUN build/contact_controller_development_source_20261013；持久标准xz档案14816316B、SHA9444969b1f61db258e500e0d9397844576301400693e8e3979a92afb414f90c1，85 payload实际同名写入与重新读SHA全部通过；原invalid/unsupported和全部新FAIL保留。
