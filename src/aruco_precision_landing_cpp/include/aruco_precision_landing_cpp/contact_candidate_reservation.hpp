@@ -23,11 +23,12 @@ public:
   static constexpr int kMaximumRefinements = 4;
   static constexpr double kPositiveReserve = 1e-7;
   /** @brief 原有效OCP node名义margin减同hold最小coverage，逐项max保留旧收紧量。
+   * 第0节点纯状态行已有coverage>kPositiveReserve时保留当前lower；入口不可控制，不额外制造矛盾。
    * @param request 原同请求state/previous/physical/绝对T，不修改输入或原门。
    * @param candidate 原实际solve已验证候选，不能传诊断末态作为初始化。
    * @param rollout 原完整合法但可不可行的dense coverage，hold编号连续1..N。
    * @param current 当前非负OCP下界；新下界只能增大。
-   * @param extrapolate 已有正下界出现增长时额外预留同一增量，默认保持原公式；仍需完整coverage。
+   * @param extrapolate 对其余行已有正下界出现增长时额外预留同一增量；仍需完整coverage。
    * @return 非有限/不完整/未知variant返回nullopt；NoAtt37/38保持旧下界；结果不是可行证书或可执行命令。
    */
   static std::optional<TerminalConstraintLowerBounds> advance(

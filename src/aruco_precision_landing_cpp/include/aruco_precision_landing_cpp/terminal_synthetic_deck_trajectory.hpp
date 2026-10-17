@@ -68,6 +68,8 @@ public:
     "OFFLINE_SIMULATION_JOINT_DERIVED_ESTIMATED_NODES:bdc45f9d80fe44b5e58535c9caeeaf497b9c97cd941c02d4c63b1ce511cde67b";
   static constexpr const char * kControllerDevelopmentPredictionContract =
     "OFFLINE_SIMULATION_JOINT_DERIVED_ESTIMATED_NODES:c70fab895cc89c5a50222d88d0a47b0d54df5ff480223b1c91211ef1d16c9af5";
+  static constexpr const char * kSingerJointPredictionContract =
+    "OFFLINE_SIMULATION_JOINT_DERIVED_ESTIMATED_NODES:43728c1bad555fc19af2c1d0407d73a408a1f5d461aea5613eb6add78ca87a84";
   /**
    * @brief 生成 N+1 EXACT_SYNTHETIC_NODES。
    * @param parameters 解析运动参数。

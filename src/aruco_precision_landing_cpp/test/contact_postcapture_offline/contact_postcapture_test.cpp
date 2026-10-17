@@ -85,7 +85,10 @@ Run run(const Fixture & f,double h,int resolution)
   EXPECT_TRUE(E::evaluate(x,f.u,f.old,m,c,f.motion,f.start,&initial));
   const Eigen::Vector3d p0=m.mass_kg*x.physical.velocity_com_ned_mps;
   const Eigen::Vector3d l0=x.physical.orientation_body_frd_to_ned*(m.inertia_com_body_kgm2*x.omega_body_radps);
-  double dwell=0.;
+  double dwell=0.;PostcaptureDwellExclusion evidence(f.start);
+  auto dwell_points=fresh(stem+"_dwell_points.csv");dwell_points << "time_s,quiet\n";
+  const auto record_point=[&](double t,std::optional<bool> quiet){evidence.observe(t,quiet);dwell_points << t << "," << (quiet?int(*quiet):-1) << "\n";};
+  record_point(f.start,E::sampled_quiet(x.contacted,initial,m));
   const int n=static_cast<int>(std::llround((f.end-f.start)/h));
   for(int k=0;k<n;++k){
     const double a=f.start+k*h,b=f.start+(k+1)*h;PostcaptureStep next;
@@ -97,6 +100,8 @@ Run run(const Fixture & f,double h,int resolution)
       failed<<",\"failure\":\""<<next.failure<<"\",\"event_time\":"<<next.event_time_s<<",\"event_x\":";emit(failed,E::pack(next.event_state));failed<<",\"event_foot\":"<<next.event_foot<<"}\n";
       EXPECT_EQ(next.failure,f.expected_failure);EXPECT_EQ((E::pack(x)-E::pack(next.next)).cwiseAbs().maxCoeff(),0.);break;
     }
+    const auto contact_seconds=E::sampled_contact_duration_s(next,b-a);
+    if(!contact_seconds){ADD_FAILURE()<<"invalid contact time split";result.failure="INVALID_CONTACT_TIME_SPLIT";break;}
     if(!x.contacted&&!next.first_contact){
       TerminalNominalState reference;
       if(!TerminalContinuousPlant::step(x.physical,f.u,m,b-a,&reference)){
@@ -119,17 +124,18 @@ Run run(const Fixture & f,double h,int resolution)
     result.max_linear_error=std::max(result.max_linear_error,(m.mass_kg*next.next.physical.velocity_com_ned_mps-p0-result.integral.segment<3>(4)).cwiseAbs().maxCoeff());
     const Eigen::Vector3d angular=next.next.physical.orientation_body_frd_to_ned*(m.inertia_com_body_kgm2*next.next.omega_body_radps);
     result.max_angular_error=std::max(result.max_angular_error,(angular-l0-result.integral.segment<3>(7)).cwiseAbs().maxCoeff());
-    bool quiet=next.next.contacted&&e.normal_force_n.sum()>=.02&&e.original.attitude_error_rad.norm()<=.10&&e.original.angular_rate_error_deck_radps.norm()<=.20;
+    const auto quiet_sample=E::sampled_quiet(next.next.contacted,e,m);const bool quiet=quiet_sample.value_or(false);
+    if(next.dwell_points.empty()){record_point(b,quiet_sample);}
+    else{for(const auto & point:next.dwell_points){record_point(point.time_s,point.quiet);}}
     double min_gap=std::numeric_limits<double>::infinity(),max_normal=-min_gap;
     for(int j=0;j<4;++j){
       EXPECT_GE(e.normal_force_n(j),0.);EXPECT_LE(e.integral_rate(12),1e8);EXPECT_GE(e.integral_rate(12),-1e-10);
       const auto & rho=e.rho[j];const auto & v=e.relative_velocity[j];
-      quiet=quiet&&std::abs(rho.z())<=.002&&std::abs(v.z())<=.01&&v.head<2>().norm()<=.02&&std::abs(rho.x())<=m.deck_half_length_x_m&&std::abs(rho.y())<=m.deck_half_width_y_m;
       min_gap=std::min(min_gap,rho.z());max_normal=std::max(max_normal,v.z());
       if(next.next.contacted){result.max_gap_after_contact=std::max(result.max_gap_after_contact,rho.z());}
     }
     if(next.next.contacted&&e.normal_force_n.sum()==0.&&min_gap>1e-7&&max_normal>0.){result.rebound=true;}
-    dwell=quiet?dwell+(b-a):0.;
+    dwell=quiet?dwell+*contact_seconds:0.;
     if(!result.settled&&dwell>=.10-1e-12){result.settled=true;result.settled_at=b;}
     steps<<"{\"a\":"<<a<<",\"b\":"<<b<<",\"x\":";emit(steps,E::pack(x));steps<<",\"next\":";emit(steps,E::pack(next.next));
     steps<<",\"pre_contacted\":"<<x.contacted<<",\"next_contacted\":"<<next.next.contacted<<",\"first\":"<<next.first_contact<<",\"event_time\":"<<next.event_time_s<<",\"event_foot\":"<<next.event_foot<<",\"event_x\":";emit(steps,E::pack(next.event_state));
@@ -148,7 +154,11 @@ Run run(const Fixture & f,double h,int resolution)
   EXPECT_LE(result.max_exact_error,1e-10);EXPECT_LE(result.max_energy_error,.001);
   EXPECT_LE(result.max_linear_error,2e-9);EXPECT_LE(result.max_angular_error,2e-5);
   auto summary=fresh(stem+"_summary.json");
-  summary<<"{\"name\":\""<<f.name<<"\",\"h\":"<<h<<",\"actual_steps\":"<<result.count<<",\"pre_steps\":"<<result.pre_count<<",\"first_contact\":"<<result.first<<",\"inside_window\":"<<(result.first>=f.window_lo&&result.first<=f.window_hi)<<",\"rebound\":"<<result.rebound<<",\"settled\":"<<result.settled<<",\"settled_at\":"<<result.settled_at<<",\"max_separation_gap\":"<<result.max_gap_after_contact<<",\"max_omega\":"<<result.max_omega<<",\"max_energy_error\":"<<result.max_energy_error<<",\"max_linear_error\":"<<result.max_linear_error<<",\"max_angular_error\":"<<result.max_angular_error<<",\"max_exact_error\":"<<result.max_exact_error<<",\"failure\":\""<<result.failure<<"\",\"final\":";emit(summary,result.final);summary<<",\"integral\":";emit(summary,result.integral);summary<<",\"landing_success\":null,\"real_contact\":false}\n";
+  summary<<"{\"name\":\""<<f.name<<"\",\"h\":"<<h<<",\"actual_steps\":"<<result.count<<",\"pre_steps\":"<<result.pre_count<<",\"first_contact\":"<<result.first<<",\"inside_window\":"<<(result.first>=f.window_lo&&result.first<=f.window_hi)<<",\"rebound\":"<<result.rebound<<",\"settled\":"<<result.settled<<",\"settled_at\":"<<result.settled_at<<",\"max_separation_gap\":"<<result.max_gap_after_contact<<",\"max_omega\":"<<result.max_omega<<",\"max_energy_error\":"<<result.max_energy_error<<",\"max_linear_error\":"<<result.max_linear_error<<",\"max_angular_error\":"<<result.max_angular_error<<",\"max_exact_error\":"<<result.max_exact_error<<",\"failure\":\""<<result.failure<<"\",\"final\":";emit(summary,result.final);summary<<",\"integral\":";emit(summary,result.integral);
+  const double evidence_end=f.start+result.count*h;const auto upper=evidence.upper_bound_s(evidence_end);
+  summary<<",\"dwell_evidence_end_s\":"<<evidence_end<<",\"continuous_dwell_upper_s\":";if(upper){summary<<*upper;}else{summary<<"null";}
+  summary<<",\"continuous_dwell_excluded\":"<<(upper&&*upper<.10)<<",\"continuous_dwell_qualified\":false";
+  summary<<",\"landing_success\":null,\"real_contact\":false}\n";
   return result;
 }
 

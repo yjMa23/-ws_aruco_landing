@@ -1,0 +1,1772 @@
+{
+  "schema": "separate-physical-contact-contract-v1",
+  "goal_status": "ACTIVE",
+  "complete_offline_achieved": false,
+  "head": "80afcbc47f4ecd9c800cdb5285de90874e32ef41",
+  "historical_parent_index": {
+    "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_CONTINUOUS_DWELL_EXCLUSION_EVIDENCE_INDEX.json",
+    "bytes": 72512,
+    "sha256": "748f5f76d18ce07408cee50781030019e3e46ca2b30a94f60a407dda04683577"
+  },
+  "parent_source_references_are_historical_snapshots": true,
+  "before": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/before.json",
+    "bytes": 826,
+    "sha256": "276ede54f3eea8d29081d7ad3c759602252ab524305830057927240056ebd67c"
+  },
+  "preregistration": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/preregistration.json",
+    "bytes": 1444,
+    "sha256": "2f7c37bcb96a4a39a34e794b833faeb148c23eca9531fcd7773889186243676e"
+  },
+  "protected_source_audit": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/protected_source_audit_corrected_verified.json",
+    "bytes": 1307,
+    "sha256": "3f3af164a5419245d57a33058dcf73df96cf782bf2adf9db8539080dd6ec710d"
+  },
+  "qualified_source": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/qualified_source_manifest_corrected.json",
+    "bytes": 319341,
+    "sha256": "010a79bd380e4354577b4e49d2c764beae7c40baec161f60ea905a09672c7364"
+  },
+  "compiled_dependencies": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/compiled_dependencies_corrected.json",
+    "bytes": 197483,
+    "sha256": "0afecc2b1aeaa60774bd867cc2e2216ae2b715de3d887400f487ca6f0eeee9c8"
+  },
+  "legacy_case_identity": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/identity_verified.json",
+    "bytes": 29196,
+    "sha256": "48bc32ea3e6da8da1004d88633517420fa794064a74580d437de5c5ba0f3f0ee"
+  },
+  "physical_identity": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/physical_identity_verified.json",
+    "bytes": 26795,
+    "sha256": "8a0837df1747184e047e919e4d8eaa3c3a7ebbe33b00c8d8298556c11898f84c"
+  },
+  "independent_legacy": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_legacy_actual.json",
+    "bytes": 3577,
+    "sha256": "4f5aa63c534c9b71df856d573a939583e3731d202bcad17fba88db04b7c812aa"
+  },
+  "independent_physical": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_physical_actual.json",
+    "bytes": 3518,
+    "sha256": "959cbb7479e6523acd97a6f6a1656447a383b6ceeb37c9540d5dfaa28e41ddcc"
+  },
+  "independent_physical_contract": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/physical_contract_evaluation.json",
+    "bytes": 1139,
+    "sha256": "571aeffe59ce7104a58d7ef48ca070b47d45503ea64514fb79a7b616b84244a0"
+  },
+  "related_regression": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/regression_verified.json",
+    "bytes": 184,
+    "sha256": "f0c89280ffae95493bbf11db18bfa69847c13b43ee82508a0f60726ccc05c713"
+  },
+  "timing_all_three": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/timing_all_three_verified.json",
+    "bytes": 1582,
+    "sha256": "36504faa0e80de5bad2814cb1cb34eb9c45e80faa4791f02adc06cda8a73a740"
+  },
+  "case_manifests": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/legacy_actual_case_manifest.json",
+      "bytes": 438100,
+      "sha256": "9c9947aafdf243a75042403c07fe23f28326c73e73785e857bb2cd24a65be318"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/physical_actual_case_manifest.json",
+      "bytes": 439714,
+      "sha256": "ac42b6ec983beb13bee000ddd3cc154f76240367a3e06a70842b7b4c68c3df72"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_physical_actual_case_manifest.json",
+      "bytes": 448206,
+      "sha256": "4712cbc77588f7b1092a813fd06476b121fe6c7786ca9cc8a475a65446b69cc7"
+    }
+  ],
+  "case_full_restores": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restored_legacy_actual/restore_receipt.json",
+      "bytes": 234,
+      "sha256": "0d45516e2ff26c98e801ca1ebf91da8581da61cb57d7eb50fb2097562c6b7952"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restored_physical_actual/restore_receipt.json",
+      "bytes": 234,
+      "sha256": "adaf932ea7dd6c9628a017f0bcdae8253c9c4f58e6d2e38778b7dc9d6e43ad7b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restored_reproduced_physical_actual/restore_receipt.json",
+      "bytes": 234,
+      "sha256": "094690c6ae524c3392ce17a8e065da1bd42bc504c00704bd2c5a1415733a86ca"
+    }
+  ],
+  "metadata": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/metadata.tar.xz",
+    "bytes": 5040916,
+    "sha256": "fcddc7d5b5870aae8bc5f5a825b62763483940454d792063fbb82e133939a6ea"
+  },
+  "metadata_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/metadata_restore_verified.json",
+    "bytes": 410639,
+    "sha256": "d37e4a62f9c0d1d7e8849601c74d04493e1e6187cfc6a24893081323f0c0c96f"
+  },
+  "offline_build_dependency_provenance": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_dependency_provenance.json",
+    "bytes": 457,
+    "sha256": "37629d75bed149448650875b8c469b3b11d1dbd17e48464c21f1d8c82292223c"
+  },
+  "offline_build_dependency_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_dwell_exclusion_20261016/vrx_offline_dependencies_restore_verified.json",
+    "bytes": 26571,
+    "sha256": "0f55842cab719690a8070e667d841454bf70df20bd726224d4882e22e499057b"
+  },
+  "package_result": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_test_result_offline_assets.log",
+    "bytes": 52,
+    "sha256": "1b3fc2c696bce98feb3a8f0e35f39cf455d83be2451cdb9e784ccc41d6ebb432"
+  },
+  "required_archives": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_adjacent_reservation_20261015/cohort_runtime.tar.xz",
+      "bytes": 28039612,
+      "sha256": "9f6eae69ce7a1187c1ab3e079d4ad4c247a620b03f1fa08d830c968cf1105fd0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_adjacent_reservation_20261015/final_cohort_runtime.tar.xz",
+      "bytes": 10481952,
+      "sha256": "79e37935d25660bad4b0ace831eb56a31f2d732abe6c23e1aaf163bb675d19ca"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_adjacent_reservation_20261015/impact_capture_only_delta.tar.xz",
+      "bytes": 17672204,
+      "sha256": "18023e26d755d71c33966a7e6b5cac9eb60886a4d20dfb52c6313c5c2a0b72bc"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_adjacent_reservation_20261015/impact_history_fail_runtime.tar.xz",
+      "bytes": 3954824,
+      "sha256": "4fa8bb0551cbb53be6de5587e9292160e690ea748c9aa95165765389a868184e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_adjacent_reservation_20261015/metadata_evidence.tar.xz",
+      "bytes": 11862428,
+      "sha256": "203b4b923970679fb53af60db3d0a7129cba888ded27bfa4387724c1738b456e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_adjacent_reservation_20261015/ordinary_final_runtime.tar.xz",
+      "bytes": 7606204,
+      "sha256": "6615a619ca74ec6f51ded5cd534fcd4cfde01c1c0905ab121ffccb66efdb847b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_adjacent_reservation_20261015/package_checks_runtime.tar.xz",
+      "bytes": 4706604,
+      "sha256": "e8da7f5e5fe16173918a9966c3a7e9cf0b1ae27a9951b05d0f8e3bc4d7e91e7e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/failed_recommit_runtime.tar.xz",
+      "bytes": 23760896,
+      "sha256": "466851922eb7a8eed138466a9f73f1d5ef02ce8a03dcc653f6100f378a7d6d77"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/failed_recommit_v2_runtime.tar.xz",
+      "bytes": 48615116,
+      "sha256": "765278c5acce06d8a51467bda5cb98a6491ec802e9ad0a362c6088665b2c6f91"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/full_runtime.tar.xz",
+      "bytes": 109432856,
+      "sha256": "c756b2ea3c590628b475dd4c693ea805ee978a302fe681be268af1c6327800f7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/impact_capture_only_runtime.tar.xz",
+      "bytes": 106707228,
+      "sha256": "a963c221e9e4cb838937b4cf44201b64619aed5ec83366e8d8b07dd6a2fa0c69"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/metadata_evidence.tar.xz",
+      "bytes": 7562200,
+      "sha256": "ca64e06e76ee3d85f3f0558ec5694ae31b4ff07fb82aafdeb04a10f8d5644ce1"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/own_compiled_cache.tar.xz",
+      "bytes": 6412784,
+      "sha256": "e09fe0984cbca6c244cd85e379bb34e60b9d9803259c5a8f2b942ef66526925d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/own_prior_elf.tar.xz",
+      "bytes": 15007084,
+      "sha256": "0399bce3b6bdb4902309fd0edc658bc40ae41e2c5510c212efac0b1db25f3833"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/package_checks_runtime.tar.xz",
+      "bytes": 4708908,
+      "sha256": "41a06287158e0ccb7de668cf55125f9143166fff105ebab7b90829cb5e001df8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/paired_runtime.tar.xz",
+      "bytes": 20447088,
+      "sha256": "ce362ccfcb8939ce39e42a8d12ae2e41bc88d2ccd30882335b78d18fc25cfe20"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/related_complete_runtime.tar.xz",
+      "bytes": 70373284,
+      "sha256": "aead9943e0bdb455bfea1b409d543f9f0efc3a1d70bfb78a50bdff55bfac7896"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/related_reader_view_delta_runtime.tar.xz",
+      "bytes": 180,
+      "sha256": "6d085780b17366f161856521dabf0bb162c3aa6bed925f6fccd367f0aca3cc33"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_common_weight_matrix_20261015/tracking_only_runtime.tar.xz",
+      "bytes": 108902948,
+      "sha256": "fc59d1727b514ceca4a1e33f7c997862352c018615b955a3f93624f14f80e759"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_qp_complementarity_20261015/final_runtime.tar.xz",
+      "bytes": 18738340,
+      "sha256": "1029b3e25666e09a1ee11ef89b9effe03dc8c9aa9d0c780857a7555a0cdab8db"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_qp_complementarity_20261015/fixed_initial_runtime.tar.xz",
+      "bytes": 7456280,
+      "sha256": "e5ed1d991e2c9b839174898bd1ed5f90e170a8a82fc02dd3725e9861d0c7e9ad"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_qp_complementarity_20261015/fixed_retained_runtime.tar.xz",
+      "bytes": 7645832,
+      "sha256": "73948b1329d0bd2822fff9e0c368744a1b4be943d7f0090545f4427f9dada170"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_qp_complementarity_20261015/metadata_evidence.tar.xz",
+      "bytes": 1977944,
+      "sha256": "6ca5ad5e767b2ba8bfd3bdd950123040f8b185cf79ae448f6f99e3171aa3e68d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_qp_complementarity_20261015/original_qp_capture.tar.xz",
+      "bytes": 7764256,
+      "sha256": "f5e8b266413edee9869aa726a4cd83611c0db4941d40836512d2c488e8269435"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_qp_complementarity_20261015/related_first_runtime.tar.xz",
+      "bytes": 33729252,
+      "sha256": "1b33b56c3d13f7b42f90a49996af4e9a41d83ad6b4b22aa8fd30ddd306e71049"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/floor_scope_runtime.tar.xz",
+      "bytes": 10267840,
+      "sha256": "b5a8353aa08a451003937099d790c248a18fbe091bb6ed2b2a437a91c9d79c97"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/full_delta.tar.xz",
+      "bytes": 20263036,
+      "sha256": "754d45a2cb52afffe0fccdbf724ed3d0ad4a4fdcdf0af516374897703c713cb0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/impact_capture_only_delta.tar.xz",
+      "bytes": 8962732,
+      "sha256": "a7b6baf93e33fc5ebb97d385acd491bf560c9bac4e3d45319b385eef01e7af98"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/module_metadata.tar.xz",
+      "bytes": 853804,
+      "sha256": "2826c3fed667b955836616c2d88fb5e2898535cc0fe0410c1b89ead1f3a40eae"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/original_regression_delta.tar.xz",
+      "bytes": 895244,
+      "sha256": "9511ad2e11a78f5beba7d629c086e11d068458ba101056b158a5c7af36396339"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/progress_metadata.tar.xz",
+      "bytes": 2594260,
+      "sha256": "76de36bc84cf97a5df1f521c95a0776b6382eec59273000ec1aec4a3df4f4e4a"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/qualified_metadata_checkpoint.tar.xz",
+      "bytes": 360192,
+      "sha256": "c40ee4fc5fd2a7053dd9c4d04eca8b18386618b998535c21acc24cd6da777bb1"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/runtime_metadata_checkpoint.tar.xz",
+      "bytes": 877464,
+      "sha256": "26c11c546ea83b11678efce943d6b569553083a8188545901866e6ee73afe95f"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/full_delta.tar.xz",
+      "bytes": 10221300,
+      "sha256": "6dfa3ba6fffded8bf2e1af4527728785b819a3931fa48f797dd403faf1a465ed"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/impact_capture_only_delta.tar.xz",
+      "bytes": 8257600,
+      "sha256": "8b2d045e34a8a44bd6aca3c60e27d983ca193add9345f3ef1ee2df7cc239d2c1"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/ordinary121_delta.tar.xz",
+      "bytes": 529900,
+      "sha256": "64bacde123d1da144274f6002ec98bac5367241ef9f4247b0b0c9d1b9747dec7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/original_confirmation_delta.tar.xz",
+      "bytes": 6289100,
+      "sha256": "813b41f9371fe04e367dc05a9d21f061198b3f17e6000e4daf680bac168f4120"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/package_current_delta.tar.xz",
+      "bytes": 137724,
+      "sha256": "24a74f7b79e1b1d118b215ee3ab4232ae1a55a72df42b67e7d579cf89bfae2ad"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m1_s0_delta.tar.xz",
+      "bytes": 51408,
+      "sha256": "79cd9eacb8594a41cfbba8694b37eb5c5147095487a77cdbf4a6cfb24aa42287"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m1_s1_delta.tar.xz",
+      "bytes": 51460,
+      "sha256": "33141f9a8e25f1d72cc1590e5f2e81bab69a64a5056b9d8dcaaae3391a67c768"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m1_s2_delta.tar.xz",
+      "bytes": 51352,
+      "sha256": "d22b8eaf83def3efa711d21e3d058274330d699a4f67377a86813d2437b8f570"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m1_s3_delta.tar.xz",
+      "bytes": 52464,
+      "sha256": "52d0d3a5779e18ded39fb2591e209e71c021ffe22085decc31789a9ba582ca42"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m1_s4_delta.tar.xz",
+      "bytes": 51772,
+      "sha256": "49db4450daa33c320174d9cb5b8c42b214b74781397aaa58d77d4e558bf4f7f4"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m2_s0_delta.tar.xz",
+      "bytes": 21016,
+      "sha256": "0f6400cecd99bd1cf92648d9e2d3d84a50cf21bc5b869d4cbdf8d079d7fe81f9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m3_s0_delta.tar.xz",
+      "bytes": 18912,
+      "sha256": "8df0c859ec18fb92e0245bfb7bd90378dc96b239a61f0db2af906456ed102595"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m4_s0_delta.tar.xz",
+      "bytes": 19932,
+      "sha256": "14fc2d05e9d1806f3152d94cafb03fff693879013b91c91c9d2d3570e8550da4"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_fixed_threads_m5_s0_delta.tar.xz",
+      "bytes": 19336,
+      "sha256": "66dd1ef9f909fe2275115ec2be872bf8ac204919cd387226ebcc3dd74bdeb22d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m1_s0_delta.tar.xz",
+      "bytes": 51408,
+      "sha256": "f77a103f2200250da1b7db28b3af28baaefd128b580da342dbf0de29f3664cd7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m1_s1_delta.tar.xz",
+      "bytes": 51436,
+      "sha256": "9502ccb8528f4977e9e33845fd4368c41bf8713c11c2aa3172455661358c32b9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m1_s2_delta.tar.xz",
+      "bytes": 51396,
+      "sha256": "63323cd625dd63b02b555e0c1f53a15554161a61fb39037ed561daf0a163efdb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m1_s3_delta.tar.xz",
+      "bytes": 52508,
+      "sha256": "1a249caf5081d4458e3f17d92c017fe92bcdadc628c0ae98e3c0c0126b277fc0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m1_s4_delta.tar.xz",
+      "bytes": 51712,
+      "sha256": "b5725676fca5b6a1d449e8213982a5e0cd6762ba47eea4546fc15e2cbebbaca8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m2_s0_delta.tar.xz",
+      "bytes": 20984,
+      "sha256": "51a5baa8f344963dff62bcf7689e3ff5aa6d70d8639e9bbe09d3c7dc9f9dad18"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m3_s0_delta.tar.xz",
+      "bytes": 18920,
+      "sha256": "0b81566dde72f7978c321b1d99f041633df3a9871d01a9b11e8fc40b4f225961"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m4_s0_delta.tar.xz",
+      "bytes": 19956,
+      "sha256": "363f298d5e81999fda92a05ca5bd956b69f067e34b8ab9c1c48989ca5da57c9c"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/recovery_m5_s0_delta.tar.xz",
+      "bytes": 19380,
+      "sha256": "119113acfd08f33158714e4d2eb40bb950b2c9de54d32f411859910bd060b4d1"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/scoped_floor/tracking_only_delta.tar.xz",
+      "bytes": 10012884,
+      "sha256": "713880a3c1fa4d4340f172cf96ae2beebd301dbdb3ccd7ba035894fe05000a0d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/tracking_only_delta.tar.xz",
+      "bytes": 19233864,
+      "sha256": "010b4b75f9a2af011037fe35c0c7f62e7aee2be7a1bebec4afd5c595bf6dcfab"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_reference_transport_common_20261015/video_initial_summary_label.tar.xz",
+      "bytes": 2974560,
+      "sha256": "1ee1bc57cc0f7c29d984cef76ee07009829d7f428641fe0c3e741984786fd6ce"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_slew_coupled_capture_20261015/after_runtime.tar.xz",
+      "bytes": 7587200,
+      "sha256": "d5b9a1488290f91062994fa01612ea1291e8ea2fc8b126f709a45a97c51691ad"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_slew_coupled_capture_20261015/before_runtime.tar.xz",
+      "bytes": 7635688,
+      "sha256": "192143e31e6ba6a85980caaf293dc31e8963f586c7359e61bbf098ff04aa4bab"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_slew_coupled_capture_20261015/guard_delta_runtime.tar.xz",
+      "bytes": 504620,
+      "sha256": "e2167fde92393ef88ecd1b624b819c7282e3715f5a757e012f913316486c108f"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_slew_coupled_capture_20261015/metadata_evidence.tar.xz",
+      "bytes": 1753928,
+      "sha256": "67d24caa6c3e966fc67e5e9fe8859c94d9baff982bd686c714f22a3df51a1d4d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_slew_coupled_capture_20261015/mission_runtime.tar.xz",
+      "bytes": 7364360,
+      "sha256": "57328d00824dc776b4c28ff270bf01870ff96351cbbc88241f56a3334bff45b3"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_slew_coupled_capture_20261015/related_runtime.tar.xz",
+      "bytes": 46545112,
+      "sha256": "f191d3b6b93f7770107d321e37a8de14fd746344b48f1e8e41bad32d00433887"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/guarded_scene0.tar.xz",
+      "bytes": 83828,
+      "sha256": "661c93f7e95d270896c3e28c351210525183375d084eb5f75dc204a852e7a77f"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/execution_log_historical_outputs.tar.xz",
+      "bytes": 8430048,
+      "sha256": "f1119c1a4f2a0dcdf7dc901fe6d24412ff6e628c37e7a6d4a6e50d777b86abaa"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/guarded_scene1.tar.xz",
+      "bytes": 82316,
+      "sha256": "fde2fb8370b880aefe7d2ecf034fb6e725eee3ee26a5da8f0c9f961c4b1f6563"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/guarded_scene4.tar.xz",
+      "bytes": 82784,
+      "sha256": "50abccc2a71b112826c355fa24a48a51542d7ab7466afc69079d0c81a809f9fb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/additional_historical_outputs.tar.xz",
+      "bytes": 4587456,
+      "sha256": "b5b6646d4ca6861fc21226613367b9337e2885858ebf545d558b01ba654e7798"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/module_metadata.tar.xz",
+      "bytes": 1380692,
+      "sha256": "6b1ce975f647bc1202f1b9667e296e8376c848f217325c127f5b8b8933167818"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/first_scene0_pre_target_trace.tar.xz",
+      "bytes": 16192464,
+      "sha256": "4f2b74736451317c319a0607ff228df23c0e118c38ee096b9dfa86de7127fc01"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/scene1_final.tar.xz",
+      "bytes": 14757708,
+      "sha256": "5bc39ee27d8ec781de4b26c880ec3a3e360485bbab1523d30e3c81592bcf4846"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/guarded_scene2.tar.xz",
+      "bytes": 83644,
+      "sha256": "5c3cc473c464019bb079a40743e5a6ff4bdd08b07f7e0215e6e017a235980024"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/historical_outputs.tar.xz",
+      "bytes": 1836332,
+      "sha256": "c68b346f6df2342f02c2d83ca4fb178206e547ca0603db661e39a7e3b66aad2e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/scene4_final.tar.xz",
+      "bytes": 14810640,
+      "sha256": "66297278afb26f4acc1bae8b928bb44a92a88c5e8edc560b48fbc0a5caf2b49d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/scene0_final.tar.xz",
+      "bytes": 108692,
+      "sha256": "be9cca81cbb217b13b870385c3fa677e0972f3321f0577b3d1d143da2765c826"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/final_seal_historical_outputs.tar.xz",
+      "bytes": 429356,
+      "sha256": "0e795e0c22f915047eed70ff6187a4bc18008015af8060de2810466c16ce6be0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/document_scene0.tar.xz",
+      "bytes": 83904,
+      "sha256": "2e1071d76fdb2d25161ad906acedadc9275b3920e81e355fe1c2d56852968066"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/guarded_scene3.tar.xz",
+      "bytes": 83780,
+      "sha256": "2028de92083bf8dfca4317b7905a99eadc1a6856162fd8d0fc8ebd125e584ed9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/gnss_blackout.tar.xz",
+      "bytes": 5958376,
+      "sha256": "ba306be92fb8d0be8e44f9254f2d4d83a4686cc366413548ee0b42392895f4da"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/scene3_final.tar.xz",
+      "bytes": 15072460,
+      "sha256": "8a8ab73e13df0961fada137bf7f6d1c4eb0f7ecefab15e190baeb365f6ee87c2"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/source_snapshot_checkpoint_outputs.tar.xz",
+      "bytes": 104164,
+      "sha256": "286491d1bf6c0fcd7c777baa91f3ec885d23242615ff06d236de5456180e09b8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/scene2_final.tar.xz",
+      "bytes": 14152996,
+      "sha256": "efb658761eeebb9f869e7066842a770c39a025e9a97f47c0ca242c07c8e03fd5"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_coarse_recovery_20261016/negative_budget_historical_outputs.tar.xz",
+      "bytes": 1728508,
+      "sha256": "2604e245dbc72d3957abd3dc1d63dc15a840932e3aa50341356e0593b82e015f"
+    },
+    {
+      "path": "/var/tmp/contact_controller_development_source_evidence_20261013/raw_evidence.tar.xz",
+      "bytes": 14816316,
+      "sha256": "9444969b1f61db258e500e0d9397844576301400693e8e3979a92afb414f90c1"
+    },
+    {
+      "path": "/var/tmp/contact_controller_prediction_evidence_20261013/raw_evidence.tar.xz",
+      "bytes": 154134976,
+      "sha256": "3f56908b497b0d59d8557d17bb859bb3b500bf1090124f0aa2faccf3fe2feccd"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/module_metadata.tar.xz",
+      "bytes": 1039124,
+      "sha256": "102af2ad83b08a37d64d1101d6437053a2455281f8f5c5462ef0f47294c7c56b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/scene0.tar.xz",
+      "bytes": 113436,
+      "sha256": "ad73d5304ea3aa3424b8c5aa839eefb5aed5e1f0008da18fa809bcdcfbb2f318"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/scene2.tar.xz",
+      "bytes": 113356,
+      "sha256": "f91cb484f97f7d99066b8f0de6b34fe8691b86b3a91772046a6fac95ea947793"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/scene1.tar.xz",
+      "bytes": 111836,
+      "sha256": "97bd92246b4be9bcc7a80285950b91a0b8a28c8f07485ba1a261d6e4dc18082a"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/scene4.tar.xz",
+      "bytes": 112112,
+      "sha256": "cd9ed8b6dc4d4ac54b01c40b4c902594e0e8be7c4c752b84feb7665337106719"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/document_scene0.tar.xz",
+      "bytes": 95784,
+      "sha256": "2d7050f05fb92de679d4e9969a2fa8236974b0748de10bf763fa17c97712dc8a"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/scene3.tar.xz",
+      "bytes": 113472,
+      "sha256": "46e05558076ec9f2a856ec0b6d1f95e1b99b9a90b139e5180a79ae89b67db1b5"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/source_units.tar.xz",
+      "bytes": 1592,
+      "sha256": "b1ecbb636cfa00ce117e78752fc9fe127c93dd26a900ec24022881aeb00bc583"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/document_units.tar.xz",
+      "bytes": 1604,
+      "sha256": "0d9be19c6c240484d65c25893428358fb87ff36077991e1e6a1b00d7bd79bafe"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_streamed_observation_20261016/phase_timing_metadata.tar.xz",
+      "bytes": 56464,
+      "sha256": "2947da178cde7fbd71edcd9d045c3c7149418c47c3c428e3184686fd5791b5f8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/document_static_full_feedback.tar.xz",
+      "bytes": 3610448,
+      "sha256": "237b78af8c283c0f81f30ac2982350e700400d2badfacd3c98325200302d99de"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/historical_binaries.tar.xz",
+      "bytes": 996700,
+      "sha256": "f976d842f9f60ae37797ec3e09e9c7c1d96a3ae14322e8f8cc20e76927c9f060"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/historical_metadata.tar.xz",
+      "bytes": 77984,
+      "sha256": "ab9432728b6637216c9efa4711b545e1173d5508b088ab83630b8d1c38c40e3e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/metadata_supplement.tar.xz",
+      "bytes": 129688,
+      "sha256": "287dfe7848d7b3ce7f5426b9ab3dcf806081562e326790619a1a4e37f39b743b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/module_metadata.tar.xz",
+      "bytes": 1156204,
+      "sha256": "1bd638766ef57785b5d4dbd790b688152ae65a7cfa380ecd49bf9bbd74fae6c8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/module_metadata_additional.tar.xz",
+      "bytes": 20220,
+      "sha256": "c07c4d429f599c82cb0cf9413475c075b4812890c4d8f7b12b152ef8187ff5ce"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/schedule_h2.tar.xz",
+      "bytes": 3721372,
+      "sha256": "42af3c85679c3d018a8fd24f6378851bd79a283deeb3fc41d74080e37fb1254c"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/schedule_h4.tar.xz",
+      "bytes": 7315268,
+      "sha256": "e077006d1ac4d710f52db73361564fadc6c82e532febd8406da7f924c3bf4844"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/static_full_failure.tar.xz",
+      "bytes": 1137260,
+      "sha256": "d55b12a573714184220c090a1fe0472548c7e495f28f04d477833ab918dee02e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/static_full_feedback.tar.xz",
+      "bytes": 17424932,
+      "sha256": "40b4a8e266ed3d43ac3bfc994063e52673f0625f2d9a5558b5b19a2c18070297"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/static_full_no_touch.tar.xz",
+      "bytes": 17264188,
+      "sha256": "77e6a39e9be07f046e24b417fbf632d1bee26f9386b9b4eaf0c22c0ec28ba93e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_contact_interval_timing_20261016/original_sources.tar.xz",
+      "bytes": 23952,
+      "sha256": "6be70f99c845e3ee68959ed8edcb4f4768b311855ad626ac5e30fc8bfb268985"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_contact_interval_timing_20261016/module_metadata.tar.xz",
+      "bytes": 1137208,
+      "sha256": "474a0e31215b8e3173a2eeb7ce0377fa18b9099607589be03516552c468ebfec"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_contact_interval_timing_20261016/environment_metadata.tar.xz",
+      "bytes": 2712,
+      "sha256": "81fe6ac824bf81acf3fdb1acca99453ad2bb76b571effcd8b6b878f2193172cb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_contact_interval_timing_20261016/fixture_regression_metadata.tar.xz",
+      "bytes": 390072,
+      "sha256": "2f59e0923b03f640146a876af872016c826a94eecb1da61447bb1286127dd1af"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_contact_interval_timing_20261016/controller_recheck.tar.xz",
+      "bytes": 3610300,
+      "sha256": "47e09a2f4ccc1a7bc70bf89c5bec63f50f91e84531c6d403a9bcb0a4a8ceb3d4"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_contact_interval_timing_20261016/controller_recheck_metadata.tar.xz",
+      "bytes": 861272,
+      "sha256": "16119f47453971c68b4df6489a89884db69504a7e1537419fedea6f8c1da3c74"
+    },
+    {
+      "path": "/var/tmp/contact_command_boundary_evidence_20261012/raw_evidence.tar.gz",
+      "bytes": 2200460742,
+      "sha256": "273c8f535e3c51ee9c648738e4158ef14f0c58444f2e8bc2056142a6f4a312be"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_storage_recovery_20261016/pending_ram_evidence.tar.xz",
+      "bytes": 1030700,
+      "sha256": "4df67dad7495e8aa066be0f8c864e2e7d3000e680bd2a0700d22343533897901"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_storage_recovery_20261016/metadata.tar.xz",
+      "bytes": 185104,
+      "sha256": "7f33a674823f193ce306c296d50906a92264a21fe2c9369b9a0b79cf3daa50cb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/video/video_delivery_evidence.tar.xz",
+      "bytes": 474904,
+      "sha256": "8674a0a93a652519d57f523c069ac2abdb4b3b86890bc887c41979122c1b3555"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_original_window_acceptance_20261016/metadata.tar.xz",
+      "bytes": 3681668,
+      "sha256": "f17d96d66b2378bca8e4435974de32ba7b06f2d002656c0a5154c4bed1c37d72"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_original_window_acceptance_20261016/actual_case.tar.xz",
+      "bytes": 3611664,
+      "sha256": "bb01153789d897452dcae6fe13116a4f88bb68c871a855b29bd54cb75d6b58f5"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_dwell_exclusion_20261016/actual_case.tar.xz",
+      "bytes": 3626600,
+      "sha256": "8a05dd753f91268544577346a48a41a9f491d5ff23e1a84c0d394caccc396b81"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_dwell_exclusion_20261016/fixture_cases.tar.xz",
+      "bytes": 43423168,
+      "sha256": "3b41c5e102f7292572e8195cae3a58e7c278436b8ba5bb7fef7e7e321f9f6727"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_dwell_exclusion_20261016/fixture_full.tar.xz",
+      "bytes": 656,
+      "sha256": "16da3b1ee9016480fe94ea762bb54c974b5b4726305e2410fda4e25d70c7f0c3"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_dwell_exclusion_20261016/metadata.tar.xz",
+      "bytes": 4033820,
+      "sha256": "23721727682a112ac4d781eeca24ed8e9e18bcb7119c505665c99aea37bbe22c"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_dwell_exclusion_20261016/vrx_offline_dependencies.tar.xz",
+      "bytes": 32823060,
+      "sha256": "e65ca285046eab6c8edd464786ac430a876615a82c1f88e5c7a465cc157f46e7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/legacy_actual_case.tar.xz",
+      "bytes": 3610704,
+      "sha256": "6236adbfcab92504f41ca0bc9572e6fb89ca5a6390dd7f0d044fc1a7a2be6810"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/physical_actual_case.tar.xz",
+      "bytes": 17524256,
+      "sha256": "56d325e2233ff497381d99a18717d01a2cd9f6fcd5a03beb2665f83bdef9abe7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_physical_actual_case.tar.xz",
+      "bytes": 3610244,
+      "sha256": "f4755922a100b883875d46bf78f4071dc14b66cdd3cac85adb3dfdbcdd286683"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/metadata.tar.xz",
+      "bytes": 5040916,
+      "sha256": "fcddc7d5b5870aae8bc5f5a825b62763483940454d792063fbb82e133939a6ea"
+    }
+  ],
+  "all_commands_logs_exits": [
+    {
+      "name": "build_after_invalid_fixture_type_fix",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_after_invalid_fixture_type_fix.command.json",
+        "bytes": 915,
+        "sha256": "6f2f09d1f51345e8a6ad53e74933b428fe189355464d52d49a1caae4de990b12"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_after_invalid_fixture_type_fix.exit.json",
+        "bytes": 218,
+        "sha256": "18a50421fe644a130b3f41843b9edecf63d59d8adc46d17e9deccfdaae65b87e"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_after_invalid_fixture_type_fix.log",
+        "bytes": 4801,
+        "sha256": "c43760294627550dada971db7f9cafd1b375b683de7c20838e0e0a50036c1a58"
+      }
+    },
+    {
+      "name": "build_primary",
+      "exit_code": 2,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_primary.command.json",
+        "bytes": 914,
+        "sha256": "652af059167bc1823b96d16031fe151ce38708e8ffa61de48719b2c1744b75b2"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_primary.exit.json",
+        "bytes": 218,
+        "sha256": "a0006f4855ed3c2d7c84b3a8066560996f9339455207a4bb95ace096d1995372"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_primary.log",
+        "bytes": 7739,
+        "sha256": "7dad749d1f360b44a555c633cc5b27f7875a533ee32d55d1e5001f6a6e9d25f1"
+      }
+    },
+    {
+      "name": "build_reproduce",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_reproduce.command.json",
+        "bytes": 919,
+        "sha256": "88eee4a097bc2b026cd220c3e5c4de30fd8b29d1173f09b56a71254f138c659d"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_reproduce.exit.json",
+        "bytes": 217,
+        "sha256": "bc73573e664df8aa0ff9c1a2ecf2051476d14ed6dfbc05a9586818ad0a65a8be"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_reproduce.log",
+        "bytes": 10800,
+        "sha256": "830411f9aa44a6fd25d4319548ae2c6ff35d433230d2402899f40991b2cc8a3d"
+      }
+    },
+    {
+      "name": "build_strict_minimum",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_strict_minimum.command.json",
+        "bytes": 805,
+        "sha256": "9c9af80c602a5b2b7657903ca390df3018f68d3eef9e3dae9ae2647283e6264d"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_strict_minimum.exit.json",
+        "bytes": 216,
+        "sha256": "1f92e0cf5813e427bc04200df281df5bf22b4d46890421aa37b9bf8076df812e"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/build_strict_minimum.log",
+        "bytes": 622,
+        "sha256": "fc2ec4ca443c4e7dd8693897682ea54bd51e75346a457f2b3b0044256d6132cd"
+      }
+    },
+    {
+      "name": "configure_primary",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/configure_primary.command.json",
+        "bytes": 748,
+        "sha256": "6e4ba051f9cf28276225c9e022aba1709246883ff7efecc33308c467b5a03ca2"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/configure_primary.exit.json",
+        "bytes": 217,
+        "sha256": "daa56a5cdace1105b3daedecb47637788fc4f807ba66c4317eb70ce6a513671b"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/configure_primary.log",
+        "bytes": 708,
+        "sha256": "5edd236e4e01ff9f205d10bc4980bc4b362fde7179d64efe5e471acda155dcbf"
+      }
+    },
+    {
+      "name": "configure_reproduce",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/configure_reproduce.command.json",
+        "bytes": 751,
+        "sha256": "ea6ac8ccf0605df631ba75cea7d174c378640c701ed49752c0a30bd15bdac206"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/configure_reproduce.exit.json",
+        "bytes": 218,
+        "sha256": "323b07fa0dcd76dcfb5c5b57bad438bbb93a8ac78576a06651481f7b6f0debdb"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/configure_reproduce.log",
+        "bytes": 712,
+        "sha256": "0c724026cdcce4ad8c3a59d2d57f445d36ad00d526ed1701bf741455588c98aa"
+      }
+    },
+    {
+      "name": "finalize_evidence",
+      "exit_code": 1,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/finalize_evidence.command.json",
+        "bytes": 741,
+        "sha256": "98cbb66d57a0d700b27ec7ba3f22232c016603c30c8f1faa45349895965457fa"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/finalize_evidence.exit.json",
+        "bytes": 217,
+        "sha256": "10330a2e296ac842a11a7edc33a2182a56f1ef4448c1bc8f88c1c52a4c5f0539"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/finalize_evidence.log",
+        "bytes": 295,
+        "sha256": "4d07a9ab1a90f3653f6f3df1cc8e39ee1fcc8d52474dc07dc6d7dd4c8e2633db"
+      }
+    },
+    {
+      "name": "implement_formula",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/implement_formula.command.json",
+        "bytes": 735,
+        "sha256": "0768728f6fa24eb871eb81ee7777afa277155ec26fcb0e3ec1e9b3537f76b097"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/implement_formula.exit.json",
+        "bytes": 220,
+        "sha256": "a1f53c9afb2643f56694ca473f22dc93f2fe599d245eab1a07b8282be0c83bfb"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/implement_formula.log",
+        "bytes": 98,
+        "sha256": "56a9ffa7f26953e093bb6b3bf9333c8a15818bba0e6f31cae4f9361efe234ddc"
+      }
+    },
+    {
+      "name": "independent_legacy_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_legacy_actual.command.json",
+        "bytes": 1045,
+        "sha256": "f68c01dfd6f7c3244a6b6b194cbb424dfaa3b991989d8d67532d4ad56342f7d9"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_legacy_actual.exit.json",
+        "bytes": 216,
+        "sha256": "ddea1688c6b1b3d4fcf6b5a76dda52215e4b114fd4baad8704d4cf1ba9a3ccbf"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_legacy_actual.log",
+        "bytes": 3355,
+        "sha256": "88e3cec2a942c21894684b9b8cf8572f5026230e62feaa3da0b5b289479d0ca9"
+      }
+    },
+    {
+      "name": "independent_physical_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_physical_actual.command.json",
+        "bytes": 1049,
+        "sha256": "4acfc870146cf99ded2e563603ea4e744b51302595f7e4421dc265f10d4bf080"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_physical_actual.exit.json",
+        "bytes": 217,
+        "sha256": "1d598b94846ed2125f50b0daaae0fa79d43ecb0eac8b02cb0156d04c3977bd08"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_physical_actual.log",
+        "bytes": 3296,
+        "sha256": "593fc708aab46c4e37deda30a191201c046a6cc41856275e943c7fb5d90a71f7"
+      }
+    },
+    {
+      "name": "independent_physical_contract",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_physical_contract.command.json",
+        "bytes": 1192,
+        "sha256": "10ace6ef89e6b003eb1594d96eba1e1c505e94c33a5e19d8ec56f0896f43aa75"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_physical_contract.exit.json",
+        "bytes": 219,
+        "sha256": "f93de693be25494790b27718b87fa4c92a4167901dbabe9b1ff4d2c3ad1ac605"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/independent_physical_contract.log",
+        "bytes": 1053,
+        "sha256": "a2b200d07d878f675e9181f904d84102c455453c43cbd0aa6baaf6c6fa2d4238"
+      }
+    },
+    {
+      "name": "original_static_full_controller",
+      "exit_code": 1,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/original_static_full_controller.command.json",
+        "bytes": 1019,
+        "sha256": "ace50208043ecbe79524a4c570e2b860150b2a848e178510e0b2cef1197d9c81"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/original_static_full_controller.exit.json",
+        "bytes": 218,
+        "sha256": "c95d330b568475360146ca703bb6544c4b199e485b54617e5c2517323efb8c12"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/original_static_full_controller.log",
+        "bytes": 1031,
+        "sha256": "9eb072b824da3b39ada2949a040ecfda9afc6f81f4b94dfed1d669b2e829d38d"
+      }
+    },
+    {
+      "name": "package_build_offline_assets",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_build_offline_assets.command.json",
+        "bytes": 1320,
+        "sha256": "952bf2941a0d98d787a29240736fde899001ab6aaa55ed8ccc15fe0851f4408b"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_build_offline_assets.exit.json",
+        "bytes": 216,
+        "sha256": "e92bf323c9f37f24d975150ad9e361270cbc736f4a2a47838e3675cb835bf894"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_build_offline_assets.log",
+        "bytes": 4024,
+        "sha256": "e4525b33082eee93a648870663ed689dc75800063de396df9f8982a131ee712a"
+      }
+    },
+    {
+      "name": "package_test_offline_assets",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_test_offline_assets.command.json",
+        "bytes": 1159,
+        "sha256": "d1d03c92080dc973d537891f507c7f6b921cd780f820d294e44d48b0456ef32a"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_test_offline_assets.exit.json",
+        "bytes": 218,
+        "sha256": "0e32aeff660be7e06fe72e5431f0a914aa5375585af4f3bc13cc7d12959ae971"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_test_offline_assets.log",
+        "bytes": 258,
+        "sha256": "26b8b76bd4555d42e127312f7d7e7041295d42386d111bb03e17191deefec038"
+      }
+    },
+    {
+      "name": "package_test_result_offline_assets",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_test_result_offline_assets.command.json",
+        "bytes": 857,
+        "sha256": "4359711f9a5998489ce34e02787e523dd8717c7ef2bda32997771efdd0871843"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_test_result_offline_assets.exit.json",
+        "bytes": 219,
+        "sha256": "46ad32770f92696a1d67a04dd4bea133f1c43da8fc7236a0011c8177e7da4fe1"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_test_result_offline_assets.log",
+        "bytes": 52,
+        "sha256": "1b3fc2c696bce98feb3a8f0e35f39cf455d83be2451cdb9e784ccc41d6ebb432"
+      }
+    },
+    {
+      "name": "package_validation_offline_assets",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_validation_offline_assets.command.json",
+        "bytes": 761,
+        "sha256": "4a355814172ca0b7920d82315d3122408fe45ead66b56dce6129ae13d8870fd7"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_validation_offline_assets.exit.json",
+        "bytes": 218,
+        "sha256": "d47a76054d55f5d15c400075f2d2dd6ddc330c32f3e09e14d41a8a3e831e440b"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/package_validation_offline_assets.log",
+        "bytes": 679,
+        "sha256": "15709da28945ee08a2d11fb82cff172837b75bf6ffe1f2c6e490be706aef252c"
+      }
+    },
+    {
+      "name": "physical_static_full_controller",
+      "exit_code": 1,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/physical_static_full_controller.command.json",
+        "bytes": 1013,
+        "sha256": "1381fac1b361345151df2a7cdabdf49c002610499bea40f94838057362e282b2"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/physical_static_full_controller.exit.json",
+        "bytes": 217,
+        "sha256": "3b045667a26537be24fc1cd0db00d93045abc3fdb8cab5632ee968f42b14cd37"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/physical_static_full_controller.log",
+        "bytes": 990,
+        "sha256": "3b25b61941f24d09046c2bca8aede9b7fefd9b9dfb364fd0e6cf962a6736627d"
+      }
+    },
+    {
+      "name": "prepare_finalizer",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/prepare_finalizer.command.json",
+        "bytes": 743,
+        "sha256": "8a87ae0c7839430397ba14dbc8cc2f76b1d23f94d676bc4caf217f900926503b"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/prepare_finalizer.exit.json",
+        "bytes": 219,
+        "sha256": "dc253c078018649c1188f5fdfa2b68193d66679ed261f65a066ca4bf70e7a3de"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/prepare_finalizer.log",
+        "bytes": 78,
+        "sha256": "1856ac16b659707df6291c732633d4fc746899904e58b5b2bed056161ee6778a"
+      }
+    },
+    {
+      "name": "prepare_video",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/prepare_video.command.json",
+        "bytes": 739,
+        "sha256": "31f7ba3c2d59ac7d68754b402953d1df054f98588993958f110ceb7cc421aaa6"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/prepare_video.exit.json",
+        "bytes": 219,
+        "sha256": "522b075c0bb0263d6846c1b8df0a4d5694d48cd504130e197e6fc66a2e2e026c"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/prepare_video.log",
+        "bytes": 63,
+        "sha256": "6a634099ea85576063a758ca8c85747e2583923a597373f9629d181a7eb748c8"
+      }
+    },
+    {
+      "name": "primary_clock_and_exclusion",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_clock_and_exclusion.command.json",
+        "bytes": 1138,
+        "sha256": "7a873c58192f92e3649b2855afdc1eda734565266d43295023e9fd437481855c"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_clock_and_exclusion.exit.json",
+        "bytes": 219,
+        "sha256": "e66130812e0c6c0bcb8b7c081c0a2a0cd8c6061bcbd0c5406383682fa012ceec"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_clock_and_exclusion.log",
+        "bytes": 2120,
+        "sha256": "d0493a1661385a36b55b764095e551577b51886e761ff707cc0531972ad96039"
+      }
+    },
+    {
+      "name": "primary_control_and_contract",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_control_and_contract.command.json",
+        "bytes": 1053,
+        "sha256": "1fef4e1d2a95262e6f86cac376b6f59def4b35127cb9478876ba86f2eaf744c4"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_control_and_contract.exit.json",
+        "bytes": 219,
+        "sha256": "d8267f962c1acaf39c8a5b86a8a823c5bb7a70d96943456200337ff7e7f8278d"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_control_and_contract.log",
+        "bytes": 2649,
+        "sha256": "817669c614e9e062ab796141be1888dfdc645a14ec81839bf2d3e0b311d458f3"
+      }
+    },
+    {
+      "name": "primary_exclusion_python",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_exclusion_python.command.json",
+        "bytes": 806,
+        "sha256": "b873607132418df2eba6b502f81a3e5444f87c42a345e01b1d2c9323dc54ba54"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_exclusion_python.exit.json",
+        "bytes": 218,
+        "sha256": "e03889dfe3831dc47eb3692b052d42651d442b0c550142971b0e60a26cb8f1af"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_exclusion_python.log",
+        "bytes": 100,
+        "sha256": "fe008aab760eb03ccac7578e2b84665b1b50b0d7f855b17a0c7a8d039435b658"
+      }
+    },
+    {
+      "name": "primary_math",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_math.command.json",
+        "bytes": 1063,
+        "sha256": "2b52a8516fe525ce11b0f92ac99f54d07fd89f37278291bc02374a26f69aa290"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_math.exit.json",
+        "bytes": 220,
+        "sha256": "13d92f42412cadc7f982f751a1178b8c79f1dcc4bc5343cec4c2dd06ba18b3ff"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_math.log",
+        "bytes": 884,
+        "sha256": "93fdfaad14ea30dc78d5b97d57d377c37bee1fae952b276597ae2ba1af152938"
+      }
+    },
+    {
+      "name": "primary_window_python",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_window_python.command.json",
+        "bytes": 810,
+        "sha256": "5f9ddac84d35abd9ae708295d8d4db9c3767f7beb69517016038220064ee3100"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_window_python.exit.json",
+        "bytes": 219,
+        "sha256": "1dc765a8983e8835af37d97121ed8f4896e3eb885c3bbb2017fe0e04cff15755"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/primary_window_python.log",
+        "bytes": 100,
+        "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+      }
+    },
+    {
+      "name": "python_contract_tests",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/python_contract_tests.command.json",
+        "bytes": 779,
+        "sha256": "b3b81f82aad71839d74a79993cde671eeec71506d8de5127c489494cb6f9c932"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/python_contract_tests.exit.json",
+        "bytes": 219,
+        "sha256": "aed754e35a04405ce96d617700232c6ad0c4291403b7bee98d2f29fd200a1e60"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/python_contract_tests.log",
+        "bytes": 100,
+        "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+      }
+    },
+    {
+      "name": "python_contract_tests_strict_minimum",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/python_contract_tests_strict_minimum.command.json",
+        "bytes": 779,
+        "sha256": "99593511c5b0f29a913432fea88dd61a4166c1c4107a148309363f0c00f2fa15"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/python_contract_tests_strict_minimum.exit.json",
+        "bytes": 219,
+        "sha256": "741cffa42ffbd78c01088169448552c080e10b98dae92d67337af52e06a3badf"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/python_contract_tests_strict_minimum.log",
+        "bytes": 100,
+        "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+      }
+    },
+    {
+      "name": "regress_and_seal",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/regress_and_seal.command.json",
+        "bytes": 749,
+        "sha256": "e2fc1b1c5971f384c5f95024f37dc0d64e460d8b41121a94b2acba643235a614"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/regress_and_seal.exit.json",
+        "bytes": 218,
+        "sha256": "878f7570ec55de0cfa2e6da31ff2652bda19ff2d8ca34d8e1930326840665b8a"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/regress_and_seal.log",
+        "bytes": 3402,
+        "sha256": "df98f7c494b81aae5c2a59a9d325f7db5ccc1e2c7431043c5fe82144263cbb7c"
+      }
+    },
+    {
+      "name": "render_physical_video",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video.command.json",
+        "bytes": 755,
+        "sha256": "2078004a31f469e18cb67df31f9733ac1dd3ebfcc65274a29fc3ac41a7d13506"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video.exit.json",
+        "bytes": 217,
+        "sha256": "d276221395819ea9604b6d6e65e5d5801458af233c303e9c6dcdc9bb0a755254"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video.log",
+        "bytes": 227,
+        "sha256": "3c17d79eaa1683f8f10a0b314b3d75cdc0ca0e50f7622c56257a75110499da8b"
+      }
+    },
+    {
+      "name": "render_physical_video_axis_corrected",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video_axis_corrected.command.json",
+        "bytes": 755,
+        "sha256": "4129627e7c1b2c469ac3bdd3045a321211f34177ad79b789f12c6fdb26a6cdfb"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video_axis_corrected.exit.json",
+        "bytes": 218,
+        "sha256": "23d48b3375d3d21bd3a1d052d79a0760d952012e0e77bdbbba900c4093ddb39e"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video_axis_corrected.log",
+        "bytes": 227,
+        "sha256": "2fec18ab27f4c9f8159204d41eeeac1b4494b58e1e1162065faec4e947a2818a"
+      }
+    },
+    {
+      "name": "render_physical_video_final_spacing",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video_final_spacing.command.json",
+        "bytes": 755,
+        "sha256": "54c5df4beb9ee4fbda2ae9bdf670740938bddcc2723a8f0fab19a077feef11f3"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video_final_spacing.exit.json",
+        "bytes": 218,
+        "sha256": "af39983c828c67cd0f4e2dabaa02f7d476099f51dfa13b3b8781437bdbf68be4"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/render_physical_video_final_spacing.log",
+        "bytes": 227,
+        "sha256": "6121e5c048036c593360c4c9c5a7a573d1f212a70bc4a00f091baec3f2546904"
+      }
+    },
+    {
+      "name": "reproduced_clock_and_exclusion",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_clock_and_exclusion.command.json",
+        "bytes": 1148,
+        "sha256": "8dec76d20acf32d4165b497a02d6f03e6e58805951fe078edc1e81d85885a033"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_clock_and_exclusion.exit.json",
+        "bytes": 219,
+        "sha256": "df5122d38928422b91c04a8a8676128c9123e7fb1b5edb33e38e695a45bb690f"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_clock_and_exclusion.log",
+        "bytes": 2120,
+        "sha256": "12b3b0bef4881c8f1a73c0c7cbe0479a412fe73d8473ed75f3fb6e5a0d13195c"
+      }
+    },
+    {
+      "name": "reproduced_control_and_contract",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_control_and_contract.command.json",
+        "bytes": 1068,
+        "sha256": "95e24df2ef46296231396521a6614c6502662c3e475fbfef60e69753b97c09c2"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_control_and_contract.exit.json",
+        "bytes": 220,
+        "sha256": "ef105f6c83530cf58c8b468fba63690501c226ccd4caf28d4ffbcb32abe9a15e"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_control_and_contract.log",
+        "bytes": 2649,
+        "sha256": "817669c614e9e062ab796141be1888dfdc645a14ec81839bf2d3e0b311d458f3"
+      }
+    },
+    {
+      "name": "reproduced_exclusion_python",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_exclusion_python.command.json",
+        "bytes": 805,
+        "sha256": "135e4a5ddb891f052c3dd806f16df3eeb8f35a83f753cdba327a7d13e1fd811f"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_exclusion_python.exit.json",
+        "bytes": 218,
+        "sha256": "0b7df8c810f28527d291debc27f3fd1c2d9e054ed719e23704c1eb7912a17be4"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_exclusion_python.log",
+        "bytes": 100,
+        "sha256": "fe008aab760eb03ccac7578e2b84665b1b50b0d7f855b17a0c7a8d039435b658"
+      }
+    },
+    {
+      "name": "reproduced_math",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_math.command.json",
+        "bytes": 1070,
+        "sha256": "078037b5c365799e6336b1af6da6f651fb648f08c5f1d631afcf9408b3c1a9ad"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_math.exit.json",
+        "bytes": 219,
+        "sha256": "38c7c91f9fc4394e3eb3c96e4185cb6eb5d98a956c98e1ce223d9ff1524a80f2"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_math.log",
+        "bytes": 884,
+        "sha256": "93fdfaad14ea30dc78d5b97d57d377c37bee1fae952b276597ae2ba1af152938"
+      }
+    },
+    {
+      "name": "reproduced_physical_static_full_controller",
+      "exit_code": 1,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_physical_static_full_controller.command.json",
+        "bytes": 1028,
+        "sha256": "d2392756ba50f66b818afe0ad1ee71f98ae2c728f9169a5b0a97d7fb7a9eafcd"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_physical_static_full_controller.exit.json",
+        "bytes": 218,
+        "sha256": "c2b362ef251f0ddc21d4c54ed6c18144b9c83e77be9a792f0b530cb5c729f63b"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_physical_static_full_controller.log",
+        "bytes": 994,
+        "sha256": "c4dfe558a464fc45c07b5a06197f164e443268abb4bf0afedf3b093a12806df4"
+      }
+    },
+    {
+      "name": "reproduced_python_contract",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_python_contract.command.json",
+        "bytes": 813,
+        "sha256": "3f7096618e46f8816edbd89023d681cdae579cc560df6bbe6f3840dde2508147"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_python_contract.exit.json",
+        "bytes": 219,
+        "sha256": "caa02f251a34cc554bb856d9f22f39e5211d4b53c7ee4eb97eea0bb223dbe6b3"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_python_contract.log",
+        "bytes": 100,
+        "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+      }
+    },
+    {
+      "name": "reproduced_window_python",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_window_python.command.json",
+        "bytes": 810,
+        "sha256": "6a9e44cc2fb8e6a9fdab6b5c5ec58529224d24159e5e354ab4d182e0d95328e7"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_window_python.exit.json",
+        "bytes": 219,
+        "sha256": "b599808b470dac6cf6943ccb87cdaf6221eb3c7a8e303963c3b0d8a62d938f07"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/reproduced_window_python.log",
+        "bytes": 100,
+        "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+      }
+    },
+    {
+      "name": "restore_legacy_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_legacy_actual.command.json",
+        "bytes": 979,
+        "sha256": "82c40e85e975823f41826a430406a62a0f80642cda24b202c27c97de1fb3a1e8"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_legacy_actual.exit.json",
+        "bytes": 217,
+        "sha256": "1aa54868ddf98eae737ffd5f3a35455eee16fd69b7976ce3fb1540723370837b"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_legacy_actual.log",
+        "bytes": 38,
+        "sha256": "2309fcd9530c7c2e4ff1068d79f0ace865f29d974c76fe9073b441f666fd199a"
+      }
+    },
+    {
+      "name": "restore_physical_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_physical_actual.command.json",
+        "bytes": 983,
+        "sha256": "b407968cd9388db7420e6c3203e027c125a9f3bc84351cd5f47dfafa74130c3d"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_physical_actual.exit.json",
+        "bytes": 217,
+        "sha256": "cdd774357622320c962bb247eea509fe752f73395f96862991dd6ac353b6ef5e"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_physical_actual.log",
+        "bytes": 38,
+        "sha256": "2309fcd9530c7c2e4ff1068d79f0ace865f29d974c76fe9073b441f666fd199a"
+      }
+    },
+    {
+      "name": "restore_reproduced_physical_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_reproduced_physical_actual.command.json",
+        "bytes": 1004,
+        "sha256": "1c3ef703cbff6a183d4cd4bb3e83e4bed71803e8801e0801327b5d6d31c6bac2"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_reproduced_physical_actual.exit.json",
+        "bytes": 218,
+        "sha256": "89af1a169c5bd45af402d02331298b1ee116720998bae1d066f3885350a600d6"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/restore_reproduced_physical_actual.log",
+        "bytes": 38,
+        "sha256": "2309fcd9530c7c2e4ff1068d79f0ace865f29d974c76fe9073b441f666fd199a"
+      }
+    },
+    {
+      "name": "seal_legacy_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_legacy_actual.command.json",
+        "bytes": 1057,
+        "sha256": "a9276f6d757c64350f734f753340f2a4ddde55559c96f66478ee7b93da55e4b0"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_legacy_actual.exit.json",
+        "bytes": 218,
+        "sha256": "529b8f4ee9a6cb21d2a11404eefd9ea370d7d053b43c124acd49a21155b8f4eb"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_legacy_actual.log",
+        "bytes": 74,
+        "sha256": "fdec40eba595df78f73f91f67d4f29844dd061a00836b25d60827e7910918376"
+      }
+    },
+    {
+      "name": "seal_physical_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_physical_actual.command.json",
+        "bytes": 1079,
+        "sha256": "b8f429feec728b4aa2cb04e12ddfa4da8eda9f88ce128b67d903016f03a085ef"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_physical_actual.exit.json",
+        "bytes": 218,
+        "sha256": "a4a7527e3a40b97d036eff90ab4607d531e5b8536ab0ff7df78b0992e8483263"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_physical_actual.log",
+        "bytes": 75,
+        "sha256": "68381c411a413750433b0f3e02dc2fc7890915069688af8e60d94f7af70e4ef0"
+      }
+    },
+    {
+      "name": "seal_reproduced_physical_actual",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_reproduced_physical_actual.command.json",
+        "bytes": 1103,
+        "sha256": "932c1a3723e05ea62c0ec2381cbd3e10bc3457a92d1092a999cdc5c2efa2ef91"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_reproduced_physical_actual.exit.json",
+        "bytes": 217,
+        "sha256": "b415adb997b824c76fafef165a60882af3d846b8fe117b91562f5c03e684a47d"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/seal_reproduced_physical_actual.log",
+        "bytes": 74,
+        "sha256": "56a33b7907fa27f851abc6b6792e81b5818e47b3918c09da96970e5616947cf6"
+      }
+    },
+    {
+      "name": "synchronize_docs",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/synchronize_docs.command.json",
+        "bytes": 735,
+        "sha256": "b0cc0fdbd737538549b40f70abf77fedcd74de316e322010e23a942b0a28cb3f"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/synchronize_docs.exit.json",
+        "bytes": 220,
+        "sha256": "bf1eb06b05fbbfe35a023d586562729416e0b763f97ee5efbd06ce147542db84"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/synchronize_docs.log",
+        "bytes": 106,
+        "sha256": "a78125375bd502f4d0161a1a4ebc96196fcfc3fb069497c8936346fbb60db9cd"
+      }
+    },
+    {
+      "name": "verify_legacy_identity",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_legacy_identity.command.json",
+        "bytes": 748,
+        "sha256": "c2dfb871b7ec139ada4f7d62ac502fc1e3dff52024a42edef640100eb5574323"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_legacy_identity.exit.json",
+        "bytes": 218,
+        "sha256": "94db007042c02b2e39856496ad3e4866bba35df8c9b98dcfb240cc0415cec5b6"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_legacy_identity.log",
+        "bytes": 147,
+        "sha256": "f3f488fc878aa4247ad958324c8358e93fcdd227457c567b72c47c2cfe0efe44"
+      }
+    },
+    {
+      "name": "verify_physical_identity",
+      "exit_code": 1,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_physical_identity.command.json",
+        "bytes": 750,
+        "sha256": "224099f868fc60af818d93340a7458fe5b0ce6e4d3f30df0fdb6bf99e8d5b582"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_physical_identity.exit.json",
+        "bytes": 218,
+        "sha256": "c9700a483cb8ddabe64023b7966213b515f108c62eab6393859fd78cc2895b3d"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_physical_identity.log",
+        "bytes": 413,
+        "sha256": "b359c7fb5714ce5ce6810738ce0aff3157eeaae5114e9ad9291f77433861eaee"
+      }
+    },
+    {
+      "name": "verify_physical_identity_corrected_scope",
+      "exit_code": 0,
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_physical_identity_corrected_scope.command.json",
+        "bytes": 750,
+        "sha256": "921c9d9561daeedaeff56fe5c5c55aaca334ad0ca64232c0940a59eba9dcb585"
+      },
+      "result": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_physical_identity_corrected_scope.exit.json",
+        "bytes": 216,
+        "sha256": "ba1fb0586f904870fde49864ef9f38fadf9ee2e0656f18988b9e16f8cef5ec17"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/verify_physical_identity_corrected_scope.log",
+        "bytes": 129,
+        "sha256": "e632624bbbf47239aad1db0cd8dd31ce2243eae94af4b28f9f8ad9b74dcef078"
+      }
+    }
+  ],
+  "all_nonzero_exits_preserved": [
+    "build_primary",
+    "finalize_evidence",
+    "original_static_full_controller",
+    "physical_static_full_controller",
+    "reproduced_physical_static_full_controller",
+    "verify_physical_identity"
+  ],
+  "documentation": [
+    {
+      "path": "/home/j/ws_aruco_landing/docs/reference/CONTACT_PHYSICAL_CONTACT_CONTRACT.md",
+      "bytes": 4374,
+      "sha256": "a5c687440f12e9fea49edc5a1ed80657001347fe6ee2c27b6d53360fb708e54b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/docs/guides/CONTACT_PHYSICAL_CONTACT_CONTRACT_BUILD.md",
+      "bytes": 2503,
+      "sha256": "1d6bc01d85ce5423563b9b3162b57d11456fddcc63528fd89f728d73febda966"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_PHYSICAL_CONTACT_CONTRACT_VALIDATION.md",
+      "bytes": 4416,
+      "sha256": "b7e558f0171cce28e16eac7bfef769b13c3f0464839fb5a930abc8721e8c58d7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/docs/reference/SYSTEM_OVERVIEW.md",
+      "bytes": 300456,
+      "sha256": "11106d2936de919a81897e0309f09cf3109cd3d79af99dbb7cb80ff8f748b2a4"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+      "bytes": 43121,
+      "sha256": "1e71160a77050d096628208d4635162a3af4476f7552f28077cbbffdb8ceb739"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md",
+      "bytes": 20317,
+      "sha256": "68a5fe1bb350b9d8d3ea100343225d090f75f87f7a64d89e50fde196b6645542"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/README.md",
+      "bytes": 80604,
+      "sha256": "f7f00f0e6db0ece96160d7d0b5d6ee57fb165a7eede80ae24cf7bec8c02797bf"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/README.md",
+      "bytes": 77668,
+      "sha256": "7a05ebd4634c3b54334b625349e8e6861dea103380a7257eca15d0fc67b69e31"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/docs/guides/OPERATIONS.md",
+      "bytes": 84388,
+      "sha256": "429b3b25582aac66bd4cc35ef90a3124a42bf5f55446553a749c89f420fe7db8"
+    }
+  ],
+  "git_protected_file_sha256": {
+    "docs/plans/HIGH_SPEED_CONSTANT_VELOCITY_RELATIVE_MPC_BENCHMARK_PLAN.md": "1db7d268597e72caedb2dc0d1d4a959fed783acb4840ea77ec9ec1f284671ada",
+    "scripts/plot_typical_moving_deck_landing_trajectory.py": "f069600c308ee6fec734a9a61437ba774ec7f060625e77a9c6eb2c3e8845589e",
+    "docs/reference/PROCHAZKA_2024_MPC_FAA_BENCHMARK.md": "d1e67d70f00965b3bfbd257edcf6b7507ad1a1f10424472b2d257f7052679419",
+    "src/aruco_precision_landing_cpp/src/contact_terminal_candidate.cpp": "ccd767877babb645720b46a8c08c709d0dd64ab0467e05fcf7a5255ac64c3d7a",
+    "src/aruco_precision_landing_cpp/test/contact_common_mission_offline/contact_common_mission_test.cpp": "0bcdd227cadc11a3e371ffabcb011814929ee84eef89ddc7a9f6beee5b637479"
+  },
+  "no_stage_commit_push": true,
+  "original_actual_task_still_FAIL": true,
+  "new_physical_task_still_FAIL": true,
+  "original_window_inside": false,
+  "new_physical_window_inside": true,
+  "continuous_dwell_qualified": false,
+  "physical_event_contract_choice_pending": false,
+  "new_physical_phase_implemented": true,
+  "fixed_frequency_policy_repaired_dwell": false,
+  "legacy_controller_or_physics_behavior_changed": false,
+  "controller_unseen_test": false,
+  "observed_pipeline_closed": false,
+  "nonaligned_delay_qualified": false,
+  "full_upstream_timing_qualified": false,
+  "landing_success": null,
+  "all_runtime_bans_unchanged": true,
+  "previous_video": {
+    "path": "/home/j/ws_aruco_landing/build/contact_actual_contact_20261016/video/latest_actual_contact.mp4",
+    "bytes": 134198,
+    "sha256": "ac219175a5e9c97cdef22effedeaa0cedbd44d5cb72553d8fe5ccbe03edcc4bf"
+  },
+  "video": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/video/latest_actual_contact_v3.mp4",
+    "bytes": 136666,
+    "sha256": "f0c5a8e9f173c44ef582b80feb361b310b1cfda84eea9b421fa5eba9e2e1a95e"
+  },
+  "video_receipt": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/video/video_v3_verified.json",
+    "bytes": 3398,
+    "sha256": "e7e40bb72aeb44aa83314b080ab7eee1a2f2235b65ab842c585cc2abdb6468b3"
+  },
+  "visual_review": {
+    "path": "/home/j/ws_aruco_landing/build/contact_physical_contact_contract_20261016/video/visual_review_verified.json",
+    "bytes": 1394,
+    "sha256": "083d6fb6fd702e19d66d4e2b19d43abe463e3ce2752cf352c6526280e3d59fdb"
+  },
+  "own_seal_and_review_outputs_separate_from_index": true
+}

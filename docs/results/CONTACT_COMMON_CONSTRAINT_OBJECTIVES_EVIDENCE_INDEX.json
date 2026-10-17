@@ -1,0 +1,386 @@
+{
+  "purpose": "Offline common-constraint cost protocol and verified negative legacy ablation; all FAIL preserved",
+  "date": "2026-10-15",
+  "repository": "/home/j/ws_aruco_landing",
+  "head": "80afcbc47f4ecd9c800cdb5285de90874e32ef41",
+  "goal_status": "ACTIVE",
+  "offline_stage_achieved": false,
+  "archival_delivery_complete": true,
+  "actual_touchdown": false,
+  "landing_success": null,
+  "runtime": false,
+  "real_H_s": 0,
+  "latest_run": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015",
+  "parent_evidence_indexes": [
+    "docs/results/CONTACT_THRUST_SLEW_CAPTURE_EVIDENCE_INDEX.json",
+    "docs/results/CONTACT_CAUSAL_RESERVATION_EVIDENCE_INDEX.json",
+    "docs/results/CONTACT_FROZEN_CONFIRMATION_EVIDENCE_INDEX.json",
+    "docs/results/CONTACT_OFFLINE_HANDOFF_EVIDENCE_INDEX.json"
+  ],
+  "protocol": {
+    "name": "COST_ONLY_COMMON_GENERATED_CONSTRAINTS",
+    "new_flag_default": false,
+    "legacy_inner_mask_is_intentional": true,
+    "legacy20_FAILs_not_overwritten_or_promoted": true,
+    "canonical_math_and_all_original_gates_unchanged": true,
+    "all121_request_bytes_and_actual_previous_unchanged": true,
+    "actual_donor": "Regenerated naturally under new cost protocol in original ordered history and original matching gate; NOT bit-identical old-model donor"
+  },
+  "results": {
+    "bound": 116,
+    "numerical_failures": 4,
+    "necessary_exclusion": 1,
+    "prior100_bound_retained": true,
+    "old20_inputs_new_protocol_bound": 16,
+    "new_raws": [
+      2,
+      4,
+      4,
+      4
+    ],
+    "new_complete_candidate_deadline_misses": 1,
+    "new_complete_candidate_max_ms": 929.915134,
+    "independent_coverage_cells": 13100,
+    "independent_dense_curvature_events": 116,
+    "scalar_only_events": 758,
+    "related_ctest": 12,
+    "related_gtest": 221,
+    "unseen_controller_test": false,
+    "full_three_objective_execution_matrix": false
+  },
+  "full_runtime_archive": {
+    "prepared": "/dev/shm/contact_common_constraints_final_runtime_20261015.tar.xz",
+    "archive_bytes": 92848580,
+    "archive_sha256": "ec518cc2b5f2d53624425ddc8c8dff2a7e11e1f6900f7753e04b28fcabea14d8",
+    "files": 3658,
+    "symlinks": 1940,
+    "logical_bytes": 931303880,
+    "preparation_elapsed_s": 277.86506104201544,
+    "durable_path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/runtime_evidence.tar.xz",
+    "durable_sha256_reread": true,
+    "all_files_actually_written_fsynced_reread": true,
+    "all_symlinks_actually_created_checked": true,
+    "bounded_one_member": true,
+    "full_dataset_simultaneously_restored": false,
+    "manifest_sha256": "b45dcc0e2422445984a2b99b62cc3d5cc155810abb42dd2820206f92ce8d78b7",
+    "elapsed_total_s": 6.943253122968599,
+    "durable": true,
+    "actual_restore_from_durable": true
+  },
+  "metadata_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/metadata_evidence.tar.xz",
+    "bytes": 499188,
+    "sha256": "fe053149371c5d62320594aa78f1440f9c3c002dfa49e9d04494195524bf4456",
+    "files": 245,
+    "all_files_simultaneously_actually_written_fsynced_reread": true,
+    "metadata_manifest_sha256": "860f8cb4301b651748c1bc150a611d74025491233e4df0a71297546910543f7b",
+    "source_manifest_sha256": "ef9bde07819ca8e2a1d20c91b5baf24a63d2dcdf6b8fe184dc74d325c5a2fcac",
+    "excludes_external_runtime_and_cache_archives": true,
+    "own_seal_receipt_and_final_index_stored_separately": true,
+    "elapsed_s": 0.7401657219743356
+  },
+  "own_prior_compiled_object_cache_archives": [
+    {
+      "archive": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache1.tar.xz",
+        "bytes": 845908,
+        "sha256": "8da0b8755071901d5ee1f784b631ea872cb3473d226624217423890f6043ccd5"
+      },
+      "restore_receipt": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_object_cache1_actual_restore_verified.json",
+        "bytes": 16840,
+        "sha256": "45c349bd2b856cfaa17a384a1ce3839a7f6b7cd26a88bbcb7be601e55cbe888d"
+      },
+      "all_original_object_bytes_preserved": true,
+      "source_input_result_FAIL_or_baseline_changed": false
+    },
+    {
+      "archive": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache2.tar.xz",
+        "bytes": 862956,
+        "sha256": "f1e62039ec4687a13413a0966d47bc9f4d5c789680ed24802d3e4557cab436ef"
+      },
+      "restore_receipt": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_object_cache2_actual_restore_verified.json",
+        "bytes": 30674,
+        "sha256": "36ac483d56f09a806ec044670823247f62886847379388bd7e2522667508f61d"
+      },
+      "all_original_object_bytes_preserved": true,
+      "source_input_result_FAIL_or_baseline_changed": false
+    },
+    {
+      "archive": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache3.tar.xz",
+        "bytes": 3008116,
+        "sha256": "f4c123d5cf71752c86219b22637dc3cc4033eb90f5105528e7654174cc7e5443"
+      },
+      "restore_receipt": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_object_cache3_actual_restore_verified.json",
+        "bytes": 107801,
+        "sha256": "fe4b620b3fc96a7be98f56d126ec57aa63c5085b7041f050ff514965c0dd4a69"
+      },
+      "all_original_object_bytes_preserved": true,
+      "source_input_result_FAIL_or_baseline_changed": false
+    },
+    {
+      "archive": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+        "bytes": 3980968,
+        "sha256": "fc3ebdbf9d418bd34a30458969705ba3617278efa575f3a172c30ad592d631a7"
+      },
+      "restore_receipt": {
+        "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_object_cache4_actual_restore_verified.json",
+        "bytes": 189808,
+        "sha256": "971f85eb14f421b2fe2e6c7c0197c3005159cce129ab23b49ee3032fa020c999"
+      },
+      "all_original_object_bytes_preserved": true,
+      "source_input_result_FAIL_or_baseline_changed": false
+    }
+  ],
+  "storage_mapping": {
+    "own_archived_success_duplicate_reclamation.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/own_archived_success_duplicate_reclamation.json",
+      "bytes": 97242,
+      "sha256": "654d097a4311296e10696ea24ce686efad50a32cfb84e85ab9e2fe59a07f2c18"
+    },
+    "prior_causal_success_result_duplicate_reclamation.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_causal_success_result_duplicate_reclamation.json",
+      "bytes": 87710,
+      "sha256": "b40a30b62fb7b36f1560b79e972c644a64f2dcc94ef5b8f8d54656232ef572c6"
+    },
+    "prior_thrust_slew_success_result_duplicate_reclamation.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_thrust_slew_success_result_duplicate_reclamation.json",
+      "bytes": 73079,
+      "sha256": "f101fc61b2368f36f131c25a492e690852c78a3e36bac8d80f58293852f39927"
+    },
+    "other_same_SHA_own_object_cache_duplicates": {
+      "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_COMMON_CONSTRAINT_OBJECT_CACHE_RESTORE.json",
+      "bytes": 82652,
+      "sha256": "4ddc7a59db6eaf99c0e7b9dc4e4094ba4cae68d5da15559b3f01bd97d6337462"
+    }
+  },
+  "files": {
+    "legacy20_mask_classification.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/legacy20_mask_classification.json",
+      "bytes": 9026,
+      "sha256": "17b3a4f1a093712856c78f9999dec6ab0e95f23237f133bf82aee55e3139f871"
+    },
+    "generated_value_probe.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/generated_value_probe.json",
+      "bytes": 52151,
+      "sha256": "c833df1bbeec15c72397bad5075885f83da4e2fecf2d25a32c0e248474823420"
+    },
+    "common_generated_probe.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/common_generated_probe.json",
+      "bytes": 57391,
+      "sha256": "1cdbbab2584b5f3114b58616f148c31250db3f135724dd8e6acf59a334a86fd4"
+    },
+    "before_source_snapshot.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/before_source_snapshot.json",
+      "bytes": 936,
+      "sha256": "c5424b9fe84e8667e7bbda3e39183dd049c26520f5cb1fe6fa14aabc8587ca82"
+    },
+    "bound_full_preflight.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/bound_full_preflight.json",
+      "bytes": 1587,
+      "sha256": "a996e55fb0b1707998acbb6c71da9a916b408df26aa549847d7b77f60532951e"
+    },
+    "bound_tracking_only_preflight.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/bound_tracking_only_preflight.json",
+      "bytes": 1596,
+      "sha256": "3438996b390fc6dfdee56a858a597d351a7fa36e7daecf9739135abb0492e888"
+    },
+    "bound_impact_capture_only_preflight.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/bound_impact_capture_only_preflight.json",
+      "bytes": 1602,
+      "sha256": "a1309f9e94a4a046c2d097fed382c15a23d25b1f081fc3a2bbf7935d55d2370e"
+    },
+    "legacy_tracking_current_preflight.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/legacy_tracking_current_preflight.json",
+      "bytes": 1599,
+      "sha256": "da93a12c4d1aa559d4e77f51a78c14462bcc218a2cbc79182f35e588cc97afb4"
+    },
+    "expected_wrong_scope_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/expected_wrong_scope_actual.exit.json",
+      "bytes": 141,
+      "sha256": "c7608ddec7ec04346f66df49761f816423e00b59e921977962c9706b0cea7b7c"
+    },
+    "negative_scope_configure_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/negative_scope_configure_actual.exit.json",
+      "bytes": 141,
+      "sha256": "39a09106ca06d0998b8168e40a6e2abde5e1226789941039007434fe57a95cc0"
+    },
+    "corrected_binary_before_execution.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_binary_before_execution.json",
+      "bytes": 198,
+      "sha256": "0e7257da65e79b1843935963bcd2cfc933ec27e41eb6a5c7c400ce24d0649d19"
+    },
+    "corrected_actual_binary_ldd.txt": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_actual_binary_ldd.txt",
+      "bytes": 953,
+      "sha256": "8d8b3a936b032d318639db57bdc3b144a387888cdfc76e1cf2b39ca4d5eaf998"
+    },
+    "compiled_final_provenance.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/compiled_final_provenance.json",
+      "bytes": 100200,
+      "sha256": "87a7d33a55000f89f649467524c30080a5c58353d7a30fb42ece97ec162db131"
+    },
+    "corrected_ordered_actual.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_ordered_actual.command.json",
+      "bytes": 930,
+      "sha256": "35561d64ec5ade6f580ac81232ab848483e61380135b7409fcafd2d55c056e30"
+    },
+    "corrected_ordered_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_ordered_actual.exit.json",
+      "bytes": 140,
+      "sha256": "dcd7d20a2aeb5fe0a5a45bef07fab28941721a4d953f96a9cbcbe5fb29a01857"
+    },
+    "corrected_independent_v3_actual.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_independent_v3_actual.command.json",
+      "bytes": 1043,
+      "sha256": "271206a616bc64edad1b31303f9f386ccf000178955bf68c3bd6143753050bf8"
+    },
+    "corrected_independent_v3_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_independent_v3_actual.exit.json",
+      "bytes": 139,
+      "sha256": "52684d840134d65fda6eb58e9a0c7259224d707c90416a0b1b8907e54115e916"
+    },
+    "corrected_independent_v3.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_independent_v3.json",
+      "bytes": 2335,
+      "sha256": "dafa5323a79f48c980909076b21ae04321b6870e6aa3bdf3c94aac8c311ae160"
+    },
+    "corrected_independent_v3_outer.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_independent_v3_outer.json",
+      "bytes": 38187,
+      "sha256": "f50d3f071c99491aabb1573d25539659ca46ba967d8b119eef166326d8969cf2"
+    },
+    "corrected_actual_statistics.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_actual_statistics.json",
+      "bytes": 3779,
+      "sha256": "0a79dbd5411c29c25e978d70e7a1b8de4845a02718a4f15d91eabfc9978ea244"
+    },
+    "corrected_deadline_failures.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/corrected_deadline_failures.json",
+      "bytes": 361,
+      "sha256": "0c745b895f049d82607835b96767bca952ed1637e69f4718009266e0d448752a"
+    },
+    "clean_related_regression_actual.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/clean_related_regression_actual.command.json",
+      "bytes": 778,
+      "sha256": "3bddd743488b2598c0c64de249b5d6aa5a680d610b381de7d548a93d8cb64c4a"
+    },
+    "clean_related_regression_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/clean_related_regression_actual.exit.json",
+      "bytes": 140,
+      "sha256": "7a8c2c1ee3ec600511b8f034bb51c4106e0acf65d63fb4b7084c53874354a37c"
+    },
+    "clean_regression_mapping.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/clean_regression_mapping.json",
+      "bytes": 748,
+      "sha256": "71f3a8a63650d8991c91eb70bc52c72fa7230efa5f83fa901469bd1a78270ece"
+    },
+    "clean_regression_xml_counts.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/clean_regression_xml_counts.json",
+      "bytes": 2433,
+      "sha256": "bc43eca89a659eea94def21a488d8136c80a9202f5899a1b4d817d7fd8e333b2"
+    },
+    "final_source_snapshot.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/final_source_snapshot.json",
+      "bytes": 10453,
+      "sha256": "ef9bde07819ca8e2a1d20c91b5baf24a63d2dcdf6b8fe184dc74d325c5a2fcac"
+    },
+    "runtime_payload_manifest.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/runtime_payload_manifest.json",
+      "bytes": 1428462,
+      "sha256": "b45dcc0e2422445984a2b99b62cc3d5cc155810abb42dd2820206f92ce8d78b7"
+    },
+    "runtime_actual_durable_restore_verified.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/runtime_actual_durable_restore_verified.json",
+      "bytes": 785,
+      "sha256": "de15bcddcb5de8a14a5a983314547f5fa1d6d9c1e791e9c93d8adcea8cf8a518"
+    },
+    "metadata_payload_manifest.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/metadata_payload_manifest.json",
+      "bytes": 44565,
+      "sha256": "860f8cb4301b651748c1bc150a611d74025491233e4df0a71297546910543f7b"
+    },
+    "metadata_actual_restore_verified.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/metadata_actual_restore_verified.json",
+      "bytes": 651,
+      "sha256": "17394939555985eb722a8e52cf90fe6250e91b2ede08f97c462d72f1559f2116"
+    },
+    "parent_durable_archives_current_sha_verified.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/parent_durable_archives_current_sha_verified.json",
+      "bytes": 1243,
+      "sha256": "7eae996aeb2a664ceaf083889d4e9d826578d16ab0c44b24eae9daa42d16b3cc"
+    },
+    "protected_git_final.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/protected_git_final.json",
+      "bytes": 978,
+      "sha256": "b9a258043e3d317976a7109ecfd7bd9399d9a102364c64bcfbed3f29a6dbc33e"
+    },
+    "final_diff_check.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/final_diff_check.json",
+      "bytes": 53,
+      "sha256": "0765c95806b10addb2925536a0666d0b35b8703c31ba49a46d8b52c83412f8be"
+    },
+    "runtime_archive_preparation_ENOSPC.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/runtime_archive_preparation_ENOSPC.json",
+      "bytes": 286,
+      "sha256": "a353006da80be2e119ab84090d17216384ae8a8846d60335cccb03ec4cc29744"
+    },
+    "empty_metadata_invocation_not_qualification.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/empty_metadata_invocation_not_qualification.json",
+      "bytes": 153,
+      "sha256": "8ad3519455fa4b3ebcbb8a7d80375e3fb52f82651203b4afc09239f2f43490bc"
+    },
+    "seal_runtime_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/seal_runtime_actual.exit.json",
+      "bytes": 140,
+      "sha256": "1a2cc4b1c14a85be170caad904016b35c7da2b6b1817ff564512f043758e59d5"
+    },
+    "persist_prepared_runtime_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/persist_prepared_runtime_actual.exit.json",
+      "bytes": 139,
+      "sha256": "671535e2544537eaed1a75f63e414537d7af1f5de40aa3cfd8258197a83c1150"
+    },
+    "seal_metadata_v2_actual.exit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/seal_metadata_v2_actual.exit.json",
+      "bytes": 140,
+      "sha256": "067bd726003815991ed3cf13d4866dadeb69f6bb498efc023f8e7571e1a5247b"
+    }
+  },
+  "git_protection": {
+    "head": "80afcbc47f4ecd9c800cdb5285de90874e32ef41",
+    "protected_dirty": {
+      "docs/plans/HIGH_SPEED_CONSTANT_VELOCITY_RELATIVE_MPC_BENCHMARK_PLAN.md": {
+        "expected": "1db7d268597e72caedb2dc0d1d4a959fed783acb4840ea77ec9ec1f284671ada",
+        "actual": "1db7d268597e72caedb2dc0d1d4a959fed783acb4840ea77ec9ec1f284671ada"
+      },
+      "scripts/plot_typical_moving_deck_landing_trajectory.py": {
+        "expected": "f069600c308ee6fec734a9a61437ba774ec7f060625e77a9c6eb2c3e8845589e",
+        "actual": "f069600c308ee6fec734a9a61437ba774ec7f060625e77a9c6eb2c3e8845589e"
+      },
+      "docs/reference/PROCHAZKA_2024_MPC_FAA_BENCHMARK.md": {
+        "expected": "d1e67d70f00965b3bfbd257edcf6b7507ad1a1f10424472b2d257f7052679419",
+        "actual": "d1e67d70f00965b3bfbd257edcf6b7507ad1a1f10424472b2d257f7052679419"
+      }
+    },
+    "staged_plan_sha256": "1db7d268597e72caedb2dc0d1d4a959fed783acb4840ea77ec9ec1f284671ada",
+    "sole_staged_plan_unchanged": true,
+    "no_stage_commit_push": true
+  },
+  "storage_note": "Build data are outside Git. Runtime archive and four object-cache archives stay durable. Metadata excludes those archives and its own seal receipt/final index; those receipts/index are stored separately. Restore regular files and exact link targets from archive/member mappings; do not assume RAM cache survives restart.",
+  "all_original_failures_and_archives_preserved": true,
+  "qualification_scope": "Current 121 ordered development inputs; all 3 cost libraries preflight72 each. No current full common matrix, upstream timing, unseen controller or first contact.",
+  "full_goal_remaining": [
+    "Resolve new common protocol 4 numerical failures and original tick276 attempt0 deadline using frozen input/history, without raw-derived infeasibility claims",
+    "Current shared-input/shared-execution frozen baseline/three objective full tasks and necessary ablations",
+    "Long vision loss coarse-sensor recovery/reacquisition and continuous control",
+    "Unseen independent controller cohort; development/calibration/test separated",
+    "Non-aligned compute/adoption delay and complete upstream observation/estimation/prediction timing",
+    "Actual adopted simulated commands through first touch/rebound/finite dwell and independent contact evaluation"
+  ],
+  "all_runtime_bans_unchanged": true
+}

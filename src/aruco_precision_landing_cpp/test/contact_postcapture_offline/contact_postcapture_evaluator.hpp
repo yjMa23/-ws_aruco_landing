@@ -5,9 +5,11 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <vector>
 #include "terminal_continuous_plant.hpp"
+#include "postcapture_dwell_evidence.hpp"
 
 namespace aruco_precision_landing_cpp
 {
@@ -50,6 +52,13 @@ struct PostcaptureEvaluation
   double energy_j{0.0};
 };
 
+/** @brief 原积分器已接受半步端点；quiet空值不是违反点，不输出连续正资格。 */
+struct PostcaptureDwellPoint
+{
+  double time_s{0.0};
+  std::optional<bool> quiet;
+};
+
 /** @brief 一次实际步的event split/积分记录；失败保持caller状态，trial和原因仍可封存。 */
 struct PostcaptureStep
 {
@@ -60,6 +69,7 @@ struct PostcaptureStep
   PostcaptureState event_state{};
   int event_foot{-1};
   std::vector<double> post_dt;
+  std::vector<PostcaptureDwellPoint> dwell_points;
   int internal_rejected{0};
   double max_local_ratio{0.0};
   std::string failure;
@@ -72,6 +82,22 @@ struct PostcaptureStep
 class ContactPostcaptureEvaluator
 {
 public:
+  /**
+   * @brief 原四足/力/姿态/角速度采样quiet判定，供三个实际评价调用者共用。
+   * @param contacted 实际首触历史；evaluation为同一actual状态的evaluator结果。
+   * @return 原门逐项成立时true，合法违反时false；指标/footprint非法时nullopt。
+   * @note 只读、无控制副作用；不把单点quiet当连续驻留或着陆证书。
+   */
+  static std::optional<bool> sampled_quiet(bool contacted,
+    const PostcaptureEvaluation & evaluation,const TerminalNominalParameters & model);
+  /**
+   * @brief 成功步中实际处于首触后的秒数；首触前时间不参与采样驻留累计。
+   * @param step 原成功步，dt_s为相同实际步长(0,.005]秒。
+   * @return 合法分段时返回dt_s−precontact_duration_s；失败、越界或矛盾标志返回nullopt。
+   * @note 只验证时间分段，无状态/I/O副作用，不证明步内quiet或连续驻留资格。
+   */
+  static std::optional<double> sampled_contact_duration_s(
+    const PostcaptureStep & step,double dt_s);
   /** @brief 检查实际cache来源/epoch/采用时序；非法输入返回false，无副作用。 */
   static bool valid_identity(const PostcaptureCacheIdentity & identity);
   /** @brief 按[p,v,q(wxyz),actual omega]打包实际状态，无状态变换。 */

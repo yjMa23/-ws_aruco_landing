@@ -102,8 +102,10 @@ std::optional<TerminalConstraintLowerBounds> ContactCandidateReservation::advanc
       candidate.z[k].previous_control, candidate.u[k], request.trajectory.nodes[source_node], request.parameters, &nominal))
     {return std::nullopt;}
     for (int j = 0; j < 39; ++j) {
-      next.path[k][j] = reserve(current.path[k][j], nominal[j], per_hold[k][j]);
-      if (!std::isfinite(next.path[k][j]) || next.path[k][j] > 1e12) {return std::nullopt;}
+      // 入口纯状态不可由当前控制改变；已有足够coverage时不再外推跨hold扣量制造矛盾。
+      const bool fixed_resolved = k == 0 && (j < 20 || j >= 36) && per_hold[k][j] > kPositiveReserve;
+      next.path[k][j] = fixed_resolved ? current.path[k][j] : reserve(current.path[k][j], nominal[j], per_hold[k][j]);
+      if (!std::isfinite(next.path[k][j]) || next.path[k][j] < 0 || next.path[k][j] > 1e12) {return std::nullopt;}
     }
   }
   Eigen::Matrix<double, 42, 1> nominal;

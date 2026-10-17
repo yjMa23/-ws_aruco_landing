@@ -36,11 +36,11 @@ def self_check():
   for budget in [Fraction(0),Fraction(1,17),sum(capacities)/3,sum(capacities)*Fraction(11,17),sum(capacities)+1]:
    assert greedy(capacities,rewards,budget)==vertex_max(capacities,rewards,budget);checked+=1
  return checked
-def reference(req,uav_ball=(.0001,.0001,.0001,.0001),deck_ball=(.0001,.0001,.0001,.0001)):
+def reference(req,uav_ball=(.0001,.0001,.0001,.0001),deck_ball=(.0001,.0001,.0001,.0001),previous_thrust_error=0.,previous_rate_error=0.):
  p=list(map(D,req['physical33']));x=list(map(D,req['x0']));d=list(map(D,req['deck_nodes'][-1]));n=req['active_steps'];dt=Decimal('.05');h=n*dt
  q=[v/norm(d[6:10]) for v in d[6:10]];w,qx,qy,qz=q
  zx=2*(qx*qz-w*qy);zy=2*(qy*qz+w*qx);zz=1-2*(qx*qx+qy*qy);st=(zx*zx+zy*zy).sqrt();ct=abs(zz)
- rp,rv,_,_=map(D,uav_ball);dp,dv,dr,dw=map(D,deck_ball)
+ rp,rv,ro,_=map(D,uav_ball);dp,dv,dr,dw=map(D,deck_ball)
  sr,cr=sincos(dr);sideways=st*cr+ct*sr
  centroid=[sum(p[17+3*j+k] for j in range(4))/4 for k in range(3)]
  lever=norm([centroid[k]-p[8+k] for k in range(3)]);delta=norm([centroid[k]-p[11+k] for k in range(3)])
@@ -51,6 +51,32 @@ def reference(req,uav_ball=(.0001,.0001,.0001,.0001),deck_ball=(.0001,.0001,.000
  capacities=[dt*Decimal(w)/6*(upper-lower) for _ in range(n) for w in (1,2,2,1)]
  rewards=[h-(Decimal(j)+fraction)*dt for j in range(n) for fraction in (Decimal(0),Decimal('.5'),Decimal('.5'),Decimal(1))]
  reachable=x[2]+rp+h*v0+lower*h*h/2+greedy(capacities,rewards,terminal_v-v0-lower*h)
+ # 独立以sin/cos合成初始倾角，不复用被测atan2/long-double路径。
+ qw,qx,qy,qz=x[6:10];qn=qw*qw+qx*qx+qy*qy+qz*qz
+ initial_cos=(qw*qw+qz*qz-qx*qx-qy*qy)/qn
+ initial_sin=2*((qw*qw+qz*qz)*(qx*qx+qy*qy)).sqrt()/qn
+ free=x[2]+rp+h*(x[5]+rv)
+ for k in range(n):
+  thrust=max(Decimal(0),D(req['previous_control'][0])-D(previous_thrust_error)-(k+1)*(3+Decimal('4e-8')))
+  sine,cosine=sincos(ro+(k+1)*(Decimal('1.5')*Decimal(3).sqrt()*dt+Decimal('16e-8')))
+  acceleration=upper-thrust*(initial_cos*cosine-initial_sin*sine)/p[0]
+  free+=dt*(h-(Decimal(k)+Decimal('.5'))*dt)*acceleration
+ # 独立以Decimal逐步率slew与sin/cos合成姿态上界；不复用被测C++角度路径。
+ previous=list(map(D,req['previous_control']));turn=ro;lo=[];hi=[]
+ for k in range(n):
+  rates=[min(Decimal('1.5'),abs(v)+D(previous_rate_error)+(k+1)*(Decimal('.15')+Decimal('1.15e-8'))) for v in previous[1:]]
+  turn+=dt*norm(rates)
+  sine,cosine=sincos(turn+(k+1)*Decimal('16e-8'))
+  lower_thrust=max(Decimal(0),previous[0]-D(previous_thrust_error)-(k+1)*(3+Decimal('4e-8')))
+  upper_thrust=min(Decimal(30),previous[0]+D(previous_thrust_error)+(k+1)*(3+Decimal('4e-8')))
+  lo.extend([upper-upper_thrust/p[0]]*4)
+  hi.extend([upper-lower_thrust*(initial_cos*cosine-initial_sin*sine)/p[0]]*4)
+ weights=[dt*Decimal(w)/6 for _ in range(n) for w in (1,2,2,1)]
+ base_velocity=sum(w*a for w,a in zip(weights,lo));base_position=sum(w*r*a for w,r,a in zip(weights,rewards,lo))
+ stage_v=min(x[5]+rv,terminal_v-base_velocity)
+ capacities=[w*(b-a) for w,a,b in zip(weights,lo,hi)]
+ stage=x[2]+rp+h*stage_v+base_position+greedy(capacities,rewards,terminal_v-stage_v-base_velocity)
+ reachable=min(reachable,free,stage)
  return required,terminal_v,reachable,required-reachable
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--prior',type=Path,required=True);parser.add_argument('--actual',type=Path,required=True);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args();assert not args.output.exists()

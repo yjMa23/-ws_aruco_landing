@@ -1,0 +1,11 @@
+# 原窗口采样评价构建
+
+先读CONTACT_ORIGINAL_WINDOW_ACCEPTANCE合同。无新依赖，沿用CONTACT_EVENT_SPLIT_DWELL_TIMING_BUILD及CONTACT_ACTUAL_COMMAND_CONTACT_CONTINUATION_BUILD的GCC11/C++17、Eigen3、GTest、acados/OSQP/OsqpEigen、NumPy/PyYAML固定工具链。只修改test/contact_actual_contact_offline的评价函数、调用者、summary与独立读者/反例测试；不注册ROS、包根CMake或publisher。
+
+RUN=build/contact_original_window_acceptance_20261016。修改前保存三个原文件、父clock索引SHA、原完整726文件manifest与实际原始病例位置。先按原返回表达式实际编译/执行拒绝反例，预期exit1，保留。新增窗口拒绝检查后，继承build/contact_observed_coarse_recovery_20261016/input_contracts/contact_cold_common_execution_20261012_configure.process.json的每项-D，覆盖PACKAGE_ROOT、PIRMPC_PROFILE_MANIFEST与ACTUAL_CONTACT_RUNTIME_DIR，在RUN/build配置；完整argv保存RUN/configure_argv.json，不复制旧CMakeCache。
+
+所有命令在项目根，TMPDIR=/run/user/1000，PYTHONDONTWRITEBYTECODE=1，OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=1。构建contact_actual_contact_test、contact_actual_evaluator_regression、contact_event_dwell_test。新ActualContactAcceptance.*、原ActualContactControl.*以及原ContactPostcaptureMath.*、ContactEventDwell.*均实际运行；完整时钟测试使用父模块原15550帧clock输入，不替换原失败数据。独立Python验收反例检查C++/Python语义一致，旧返回反例必须失败，新函数必须通过。
+
+完整原静态入口仍用原run_actual.py --binary RUN/build/runtime/contact_actual_contact_test --output RUN/actual --filter ActualContactContinuation.StaticFullActualCommandsDrivePhysicalContact，预期exit1。在无构建/压缩并行条件下计时；新返回仅收紧评价，不能影响命令或plant。与父controller_recheck_manifest.json比对所有726文件，除summary新增采样接受字段及正常耗时/进程差异，输入、采用、物理状态、原约束必须逐字节相同。原seal_case_chunked.py及restore_case.py封存/全量恢复新运行，独立test_actual_contact_reference.py在完整恢复目录实际重算；pass_仅表示数学一致。保存完整mean/P95/P99/max/deadline，作用域为已见静态单例，不含像素/上游。
+
+第二空目录RUN/reproduce继承完全相同配置选项重新构建上述目标并运行新旧单测/Python检查。保存命令、配置、退出、log、源码/binary/编译依赖SHA、全部FAIL及逐完整成员实际恢复证明。最终同步SYSTEM_OVERVIEW、NEXT、根/包README、OPERATIONS、交接与验证报告；新索引保持父索引与封存档案不变，父源码快照以原metadata archive为准，不把当前修改后的同名文件冒充历史源码。原staged计划、dirty、baseline及全部旧新FAIL保护，GOAL ACTIVE。

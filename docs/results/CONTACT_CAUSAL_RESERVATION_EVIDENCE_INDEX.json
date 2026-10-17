@@ -1,0 +1,299 @@
+{
+  "purpose": "local exact original-input fixed-entry reservation repair evidence; large artifacts remain outside Git",
+  "date": "2026-10-15",
+  "repository": "/home/j/ws_aruco_landing",
+  "head": "80afcbc47f4ecd9c800cdb5285de90874e32ef41",
+  "goal_status": "active",
+  "offline_stage_achieved": false,
+  "actual_touchdown": false,
+  "landing_success": null,
+  "runtime": false,
+  "real_H_s": 0,
+  "latest_run": "/var/tmp/contact_causal_reservation_run_20261015",
+  "parent_evidence_index": {
+    "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_FROZEN_CONFIRMATION_EVIDENCE_INDEX.json",
+    "sha256": "40cffbfdbff9fabe9c05d22b172c448539794fce6e9c68b196c47716379f3cfc",
+    "bytes": 23618
+  },
+  "original_handoff_evidence_index": {
+    "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_OFFLINE_HANDOFF_EVIDENCE_INDEX.json",
+    "sha256": "fb144f57b5d635a143a9564c138ebffa33053dd04581b2cd37fcaef7d683c759",
+    "bytes": 10724
+  },
+  "runtime_archive": {
+    "format": "XZ tar split into exact byte parts; concatenate parts in listed order",
+    "parts": [
+      {
+        "path": "/var/tmp/contact_causal_reservation_run_20261015/runtime_evidence.part001",
+        "bytes": 79691776,
+        "sha256": "1aa5f58fcdb26ad22785df30b198a116101f07ea09e234a8b057342c7ec1e299"
+      },
+      {
+        "path": "/home/j/ws_aruco_landing/build/contact_causal_reservation_store_20261015/runtime_evidence.part002",
+        "bytes": 17691372,
+        "sha256": "627dd2c55b03cf58d703f991a21d98eaa83856c02f219784a3b294a3a1bdb249"
+      }
+    ],
+    "concatenated_sha256": "ee655bdb7e8c0b2ef78c5a61b87a4d4fc6991caa560d543ea4d96ae6f90b2606",
+    "bytes": 97383148,
+    "payload_files": 3088,
+    "payload_logical_bytes": 1231775234,
+    "actual_restore_from_durable_parts": true,
+    "all_files_actually_written_fsynced_reread_sha": true,
+    "bounded_one_file_restore": true,
+    "full_dataset_simultaneously_restored": false
+  },
+  "metadata_archive": {
+    "path": "/var/tmp/contact_causal_reservation_run_20261015/metadata_evidence.tar.xz",
+    "sha256": "93f397ff29796f9ab55a0fb3b896dd9a27d9ebce280b370ada209de89a4f2283",
+    "bytes": 557932,
+    "payload_files": 363,
+    "all_files_simultaneously_actually_restored_fsynced_reread_sha": true
+  },
+  "files": {
+    "seal_complete.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/seal_complete.json",
+      "sha256": "61ed81de049fbabf54eb244e232d1dd151c7f1271eec280342cd1b8113043d65",
+      "bytes": 2370
+    },
+    "initial_audit.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/initial_audit.json",
+      "sha256": "a8a53378202aec2519f0ef96279cac3f28393d45724c8e181aa4cf02b6493f3e",
+      "bytes": 8577
+    },
+    "original_archives_and_runtime_audit.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/original_archives_and_runtime_audit.json",
+      "sha256": "daa2fd13e1a29300c6762acb92cc403847edf84979fcf905b07a4c488b6b716d",
+      "bytes": 17558
+    },
+    "final_protected_git_audit.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/final_protected_git_audit.json",
+      "sha256": "c8e5f768efd95d14b6a35a7f73de1f204014242bd2f401d1eb501e8f2effd201",
+      "bytes": 869
+    },
+    "final_diff_check.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/final_diff_check.json",
+      "sha256": "02ac4fca97bb0baa645764ab61f3a0588d297105180b6a12f9c1f8457349d1c5",
+      "bytes": 107
+    },
+    "runtime_payload_manifest.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/runtime_payload_manifest.json",
+      "sha256": "a2db7b1a4859cbfa93f2ac7ecd754d0002da75fe9388bb999a1d5d7760f5d45b",
+      "bytes": 717445
+    },
+    "runtime_durable_parts.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/runtime_durable_parts.json",
+      "sha256": "e105c75832736b4917b948dcf87ac3e82e32b881a04523ccab7b7595e5e8a300",
+      "bytes": 622
+    },
+    "runtime_actual_restore_verified.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/runtime_actual_restore_verified.json",
+      "sha256": "19d3da01a45de51bfbb6cffa1efeeedc3c363e10a569ddb61b787637999efcb0",
+      "bytes": 804251
+    },
+    "metadata_payload_manifest.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/metadata_payload_manifest.json",
+      "sha256": "e11254a514d61d5199854a6a4574805bd0c5e7e6604a78b3b5fde24f5f9252fc",
+      "bytes": 107684
+    },
+    "metadata_actual_restore_verified.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/metadata_actual_restore_verified.json",
+      "sha256": "862ec282ca101b52006074061c11d61ab386a962eecf5fcdcec2f73887cfbc9d",
+      "bytes": 457
+    },
+    "final_source_snapshot.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/final_source_snapshot.json",
+      "sha256": "77873f4a27ab63b098dbea6252f1f0c651cb7318e85571f4a444eafee13536fe",
+      "bytes": 21764
+    },
+    "validated_to_final_source_difference.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/validated_to_final_source_difference.json",
+      "sha256": "8fa78557330abb98d44bf7323fb0653a1b0d72b699ce48c3ebef6b369b1a73a6",
+      "bytes": 297
+    },
+    "compiled_runtime_delivery.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/compiled_runtime_delivery.json",
+      "sha256": "5c74d2d5d2807f89b768a5ec6c333e34ce94891807bf568caab445b540655e63",
+      "bytes": 170304
+    },
+    "validated_binaries_before_execution.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/validated_binaries_before_execution.json",
+      "sha256": "b84ebf7a8a4a4d8a43b0c4a20ff38484a535e93d67bdfe9afac966a0890dbe0c",
+      "bytes": 467
+    },
+    "after_tracking_reference.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/after_tracking_reference.json",
+      "sha256": "5d74a975c74594c1331056fd56c392a28996d6e1f6f83be7e0543bf8d5b75585",
+      "bytes": 3831
+    },
+    "after_tracking_reference_outer.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/after_tracking_reference_outer.json",
+      "sha256": "d4bac37456904291400f786fe8828d88907a83c13401f473173d9b8369862a50",
+      "bytes": 35065
+    },
+    "after_impact_reference.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/after_impact_reference.json",
+      "sha256": "8fc3111f2d0624557ba46d15b79ffef958c287f42c0cd9e987d8a7c3c98122c5",
+      "bytes": 241
+    },
+    "after_impact_reference_outer.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/after_impact_reference_outer.json",
+      "sha256": "166c09e5914c4cf2781b5225bb9b1df678ef8fd0843df1aeddb10b88d2022044",
+      "bytes": 895
+    },
+    "original_n1_initialization_identity.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/original_n1_initialization_identity.json",
+      "sha256": "ae19ff5c1ba817a1c27ef2465ac678a3f1f9c3946c6df27ebc226b6c3673c539",
+      "bytes": 2343
+    },
+    "n1_actual_donor_reference.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/n1_actual_donor_reference.json",
+      "sha256": "fe49a0b230b070888f7e71600d7804882a1ecaf5f70db1fc857d707ce5ad67c9",
+      "bytes": 2267
+    },
+    "all_original_call_timing_samples.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/all_original_call_timing_samples.json",
+      "sha256": "d0843b26d7293b35164ae2c7bbed599bac7ebeeaf2e74c474f9afbd4faa63881",
+      "bytes": 40056
+    },
+    "all_original_call_timing_statistics.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/all_original_call_timing_statistics.json",
+      "sha256": "d260d920f647ab06716094f4942a5aaeebaf2eb974fcff17b85952a9822f9d7a",
+      "bytes": 2062
+    },
+    "unaffected_package_dependencies.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/unaffected_package_dependencies.json",
+      "sha256": "c69126dd56c2f6c6d332e23777406d588e5d43fff52cc188f84c4a713f19e6a3",
+      "bytes": 302
+    },
+    "prior_own_duplicate_reclamation.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/prior_own_duplicate_reclamation.json",
+      "sha256": "4aa28a062787618f4a73ec11164ed51f4727e8698db270a2f2c858933e1ffc09",
+      "bytes": 148803
+    },
+    "prior_own_final_source_duplicate_reclamation.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/prior_own_final_source_duplicate_reclamation.json",
+      "sha256": "43e6acfbb58aedaa568e789482a01f94d422a63d1e8396ceafd311bf0a26fff1",
+      "bytes": 89661
+    },
+    "prior_partial_archive_duplicate_reclamation.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/prior_partial_archive_duplicate_reclamation.json",
+      "sha256": "1ef688f8e9556bd12903cf160cdae2a6ef1eb9816bbd104d3d932f700560ec00",
+      "bytes": 1132
+    },
+    "restore_prior_partial.py": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/restore_prior_partial.py",
+      "sha256": "c486470787f3966b8c333f8f9d3066991798e6c17edb9945624d84439261b9a1",
+      "bytes": 855
+    },
+    "held_own_metadata_duplicate_reclamation.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/held_own_metadata_duplicate_reclamation.json",
+      "sha256": "2a64f8a6fc0996caa1baa9a60849d22aa608389f38d891e82adab1586e319d23",
+      "bytes": 250994
+    },
+    "persist_and_restore.py": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/persist_and_restore.py",
+      "sha256": "8b013fd3a0b9ace57e897b810bea47ffa3f16738610890e506742945a2fe1c8a",
+      "bytes": 2991
+    },
+    "seal_metadata.py": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/seal_metadata.py",
+      "sha256": "4a41eb70c23eddc1a194af4145ea74c97afad54be781db01669586f32aa5c4ea",
+      "bytes": 2502
+    },
+    "own_current_verified_duplicate_reclamation.json": {
+      "path": "/var/tmp/contact_causal_reservation_run_20261015/own_current_verified_duplicate_reclamation.json",
+      "sha256": "0e292caaa52a3d225833e37b5449ecdfe2ec7aacb593ff5c1a2c10996f364fcb",
+      "bytes": 576774
+    }
+  },
+  "storage_mapping": [
+    {
+      "kind": "own exact duplicate source/library/metadata copies reclaimed only after actual SHA restore",
+      "receipt": {
+        "path": "/var/tmp/contact_causal_reservation_run_20261015/prior_own_duplicate_reclamation.json",
+        "sha256": "4aa28a062787618f4a73ec11164ed51f4727e8698db270a2f2c858933e1ffc09",
+        "bytes": 148803
+      },
+      "recover_from": "archive and member names enumerated in receipt; no original request/result/log/baseline removed"
+    },
+    {
+      "kind": "own exact duplicate source/library/metadata copies reclaimed only after actual SHA restore",
+      "receipt": {
+        "path": "/var/tmp/contact_causal_reservation_run_20261015/prior_own_final_source_duplicate_reclamation.json",
+        "sha256": "43e6acfbb58aedaa568e789482a01f94d422a63d1e8396ceafd311bf0a26fff1",
+        "bytes": 89661
+      },
+      "recover_from": "archive and member names enumerated in receipt; no original request/result/log/baseline removed"
+    },
+    {
+      "kind": "own exact duplicate source/library/metadata copies reclaimed only after actual SHA restore",
+      "receipt": {
+        "path": "/var/tmp/contact_causal_reservation_run_20261015/held_own_metadata_duplicate_reclamation.json",
+        "sha256": "2a64f8a6fc0996caa1baa9a60849d22aa608389f38d891e82adab1586e319d23",
+        "bytes": 250994
+      },
+      "recover_from": "archive and member names enumerated in receipt; no original request/result/log/baseline removed"
+    },
+    {
+      "kind": "original ENOSPC compressed partial FAIL preserved as exact source byte prefix",
+      "receipt": {
+        "path": "/var/tmp/contact_causal_reservation_run_20261015/prior_partial_archive_duplicate_reclamation.json",
+        "sha256": "1ef688f8e9556bd12903cf160cdae2a6ef1eb9816bbd104d3d932f700560ec00",
+        "bytes": 1132
+      },
+      "old_path": "/var/tmp/contact_frozen_confirmation_run_20261015/failed_ENOSPC_before_tracking_only_cases.tar.xz",
+      "old_sha256": "d729ada479bc22876ef4aabfbe190047ca57db41e7209004129e7b75257da09d",
+      "old_bytes": 22966272,
+      "source_path": "/var/tmp/contact_frozen_confirmation_run_20261015/before_tracking_only_cases.tar.xz",
+      "source_sha256": "b7d2eecdbebe74d3db744409da363a2197527de3934f012d6e08cc340e0a2d0c",
+      "offset": 0,
+      "length": 22966272,
+      "actual_exact_prefix_restored_twice": true,
+      "recovery_script": {
+        "path": "/var/tmp/contact_causal_reservation_run_20261015/restore_prior_partial.py",
+        "sha256": "c486470787f3966b8c333f8f9d3066991798e6c17edb9945624d84439261b9a1",
+        "bytes": 855
+      },
+      "still_classified": "RETAINED_ENOSPC_PARTIAL_FAIL_NOT_A_VALIDATED_ARCHIVE",
+      "required_before_auditing_parent": "restore to a new empty file and verify old SHA, or verify source prefix against old SHA; original old path no longer owns duplicate bytes"
+    },
+    {
+      "kind": "current own exact outputs/source/compressed copy reclaimed after durable actual restore",
+      "receipt": {
+        "path": "/var/tmp/contact_causal_reservation_run_20261015/own_current_verified_duplicate_reclamation.json",
+        "sha256": "0e292caaa52a3d225833e37b5449ecdfe2ec7aacb593ff5c1a2c10996f364fcb",
+        "bytes": 576774
+      },
+      "recover_from": "runtime parts or metadata archive/member enumerated in receipt; no original frozen input removed"
+    }
+  ],
+  "results": {
+    "tracking_requests_identical": 121,
+    "tracking_bound": 100,
+    "tracking_coverage_cells": 10500,
+    "tracking_curvature_events": 746,
+    "impact_requests_identical": 2,
+    "impact_bound": 2,
+    "impact_coverage_cells": 390,
+    "impact_curvature_events": 23,
+    "original_n1_raw4_repaired": 4,
+    "remaining_original_raw4": 1,
+    "remaining_raw0_terminal": 18,
+    "remaining_raw0_lower": 2,
+    "related_actual_ctest_pass": 16,
+    "variant_formula_samples": 3,
+    "package_33_571_604_rerun": false
+  },
+  "data_scope": "seen offline development regression; not unseen controller test, real safety probability, realtime interface or landing",
+  "full_goal_remaining": [
+    "original A-ATT raw4 and 20 raw0 gate rejects",
+    "current full three-objective common matrix",
+    "long visual-loss coarse-sensor recovery and continuation",
+    "new unseen controller cohort and aligned development/calibration/test separation",
+    "nonaligned latency and full upstream timing",
+    "actual adopted simulated commands through first touch rebound finite settle",
+    "fair frozen baseline and necessary full-goal ablations"
+  ],
+  "storage_note": "additional persistent space requested asynchronously; current archives protected"
+}

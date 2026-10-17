@@ -143,6 +143,39 @@ def uniform_downsample(samples: Sequence[TimedVector], maximum_points: int) -> l
     return [samples[index] for index in indices]
 
 
+def deck_motion_basis(deck_ned: Sequence[TimedVector]) -> tuple[tuple[float, float], tuple[float, float]]:
+    """由冻结 constant02 甲板真实位移确定纵向/横向水平基向量。"""
+    delta_north = deck_ned[-1].values[0] - deck_ned[0].values[0]
+    delta_east = deck_ned[-1].values[1] - deck_ned[0].values[1]
+    norm = math.hypot(delta_north, delta_east)
+    if norm <= 1.0e-6:
+        raise RuntimeError("deck horizontal displacement is too small to define relative frame")
+    longitudinal = (delta_north / norm, delta_east / norm)
+    lateral = (-longitudinal[1], longitudinal[0])
+    return longitudinal, lateral
+
+
+def relative_position_in_deck_frame(
+    vehicle_ned: Sequence[TimedVector],
+    deck_ned: Sequence[TimedVector],
+    time_s: float,
+    longitudinal: tuple[float, float],
+    lateral: tuple[float, float],
+) -> Optional[tuple[float, float, float]]:
+    vehicle = interpolate(vehicle_ned, time_s)
+    deck = interpolate(deck_ned, time_s)
+    if vehicle is None or deck is None:
+        return None
+    relative_north = vehicle[0] - deck[0]
+    relative_east = vehicle[1] - deck[1]
+    relative_longitudinal = (
+        relative_north * longitudinal[0] + relative_east * longitudinal[1]
+    )
+    relative_lateral = relative_north * lateral[0] + relative_east * lateral[1]
+    relative_height = deck[2] - vehicle[2]
+    return relative_longitudinal, relative_lateral, relative_height
+
+
 def load_episode_series(
     episode: Episode,
     world_origin: GeodeticPosition,
@@ -332,9 +365,25 @@ def plot_result(series: dict[str, Any], output_svg: Path, output_png: Path) -> N
     touchdown_t = float(series["touchdown_s"] - t0)
 
     vehicle = uniform_downsample(series["vehicle_ned"], 1200)
-    deck = uniform_downsample(series["deck_ned"], 1200)
     errors = series["tangential_error"]
     heights = series["relative_height"]
+    longitudinal, lateral = deck_motion_basis(series["deck_ned"])
+    relative_trajectory = [
+        point
+        for sample in vehicle
+        if (
+            point := relative_position_in_deck_frame(
+                series["vehicle_ned"],
+                series["deck_ned"],
+                sample.time_s,
+                longitudinal,
+                lateral,
+            )
+        )
+        is not None
+    ]
+    if len(relative_trajectory) < 2:
+        raise RuntimeError("insufficient deck-relative UAV trajectory samples")
 
     fig = plt.figure(figsize=(7.09, 3.65), facecolor="white")
     grid = fig.add_gridspec(
@@ -353,25 +402,67 @@ def plot_result(series: dict[str, Any], output_svg: Path, output_png: Path) -> N
     ax_err = fig.add_subplot(grid[0, 1])
     ax_h = fig.add_subplot(grid[1, 1])
 
-    vx = [s.values[0] for s in vehicle]
-    vy = [s.values[1] for s in vehicle]
-    vh = [-s.values[2] for s in vehicle]  # pose_frame 已验证为 local NED：高度 = -Down。
-    dx = [s.values[0] for s in deck]
-    dy = [s.values[1] for s in deck]
-    dh = [-s.values[2] for s in deck]
-    ax3d.plot(vx, vy, vh, color="black", linestyle="-", label="UAV 实际轨迹")
-    ax3d.plot(dx, dy, dh, color="0.45", linestyle="--", label="移动甲板轨迹")
+    relative_longitudinal = [point[0] for point in relative_trajectory]
+    relative_lateral = [point[1] for point in relative_trajectory]
+    relative_height_3d = [point[2] for point in relative_trajectory]
+    ax3d.plot(
+        relative_longitudinal,
+        relative_lateral,
+        relative_height_3d,
+        color="black",
+        linestyle="-",
+        label="UAV 相对轨迹",
+    )
+
+    # 左图采用随甲板平移的局部坐标系，目标中心始终固定在原点。底部矩形仅作为
+    # 甲板局部平面的视觉参照，其范围随本回合相对轨迹自适应，不表示完整 5 m × 5 m 甲板尺寸。
+    x_min = min(relative_longitudinal)
+    x_max = max(relative_longitudinal)
+    x_margin = max(0.04, 0.12 * max(0.1, x_max - x_min))
+    y_extent = max(0.07, 1.8 * max(abs(value) for value in relative_lateral))
+    plane_x0 = min(x_min - x_margin, -0.08)
+    plane_x1 = max(x_max + x_margin, 0.08)
+    plane_x = [plane_x0, plane_x1, plane_x1, plane_x0, plane_x0]
+    plane_y = [-y_extent, -y_extent, y_extent, y_extent, -y_extent]
+    ax3d.plot(plane_x, plane_y, [0.0] * len(plane_x), color="0.62", linewidth=0.9)
+    ax3d.scatter(
+        0.0,
+        0.0,
+        0.0,
+        marker="x",
+        s=34,
+        color="black",
+        linewidth=1.1,
+        label="甲板目标中心",
+        zorder=6,
+    )
 
     def vehicle_event_point(event_s: float) -> tuple[float, float, float]:
-        point = interpolate(series["vehicle_ned"], event_s)
+        point = relative_position_in_deck_frame(
+            series["vehicle_ned"],
+            series["deck_ned"],
+            event_s,
+            longitudinal,
+            lateral,
+        )
         if point is None:
-            nearest = min(
+            for nearest in sorted(
                 series["vehicle_ned"], key=lambda sample: abs(sample.time_s - event_s)
-            )
-            if abs(nearest.time_s - event_s) > 0.10:
-                raise RuntimeError(f"cannot align UAV trajectory with event {event_s}")
-            point = nearest.values
-        return (point[0], point[1], -point[2])
+            ):
+                if abs(nearest.time_s - event_s) > 0.10:
+                    break
+                point = relative_position_in_deck_frame(
+                    series["vehicle_ned"],
+                    series["deck_ned"],
+                    nearest.time_s,
+                    longitudinal,
+                    lateral,
+                )
+                if point is not None:
+                    break
+        if point is None:
+            raise RuntimeError(f"cannot align deck-relative trajectory with event {event_s}")
+        return point
 
     event_specs = [
         (series["track_start_s"], "起点", "o"),
@@ -384,10 +475,17 @@ def plot_result(series: dict[str, Any], output_svg: Path, output_png: Path) -> N
         ax3d.scatter(*point, marker=marker, s=22, facecolors="white", edgecolors="black", zorder=5)
         ax3d.text(point[0], point[1], point[2], f"  {label}", fontsize=7.0)
 
-    ax3d.set_xlabel("X / m", labelpad=4, fontfamily=latin_font)
-    ax3d.set_ylabel("Y / m", labelpad=4, fontfamily=latin_font)
-    ax3d.set_zlabel("高度 / m", labelpad=4)
-    ax3d.view_init(elev=24, azim=-58)
+    ax3d.set_xlabel("甲板纵向相对位置 / m", labelpad=5)
+    ax3d.set_ylabel("甲板横向相对位置 / m", labelpad=8)
+    ax3d.set_zlabel("相对高度 / m", labelpad=4)
+    # 横向误差只有厘米量级；3D 透视下密集的 0.02 m 刻度会相互遮挡，
+    # 固定为三个代表性刻度以保留量级信息并提高论文缩放后的可读性。
+    ax3d.set_ylim(-0.075, 0.075)
+    ax3d.set_yticks([-0.06, 0.0, 0.06])
+    ax3d.set_yticklabels(["-0.06", "0", "0.06"])
+    ax3d.set_zlim(bottom=0.0)
+    ax3d.view_init(elev=23, azim=-56)
+    ax3d.set_box_aspect((1.35, 0.72, 1.25))
     ax3d.grid(True, linewidth=0.45, alpha=0.45)
     ax3d.legend(loc="upper left", frameon=False)
     ax3d.text2D(0.00, 1.02, "(a)", transform=ax3d.transAxes, fontweight="bold")
@@ -495,7 +593,15 @@ def main() -> int:
         "coordinate_contract": (
             "VehicleOdometry.pose_frame is verified at runtime as POSE_FRAME_NED. "
             "Gazebo world ENU deck Ground Truth is converted with the existing "
-            "world_enu_to_local_ned evaluator function; plotted height is -Down."
+            "world_enu_to_local_ned evaluator function. The 3D panel uses p_uav - p_deck "
+            "projected onto the frozen constant02 deck motion direction and its horizontal "
+            "normal; relative height is deck_down - uav_down, so the deck target center is "
+            "fixed at (0, 0, 0)."
+        ),
+        "relative_frame_rule": (
+            "For constant02 the deck has fixed attitude and translates along its local X/motion "
+            "direction. Longitudinal direction is inferred from the first-to-last converted deck "
+            "Ground Truth displacement; lateral direction is the in-plane perpendicular."
         ),
         "ground_truth_usage": (
             "/simulation/deck/ground_truth is used only for offline evaluation/plotting "

@@ -1,0 +1,833 @@
+{
+  "only_own_historical_compiled_object_duplicates": true,
+  "already_durably_archived_and_actually_restored": true,
+  "original_baseline_source_input_result_FAIL_unchanged": true,
+  "files": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_nominal_reference.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp.o",
+      "bytes": 19080,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp.o",
+      "sha256": "258267d772d3fee43c8f1da1d8163bf694881c732bb8e5af6d62e8b4c24d1a86"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_nominal_reference.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp.o",
+      "bytes": 21160,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp.o",
+      "sha256": "f31ddca034a4e5d92d4ad97b8d176461074e8c58fd47db28d9449bec34ab1d37"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_nominal_reference.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_relative_state.cpp.o",
+      "bytes": 26664,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_relative_state.cpp.o",
+      "sha256": "fa625bfeab3fbdd03817e2a5068203330a28eac3e8e36353f37246d3218ac4e8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_nominal_reference.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp.o",
+      "bytes": 94520,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp.o",
+      "sha256": "4cc936366e4d566a644e7eb653475c34df577411005c67f910fac4591111ae52"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_shrinking_horizon_test.dir/terminal_shrinking_horizon_test.cpp.o",
+      "bytes": 239808,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/regression_current/standalone/CMakeFiles/terminal_shrinking_horizon_test.dir/terminal_shrinking_horizon_test.cpp.o",
+      "sha256": "ad2a0fb12aed7c1c0cb463b91ab19d3965c8520b14c3016e563974399879abe6"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_continuous_plant_test.dir/terminal_continuous_plant_test.cpp.o",
+      "bytes": 277272,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/regression_current/standalone/CMakeFiles/terminal_continuous_plant_test.dir/terminal_continuous_plant_test.cpp.o",
+      "sha256": "09daeeadc084030e2c7aa2e0b3c2fb34ddf8108538166013da66d7adf386fb99"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_continuous_plant.dir/terminal_continuous_plant.cpp.o",
+      "bytes": 55880,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/CMakeFiles/contact_recovery_scenes_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "sha256": "e868879c962b2238b98f9528761e70c7b946e7c0ff3a7fca1adf804e4045b6eb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/nonlinear_ocp_smoke.dir/nonlinear_ocp_smoke.cpp.o",
+      "bytes": 23680,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/regression_current/standalone/CMakeFiles/nonlinear_ocp_smoke.dir/nonlinear_ocp_smoke.cpp.o",
+      "sha256": "cfc02e89859c4025babc8f3fd27019070d8e9ca443b55a4b40993bdbc44a3309"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/terminal_generated_math.dir/home/j/ws_aruco_landing/build/terminal_nmpc_curvature_guard_qualification_20261011/generated/math/terminal_nmpc_model.c.o",
+      "bytes": 1334504,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/regression_current/standalone/CMakeFiles/terminal_generated_math.dir/home/j/ws_aruco_landing/build/terminal_nmpc_curvature_guard_qualification_20261011/generated/math/terminal_nmpc_model.c.o",
+      "sha256": "2541c6d16abf137343403f668a13534fca03936f0121dbb1ad202ba4075d7389"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/regression/standalone/CMakeFiles/generated_model_test.dir/generated_model_test.cpp.o",
+      "bytes": 190984,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/regression_current/standalone/CMakeFiles/generated_model_test.dir/generated_model_test.cpp.o",
+      "sha256": "84e2e6a8000a959080a8ef50fe11faed532b61cf233c26e84a1394eec907eb35"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o",
+      "bytes": 775936,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/gtest/CMakeFiles/gtest.dir/src/gtest-all.cc.o",
+      "sha256": "4c1e2e7823b7114c5e642a9f8addca2b928d9eda54fb6a5a613e0c3d7b3cf1c9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o",
+      "bytes": 2816,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/gtest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o",
+      "sha256": "af9d3c0270824c31dd9b0046cf695cf6f8a24c586bda0d9f172bef11357276b4"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/px4_ros_time_mapper_test.dir/test/px4_ros_time_mapper_test.cpp.o",
+      "bytes": 118288,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/px4_ros_time_mapper_test.dir/test/px4_ros_time_mapper_test.cpp.o",
+      "sha256": "8e647283e5cb945c40736958deaf7fd5d150d77988cf5071eee57aabbc4ab645"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_velocity_mpc_controller_test.dir/test/relative_velocity_mpc_controller_test.cpp.o",
+      "bytes": 115928,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_velocity_mpc_controller_test.dir/test/relative_velocity_mpc_controller_test.cpp.o",
+      "sha256": "ef78d982c012d22f988828a1bbc416433352cec5cb05a4635df10f6fb59fcbac"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/final_descent_controller_test.dir/test/final_descent_controller_test.cpp.o",
+      "bytes": 203472,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/final_descent_controller_test.dir/test/final_descent_controller_test.cpp.o",
+      "sha256": "eae8d4ced1b37d323318100ff2082062b73dc98f9148d73085ab873d08ef7dca"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_approach_coverage_test.dir/test/contact_approach_coverage_test.cpp.o",
+      "bytes": 299952,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_approach_coverage_test.dir/test/contact_approach_coverage_test.cpp.o",
+      "sha256": "741e56ee331a6b160cd8f2f4a78a4866ac6e97246379585de9f4cdc503e04b0b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/touchdown_hold_controller_test.dir/test/touchdown_hold_controller_test.cpp.o",
+      "bytes": 175112,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/touchdown_hold_controller_test.dir/test/touchdown_hold_controller_test.cpp.o",
+      "sha256": "a65e8ec21797def05b97e861c3fed735a52c9ad496344b8f7cb03245a7164814"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/terminal_contact_stabilization_test.dir/test/terminal_contact_stabilization_test.cpp.o",
+      "bytes": 390432,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/terminal_contact_stabilization_test.dir/test/terminal_contact_stabilization_test.cpp.o",
+      "sha256": "0727b972a0d8979e41134890fc42f73589906049819bb954dd53e09873ed6c24"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_motion_estimator_replay.dir/src/deck_motion_estimator_replay.cpp.o",
+      "bytes": 40136,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_motion_estimator_replay.dir/src/deck_motion_estimator_replay.cpp.o",
+      "sha256": "588e99c90ed4460bfccf30ac590214c5c732c4b0c8db97fad27658784676915c"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/geodetic_converter_test.dir/test/geodetic_converter_test.cpp.o",
+      "bytes": 117072,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/geodetic_converter_test.dir/test/geodetic_converter_test.cpp.o",
+      "sha256": "c37a8b4b22e3d9a1852abc7ce67f4119efa91a5976083b4d02a09869c6405c62"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_uncertainty_tightening_test.dir/test/contact_uncertainty_tightening_test.cpp.o",
+      "bytes": 170888,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_uncertainty_tightening_test.dir/test/contact_uncertainty_tightening_test.cpp.o",
+      "sha256": "a0e89b5a64f9e3101a862659fd8d311616adcbc1f256fdcbbcdc7ab08e391267"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/target_state_estimator_test.dir/test/target_state_estimator_test.cpp.o",
+      "bytes": 182240,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/target_state_estimator_test.dir/test/target_state_estimator_test.cpp.o",
+      "sha256": "2727285e89cec395e5e9198e030c934ddbaa94ec8d15cb0d1930f9e68169d858"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_relative_state_test.dir/test/contact_relative_state_test.cpp.o",
+      "bytes": 348528,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_relative_state_test.dir/test/contact_relative_state_test.cpp.o",
+      "sha256": "858bcb9a0f73f1e41656c7d65043b68f407ffbb3da5450937442a0bb47c4e0c6"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/fixed_lag_innovation_mpc_same_input_isolation.dir/src/fixed_lag_innovation_mpc_same_input_isolation.cpp.o",
+      "bytes": 19192,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/fixed_lag_innovation_mpc_same_input_isolation.dir/src/fixed_lag_innovation_mpc_same_input_isolation.cpp.o",
+      "sha256": "ee56c10ed647a2d40f1eeb869f08b28ad259689aa96decda469b1adffb1351fc"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/runtime_control_ownership_state_machine_test.dir/test/runtime_control_ownership_state_machine_test.cpp.o",
+      "bytes": 713280,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/runtime_control_ownership_state_machine_test.dir/test/runtime_control_ownership_state_machine_test.cpp.o",
+      "sha256": "252a0867341e63ea0cddebdea16c9586ae4958482abaee9092c1afafdecce19a"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/runtime_control_ownership_state_machine_test.dir/test/runtime_control_ownership_regression_test.cpp.o",
+      "bytes": 273440,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/runtime_control_ownership_state_machine_test.dir/test/runtime_control_ownership_regression_test.cpp.o",
+      "sha256": "f47262b216080a4ca8b5e48d5f13ef5434bdc85ae31c1f87291a77e509c5c87e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_speed_envelope_counterfactual.dir/src/relative_mpc_speed_envelope_counterfactual.cpp.o",
+      "bytes": 14136,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_speed_envelope_counterfactual.dir/src/relative_mpc_speed_envelope_counterfactual.cpp.o",
+      "sha256": "e0c5f8ecf713202cfbf2bdcc882fee4de6ffd53d994ba48facb062fd2dd2dced"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_attitude_estimator_test.dir/test/deck_attitude_estimator_test.cpp.o",
+      "bytes": 110912,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_attitude_estimator_test.dir/test/deck_attitude_estimator_test.cpp.o",
+      "sha256": "490887b2bfa33361f0d1263106d3df81bd1483a5c664b69c1ae2c2859c74ef2c"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/motion_predictor_test.dir/test/motion_predictor_test.cpp.o",
+      "bytes": 85944,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/motion_predictor_test.dir/test/motion_predictor_test.cpp.o",
+      "sha256": "1acad8781799ea0be8a80c0586efb987461bf1bf8d5eca8d7b6e8166c59809ec"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/time_source_guard_test.dir/test/time_source_guard_test.cpp.o",
+      "bytes": 44040,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/time_source_guard_test.dir/test/time_source_guard_test.cpp.o",
+      "sha256": "0c9e153f0f31f972a6f21c56dd182584d135be3fed99b483e82a52b2a1cb11f1"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/prediction_informed_reference_test.dir/test/prediction_informed_reference_test.cpp.o",
+      "bytes": 110688,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/prediction_informed_reference_test.dir/test/prediction_informed_reference_test.cpp.o",
+      "sha256": "354910ec3c6f7e36a576b6e6b1420e400311ac29e591877f0db3d29275cb73f8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/deck_attitude_estimator.cpp.o",
+      "bytes": 7800,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/deck_attitude_estimator.cpp.o",
+      "sha256": "b8bd26811af4e2795504b3b4e3d2d205b6272a90dd4b55c806d765a752a9dcae"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/visual_handover_guidance.cpp.o",
+      "bytes": 14800,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/visual_handover_guidance.cpp.o",
+      "sha256": "384f30ecc469e2dbd5c85c2df4fe6928e753d52eaac658d2b65fc823e60733c0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/prediction_informed_reference.cpp.o",
+      "bytes": 5512,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/prediction_informed_reference.cpp.o",
+      "sha256": "33e502a396b153457f66779be07d79cd6159f2230818d28c481916ce9475d102"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/runtime_control_ownership_state_machine.cpp.o",
+      "bytes": 87768,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/CMakeFiles/contact_window_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/runtime_control_ownership_state_machine.cpp.o",
+      "sha256": "2482e85af12d579306d7c0ae4900b3947a911f9fb7aad4c850f22b521a3cd49b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/final_descent_controller.cpp.o",
+      "bytes": 6856,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/final_descent_controller.cpp.o",
+      "sha256": "3aa819ec0b5f30671cee5be902e12d348898190b31d039e7c2b13d4281298e89"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/landing_window.cpp.o",
+      "bytes": 8000,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/landing_window.cpp.o",
+      "sha256": "c24ef3249ce2d21a4b85c8c60506ee5f8c182cfa9e0b2a42c3c6a48b8fcee839"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/deck_plane_geometry.cpp.o",
+      "bytes": 21160,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp.o",
+      "sha256": "f31ddca034a4e5d92d4ad97b8d176461074e8c58fd47db28d9449bec34ab1d37"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/relative_descent_controller.cpp.o",
+      "bytes": 7152,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/relative_descent_controller.cpp.o",
+      "sha256": "6c1e3643e191fe66776c48fcfe3d30d7a248f8e1d8276a779e8523a2c619ca93"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/vertical_state_estimator.cpp.o",
+      "bytes": 10856,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/vertical_state_estimator.cpp.o",
+      "sha256": "f7e6ac21a6ebd809ae83b853e014380efb9fa35bed20380ed1342414b84d494b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/touchdown_detector.cpp.o",
+      "bytes": 7728,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/touchdown_detector.cpp.o",
+      "sha256": "90c07f74e8ee004f8c1bda1c46fd2981ba5bbe7fbbb9fe3095379c3d528f3af0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/moving_target_tracking_controller.cpp.o",
+      "bytes": 16648,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/moving_target_tracking_controller.cpp.o",
+      "sha256": "9a8330fb3f102646fa520f227ba35f179e14b2345b7eb6b7cc8482b53e7e9569"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/deck_motion_estimator.cpp.o",
+      "bytes": 196416,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/deck_motion_estimator.cpp.o",
+      "sha256": "db3d781dbc058d517db84999a57317d9fffdd7fa87715285b7c1a0210352d454"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/contact_relative_state.cpp.o",
+      "bytes": 26664,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_relative_state.cpp.o",
+      "sha256": "fa625bfeab3fbdd03817e2a5068203330a28eac3e8e36353f37246d3218ac4e8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/relative_mpc_controller.cpp.o",
+      "bytes": 97600,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/relative_mpc_controller.cpp.o",
+      "sha256": "4406a63eb65079aa4db2f631c44a73070328913dda0e4b3b2a5a54b0e07def45"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/geodetic_converter.cpp.o",
+      "bytes": 7672,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/geodetic_converter.cpp.o",
+      "sha256": "0f3856b15b6269cf17dd36051399b929b4c31b910f80b8b4a3312e615fbe05c0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/motion_predictor.cpp.o",
+      "bytes": 6008,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/motion_predictor.cpp.o",
+      "sha256": "ec4e037100043b918aad8fb50435d19ffeaf543a2ad6d3ea5721ca9a6211e0e3"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/contact_candidate_rollout.cpp.o",
+      "bytes": 38632,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_candidate_rollout.cpp.o",
+      "sha256": "509db3956f2a40a1ad86735df8428929d47a1cacd47f44494f2b7322f48c5518"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/terminal_contact_stabilization.cpp.o",
+      "bytes": 32280,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/terminal_contact_stabilization.cpp.o",
+      "sha256": "6fa6a6c63b90bab3ebc1c5c1604f26e3c37253b549de3d972132d32bbee41e03"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/target_state_estimator.cpp.o",
+      "bytes": 63448,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/target_state_estimator.cpp.o",
+      "sha256": "b7463b9923d723d64028fc93fe2dbbcd98432b739ca4253dc4d62caeaa48a644"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/contact_uncertainty_tightening.cpp.o",
+      "bytes": 62280,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_uncertainty_tightening.cpp.o",
+      "sha256": "6b6723a84fcc92f83ccaec4919dab9e0fc3493a674a911c48bd4badc854d67bc"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/terminal_nominal_model.cpp.o",
+      "bytes": 94520,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp.o",
+      "sha256": "4cc936366e4d566a644e7eb653475c34df577411005c67f910fac4591111ae52"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/gnss_rendezvous_guidance.cpp.o",
+      "bytes": 10520,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/gnss_rendezvous_guidance.cpp.o",
+      "sha256": "b521bfe9566aeecc5d294b7d5f80bd324deb9f7aeb0a423c1fd1c842f2ec9ccc"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/touchdown_hold_controller.cpp.o",
+      "bytes": 5960,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/touchdown_hold_controller.cpp.o",
+      "sha256": "2d64fdc43040450837395ede7c050622122c1826f6e3fcaab941f9b3947349c7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/fixed_lag_innovation_reconstruction.cpp.o",
+      "bytes": 8328,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/fixed_lag_innovation_reconstruction.cpp.o",
+      "sha256": "f830b6bd8cdb10d94e130a31a97f04ff6246edc6d91ce18ddf8c2b98323c8ff3"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/predictive_landing_window.cpp.o",
+      "bytes": 8832,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/predictive_landing_window.cpp.o",
+      "sha256": "f9e1a8afee4e94e63425d474b1e7d8ab19fb437f351a9b4ac817233363e27662"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/contact_approach_coverage.cpp.o",
+      "bytes": 40496,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_approach_coverage.cpp.o",
+      "sha256": "f39751dc69c43b9e176b525e3ec4574e02c021fe708e1a82b516bbeeecfceff2"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/px4_ros_time_mapper.cpp.o",
+      "bytes": 6832,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/px4_ros_time_mapper.cpp.o",
+      "sha256": "ad2728ff3c4fb0d2f8e3c1b4d220ec40a348fed0f2df17211cd14f0d347e5622"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/relative_velocity_mpc_controller.cpp.o",
+      "bytes": 62080,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/relative_velocity_mpc_controller.cpp.o",
+      "sha256": "54796f08e6ce97d6701625abba7d30b7ff28554a16f8c1cfd46a8e52393283c2"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/vehicle_pose_history.cpp.o",
+      "bytes": 14760,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/vehicle_pose_history.cpp.o",
+      "sha256": "f69d32ebb33eee23cc9453f204baeafeb9e87e7a0f9624facf306108773b1328"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/contact_prediction_guard.cpp.o",
+      "bytes": 39528,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp.o",
+      "sha256": "b49f0454b670180353629ca39fdc7d87b40abd09e9d37bbfe70e00a405226ab9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/adaptive_relative_velocity_gain.cpp.o",
+      "bytes": 7008,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/aruco_landing_math.dir/src/adaptive_relative_velocity_gain.cpp.o",
+      "sha256": "9c401480d0d44a768aef15dddcad5a90350c3bbd2a1450d4377b6df89a8fc19f"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/px4_aruco_landing_node.dir/src/px4_aruco_landing_node.cpp.o",
+      "bytes": 8550760,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/px4_aruco_landing_node.dir/src/px4_aruco_landing_node.cpp.o",
+      "sha256": "70fdeef7443ba6438b7ec128ee5cf58115fcab131d374a9e32f23dc317b5cf5f"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/landing_window_test.dir/test/landing_window_test.cpp.o",
+      "bytes": 148040,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/landing_window_test.dir/test/landing_window_test.cpp.o",
+      "sha256": "a16301638336affd0c691db90d1f61127dc04af6c42c464e5501f2f4d6af1229"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_reference_counterfactual.dir/src/relative_mpc_reference_counterfactual.cpp.o",
+      "bytes": 12520,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_reference_counterfactual.dir/src/relative_mpc_reference_counterfactual.cpp.o",
+      "sha256": "9d3cc928b4aeaa750f6df2f6b0a9ccf9f9decc3542a71258ec2af0ca639a1d63"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_motion_estimator_test.dir/test/deck_motion_estimator_test.cpp.o",
+      "bytes": 296072,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_motion_estimator_test.dir/test/deck_motion_estimator_test.cpp.o",
+      "sha256": "1764a75b92cb2a06a232ee3d434f891fb0758cd8e874814c05fae0f6dfc27e62"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_candidate_rollout_test.dir/test/contact_candidate_rollout_test.cpp.o",
+      "bytes": 245336,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_candidate_rollout_test.dir/test/contact_candidate_rollout_test.cpp.o",
+      "sha256": "2b67aeaf1bffcbd5a9f3f0c5b70678989fb950eb4234ea9c639fab55e9d0837c"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/gnss_rendezvous_guidance_test.dir/test/gnss_rendezvous_guidance_test.cpp.o",
+      "bytes": 143816,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/gnss_rendezvous_guidance_test.dir/test/gnss_rendezvous_guidance_test.cpp.o",
+      "sha256": "9f3573f0f836c40c9fe701b0e149141f1d84ef349139f8443db44920fcd960a4"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_plane_geometry_test.dir/test/deck_plane_geometry_test.cpp.o",
+      "bytes": 279968,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/deck_plane_geometry_test.dir/test/deck_plane_geometry_test.cpp.o",
+      "sha256": "ab9d541e0b4309817c4f6aa34c60dfe8e2295be897276919710baefdf525946a"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_prediction_guard_test.dir/test/contact_prediction_guard_test.cpp.o",
+      "bytes": 344688,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/contact_prediction_guard_test.dir/test/contact_prediction_guard_test.cpp.o",
+      "sha256": "2ab3944fe0ccf740c230621206b8909e1550e6ac7d47ef6dd8d9f0a65e6a690a"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_velocity_mpc_counterfactual.dir/src/relative_velocity_mpc_counterfactual.cpp.o",
+      "bytes": 7720,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_velocity_mpc_counterfactual.dir/src/relative_velocity_mpc_counterfactual.cpp.o",
+      "sha256": "b3fa047fe98e8de786ce133a07ec8850907b36d957eb18642540885baa615aba"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_controller_test.dir/test/relative_mpc_controller_test.cpp.o",
+      "bytes": 471912,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_controller_test.dir/test/relative_mpc_controller_test.cpp.o",
+      "sha256": "f97df3a4a700447ce9b33bec9a03bef165dde7897d8d042e94782bae5800a9c9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/predictive_landing_window_test.dir/test/predictive_landing_window_test.cpp.o",
+      "bytes": 243184,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/predictive_landing_window_test.dir/test/predictive_landing_window_test.cpp.o",
+      "sha256": "c462bf8bf25150e21b1b34e50832dc05d85971364fc7e985493f106157fa2307"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/terminal_nominal_model_test.dir/test/terminal_nominal_model_test.cpp.o",
+      "bytes": 254368,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/terminal_nominal_model_test.dir/test/terminal_nominal_model_test.cpp.o",
+      "sha256": "9a2465bed990c881dbb0d443afa84fb325294f6d2a7b2b597b0106c0f640f3e9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/adaptive_relative_velocity_gain_test.dir/test/adaptive_relative_velocity_gain_test.cpp.o",
+      "bytes": 130008,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/adaptive_relative_velocity_gain_test.dir/test/adaptive_relative_velocity_gain_test.cpp.o",
+      "sha256": "275730cdfbb227d1ac0f87bf74323e7bcfea44c72200d059e794c38a4f438cd6"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_trajectory_reference_counterfactual.dir/src/relative_mpc_trajectory_reference_counterfactual.cpp.o",
+      "bytes": 13728,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_trajectory_reference_counterfactual.dir/src/relative_mpc_trajectory_reference_counterfactual.cpp.o",
+      "sha256": "076d42667501c4b1789a200aed338026cfb821c13ca9efab27d57f084f1e5b6d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_capture_balance_counterfactual.dir/src/relative_mpc_capture_balance_counterfactual.cpp.o",
+      "bytes": 10600,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_capture_balance_counterfactual.dir/src/relative_mpc_capture_balance_counterfactual.cpp.o",
+      "sha256": "a42f72620daaf19ce6c105ccd87bddbf18e30023d2cc4258f120414fc14171b8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/fixed_lag_innovation_reconstruction_test.dir/test/test_fixed_lag_innovation_reconstruction.cpp.o",
+      "bytes": 139544,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/fixed_lag_innovation_reconstruction_test.dir/test/test_fixed_lag_innovation_reconstruction.cpp.o",
+      "sha256": "6c950e36c6504a19ceac12d43bc32f919a14d2c9e5a5faf94f7c741fa7b16ae8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/moving_target_tracking_controller_test.dir/test/moving_target_tracking_controller_test.cpp.o",
+      "bytes": 372792,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/moving_target_tracking_controller_test.dir/test/moving_target_tracking_controller_test.cpp.o",
+      "sha256": "7559c494f6fb0624a3ecb1b3f1143983d9d2f8902231fbced7729978b85aff6d"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/touchdown_detector_test.dir/test/touchdown_detector_test.cpp.o",
+      "bytes": 279216,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/touchdown_detector_test.dir/test/touchdown_detector_test.cpp.o",
+      "sha256": "129552211a15beee3a57c0c6e7acd7fd66acaa7984ec328cfcc106b038018200"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/vertical_state_estimator_test.dir/test/vertical_state_estimator_test.cpp.o",
+      "bytes": 157848,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/vertical_state_estimator_test.dir/test/vertical_state_estimator_test.cpp.o",
+      "sha256": "fc7e986872eb19fed9a6309bc29efec41216f48b3d543216e44a7f00406b404e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/vehicle_pose_history_test.dir/test/vehicle_pose_history_test.cpp.o",
+      "bytes": 130872,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/vehicle_pose_history_test.dir/test/vehicle_pose_history_test.cpp.o",
+      "sha256": "e36966042801f6c306074a0254816ae77f8af4ba7b62d0c7e65f9365fdef45c8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_capture_weight_counterfactual.dir/src/relative_mpc_capture_weight_counterfactual.cpp.o",
+      "bytes": 10848,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_mpc_capture_weight_counterfactual.dir/src/relative_mpc_capture_weight_counterfactual.cpp.o",
+      "sha256": "e237076e2b75b6fdb5b1d2e59407147defbefdee04496e035c573e4c281d9590"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_descent_controller_test.dir/test/relative_descent_controller_test.cpp.o",
+      "bytes": 160008,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/relative_descent_controller_test.dir/test/relative_descent_controller_test.cpp.o",
+      "sha256": "11b0e9f682e6e4958a5f0323f997924ff16345f7101c2044cd07df516c2587fd"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/visual_handover_guidance_test.dir/test/visual_handover_guidance_test.cpp.o",
+      "bytes": 111824,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/colcon_required_build/aruco_precision_landing_cpp/CMakeFiles/visual_handover_guidance_test.dir/test/visual_handover_guidance_test.cpp.o",
+      "sha256": "108d6060acf1da3d8cb9d15de9d08e3ae6ed2b8a892e7b8f2578979cc282e1e8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_approach_coverage_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_approach_coverage_test.cpp.o",
+      "bytes": 299872,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_approach_coverage_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_approach_coverage_test.cpp.o",
+      "sha256": "0e0e982d438737413fb220101c17b6f7226ebab4d4c7c70a7e2aeeb8ff5fcf22"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_uncertainty_tightening_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_uncertainty_tightening_test.cpp.o",
+      "bytes": 170888,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_uncertainty_tightening_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_uncertainty_tightening_test.cpp.o",
+      "sha256": "67d43fc051ec5da2499d6185a440dd33b90a8f6bab9c70e64b3885c39966fc67"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_candidate_rollout_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_candidate_rollout_test.cpp.o",
+      "bytes": 245240,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_candidate_rollout_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_candidate_rollout_test.cpp.o",
+      "sha256": "5b3881f7454c9b83dee7196d4ae44f17cfe879842f312a947d5e8a41d5e093f7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_prediction_guard_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_prediction_guard_test.cpp.o",
+      "bytes": 353544,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_prediction_guard_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_prediction_guard_test.cpp.o",
+      "sha256": "eddda2381418619f4159daa6b345766110ebebd749c558fe830b82db20619bd3"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp.o",
+      "bytes": 19080,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp.o",
+      "sha256": "258267d772d3fee43c8f1da1d8163bf694881c732bb8e5af6d62e8b4c24d1a86"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp.o",
+      "bytes": 21160,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp.o",
+      "sha256": "f31ddca034a4e5d92d4ad97b8d176461074e8c58fd47db28d9449bec34ab1d37"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_relative_state.cpp.o",
+      "bytes": 26664,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_relative_state.cpp.o",
+      "sha256": "fa625bfeab3fbdd03817e2a5068203330a28eac3e8e36353f37246d3218ac4e8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_candidate_rollout.cpp.o",
+      "bytes": 38632,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_candidate_rollout.cpp.o",
+      "sha256": "509db3956f2a40a1ad86735df8428929d47a1cacd47f44494f2b7322f48c5518"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_uncertainty_tightening.cpp.o",
+      "bytes": 62280,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_uncertainty_tightening.cpp.o",
+      "sha256": "6b6723a84fcc92f83ccaec4919dab9e0fc3493a674a911c48bd4badc854d67bc"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp.o",
+      "bytes": 94520,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp.o",
+      "sha256": "4cc936366e4d566a644e7eb653475c34df577411005c67f910fac4591111ae52"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_approach_coverage.cpp.o",
+      "bytes": 40496,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_approach_coverage.cpp.o",
+      "sha256": "f39751dc69c43b9e176b525e3ec4574e02c021fe708e1a82b516bbeeecfceff2"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp.o",
+      "bytes": 39528,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp.o",
+      "sha256": "b49f0454b670180353629ca39fdc7d87b40abd09e9d37bbfe70e00a405226ab9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/CMakeFiles/contact_window_task_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "bytes": 55880,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/CMakeFiles/contact_recovery_scenes_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "sha256": "e868879c962b2238b98f9528761e70c7b946e7c0ff3a7fca1adf804e4045b6eb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/CMakeFiles/contact_window_protocol_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "bytes": 55880,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/CMakeFiles/contact_recovery_scenes_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "sha256": "e868879c962b2238b98f9528761e70c7b946e7c0ff3a7fca1adf804e4045b6eb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/CMakeFiles/runtime_control_ownership_state_machine_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_state_machine_test.cpp.o",
+      "bytes": 713616,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/CMakeFiles/runtime_control_ownership_state_machine_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_state_machine_test.cpp.o",
+      "sha256": "622f01caf466ab49c817fdd21f27e645526c5fdc86b54589c7f73fd339a7f6bb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/CMakeFiles/runtime_control_ownership_regression_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_regression_test.cpp.o",
+      "bytes": 273400,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/CMakeFiles/runtime_control_ownership_regression_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_regression_test.cpp.o",
+      "sha256": "44c07d01095f2985896ebe0c705609152120493b0df519c038761f8969be513e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_export/CMakeFiles/contact_window_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/runtime_control_ownership_state_machine.cpp.o",
+      "bytes": 87768,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/CMakeFiles/contact_window_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/runtime_control_ownership_state_machine.cpp.o",
+      "sha256": "2482e85af12d579306d7c0ae4900b3947a911f9fb7aad4c850f22b521a3cd49b"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_approach_coverage_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_approach_coverage_test.cpp.o",
+      "bytes": 299872,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_approach_coverage_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_approach_coverage_test.cpp.o",
+      "sha256": "0e0e982d438737413fb220101c17b6f7226ebab4d4c7c70a7e2aeeb8ff5fcf22"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_uncertainty_tightening_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_uncertainty_tightening_test.cpp.o",
+      "bytes": 170888,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_uncertainty_tightening_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_uncertainty_tightening_test.cpp.o",
+      "sha256": "67d43fc051ec5da2499d6185a440dd33b90a8f6bab9c70e64b3885c39966fc67"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_candidate_rollout_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_candidate_rollout_test.cpp.o",
+      "bytes": 245240,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_candidate_rollout_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_candidate_rollout_test.cpp.o",
+      "sha256": "5b3881f7454c9b83dee7196d4ae44f17cfe879842f312a947d5e8a41d5e093f7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_prediction_guard_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_prediction_guard_test.cpp.o",
+      "bytes": 353544,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_prediction_guard_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_prediction_guard_test.cpp.o",
+      "sha256": "eddda2381418619f4159daa6b345766110ebebd749c558fe830b82db20619bd3"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp.o",
+      "bytes": 19080,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp.o",
+      "sha256": "258267d772d3fee43c8f1da1d8163bf694881c732bb8e5af6d62e8b4c24d1a86"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp.o",
+      "bytes": 21160,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp.o",
+      "sha256": "f31ddca034a4e5d92d4ad97b8d176461074e8c58fd47db28d9449bec34ab1d37"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_relative_state.cpp.o",
+      "bytes": 26664,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_relative_state.cpp.o",
+      "sha256": "fa625bfeab3fbdd03817e2a5068203330a28eac3e8e36353f37246d3218ac4e8"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_candidate_rollout.cpp.o",
+      "bytes": 38632,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_candidate_rollout.cpp.o",
+      "sha256": "509db3956f2a40a1ad86735df8428929d47a1cacd47f44494f2b7322f48c5518"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_uncertainty_tightening.cpp.o",
+      "bytes": 62280,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_uncertainty_tightening.cpp.o",
+      "sha256": "6b6723a84fcc92f83ccaec4919dab9e0fc3493a674a911c48bd4badc854d67bc"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp.o",
+      "bytes": 94520,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp.o",
+      "sha256": "4cc936366e4d566a644e7eb653475c34df577411005c67f910fac4591111ae52"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_approach_coverage.cpp.o",
+      "bytes": 40496,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_approach_coverage.cpp.o",
+      "sha256": "f39751dc69c43b9e176b525e3ec4574e02c021fe708e1a82b516bbeeecfceff2"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp.o",
+      "bytes": 39528,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/contact_terminal/CMakeFiles/contact_terminal_math.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp.o",
+      "sha256": "b49f0454b670180353629ca39fdc7d87b40abd09e9d37bbfe70e00a405226ab9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/CMakeFiles/contact_window_task_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "bytes": 55880,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/CMakeFiles/contact_recovery_scenes_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "sha256": "e868879c962b2238b98f9528761e70c7b946e7c0ff3a7fca1adf804e4045b6eb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/CMakeFiles/contact_window_protocol_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "bytes": 55880,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/CMakeFiles/contact_recovery_scenes_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp.o",
+      "sha256": "e868879c962b2238b98f9528761e70c7b946e7c0ff3a7fca1adf804e4045b6eb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/CMakeFiles/runtime_control_ownership_state_machine_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_state_machine_test.cpp.o",
+      "bytes": 713616,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/CMakeFiles/runtime_control_ownership_state_machine_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_state_machine_test.cpp.o",
+      "sha256": "622f01caf466ab49c817fdd21f27e645526c5fdc86b54589c7f73fd339a7f6bb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_window_protocol_20261011/standalone_first/CMakeFiles/runtime_control_ownership_regression_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_regression_test.cpp.o",
+      "bytes": 273400,
+      "archive": "/home/j/ws_aruco_landing/build/contact_terminal_constraint_consistency_20261015/prior_own_regression_object_cache4.tar.xz",
+      "member": "build/contact_recovery_scenes_20261012/standalone_increment/reservation/recovery/window/CMakeFiles/runtime_control_ownership_regression_test.dir/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/runtime_control_ownership_regression_test.cpp.o",
+      "sha256": "44c07d01095f2985896ebe0c705609152120493b0df519c038761f8969be513e"
+    }
+  ]
+}

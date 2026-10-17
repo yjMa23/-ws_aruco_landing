@@ -1,5 +1,27 @@
 # 安装、运行与实验操作指南
 
+2026-10-16最新：冻结Singer完成全新495cal，封存artifact后才生成500独立test，五场景均100/100 joint inside；995轨迹两实际构建、完整literal封存/实际恢复/独立重放通过。位置球future最小49.23mm，仍超过原5mm必要半径门，源未登记/H0，未见controller及完整链路未完成。所有FAIL/门/禁令保持，GOAL ACTIVE。见[报告](../results/CONTACT_SINGER_JOINT_CALIBRATION_VALIDATION.md)。
+
+2026-10-16最新：只消费对齐观测的Singer生产者及201连续均值完成两最终8项测试/同原3005帧与独立恢复重放；57267粗点同冻结模型、548127密点独立差≤2.23e−16，输出溢出固定反例已修复并保留FAIL。新cal/test协议和controller保留seed冻结，尚未生成，H0/条件数学，未接控制。原球/FAIL/禁令保持，GOAL ACTIVE。见[报告](../results/CONTACT_SINGER_PREDICTION_SOURCE_VALIDATION.md)。
+
+2026-10-16最新：原五development/原接纳下六个因果平移KF对照完成两隔离构建和独立完整恢复重放；纯CA拒绝，Singer按事前四通道门及排序锁T=.25s，50ms/1s位置max21.72/65.71mm（原28.06/239.58）。仅均值开发通过，H0/NOT_CALIBRATED，未启动新cal/test或控制；原球/全部FAIL/禁令保持，GOAL ACTIVE。见[验证报告](../results/CONTACT_SINGER_TRANSLATION_MODEL_VALIDATION.md)。
+
+2026-10-16最新离线：相同KF位置历史、仅改截距的单因素对照完成两套3005开发帧/完整恢复独立重算，原v/a/姿态保持，但50ms/1s位置max32.016/243.852mm均劣于原28.056/239.576mm，按事前门拒绝。原模型/球/控制/全部FAIL保持，候选H0，GOAL ACTIVE。见[报告](../results/CONTACT_FILTERED_INTERCEPT_ABLATION_VALIDATION.md)。
+
+2026-10-16最新离线：独立物理接触合同已事前冻结并从原5m完整重跑；新窗内首触仍反弹，连续驻留上限72.3ms<100ms，仍FAIL。新旧完整独立重积分、两套边界/数学回归与隔离3包791 tests通过；新视频回放该失败。旧捕获门/全部FAIL不变；续控修复及连续正证书仍待完成，GOAL ACTIVE。见[报告](../results/CONTACT_PHYSICAL_CONTACT_CONTRACT_VALIDATION.md)。
+
+2026-10-16最新离线：原实际轨迹新增独立逐内部点驻留否定，上限81.395ms<100ms；原接触/反弹/82ms FAIL保持。原27 fixture完整实际/独立重放和两套边界回归通过，隔离3包791 tests通过。用户已批准保留旧捕获门、另建物理接触合同；新阶段及连续正资格待实现。GOAL ACTIVE，禁令保持。见[报告](../results/CONTACT_CONTINUOUS_DWELL_EXCLUSION_VALIDATION.md)。
+
+> 最新仅ROS-free：驻留计时现按首触分段扣除接触前时间，原82ms FAIL不变；只具备时间接口/原步重放资格，完整controller/物理fixture回归与连续驻留仍待完成。见[构建](CONTACT_EVENT_SPLIT_DWELL_TIMING_BUILD.md)，所有禁令保持，GOAL ACTIVE。
+
+> 最新仅ROS-free：静态/FULL显式源实际命令已连续驱动first-touch/rebound；首次接触在原Tc外、采样驻留82ms<100ms，主任务/空目录复现均FAIL。原约束/物理/时长不改；观测域闭环、连续资格和公平接触比较仍待完成。见[构建](CONTACT_ACTUAL_COMMAND_CONTACT_CONTINUATION_BUILD.md)与[报告](../results/CONTACT_ACTUAL_COMMAND_CONTACT_CONTINUATION_VALIDATION.md)，GOAL ACTIVE。
+
+> 最新仅ROS-free离线：原观测估计/预测/连续包已入周期，五原30s完整恢复/独立核验，3000周期含事件及独立plant末尾max11.817ms、0miss。尚无窗口owner/NMPC/触地，像素与非对齐仍未资格；原禁令保持。见[构建](CONTACT_STREAMED_OBSERVATION_PROCESSING_BUILD.md)和[报告](../results/CONTACT_STREAMED_OBSERVATION_PROCESSING_VALIDATION.md)，GOAL ACTIVE。
+
+> 当前仅ROS-free离线：已见五原development任务GNSS粗恢复/视觉续接完成，最终3000决策周期0miss、max13.192227ms；完整恢复/独立重放及全部FAIL留证。无窗口/NMPC/触地，未见controller/非对齐/上游与实际接触链仍未验收；原禁令及GT边界保持。见[构建](CONTACT_OBSERVED_COARSE_RECOVERY_BUILD.md)和[报告](../results/CONTACT_OBSERVED_COARSE_RECOVERY_VALIDATION.md)，GOAL ACTIVE。
+
+> 当前只ROS-free离线：原121冻结输入117 Bound/4必要排除，该前轮之后的观测恢复/触地驻留尚未验收，见[构建](CONTACT_SLEW_COUPLED_CAPTURE_BUILD.md)和[限制](../results/CONTACT_SLEW_COUPLED_CAPTURE_VALIDATION.md)。本指南的SITL、在线接管、真实动态接触、正式采集和实机流程未获授权，完整离线未ACHIEVED。
+
 > Runtime Control Ownership 离线测试使用[独立 C++17 构建入口](../reference/RUNTIME_CONTROL_OWNERSHIP_CONTRACT.md#9-构建与-ros-free-验证)，不需要启动本指南中的 ROS/PX4/Gazebo 流程。[2026-09-18 软件验收](../results/RUNTIME_CONTROL_OWNERSHIP_VALIDATION.md)不授权 Q1、terminal takeover、rate/thrust 发布或任何动态下降/contact；运行时 ownership 与独立恢复仍未验证。
 
 ## 1. 环境
@@ -1166,3 +1188,9 @@ python3 scripts/qualify_visual_relative_twist_cpp_parity.py "$HELDOUT_EPISODE_DI
 ```
 
 评分器先检查冻结manifest和原资格化回放，再检查982/994个原始origin。held-out入口在读数据前要求design通过且probe/evaluator哈希未变。C++候选固定后才加载GT评分；成功exit0、数值门失败exit2，其他契约失败抛错并非零退出。保存两份JSON、构建/测试日志和探针输入哈希；不得将数学等价性解释为完整视觉前端实时性或控制收益。
+
+2026-10-16离线计时回归补充：原27物理fixture按原输入/模型/三步长实际重跑，84数字文件加golden共85字节同原完整独立资格数据，逐成员实际恢复留证。完整controller/连续条件和原窗口、82ms任务FAIL仍未闭合；未见/非对齐/完整上游及公平比较继续，禁令保持，GOAL ACTIVE。
+
+2026-10-16：持久存储恢复后，原静态/FULL controller的共享计时完整回归及15550步新全量独立重放完成；原Tc外接触/反弹/82ms驻留FAIL保持。缓存清理、档案原路径/SHA和数据恢复见[报告](../results/CONTACT_EVIDENCE_STORAGE_RECOVERY_VALIDATION.md)；未见/非对齐/完整上游与公平contact仍待验收，GOAL ACTIVE，禁令保持。
+
+2026-10-16：原窗口采样评价漏检已反例修复；两套14+2检查、原15550步实际/726恢复/当前独立重算通过，原窗口外首触与82ms驻留仍FAIL。仅已见静态离线，不含连续证书/完整观测或上游资格；当轮物理接触合同选择待明确；当前已获批准，见SYSTEM §14.60。详见SYSTEM §14.59及CONTACT_ORIGINAL_WINDOW_ACCEPTANCE_VALIDATION/EVIDENCE_INDEX，GOAL ACTIVE，运行禁令保持。

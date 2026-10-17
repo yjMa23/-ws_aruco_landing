@@ -16,6 +16,24 @@ option(CONTACT_COMMON_DEFER_TRACE_EXPORT "Explicit offline immutable capture, ex
 if(CONTACT_COMMON_DEFER_TRACE_EXPORT)
   target_compile_definitions(contact_common_mission_test PRIVATE CONTACT_COMMON_DEFER_TRACE_EXPORT=1)
 endif()
+option(CONTACT_COMMON_COMPACT_SUCCESS_EXPORT "Explicit post-task success-only diagnostic matrix retention" OFF)
+if(CONTACT_COMMON_COMPACT_SUCCESS_EXPORT)
+  if(NOT CONTACT_COMMON_DEFER_TRACE_EXPORT)
+    message(FATAL_ERROR "Compact success export requires deferred immutable traces")
+  endif()
+  target_compile_definitions(contact_common_mission_test PRIVATE CONTACT_COMMON_COMPACT_SUCCESS_EXPORT=1)
+endif()
+if(DEFINED COMMON_CONSTRAINT_PREFLIGHT)
+  file(READ "${COMMON_CONSTRAINT_PREFLIGHT}" qualification)
+  string(JSON qualified GET "${qualification}" pass)
+  string(JSON common GET "${qualification}" common_terminal_constraints)
+  string(JSON expected_library GET "${qualification}" generated_library_sha256)
+  file(SHA256 "${TERMINAL_LANDING_DIR}/libacados_ocp_solver_terminal_landing.so" actual_library)
+  if(NOT qualified OR NOT common OR NOT expected_library STREQUAL actual_library)
+    message(FATAL_ERROR "Common cost matrix requires matching common-constraint preflight")
+  endif()
+  configure_file("${COMMON_CONSTRAINT_PREFLIGHT}" "${CMAKE_CURRENT_BINARY_DIR}/objective_preflight.json" COPYONLY)
+endif()
 option(CONTACT_COMMON_REFRESH_HANDOVER_ANCHOR "Explicit actual POSITION output before confirmation" OFF)
 option(CONTACT_COMMON_FIXED_STEP_REFINEMENT "Explicit validated same-request refinement only" OFF)
 option(CONTACT_COMMON_FIXED_STEP_NOMINAL "Explicit offline nominal SQP fixed step" OFF)
@@ -98,10 +116,20 @@ add_test(NAME contact_common_period_recording_test COMMAND contact_common_period
   --gtest_output=xml:${CMAKE_CURRENT_BINARY_DIR}/contact_common_period_recording_test.gtest.xml)
 add_test(NAME contact_common_capture_test COMMAND contact_common_mission_test
   --gtest_filter=CommonContactCapture.* --gtest_output=xml:${CMAKE_CURRENT_BINARY_DIR}/contact_common_capture_test.gtest.xml)
-set_tests_properties(contact_common_capture_test PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/cases")
+set_tests_properties(contact_common_capture_test PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/cases" FIXTURES_SETUP common_capture)
+add_test(NAME contact_common_retention_reference_py COMMAND "${Python3_EXECUTABLE}"
+  "${CMAKE_CURRENT_LIST_DIR}/test_common_retention_reference.py" --unit
+  --cases "${CMAKE_CURRENT_BINARY_DIR}/cases" --output "${CMAKE_CURRENT_BINARY_DIR}/independent_retention_unit.json")
+set_tests_properties(contact_common_retention_reference_py PROPERTIES FIXTURES_REQUIRED common_capture)
 add_test(NAME contact_common_mission_test COMMAND contact_common_mission_test
   --gtest_filter=CommonContactMission.* --gtest_output=xml:${CMAKE_CURRENT_BINARY_DIR}/contact_common_mission_test.gtest.xml)
 set_tests_properties(contact_common_mission_test PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/cases" FIXTURES_SETUP common_mission)
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/frozen_confirmation_cases")
+add_test(NAME contact_frozen_confirmation_cycle_test COMMAND contact_common_mission_test
+  --gtest_filter=CommonContactFrozenConfirmation.*
+  --gtest_output=xml:${CMAKE_CURRENT_BINARY_DIR}/contact_frozen_confirmation_cycle_test.gtest.xml)
+set_tests_properties(contact_frozen_confirmation_cycle_test PROPERTIES
+  WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/frozen_confirmation_cases")
 if(CONTACT_COMMON_CONTINUE_AFTER_RECOVERY)
   file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/recommit_cases")
   add_test(NAME contact_common_recommit_test COMMAND contact_common_mission_test

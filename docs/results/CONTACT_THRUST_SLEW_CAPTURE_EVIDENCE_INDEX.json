@@ -1,0 +1,292 @@
+{
+  "purpose": "local complete evidence for original thrust-slew capture exclusion; full GOAL remains incomplete",
+  "date": "2026-10-15",
+  "repository": "/home/j/ws_aruco_landing",
+  "head": "80afcbc47f4ecd9c800cdb5285de90874e32ef41",
+  "goal_status": "active",
+  "offline_stage_achieved": false,
+  "module_full_delivery_complete": true,
+  "module_scope": "original N6 necessary nominal capture bound and explicitly listed actual/independent/related regression; no complete144 or landing claim",
+  "actual_touchdown": false,
+  "landing_success": null,
+  "runtime": false,
+  "real_H_s": 0,
+  "latest_run": "/var/tmp/contact_thrust_slew_capture_run_20261015",
+  "auxiliary_store": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015",
+  "parent_evidence_index": {
+    "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_CAUSAL_RESERVATION_EVIDENCE_INDEX.json",
+    "bytes": 14774,
+    "sha256": "020057c76a0470128c2cb9f0c7550cd8fe70ce095b29c84ff2232c8811c988fd"
+  },
+  "full_runtime_archive": {
+    "format": "concatenate durable byte parts in listed order; XZ tar",
+    "parts": [
+      {
+        "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/runtime_evidence.part001",
+        "bytes": 59768832,
+        "sha256": "9c64427ac0197d9bd43e8f276eaa7c3ee8e9069d536548a6a2fb88df9ac8528a"
+      },
+      {
+        "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/runtime_evidence.part002",
+        "bytes": 4736736,
+        "sha256": "1269ddae4a4bf3e48dd684cccde200d200c5e9b7e33ae33c365d52c5320fd7a1"
+      }
+    ],
+    "bytes": 64505568,
+    "concatenated_sha256": "9523baf140116458e80ff9280f06b47d90ed32c8b1fc45c03275d4bfba6fedad",
+    "regular_files": 2139,
+    "symlinks": 680,
+    "logical_bytes": 755117796,
+    "durable": true,
+    "actual_restore_from_durable_parts": true,
+    "all_regular_files_actually_written_fsynced_reread_sha": true,
+    "symlinks_actually_recreated_readlink_verified": true,
+    "full_dataset_simultaneously_restored": false
+  },
+  "metadata_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/metadata_evidence.tar.xz",
+    "bytes": 333424,
+    "sha256": "154a83e640ccad5397c131f4d263abdb782100b465d38b31310d87231e21812a",
+    "files": 154,
+    "durable": true,
+    "all_files_simultaneously_written_fsynced_reread_sha": true
+  },
+  "compact_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/compact_evidence.tar.xz",
+    "bytes": 901284,
+    "sha256": "e51370a42e4965671b8c5be87bc80790eb947feed60fba5e8760e2d9be3ed037",
+    "files": 129,
+    "durable": true,
+    "actual_full_restore_sha_verified": true,
+    "historical_scope": "only compact metadata/source/binaries/focused original N6 before-after; full history/runtime remains RAM and is NOT durably sealed"
+  },
+  "files": {
+    "initial_audit.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/initial_audit.json",
+      "bytes": 3705,
+      "sha256": "b70f3d96d9a23cc4f245f20599c792ca1370cbf30054406429938a8adde758b8"
+    },
+    "after_source_snapshot.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/after_source_snapshot.json",
+      "bytes": 1511,
+      "sha256": "ca86aef00cd2c74405a087b23997ece467115e466ab4ca4a3cb847e08a468ebb"
+    },
+    "after_binary_before_execution.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/after_binary_before_execution.json",
+      "bytes": 176,
+      "sha256": "798fcafb631272ae574a61b2b3b72efc83bbd40db228b554f496aeaa99e60079"
+    },
+    "compiled_runtime.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/compiled_runtime.json",
+      "bytes": 145349,
+      "sha256": "1f1c72ec8daf97d39a33e7a2d19754439d54543958b9981dac1e2902a900814d"
+    },
+    "compiled_source_provenance.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/compiled_source_provenance.json",
+      "bytes": 1176,
+      "sha256": "707799c22c2d9323f28f9edb0533ecf03201a49599277f205785a465216a3e54"
+    },
+    "protected_git_audit.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/protected_git_audit.json",
+      "bytes": 716,
+      "sha256": "1a4689fbc667a87d28dc2c042fa776f07ba3602a7ca6c19034cbd60badcca767"
+    },
+    "reconstructed_before_actual_test_source.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/reconstructed_before_actual_test_source.json",
+      "bytes": 462,
+      "sha256": "a24ee401fc751be2758fa27c52a492fb4fbb3fbeab94938d366279f2896b7f48"
+    },
+    "independent_bounds.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/independent_bounds.json",
+      "bytes": 11799,
+      "sha256": "4631b14684e580f2dec36b0fdbde62d05ba7a5b5c0f046de91b28a351fe8107f"
+    },
+    "independent_history.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/independent_history.json",
+      "bytes": 4498,
+      "sha256": "f5844d042b6e9aba5781716f0c8fbffce2ac146d2426b8ec62cf444a9d97fbcc"
+    },
+    "independent_history_outer.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/independent_history_outer.json",
+      "bytes": 34923,
+      "sha256": "b00f9031bcd07b0e7dbcae13eef80a478742a1c0f1383365129a1b8b5cb1691c"
+    },
+    "vertical_independent.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/vertical_independent.json",
+      "bytes": 2234,
+      "sha256": "166cfc75eaed085b4695f045803eddcc981e0ab859574cc885e5e483888d533b"
+    },
+    "rk4_sampling_reference.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/rk4_sampling_reference.json",
+      "bytes": 63283,
+      "sha256": "f225324b7c54920ba7e8290de53ab42f6ed3dfffb3707c3d23216b78cdee0219"
+    },
+    "all_call_timings.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/all_call_timings.json",
+      "bytes": 28391,
+      "sha256": "eabcd4731cda883bc7e9ff99ac16563381f1ab8e15722d980e8c14ef33b7a4c6"
+    },
+    "ordered_roll_and_probe_timings.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/ordered_roll_and_probe_timings.json",
+      "bytes": 2377,
+      "sha256": "6b9fec3804e6b2040ea83137f48d0b4796441410d8face8f060c87ddd8344d22"
+    },
+    "runtime_payload_manifest.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/runtime_payload_manifest.json",
+      "bytes": 629652,
+      "sha256": "ac3fdaf51c764a69352f47bc36b524ba8b96a09810a26c4b774fbdceea264003"
+    },
+    "full_runtime_durable_parts.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/full_runtime_durable_parts.json",
+      "bytes": 631,
+      "sha256": "c544372c1b1f5961917127824485af3dda9b7f433da7ccd48dfe1555a2639bc8"
+    },
+    "full_runtime_actual_durable_restore_verified.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/full_runtime_actual_durable_restore_verified.json",
+      "bytes": 662633,
+      "sha256": "f68ef022aea1c34b67c953d7221e7ba336cc25bb4984d44587daa901faab3f9b"
+    },
+    "compact_actual_restore_verified.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/compact_actual_restore_verified.json",
+      "bytes": 604,
+      "sha256": "5d8a2e9ebb78d4b3f3132c70b6417007e7caff63e21b7504c91cdf805b538516"
+    },
+    "prior_frozen_duplicate_relocation_verified.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/prior_frozen_duplicate_relocation_verified.json",
+      "bytes": 9743,
+      "sha256": "d98d10c411c647a90d20d2ec5c992d6f76c6bf380535f87008576a1ebfcd6082"
+    },
+    "prior_causal_part002_relocation_verified.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/prior_causal_part002_relocation_verified.json",
+      "bytes": 404,
+      "sha256": "f1a36ea5acfc224bd36161d2dc211032d448f748f00b7308eb2a2493d914a859"
+    },
+    "restore_prior_frozen_cache.py": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/restore_prior_frozen_cache.py",
+      "bytes": 1070,
+      "sha256": "81ab863dfb503e8ecd7ba0388014399b8015f03af9a4d7de1a502a95ad5ba72c"
+    },
+    "next_original_raw0_margin_analysis.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/next_original_raw0_margin_analysis.json",
+      "bytes": 10850,
+      "sha256": "dd6d8648b81d2d4cf13aa2ff548aa55eb8fb86c2e5158398c11e455dfe7d133a"
+    },
+    "next_raw0_terminal_parameter_identity.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/next_raw0_terminal_parameter_identity.json",
+      "bytes": 4523,
+      "sha256": "2c1bb9f7e5500b2d335a8125fc75dddfa98281fb6c3891c2d35fae5fb65e1bee"
+    },
+    "failed_index_write_receipt.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/failed_index_write_receipt.json",
+      "bytes": 397,
+      "sha256": "d76a4d9e9ce728212bf5a8ca3bd01765b5e5d9caee38ec3a815b7641632767d9"
+    },
+    "failed_ENOSPC_evidence_index_partial.json": {
+      "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/failed_ENOSPC_evidence_index_partial.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final_metadata_payload_manifest.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/final_metadata_payload_manifest.json",
+      "bytes": 41796,
+      "sha256": "9d510d7babcede46a07483e3138b9954eaed654e10ca3f4f08a4f0596c859337"
+    },
+    "final_metadata_actual_restore_verified.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/final_metadata_actual_restore_verified.json",
+      "bytes": 456,
+      "sha256": "862c6e3b0b9d3f182c4acb612c317c5667820125b6e62c3f5a1ac099689d61a9"
+    },
+    "own_metadata_home_relocation.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/own_metadata_home_relocation.json",
+      "bytes": 1466,
+      "sha256": "3a4d2453b67d6c052cf3ea952b9c2d54877a95734c866c6823c1e7ed26da5d66"
+    },
+    "package_dependency_scope.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/package_dependency_scope.json",
+      "bytes": 134,
+      "sha256": "c53c077ff1fcf97a7401137e7cc2555d98739c9b9ae4129717bc272ea92ff3a7"
+    },
+    "storage_failure_stage_record.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/storage_failure_stage_record.json",
+      "bytes": 548,
+      "sha256": "251fb264075451316476b794eab23d1cb5b2f22dd493af45a9f989c6641e7a2a"
+    },
+    "index_pending_ENOSPC_stage.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/index_pending_ENOSPC_stage.json",
+      "bytes": 8249,
+      "sha256": "849ad2342a84801fbab0f679e29cafd848b851d57e1df14ccff1d54d70d37882"
+    }
+  },
+  "storage_mapping": [
+    {
+      "kind": "old own frozen duplicate restored from old durable metadata; original logical path and all35 input SHAs preserved",
+      "receipt": {
+        "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/prior_frozen_duplicate_relocation_verified.json",
+        "bytes": 9743,
+        "sha256": "d98d10c411c647a90d20d2ec5c992d6f76c6bf380535f87008576a1ebfcd6082"
+      },
+      "restore_script": {
+        "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/restore_prior_frozen_cache.py",
+        "bytes": 1070,
+        "sha256": "81ab863dfb503e8ecd7ba0388014399b8015f03af9a4d7de1a502a95ad5ba72c"
+      },
+      "on_restart": "restore the specified RAM cache from original final_metadata.tar.xz run/frozen members before reading old logical path; do not change any fields"
+    },
+    {
+      "kind": "old causal second runtime part relocated with source path/byte SHA preserved",
+      "receipt": {
+        "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/prior_causal_part002_relocation_verified.json",
+        "bytes": 404,
+        "sha256": "f1a36ea5acfc224bd36161d2dc211032d448f748f00b7308eb2a2493d914a859"
+      },
+      "new_physical_part": {
+        "path": "/var/tmp/contact_thrust_slew_capture_run_20261015/p2.bin",
+        "bytes": 17691372,
+        "sha256": "627dd2c55b03cf58d703f991a21d98eaa83856c02f219784a3b294a3a1bdb249"
+      },
+      "required": "preserve this physical part as well as original path link; never assume only new runtime parts contain old part data"
+    },
+    {
+      "kind": "own small metadata relocated to home store, original logical paths and SHAs preserved",
+      "receipt": {
+        "path": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015/own_metadata_home_relocation.json",
+        "bytes": 1466,
+        "sha256": "3a4d2453b67d6c052cf3ea952b9c2d54877a95734c866c6823c1e7ed26da5d66"
+      },
+      "physical_directory": "/home/j/ws_aruco_landing/build/contact_thrust_slew_capture_store_20261015",
+      "short_alias": "/home/j/ws_aruco_landing/build/ts15"
+    }
+  ],
+  "states": {
+    "original_requests": 121,
+    "actual_bound": 100,
+    "remaining_raw0_terminal_rejects": 18,
+    "remaining_raw0_reserved_lower_rejects": 2,
+    "independently_excluded_original_raw4": 1,
+    "unexplained_raw4_in_this_frozen_set": 0,
+    "original_roll_history": 15,
+    "prior_actual_bound_positives_not_excluded": 100,
+    "independently_recomputed_applicable_bounds": 37,
+    "full_tangent_events": 744,
+    "related_actual_ctest_pass": 12,
+    "old_vertical_original_requests_pass": 6,
+    "rk4_stress_trajectories": 350,
+    "rk4_stages": 5600
+  },
+  "git_protection": {
+    "original_dirty_three_unchanged": true,
+    "original_staged_plan_content_unchanged": true,
+    "no_stage_commit_push": true
+  },
+  "qualification_scope": "seen development finite ideal/offline domain; not unseen controller, true safety probability, current full common/upstream cycle or real contact",
+  "full_goal_remaining": [
+    "20 original row27 gate rejects: inspect generated value and cached/final iterate provenance without relaxing any gate",
+    "current full three-objective common matrix and necessary frozen baseline/ablations",
+    "long visual-loss coarse-sensor recovery/continuous continuation and full observed chain",
+    "new unseen independent controller cohort, nonaligned delay and full upstream timing",
+    "actually adopted simulated commands through first touch rebound finite dwell"
+  ],
+  "storage_request_for_larger_future_matrices_pending": true,
+  "repository_index_is_regular_json": true,
+  "all_original_failures_and_archives_preserved": true
+}

@@ -196,9 +196,15 @@ def main():
         nominal = np.array([point.nominal(np.r_[z[:10], u, z[10:], d, physical])[0]
             for z, u, d in zip(candidate['z'], candidate['u'], request['deck_nodes'])])
         last = candidate['z'][-1];terminal = point.nominal(np.r_[last[:10], last[10:], last[10:], request['deck_nodes'][-1], physical])[1]
-        first = np.maximum(0, nominal-np.array(f['first_cells']).reshape(20,10,39).min(axis=1)+1e-7)
-        base = np.maximum(first, nominal-np.array(f['large_cells']).reshape(20,10,39).min(axis=1)+1e-7)
+        first_minimum = np.array(f['first_cells']).reshape(20,10,39).min(axis=1)
+        large_minimum = np.array(f['large_cells']).reshape(20,10,39).min(axis=1)
+        first = np.maximum(0, nominal-first_minimum+1e-7)
+        for indices in (slice(0,20),slice(36,39)):
+            first[0,indices]=np.where(first_minimum[0,indices]>1e-7,0.,first[0,indices])
+        base = np.maximum(first, nominal-large_minimum+1e-7)
         expected = base+np.where(first>0, np.maximum(base-first,0),0)
+        for indices in (slice(0,20),slice(36,39)):
+            expected[0,indices]=np.where(large_minimum[0,indices]>1e-7,first[0,indices],expected[0,indices])
         ft = np.maximum(0, terminal-np.array(f['first_terminal'])+1e-7)
         bt = np.maximum(ft, terminal-np.array(f['large_terminal'])+1e-7)
         formula_error = max(close(expected, f['path'], 1e-9), close(bt+np.where(ft>0,np.maximum(bt-ft,0),0), f['terminal'], 1e-9))

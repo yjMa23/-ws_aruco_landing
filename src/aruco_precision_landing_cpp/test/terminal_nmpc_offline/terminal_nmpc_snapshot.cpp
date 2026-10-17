@@ -560,6 +560,7 @@ void write_backend_attempts_json(std::ostream & stream, const std::vector<Termin
     stream << ",\"residuals_semantics\":\"ORIGINAL_BACKEND_CACHE_NOT_FINAL_REEVALUATION\"";
     stream << ",\"eval_residual_at_max_iter\":" << (a.eval_residual_at_max_iter ? "true" : "false");
     stream << ",\"configured_max_iterations\":" << a.configured_max_iterations;
+    stream << ",\"qp_conditional_prediction_correction\":" << a.qp_conditional_prediction_correction;
     stream << ",\"cached_residual_iterate_index\":";
     if (a.cached_residual_iterate_index >= 0) {stream << a.cached_residual_iterate_index;} else {stream << "null";}
     stream << ",\"final_output_iterate_index\":";

@@ -1,0 +1,15 @@
+# 离线证据存储恢复
+
+2026-10-16，用户明确授权清理后执行。RUN为build/contact_storage_recovery_20261016，清理命令、环境、退出码、日志及恢复核验按CONTACT_EVIDENCE_STORAGE_RECOVERY_EVIDENCE_INDEX.json读取。控制器和物理模型源码未因清理改变。
+
+清理范围为pip的下载缓存（系统pip不能处理的http-v2单列）、uv cache clean默认in-use检查，以及.cache下Chrome磁盘缓存、C++索引、ccache、Omniverse纹理/着色器/派生数据缓存。清理图形派生缓存前确认没有kit/isaacsim进程；保留远端资产client缓存、应用profile、安装环境、项目源码、全部原实验和FAIL。sudo -n无管理员权限，因此未清理系统日志。
+
+约12GB可再生成缓存被回收。一份2,200,460,742字节原封存档案完整复制、fsync、独立读SHA后迁至/home/j/aruco-offline-archives/boundary-20261012.tar.gz；/var/tmp/contact_command_boundary_evidence_20261012/raw_evidence.tar.gz仍为读取同一SHA的链接。原逻辑字节、文件大小、权限、mtime和所有tar成员名称保持。归档SHA为273c8f535e3c51ee9c648738e4158ef14f0c58444f2e8bc2056142a6f4a312be，迁移后另实际恢复三个成员。迁移计划与核验见RUN/archive_migration_plan.json和archive_migration_verified.json；新位置属于受保护原始证据，不属于缓存。恢复链接可按该计划重建，先核新物理档案SHA再操作。
+
+原parent_metadata_cache_alias_plan、streamed_parent_metadata_cache_alias_plan、current_metadata_cache_alias_plan及goal_status_metadata_cache_alias_plan中的24份小文件已逐字节恢复为原路径的持久普通文件，共约3.5MB。旧plan保留作历史凭证，本批文件无需重新创建RAM别名；当前状态以small_metadata_persistent_restore_verified.json逐路径清单为准。其它更早的缓存计划仍按各父索引恢复，不据此声称所有RAM依赖已消除。
+
+最新23.4秒接触/反弹视频已保存为build/contact_actual_contact_20261016/video/latest_actual_contact.mp4，SHA ac219175a5e9c97cdef22effedeaa0cedbd44d5cb72553d8fe5ccbe03edcc4bf。对应原静态/FULL known-synthetic执行日志，没有新SITL或实机录像。其源/渲染/完整解码和失败日志随latest_contact_video_verified.json及video_delivery_evidence.tar.xz保存；旧56秒视频保持。
+
+pending_ram_evidence.tar.xz保存此前的clock核验、临时视频、资源阻塞/零块回收和只读计划；逐完整成员实际写出/fsync/重读SHA后封存。只读去重计划未执行。新实验优先输出至/home项目build目录，保留压缩、恢复与下一项测试所需余量；根分区余量仍较小，禁止将可再生成缓存增长误当作固定空闲额度。任何后续回收仍须先封存并实际恢复核SHA，只处理自身重复输出。
+
+存储恢复不改变接触窗口、驻留、未见/非对齐/完整上游、公平矩阵或真实运行资格。GOAL ACTIVE；不stage/commit/push，原运行禁令保持。

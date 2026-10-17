@@ -181,6 +181,7 @@ struct TerminalBackendAttempt
   std::array<double, 4> residuals{};  // 原始 backend 缓存，禁止独立重算覆盖。
   bool eval_residual_at_max_iter{false};
   int configured_max_iterations{-1};
+  int qp_conditional_prediction_correction{-1};  // 实际pinned HPIPM值；-1未读取，不能由manifest推断。
   int cached_residual_iterate_index{-1};  // -1 表示不能可靠判定。
   int final_output_iterate_index{-1};
   std::string residual_iterate_provenance;

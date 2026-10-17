@@ -1,0 +1,19 @@
+# 事件分段驻留时长构建
+
+先读CONTACT_EVENT_SPLIT_DWELL_TIMING.md。共享接口落在test/contact_postcapture_offline/contact_postcapture_evaluator.hpp/.cpp，三个C++累计调用者复用；Python读者仅修正main中的时间累计，不改独立动力学/接触函数。无新增依赖或生产发布入口。
+
+复用CONTACT_ACTUAL_COMMAND_CONTACT_CONTINUATION_BUILD的固定GCC11/C++17/Eigen3/GTest/原math库与完整-D配方。TMPDIR=/run/user/1000、PYTHONDONTWRITEBYTECODE=1、OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=1；新RUN build/contact_contact_interval_timing_20261016，单测/生成器输出在对应/run/user/1000新目录，原controller完整输入/原Tc/原1s与baseline不改。
+
+先从父索引108档案核SHA和原源，封存原HPP/CPP/三调用者/两Python；从原case archive精确提取首触record和时间序列（记录member/行SHA），保存旧计时反例。实现后运行新的时间边界GTest和原ContactPostcaptureMath.*，并以独立Python重算完整原时间序列/全部quiet条件；对C++逐步时长CSV核每项差、累计值和原FAIL分类。命令/配置/日志/退出/SHA记录专属RUN，封存后实际恢复核验。第二空目录按同一已固定依赖配方构建验证，所有新FAIL保留。
+
+本轮曾遇HOME持久空间不足（清理与迁移恢复见CONTACT_EVIDENCE_STORAGE_RECOVERY）；不得删除旧canonical/FAIL或用RAM冒充持久交付。先完成可保存的小模块检查，新大数据始终要求足够持久空间；所有尚未实际执行的回归明确标未完成，不能宣称完整模块/离线目标通过。
+
+实际新增target为contact_event_dwell_test；来自test/contact_event_dwell_offline，未注册生产包根CMake。configure_reproduction.py与document_configure_argv.json保存空目录全部-D选项和原profile/dependency路径。该工具预期reproduce不存在，保留原依赖与所有-D，只可选择另一个新空输出目录。
+
+恢复原clock输入：restore_clock_inputs.py --fixture frozen_event_clock_counterexample.json --output 新目录；其输出actual_clock_input.txt必须与封存SHA同一。CONTACT_CLOCK_INPUT指向该文本、CONTACT_CLOCK_OUTPUT指向新CSV，再运行contact_event_dwell_test --gtest_filter=ContactEventDwell.*（预期4 PASS）。原ContactPostcaptureMath.*预期3 PASS，ActualContactControl.*预期5 PASS。独立check_clock_independent.py读取原完整clock/eval和CSV，预期15550逐项同一与原82ms FAIL保持。
+
+run_staged.py仅把新实验日志暂存RAM；不表示持久交付。最终须按证据索引恢复module_metadata.tar.xz内的字面命令/源码/输入/CSV/二进制，并核实际restore receipt。原27物理轨迹fixture与原完整静态/FULL controller已经分别实际回归留证；其范围不包含观测/未见/其它运动，不以clock接口单测替代。
+
+原27轨迹相关回归采用固定原validation/fixture_inputs.hpp（九原fixture含原actual snapshot），当前测试源码只在隔离副本增加按名称选择，原run/模型/输入/h/h2/h4及所有数值门不改。每次一fixture三分辨率，新鲜目录运行，必须选中恰好一项；全部新文件先逐SHA对原canonical，再从原archive逐完整成员实际恢复/fsync/重读核同，才可回收自身同字节输出。任何非同一文件或CPP失败停止并保留，不能换输入。此为fixture积分回归，不等于完整controller重跑或原窗口修复；所有命令/env/cwd/退出/生成器/patch清单均保存。
+
+完整静态controller回归使用本轮空目录复现的reproduce/runtime/contact_actual_contact_test（SHA核对module_metadata内document_binaries记录），run_actual.py --binary 该binary --output 新鲜目录 --filter ActualContactContinuation.StaticFullActualCommandsDrivePhysicalContact。环境仍按本页原值，预期exit1并精确复现原窗口外/驻留FAIL；输出不能覆盖。先verify_controller_recheck.py核681原数字文件和39完整非耗时对象，再以seal_case_chunked.py 新案例目录 新封存前缀 父static_full_feedback_manifest.json封存。用restore_case.py 新manifest 新完整恢复目录实际恢复全部726文件，最后test_actual_contact_reference.py --case 新完整恢复目录 --output 新独立JSON；math pass与contact_acceptance=false分别保存。本轮实际argv/env/cwd/日志/退出和源码都在controller_recheck补充metadata，不需要重生成失败输入。

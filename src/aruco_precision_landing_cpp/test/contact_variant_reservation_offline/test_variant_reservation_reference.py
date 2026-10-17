@@ -86,10 +86,10 @@ def audit_coverage(path,req,candidate,point,coverage,source):
     return dict(cells=global_cell,maximum_error=max(errors),path_min=min(saved['path']),terminal_min=min(saved['terminal']))
 
 
-def replay(args):
+def replay(args, expected_records=(5,15,20,100,300)):
     assert not args.output.exists();cases=args.build/'cases';records=[];tests=Path(__file__).resolve().parents[1]
     coverage=module('variant_coverage',tests/'contact_approach_offline/test_contact_approach_reference.py');point=coverage.point
-    maximum=0.;bound=0;cell_count=0
+    maximum=0.;bound=0;cell_count=0;failed_attempts=[]
     for path in sorted(cases.glob('method_[567]_scene_*_request.json')):
         original=args.frozen/path.name;assert original.exists() and path.read_bytes()==original.read_bytes(),path.name
         name=path.name.removesuffix('_request.json');req=json.loads(path.read_text())['request'];evaluation=json.loads((cases/(name+'_evaluation.json')).read_text());result=json.loads((cases/(name+'_result.json')).read_text())
@@ -111,9 +111,14 @@ def replay(args):
                 lower=attempt['constraint_lower_bounds'];assert np.min(lower['path'])>=0 and np.min(lower['terminal'])>=0
                 if req['variant']==3:assert lower['terminal'][37]==0 and lower['terminal'][38]==0
                 primal=attempt['final_iterate'];z=np.asarray(primal['z']);u=np.asarray(primal['u'])
-                for k in range(n):
-                    nominal=point.nominal(np.r_[z[k,:10],u[k],z[k,10:],nodes[k],physical])[0];assert np.min(nominal-np.asarray(lower['path'][k]))>=-1e-8
-                terminal=variant_terminal(point,z[n,:10],z[n,10:],nodes[-1],physical,req['variant']);assert np.min(terminal-np.asarray(lower['terminal']))>=-1e-8
+                path_gap=min(float(np.min(point.nominal(np.r_[z[k,:10],u[k],z[k,10:],nodes[k],physical])[0]-np.asarray(lower['path'][k]))) for k in range(n))
+                terminal=variant_terminal(point,z[n,:10],z[n,10:],nodes[-1],physical,req['variant']);terminal_gap=float(np.min(terminal-np.asarray(lower['terminal'])))
+                # Failed backend iterates are diagnostics; only raw0 can supply the accepted witness.
+                if attempt['raw']!=0:
+                    assert attempt is not w['attempts'][-1]
+                    failed_attempts.append(dict(name=name,raw=attempt['raw'],path_gap=path_gap,terminal_gap=terminal_gap))
+                else:assert path_gap>=-1e-8 and terminal_gap>=-1e-8
+            assert w['attempts'][-1]['raw']==0
             m=re.fullmatch(r'method_([567])_scene_(\d)_tick_(\d+)_attempt_\d+',name);source=json.loads((args.frozen/f'common_scene_{m[2]}_tick_{m[3]}.json').read_text())
             if (cases/(name+'_coverage.json')).exists():
                 audit=audit_coverage(cases/(name+'_coverage.json'),req,candidate,point,coverage,source);record['coverage']=audit;cell_count+=audit['cells'];maximum=max(maximum,audit['maximum_error'])
@@ -139,13 +144,16 @@ def replay(args):
             g=point.nominal(np.r_[nominal['z'][k][:10],u,nominal['z'][k][10:],nodes[k],physics])[0]
             expected.append(np.maximum(0,g-minimum[k]+1e-7))
         terminal=variant_terminal(point,np.asarray(nominal['z'][-1][:10]),np.asarray(nominal['z'][-1][10:]),nodes[-1],physics,v)
+        expected=np.asarray(expected)
+        for indices in (slice(0,20),slice(36,39)):
+            expected[0,indices]=np.where(minimum[0,indices]>1e-7,0.,expected[0,indices])
         et=np.maximum(0,terminal-np.asarray(formula['terminal_lower'])+1e-7)
         if v==3:et[37:39]=0
         maximum=max(maximum,close(expected,formula['path_bounds']),close(et,formula['terminal_bounds']));formula_count+=1
     if (cases/'static_full_comparison.json').exists():
         full=json.loads((cases/'static_full_comparison.json').read_text());zoh=json.loads((cases/'static_zoh_comparison.json').read_text())
         assert full['candidate']==zoh['candidate'] and full['raw']==zoh['raw']==0
-    assert len(records) in (5,15,20,100,300)
+    assert len(records) in expected_records
     if len(records)==20:
         groups={}
         for record in records:
@@ -165,7 +173,7 @@ def replay(args):
             groups.setdefault(int(m[1]),[]).append(int(m[3]))
         assert len(groups)==5
         assert all(sorted(group)==([0] if len(records)==5 else list(range(20))) for group in groups.values())
-    args.output.write_text(json.dumps(dict(requests_identical=len(records),actual_bound=bound,coverage_cells=cell_count,max_independent_error=maximum,variant_formula_count=formula_count,records=records,tested_solver_called=False,full_stage_achieved=False,real_H_s=0),indent=2)+'\n');print(dict(requests=len(records),bound=bound,cells=cell_count,max_error=maximum))
+    args.output.write_text(json.dumps(dict(requests_identical=len(records),actual_bound=bound,coverage_cells=cell_count,max_independent_error=maximum,variant_formula_count=formula_count,failed_historical_attempts=failed_attempts,records=records,tested_solver_called=False,full_stage_achieved=False,real_H_s=0),indent=2)+'\n');print(dict(requests=len(records),bound=bound,cells=cell_count,max_error=maximum))
 
 
 def main():

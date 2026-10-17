@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+project(contact_coherent_translation_fit_offline LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(GTest REQUIRED)
+add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../contact_streamed_observation_offline" stream)
+add_executable(coherent_translation_test coherent_translation_test.cpp)
+target_link_libraries(coherent_translation_test PRIVATE streamed_estimator GTest::gtest_main)
+set_target_properties(coherent_translation_test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${OBSERVED_RUNTIME_DIR}"
+  BUILD_RPATH "${TERMINAL_LANDING_DIR};${ACADOS_PREFIX}/lib")

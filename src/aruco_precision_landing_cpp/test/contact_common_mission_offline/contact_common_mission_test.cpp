@@ -17,6 +17,11 @@ namespace aruco_precision_landing_cpp
 namespace
 {
 constexpr double kCommonTerminal = 1014.65;
+#ifdef CONTACT_COMMON_COMPACT_SUCCESS_EXPORT
+constexpr bool kCompactSuccessExport = true;
+#else
+constexpr bool kCompactSuccessExport = false;
+#endif
 #ifdef CONTACT_COMMON_BOUNDED_SEARCH
 constexpr bool kBoundedCommonSearch = true;
 #else
@@ -48,7 +53,24 @@ struct RecordedTerminalTrace
   std::string stem;
   terminal_nmpc_replay::Snapshot snapshot;
   TerminalSolveResult result;
+  bool bound{false};  // raw0不足以说明外门Bound；失败导出始终保持完整。
 };
+/** @brief 只裁剪获准成功副本的重复矩阵；失败attempt及原对象、轨迹/lower/耗时不变。 */
+TerminalSolveResult compact_success_trace(const RecordedTerminalTrace & trace)
+{
+  auto result = trace.result;
+  if (!trace.bound) {return result;}
+  for (auto & attempt : result.attempts) {
+    if (attempt.raw_status != 0) {continue;}
+    attempt.cached_linearization = {}; attempt.cached_linearization.active_steps = attempt.active_steps;
+    for (auto & event : attempt.curvature_events) {
+      event.hessian_before.clear(); event.hessian_after.clear();
+      event.dynamics_a.clear(); event.dynamics_b.clear();
+      event.reduced_before.clear(); event.reduced_after.clear();
+    }
+  }
+  return result;
+}
 template<class V> void emit(std::ostream & f, const V & v)
 {f << '['; for (int j = 0; j < static_cast<int>(v.size()); ++j) {if (j) {f << ',';} f << v[j];} f << ']';}
 void emit_metrics(std::ostream & f, const TerminalContinuousEvaluation & e)
@@ -379,7 +401,7 @@ void common_mission(int scene, int method, const std::vector<ContactWindowInput>
         outer_requests.emplace_back(name+"_tick_"+std::to_string(cycle)+"_outer_request.json",std::move(outer));
       }
       const auto before = TerminalNominalModel::pack_state(x);
-      const auto result = receipt_failure?*receipt_failure:task.evaluate(request,owner,at(now));
+      auto result = receipt_failure?*receipt_failure:task.evaluate(request,owner,at(now));
       EXPECT_EQ(before,TerminalNominalModel::pack_state(x));++plan_count;
       pending_confirmation = result.state == ContactWindowState::WAIT &&
         std::any_of(result.attempts.begin(),result.attempts.end(),[](const auto & a) {return a.evaluation.status==ContactTerminalStatus::kBound;});
@@ -452,12 +474,16 @@ void common_mission(int scene, int method, const std::vector<ContactWindowInput>
         ASSERT_DOUBLE_EQ(*current_terminal,*result.terminal_time_s);
       }
       for (std::size_t j = 0; j < result.attempts.size(); ++j) {
-        const auto & a=result.attempts[j];if(!a.diagnostics){continue;}
+        auto & a=result.attempts[j];if(!a.diagnostics){continue;}
         if(request.delayed_adopted_control){ASSERT_TRUE(a.prepared_request);}
         terminal_nmpc_replay::Snapshot snapshot; snapshot.request=a.prepared_request?*a.prepared_request:f.request;
         snapshot.request.request_sequence=a.request_sequence;snapshot.request.fixed_terminal_time_s=a.terminal_time_s;
         const auto stem=name+"_tick_"+std::to_string(cycle)+"_attempt_"+std::to_string(j);
-        if (kDeferTraceExport) {captured.push_back({stem,std::move(snapshot),*a.diagnostics});}
+        if (kDeferTraceExport) {
+          // 返回的诊断已独占且后续控制不再读取；转移所有权避免采用前再次复制全矩阵。
+          captured.push_back({stem,std::move(snapshot),std::move(*a.diagnostics),a.evaluation.status==ContactTerminalStatus::kBound});
+          a.diagnostics.reset();
+        }
         else {
           terminal_nmpc_replay::write_snapshot_json(stem+"_request.json",snapshot);
           terminal_nmpc_replay::write_result_json(stem+"_result.json",*a.diagnostics);
@@ -467,7 +493,7 @@ void common_mission(int scene, int method, const std::vector<ContactWindowInput>
       if (kDeferTraceExport && result.command) {
         ASSERT_TRUE(result.evidence);
         terminal_nmpc_replay::Snapshot snapshot; snapshot.request=result.evidence->request;
-        captured.push_back({name+"_tick_"+std::to_string(cycle)+"_accepted",std::move(snapshot),result.evidence->solve});
+        captured.push_back({name+"_tick_"+std::to_string(cycle)+"_accepted",std::move(snapshot),result.evidence->solve,true});
       }
       if (result.command) {adopt(*result.command,"TERMINAL");if(stopped){if(kRecordCommonTerminationPeriods){record_control_period(false,active && !recovering);}break;}active=true;++terminal_count;}
       else if (result.dispatch) {
@@ -601,9 +627,21 @@ void common_mission(int scene, int method, const std::vector<ContactWindowInput>
   const auto before_export = TerminalNominalModel::pack_state(x);
   const auto owner_before_export = owner.state(); const auto generation_before_export = task.generation();
   const auto export_started = std::chrono::steady_clock::now();
+  static bool retained_first_trace = false;  // 只影响任务退出后的证据副本。
+  const bool execution_failed = stop != "RECOVERED_NO_TOUCHDOWN" && stop != "BUDGET_EXPIRED";
   for (const auto & trace : captured) {
     terminal_nmpc_replay::write_snapshot_json(trace.stem+"_request.json",trace.snapshot);
-    terminal_nmpc_replay::write_result_json(trace.stem+"_result.json",trace.result);
+    const bool retained_dense = !retained_first_trace ||
+      trace.stem.find("method_6_scene_4_tick_272_") != std::string::npos ||
+      trace.stem.find("method_7_scene_3_tick_276_") != std::string::npos;
+    const bool compact = kCompactSuccessExport && trace.bound && !retained_dense && !execution_failed;
+    retained_first_trace = true;
+    terminal_nmpc_replay::write_result_json(trace.stem+"_result.json",
+      compact ? compact_success_trace(trace) : trace.result);
+    auto retention = fresh(trace.stem+"_retention.json"); retention << std::boolalpha;
+    retention << "{\"outer_bound\":" << trace.bound << ",\"compact_success\":" << compact
+      << ",\"execution_failed\":" << execution_failed
+      << ",\"all_failed_attempt_matrices_retained\":true,\"actual_solver_unchanged\":true}\n";
   }
   for (const auto & outer : outer_requests) {terminal_nmpc_replay::write_snapshot_json(outer.first,outer.second);}
   const double export_elapsed = std::chrono::duration<double>(std::chrono::steady_clock::now()-export_started).count();
@@ -666,6 +704,40 @@ TEST(CommonContactCapture, ImmutableDiagnosticHasNoControllerOrPlantSideEffects)
   EXPECT_FALSE(std::filesystem::exists("capture_only_result.json"));
 }
 
+
+TEST(CommonContactCapture, SuccessExportKeepsOuterRejectionsAndFailedAttemptsComplete)
+{
+  RecordedTerminalTrace trace; trace.bound = true;
+  trace.result.raw_backend_status = 0;
+  trace.result.attempts.resize(2);
+  for (int i = 0; i < 2; ++i) {
+    auto & a = trace.result.attempts[i]; a.active_steps = 3; a.raw_status = i == 0 ? 4 : 0;
+    a.cached_linearization.active_steps = 3; a.cached_linearization.hessian_with_lm[0] = {9.};
+    TerminalQpCurvatureEvent event; event.active_steps = 3; event.valid = true;
+    event.hessian_before = {{1.}}; event.hessian_after = {{2.}};
+    event.dynamics_a = {{3.}}; event.dynamics_b = {{4.}};
+    event.reduced_before = {5.}; event.reduced_after = {6.}; a.curvature_events.push_back(event);
+  }
+  const auto compact = compact_success_trace(trace);
+  ASSERT_EQ(compact.attempts.size(), 2u);
+  EXPECT_FALSE(compact.attempts[0].curvature_events[0].hessian_before.empty());
+  EXPECT_TRUE(compact.attempts[1].curvature_events[0].hessian_before.empty());
+  EXPECT_FALSE(trace.result.attempts[1].curvature_events[0].hessian_before.empty());
+  terminal_nmpc_replay::write_result_json("export_original.json", trace.result);
+  terminal_nmpc_replay::write_result_json("export_compact.json", compact);
+  trace.bound = false;  // 即使raw0，也必须保留外门拒绝的全部矩阵。
+  terminal_nmpc_replay::write_result_json("export_outer_rejected.json", compact_success_trace(trace));
+  EXPECT_FALSE(compact_success_trace(trace).attempts[1].curvature_events[0].hessian_before.empty());
+  ContactWindowEvaluation returned; returned.command = TerminalNominalControl{15.,Eigen::Vector3d::Zero()};
+  ContactWindowAttempt attempt; attempt.diagnostics = trace.result; returned.attempts.push_back(std::move(attempt));
+  std::vector<RecordedTerminalTrace> captured;
+  captured.push_back({"moved",{},std::move(*returned.attempts[0].diagnostics),false});
+  returned.attempts[0].diagnostics.reset();
+  ASSERT_TRUE(returned.command); EXPECT_DOUBLE_EQ(returned.command->collective_thrust_n,15.);
+  EXPECT_FALSE(returned.attempts[0].diagnostics);
+  terminal_nmpc_replay::write_result_json("export_moved.json",captured.front().result);
+}
+
 TEST(CommonContactMission, SameSourceInitialExecutionModelForAllMethodsAndAblations)
 {
   for(int scene=0;scene<6;++scene){
@@ -675,6 +747,18 @@ TEST(CommonContactMission, SameSourceInitialExecutionModelForAllMethodsAndAblati
       common_source_file(scene,k,source);common.push_back(std::move(source));}
     for(int method=0;method<8;++method){common_mission(scene,method,common);}
   }
+}
+
+TEST(CommonContactFrozenConfirmation, OriginalCombinedHeldPredictionCompleteCycle)
+{
+  TerminalNominalState initial; initial.position_com_ned_m = {.04, -.025, -5.};
+  std::vector<ContactWindowInput> common; common.reserve(600);
+  for (int k = 0; k < 600; ++k) {
+    auto source = window_test::input(TerminalOfflineScenarioId::kCombined,
+      initial, {14.715, Eigen::Vector3d::Zero()}, k, 1);
+    common_source_file(4, k, source); common.push_back(std::move(source));
+  }
+  common_mission(4, 6, common);
 }
 #ifdef CONTACT_COMMON_CONTINUE_AFTER_RECOVERY
 #include "../contact_recommit_offline/contact_recommit_test.inc"

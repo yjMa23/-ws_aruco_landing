@@ -5,13 +5,20 @@
 #include "aruco_precision_landing_cpp/contact_candidate_reservation.hpp"
 #endif
 #include <algorithm>
+#include <array>
 #include <cfenv>
 #include <chrono>
 #include <cmath>
+#include <iterator>
 #include <stdexcept>
 
 namespace aruco_precision_landing_cpp
 {
+#ifdef CONTACT_ADJACENT_RESERVATION_TEST_CONTROL
+// 仅原history诊断构建提供；普通构建始终采用当前预留策略。
+extern bool contact_adjacent_reservation_repair_enabled_for_test;
+extern bool contact_gap_floor_cold_scope_for_test;
+#endif
 namespace
 {
 bool nonnegative(double x) {return std::isfinite(x) && x >= 0;}
@@ -138,6 +145,9 @@ ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
   if (!numeric_domain() || steps < 1 || steps > 20 ||
     !TerminalNominalModel::validate_state(a.state) || !TerminalNominalModel::validate_parameters(a.parameters) ||
     !parameters_same(a.parameters, b.parameters) || !TerminalNominalModel::validate_deck_node(b.deck) ||
+    !TerminalNominalModel::validate_control(a.previous_control) || !nonnegative(a.previous_thrust_error_n) ||
+    !nonnegative(a.previous_rate_error_radps) ||
+    a.previous_control.collective_thrust_n < 0 || a.previous_control.collective_thrust_n > 30 ||
     !nonnegative(a.uav.position_m) || !nonnegative(a.uav.velocity_mps) || !nonnegative(a.uav.orientation_rad) ||
     !nonnegative(b.deck_error.position_m) || !nonnegative(b.deck_error.velocity_mps) ||
     !nonnegative(b.deck_error.orientation_rad) || !nonnegative(b.deck_error.angular_velocity_radps) ||
@@ -147,8 +157,21 @@ ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
   const long double dt = TerminalNominalModel::kNominalDtS, h = steps * dt;
   const auto q = a.state.orientation_body_frd_to_ned.normalized();
   const long double tilt = 2 * std::atan2(std::hypot(q.x(), q.y()), std::hypot(q.w(), q.z()));
-  // 原RK4中间/终点的旋转距离均不超过每步|omega|dt；1rad域保留远离翻转的余量。
-  if (b.time_error_s != 0 || tilt + a.uav.orientation_rad + 1.5L * std::sqrt(3.0L) * h > 1.0L) {
+  // 实际previous与原率slew先限制各步旋转；不假设首步即可达到最大率。
+  std::array<long double, 20> angle_upper{};
+  long double angle = tilt + a.uav.orientation_rad;
+  for (int stage = 0; stage < steps; ++stage) {
+    long double squared_rate = 0;
+    for (int axis = 0; axis < 3; ++axis) {
+      const long double rate = std::min(1.5L + 1.5e-8L,
+        std::abs(static_cast<long double>(a.previous_control.body_rate_sp_frd_radps(axis))) +
+        a.previous_rate_error_radps + (stage + 1) * (.15L + 1.15e-8L));
+      squared_rate += rate * rate;
+    }
+    angle += std::sqrt(squared_rate) * dt;
+    angle_upper[stage] = angle + (stage + 1) * 16e-8L;
+  }
+  if (b.time_error_s != 0 || angle > 1.0L) {
     r.reason = "vertical capture bound outside zero-time-ball upright RK4 domain"; return r;
   }
   const auto & p = a.parameters;
@@ -177,7 +200,7 @@ ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
   const long double v_min = a.state.velocity_com_ned_mps.z() - a.uav.velocity_mps;
   const long double v0 = std::min(static_cast<long double>(a.state.velocity_com_ned_mps.z()) +
     a.uav.velocity_mps, terminal_v - low * h);
-  const long double velocity_separation = v_min + low * h - terminal_v;
+  long double velocity_separation = v_min + low * h - terminal_v;
   long double reachable = a.state.position_com_ned_m.z() + a.uav.position_m + h * v0 + low * h * h / 2;
   long double budget = std::max(0.0L, terminal_v - v0 - low * h);
   // 原RK4四个加速度样本进一步独立放松；按早时刻分配速度预算给位置最大的LP顶点。
@@ -190,10 +213,97 @@ ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
     }
   }
   reachable += position_allowance;
+  long double free_position = static_cast<long double>(a.state.position_com_ned_m.z()) + a.uav.position_m +
+    h * (static_cast<long double>(a.state.velocity_com_ned_mps.z()) + a.uav.velocity_mps);
+  for (int stage = 0; stage < steps; ++stage) {
+    // 原slew/memory容差及四元数残差只外扩必要集合，不改变候选验收门。
+    const long double thrust = std::max(0.0L, static_cast<long double>(a.previous_control.collective_thrust_n) -
+      a.previous_thrust_error_n - (stage + 1) * (3.0L + 4e-8L));
+    const long double angle = tilt + a.uav.orientation_rad +
+      (stage + 1) * (1.5L * std::sqrt(3.0L) * dt + 16e-8L);
+    const long double acceleration = high - thrust * std::nextafter(std::cos(angle), -INFINITY) / p.mass_kg;
+    free_position += dt * (h - (stage + .5L) * dt) * acceleration;
+  }
+  free_position += position_allowance;
+  std::array<long double, 20> stage_low{}, stage_high{};
+  long double velocity_base = 0, position_base = 0;
+  for (int stage = 0; stage < steps; ++stage) {
+    const long double change = (stage + 1) * (3.0L + 4e-8L);
+    const long double minimum = std::max(0.0L,
+      static_cast<long double>(a.previous_control.collective_thrust_n) - a.previous_thrust_error_n - change);
+    const long double maximum = std::min(30.0L,
+      static_cast<long double>(a.previous_control.collective_thrust_n) + a.previous_thrust_error_n + change);
+    stage_low[stage] = high - maximum / p.mass_kg;
+    stage_high[stage] = high - minimum * std::nextafter(std::cos(angle_upper[stage]), -INFINITY) / p.mass_kg;
+    velocity_base += dt * stage_low[stage];
+    position_base += dt * (h - (stage + .5L) * dt) * stage_low[stage];
+  }
+  velocity_separation = std::max(velocity_separation, v_min + velocity_base - terminal_v);
+  const long double stage_v0 = std::min(static_cast<long double>(a.state.velocity_com_ned_mps.z()) +
+    a.uav.velocity_mps, terminal_v - velocity_base);
+  long double stage_reachable = a.state.position_com_ned_m.z() + a.uav.position_m +
+    h * stage_v0 + position_base;
+  long double stage_budget = std::max(0.0L, terminal_v - stage_v0 - velocity_base);
+  // 丢弃跨步耦合的必要LP；早采样单位速度带来的位移最大，不能当实际控制序列。
+  for (int stage = 0; stage < steps; ++stage) {
+    for (int k = 0; k < 4; ++k) {
+      const long double extra = std::min(stage_budget,
+        dt * weights[k] * (stage_high[stage] - stage_low[stage]));
+      stage_reachable += (h - (stage + fractions[k]) * dt) * extra; stage_budget -= extra;
+    }
+  }
+  stage_reachable += position_allowance;
+  // 保留跨步推力slew：末速度的非负乘子给位置对偶，正负推力系数用原slew配对。
+  constexpr long double thrust_epsilon = 30e-8L, slew = 3.0L + 4e-8L;
+  std::array<long double, 20> thrust_low{}, thrust_high{}, cosine{};
+  for (int k = 0; k < steps; ++k) {
+    const long double previous = a.previous_control.collective_thrust_n + thrust_epsilon;
+    thrust_low[k] = std::max(0.0L, previous - a.previous_thrust_error_n - (k + 1) * slew);
+    thrust_high[k] = std::min(30.0L + 2 * thrust_epsilon,
+      previous + a.previous_thrust_error_n + (k + 1) * slew);
+    cosine[k] = std::nextafter(std::cos(angle_upper[k]), -INFINITY);
+  }
+  long double coupled_reachable = stage_reachable;
+  for (int grid = 0; grid <= 4 * steps; ++grid) {
+    const long double lambda = grid * dt / 4;
+    std::array<long double, 20> coefficient{};
+    long double offset = 0, support = 0, magnitude = 0;
+    for (int stage = 0; stage < steps; ++stage) {
+      for (int k = 0; k < 4; ++k) {
+        const long double weight = dt * weights[k] * (h - (stage + fractions[k]) * dt - lambda);
+        const long double constant = weight * (high + (weight >= 0 ? thrust_epsilon / p.mass_kg : 0));
+        offset += constant; magnitude += std::abs(constant);
+        coefficient[stage] -= weight * (weight >= 0 ? cosine[stage] : 1) / p.mass_kg;
+      }
+      const long double term = coefficient[stage] *
+        (coefficient[stage] >= 0 ? thrust_high[stage] : thrust_low[stage]);
+      support += term; magnitude += std::abs(term);
+    }
+    for (int i = steps - 1; i >= 0; --i) {
+      for (int j = i + 1; coefficient[i] < 0 && j < steps; ++j) {
+        const long double saving = thrust_high[j] - thrust_low[i] - (j - i) * slew;
+        if (coefficient[j] <= 0 || saving <= 0) {continue;}
+        const long double paired = std::min(-coefficient[i], coefficient[j]);
+        support -= paired * saving; magnitude += std::abs(paired * saving);
+        coefficient[i] += paired; coefficient[j] -= paired;
+      }
+    }
+    const long double base = a.state.position_com_ned_m.z() + a.uav.position_m + lambda * terminal_v +
+      (h - lambda) * (static_cast<long double>(a.state.velocity_com_ned_mps.z()) + a.uav.velocity_mps);
+    const long double bound = base + offset + support + position_allowance +
+      1e-9L + 2e-12L * (1 + magnitude + std::abs(base));
+    if (!std::isfinite(static_cast<double>(bound))) {
+      r = {}; r.reason = "coupled vertical capture arithmetic overflow"; return r;
+    }
+    coupled_reachable = std::min(coupled_reachable, bound);
+  }
   if (!std::isfinite(static_cast<double>(required)) || !std::isfinite(static_cast<double>(terminal_v)) ||
-    !std::isfinite(static_cast<double>(reachable)) || !std::isfinite(static_cast<double>(velocity_separation))) {
+    !std::isfinite(static_cast<double>(reachable)) || !std::isfinite(static_cast<double>(free_position)) ||
+    !std::isfinite(static_cast<double>(stage_reachable)) ||
+    !std::isfinite(static_cast<double>(velocity_separation))) {
     r = {}; r.reason = "vertical capture arithmetic overflow"; return r;
   }
+  reachable = std::min({reachable, free_position, stage_reachable, coupled_reachable});
   r.applicable = true;
   r.required_position_lower_m = std::nextafter(static_cast<double>(required), -INFINITY);
   r.terminal_velocity_upper_mps = up(static_cast<double>(terminal_v));
@@ -219,9 +329,11 @@ void ContactTerminalCandidate::reset(std::uint64_t epoch)
 
 ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTerminalCandidateInput & source)
 {
+  auto donor = std::move(witness_);
   witness_.reset(); diagnostics_.reset(); const auto start = std::chrono::steady_clock::now();
   ContactTerminalEvaluation result;
   const auto reject = [&](ContactTerminalStatus status, const std::string & reason) {
+      if (diagnostics_) {diagnostics_->candidate.reset();}
       clear(); result.status = status; result.reason = reason;
       result.elapsed_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
       return result;
@@ -320,14 +432,104 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
     }
     // 默认50ms仍每请求cold；显式策略只由原warm_eligible许可，失败迭代不保留。
     if (req.initial_node_index == 1 && !in.use_delayed_validated_history) {solver_.reset();}
-    TerminalSolveResult solve;
 #ifdef CONTACT_CANDIDATE_RESERVATION
     TerminalConstraintLowerBounds lower;
     if (in.use_cold_gap_reservation) {
+      bool retarget = true;
+      bool respect_cold_scope = true;
+#ifdef CONTACT_ADJACENT_RESERVATION_TEST_CONTROL
+      retarget = contact_adjacent_reservation_repair_enabled_for_test;
+      respect_cold_scope = contact_gap_floor_cold_scope_for_test;
+#endif
       const auto seed_lower = ContactCandidateReservation::cold_gap_seed(req, packet, seed.execution, in.thrust_error_n, in.rate_error_radps);
       if (!seed_lower) {return reject(ContactTerminalStatus::kInvalidInput, "invalid noncertifying cold gap seed input");}
       // 当前seed始终重算；原warm_eligible自行决定合法相邻donor，不丢实际已验证history。
       lower = *seed_lower;
+      if (req.variant == TerminalNmpcVariant::kZeroOrderHoldPrediction && donor &&
+        donor->generation == guard_.generation() && donor->purpose == purpose_ &&
+        donor->request.variant == req.variant && donor->request.initial_node_index == 0 &&
+        donor->request.expected_epoch == req.expected_epoch &&
+        donor->request.fixed_terminal_time_s == req.fixed_terminal_time_s &&
+        donor->solve.active_steps == n + 1 &&
+        donor->request.request_sequence + 1 == req.request_sequence &&
+        donor->packet.sequence + 1 == packet.sequence &&
+        std::abs(req.request_time_s - donor->request.request_time_s - TerminalNominalModel::kNominalDtS) <= 1e-10 &&
+        donor->request.trajectory.provenance == req.trajectory.provenance &&
+        donor->request.trajectory.prediction_contract == req.trajectory.prediction_contract &&
+        donor->request.trajectory.epoch_origin_s == req.trajectory.epoch_origin_s &&
+        parameters_same(donor->request.parameters, req.parameters) &&
+        !donor->solve.attempts.empty() && donor->solve.attempts.back().constraint_lower_bounds)
+      {
+        // 只转移非认证lower，不植入donor控制；actual previous仍由原warm门检查。
+        const auto & prior = *donor->solve.attempts.back().constraint_lower_bounds;
+        if (retarget && !donor->solve.candidate) {
+          return reject(ContactTerminalStatus::kInvalidInput, "adjacent reservation donor has no validated candidate");
+        }
+        for (int k = 0; k < n; ++k) {
+          Eigen::Matrix<double, 39, 1> delta = Eigen::Matrix<double, 39, 1>::Zero();
+          if (retarget) {
+            const auto & z = donor->solve.candidate->z[k + 1];
+            const auto & control = donor->solve.candidate->u[k + 1];
+            Eigen::Matrix<double, 39, 1> old_margin, current_margin;
+            if (!TerminalNominalModel::path_margins(z.state, z.previous_control, control,
+                donor->request.trajectory.nodes.front(), req.parameters, &old_margin) ||
+              !TerminalNominalModel::path_margins(z.state, z.previous_control, control,
+                req.trajectory.nodes.front(), req.parameters, &current_margin))
+            {return reject(ContactTerminalStatus::kInvalidInput, "adjacent reservation path frame conversion failed");}
+            delta = current_margin - old_margin;
+            if (!delta.allFinite()) {
+              return reject(ContactTerminalStatus::kInvalidInput, "nonfinite adjacent reservation path frame difference");
+            }
+          }
+          for (int j = 0; j < 39; ++j) {
+            // 当前入口纯状态不可调整，不能从另一held参考继承额外下界。
+            if (retarget && k == 0 && (j < 20 || j >= 36)) {continue;}
+            const double translated = prior.path[k + 1][j] + delta[j];
+            if (!std::isfinite(translated) || translated > 1e12) {
+              return reject(ContactTerminalStatus::kInvalidInput, "adjacent reservation path lower outside numeric domain");
+            }
+            lower.path[k][j] = std::max(lower.path[k][j], std::max(0.0, translated));
+          }
+        }
+        Eigen::Matrix<double, 42, 1> delta = Eigen::Matrix<double, 42, 1>::Zero();
+        if (retarget) {
+          const auto & z = donor->solve.candidate->z[n + 1];
+          Eigen::Matrix<double, 42, 1> old_margin, current_margin;
+          if (!TerminalNmpcSolver::variant_terminal_margins(z.state, z.previous_control,
+              donor->request.trajectory.nodes.front(), req.parameters, req.variant, &old_margin) ||
+            !TerminalNmpcSolver::variant_terminal_margins(z.state, z.previous_control,
+              req.trajectory.nodes.front(), req.parameters, req.variant, &current_margin))
+          {return reject(ContactTerminalStatus::kInvalidInput, "adjacent reservation terminal frame conversion failed");}
+          delta = current_margin - old_margin;
+          if (!delta.allFinite()) {
+            return reject(ContactTerminalStatus::kInvalidInput, "nonfinite adjacent reservation terminal frame difference");
+          }
+        }
+        for (int j = 0; j < 42; ++j) {
+          const double translated = prior.terminal[j] + delta[j];
+          if (!std::isfinite(translated) || translated > 1e12) {
+            return reject(ContactTerminalStatus::kInvalidInput, "adjacent reservation terminal lower outside numeric domain");
+          }
+          lower.terminal[j] = std::max(lower.terminal[j], std::max(0.0, translated));
+        }
+      }
+      if (retarget && req.variant == TerminalNmpcVariant::kZeroOrderHoldPrediction) {
+        // 严格raw gap门不变；未来节点用既有正余量避开零面浮点符号退化。
+        for (int foot = 0; foot < 4; ++foot) {
+          // 原零预留分支不能被数值floor变成首次增量外推，制造比原gap上界更大的lower。
+          if (respect_cold_scope && seed_lower->path[0][5 * foot] <= 0.0) {continue;}
+          for (int k = 1; k < n; ++k) {
+            lower.path[k][5 * foot] = std::max(lower.path[k][5 * foot], ContactCandidateReservation::kPositiveReserve);
+          }
+          lower.terminal[5 * foot] = std::max(lower.terminal[5 * foot], ContactCandidateReservation::kPositiveReserve);
+        }
+      }
+    }
+#endif
+    // 同步评价期间直接积累诊断，最终只为私有witness复制一次，避免逐次深复制SQP矩阵。
+    auto & solve = diagnostics_.emplace();
+#ifdef CONTACT_CANDIDATE_RESERVATION
+    if (in.use_cold_gap_reservation) {
       const auto nonzero = [](double value) {return value != 0.0;};
       const bool seeded = std::any_of(lower.terminal.begin(), lower.terminal.end(), nonzero) ||
         std::any_of(lower.path.begin(), lower.path.end(), [&](const auto & row) {
@@ -337,7 +539,6 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
     } else
 #endif
     {solve = solver_.solve(req, in.use_fixed_step_nominal);}
-    diagnostics_ = solve; diagnostics_->candidate.reset();
     if (!solve.solver_called || solve.semantic_status != TerminalSolveStatus::kValidatedCandidate || !solve.candidate ||
       !solve.raw_backend_status || *solve.raw_backend_status != 0 || solve.active_steps != n ||
       solve.fixed_terminal_time_s != req.fixed_terminal_time_s || solve.candidate->active_steps != n)
@@ -364,14 +565,19 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       auto attempts = std::move(solve.attempts);
       const double backend_elapsed = solve.backend_elapsed_s;
       const double solve_elapsed = solve.elapsed_s;
-      solve = solver_.solve_with_lower_bounds(req, lower,
-        in.use_delayed_validated_history || in.use_fixed_step_validated_refinement);
+      try {
+        solve = solver_.solve_with_lower_bounds(req, lower,
+          in.use_delayed_validated_history || in.use_fixed_step_validated_refinement);
+      } catch (...) {
+        solve.attempts = std::move(attempts); throw;
+      }
       solve.backend_elapsed_s += backend_elapsed;
       solve.elapsed_s += solve_elapsed;
       for (auto & attempt : solve.attempts) {attempt.cumulative_request_elapsed_s += solve_elapsed;}
-      attempts.insert(attempts.end(), solve.attempts.begin(), solve.attempts.end());
+      // 新attempt随后整体替换，移动诊断矩阵可避免在完整调用预算内重复复制。
+      attempts.insert(attempts.end(), std::make_move_iterator(solve.attempts.begin()),
+        std::make_move_iterator(solve.attempts.end()));
       solve.attempts = std::move(attempts);
-      diagnostics_ = solve; diagnostics_->candidate.reset();
       if (!solve.candidate || TerminalNmpcSolver::exceeds_offline_development_deadline(
           std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count())) {
         return reject(ContactTerminalStatus::kSolverRejected, "reserved solve rejected: " + solve.failure_reason);
@@ -385,8 +591,9 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
         " path=" + std::to_string(rollout.coverage.path_lower.minCoeff()) +
         " terminal=" + std::to_string(rollout.coverage.terminal_lower.minCoeff()));
     }
-    witness_ = ContactTerminalWitness{seed, req, packet, std::move(solve), std::move(rollout), guard_.generation(),
+    witness_ = ContactTerminalWitness{seed, req, packet, solve, std::move(rollout), guard_.generation(),
       *req.fixed_terminal_time_s, purpose_, purpose_ == ContactPredictionPurpose::kOfflineSimulationJoint};
+    solve.candidate.reset();
     result.elapsed_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
     if (TerminalNmpcSolver::exceeds_offline_development_deadline(result.elapsed_s)) {
       return reject(ContactTerminalStatus::kSolverRejected, "whole candidate evaluation exceeds offline 1s development deadline");

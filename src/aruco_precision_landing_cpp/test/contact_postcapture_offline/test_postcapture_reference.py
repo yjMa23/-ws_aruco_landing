@@ -6,6 +6,37 @@ import json
 import math
 from pathlib import Path
 import numpy as np
+import csv
+from decimal import Decimal,localcontext
+
+def quiet_sample(e,contacted,p):
+    """原全部采样条件；无效指标unknown，不能成为连续驻留违反点。"""
+    values=[e[k]for k in ['fn','rho','vrel','eR','ew']]
+    if not all(np.isfinite(v).all()for v in values)or np.any(e['fn']<0)or not np.isfinite(e['fn'].sum())or not np.isfinite(p[29:31]).all()or np.any(p[29:31]<=0):return None
+    return bool(contacted and e['fn'].sum()>=.02 and np.linalg.norm(e['eR'])<=.10 and np.linalg.norm(e['ew'])<=.20 and np.all(np.abs(e['rho'][:,2])<=.002)and np.all(np.abs(e['vrel'][:,2])<=.01)and np.all(np.linalg.norm(e['vrel'][:,:2],axis=1)<=.02)and np.all(np.abs(e['rho'][:,0])<=p[29])and np.all(np.abs(e['rho'][:,1])<=p[30]))
+
+def verify_dwell_points(path,points,begin,end,summary):
+    """独立积分点核验CSV，Decimal精确差核上界；不输出连续正资格。"""
+    with path.open()as stream:rows=list(csv.DictReader(stream))
+    assert len(rows)==len(points)
+    stamped=[]
+    for row,(time,quiet)in zip(rows,points):
+        t=float(row['time_s']);q=int(row['quiet']);assert q in [-1,0,1]and abs(t-time)<=1e-10
+        assert q==(-1 if quiet is None else int(quiet));stamped.append((t,quiet))
+    with localcontext()as context:
+        context.prec=1100;anchor=Decimal.from_float(begin);last=None;gaps=[];violations=0
+        for t,quiet in stamped:
+            assert math.isfinite(t)and t>=begin and(last is None or t>last);last=t
+            if quiet is False:
+                value=Decimal.from_float(t);gaps.append(value-anchor);anchor=value;violations+=1
+        assert last is None or end>=last
+        gaps.append(Decimal.from_float(end)-anchor);exact=max(gaps)
+        upper=summary['continuous_dwell_upper_s'];assert upper is not None and math.isfinite(upper)
+        assert Decimal.from_float(upper)>=exact and upper<=math.nextafter(float(exact),math.inf)
+        excluded=upper<.1;assert bool(summary['continuous_dwell_excluded'])==excluded
+        if excluded:assert exact<Decimal('.1')
+        assert not summary['continuous_dwell_qualified']
+        return dict(pass_=True,points=len(points),violations=violations,exact_binary_time_upper_s=str(exact),upper_s=upper,continuous_dwell_excluded=excluded,continuous_dwell_qualified=False)
 
 
 def multiply(a, b):
@@ -149,7 +180,7 @@ def first_event(x,u,old,p,c,motion,t,dt):
     return None,None
 
 
-def recorded_post(x,u,old,p,c,motion,t,segments,maxima):
+def recorded_post(x,u,old,p,c,motion,t,segments,maxima,checkpoint=None):
     integral=np.zeros(13);elapsed=0.;scales=np.array([1e-11]*3+[1e-8]*3+[1e-10]*4+[1e-7]*3)
     assert len(segments)%2==0
     for index in range(0,len(segments),2):
@@ -165,6 +196,8 @@ def recorded_post(x,u,old,p,c,motion,t,segments,maxima):
         maxima['local_ratio']=max(maxima['local_ratio'],float(ratio))
         crossing=np.any((a['rho'][:,2]>0)&(b['rho'][:,2]<=0)) or np.any((a['rho'][:,2]<0)&(b['rho'][:,2]>=0)) or np.any((b['rho'][:,2]>0)&(d['rho'][:,2]<=0)) or np.any((b['rho'][:,2]<0)&(d['rho'][:,2]>=0))
         assert not crossing or 2*h<=1e-8
+        if checkpoint is not None:
+            checkpoint(t+elapsed+h,mid);checkpoint(t+elapsed+2*h,end)
         x=end;integral+=quad;elapsed+=2*h
     return x,integral,elapsed
 
@@ -181,6 +214,9 @@ def main():
         stem=inp.name[:-11];data=json.loads(inp.read_text());p=np.array(data['physical']);c=np.array(data['contact'])
         u=np.array(data['u']);old=np.array(data['old']);motion=data['motion'];x=np.array(data['initial'])
         cumulative=np.zeros(13);initial=evaluate(x,u,old,p,c,motion,data['start'],False)
+        dwell_points=[(data['start'],quiet_sample(initial,False,p))]
+        def checkpoint(t,state):
+            dwell_points.append((t,quiet_sample(evaluate(state,u,old,p,c,motion,t,True),True,p)))
         first=-1.;rebound=False;dwell=0.;settled=-1.;omega=0.;peak_gap=0.;steps=0
         identity=data['identity'];checks[stem+'_identity']=identity['epoch']==identity['source_epoch']>0 and identity['adoption']>0 and identity['created']<=identity['adopted']<=identity['input_time']
         original_input=next(q for q in manifest['inputs'] if q['name']==data['name'])
@@ -188,6 +224,7 @@ def main():
         if data['name']=='ACTUAL_TERMINAL_CACHE_CONTINUATION':
             checks[stem+'_actual_physical_identity']=data['physical']==manifest['actual_input']['physical33']
         for line in (args.cases/(stem+'_steps.jsonl')).read_text().splitlines():
+            point_count=len(dwell_points)
             row=json.loads(line);a=row['a'];dt=row['b']-a;recorded=np.array(row['x'])
             assert np.max(np.abs(recorded-x))<2e-9
             if row['first']:
@@ -196,7 +233,7 @@ def main():
                 maxima['state']=max(maxima['state'],float(np.max(np.abs(event-row['event_x']))))
                 before=pre_integral(x,event,u,old,p,c,motion,a,tau)
                 if 'post_dt' in row:
-                    y,after,elapsed=recorded_post(event,u,old,p,c,motion,a+tau,row['post_dt'],maxima)
+                    y,after,elapsed=recorded_post(event,u,old,p,c,motion,a+tau,row['post_dt'],maxima,checkpoint)
                     assert abs(elapsed-(dt-tau))<1e-12
                 else:y,after=post_step(event,u,old,p,c,motion,a+tau,dt-tau)
                 delta=before+after
@@ -205,7 +242,7 @@ def main():
                 assert np.array_equal(event[10:],u[1:])
             elif row['pre_contacted']:
                 if 'post_dt' in row:
-                    y,delta,elapsed=recorded_post(x,u,old,p,c,motion,a,row['post_dt'],maxima)
+                    y,delta,elapsed=recorded_post(x,u,old,p,c,motion,a,row['post_dt'],maxima,checkpoint)
                     assert abs(elapsed-dt)<1e-12
                 else:y,delta=post_step(x,u,old,p,c,motion,a,dt)
             else:
@@ -232,14 +269,21 @@ def main():
             maxima['angular']=max(maxima['angular'],float(np.max(np.abs(rotation(y[6:10])@inertia(p)@y[10:]-rotation(np.array(data['initial'][6:10]))@inertia(p)@np.array(data['initial'][10:])-cumulative[7:10]))))
             omega=max(omega,float(np.linalg.norm(y[10:])))
             touched=bool(row['next_contacted'])
-            quiet=touched and e['fn'].sum()>=.02 and np.linalg.norm(e['eR'])<=.10 and np.linalg.norm(e['ew'])<=.20 and np.all(np.abs(e['rho'][:,2])<=.002) and np.all(np.abs(e['vrel'][:,2])<=.01) and np.all(np.linalg.norm(e['vrel'][:,:2],axis=1)<=.02) and np.all(np.abs(e['rho'][:,0])<=p[29]) and np.all(np.abs(e['rho'][:,1])<=p[30])
-            dwell=dwell+dt if quiet else 0.
+            quiet=quiet_sample(e,touched,p);assert quiet is not None
+            if len(dwell_points)==point_count:dwell_points.append((row['b'],quiet))
+            assert 0<=row['pre_dt']<=dt
+            assert not row['first'] or row['next_contacted']
+            assert row['first'] or row['pre_dt']==(0. if row['next_contacted'] else dt)
+            contact_seconds=dt-row['pre_dt']
+            dwell=dwell+contact_seconds if quiet else 0.
             if settled<0 and dwell>=.10-1e-12:settled=row['b']
             if touched:
                 contact_count+=1;peak_gap=max(peak_gap,float(e['rho'][:,2].max()))
                 rebound|=e['fn'].sum()==0 and e['rho'][:,2].min()>1e-7 and e['vrel'][:,2].max()>0
             x=y;steps+=1;step_count+=1
         summary=json.loads((args.cases/(stem+'_summary.json')).read_text())
+        exclusion=verify_dwell_points(args.cases/(stem+'_dwell_points.csv'),dwell_points,data['start'],summary['dwell_evidence_end_s'],summary)
+        checks[stem+'_continuous_exclusion']=exclusion['pass_']
         checks[stem+'_summary']=steps==summary['actual_steps'] and abs(first-summary['first_contact'])<=1e-10 and bool(summary['rebound'])==bool(rebound) and bool(summary['settled'])==(settled>=0) and summary['landing_success'] is None and summary['real_contact'] is False
         if summary['failure']:
             fail=json.loads((args.cases/(stem+'_failed_trial.json')).read_text())
@@ -248,6 +292,7 @@ def main():
             ev=evaluate(event,u,old,p,c,motion,fail['a']+tau,False)
             foot=int(np.argmin(ev['rho'][:,2]));checks[stem+'_outside']=abs(ev['rho'][foot,0])>p[29] or abs(ev['rho'][foot,1])>p[30]
         record=dict(name=data['name'],h=data['h'],steps=steps,first_contact=first,rebound=bool(rebound),settled=settled>=0,settled_at=settled,peak_separation=peak_gap,max_actual_omega=omega,failure=summary['failure'])
+        record['continuous_dwell_exclusion']=exclusion
         cases.append(record);histories.setdefault(data['name'],[]).append((data['h'],x,cumulative))
         print(json.dumps(record),flush=True)
     for name,triples in histories.items():

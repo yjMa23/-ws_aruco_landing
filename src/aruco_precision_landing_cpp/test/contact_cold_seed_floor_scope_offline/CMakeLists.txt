@@ -1,0 +1,40 @@
+cmake_minimum_required(VERSION 3.16)
+project(contact_cold_seed_floor_scope_offline LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(GTest REQUIRED)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+enable_testing()
+file(READ "${COMMON_CONSTRAINT_PREFLIGHT}" qualification)
+string(JSON qualified GET "${qualification}" pass)
+string(JSON common GET "${qualification}" common_terminal_constraints)
+string(JSON expected_library GET "${qualification}" generated_library_sha256)
+file(SHA256 "${TERMINAL_LANDING_DIR}/libacados_ocp_solver_terminal_landing.so" actual_library)
+file(READ "${ADJACENT_INPUT_MANIFEST}" original_inputs)
+string(JSON frozen_library GET "${original_inputs}" generated_library_sha256)
+string(JSON groups LENGTH "${original_inputs}" groups)
+if(NOT qualified OR NOT common OR NOT expected_library STREQUAL actual_library OR NOT frozen_library STREQUAL actual_library)
+  message(FATAL_ERROR "Frozen floor scope requires the original cost/constraint library")
+endif()
+configure_file("${COMMON_CONSTRAINT_PREFLIGHT}" "${CMAKE_CURRENT_BINARY_DIR}/objective_preflight.json" COPYONLY)
+execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/../contact_adjacent_reservation_offline/emit_fixture.py"
+  --frozen "${FROZEN_ADJACENT_INPUTS}" --manifest "${ADJACENT_INPUT_MANIFEST}"
+  --output "${CMAKE_CURRENT_BINARY_DIR}/frozen_variant_requests.hpp" COMMAND_ERROR_IS_FATAL ANY)
+add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../contact_window_offline" window)
+target_compile_definitions(contact_terminal_math PRIVATE CONTACT_ADJACENT_RESERVATION_TEST_CONTROL=1)
+add_executable(contact_cold_seed_floor_scope_test contact_cold_seed_floor_scope_test.cpp
+  "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_nmpc_snapshot.cpp"
+  "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_continuous_plant.cpp")
+target_include_directories(contact_cold_seed_floor_scope_test PRIVATE "${CMAKE_CURRENT_BINARY_DIR}"
+  "${PACKAGE_ROOT}/test" "${PACKAGE_ROOT}/test/contact_window_offline" "${PACKAGE_ROOT}/test/terminal_nmpc_offline")
+target_compile_definitions(contact_cold_seed_floor_scope_test PRIVATE CONTACT_RESERVATION_TEST_INPUT=1)
+target_link_libraries(contact_cold_seed_floor_scope_test PRIVATE contact_window_math GTest::gtest_main)
+set_target_properties(contact_cold_seed_floor_scope_test PROPERTIES BUILD_RPATH "${TERMINAL_LANDING_DIR};${ACADOS_PREFIX}/lib")
+math(EXPR last_group "${groups}-1")
+foreach(group RANGE 0 ${last_group})
+  file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/scope_${group}/cases")
+  add_test(NAME cold_seed_floor_scope_${group}_test COMMAND contact_cold_seed_floor_scope_test
+    "--gtest_filter=OriginalHeave/ColdSeedFloorScope.OriginalPrefixThenTargetMustBound/${group}"
+    "--gtest_output=xml:${CMAKE_CURRENT_BINARY_DIR}/scope_${group}/tests.xml")
+  set_tests_properties(cold_seed_floor_scope_${group}_test PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/scope_${group}/cases")
+endforeach()

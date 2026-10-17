@@ -1,0 +1,13 @@
+cmake_minimum_required(VERSION 3.16)
+project(contact_singer_calibration_offline LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../contact_singer_source_offline" producer)
+add_executable(sensor_generator sensor_generator.cpp)
+target_link_libraries(sensor_generator PRIVATE streamed_estimator)
+add_executable(grid_export grid_export.cpp)
+target_link_libraries(grid_export PRIVATE streamed_estimator)
+foreach(name sensor_generator grid_export)
+ set_target_properties(${name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${OBSERVED_RUNTIME_DIR}"
+ BUILD_RPATH "${TERMINAL_LANDING_DIR};${ACADOS_PREFIX}/lib")
+endforeach()

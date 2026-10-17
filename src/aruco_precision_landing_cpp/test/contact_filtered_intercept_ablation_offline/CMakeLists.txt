@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+project(contact_filtered_intercept_ablation_offline LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(GTest REQUIRED)
+add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../contact_streamed_observation_offline" stream)
+add_executable(filtered_intercept_test filtered_intercept_test.cpp)
+target_link_libraries(filtered_intercept_test PRIVATE streamed_estimator GTest::gtest_main)
+set_target_properties(filtered_intercept_test PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${OBSERVED_RUNTIME_DIR}"
+  BUILD_RPATH "${TERMINAL_LANDING_DIR};${ACADOS_PREFIX}/lib")

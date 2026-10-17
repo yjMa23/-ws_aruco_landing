@@ -1,5 +1,7 @@
 # 四足终端速度约束下的必要竖直可达性
 
+2026-10-15补充：当前共享函数同时采用[原actual previous推力slew自由位置界](CONTACT_THRUST_SLEW_CAPTURE.md)与本篇旧LP取min；原推导作为旧松弛保留，新大数据已从持久分卷实际恢复核SHA。
+
 2026-10-14，实现前冻结。只增加原Candidate的必要条件拒绝；不改变任何物理/39/42/100iter/KKT/50ms门，不接受搜索初值，不由raw4推断不可行。原六TRACKING A-ATT ROLL tick271、N6..1请求及所有历史FAIL保持。
 
 ## I/O、适用域与物理含义

@@ -21,6 +21,14 @@ def module(name, path):
 
 
 def replay(args):
+    case_pairs = [(1, scene) for scene in range(5)]+[(mode, 0) for mode in range(2, 6)]
+    selected = getattr(args, 'only_case', None)
+    if selected is not None:
+        assert tuple(selected) in case_pairs, 'only-case must select one of the original nine recovery cases'
+        case_pairs = [tuple(selected)]
+    bounded_from_start = getattr(args, 'bounded_search_from_start', False)
+    if bounded_from_start:
+        assert 'CONTACT_COMMON_BOUNDED_SEARCH:BOOL=ON' in (args.build/'CMakeCache.txt').read_text(), 'bounded search requires the actual ON build cache'
     tests = Path(__file__).resolve().parents[1]
     common = module('recommit_common_math', tests/'contact_common_mission_offline/test_common_mission_reference.py')
     vertical = module('recommit_vertical', tests/'contact_baseline_vertical_offline/test_vertical_task_reference.py')
@@ -43,6 +51,8 @@ def replay(args):
     errors = dict(source=0., plant=0., metrics=0., body=0., native=0., reference=0., candidate=0., prefix=0., prefix_bounds=0.)
     sources = {}
     for scene, cfg in enumerate(configurations):
+        if scene not in {pair[1] for pair in case_pairs}:
+            continue
         for tick in range(600):
             path = cases/f'common_scene_{scene}_tick_{tick}.json'
             assert path.read_bytes() == (args.prior_cases/path.name).read_bytes()
@@ -58,7 +68,7 @@ def replay(args):
         np.array([math.cos(.005/2), math.sin(.005/2), 0, 0]),
         np.array([math.cos(-.007/2), 0, math.sin(-.007/2), 0]))]
     counts = collections.Counter(); episodes = []; violations = []; all_periods = []; all_solver = []; all_backend = []; all_plan = []
-    for mode, scene in [(1, s) for s in range(5)]+[(m, 0) for m in range(2, 6)]:
+    for mode, scene in case_pairs:
         name = f'recommit_{mode}_method_3_scene_{scene}'
         s = read(cases/(name+'_summary.json')); events = list(records(cases/(name+'_events.jsonl')))
         cfg = configurations[scene]; physical = np.asarray(read(cases/f'common_scene_{scene}_tick_0.json')['physical'])
@@ -101,7 +111,8 @@ def replay(args):
             previous_offered = []; offset = 0
             for plan, record in zip(plans, accounting):
                 assert record['time'] == plan['time'] and len(record['endpoints']) == 20
-                assert record['budget'] == (2 if plan['recovery_acks'] else 0) and record['offset'] == (offset if plan['recovery_acks'] else 0)
+                bounded = bounded_from_start or plan['recovery_acks']
+                assert record['budget'] == (2 if bounded else 0) and record['offset'] == (offset if bounded else 0)
                 assert record['expired_previous'] == [t for t in previous_offered if t <= plan['time']]
                 tried = set(record['attempted_times']);assert len(tried) == plan['attempts']
                 for path in cases.glob(name+f'_tick_{plan["cycle"]}_attempt_*_request.json'):
@@ -111,7 +122,7 @@ def replay(args):
                     expected = 'NO_TRUSTED_HORIZON' if item['time'] not in plan['offered_times'] else 'TRIED' if item['time'] in tried else 'UNTRIED'
                     assert item['classification'] == expected
                 # API attempts may include necessary reachability exclusions without backend records.
-                if plan['attempts'] and plan['recovery_acks']:
+                if plan['attempts'] and bounded:
                     last = record['attempted_times'][-1]
                     offset = (list(reversed([e['time'] for e in record['endpoints']])).index(last)+1)%20
                 previous_offered = plan['offered_times']
@@ -327,11 +338,13 @@ def replay(args):
         counts.update(actual_steps=samples, terminal_adoptions=len(terminal), recovery_adoptions=sum(e['producer']=='RECOVERY_GOVERNOR' for e in adopted), recovery_acks=len(acks), candidate_states=candidate_states, actual_dispatches=len(dispatches), actual_receipts=len(receipts), normal_path_violations=path_bad, recovery_path_violations=recovery_bad, terminal_at_T_violations=terminal_bad)
         episodes.append(dict(name=name, mode=mode, scene=scene, stop=s['stop'], expected_stop=expected_stop, end_time=time, actual_steps=samples, Tc=s['committed_times'], capture_end_times=s['capture_end_times'], recovery_acks=len(acks), normal_path_violations=path_bad, recovery_min_path=min_recovery if math.isfinite(min_recovery) else None, recovery_interval_min=min_interval if math.isfinite(min_interval) else None, raw_status=dict(statuses), complete_period_s=common.statistics(periods), solver_s=common.statistics(solver), backend_s=common.statistics(backend)))
         print(name, s['stop'], samples, 'MATH_REPLAY_PASS', flush=True)
-    return dict(pass_=not violations, protocol_violations=violations, forensic_json_repaired_records=forensic_records, episodes=episodes, counts=dict(counts), max_errors=errors, source_sha256=sources, complete_period_s=common.statistics(all_periods), solver_s=common.statistics(all_solver), backend_s=common.statistics(all_backend), window_s=common.statistics(all_plan), actual_touchdown=False, landing_success=None, real_H_s=0, wcet_qualified=False, goal_achieved=False)
+    return dict(pass_=not violations, selected_cases=case_pairs, complete_nine_case_suite=len(case_pairs) == 9, bounded_search_from_start=bounded_from_start, protocol_violations=violations, forensic_json_repaired_records=forensic_records, episodes=episodes, counts=dict(counts), max_errors=errors, source_sha256=sources, complete_period_s=common.statistics(all_periods), solver_s=common.statistics(all_solver), backend_s=common.statistics(all_backend), window_s=common.statistics(all_plan), actual_touchdown=False, landing_success=None, real_H_s=0, wcet_qualified=False, goal_achieved=False)
 
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--build', type=Path, required=True); parser.add_argument('--prior-cases', type=Path, required=True); parser.add_argument('--output', type=Path, required=True); parser.add_argument('--forensic-old-fault-json', action='store_true')
+    parser.add_argument('--bounded-search-from-start', action='store_true')
+    parser.add_argument('--only-case', nargs=2, type=int, metavar=('MODE', 'SCENE'))
     args = parser.parse_args(); assert not args.output.exists()
     try: result = replay(args); result['pass'] = result.pop('pass_')
     except Exception:

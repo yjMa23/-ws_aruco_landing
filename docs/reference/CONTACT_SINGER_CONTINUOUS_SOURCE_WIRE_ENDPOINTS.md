@@ -1,0 +1,7 @@
+# 原严格时域下的完整端点记录
+
+在首次完整原development重放中，tick463/origin1023.15/最后wire1024.15，按原二进制时钟差是1.0000000000001137s>原H1。完整20机会假设被原真实入口反驳；失败输出/当时源码/ELF/命令/退出保留。此为源接入测试合同的更正，不更改原guard、窗口生成器、时间容差或H，也不把该负例变成捕获成功。
+
+新验收：原20端点全部记录，eligible依据原generate_contact_opportunities实际返回，task仅消费此集合；原全部20输入也另有固定反例测试，必须因超H而RECOVER。每个不在覆盖内的端点明确STRICT_WIRE_HORIZON_NOT_COVERED，不能删记录或视作已验证捕获拒绝；每个eligible端点必须实际进原binder并记录原5mm必要排除。独立Python逐wire时间差和Fraction精确核边界，不容许1e−12安全容差救援。两套构建原9病例/原输入不变；完整记录全部H0/资格/20端点/实际尝试/耗时，再封存实际全恢复独立重放。所有源/执行/真实概率边界沿原理论。此补充在重放新覆盖合同前冻结，不调模型/球/数据/采样/门。
+
+后续原匀速tick142，原固定世界位置(0,0,−5m)探针的状态/控制违反冻结路径几何。保持该输入，不令UAV跟随估计甲板或重新选择状态。新源身份校验与请求几何分别记录；原generate入口的明确initial fixed state/control path拒绝，必须由实际task返回RECOVER/InvalidInput且无command/evidence。20端点全保留；未尝试端点明确REQUEST_GEOMETRY_OR_STATE_REJECTED，实际首个失败请求完整分类。最终统一记录添加source_guard_status、入口与task原因字段；全部9原病例重新以两最终构建记录完整schema，先前完整静态与两次失败前缀的全部耗时/档案仍单列保留，不能择快。这里只完善源资格/负例探针记录，不修复捕获可行性、不宣称连续owner/NMPC或完整控制任务通过。

@@ -192,15 +192,24 @@ ContactPredictionStatus ContactPredictionGuard::ingest(
     return reject(ContactPredictionStatus::kScopeNotQualified, "runtime joint/execution qualification is empty", reason);
   }
   if (contact_prediction_uses_simulation_source(purpose_)) {
+    const bool singer = expected_derived_proof_sha256_ == kSingerJointDerivedProofSha256;
+    if (singer && purpose_ != ContactPredictionPurpose::kOfflineSimulationJoint) {
+      return reject(ContactPredictionStatus::kScopeNotQualified,
+        "Singer source is qualified only for explicit offline joint consumption", reason);
+    }
     for (const auto & point : p.points) {
-      if (point.error.position_ned_m < kSimulationJointMinimumPositionRadiusM) {
+      // 新源独立绑定四球的全局下界；旧源52mm floor保持，完整球仍由认证loader提供。
+      if (point.error.position_ned_m < (singer ? 0.04432600250407435 : kSimulationJointMinimumPositionRadiusM) ||
+        (singer && (point.error.velocity_ned_mps < 0.10965282894929722 ||
+        point.error.orientation_rad < 0.016400138622775583 ||
+        point.error.angular_velocity_ned_radps < 0.041489143510263525))) {
         return reject(ContactPredictionStatus::kScopeNotQualified,
           "simulation position ball is below sealed proof floor", reason);
       }
     }
     if (p.simulation_domain != ContactPredictionDomain::kCanonicalSimulationExactOdometry ||
-      p.artifact_sha256 != kSimulationJointArtifactSha256 ||
-      p.simulation_qualification_sha256 != kSimulationJointQualificationSha256 ||
+      p.artifact_sha256 != (singer ? kSingerJointArtifactSha256 : kSimulationJointArtifactSha256) ||
+      p.simulation_qualification_sha256 != (singer ? kSingerJointQualificationSha256 : kSimulationJointQualificationSha256) ||
       p.simulation_derived_proof_sha256 != expected_derived_proof_sha256_ ||
       p.position_frame != ContactPredictionFrame::kLocalNed || p.clock != ContactPredictionClock::kSynthetic ||
       p.observation_time_s != p.origin_time_s || p.origin_time_s != p.publish_time_s ||
@@ -214,7 +223,7 @@ ContactPredictionStatus ContactPredictionGuard::ingest(
     }
   } else if (p.simulation_domain != ContactPredictionDomain::kUnknown ||
     !p.simulation_qualification_sha256.empty() || !p.simulation_derived_proof_sha256.empty() ||
-    p.artifact_sha256 == kSimulationJointArtifactSha256)
+    p.artifact_sha256 == kSimulationJointArtifactSha256 || p.artifact_sha256 == kSingerJointArtifactSha256)
   {
     return reject(ContactPredictionStatus::kScopeNotQualified,
       "simulation statistical artifact cannot be relabeled deterministic", reason);

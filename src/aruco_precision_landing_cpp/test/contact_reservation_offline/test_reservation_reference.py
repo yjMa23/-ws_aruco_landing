@@ -137,6 +137,8 @@ def audit_reservation(a,point):
     terminal=point.nominal(np.r_[sol['z'][-1][:10],sol['z'][-1][10:],sol['z'][-1][10:],req['deck_nodes'][-1],p])[1]
     minimum=np.array(formula['cell_lower']).reshape(20,10,39).min(axis=1)
     expected=np.maximum(0,np.array(nominal)-minimum+1e-7);et=np.maximum(0,terminal-np.array(formula['terminal_lower'])+1e-7)
+    for indices in (slice(0,20),slice(36,39)):
+        expected[0,indices]=np.where(minimum[0,indices]>1e-7,0.,expected[0,indices])
     error=max(close(formula['path_bounds'],expected,1e-9),close(formula['terminal_bounds'],et,1e-9))
     restored=json.loads((cases/'restored_zero_bounds.json').read_text());assert restored['candidate'] is not None and not restored['warm_start_accepted'] and all('constraint_lower_bounds' not in v for v in restored['attempts'])
     return {'validated_same_request_primal_records':seed_records,'original_requests_identical':bound,'original_sources_identical':bound,'actual_solver_attempts':attempts,'independent_reservation_formula_error':error,'restored_original_zero_bounds':True}

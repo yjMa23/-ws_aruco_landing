@@ -31,10 +31,15 @@ def close(actual, expected, budget=1e-9):
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--common-terminal-constraints', action='store_true')
     parser.add_argument('--landing', type=Path, required=True); parser.add_argument('--frozen', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True); args = parser.parse_args(); assert not args.output.exists()
     manifest = json.loads((args.landing/'manifest.json').read_text()); variant = manifest['variant']
-    config = json.loads(args.config.read_text()); ocp = ablation.build_ocp(config, args.landing, variant); model = ocp.model
+    if variant == 'TRACKING_ONLY':
+        assert manifest.get('common_terminal_constraints', False) == args.common_terminal_constraints
+    config = json.loads(args.config.read_text())
+    ocp = ablation.build_ocp(config, args.landing, variant,
+                            common_terminal_constraints=args.common_terminal_constraints); model = ocp.model
     original = ablation.full.build_ocp(config, args.landing, 'EXACT', 0, 'PROJECT', 1e-8)
     v = ca.vertcat(model.x, model.u, model.p); ux = ca.vertcat(model.u, model.x)
     expressions = [model.disc_dyn_expr, model.cost_y_expr, model.cost_y_expr_e, model.con_h_expr, model.con_h_expr_e]
@@ -69,10 +74,16 @@ def main():
         for k in (0, 10, 20):
             samples.append(np.r_[x, u, u, request['deck_nodes'][k], physical, 0., 0.])
     assert len(hashes) == 6 and len(samples) == 18
+    if args.common_terminal_constraints:
+        # 成本对照须覆盖原Center/NoAtt runtime映射，不能只验证默认flags。
+        samples = [np.r_[sample[:-2], center, attitude] for sample in samples
+                   for center, attitude in ((0., 0.), (1., 0.), (0., 1.), (1., 1.))]
     maximum = 0.; finite_ratio = 0.; value_calls = derivative_calls = 0
     for sample in samples:
         actual = function(sample); full_values = [np.asarray(e) for e in unmasked(sample)]
-        if variant == 'TRACKING_ONLY': full_values[2][12:] = 0.; full_values[4][24:] = 1.
+        if variant == 'TRACKING_ONLY':
+            full_values[2][12:] = 0.
+            if not args.common_terminal_constraints: full_values[4][24:] = 1.
         elif variant == 'IMPACT_CAPTURE_ONLY': full_values[1][:12] = 0.; full_values[2][:12] = 0.
         for got, expected in zip(actual, full_values): maximum = max(maximum, close(got, expected))
         for name, kind, terminal, dimension, expected_function, generated, generated_hessian in specs:
@@ -101,7 +112,10 @@ def main():
     for name, expected in {'hessian_approx': 'EXACT', 'qp_solver_cond_ric_alg': 0, 'regularize_method': 'PROJECT',
                            'nlp_solver_max_iter': 100, 'nlp_solver_tol_stat': 1e-8}.items(): assert options[name] == expected
     np.testing.assert_array_equal(options['time_steps'], np.full(20, .05))
-    out = {'pass': True, 'variant': variant, 'solver_calls': 0, 'sample_count': len(samples),
+    out = {'pass': True, 'variant': variant, 'common_terminal_constraints': args.common_terminal_constraints,
+           'generated_library_sha256': hashlib.sha256((args.landing/'libacados_ocp_solver_terminal_landing.so').read_bytes()).hexdigest(),
+           'generated_manifest_sha256': hashlib.sha256((args.landing/'manifest.json').read_bytes()).hexdigest(),
+           'solver_calls': 0, 'sample_count': len(samples),
            'generated_value_calls': value_calls, 'generated_derivative_checks': derivative_calls,
            'max_generated_symbolic_error': maximum, 'max_finite_difference_budget_ratio': finite_ratio,
            'original_input_sha256': hashes, 'runtime': False, 'formal': False, 'real_H_s': 0}

@@ -1,0 +1,15 @@
+# 连续驻留否定证据构建
+
+先读CONTACT_CONTINUOUS_DWELL_EXCLUSION合同。RUN=build/contact_dwell_exclusion_20261016，无新依赖；沿用CONTACT_ORIGINAL_WINDOW_ACCEPTANCE_BUILD固定GCC11/C++17/Eigen3/GTest/acados/OSQP/OsqpEigen及Python NumPy/PyYAML。新代码仅在ROS-free test目录：标准库流式上界、原postcapture evaluator共享quiet/接受半步记录、三个调用者sidecar与独立读者。包根CMake/ROS/publisher不改。
+
+修改前保存对应文件、当前窗口索引SHA及controller/fixture原manifest。先运行纯时间反例；实现后单测严格检查unknown不成为违反点、非法顺序失效及相等100ms不得排除。新测试加入现有contact_event_dwell_test。完全继承父冻结configure argv所有-D选项，在RUN/build与RUN/reproduce两套新空目录构建contact_actual_contact_test、contact_actual_evaluator_regression、contact_event_dwell_test及contact_actual_schedule_replay；配置记录完整命令，不复制CMakeCache。
+
+统一TMPDIR=/run/user/1000，PYTHONDONTWRITEBYTECODE=1，OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=1。完整controller不与构建/压缩并行；使用父run_actual.py、新输出RUN/actual，从原5m和600原预测输入实际运行StaticFullActualCommandsDrivePhysicalContact，预期exit1；原所有ADOPT及物理JSON须同一。新增sidecar逐点带原relative时刻/quiet。原27 fixture通过同一新evaluator实际运行，输入/golden/steps须逐字节同原，summary只新增上界/排除/未有连续正证书字段。
+
+封存actual和fixture完整base+delta后，以父seal_case_chunked.py/restore_case.py逐完整成员fsync/重读恢复；独立读者必须对恢复副本实际积分各accepted post_dt，不从C++sidecar复制quiet作为独立值。验证每个内部时刻/quiet与上下界，独立上界以Decimal精确二进制浮点差计算，C++结果不得小于精确上界。原数学预算及采样settled/窗口/FAIL必须保持。保存新完整mean/P95/P99/max/deadline，仍仅明确原已见域，不外推像素/未见或WCET。
+
+第二空目录按相同argv构建并运行新旧单测、完整clock输入及Python边界；所有旧新FAIL保护。最后同步SYSTEM_OVERVIEW、NEXT、README/OPERATIONS/HANDOFF与VALIDATION/EVIDENCE_INDEX。只有U<.10可称记录点足以排除连续驻留，其余只称unresolved；连续正资格、物理窗口及完整离线目标不得标完成。
+
+按AGENTS补全包隔离构建/测试时须载入ROS Humble、ws_sensor_combined/install，并沿用父冻结configure的CMAKE_PREFIX_PATH（OSQP1.0.0/OsqpEigen0.11.2）及该前缀lib运行库；不能只加载ROS后假定solver位于系统目录。首次遗漏前缀的find_package(osqp)失败保留。package_validation_with_solver_prefix.py从父configure process.json读取唯一冻结前缀，通过colcon --build-base/--install-base/--log-base使用RUN内新目录，并固定CMAKE_BUILD_PARALLEL_LEVEL=2。依次实际执行colcon build --symlink-install --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_PREFIX_PATH=<父冻结值>、colcon test、colcon test-result --verbose；保存完整argv/env和退出/log，无新安装/版本变更，不覆盖原build/install或冻结baseline。
+
+完整workspace还需moving_deck_sim固定VRX commit 7609d1bd90ce7edb29d040a082f949e8b089c864的14个资产。新空目录按原CMake尝试取得blob时发生超时，此失败保留。等效离线隔离配方为prepare_vrx_offline_assets.py：从现有build/moving_deck_sim/vrx_assets只读取得文件，按原CMake逐项大小以及原vrx_upstream同commit的Git tree blob SHA1核对，再copy2到新的RUN/package_build_offline_assets/moving_deck_sim；复制原真实固定Git缓存并核HEAD，不伪造Git状态，不改原文件。全部SHA256和命令存vrx_offline_asset_provenance_verified.json。运行package_validation_offline_assets.sh使用新build/install/log目录、相同solver前缀完成三项colcon命令。CMake源不改，不启动Gazebo/ROS运行，原缓存仅为经内容核验的声明构建依赖。

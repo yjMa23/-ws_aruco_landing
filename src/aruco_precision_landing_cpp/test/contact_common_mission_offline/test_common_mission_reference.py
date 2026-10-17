@@ -98,13 +98,14 @@ def main():
     parser.add_argument('--slew-recovery', action='store_true')
     parser.add_argument('--general-opportunities', action='store_true')
     parser.add_argument('--prior-cases', type=Path)
+    parser.add_argument('--frozen-confirmation', action='store_true')
     args = parser.parse_args(); assert not args.output.exists()
     tests = Path(__file__).resolve().parents[1]
     vertical = module('common_vertical_reference', tests/'contact_baseline_vertical_offline/test_vertical_task_reference.py')
     bridge = module('common_bridge_reference', tests/'contact_baseline_offline/test_baseline_bridge_reference.py')
     point = module('common_contact_reference', tests/'contact_uncertainty_offline/test_contact_uncertainty_reference.py')
     native = module('common_native_reference', tests/'contact_native_offline/test_native_float_reference.py')
-    cases = args.build/'cases'
+    cases = args.build/('frozen_confirmation_cases' if args.frozen_confirmation else 'cases')
     parameters = read(args.build/'baseline/baseline/native/native_headers/native_default_parameters.json')['parameters']
     yaml_parameters = next(iter(yaml.safe_load((tests.parent/'config/px4_aruco_landing.yaml').read_text()).values()))['ros__parameters']
     for name in ('baseline/vertical_headers/frozen_vertical_profiles.json',
@@ -124,6 +125,7 @@ def main():
     else:
         raise AssertionError('clock corruption was accepted')
     for scene, cfg in enumerate(configurations):
+        if args.frozen_confirmation and scene != 4: continue
         for tick in range(600):
             path = cases/f'common_scene_{scene}_tick_{tick}.json'; source = read(path)
             if args.prior_cases:
@@ -150,7 +152,9 @@ def main():
         np.array([math.cos(.005/2), math.sin(.005/2), 0, 0]),
         np.array([math.cos(-.007/2), 0, math.sin(-.007/2), 0]))]
     for scene, cfg in enumerate(configurations):
+        if args.frozen_confirmation and scene != 4: continue
         for method, label in enumerate(methods):
+            if args.frozen_confirmation and method != 6: continue
             name = f'method_{method}_scene_{scene}'; summary = read(cases/(name+'_summary.json'))
             assert summary['scene'] == scene and summary['method'] == method
             close(summary['initial'], initial, 1e-12)
@@ -407,7 +411,8 @@ def main():
                 'complete_period_s': statistics(period_times), 'window_api_s': statistics(planning_times),
                 'solver_api_s': statistics(solver_times), 'backend_s': statistics(backend_times)})
             print(name, summary['stop'], samples, 'INDEPENDENT_REPLAY_PASS', flush=True)
-    assert len(episodes) == 48 and len(sources) == 3600 and source_count == 723600
+    expected_episodes, expected_sources = (1, 600) if args.frozen_confirmation else (48, 3600)
+    assert len(episodes) == expected_episodes and len(sources) == expected_sources and source_count == 201*expected_sources
     result = {'pass': True, 'meaning': 'INDEPENDENT_TRACE_INTEGRITY_ONLY; controller outcome failures retained',
         'scope': 'SHARED_SYNTHETIC_VISUAL_POST_HANDOVER_PRECONTACT; not end-to-end final qualification',
         'episodes': episodes, 'counts': dict(counts), 'outcomes': dict(collections.Counter(e['stop'] for e in episodes)),

@@ -134,6 +134,9 @@ bool post_step(const PostcaptureState & s, const TerminalNominalControl & u,
   for(int j=0;j<4;++j){crossing=crossing||changed(begin.rho[j].z(),half.rho[j].z())||changed(half.rho[j].z(),end.rho[j].z());}
   if(ratio<=1.&&(!crossing||dt<=1e-8)){
     *out=fine;*integral=integrated;record->post_dt.push_back(dt*.5);record->post_dt.push_back(dt*.5);
+    // 只导出已接受的实际半步评价；不重新积分，也不把rejected trial当执行证据。
+    record->dwell_points.push_back({t+dt*.5,ContactPostcaptureEvaluator::sampled_quiet(true,half,m)});
+    record->dwell_points.push_back({t+dt,ContactPostcaptureEvaluator::sampled_quiet(true,end,m)});
     record->max_local_ratio=std::max(record->max_local_ratio,ratio);return true;
   }
   if(depth>=26){return false;}
@@ -143,6 +146,36 @@ bool post_step(const PostcaptureState & s, const TerminalNominalControl & u,
   *out=fine;*integral=left_i+right_i;return true;
 }
 }  // namespace
+
+std::optional<bool> ContactPostcaptureEvaluator::sampled_quiet(
+  bool contacted,const PostcaptureEvaluation & e,const TerminalNominalParameters & m)
+{
+  if(!e.normal_force_n.allFinite()||!std::isfinite(e.normal_force_n.sum())||(e.normal_force_n.array()<0.).any()||
+    !e.original.attitude_error_rad.allFinite()||!e.original.angular_rate_error_deck_radps.allFinite()||
+    !std::isfinite(m.deck_half_length_x_m)||m.deck_half_length_x_m<=0.||
+    !std::isfinite(m.deck_half_width_y_m)||m.deck_half_width_y_m<=0.){return std::nullopt;}
+  bool quiet=contacted&&e.normal_force_n.sum()>=.02&&e.original.attitude_error_rad.norm()<=.10&&
+    e.original.angular_rate_error_deck_radps.norm()<=.20;
+  for(int j=0;j<4;++j){
+    const auto & p=e.rho[j];const auto & v=e.relative_velocity[j];
+    if(!p.allFinite()||!v.allFinite()){return std::nullopt;}
+    quiet=quiet&&std::abs(p.z())<=.002&&std::abs(v.z())<=.01&&v.head<2>().norm()<=.02&&
+      std::abs(p.x())<=m.deck_half_length_x_m&&std::abs(p.y())<=m.deck_half_width_y_m;
+  }
+  return quiet;
+}
+
+std::optional<double> ContactPostcaptureEvaluator::sampled_contact_duration_s(
+  const PostcaptureStep & step,double dt_s)
+{
+  const double pre=step.precontact_duration_s;
+  if(!step.failure.empty()||!std::isfinite(dt_s)||dt_s<=0.||dt_s>.005||
+    !std::isfinite(pre)||pre<0.||pre>dt_s||
+    (step.first_contact&&!step.next.contacted)||
+    (!step.first_contact&&step.next.contacted&&pre!=0.)||
+    (!step.next.contacted&&pre!=dt_s)){return std::nullopt;}
+  return dt_s-pre;
+}
 
 bool ContactPostcaptureEvaluator::valid_identity(const PostcaptureCacheIdentity & i)
 {
@@ -262,7 +295,17 @@ bool ContactPostcaptureEvaluator::step(const PostcaptureState & s, const Termina
       double gap_lower=bound[0];for(int j=1;j<4;++j){gap_lower=std::min(gap_lower,bound[5*j]);}
       if(gap_lower>0.){return false;}
     }
-    if(depth>=20){unresolved=true;return false;}
+    if(depth>=20){
+      // 静态零rate且竖直速度非负并增长时，原RK4各竖直正项保持单调；
+      // 末端原gap严格正即可排除本叶，无需减小原数值比较预算或提前宣布接触。
+      if(ga>0.&&gb>0.&&motion.motion==TerminalSyntheticDeckMotion::kStatic&&
+        (u.body_rate_sp_frd_radps.array()==0.).all()&&
+        s.physical.velocity_com_ned_mps.z()>=0.&&
+        xa.physical.orientation_body_frd_to_ned.coeffs()==xb.physical.orientation_body_frd_to_ned.coeffs()&&
+        xa.physical.velocity_com_ned_mps.z()>=0.&&
+        xb.physical.velocity_com_ned_mps.z()>xa.physical.velocity_com_ned_mps.z()){return false;}
+      unresolved=true;return false;
+    }
     const double mid=(a+b)*.5;
     if(locate(a,mid,depth+1)){return true;}
     return !unresolved && locate(mid,b,depth+1);

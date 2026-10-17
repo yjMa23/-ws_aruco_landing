@@ -1,0 +1,11 @@
+# 独立物理接触合同构建
+
+先读CONTACT_PHYSICAL_CONTACT_CONTRACT，使用同一toolchain和依赖前缀；无新增依赖、生产publisher或运行参数。RUN=build/contact_physical_contact_contract_20261016。修改前冻结CONTACT_CONTINUOUS_DWELL_EXCLUSION索引、对应源码和所有原FAIL；preregistration.json在生成/执行新策略之前写入窗口/频率公式、原1s/.1N/100ms/20ms及原输入源SHA。
+
+新增test/contact_physical_contact_offline，CMake复用contact_actual_contact_offline所有原依赖/目标；新emit仅在旧emit生成物上按唯一锚点替换normal频率、Trace输入频率与测试名，原源码不写。共享normal_feedback_request默认8，新增显式frequency参数；Trace默认8并记录实际频率。新C++测试覆盖公式/固定频率、窗口包含两端/超界/缺失/非法/倒序/定结束；原反例测试保留。Python独立读者使用输入证据的频率重算公式，默认原8不变；新合同后评价独立计算窗口/原采样settled/连续未资格。
+
+从父冻结configure argv继承完整-D选项，仅新-S/-B和runtime路径，CONTINUE_AFTER_RECOVERY=OFF；两个新空目录各构建旧actual、原math/clock及新physical target。OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=1、TMPDIR=/run/user/1000、PYTHONDONTWRITEBYTECODE=1。完整controller运行不得与构建/压缩/独立大重放并行。使用父run_actual.py分别在新目录运行旧StaticFullActualCommandsDrivePhysicalContact及新STATIC_POSTCAPTURE_PHYSICAL_CONTACT入口；旧窗口GTest仍预期exit1，新合同独立后评价不重写这个历史分类。
+
+原默认轨迹须逐文件/所有ADOPT/原物理JSON同父，除真实耗时；新策略必须从原5m、600原forecast、真实previous及原history完整运行，原终点/握手20ms前缀须与旧源一致，只有新阶段控制可不同。保存完整请求、实际命令/状态、误差/力/能量/冲量/约束、失败和全周期mean/P95/P99/max。新/旧完整case用父seal_case_chunked/restore_case封存并实际逐成员恢复，再用当前独立math重积分及新窗口独立评价。连续正证书未完成不得报告接触合同成功。
+
+按AGENTS复用父已核固定依赖/VRX档案进行包隔离构建/测试，并另外运行本ROS-free目标；完整argv/env、退出/log、源码/二进制/数据及实际恢复SHA随索引交付。SYSTEM只记已验收事实，NEXT只留未完成项，README/OPERATIONS/HANDOFF同步，原所有运行禁令不变。

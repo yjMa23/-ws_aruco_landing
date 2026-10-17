@@ -107,7 +107,7 @@ def audit_bound(cases):
     assert statuses['infeasible']==2 and statuses['large_ball']==4 and statuses['short_unreachable_capture']==2
     short=json.loads((cases/'short_unreachable_capture_binding.json').read_text())
     assert not (cases/'short_unreachable_capture_result.json').exists() and short['vertical_separation']>0
-    vertical_path=Path(__file__).resolve().parents[1]/'contact_vertical_reachability_offline/test_vertical_reference.py'
+    vertical_path=Path(__file__).resolve().parents[1]/'contact_vertical_reachability_offline/test_coupled_reference.py'
     spec=importlib.util.spec_from_file_location('independent_vertical_bound',vertical_path);vertical=importlib.util.module_from_spec(spec);spec.loader.exec_module(vertical)
     with decimal.localcontext() as ctx:
         ctx.prec=70

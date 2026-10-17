@@ -46,7 +46,7 @@ struct ContactTerminalCandidateInput
   bool use_delayed_validated_history{false};  // 仅offset1显式预留：原相邻验证history移位，默认cold不变。
   bool use_fixed_step_validated_refinement{false};  // 仅预留同请求已验证primal收紧；nominal/默认MERIT不变。
   bool use_fixed_step_nominal{false};  // 显式离线nominal全步；原初值/history及所有门保持，默认MERIT。
-  bool use_cold_gap_reservation{false};  // 仅offline Center/保持预测消融offset0非certifying gap预留；无合格history才cold，默认不变。
+  bool use_cold_gap_reservation{false};  // 仅offline offset0非认证预留；相邻lower按当前参考重表达，原cold预留已启用的脚留未来正余量。
 };
 /** @brief 所有witness归属必须与当前反馈完全相同；不是控制权或PX4采用证明。 */
 struct ContactTerminalContext
@@ -104,11 +104,11 @@ public:
     double duration_s);
   /**
    * @brief 以原四足终端速度界和固定步RK4线性松弛计算COM竖直必要条件。
-   * @param initial 原COM/初始p/v/姿态球与物理参数，单位m、m/s、rad。
+   * @param initial 原COM/初始p/v/姿态球、actual previous及推力/率误差与物理参数，单位m、m/s、rad、N。
    * @param terminal 原guard准备的deck pose/twist及误差球；不读取未来actual state。
    * @param active_steps 原N∈[1,20]，每步.05s；时间球非零或姿态域外只返回未排除。
    * @return 正位置/速度分离才排除；非法/overflow无数值，不产生候选、命令或状态副作用。
-   * @note 精确松弛、适用域和外扩见CONTACT_VERTICAL_CAPTURE_REACHABILITY。
+   * @note 原末速度LP、自由/逐步界及跨步slew对偶取min；推导见CONTACT_SLEW_COUPLED_CAPTURE。
    */
   static ContactVerticalReachabilityResult screen_vertical(
     const ContactUncertaintyInput & initial, const ContactUncertaintyInput & terminal,

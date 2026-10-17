@@ -210,7 +210,8 @@ bool TerminalSyntheticDeckTrajectory::validate(
     static_cast<std::size_t>(TerminalNominalModel::kNominalHorizonSteps + 1);
   const bool estimated = !trajectory.known_synthetic &&
     (trajectory.prediction_contract == kSimulationJointPredictionContract ||
-    trajectory.prediction_contract == kControllerDevelopmentPredictionContract);
+    trajectory.prediction_contract == kControllerDevelopmentPredictionContract ||
+    trajectory.prediction_contract == kSingerJointPredictionContract);
   if (!trajectory.known_synthetic && !estimated) {
     set_reason(reason, "known_synthetic must be true");
     return false;

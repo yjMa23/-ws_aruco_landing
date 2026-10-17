@@ -7,6 +7,7 @@
 
 #include <acados/utils/types.h>
 #include <acados/ocp_nlp/ocp_nlp_sqp.h>
+#include <acados/ocp_qp/ocp_qp_hpipm.h>
 #include <acados_c/ocp_nlp_interface.h>
 #include <blasfeo_d_aux.h>
 #include <hpipm_d_ocp_qp.h>
@@ -345,10 +346,12 @@ public:
       h = Eigen::MatrixXd(h.selfadjointView<Eigen::Lower>());
       blocks.emplace_back(h.data(), h.data() + h.size());
       if (!h.allFinite()) {throw std::runtime_error("nonfinite curvature Hessian");}
-      Eigen::MatrixXd t = Eigen::MatrixXd::Zero(size, m);
-      t.bottomRows(14) = z;
+      // Z(k)仅依赖此前控制；未来控制列恒为零，完整4N维谱与rho仍保持原门。
+      const int active = k < n ? 4 * (k + 1) : m;
+      Eigen::MatrixXd t = Eigen::MatrixXd::Zero(size, active);
+      t.bottomRows(14) = z.leftCols(active);
       if (k < n) {t.block(0, 4 * k, 4, 4).setIdentity();}
-      reduced.noalias() += t.transpose() * h * t;
+      reduced.topLeftCorner(active, active).noalias() += t.transpose() * h * t;
       if (k < n) {
         Eigen::Matrix<double, 14, 14> a;
         Eigen::Matrix<double, 14, 4> b;
@@ -729,6 +732,13 @@ public:
     auto * config = terminal_landing_acados_get_nlp_config(capsule_);
     auto * dims = terminal_landing_acados_get_nlp_dims(capsule_);
     auto * input = terminal_landing_acados_get_nlp_in(capsule_);
+    auto * options = static_cast<ocp_nlp_sqp_opts *>(terminal_landing_acados_get_nlp_opts(capsule_));
+    auto * qp_options = static_cast<ocp_qp_xcond_solver_opts *>(options->nlp_opts->qp_solver_opts);
+    // 原正定冻结QP在条件centering切换中循环；保留普通Mehrotra，容差/上限不变。
+    // v0.4.0通用qp_cond_*会误入condensing，故直接使用已固定的HPIPM接口。
+    int conditional_correction = 0;
+    auto * qp_config = config->qp_solver->qp_solver;
+    qp_config->opts_set(qp_config, qp_options->qp_solver_opts, "cond_pred_corr", &conditional_correction);
 
     TerminalAugmentedState initial;
     initial.state = request.x0;
@@ -1315,6 +1325,9 @@ TerminalSolveResult TerminalNmpcSolver::solve_impl(
         terminal_landing_acados_get_nlp_opts(impl_->capsule_));
       attempt.eval_residual_at_max_iter = options->eval_residual_at_max_iter;
       attempt.configured_max_iterations = options->max_iter;
+      const auto * qp_options = static_cast<const ocp_qp_xcond_solver_opts *>(options->nlp_opts->qp_solver_opts);
+      attempt.qp_conditional_prediction_correction = static_cast<const ocp_qp_hpipm_opts *>(
+        qp_options->qp_solver_opts)->hpipm_opts->cond_pred_corr;
       if (status == ACADOS_SUCCESS) {
         attempt.final_output_iterate_index = attempt.sqp_iterations;
         attempt.cached_residual_iterate_index = attempt.sqp_iterations;

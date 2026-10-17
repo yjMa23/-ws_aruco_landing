@@ -1,0 +1,15 @@
+# 相邻参考重表达共同执行构建与数据验收
+
+先读AGENTS、[本轮合同](../reference/CONTACT_REFERENCE_TRANSPORT_COMMON.md)、SYSTEM14.52及CONTACT_ADJACENT_RESERVATION_EVIDENCE_INDEX。RUN build/contact_reference_transport_common_20261015，运行数据/run/user/1000/contact_reference_transport_common_20261015；仅显式ROS-free离线，不stage/commit/push或启动SITL/在线/实机。
+
+固定GCC11/C++17、CMake3.22、Eigen/GTest、Python3.10/NumPy/PyYAML，acados43354449192aa51557abda37d1bc17d907077354及原HPIPM/BLASFEO。三个generated目录/so及common72点preflight直接从父索引核SHA，不重新生成替代库。OSQP1.0.0/OsqpEigen0.11.2与PX4 native头同旧共同矩阵，不安装升级。
+
+配置沿build/contact_common_weight_matrix_20261015各成本实际configure argv，只替换-B至本轮新空路径。保留CONTACT_CANDIDATE_RESERVATION、DEFER_TRACE_EXPORT、REFRESH_HANDOVER_ANCHOR、FIXED_STEP_REFINEMENT/NOMINAL、SLEW_RECOVERY、GENERATE_OPPORTUNITIES、LONGEST_HORIZON_FIRST、RECORD_TERMINATION_PERIODS、BOUNDED_SEARCH、COLD_GAP_RESERVATION和COMPACT_SUCCESS_EXPORT原ON，绑定对应COMMON_CONSTRAINT_PREFLIGHT。构建contact_common_mission_test及period目标，核compile_commands无test-control宏，再运行^contact_common_mission_test$完整48任务。
+
+所有shell设置TMPDIR=/run/user/1000、PYTHONDONTWRITEBYTECODE=1；计时加OMP_NUM_THREADS=1、OPENBLAS_NUM_THREADS=1。不与构建/压缩/其它实验并行。run.py保存argv/env/cwd/exit/log/SHA；失败另目录/标签，不覆盖。实际构建/测试/独立命令以本RUN command.json/build_plan为准。
+
+独立复用test_common_mission_reference.py的command-boundary/slew-recovery/general-opportunities口径、period完整记录审计、retention/4N、全部采用nominal/actual lower重放和原51 baseline字节比较。三个成本重复source必须实际同SHA。相关capture/period/search及9恢复场景严格记录过滤范围、进程与源，所有当前/原FAIL保留。若采用逐恢复定义运行，完整逐进程输出先封存/真实恢复后再回收自身重复成功副本，合并manifest不能遗漏任何case/源/耗时。
+
+先按父manifest估算峰值。可从CONTACT_ADJACENT_RESERVATION的cohort与中间IMPACT及更早paired档案实际恢复核SHA后回收自身成功导出/对象副本；不能删失败输入或原baseline腾空间。首次全矩阵仍由C++实际生成共同source/执行输出，不预填旧输出。只有运行和独立重放完成后才去重。封存采用旧基准完整archive + 新delta + 完整logical manifest，逐成员真实写出/fsync/重读SHA；三者缺一不可。源码/实际binary/对象/依赖/命令和本轮I/O合同各自保留，索引自身与metadata循环hash分开。
+
+每个成本及相关回归验收后再更新事实源/未完成计划/根与包README/OPERATIONS/交接和索引。最终完整离线还须观测→估计→可信时域→一般窗口→四态→NMPC→执行/真实采用命令接触surrogate逐项完成，不能凭144任务或已见域0miss标ACHIEVED。
