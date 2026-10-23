@@ -1,0 +1,247 @@
+{
+  "status": "CONTINUOUS_NECESSARY_PASS_ACTUAL_RESTORE_CLOSED",
+  "run": "build/contact_causal_taylor_endpoint_closure_20261023",
+  "decision": {
+    "status": "CONTINUOUS_NECESSARY_GATE_PASS_CAUSAL_BASE_MATH_ONLY",
+    "development_only": true,
+    "pass_math": true,
+    "necessary_window_gate_pass": true,
+    "new_endpoint_queries": 2750,
+    "inherited_direct_point_queries": 1100,
+    "maximum_new_support_gap": 6.822857419747137e-14,
+    "original_continuous_window_s": [
+      0,
+      0.11
+    ],
+    "parent_continuous_window_s": [
+      0,
+      0.13
+    ],
+    "new_continuous_window_s": [
+      0,
+      0.16
+    ],
+    "remaining_after_assumed_50ms_s": 0.11,
+    "Tc_s": 0.1,
+    "remaining_after_original_source_286453596ms_s": 0,
+    "assumed_delay_not_actual_adoption": true,
+    "causal_base_mathematical_closure_pass": true,
+    "original_causal_Taylor_formulas": 3600,
+    "GT_development_points": 1203,
+    "GT_violations": 0,
+    "source_registered": false,
+    "H_s": 0,
+    "source_gate_pass": false,
+    "actual_reachable_adoptable_window_qualified": false,
+    "full_offline_goal_pass": false,
+    "wall_scopes_s": {
+      "new_2750_endpoint_oracle": 13.533009733073413,
+      "independent_2750_audit": 162.8982530431822,
+      "zero_LP_Taylor_closure": 0.39029652485623956,
+      "independent_Taylor_closure": 4.649788098875433,
+      "postmath_development_GT": 1.630977159831673
+    },
+    "next_required": "Freeze one251-frame causal source cost diagnostic, including cold init,193,long loss/reacapture and all output; 3850 endpoint supports must later be computed online, never free."
+  },
+  "evidence": {
+    "build/contact_causal_taylor_endpoint_GT_20261023/actual_execution_receipt.json": {
+      "bytes": 406,
+      "sha256": "6f0a1a58e0b218e8715b56b84fa67cd5b77107f28fdf135f338a73b788dfb5cf"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/actual_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/actual_stdout.log": {
+      "bytes": 3652,
+      "sha256": "879674212d93466144c6308397900ccf3c9f82c063c9aa6a8e933a2eff234e3d"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/development_evaluation/errors.csv.xz": {
+      "bytes": 356200,
+      "sha256": "a5fa4436a7947cd77ebb41f4ff3bb1a66b223ecb889e88cd778d1354605f5dce"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/development_evaluation/report.json": {
+      "bytes": 5206,
+      "sha256": "2b03bb18bcd879dc72e976e5edc38a3a83dcc86e142b6cac76b6cf7dd1e1a3c3"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/evaluate_closed_variant.py": {
+      "bytes": 7571,
+      "sha256": "c4793911773526018f79b39d2c722eedd84b5042f0162a6807131183d9c59e77"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/evaluation_inputs/canonical_profiles.csv": {
+      "bytes": 1003,
+      "sha256": "a2848882a33d299cf962d709dd4471d0da2d5f7d1651fac8875066e2f96343ca"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/evaluation_inputs/prefixes.json": {
+      "bytes": 6099,
+      "sha256": "7c82834db01f0fc208081bd6154c3430dad6653e1ff61ebfce30731535910a50"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/evaluation_inputs/static_100.json": {
+      "bytes": 27751,
+      "sha256": "94246d5787255173d63191bdb67aae00e2d6833607f3267fc3ca35ec76e1bb9d"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/evaluation_protocol_before_execution.json": {
+      "bytes": 33193,
+      "sha256": "2a60b58acce9ee0790b4229497915c3bc69a8daca3f136551ae0c93733dcbfbb"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/geometry_native.jsonl.xz": {
+      "bytes": 113224,
+      "sha256": "d742a7d9f1bb1c15c4e1d4f7937744f33b79632d4eea6ed767a663b60a76784b"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/independent_math_actual.exit.json": {
+      "bytes": 575,
+      "sha256": "f65436697116f91248ca443975c6f7a7c06f71c625e83e61136cea7d3f8bb280"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/independent_math_report.json": {
+      "bytes": 1667269,
+      "sha256": "e67125548c2600237ce3ad292c8039070f411e66cb89cfc130fd04119420fb26"
+    },
+    "build/contact_causal_taylor_endpoint_GT_20261023/protocol_before_implementation.json": {
+      "bytes": 883,
+      "sha256": "ab186ffb02e9719e137aea3cd9101212a94d8198a886953394d62639372d0df3"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/CONTACT_CAUSAL_TAYLOR_ENDPOINT_CLOSURE_BUILD_before_implementation.md": {
+      "bytes": 1720,
+      "sha256": "1584866cca43ccc4f80dc01343331518aaa9012c7c0392e01f53d1dce8b77a6e"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/CONTACT_CAUSAL_TAYLOR_ENDPOINT_CLOSURE_before_implementation.md": {
+      "bytes": 3134,
+      "sha256": "0ae7091610c4e7ba81976562dbfa6412de8072c7c73a29533956f85522844e3c"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/actual_command_before_execution.json": {
+      "bytes": 494,
+      "sha256": "d1e19af9701b5156f128e0ce59cb7aa00aa0299e9f6ad087560a6fdcd01ef6f2"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/actual_execution_receipt.json": {
+      "bytes": 444,
+      "sha256": "1100f2abf34a52d21e51679def50042ddff14f3fb05de7ff5dd1e9aeb4b7dbe7"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/actual_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/actual_stdout.log": {
+      "bytes": 95,
+      "sha256": "b1825370028633ae47c825afe29805ccac9d2448256ade5050af5e2a56d182d1"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/curvature_cells.json.xz": {
+      "bytes": 5480,
+      "sha256": "960a0b07cf1307400df5e355e9f3f5429737dd641f66fbc6175889c61fa11037"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/execution_receipt.json": {
+      "bytes": 281,
+      "sha256": "f00068a1e798a6a110a6f4d680a41adfbea16ba3f957615a0d93bf9bdc82cad4"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/final_decision.json": {
+      "bytes": 1392,
+      "sha256": "a8f71cb035ffcad8654cde098f6756517fa3177ee3b3289eee63bbffe7780443"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/gate_report.json": {
+      "bytes": 4323,
+      "sha256": "ec63900f645d136ed81843db2c4092062706ef25b14f3f8cddc65c5abf8a8a80"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/geometry_command.json": {
+      "bytes": 280,
+      "sha256": "f6473f3b9a41227b1c8db4d6937e1750f957bd6638f04055c82736595438ddce"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/geometry_export_frozen": {
+      "bytes": 252128,
+      "sha256": "e467e44415abf6617e30faac6887e79b7318a0d0ea204acba33333461f66fa4b"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/geometry_native.jsonl.xz": {
+      "bytes": 47532,
+      "sha256": "ff1f89eacce36b5709b9418755b44126ef1afa76ac9e9d64691295bbb725fab4"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/geometry_native_receipt.json": {
+      "bytes": 384,
+      "sha256": "54c537143d1765061bd959c2deb75d0f7ea74322fa3797a9e6ba99014d461425"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/geometry_requests.jsonl.xz": {
+      "bytes": 35544,
+      "sha256": "4d06e81c51117f5372a86d3339acac164b9127dcf151e092058e8a4e7fabb3bc"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/geometry_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/implementation_before_execution.json": {
+      "bytes": 384,
+      "sha256": "7736548dd2509100ada8e47cae4349a8bbfb1acd58c6cd0f9c12f4f3f25132b6"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/independent_execution_receipt.json": {
+      "bytes": 575,
+      "sha256": "f65436697116f91248ca443975c6f7a7c06f71c625e83e61136cea7d3f8bb280"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/independent_implementation_before_execution.json": {
+      "bytes": 505,
+      "sha256": "44954b982fbd93f5d2e2253f68a542c6b5fe817059105da4b57c71b764e5b90b"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/independent_report.json": {
+      "bytes": 1667269,
+      "sha256": "e67125548c2600237ce3ad292c8039070f411e66cb89cfc130fd04119420fb26"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/independent_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/independent_stdout.log": {
+      "bytes": 146,
+      "sha256": "3656b4fa82e01f0cb7f8fb4ec663981d650826f1d93692ec64f05f4a4fe6db5a"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/intersection_errors.json.xz": {
+      "bytes": 35204,
+      "sha256": "f54ee698acf67ccf433db38fda81029b02e9febccd075262a167415f466d1b05"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/literal_protection.json": {
+      "bytes": 26906,
+      "sha256": "e07e34d9d8802079caad88cf12c11ebba9b540ce2c5efb11c2d4541b73db8a01"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/next_source_cost_readonly_audit.json": {
+      "bytes": 31143,
+      "sha256": "e1aa9a68049f9e4862135c0c2c8447498e91bfa12728349d5594e799b1913bbd"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/producer_source_before_execution.json": {
+      "bytes": 345,
+      "sha256": "26895d11e423f000f841542c54a61800fdb11833413f585eda4538e7ca3aa8d8"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/producer_unit.log": {
+      "bytes": 102,
+      "sha256": "e12a56c19ce90285f0dcb68bdf610a90de5f9321345a4e7c141ab43ab3269bc4"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/producer_unit_receipt.json": {
+      "bytes": 143,
+      "sha256": "b8059864347b37eff50ca8a297bdd5cdabc2023840723481ac0526976f547ebb"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/protocol_before_implementation.json": {
+      "bytes": 5478,
+      "sha256": "b793a017075e0ea7a340037eed44616314fd117772faa87f061ccc22465527a1"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/reader_unit.log": {
+      "bytes": 107,
+      "sha256": "60eb45c61d29405d31f57bcac060f494aa84c35d1828c6aa79b71bf586872300"
+    },
+    "build/contact_causal_taylor_endpoint_closure_20261023/reader_unit_receipt.json": {
+      "bytes": 149,
+      "sha256": "9f517dc1fdbf5481095f02d5140dc88e1a61a4b1e3b34ef937d0c15102499442"
+    }
+  },
+  "delivery": {
+    "pass_actual_restore": true,
+    "archive": "build/contact_endpoint_causal_window_delivery_20261023/contact_endpoint_causal_window_evidence_20261023.tar.xz",
+    "archive_bytes": 82177816,
+    "archive_sha256": "26fffd5ae1c318e713c20bc8379531a17c49062d7e780a2fc359b294e15eae9f",
+    "manifest_sha256": "7e49983dffd4ab9422420a1bd58bdcc41d11bb877f6f9fa9464f28704ed7ec1b",
+    "payload_files": 1368,
+    "payload_bytes": 215293122,
+    "restored": "build/contact_endpoint_causal_window_delivery_20261023/actual_restore",
+    "all_bytes_mode_fsync_reopen_verified": true,
+    "parent_dependency_preserved": true,
+    "not_clean_machine_qualification": true,
+    "H_s": 0,
+    "full_offline_goal_pass": false,
+    "archive_index_is_preseal_snapshot": true,
+    "shared_archive_for_endpoint_and_causal_base_closure": true
+  },
+  "source_gate_pass": false,
+  "full_offline_goal_pass": false
+}

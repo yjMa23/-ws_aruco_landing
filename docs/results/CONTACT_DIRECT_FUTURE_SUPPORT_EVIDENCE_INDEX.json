@@ -250,6 +250,14 @@
     "not_clean_machine_qualification": true,
     "H_s": 0,
     "full_offline_goal_pass": false,
-    "archive_index_is_preseal_snapshot": true
+    "archive_index_is_preseal_snapshot": true,
+    "postseal_restored_checks": {
+      "path": "build/contact_direct_future_delivery_20261023/restored_checks_receipt.json",
+      "sha256": "e9d842ecbdab3c1a3bdf926188e5af41a8a0b5841a7cb2bedd6944a3cf5751f8",
+      "pass_": true,
+      "reader_unit": 9,
+      "native_assertions": 6,
+      "no_new_LP": true
+    }
   }
 }

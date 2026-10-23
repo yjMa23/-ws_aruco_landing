@@ -1724,3 +1724,14 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 2026-10-23，先冻CONTACT_DIRECT_FUTURE_SUPPORT/BUILD与1100固定d0查询，无旧K/段/solver搜索。真实1100原始dual全非负，独立完整行/RHS/精确可行下界/残差/紧致性全过，max gap1.006487e-13；独立80位方向/pad/两参考精确相加时钟、叶并集与点脚点几何通过。150/160ms预算4.890722/4.992742mm，原覆盖cell29/31为5.199986/5.328489mm；点必要5mm及1µm改善门过。点和cell覆盖域不同，不是新连续窗证明，最新连续仍[0,130ms]、假定50ms后80ms<Tc100ms。下一仅另冻6cell端点曲率构造，不接源/新cal/test。
 
 外层整个离线诊断6.350783s、独立核67.568890s，非完整因果源50ms或控制链资格；80 Python、53 GTest及16接纳断言通过，共享数学/旧源未改。原失败/输入/全部计时保留，H0/未注册/可达采用与完整goal未通过。见CONTACT_DIRECT_FUTURE_SUPPORT_VALIDATION/EVIDENCE_INDEX；物理/窗口合同及最终观测→NMPC→原plant接触驻留/恢复、未见controller和公平矩阵均保持。
+
+
+## 14.127 固定端点曲率：完整必要连续窗达到160ms
+
+2026-10-23，先冻CONTACT_ENDPOINT_CURVATURE_ENVELOPE/BUILD，固定五点2750新查询与已证两点1100引用；原raw dual全非负，独立完整矩阵/版本/精确可行lower/残差紧致性全过，max gap6.822857e-14。七端点与原cell误差d2弦余项、194cell/all-d1d2字面保护及完整200几何通过，理想窗110→130→160ms，假定50ms后60→80→110ms，新必要门过Tc100ms；原286.453596ms source后仍0。新oracle完整wall13.533010s、独立核162.898253s，不是源50ms或真实采用资格。该阶段尚继承离线poly前缀/d2，后续14.128闭合到原因果Taylor，未重跑旧K/39600/7308。见CONTACT_ENDPOINT_CURVATURE_VALIDATION/EVIDENCE_INDEX。
+
+## 14.128 原因果Taylor基底的0-LP连续闭合
+
+2026-10-23，先冻CONTACT_CAUSAL_TAYLOR_ENDPOINT_CLOSURE/BUILD，固定[.11,.13]桥（左Taylorcell21、右direct.13、曲率为Taylor22..25并集）及后6格同Taylor d2，0新LP。独立原raw193身份/3600 Taylor公式/全保留叶物理J、十格Fraction曲率/交集、190cell及全d1d2字面保护、200格原几何与0连通160ms/假定50ms剩110ms均通过；未读取禁止poly连续误差输入。末格4.992925mm<原5mm。证明数学输入可由原因果状态/物理界和3850直接端点取得，不证明实时源/可达采用；在线仍须实际重算全部端点与初始化/更新/重捕获/输出。
+
+本步完整wall.390297s、独立核4.649788s，原两段支持6.350783/13.533010s另存；后置三个variant共1203已见development GT的误差/四球/脚点/false-safe违反全0，非新cal/test或未见controller。本轮112 Python/53 GTest/32接纳断言通过，共享数学/旧源未改、原失败/输入保留。下一按唯一NEXT先冻251因果成本诊断，现有源predict均74.841947ms占79.278456ms约94.4%、五冷启动initialize均1907.300869ms；其source计时仍缺真实上游/队列/owner/NMPC/采用/plant。H0/未注册/完整goal保持未通过，见CONTACT_CAUSAL_TAYLOR_ENDPOINT_CLOSURE_VALIDATION/EVIDENCE_INDEX。

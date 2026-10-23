@@ -17,3 +17,7 @@ add_executable(point_probe point_probe.cpp ../contact_native_continuous_offline/
 target_compile_options(point_probe PRIVATE -O2 -fno-fast-math -ffp-contract=off)
 target_link_libraries(point_probe PRIVATE fixed_leaf nlohmann_json::nlohmann_json)
 add_test(NAME direct_future_point_test COMMAND point_probe --self-test)
+add_executable(endpoint_directions endpoint_directions.cpp ../contact_native_continuous_offline/current_state_taylor.cpp)
+target_compile_options(endpoint_directions PRIVATE -O2 -fno-fast-math -ffp-contract=off)
+target_link_libraries(endpoint_directions PRIVATE fixed_leaf nlohmann_json::nlohmann_json)
+add_test(NAME endpoint_curvature_direction_test COMMAND endpoint_directions --self-test)

@@ -1,0 +1,239 @@
+{
+  "status": "CONTINUOUS_NECESSARY_PASS_ACTUAL_RESTORE_CLOSED",
+  "run": "build/contact_endpoint_curvature_envelope_20261023",
+  "decision": {
+    "status": "CONTINUOUS_NECESSARY_GATE_PASS_CAUSAL_BASE_MATH_ONLY",
+    "development_only": true,
+    "pass_math": true,
+    "necessary_window_gate_pass": true,
+    "new_endpoint_queries": 2750,
+    "inherited_direct_point_queries": 1100,
+    "maximum_new_support_gap": 6.822857419747137e-14,
+    "original_continuous_window_s": [
+      0,
+      0.11
+    ],
+    "parent_continuous_window_s": [
+      0,
+      0.13
+    ],
+    "new_continuous_window_s": [
+      0,
+      0.16
+    ],
+    "remaining_after_assumed_50ms_s": 0.11,
+    "Tc_s": 0.1,
+    "remaining_after_original_source_286453596ms_s": 0,
+    "assumed_delay_not_actual_adoption": true,
+    "causal_base_mathematical_closure_pass": true,
+    "original_causal_Taylor_formulas": 3600,
+    "GT_development_points": 1203,
+    "GT_violations": 0,
+    "source_registered": false,
+    "H_s": 0,
+    "source_gate_pass": false,
+    "actual_reachable_adoptable_window_qualified": false,
+    "full_offline_goal_pass": false,
+    "wall_scopes_s": {
+      "new_2750_endpoint_oracle": 13.533009733073413,
+      "independent_2750_audit": 162.8982530431822,
+      "zero_LP_Taylor_closure": 0.39029652485623956,
+      "independent_Taylor_closure": 4.649788098875433,
+      "postmath_development_GT": 1.630977159831673
+    },
+    "next_required": "Freeze one251-frame causal source cost diagnostic, including cold init,193,long loss/reacapture and all output; 3850 endpoint supports must later be computed online, never free."
+  },
+  "evidence": {
+    "build/contact_endpoint_curvature_envelope_20261023/CONTACT_ENDPOINT_CURVATURE_ENVELOPE_BUILD_before_implementation.md": {
+      "bytes": 5162,
+      "sha256": "c46910b917b4ecb2fb67f7f85ef6e22f653ad95841c6216952ef8cbaddf9d1b4"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/CONTACT_ENDPOINT_CURVATURE_ENVELOPE_before_implementation.md": {
+      "bytes": 6372,
+      "sha256": "8f2204e1b2d0d37eb96fa891d1b17b9576af297262f5530f680b8e2b8201f96b"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/actual_command_before_execution.json": {
+      "bytes": 1065,
+      "sha256": "a23b99db280d96c3ce4aeb28d5e36e59e4ece1e31d56ff87cc64547e610d2d2b"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/actual_execution_receipt.json": {
+      "bytes": 1289,
+      "sha256": "47d365bd7afd2a08bb063945c5820f1c8665e07f9f9c542111903c7625753fb7"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/actual_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/actual_stdout.log": {
+      "bytes": 91,
+      "sha256": "3b5b1979efaf62354a058f5515a401b5089fa9e2b1acda3c54d8e100060a30f8"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/build.log": {
+      "bytes": 3459,
+      "sha256": "27f5da6a56b5499397d0851aef96e4cb5f0fbc89d666a78836848edd36d605a9"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/build_receipt.json": {
+      "bytes": 379,
+      "sha256": "b99900034a2d86da2fb2d078820268e398acfc33ddfee2c1b31a37d9e9f90724"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/configure.log": {
+      "bytes": 802,
+      "sha256": "4c0f56d53b5ca4fafb56c2b33ab6834821fb9f1070790b310e0894f9e0bbdbe9"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/configure_receipt.json": {
+      "bytes": 608,
+      "sha256": "fac6c7d36d740de0e4ea342745313cc6b15ee4c41301dfe5f5984a13006b0eb3"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/ctest.log": {
+      "bytes": 1065,
+      "sha256": "a08ea784c06cef12c04a4bbe65b37420a53c7ff156819ebdc03c5eae1e63269c"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/ctest_receipt.json": {
+      "bytes": 400,
+      "sha256": "345ca82114de0911fe6187e1a0659161c74f2bd6cba2ec5d63c4b30b3471cd3b"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/curvature_cells.json.xz": {
+      "bytes": 5332,
+      "sha256": "a887efdb8dd449ff015c366096d16a47115b14a4030b92985f8421573096e302"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/direction_command.json": {
+      "bytes": 281,
+      "sha256": "5f355b8e47241f5e8671f4f7fec142d8be7d5f436ac2ef063fd4cc7512479168"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/direction_native.jsonl.xz": {
+      "bytes": 410696,
+      "sha256": "692586b690c4b3874de950ca753a8b75003aa8c782b34f6ff60b54fcadd0facc"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/direction_native_receipt.json": {
+      "bytes": 389,
+      "sha256": "84bfa55169a0ac63910d164cffbe1ba69d4f9104d6cdb7ed73b2c196b12ba0d8"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/direction_requests.jsonl.xz": {
+      "bytes": 93132,
+      "sha256": "5410134380c7e1120bc8f17d925bfc9a72488524eb52147f0ef83e13b2860838"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/direction_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/endpoint_errors.json.xz": {
+      "bytes": 1116,
+      "sha256": "aea79334d7c58bfe7eeaf73adbba1c85bc5d2d3f948c8589fdf0e363c58cadd4"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/execution_receipt.json": {
+      "bytes": 60300,
+      "sha256": "04510c81f7e0c26cac715a499fc6c123059eacd88224e71f44604c44170f251b"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/final_decision.json": {
+      "bytes": 1392,
+      "sha256": "a8f71cb035ffcad8654cde098f6756517fa3177ee3b3289eee63bbffe7780443"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/gate_report.json": {
+      "bytes": 5565,
+      "sha256": "2f14394e7f714dc239fbdcb9110acd3fba8e5842bb4488879d4c0df2ebde15fa"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/geometry_command.json": {
+      "bytes": 277,
+      "sha256": "d9bcccae05342f3dab6a541a8db6ca6f57337339ca2273d2fafe3bb4b1076511"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/geometry_export_frozen": {
+      "bytes": 252128,
+      "sha256": "e467e44415abf6617e30faac6887e79b7318a0d0ea204acba33333461f66fa4b"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/geometry_native.jsonl.xz": {
+      "bytes": 62596,
+      "sha256": "e4f89cac8454f1eee10338c7a3dffc85253effc655c723cc2e98e828c2c03510"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/geometry_native_receipt.json": {
+      "bytes": 384,
+      "sha256": "98b69231ae8648eb6eea8a05e7e717fca5a3723044714645446bcfa422cbf9d4"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/geometry_requests.jsonl.xz": {
+      "bytes": 50888,
+      "sha256": "ab08bb455694814f30e7b5e2e1ffa9a4435f90c54fa8966b35a79fb07e6ae3c8"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/geometry_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/implementation_before_execution.json": {
+      "bytes": 750,
+      "sha256": "5962ec370d373400187dc8a04e71ea4bfe7f626066a73e2f640337d45522a4f9"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/independent_execution_receipt.json": {
+      "bytes": 568,
+      "sha256": "c0ec704569ccb449e77961330722838a2a4a8f6055fc5e3eb20926502c6abc0f"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/independent_implementation_before_execution.json": {
+      "bytes": 499,
+      "sha256": "bc60da31e410546167ae6b044cd6e0b61b5a61064832222c25a2514a34f3ddc4"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/independent_report.json": {
+      "bytes": 18888518,
+      "sha256": "fd13e1195d7c4591d4499c0652c118ea6cc78a1875ec1c8259f9dc8d6c05a335"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/independent_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/independent_stdout.log": {
+      "bytes": 149,
+      "sha256": "49bb9c073f0ee975ebdbf76e3e9ee77624260e658762e472728959e2723205af"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/intersection_errors.json.xz": {
+      "bytes": 50564,
+      "sha256": "9b544fb4be52cb52fcceb4338353e74a386db062efbec24cf2f124aec58aaaa3"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/literal_protection.json": {
+      "bytes": 26906,
+      "sha256": "03f6fb5dd2cc75ecbb896a11980b01a5d7b4e5bc36a2b548eeb36790f369ad11"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/producer_source_before_build.json": {
+      "bytes": 666,
+      "sha256": "fab3adf7e875a8f112152cbcc61efcc19d70c5e1b89a899fa4cf24c469620491"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/producer_unit.log": {
+      "bytes": 105,
+      "sha256": "edeba64586ee9093bd5c9ad87261636bfc2c2356816129fbbd0030d8f923abf1"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/producer_unit_receipt.json": {
+      "bytes": 323,
+      "sha256": "969a3a5054f25760e3b226593fc878810c8ba20a8a6dc0182c2bc22364900def"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/protocol_before_implementation.json": {
+      "bytes": 7764,
+      "sha256": "773b379cb650e33bb40f4495c657d120cd0b5c077cbf1203ee29bd0ce475fb63"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/reader_unit.log": {
+      "bytes": 111,
+      "sha256": "663824c9e47216a481c4b1cd14fcf5a2d9af79ec0d69713964c3a2be5524a1c0"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/reader_unit_receipt.json": {
+      "bytes": 148,
+      "sha256": "e7941ad44934db5fb84b2e4cb779cc3e19adb1591dc29c83055380f7930b033f"
+    },
+    "build/contact_endpoint_curvature_envelope_20261023/support_raw.jsonl.xz": {
+      "bytes": 11363364,
+      "sha256": "91badc2ffd49260e7c14619dee2842e749c8b28517482cf8a52678e7a1acf821"
+    }
+  },
+  "delivery": {
+    "pass_actual_restore": true,
+    "archive": "build/contact_endpoint_causal_window_delivery_20261023/contact_endpoint_causal_window_evidence_20261023.tar.xz",
+    "archive_bytes": 82177816,
+    "archive_sha256": "26fffd5ae1c318e713c20bc8379531a17c49062d7e780a2fc359b294e15eae9f",
+    "manifest_sha256": "7e49983dffd4ab9422420a1bd58bdcc41d11bb877f6f9fa9464f28704ed7ec1b",
+    "payload_files": 1368,
+    "payload_bytes": 215293122,
+    "restored": "build/contact_endpoint_causal_window_delivery_20261023/actual_restore",
+    "all_bytes_mode_fsync_reopen_verified": true,
+    "parent_dependency_preserved": true,
+    "not_clean_machine_qualification": true,
+    "H_s": 0,
+    "full_offline_goal_pass": false,
+    "archive_index_is_preseal_snapshot": true,
+    "shared_archive_for_endpoint_and_causal_base_closure": true
+  },
+  "source_gate_pass": false,
+  "full_offline_goal_pass": false
+}
