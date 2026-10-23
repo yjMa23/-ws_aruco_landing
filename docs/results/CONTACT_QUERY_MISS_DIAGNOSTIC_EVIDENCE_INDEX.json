@@ -1,0 +1,112 @@
+{
+  "status": "FULL_3005_IDENTITY_AND_DIAGNOSTICS_PASS_NOT_SOURCE_GATE_H0",
+  "run": "build/contact_query_miss_diagnostic_20261019",
+  "base_run": "build/contact_persistent_forest_warm_20261019",
+  "ordinary_raw_storage": "original warm base + exact computation timing literals; separate3005 integer diagnostic records",
+  "evidence": {
+    "build/contact_query_miss_diagnostic_20261019/query_diagnostics.jsonl": {
+      "sha256": "5f5e2ef238e05ffc6c6871433efd917175b397ccc8d1abbe48c0a1f584b4bf2b",
+      "bytes": 470917
+    },
+    "build/contact_query_miss_diagnostic_20261019/timing_samples.csv": {
+      "sha256": "138b8612df226498e52ea124e452c8640c814338f880a067e6ab2f5f4f741327",
+      "bytes": 103210
+    },
+    "build/contact_query_miss_diagnostic_20261019/configure_actual.exit.json": {
+      "sha256": "d73ce086f813d633042370cdc97c4f33938826e65efecbaf34b0218857b37e1f",
+      "bytes": 217
+    },
+    "build/contact_query_miss_diagnostic_20261019/stream_identity_actual.exit.json": {
+      "sha256": "377075fc004de5a023a75aeac832e190b264060665879e23c9fa81d4b928d0cd",
+      "bytes": 215
+    },
+    "build/contact_query_miss_diagnostic_20261019/stream_identity_actual.log": {
+      "sha256": "d3113907e1fdd2cf4bfdf7f36abecda3e0f726c32799d35f95bbea9284b623d9",
+      "bytes": 1572
+    },
+    "build/contact_query_miss_diagnostic_20261019/configure_actual.log": {
+      "sha256": "15fcf742a11811d1e4f0e6d893bee7c76297f41d72c1c00d4de7f095be0dc7fb",
+      "bytes": 738
+    },
+    "build/contact_query_miss_diagnostic_20261019/literal_actual_restore.json": {
+      "sha256": "a02e804e69133cd97216025bd606f6168d25eec0dd21fb8fa569aa9d41d26aeb",
+      "bytes": 307
+    },
+    "build/contact_query_miss_diagnostic_20261019/build_actual.exit.json": {
+      "sha256": "b6104d8cf6197c24037e81e7d5e0dd32bf24fd93af1e6cec6bcec44975f28349",
+      "bytes": 217
+    },
+    "build/contact_query_miss_diagnostic_20261019/run.py": {
+      "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33",
+      "bytes": 1023
+    },
+    "build/contact_query_miss_diagnostic_20261019/cold_protocol.json": {
+      "sha256": "ac4ce94ae7e2f765a2ffb75782e7f81b4c1654fade9273020118c0141e1a00c3",
+      "bytes": 814
+    },
+    "build/contact_query_miss_diagnostic_20261019/cold_timing_literals.xz": {
+      "sha256": "59fbc70dbb44cabe9045ceb59f8221fd48df21b417ad200c99f8525261a59a08",
+      "bytes": 3289756
+    },
+    "build/contact_query_miss_diagnostic_20261019/diagnostic_summary.json": {
+      "sha256": "95a18c1654e57a6ddf744cf77de67bad86f0acf13fa708823ff1c017e3e385d5",
+      "bytes": 1705
+    },
+    "build/contact_query_miss_diagnostic_20261019/restore_literal_actual.py": {
+      "sha256": "937ee57594c6765bcff4d5d868ac18e404bd320a71aaa2dc3e7fc7fb2f2a0063",
+      "bytes": 976
+    },
+    "build/contact_query_miss_diagnostic_20261019/literal_actual_restore_actual.log": {
+      "sha256": "24b34ec79d0a0aa963821ab7eb20c48debf35fa3ae947a8981ed627ca7b27e97",
+      "bytes": 58
+    },
+    "build/contact_query_miss_diagnostic_20261019/replay_identity.py": {
+      "sha256": "a3c24be79da7e73b40dff7b7a2108bcf1f3db5ffd1f84748e273ef23b9d5e150",
+      "bytes": 5914
+    },
+    "build/contact_query_miss_diagnostic_20261019/literal_actual_restore_actual.exit.json": {
+      "sha256": "71d425c38f333c913f59a04b38ef34ea1f4c2f6dbd6a5d0a33b19e93c64a4fe1",
+      "bytes": 215
+    },
+    "build/contact_query_miss_diagnostic_20261019/stream_identity_actual.command.json": {
+      "sha256": "94364084e96a919b8612816c042071a3ffbc0fba165d2f5f65bf1f1c99e09de6",
+      "bytes": 1201
+    },
+    "build/contact_query_miss_diagnostic_20261019/instrumentation_protocol_before_build.json": {
+      "sha256": "2bd0697bb06c2463ec0eba48021ac7ebf2770b971340c2af9f9e6d35e80b2ce5",
+      "bytes": 30465
+    },
+    "build/contact_query_miss_diagnostic_20261019/cold_stream_report.json": {
+      "sha256": "aa317d7d4d7e4d9c0db19316eea659e5ee32550c9bc274753d5d543dd375df68",
+      "bytes": 585
+    },
+    "build/contact_query_miss_diagnostic_20261019/build_actual.command.json": {
+      "sha256": "6d395b30ec2d75a4562bc7aefc818cad53c9f02fbb60909c71107fc71e162ead",
+      "bytes": 897
+    },
+    "build/contact_query_miss_diagnostic_20261019/unit_actual.log": {
+      "sha256": "ab2d5e7dd7820ba34ba22b558c904343edc22eabe111f0d5df49d4c73c4a50f6",
+      "bytes": 1096
+    },
+    "build/contact_query_miss_diagnostic_20261019/configure_actual.command.json": {
+      "sha256": "27aec0f0fc200835121ad0cc5e6f5554fdd306866377f06cb1cac5a64040d951",
+      "bytes": 1163
+    },
+    "build/contact_query_miss_diagnostic_20261019/unit_actual.exit.json": {
+      "sha256": "24382c2c3134a1119e52ee86cb498db447fe58d4d529dc4882486efe2c9929b2",
+      "bytes": 217
+    },
+    "build/contact_query_miss_diagnostic_20261019/build_actual.log": {
+      "sha256": "232bc1ebd6335cdda94d1f0c97b534157b7878ff78f8f6abc3bba36b0989d807",
+      "bytes": 5036
+    },
+    "build/contact_query_miss_diagnostic_20261019/literal_actual_restore_actual.command.json": {
+      "sha256": "ab8e5fb68833fb6dba39d520649734c02d65b14abd8974db8566cbab06ce590f",
+      "bytes": 822
+    },
+    "build/contact_query_miss_diagnostic_20261019/unit_actual.command.json": {
+      "sha256": "03c9e2c73613211cc52528c2665f36669ff3b31e0b87da6cf3055a40066f7540",
+      "bytes": 922
+    }
+  }
+}

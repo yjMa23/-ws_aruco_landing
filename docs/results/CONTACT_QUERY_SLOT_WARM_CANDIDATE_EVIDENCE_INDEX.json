@@ -1,0 +1,272 @@
+{
+  "status": "OPERATOR_MATH_DEFAULT_AND_COLD_PASS_SOURCE_MATH_GT_PASS_SOURCE_TIMING_FAIL_H0",
+  "run": "build/contact_query_slot_warm_20261019",
+  "stream_run": "build/contact_persistent_forest_warm_20261019",
+  "evidence": {
+    "build/contact_query_slot_warm_20261019/regression_before_fix_actual.exit.json": {
+      "sha256": "0306522fef788f4a0c75d0cbdf1fd3b3f77079ce7c2171f28a16e8e5244b0148",
+      "bytes": 218
+    },
+    "build/contact_query_slot_warm_20261019/timing_samples.csv": {
+      "sha256": "346f9d0c46d9ad46565ecfb2ae0b5e6996d1d36b5e88bd32d6be5aabf964ee5f",
+      "bytes": 907998
+    },
+    "build/contact_query_slot_warm_20261019/default_session_native_raw.jsonl.xz": {
+      "sha256": "39a7895071d1cbec4d313cc860cb7b18d75514a4b6ba457a4f3a888433c6c54d",
+      "bytes": 8294048
+    },
+    "build/contact_query_slot_warm_20261019/default_session_regression.py": {
+      "sha256": "713bacb4d0bd44b3a97126e3db433874e5e2b824a184fd042f48eca3a4033edb",
+      "bytes": 1292
+    },
+    "build/contact_query_slot_warm_20261019/build_candidate_actual.command.json": {
+      "sha256": "a84e4ebea6ef28bce9fa91cd6d34876fc709e4b76d14025b32f265902c844841",
+      "bytes": 884
+    },
+    "build/contact_query_slot_warm_20261019/independent16080_actual.command.json": {
+      "sha256": "ea8b04b63031aa2ebc76ec1b42e97eaff1022b771d70fd6b47d74d92341040ea",
+      "bytes": 887
+    },
+    "build/contact_query_slot_warm_20261019/independent16080_actual.exit.json": {
+      "sha256": "37d26f48c7c03dde732d777a1a6fce01684f00226221681398873342279012e0",
+      "bytes": 215
+    },
+    "build/contact_query_slot_warm_20261019/configure_before_fix_actual.exit.json": {
+      "sha256": "25cd7848be28fa96ee7c10f585631bc3ff533d4c4a68b1870831e551156ebafa",
+      "bytes": 216
+    },
+    "build/contact_query_slot_warm_20261019/unit_candidate_actual.log": {
+      "sha256": "917df9cfdfa3610b17719c88455981ae7ccf4d05ae35c91d61fcda56fd4b211c",
+      "bytes": 683
+    },
+    "build/contact_query_slot_warm_20261019/binding_diagnostic_actual.command.json": {
+      "sha256": "cbe9cc0e132c4c34487afea4fb2aa044011119689b6f1b9827cc0c7004caf93f",
+      "bytes": 1030
+    },
+    "build/contact_query_slot_warm_20261019/build_candidate_boundary_actual.exit.json": {
+      "sha256": "2906e0bd14004c7a00323cbdeae36355222c9384a315723f86789b3cc97e72a9",
+      "bytes": 216
+    },
+    "build/contact_query_slot_warm_20261019/unit_candidate_boundary_actual.exit.json": {
+      "sha256": "0d4b9299ce4f3cffe32f1d6b9426de8195824c83ace71edcec0a68cc0fc5bdb4",
+      "bytes": 218
+    },
+    "build/contact_query_slot_warm_20261019/binding_diagnostic_actual.log": {
+      "sha256": "e6f33e93cd60a730abd1fee27f50dee9bdbd33ec55e4d9e6fdcf9a8cbed159cc",
+      "bytes": 581
+    },
+    "build/contact_query_slot_warm_20261019/closed_identical_installed_libraries_receipt.json": {
+      "sha256": "b156af4d1153b54e52f6ab17a44a7f9d273d3f810e8adfa2ac3c95490eb66fe6",
+      "bytes": 198
+    },
+    "build/contact_query_slot_warm_20261019/fixed16080_actual.exit.json": {
+      "sha256": "3dea052820e073cb5184356fe07693caedb64c9819ac91807a0add4ef5a27ef4",
+      "bytes": 215
+    },
+    "build/contact_query_slot_warm_20261019/closed_identical_installed_libraries_plan.json": {
+      "sha256": "2ee795d9a175c89731ceb159024aace7be1a710aafe9a3b3abad929d20f84388",
+      "bytes": 1406
+    },
+    "build/contact_query_slot_warm_20261019/configure_before_fix_actual.command.json": {
+      "sha256": "5d05c98629f0e83cda25dcde2d3e4fc9fc8004b50d3707c852f6f6e7f251abb8",
+      "bytes": 1081
+    },
+    "build/contact_query_slot_warm_20261019/regression_before_fix_actual.log": {
+      "sha256": "45e42d47d59a578a943e3fccefd89f6ae0f56f58f045bff2cfb5f4359073f72b",
+      "bytes": 2772
+    },
+    "build/contact_query_slot_warm_20261019/reference_values.json.xz": {
+      "sha256": "e0026187768741aa3134dbb31384440bbaf27eafc02e20819f3ddde55cc47c0f",
+      "bytes": 110400
+    },
+    "build/contact_query_slot_warm_20261019/default_session_regression_actual.command.json": {
+      "sha256": "db3083278540c2fb309a5e9cb7b8c182e1a404d0941fb2b6131e64d4bb2a050f",
+      "bytes": 895
+    },
+    "build/contact_query_slot_warm_20261019/default_session_regression_actual.log": {
+      "sha256": "7bd5da2b8fdf600ad66ed7b0779869729bfaf019e448e0bc14b95dcd317f57c2",
+      "bytes": 48
+    },
+    "build/contact_query_slot_warm_20261019/fixtures.txt.xz": {
+      "sha256": "6baecce3275a6acf0d69282ba4d6f360db2eff9bb78f2fee0592fc6c5c7205b7",
+      "bytes": 2411804
+    },
+    "build/contact_query_slot_warm_20261019/run.py": {
+      "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33",
+      "bytes": 1023
+    },
+    "build/contact_query_slot_warm_20261019/build_before_fix_actual.command.json": {
+      "sha256": "ad595dcb98a572f8dce91a53a4aecc03f4dd8cbea835763d5acd7b5bfc69ca72",
+      "bytes": 883
+    },
+    "build/contact_query_slot_warm_20261019/independent_protocol_before_execution.json": {
+      "sha256": "06b1f9b5ffe95443320fad219bbac5c71ffc528bae062c178fd22e36a1c6bf4e",
+      "bytes": 218
+    },
+    "build/contact_query_slot_warm_20261019/default_session_regression_actual.exit.json": {
+      "sha256": "832e437bd5a71047ca2db7ecd26abc9c89a10ac82f0797a583788eae10da90de",
+      "bytes": 215
+    },
+    "build/contact_query_slot_warm_20261019/build_candidate_actual.exit.json": {
+      "sha256": "fce794e76a645e06dc81aa975a5de0f92f83af66b16e078fb9133610ce8ebd22",
+      "bytes": 215
+    },
+    "build/contact_query_slot_warm_20261019/configure_before_fix_actual.log": {
+      "sha256": "652b2938264cd1d6088351212a1a23a9852b2651038c364365aad5f69fd172dd",
+      "bytes": 505
+    },
+    "build/contact_query_slot_warm_20261019/independent16080_actual.log": {
+      "sha256": "2484b1ad4ad623c444f4cd9e970bd5c88ebf5af2a4e26294954ea016d92999b6",
+      "bytes": 1139
+    },
+    "build/contact_query_slot_warm_20261019/binding_diagnostic_actual.exit.json": {
+      "sha256": "b4848586e4aa4c3a65259370c90a1bb38e7b2226a05d5e1aeccf4df9b678cadd",
+      "bytes": 219
+    },
+    "build/contact_query_slot_warm_20261019/regression_before_fix_actual.command.json": {
+      "sha256": "d02b2f37cee39ff1fac221a0dc440ba589fd0c7bc1a306d3b4e0175d4dec3cb4",
+      "bytes": 918
+    },
+    "build/contact_query_slot_warm_20261019/implementation_freeze.json": {
+      "sha256": "87728d76ff9e8a68b942f7e806880cf9909f83ed8ea79db9c0d608afa63354bc",
+      "bytes": 6548
+    },
+    "build/contact_query_slot_warm_20261019/fixtures.json.xz": {
+      "sha256": "780f7170439078ee3f4b25da5365f7329b895b0e481f665989a1dde614b54db4",
+      "bytes": 2569608
+    },
+    "build/contact_query_slot_warm_20261019/build_before_fix_actual.log": {
+      "sha256": "8987519b1ef6c361c6f71aa7038aa45639de2a1eb0d9c8d15ad3d463c48e8eca",
+      "bytes": 2327
+    },
+    "build/contact_query_slot_warm_20261019/build_candidate_actual.log": {
+      "sha256": "3c0b61aecef9854964caba363ff910adfa3c47cef5414d452ec4a61e306855a4",
+      "bytes": 2167
+    },
+    "build/contact_query_slot_warm_20261019/default_session_regression.json": {
+      "sha256": "9a1ecd81ba36807fadf0743557d7bb57db832e6f1813bd86d5bc212be27f85e8",
+      "bytes": 263
+    },
+    "build/contact_query_slot_warm_20261019/unit_candidate_actual.exit.json": {
+      "sha256": "bdb6a4e20e37d8724661bfdb38974491caa05ccc23d01465bfc80faaaf0873bb",
+      "bytes": 218
+    },
+    "build/contact_query_slot_warm_20261019/native_raw.jsonl.xz": {
+      "sha256": "2a1519f2a6460e2e32104804d1bc3b7d119ba2251be4f0b92fc627d5f40cd9e9",
+      "bytes": 7465772
+    },
+    "build/contact_query_slot_warm_20261019/independent_report.json": {
+      "sha256": "ada9280621c9bfa9381f29befe5b1f46d2c3d49c909107cbc011626953ef7e5f",
+      "bytes": 1291
+    },
+    "build/contact_query_slot_warm_20261019/unit_candidate_boundary_actual.command.json": {
+      "sha256": "d856d6b9f4d1b30873078198e91f73c73d39eac0777419f7e0b3b2db47157f59",
+      "bytes": 918
+    },
+    "build/contact_query_slot_warm_20261019/unit_candidate_boundary_actual.log": {
+      "sha256": "917df9cfdfa3610b17719c88455981ae7ccf4d05ae35c91d61fcda56fd4b211c",
+      "bytes": 683
+    },
+    "build/contact_query_slot_warm_20261019/verified_input_receipt.json": {
+      "sha256": "c9819a7630f8a5cf2192b0175e598e063a382bf6000c26b3b3bd207f18e30277",
+      "bytes": 522
+    },
+    "build/contact_query_slot_warm_20261019/build_before_fix_actual.exit.json": {
+      "sha256": "ca4af1734b2b5149f73ffcbe06cdcedcead3c4f745ffc71156eb87cc4dbd7bf7",
+      "bytes": 216
+    },
+    "build/contact_query_slot_warm_20261019/unit_candidate_actual.command.json": {
+      "sha256": "13c9695f2c072420535c41e0614ef9b153b5fc1c6d320c7905bea968492866af",
+      "bytes": 918
+    },
+    "build/contact_query_slot_warm_20261019/quality_samples.csv": {
+      "sha256": "987409eb89c3dd608828c32f3a6cae261ff76e1f4d31803a282ae62f01d7bf3b",
+      "bytes": 132194
+    },
+    "build/contact_query_slot_warm_20261019/build_candidate_boundary_actual.log": {
+      "sha256": "2173d5ea2f2ec755abf20310d987d2e07985f6c15c1187c49af79ddce41a26d8",
+      "bytes": 1049
+    },
+    "build/contact_query_slot_warm_20261019/native_wrapper.json": {
+      "sha256": "91dcf0259f841beb14be9aa752b4672064d39b5d3495db0c6d652396ac659844",
+      "bytes": 405
+    },
+    "build/contact_query_slot_warm_20261019/fixed16080_actual.command.json": {
+      "sha256": "8cd789ad871e0632b598a3b8f630cfe53f9e95eefd78a74353068759b92fd7c0",
+      "bytes": 1026
+    },
+    "build/contact_query_slot_warm_20261019/binding_append_fixture_before_code.json": {
+      "sha256": "72746aa2a5b55a483014d1fb68f0ca51f5aaa8dee0eaaa1bb7df61b570896a1e",
+      "bytes": 410
+    },
+    "build/contact_query_slot_warm_20261019/build_candidate_boundary_actual.command.json": {
+      "sha256": "45e064ff8262d6d6083a0d8710da5299065370edbb07d671f09014499f487d3a",
+      "bytes": 883
+    },
+    "build/contact_query_slot_warm_20261019/fixed16080_actual.log": {
+      "sha256": "fcb54169d783084b64b4495b008e5c48a807e8e4d9ae14f7a3e3e836a364cfb1",
+      "bytes": 385
+    },
+    "build/contact_query_slot_warm_20261019/archive_actual.exit.json": {
+      "sha256": "da9ebfaaecc7517e4ddf5578ecfc4a45af078ec1add9570d2f03b09dd8ca0776",
+      "bytes": 216
+    },
+    "build/contact_query_slot_warm_20261019/original_actual_restore.json": {
+      "sha256": "108f14b21464324740aa7bbaa2b20f2bddf94ea532aff563aaf4fcbf5a5f1724",
+      "bytes": 179
+    },
+    "build/contact_query_slot_warm_20261019/restored_proofs.json": {
+      "sha256": "368e4ae4b3c526b1abfb0f22a1877fdbebe9f433ff6f600fb55cb516a8f82eae",
+      "bytes": 296
+    },
+    "build/contact_persistent_forest_warm_20261019/independent_report.json": {
+      "sha256": "1e8ce7b70108a4814586ea24836a73fa306b3e803f453c11de790584d61293ae",
+      "bytes": 671
+    },
+    "build/contact_persistent_forest_warm_20261019/development_evaluation/report.json": {
+      "sha256": "e9e799a7ef4ad5b0ee7199288bb6e278154e4d58effbdbb2fbc84f9c848668e8",
+      "bytes": 1117
+    }
+  },
+  "same_original16080_and1680": true,
+  "no_new_fixed_seeds_or_physical_threshold_changes": true,
+  "source_full_stream_exit": 0,
+  "source_math_GT_cold_pending": false,
+  "source_timing": {
+    "statistics": {
+      "all3005": {
+        "n": 3005,
+        "mean_s": 0.09208618318269551,
+        "P95_s": 0.331355242,
+        "P99_s": 0.497981511,
+        "max_s": 2.705395083,
+        "over50ms": 1638,
+        "percentile": "nearest_rank"
+      },
+      "ready_non_initialization": {
+        "n": 2183,
+        "mean_s": 0.11640061655061841,
+        "P95_s": 0.350664956,
+        "P99_s": 0.493762262,
+        "max_s": 0.857781456,
+        "over50ms": 1599,
+        "percentile": "nearest_rank"
+      },
+      "initialization": {
+        "n": 15,
+        "mean_s": 0.9239185115999999,
+        "P95_s": 2.705395083,
+        "P99_s": 2.705395083,
+        "max_s": 2.705395083,
+        "over50ms": 12,
+        "percentile": "nearest_rank"
+      }
+    },
+    "scope": "NATIVE_PARSE_APPEND_INITIALIZATION_CONTRACTION_ALL_SUPPORT_NOMINAL_200CELL_IDEAL_GEOMETRY_FRAME_JSON_FLUSH; final timing-record write/reader/compression/fsync outside native timer, wrapper includes them",
+    "not_full_sensor_to_plant_timing": true,
+    "H_s": 0
+  },
+  "source_raw_sha256": "dbd8af9fbaa31412adc2e88ba757d05e7c6afab830a279ba21a00bc498c2c271",
+  "source_raw_bytes": 112800908,
+  "source_original_cold_qualification_pending": true
+}

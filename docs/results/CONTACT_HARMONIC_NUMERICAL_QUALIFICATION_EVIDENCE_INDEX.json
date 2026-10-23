@@ -1,0 +1,924 @@
+{
+  "schema": 1,
+  "goal_status": "ACTIVE",
+  "landing_success": null,
+  "H_s": 0,
+  "scope": "ORIGINAL_20_LP_NUMERICAL_REPAIR_AND_FORCED_ENUMERATION_COUNTEREXAMPLE",
+  "original_failure_reproduction": {
+    "cases": [
+      {
+        "case": "controller_development_combined_1100400001_tick100",
+        "reproduced": true,
+        "input_sha256": "ebb65963d60537f8e9a61bb37835404d676d033e5967795f4b1b75b1044e2d4c",
+        "original_input_sha256": "ebb65963d60537f8e9a61bb37835404d676d033e5967795f4b1b75b1044e2d4c",
+        "failure_lp_sha256": "bf98d4f7af3cab82c4da620bd8eee49d2caa4510ebdf3935e6f052086561843f",
+        "stage": "support",
+        "elapsed_s": 2.0813544410048053,
+        "calls": 3178
+      },
+      {
+        "case": "controller_development_combined_1100400001_tick300",
+        "reproduced": true,
+        "input_sha256": "8a5c47d7b969bcaab68a737e1fc31ef13b73668dc2e040ef2c1eabd1561aa142",
+        "original_input_sha256": "8a5c47d7b969bcaab68a737e1fc31ef13b73668dc2e040ef2c1eabd1561aa142",
+        "failure_lp_sha256": "db3659fcbf5ece56562b42e4e50652c635239176db72e7de9df8052c7cfabf85",
+        "stage": "support",
+        "elapsed_s": 7.500964378006756,
+        "calls": 7414
+      },
+      {
+        "case": "controller_development_combined_1100400001_tick400",
+        "reproduced": true,
+        "input_sha256": "5df03a8f6cb1e307ec628047337c58de34382f78e94f7d3dd59bea5c14d5ced7",
+        "original_input_sha256": "5df03a8f6cb1e307ec628047337c58de34382f78e94f7d3dd59bea5c14d5ced7",
+        "failure_lp_sha256": "0e22917a644666c566affadfa8a46d219e341d5fb35bb335e70ef7a7894bc019",
+        "stage": "support",
+        "elapsed_s": 1.9347652780124918,
+        "calls": 1489
+      },
+      {
+        "case": "controller_development_combined_1100400001_tick600",
+        "reproduced": true,
+        "input_sha256": "3716cbd511ee417f16ecf88360a881fb52b2136515957b785f4e9c969b41062f",
+        "original_input_sha256": "3716cbd511ee417f16ecf88360a881fb52b2136515957b785f4e9c969b41062f",
+        "failure_lp_sha256": "c1fef739987ec99937d3675355ed34d233162e3cf4335b013a8c6d0dd76b352f",
+        "stage": "phase1",
+        "elapsed_s": 0.36374410707503557,
+        "calls": 222
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick100",
+        "reproduced": true,
+        "input_sha256": "f3d530771d0c64d72d8170198c717c425095cfd99a58a500129efacf6b881582",
+        "original_input_sha256": "f3d530771d0c64d72d8170198c717c425095cfd99a58a500129efacf6b881582",
+        "failure_lp_sha256": "b24085a2286f16cec87fc3419ee94f1c2b2c6d1a7d21e3777f830ab4c276658d",
+        "stage": "support",
+        "elapsed_s": 4.735804613912478,
+        "calls": 7157
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick300",
+        "reproduced": true,
+        "input_sha256": "914763050c81a13d4b573c35d4412bc115f53b22a686f9fc349effcf6cbb9b3b",
+        "original_input_sha256": "914763050c81a13d4b573c35d4412bc115f53b22a686f9fc349effcf6cbb9b3b",
+        "failure_lp_sha256": "afde071f914e63847cb93dda10d7461bcf37931634aa096f8ec6ce3861d4a65f",
+        "stage": "support",
+        "elapsed_s": 63.608325876062736,
+        "calls": 65730
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick400",
+        "reproduced": true,
+        "input_sha256": "39bafbedc69971ec50cb2282e7ef0cda41db07f08311e27ca34bb3387b99b8b4",
+        "original_input_sha256": "39bafbedc69971ec50cb2282e7ef0cda41db07f08311e27ca34bb3387b99b8b4",
+        "failure_lp_sha256": "641e8d432af04ec5b3b793e50e3916ad659e059c8ef77f8a2012d36f1a3c1b44",
+        "stage": "support",
+        "elapsed_s": 13.330472826957703,
+        "calls": 12144
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick600",
+        "reproduced": true,
+        "input_sha256": "910bbc7bb7aa09d439d26b30b03fc85233d6207ca973b7f0d9ca5301ce544585",
+        "original_input_sha256": "910bbc7bb7aa09d439d26b30b03fc85233d6207ca973b7f0d9ca5301ce544585",
+        "failure_lp_sha256": "0b6cac960d683a46829e8e9fe8e83b2d25bf6846abd8e40acac7b633b5b555da",
+        "stage": "support",
+        "elapsed_s": 1.0022250988986343,
+        "calls": 748
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick100",
+        "reproduced": true,
+        "input_sha256": "ffb26d95f42e8795712a49f01b7cef44bf94f99c2aac796ce9e82800fda9c8b7",
+        "original_input_sha256": "ffb26d95f42e8795712a49f01b7cef44bf94f99c2aac796ce9e82800fda9c8b7",
+        "failure_lp_sha256": "44a85528f84af66356b18e1d4b8163b76bdb1b6980da0cd334b583ae59bf5c9e",
+        "stage": "support",
+        "elapsed_s": 69.53988059004769,
+        "calls": 102236
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick300",
+        "reproduced": true,
+        "input_sha256": "5adcbf79353f15cd21efbddb30dc39e811ea9c14e59502402a8932143c35b14a",
+        "original_input_sha256": "5adcbf79353f15cd21efbddb30dc39e811ea9c14e59502402a8932143c35b14a",
+        "failure_lp_sha256": "ca39f9001d76b095e20d8f0c7623b41329832478059f113d8b29ef6516ed8a19",
+        "stage": "phase1",
+        "elapsed_s": 0.870869287988171,
+        "calls": 765
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick400",
+        "reproduced": true,
+        "input_sha256": "898332c542fcd4c6fb89470b25a4a32289ca19f0078d5051ed63d8dd58da03e1",
+        "original_input_sha256": "898332c542fcd4c6fb89470b25a4a32289ca19f0078d5051ed63d8dd58da03e1",
+        "failure_lp_sha256": "badba9a49fae0ca5aaf60650b42b3e05ad41143de379fce476e4d7df4735d8cd",
+        "stage": "phase1",
+        "elapsed_s": 10.184136240044609,
+        "calls": 8705
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick600",
+        "reproduced": true,
+        "input_sha256": "ade156667b09b51962f074911bde584c17da3c51050dea5e53dbc11cdbca2931",
+        "original_input_sha256": "ade156667b09b51962f074911bde584c17da3c51050dea5e53dbc11cdbca2931",
+        "failure_lp_sha256": "7308fa12a5a0b38e6d0de8b17e24d7a2f8356abd9a08d1bc1e2eb1c41c8dbd9a",
+        "stage": "phase1",
+        "elapsed_s": 0.6834525489248335,
+        "calls": 391
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick100",
+        "reproduced": true,
+        "input_sha256": "e3205cab798c561b7f5106e5effa34cc24b3e154143b2efae34f3d5aa621e589",
+        "original_input_sha256": "e3205cab798c561b7f5106e5effa34cc24b3e154143b2efae34f3d5aa621e589",
+        "failure_lp_sha256": "484ebe6c86b84ce5f5af12747a3458d408060b0d575891fa4e1bd980fbf28377",
+        "stage": "support",
+        "elapsed_s": 5.1635852589970455,
+        "calls": 7797
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick300",
+        "reproduced": true,
+        "input_sha256": "1a495134eeca5b6191ddf3923e8e6eccf3b89becb3091d2b32c59be00a373a7a",
+        "original_input_sha256": "1a495134eeca5b6191ddf3923e8e6eccf3b89becb3091d2b32c59be00a373a7a",
+        "failure_lp_sha256": "15f170015d3a87ba904c64728d750d333a1428bde5e719cc7c504bb4651bdaa1",
+        "stage": "support",
+        "elapsed_s": 18.26251014205627,
+        "calls": 19223
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick400",
+        "reproduced": true,
+        "input_sha256": "5e325df339b774ef007b85f4bb7f34647eb1e623cb6b6e3093e974376229c666",
+        "original_input_sha256": "5e325df339b774ef007b85f4bb7f34647eb1e623cb6b6e3093e974376229c666",
+        "failure_lp_sha256": "30a7e1806bfe091ea53a6db2a266ba32ffc8ea2748cebe2084d930b97597ca7c",
+        "stage": "support",
+        "elapsed_s": 33.156693825963885,
+        "calls": 29504
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick600",
+        "reproduced": true,
+        "input_sha256": "434cefc9ed0b4e7fee9a503258b84659910d353d4e62a609033fd86fb607a295",
+        "original_input_sha256": "434cefc9ed0b4e7fee9a503258b84659910d353d4e62a609033fd86fb607a295",
+        "failure_lp_sha256": "cd316f72d1409cf7ff9319319690aea8bf3643f07a0835bbb6522ae87f28b249",
+        "stage": "support",
+        "elapsed_s": 0.848723849048838,
+        "calls": 606
+      },
+      {
+        "case": "controller_development_static_1100000001_tick100",
+        "reproduced": true,
+        "input_sha256": "241020ec92820992ed47d79ba6721c5d39ffbe093ffd3ff2a58af9f6e01d3cad",
+        "original_input_sha256": "241020ec92820992ed47d79ba6721c5d39ffbe093ffd3ff2a58af9f6e01d3cad",
+        "failure_lp_sha256": "56f36039098f221d0d16d6c6b99764cb9bcd546fbaf170412886d5eba6b051c9",
+        "stage": "support",
+        "elapsed_s": 3.889117977931164,
+        "calls": 5826
+      },
+      {
+        "case": "controller_development_static_1100000001_tick300",
+        "reproduced": true,
+        "input_sha256": "bc79a7105fe2a0e01a4c18a5a234fe92c26956aed38e4392c4c51edd9dbcb884",
+        "original_input_sha256": "bc79a7105fe2a0e01a4c18a5a234fe92c26956aed38e4392c4c51edd9dbcb884",
+        "failure_lp_sha256": "92d3e251fe6e3201907a0771abb1d0f6c6b96c65c75f328aa2805cee025f336c",
+        "stage": "support",
+        "elapsed_s": 55.53766195697244,
+        "calls": 60023
+      },
+      {
+        "case": "controller_development_static_1100000001_tick400",
+        "reproduced": true,
+        "input_sha256": "6fc257ed5edcf974b518523ccd40a0774eb670c91981005f27620483cc955df5",
+        "original_input_sha256": "6fc257ed5edcf974b518523ccd40a0774eb670c91981005f27620483cc955df5",
+        "failure_lp_sha256": "33f5ca915690c5b6e9e0384265ae00a70fc7383529cc040a8cfe4bdf1c9ed50c",
+        "stage": "phase1",
+        "elapsed_s": 10.573414860060439,
+        "calls": 9646
+      },
+      {
+        "case": "controller_development_static_1100000001_tick600",
+        "reproduced": true,
+        "input_sha256": "2e5b275172cfb68bdf7a4eb9a735197f8019054459bb8d6cbadde45f5e946393",
+        "original_input_sha256": "2e5b275172cfb68bdf7a4eb9a735197f8019054459bb8d6cbadde45f5e946393",
+        "failure_lp_sha256": "e68381c5a8a548b9b6a434ed413e0a2811fdc211eba7eaa92d45f0af9f5cd394",
+        "stage": "phase1",
+        "elapsed_s": 2.5779292850056663,
+        "calls": 1928
+      }
+    ],
+    "reproduced": 20,
+    "original_source_sha256": "bd42f80600f7cc64bad89144517b5bb1c5dce3caaa76baaa108c6bad4cccc7b6"
+  },
+  "repaired_original_first_failure_LPs": 20,
+  "independent_LP_verification": {
+    "pass_": true,
+    "matrices": 20,
+    "maximum_basis_error": 8.371316526369631e-16,
+    "cases": [
+      {
+        "case": "controller_development_combined_1100400001_tick100",
+        "stage": "support",
+        "certificate": "6261247079022823274865959576595/1298074214633706907132624082305024",
+        "exact_max_primal_violation": "1762269141496901/162259276829213363391578010288128",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_combined_1100400001_tick300",
+        "stage": "support",
+        "certificate": "38623231349033610046620005423009/2596148429267413814265248164610048",
+        "exact_max_primal_violation": "153886051850563685/10384593717069655257060992658440192",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_combined_1100400001_tick400",
+        "stage": "support",
+        "certificate": "29547108953077688826935192494819/20769187434139310514121985316880384",
+        "exact_max_primal_violation": "3253095695662917/1298074214633706907132624082305024",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_combined_1100400001_tick600",
+        "stage": "phase1",
+        "certificate": "-6535207171908032104591119281287/10384593717069656049694527075647488",
+        "exact_max_primal_violation": "267238727713110599/83076749736557242056487941267521536",
+        "bound_sense": "phase1_lower"
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick100",
+        "stage": "support",
+        "certificate": "2923461713751204820502836016959/324518553658426726783156020576256",
+        "exact_max_primal_violation": "12130262847606573/162259276829213363391578010288128",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick300",
+        "stage": "support",
+        "certificate": "4781089758605810462940722978255/2596148429267413814265248164610048",
+        "exact_max_primal_violation": "26286181201837923/41538374868278621028243970633760768",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick400",
+        "stage": "support",
+        "certificate": "2969195678479455728376820136351/20769187434139310514121985316880384",
+        "exact_max_primal_violation": "157108110216437293/332306998946228968225951765070086144",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_constant_1100100001_tick600",
+        "stage": "support",
+        "certificate": "40517330305163057178415667796689/332306998946228968225951765070086144",
+        "exact_max_primal_violation": "257727759288316155/83076749736557242056487941267521536",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick100",
+        "stage": "support",
+        "certificate": "13880838807796507678782607308130744272142813771/730750818665451459101842416358141509827966271488",
+        "exact_max_primal_violation": "-167394728518021/81129638414606681695789005144064",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick300",
+        "stage": "phase1",
+        "certificate": "-4612734442333049741593190649687/5192296858534827628530496329220096",
+        "exact_max_primal_violation": "84356181787127761/20769187434139310514121985316880384",
+        "bound_sense": "phase1_lower"
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick400",
+        "stage": "phase1",
+        "certificate": "1522387964445145617967758146871/432691404877902350415937386053632",
+        "exact_max_primal_violation": "594809150319577/649037107316853453566312041152512",
+        "bound_sense": "phase1_lower"
+      },
+      {
+        "case": "controller_development_heave_1100200001_tick600",
+        "stage": "phase1",
+        "certificate": "-111580171458922606550502553311645/83076749736557239318299367826259968",
+        "exact_max_primal_violation": "835951384842577/649037107316853453566312041152512",
+        "bound_sense": "phase1_lower"
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick100",
+        "stage": "support",
+        "certificate": "56367524897029787424134875749057/5192296858534827628530496329220096",
+        "exact_max_primal_violation": "1860703836572985/162259276829213363391578010288128",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick300",
+        "stage": "support",
+        "certificate": "14193400087859038040058330678843/20769187434139310514121985316880384",
+        "exact_max_primal_violation": "95215201787946863/20769187434139310514121985316880384",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick400",
+        "stage": "support",
+        "certificate": "5680266263264066146619282030427/41538374868278621028243970633760768",
+        "exact_max_primal_violation": "6657322411293873/20769187434139310514121985316880384",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_rollpitch_1100300001_tick600",
+        "stage": "support",
+        "certificate": "6474127937745601682345948945575/83076749736557242056487941267521536",
+        "exact_max_primal_violation": "2610231449967855/5192296858534827628530496329220096",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_static_1100000001_tick100",
+        "stage": "support",
+        "certificate": "9871585761312393253938498009093/1298074214633706907132624082305024",
+        "exact_max_primal_violation": "514533081252449/20282409603651670423947251286016",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_static_1100000001_tick300",
+        "stage": "support",
+        "certificate": "557765676725590716783294193233/2596148429267413814265248164610048",
+        "exact_max_primal_violation": "1481994342054965013/2658455991569831745807614120560689152",
+        "bound_sense": "support_upper"
+      },
+      {
+        "case": "controller_development_static_1100000001_tick400",
+        "stage": "phase1",
+        "certificate": "-117984666914549768103252114861525/83076749736557236291880418233286656",
+        "exact_max_primal_violation": "462498263888889/324518553658426726783156020576256",
+        "bound_sense": "phase1_lower"
+      },
+      {
+        "case": "controller_development_static_1100000001_tick600",
+        "stage": "phase1",
+        "certificate": "-187699805776633672786212541274803/166153499473114507459636350823694336",
+        "exact_max_primal_violation": "43278005017507927/41538374868278621028243970633760768",
+        "bound_sense": "phase1_lower"
+      }
+    ],
+    "H_s": 0,
+    "complete_frequency_tree_claimed": false
+  },
+  "exact_budget_counterexample": {
+    "pass_": true,
+    "cases": [
+      {
+        "case": "controller_development_static_1100000001_tick100",
+        "input_sha256": "241020ec92820992ed47d79ba6721c5d39ffbe093ffd3ff2a58af9f6e01d3cad",
+        "witnesses": {
+          "2": {
+            "coefficient": [
+              "733274058289/2251799813685248",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "33096272007177541500347/38685626227668133590597632",
+            "measurements": 93
+          },
+          "3": {
+            "coefficient": [
+              "-540573248331/576460752303423488",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186203318545539812277691/38685626227668133590597632",
+            "measurements": 93
+          },
+          "4": {
+            "coefficient": [
+              "6116378418053/1152921504606846976",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186754112235209861086651/38685626227668133590597632",
+            "measurements": 93
+          }
+        }
+      },
+      {
+        "case": "controller_development_static_1100000001_tick300",
+        "input_sha256": "bc79a7105fe2a0e01a4c18a5a234fe92c26956aed38e4392c4c51edd9dbcb884",
+        "witnesses": {
+          "2": {
+            "coefficient": [
+              "57356944243/1125899906842624",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "20047779034506471128507/38685626227668133590597632",
+            "measurements": 227
+          },
+          "3": {
+            "coefficient": [
+              "-540573248331/576460752303423488",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186203318545539812277691/38685626227668133590597632",
+            "measurements": 227
+          },
+          "4": {
+            "coefficient": [
+              "6116378418053/1152921504606846976",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186754112235209861086651/38685626227668133590597632",
+            "measurements": 227
+          }
+        }
+      },
+      {
+        "case": "controller_development_static_1100000001_tick400",
+        "input_sha256": "6fc257ed5edcf974b518523ccd40a0774eb670c91981005f27620483cc955df5",
+        "witnesses": {
+          "2": {
+            "coefficient": [
+              "57356944243/1125899906842624",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "20047779034506471128507/38685626227668133590597632",
+            "measurements": 321
+          },
+          "3": {
+            "coefficient": [
+              "-540573248331/576460752303423488",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186203318545539812277691/38685626227668133590597632",
+            "measurements": 321
+          },
+          "4": {
+            "coefficient": [
+              "6116378418053/1152921504606846976",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186754112235209861086651/38685626227668133590597632",
+            "measurements": 321
+          }
+        }
+      },
+      {
+        "case": "controller_development_static_1100000001_tick600",
+        "input_sha256": "2e5b275172cfb68bdf7a4eb9a735197f8019054459bb8d6cbadde45f5e946393",
+        "witnesses": {
+          "2": {
+            "coefficient": [
+              "489420644703/2251799813685248",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "13610365980337432411579/38685626227668133590597632",
+            "measurements": 455
+          },
+          "3": {
+            "coefficient": [
+              "-540573248331/576460752303423488",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186203318545539812277691/38685626227668133590597632",
+            "measurements": 455
+          },
+          "4": {
+            "coefficient": [
+              "6116378418053/1152921504606846976",
+              "0",
+              "0",
+              "0"
+            ],
+            "minimum_measurement_margin": "186754112235209861086651/38685626227668133590597632",
+            "measurements": 455
+          }
+        }
+      }
+    ],
+    "depth": 15,
+    "required_nodes": 65535,
+    "frozen_maximum_nodes": 8191,
+    "original_enumeration_cannot_complete": true,
+    "physical_5mm_impossibility_proven": false,
+    "model_changed": false,
+    "H_s": 0
+  },
+  "actual_fixed_channel": {
+    "operational_pass": true,
+    "complete": false,
+    "reason": "BUDGET_EXHAUSTED",
+    "nodes": 8191,
+    "frontier": 4,
+    "elapsed_s": 50.96756955399178,
+    "input_sha256": "241020ec92820992ed47d79ba6721c5d39ffbe093ffd3ff2a58af9f6e01d3cad",
+    "channel": 2,
+    "source_sha256": "a1d95267aea8d771c55b488213649dd9969c74b1dcb20b35debb035949814c29",
+    "H_s": 0
+  },
+  "independent_fixed_channel": {
+    "pass_": true,
+    "complete": false,
+    "reason": "BUDGET_EXHAUSTED",
+    "nodes": 8191,
+    "frontier": 4,
+    "maximum_basis_error": 1.8783635175967877e-16,
+    "elapsed_s": 38.58597957191523,
+    "H_s": 0
+  },
+  "tests": {
+    "original_mathematical": 5,
+    "original_independent": 3,
+    "new_numerical_and_failure_retention": 4,
+    "actual_existing_Cpp": 110,
+    "new_workspace_build": false
+  },
+  "timing": {
+    "original_failures": 20,
+    "model_math_under_four_workers_s": {
+      "mean": 15.292281622148584,
+      "P95": 63.90490361176199,
+      "P99": 68.41288519439054,
+      "max": 69.53988059004769,
+      "deadline_50ms_misses": 20
+    },
+    "scope": "Original first-failure reproduction math plus diagnostic serialization under four-process contention. Excludes initial loading, images, controller and plant; no cycle/WCET qualification."
+  },
+  "archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/numerical_qualification.tar.xz",
+    "sha256": "069bee3eb01e9228ae1f7053870ca43c46440f48d7f1dbfe905bb7cf30487f9d",
+    "bytes": 76960296,
+    "manifest": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/delivery_manifest.json",
+    "manifest_sha256": "22a5f25cc9f6a38cd7ec53e185568014a75ed8bc76aa27d73c07396ac060ae6d"
+  },
+  "actual_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/actual_restore_receipt.json",
+    "sha256": "7052521be9bb3d9702a4b28050bfde647ed371933871be4543d847231f92ea00",
+    "files": 984,
+    "all_actual": true
+  },
+  "source_sha256": {
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/qualify_failure_lps.py": "c9bc0a92bfefb95a08b142d837fc05a1d094481e15ac4d3ef118253b40563d18",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/reproduce_failures.py": "4e578179148df714daa1606f10793b10a16c1f2fe889053361a2b953b59f074c",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/run_development.py": "d3d5355f9025885b858f4211dad83be6c8ff02c8803ceb82f809838758712cf4",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/run_fixed_channel.py": "24c2149a44180696cded3ec5c945444a51c350d9d4596bd29879eb1d04e67b5e",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/verify_failure_lps.py": "9e35746fb9506ffc1d617012ab1ee2b82e45e058334c9637d67a541c7a8c98cc",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/numerical_failure_fixtures.json.xz": "dd0a18bb9474f34eb4cb619ce70145fa9a179ee79afff071c5567bc3a7574782",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/bounded_harmonic.py": "a1d95267aea8d771c55b488213649dd9969c74b1dcb20b35debb035949814c29",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/independent_replay.py": "c72bc60a6be85efeb0a925bed2ecde39f1af096e74f80f1c182b0375cb4077b1",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/verify_fixed_channel.py": "c921f47f3fcf80956885683ac83d36531d54a2a70a066d8e5dd6a6a09db84f8c",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/qualify_tree_budget.py": "2a8bf73f2e0ea1d4f794d516afc605f6760a83c8598cb7dacd8dd6bf28b54afb",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_bounded_harmonic.py": "76a52803c2810c0bf2ea53751a184fcf20158663bcde399fd3eb203578a43ba0",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_independent_replay.py": "9c9a51f0356058328a55e44596d0d17e294206a98ade9de57580d0e4a2e32161",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_numerical_qualification.py": "dd482f5fdf9f9a0e98a9c03b38682a9d5de2031634184a0cebe9da69471f30e2",
+    "README.md": "e2f4398eaf46bdb0e51374800fe9abb2e51cc2b79946d21d633ca0d38e0c8347",
+    "src/aruco_precision_landing_cpp/README.md": "4aa09afb12f9f8c884aa7a830d0378103eb2fea4bb2be15e230b0906dddba1b8",
+    "docs/guides/OPERATIONS.md": "baef4749c7c5c5b8dafbee8aebbc036de42d8763d41ec1a385d9ea26d43b14d8",
+    "docs/reference/SYSTEM_OVERVIEW.md": "2182ef5d51b81ee2228ee4bc4c66afc836ae2b175bc244849514508562a76500",
+    "docs/plans/NEXT_DEVELOPMENT_PLAN.md": "898b9423ccfe92d0a2b5c290ba5443f0325b95196d642d60a8dcf7206b0e6440",
+    "docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md": "56b922d531257cb6ba53c40508d2ae37eed30150930b3f6943be1302fb5e9353",
+    "docs/reference/CONTACT_HARMONIC_NUMERICAL_QUALIFICATION.md": "e9faaa6267207f0852a0f5a7d872d611a7c4f689169b8f5e48e00bc293608b67",
+    "docs/guides/CONTACT_HARMONIC_NUMERICAL_QUALIFICATION_BUILD.md": "05c83c26eb1d44a49e1837bc9bb3d5fa4fbf6bed361fc9d7bcdc1931fba9c32d",
+    "docs/results/CONTACT_HARMONIC_NUMERICAL_QUALIFICATION_VALIDATION.md": "8900c19a9757d42e73226b38d38aca14a8b213efc2e3e22880a76f29ebb6303a"
+  },
+  "command_records": {
+    "independent_failure_lp_verification.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/independent_failure_lp_verification.command.json",
+      "sha256": "2f15cf3eed917ecd0bcb9985176d397c91157d8c96b70b440c449bda8e6d3320"
+    },
+    "related_fixed_contact_terminal_candidate_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_contact_terminal_candidate_test.command.json",
+      "sha256": "85ca4c035f98cbdbb94d957befbb994bfefaf3fe6e45b1b6099e031212e49eca"
+    },
+    "diff_check.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/diff_check.command.json",
+      "sha256": "64894e4f823cf280b5e15c3e1d13415f6848a76a0e298328e189fde0c5554852"
+    },
+    "related_qualified_source_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_qualified_source_test.command.json",
+      "sha256": "9a4ccba46600631b029c7931dd9a9994c1c76d4eca22846d706c2fc720b4fa62"
+    },
+    "related_fixed_contact_prediction_guard_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_contact_prediction_guard_test.command.json",
+      "sha256": "0727937c6b653530796ccf4ee9c11236278b5fd1e7bac8eaaa18f9812acf9bbd"
+    },
+    "related_fixed_prior_singer_source_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_prior_singer_source_test.command.json",
+      "sha256": "88b35a961b6681d03a93dbf57eadcee91d4b8202645a53992e187db6f368254a"
+    },
+    "numerical_regressions_with_failure_retention.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/numerical_regressions_with_failure_retention.command.json",
+      "sha256": "e15c20fb5485b02bf63b17d73c8b70dc0c16e8bde44aaa93c87af567c8833268"
+    },
+    "reproduction.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/reproduction.command.json",
+      "sha256": "e0538db7cd6eeea50545db330c4aa2ad964d692ae68695a25e9bede79b9bd56e"
+    },
+    "related_fixed_contact_window_protocol_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_contact_window_protocol_test.command.json",
+      "sha256": "99b23de4bb6effc5130e922be5a4243d25ef22edf083eda123c4a9b9275961df"
+    },
+    "failure_lp_qualification.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/failure_lp_qualification.command.json",
+      "sha256": "af65eeee75eac8691ab4f56558f1b274b8f4d0f6459dc7a19efcf16b74a2c96a"
+    },
+    "related_fixed_contact_candidate_rollout_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_contact_candidate_rollout_test.command.json",
+      "sha256": "e64898ca704836c46eec79ef7cfd88138c831775e7aac429968e25c2bb49005e"
+    },
+    "independent_fixed_static_channel.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/independent_fixed_static_channel.command.json",
+      "sha256": "ac6a6bdd7b8c997d451dcd2647c74dba113b7ea8ec573c6927101b55edf452c9"
+    },
+    "numerical_regressions.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/numerical_regressions.command.json",
+      "sha256": "bfd97f3f7c3f8cc34f4d7bffa1200e16966584b67dea9d805724dd5b021a6d4e"
+    },
+    "failure_lp_qualification_complete.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/failure_lp_qualification_complete.command.json",
+      "sha256": "31d0fab62e8fe03697fca514582618e863092265cb4597fcb5b706bacc3c2665"
+    },
+    "related_fixed_qualified_source_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_qualified_source_test.command.json",
+      "sha256": "29c5c1787a9f07aba27914e4933d72ef1584fcc49550f94ee0187d2a7542a8b3"
+    },
+    "seal_delivery_owned_scope_fixed.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/seal_delivery_owned_scope_fixed.command.json",
+      "sha256": "45fc6f27b0a87a571382de4ce8821b494fa94ce4a7d0ea8b11af71368dddcd87"
+    },
+    "related_fixed_contact_window_task_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_contact_window_task_test.command.json",
+      "sha256": "b3bc1782c6251f527229cc2f8f7486df2a6f2e3eac2f5d66ae5bc3248a33f6a4"
+    },
+    "fixed_static_channel.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/fixed_static_channel.command.json",
+      "sha256": "5cde5a6e0e87978cc6426ce6c782633731939c296b93d0046045972ee1d39b72"
+    },
+    "independent_guards.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/independent_guards.command.json",
+      "sha256": "6dc3509a0ce842122affd8e902aa9610330cef0741a9a3f9a7069b3e6f21fb88"
+    },
+    "related_regression.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_regression.command.json",
+      "sha256": "444776c57b6a059e46fe67b9ff8cf6cfa99e62c10508e9640d3e8df780f1a273"
+    },
+    "seal_delivery.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/seal_delivery.command.json",
+      "sha256": "f43ae762c68cd8260677e424932c9cacce8869cb1a3a6cecfc4b6c077bb7bd4a"
+    },
+    "exact_tree_budget.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/exact_tree_budget.command.json",
+      "sha256": "92d18e668c282b2fecfb862d7fa311bc503e90e8ed2880429e776cc6dc18e356"
+    },
+    "related_fixed_process_noise_source_test.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/related_fixed_process_noise_source_test.command.json",
+      "sha256": "60e377cf3297f9127150c9f65961cb917f47f36ad44e97081ed85105195bf05b"
+    },
+    "mathematical_unit.command.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/mathematical_unit.command.json",
+      "sha256": "b728dc3d4b4cc97b0cd679dbf64dcefdd4fbf602920ab8de5f08ba63c34be11c"
+    }
+  },
+  "exit_records": {
+    "failure_lp_qualification_complete.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 1.0175877280998975,
+      "after_available_bytes": {
+        "/": 140533760,
+        "/home": 1194426368
+      },
+      "log_sha256": "9a4a50a8e4564355a25842f6ac74b1df345e4aa72dec5a85dd71714073c218d2"
+    },
+    "related_fixed_contact_terminal_candidate_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 1.7761070859851316,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 1143713792
+      },
+      "log_sha256": "c12d7c701dd0a0160669bd8b77e147614444fc1ae70e23d941d3ddf955389aa0"
+    },
+    "related_fixed_contact_prediction_guard_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.0022013570414856076,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 1186324480
+      },
+      "log_sha256": "1b18ef7c11861a9c15d49af03c925f1e0590c8a7e3faa1607d78a1db45c61813"
+    },
+    "related_fixed_prior_singer_source_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.01236771303229034,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 1186353152
+      },
+      "log_sha256": "0de70c8c29e9d6c7c2c23311bf74d3cac4ef3eab093c1c391f990e81dbf85b5b"
+    },
+    "fixed_static_channel.exit.json": {
+      "exit_code": 1,
+      "elapsed_s": 53.0036579919979,
+      "after_available_bytes": {
+        "/": 140521472,
+        "/home": 1188245504
+      },
+      "log_sha256": "d2f3fa00d4bf798a78f48224f7521d1f1dfcd5c12557b13e88c0785a95e7b79f"
+    },
+    "related_fixed_qualified_source_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.04491981491446495,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 1186377728
+      },
+      "log_sha256": "540be50cf568f0df4b581e2039623037049aaf1acb18c206aa4e5d8b02b8afae"
+    },
+    "seal_delivery.exit.json": {
+      "exit_code": 1,
+      "elapsed_s": 0.06293506699148566,
+      "after_available_bytes": {
+        "/": 140500992,
+        "/home": 777859072
+      },
+      "log_sha256": "180aaf6c9151c00dbe7c9a73f414dc084ebb3d43380d07efc359b1cebe69ade3"
+    },
+    "independent_failure_lp_verification.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 1.3941962799290195,
+      "after_available_bytes": {
+        "/": 140521472,
+        "/home": 1192730624
+      },
+      "log_sha256": "e51b97cab9be3a55144854480eabd2ed7b58e78542a4507c4418983833ef4936"
+    },
+    "related_fixed_process_noise_source_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 2.4280826709000394,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 778231808
+      },
+      "log_sha256": "809656b3d6339c0be96c288fed4b55a3f688e0245fc3f7810a3d27d80abc2fc3"
+    },
+    "diff_check.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.009847091045230627,
+      "after_available_bytes": {
+        "/": 140505088,
+        "/home": 777949184
+      },
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "related_fixed_contact_candidate_rollout_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.010461983969435096,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 1186304000
+      },
+      "log_sha256": "3843652bf9fb568faed57999e360d35167f1fc3cb12fc0bdb54f7cbd3f36fe82"
+    },
+    "numerical_regressions.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.1520468620583415,
+      "after_available_bytes": {
+        "/": 140521472,
+        "/home": 1192894464
+      },
+      "log_sha256": "372ee57a30b8a8b17bb056a0814266786a922da7dcf4139f4f9a2457745d6424"
+    },
+    "independent_fixed_static_channel.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 39.125639482052065,
+      "after_available_bytes": {
+        "/": 140517376,
+        "/home": 1187303424
+      },
+      "log_sha256": "550ab4c85708a11a512b7bc3b0d0eb989ad502e988b5d7dc738581b9e2b99448"
+    },
+    "related_fixed_contact_window_protocol_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 4.986009927932173,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 931102720
+      },
+      "log_sha256": "c8c5957ae1b092741c3ae74b1e2cc5fa26efec4afd65b14d3deebaee51a28a8d"
+    },
+    "mathematical_unit.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.22631926997564733,
+      "after_available_bytes": {
+        "/": 140533760,
+        "/home": 1194680320
+      },
+      "log_sha256": "01cef267da234ca582012827bdbe16dfc3bd635997d29e926293257aed0943a0"
+    },
+    "related_fixed_contact_window_task_test.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 4.3379848129116,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 778534912
+      },
+      "log_sha256": "b296724aace84e2ddcfdf17aa21a0b2eb5a9dcfa17caf22e1dccd46006c62799"
+    },
+    "exact_tree_budget.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.05884750303812325,
+      "after_available_bytes": {
+        "/": 140529664,
+        "/home": 1193467904
+      },
+      "log_sha256": "f6947ac70f7eab512c33ef8012d712cc1991a15f3132a763d735d80714dd0df4"
+    },
+    "reproduction.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 97.39882060396485
+    },
+    "related_regression.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 13.82346287893597,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 778223616
+      },
+      "log_sha256": "296fee9cdae617e2fb4769abaff6ff8cd1c6ac6f4e033cc02c8e194517472a90"
+    },
+    "numerical_regressions_with_failure_retention.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.1668048300780356,
+      "after_available_bytes": {
+        "/": 140521472,
+        "/home": 1188286464
+      },
+      "log_sha256": "d52cbb1058abf83e3acb402d1c2b8ee089749613d6075f5d973dd66c8ef09200"
+    },
+    "failure_lp_qualification.exit.json": {
+      "exit_code": 1,
+      "elapsed_s": 0.15710553608369082,
+      "after_available_bytes": {
+        "/": 140533760,
+        "/home": 1205731328
+      },
+      "log_sha256": "1e6be59c886e595dc4f91d020c2d0029cb3c534e53ba5a8bc0e89d2a6cafd031"
+    },
+    "related_qualified_source_test.exit.json": {
+      "exit_code": 127,
+      "elapsed_s": 0.00020687398500740528,
+      "after_available_bytes": {
+        "/": 140513280,
+        "/home": 1186476032
+      },
+      "log_sha256": "59ca04585e0f71c7f65e10574e83b4541443c2a156f6448170ef65b7f5604d5e"
+    },
+    "independent_guards.exit.json": {
+      "exit_code": 0,
+      "elapsed_s": 0.1836852750275284,
+      "after_available_bytes": {
+        "/": 140533760,
+        "/home": 1194758144
+      },
+      "log_sha256": "65e5db7630fc6b067dabaa4bc230b32c0066062fc413d0872b15997affbc3492"
+    }
+  },
+  "protection": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/protection_verification.json",
+    "sha256": "61582e82c15aaebca9990886e1c062b0cfd9cf0f7d7b624438121f5ad0ae941f"
+  },
+  "next": "保留完整频率覆盖的集合求界算法；先理论/构建，再原20 development与原开发门；不增加原预算，不回调已看cal/test。",
+  "no_complete_20_forecasts_or_GT_accuracy_claimed": true,
+  "no_new_calibration_test_controller_plant": true,
+  "no_stage_commit_push": true,
+  "prior_parent_index": "docs/results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_EVIDENCE_INDEX.json",
+  "post_restore_replay": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/post_restore_replay.json",
+    "sha256": "b636f4fd3393b7ee3d32dd4879be67006b6ebd5eff66a8af3ca0aa31bead171a"
+  },
+  "lifecycle": {
+    "archive": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/delivery_lifecycle.tar.xz",
+    "sha256": "96fa768844955dc202e6777fd58b3b77ba13a27b03cfda70681b7c20b7a8e3fd",
+    "bytes": 69008,
+    "actual_restore": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/lifecycle_restore_receipt.json",
+    "actual_restore_sha256": "d469682b2f438f195763308cd8b2df33c966ec447651d00599048cd9ec4ff334",
+    "sealed_index_snapshot": "index_before_lifecycle_supplement.json",
+    "outer_final_command_records_adjacent": true
+  },
+  "closure": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_numerical_qualification_20261018/delivery_closed.json",
+    "sha256": "e0a5605d010d27329d87a7ab4e7a6dabd13026d4bd6fb802d5c79ef93ed61bd6"
+  }
+}

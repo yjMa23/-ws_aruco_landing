@@ -1,0 +1,376 @@
+{
+  "updated_utc": "2026-10-19T14:48:20.336343+00:00",
+  "scope": "generic Bernstein support kernel only; not actual development forecast/source/controller",
+  "math": {
+    "pass_math": true,
+    "records": 133,
+    "counts": {
+      "certificates": 107,
+      "vertices": 4084,
+      "power_coefficients": 180,
+      "whole_subintervals": 64,
+      "restricted_coefficients": 288
+    },
+    "exact_Fraction_certificates_power_and_collocation": true,
+    "whole_interval_proof_not_from_sampling": true,
+    "GT_read": false,
+    "not_source_or_development_window": true,
+    "H_s": 0
+  },
+  "isolated_math": {
+    "pass_math": true,
+    "records": 133,
+    "counts": {
+      "certificates": 107,
+      "vertices": 4084,
+      "power_coefficients": 180,
+      "whole_subintervals": 64,
+      "restricted_coefficients": 288
+    },
+    "exact_Fraction_certificates_power_and_collocation": true,
+    "whole_interval_proof_not_from_sampling": true,
+    "GT_read": false,
+    "not_source_or_development_window": true,
+    "H_s": 0
+  },
+  "Cpp_cases_per_build": 15,
+  "reader_cases_per_build": 3,
+  "actual_restore": {
+    "members": 251,
+    "actual_written_fsync_reread_bytes": 4987751,
+    "archive_bytes": 1100712,
+    "archive_sha256": "c40a0b869113af6642b987c36fea3775e4fbe225ddd4f8e4691cdbe4db075ba0",
+    "all_member_hashes_equal": true,
+    "actual_restore": "/tmp/contact_bernstein_payload_restore_jf44vzau",
+    "only_successful_duplicate_reclaimed": true
+  },
+  "all250_preseal_members_unchanged": true,
+  "protected": {
+    "HEAD": "bfd94916eb1ddcd01a9b3931192297b9e444c839",
+    "staged": [],
+    "sha256": {
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp": "fb9c0d7e8e0800b50e795aeb1d6005eb21278d6e66edbd62e489f06baaf65c60",
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp": "d625bf836582abc3ed715113feb677a964e4257925e01f04bd2d7318494654b1",
+      "src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp": "c1f89883cc9d88951e2a26f0e32c62d7dc17997af368a92403e40ccd02adc97c",
+      "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp": "0ba969d17bd3a233be62cf1ea9352375c4f7ea782a4d30b889a22cc52404b82d",
+      "src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/test_independent_math.py": "09d34bcbdc61eace12c687d487ae92a383adde17eb80d6d872e75c7c077e927d",
+      "stream_predictions.csv": "66849a504907f8bb9065392c0c9170564d3dc5c234e0e0c7de2f2c5173ce2440"
+    }
+  },
+  "H_s": 0,
+  "source_registered": false,
+  "real193_forecast_not_yet_implemented": true,
+  "no_cal_test_or_controller_data": true,
+  "no_stage_commit_push": true,
+  "persistent_files": {
+    "build/contact_bernstein_support_kernel_20261019/bad_math_expected_rejection_actual.command.json": {
+      "bytes": 1080,
+      "sha256": "f0e38e2d668c4ab060761e513475d3cb6285febaa613c05e58cb7b72d6c114e1"
+    },
+    "build/contact_bernstein_support_kernel_20261019/bad_math_expected_rejection_actual.exit.json": {
+      "bytes": 219,
+      "sha256": "1a0b968b8142d110fa8872ae40ab45e9608d2e8e809068dd827becdad4f681f5"
+    },
+    "build/contact_bernstein_support_kernel_20261019/bad_math_expected_rejection_actual.log": {
+      "bytes": 1169,
+      "sha256": "1e1aa01f3cc4b96c5f1390a38787f9227ae57dc8bf4cb368a9b109dca3227136"
+    },
+    "build/contact_bernstein_support_kernel_20261019/bad_math_valid_hash_protocol.json": {
+      "bytes": 318,
+      "sha256": "a1ef3cdd9c0f5a958e79f2bcb99c7de893c5ccf02b432cb9946794cdf8fa4dd1"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_actual.command.json": {
+      "bytes": 873,
+      "sha256": "9c71ac09644849f706166f3a2f0493abf89caa72209bfbb7460228619293b2d1"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "5d2484098e01d1b4ceb4656df7243749d9c11931d28aa28ac4a5db0fbbfd396e"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_actual.log": {
+      "bytes": 913,
+      "sha256": "c2e8b3f8f5b62d1f681c4ecd473edbde74f22adce588282a55b38c5c72164c50"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_export_actual.command.json": {
+      "bytes": 922,
+      "sha256": "9c4a43caef62842b941b234f1786c32a5e32d9d3162cc3c83d75485963f497b4"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_export_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "7ac78b489a326eed2d43f74704def2772a2aba273676de122811e2c0b4b42228"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_export_actual.log": {
+      "bytes": 82,
+      "sha256": "23ef0d46db993d1b090fc2524b92eecae761b7b662649d59702ceb3acf7d9084"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_export_configured_actual.command.json": {
+      "bytes": 922,
+      "sha256": "13c16804f23ce0fb4161c5c233adbbe00a0fc58837c70e6e57d411a2d5b9a44d"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_export_configured_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "ab012d130d48e03135f749097ff66092b6af1311fcdd623dbdb115c6bbd1b9d2"
+    },
+    "build/contact_bernstein_support_kernel_20261019/build_export_configured_actual.log": {
+      "bytes": 412,
+      "sha256": "e341737a854627a9d1caf32e1b5cac778203daead0a42c5f23e113bbde0467e3"
+    },
+    "build/contact_bernstein_support_kernel_20261019/configure_actual.command.json": {
+      "bytes": 1105,
+      "sha256": "d7aa774e504c248b832296cdd48a8f12c6e5eda8337e006529835f6a03415f72"
+    },
+    "build/contact_bernstein_support_kernel_20261019/configure_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "16f108f1d6af370f2351db09d650cdcadfc4d542bf9e93c0dd8536a307436673"
+    },
+    "build/contact_bernstein_support_kernel_20261019/configure_actual.log": {
+      "bytes": 488,
+      "sha256": "37935167fa719d8ddabda38546d24a3de2a6c903fa8fba3d24baa99798b4efc2"
+    },
+    "build/contact_bernstein_support_kernel_20261019/configure_export_actual.command.json": {
+      "bytes": 1105,
+      "sha256": "3a89a6c48ba8a334b807d9955a70d39f568fcad815e2853a805b89f8e4fb4b37"
+    },
+    "build/contact_bernstein_support_kernel_20261019/configure_export_actual.exit.json": {
+      "bytes": 219,
+      "sha256": "60a76f838f2e1a51fff9a91ac02190a90c8dfcf642028cf50c733e7c04ffd6a8"
+    },
+    "build/contact_bernstein_support_kernel_20261019/configure_export_actual.log": {
+      "bytes": 274,
+      "sha256": "96c5e035eae034c9d959d3fb4f82b17287d9cf31048c091880e48762916bacc8"
+    },
+    "build/contact_bernstein_support_kernel_20261019/delivery_protection.json": {
+      "bytes": 1165,
+      "sha256": "8cde7c0d1b92e0ed32fc48ac1f4df62cbadb966853afa301c0b9a4656da2771d"
+    },
+    "build/contact_bernstein_support_kernel_20261019/execution_protocol_before_native.json": {
+      "bytes": 247,
+      "sha256": "ecf4de93b939bacdf3a6ef381a44a5e63d0894de0b546bd12a51a3fe1cae342a"
+    },
+    "build/contact_bernstein_support_kernel_20261019/implementation_freeze_before_data.json": {
+      "bytes": 2883,
+      "sha256": "fb6b50379abcf96f5827a59f9c46bcb3cf4429e74c1093ceb0dde5a6e44a379e"
+    },
+    "build/contact_bernstein_support_kernel_20261019/independent_math_actual.command.json": {
+      "bytes": 1064,
+      "sha256": "c3479c75b493cf22234938ceca25caba440783448d1a8337028e7119a3659949"
+    },
+    "build/contact_bernstein_support_kernel_20261019/independent_math_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "8a6876e5cf597dab83464f1cffe9ac316aa89e9c9c048f38cb71d58a4ba0aa37"
+    },
+    "build/contact_bernstein_support_kernel_20261019/independent_math_actual.log": {
+      "bytes": 349,
+      "sha256": "c3e41dfc88ea9a9d2cee41945fdec47898585f6aa73d876c97b36ce1d0d01b2d"
+    },
+    "build/contact_bernstein_support_kernel_20261019/independent_report.json": {
+      "bytes": 391,
+      "sha256": "49bb7cbe983cbfafd7ef7775210fef06b6df58dfc7d5f37934d91f5a66f5f009"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_build_actual.command.json": {
+      "bytes": 876,
+      "sha256": "d6493ffc2a1f03c3d88723518148b0401d5acf29f19e0d4dee0f8dc85e582806"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_build_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "86cbbc97f89f593ce50105da7a9cebdeeb92b47763c925b972010e77ebddccdd"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_build_actual.log": {
+      "bytes": 1111,
+      "sha256": "74e263368068e2b0b8f0a2786872aad77833f248f456257988c874a1fbfa60da"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_configure_actual.command.json": {
+      "bytes": 1177,
+      "sha256": "7c1984cf120f811ebbb56a8e350f90e11913e265be9f7b2967ff533b3c48a5fd"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_configure_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "1d9cc0b72af435e4f7d4dab2a36b2cecbcf65317e7c88937bcb3ded79f38961e"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_configure_actual.log": {
+      "bytes": 634,
+      "sha256": "01fcb3b71aadcb7d64af226590d405b70d39d211391963491c7bcdf895942c4e"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_exact_replay.json": {
+      "bytes": 225,
+      "sha256": "369e590be49a724108f423fc646b34fe92dc7063add183c73a8f49cc04b6dced"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_execution_protocol.json": {
+      "bytes": 239,
+      "sha256": "626c5b82b02b5b90164cb12e19faf33e4bed332769aa63eee50d794250406835"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_independent_report.json": {
+      "bytes": 391,
+      "sha256": "49bb7cbe983cbfafd7ef7775210fef06b6df58dfc7d5f37934d91f5a66f5f009"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_math_actual.command.json": {
+      "bytes": 1142,
+      "sha256": "60ab75204ecb27ef9ce348ac5d849190f4f65d2bf7f9f2113be1ea21a53117bf"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_math_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "23eb6d6bed82d13af37e3e95e466f387d57db5b5f7156a47ee5d9337b27e5dd1"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_math_actual.log": {
+      "bytes": 349,
+      "sha256": "c3e41dfc88ea9a9d2cee41945fdec47898585f6aa73d876c97b36ce1d0d01b2d"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_reader_unit_actual.command.json": {
+      "bytes": 979,
+      "sha256": "291dd63ebd9b5152e801ed44dd57b1f74d8a4a385af0bf98e7a19cea8918b791"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_reader_unit_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "4f40709b1dddb27e7dfa1bed8fbf08016eb992e79f9eac87548ddb34c6e37d4f"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_reader_unit_actual.log": {
+      "bytes": 403,
+      "sha256": "8ad509b6ddbb80a59f3d9077f254a1cb1732557bce52af74898d2fdb5bf4c7eb"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_replay_actual.command.json": {
+      "bytes": 922,
+      "sha256": "91206cfd4116cc39f2cc185b15717ea6a016c31e96481707df73918df42c20d9"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_replay_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "9f1073784dd2036761ef11c5e1313fe99085b26a26894fe1e8a431656807fb09"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_replay_actual.log": {
+      "bytes": 61,
+      "sha256": "076b847b5c3e9d812131620bdf2dfc6d59aaaf50cc6fcfb28cfcb474e2bccfc1"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_test_actual.command.json": {
+      "bytes": 958,
+      "sha256": "2f649c0b29f1028fd792656172e83206a331d9a5e62d0e53bde5be96f7d733e2"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_test_actual.exit.json": {
+      "bytes": 219,
+      "sha256": "df6fd5915e84de67748a5d9afc675bc664e5d6c177cb448e3e2454fc3838b3b5"
+    },
+    "build/contact_bernstein_support_kernel_20261019/isolated_test_actual.log": {
+      "bytes": 453,
+      "sha256": "4cd6e1b7ad3a96604f4dd339255c0c315a502f904686b237ed648e10aaa36169"
+    },
+    "build/contact_bernstein_support_kernel_20261019/native_export_actual.command.json": {
+      "bytes": 916,
+      "sha256": "e96b16bca346f7094975853731059ef91eac758cc636f86ed3f9a9a51f96a58f"
+    },
+    "build/contact_bernstein_support_kernel_20261019/native_export_actual.exit.json": {
+      "bytes": 219,
+      "sha256": "3bba81a47c7561338de3b7f0f6067c4bf6220cc80ca1e6b4c8b5dc46aaa8dbae"
+    },
+    "build/contact_bernstein_support_kernel_20261019/native_export_actual.log": {
+      "bytes": 26,
+      "sha256": "1db4e8ed2831a001aaa3a1ad9c488bc6a4b80b11bb950a978ca4f22f6265138f"
+    },
+    "build/contact_bernstein_support_kernel_20261019/native_receipt.json": {
+      "bytes": 205,
+      "sha256": "862c673ed9bde32b13441422e0c270ef20dfc3a630c54d7f867261b61c9b14d8"
+    },
+    "build/contact_bernstein_support_kernel_20261019/payload_actual_restore.json": {
+      "bytes": 338,
+      "sha256": "d49e9a0e851dc34cd97a4cc984d3b71f4a91bb6ff7167f816a82ba0d9722ed85"
+    },
+    "build/contact_bernstein_support_kernel_20261019/payload_manifest.json": {
+      "bytes": 46241,
+      "sha256": "29147e4e74bb630034ec3b8ba8667988ed2aaa87ed6506e41ef8ba70f9488b2e"
+    },
+    "build/contact_bernstein_support_kernel_20261019/payload_seal_actual.command.json": {
+      "bytes": 816,
+      "sha256": "04b6b12647dbba49a9a068af984c8f17ec78b3b0582508dd850209bb8259fe78"
+    },
+    "build/contact_bernstein_support_kernel_20261019/payload_seal_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "f63ef3d5f2c3b71695a4302e71abf89cb0b585f00d9646e0feefcc0c6df193b5"
+    },
+    "build/contact_bernstein_support_kernel_20261019/payload_seal_actual.log": {
+      "bytes": 56,
+      "sha256": "d9658f322d7cc793600bee8a358b314a4f40da34feb545cec343cd7dde37159e"
+    },
+    "build/contact_bernstein_support_kernel_20261019/prepare_input_actual.command.json": {
+      "bytes": 913,
+      "sha256": "289ad0ade26ea74d10db8d75b95379de6e6237d80057c4fc1a50e02702955e51"
+    },
+    "build/contact_bernstein_support_kernel_20261019/prepare_input_actual.exit.json": {
+      "bytes": 219,
+      "sha256": "8ad0cfef3e830449636735e258fd52a725b401d69505ceb5ee08ec9fa1942f24"
+    },
+    "build/contact_bernstein_support_kernel_20261019/prepare_input_actual.log": {
+      "bytes": 22,
+      "sha256": "536d5322c8432b0ddbdbf0537c52bb5187f0902c858d1c6b9163ae809698680f"
+    },
+    "build/contact_bernstein_support_kernel_20261019/protocol_before_build.json": {
+      "bytes": 1106,
+      "sha256": "7f930d996c079451585a0671c8e4610ea8f0b1ea490ee2d596725085f13546c6"
+    },
+    "build/contact_bernstein_support_kernel_20261019/reader_unit_actual.command.json": {
+      "bytes": 912,
+      "sha256": "fe6b95ac69022b69b34fb8e24cdd005f49ff0afcc3fdb4c25d0753632fc688a5"
+    },
+    "build/contact_bernstein_support_kernel_20261019/reader_unit_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "69c53d854e089b00389458a395b27c803ea58cccddfb06b7fc159a26d7a83a59"
+    },
+    "build/contact_bernstein_support_kernel_20261019/reader_unit_actual.log": {
+      "bytes": 403,
+      "sha256": "8ad509b6ddbb80a59f3d9077f254a1cb1732557bce52af74898d2fdb5bf4c7eb"
+    },
+    "build/contact_bernstein_support_kernel_20261019/run.py": {
+      "bytes": 1023,
+      "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33"
+    },
+    "build/contact_bernstein_support_kernel_20261019/run_export.py": {
+      "bytes": 1364,
+      "sha256": "26e27c69e8291c216400b0f672edc85caaf1877fb19fc4dd9ed102b6af2ef7df"
+    },
+    "build/contact_bernstein_support_kernel_20261019/run_isolated.py": {
+      "bytes": 1942,
+      "sha256": "7a3df159798c3e3cda8f0747aa18a3777134865292375bd3488b18e65cffc90c"
+    },
+    "build/contact_bernstein_support_kernel_20261019/seal_payload.py": {
+      "bytes": 3105,
+      "sha256": "9aafd337faf3b428be3e8b4b63f41e162c945e7ee32baf8adbe8748b0dd59c82"
+    },
+    "build/contact_bernstein_support_kernel_20261019/test_actual.command.json": {
+      "bytes": 950,
+      "sha256": "a0001802621da4a97b56648813d3019fc4fcb08d4cecff1479116382d05748b0"
+    },
+    "build/contact_bernstein_support_kernel_20261019/test_actual.exit.json": {
+      "bytes": 219,
+      "sha256": "5d83252bb8b0908eeaaba27c44beee8cb13e25d444cb150e036886e06f11c770"
+    },
+    "build/contact_bernstein_support_kernel_20261019/test_actual.log": {
+      "bytes": 449,
+      "sha256": "1200512dfcf6fc4d0a12823bfb9099152c97d8dde8c88260834ae5a3507e3e60"
+    },
+    "docs/guides/CONTACT_BERNSTEIN_JOINT_SUPPORT_BUILD.md": {
+      "bytes": 2562,
+      "sha256": "207b5ef9db3948abaa8ab81db4896bb71c147dc6e64d89a6abd6816753e3550f"
+    },
+    "docs/guides/CONTACT_BERNSTEIN_SUPPORT_KERNEL_REPLAY.md": {
+      "bytes": 2672,
+      "sha256": "2937f2ef5a031684067d2266a1372ab427cc6ade8996434c9c929f761b6214d9"
+    },
+    "docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md": {
+      "bytes": 93008,
+      "sha256": "5f0bafa13cc3a8ec38532a5a4b27d4d56001ce6d75b16d22b7b2440457cf72f3"
+    },
+    "docs/plans/NEXT_DEVELOPMENT_PLAN.md": {
+      "bytes": 50233,
+      "sha256": "cb8284be9d55c2152da8fa6e9ff8eaa8cc18ef30789c4da392820275046bb5da"
+    },
+    "docs/reference/CONTACT_BERNSTEIN_JOINT_SUPPORT.md": {
+      "bytes": 6192,
+      "sha256": "c1b402e8878228d23a5d2e30bc842749d05fed58965c10652428160dcf8adcb7"
+    },
+    "docs/reference/SYSTEM_OVERVIEW.md": {
+      "bytes": 419433,
+      "sha256": "f01b1e986ad4f6495ac8ceeda331e749b6c827fa3f0e3344ed2df181166c49aa"
+    },
+    "docs/results/CONTACT_BERNSTEIN_SUPPORT_KERNEL_VALIDATION.md": {
+      "bytes": 2491,
+      "sha256": "fe624583240350c97340f879143572120723d013ebf57bcebb6fafc0190b104c"
+    }
+  },
+  "next_real_probe_protocol": "build/contact_bernstein_development_probe_20261019/protocol_before_implementation.json"
+}

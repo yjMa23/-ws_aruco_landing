@@ -1,0 +1,902 @@
+{
+  "schema": 1,
+  "goal_status": "PAUSED_BY_USER_REQUEST",
+  "landing_success": null,
+  "H_s": 0,
+  "scope": "Failed development mathematical prototype only; no full prediction verification or new controller/plant",
+  "current_source_and_document_sha256": {
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/run_development.py": "d3d5355f9025885b858f4211dad83be6c8ff02c8803ceb82f809838758712cf4",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/bounded_harmonic.py": "bd42f80600f7cc64bad89144517b5bb1c5dce3caaa76baaa108c6bad4cccc7b6",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/independent_replay.py": "c72bc60a6be85efeb0a925bed2ecde39f1af096e74f80f1c182b0375cb4077b1",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_bounded_harmonic.py": "76a52803c2810c0bf2ea53751a184fcf20158663bcde399fd3eb203578a43ba0",
+    "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_independent_replay.py": "9c9a51f0356058328a55e44596d0d17e294206a98ade9de57580d0e4a2e32161",
+    "README.md": "16e3614ae7f3e88a80a502a3f7159f59e229b0a518057a0aacdb7de3c4c10603",
+    "src/aruco_precision_landing_cpp/README.md": "bb306ae7dbfe3b3f1d844c7a45811232740ef6fdbe8105a235a9c8f1d3b61e18",
+    "docs/guides/OPERATIONS.md": "13000d655164b52fc696dbcc253adc128927f2b42cc5fc05f555ffab21a7058b",
+    "docs/reference/SYSTEM_OVERVIEW.md": "4a62c9e31e06519a2df2ac5571ed52f62a68b22788ea3295e7c92b2016f21662",
+    "docs/plans/NEXT_DEVELOPMENT_PLAN.md": "64c1c1a88ff07a05164ed4f2d3af15db5221a2f5dcb6cd679bcdec940ab94f5a",
+    "docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md": "531bee9b6d813224636fc5c5ee0aa12e558d15db6d319b333a6b4eb7fc7da620",
+    "docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json": "00e05281cc70afb7c47b4f913355fd79e27c48dc79cc096225d431f38e2a5f3b",
+    "docs/results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json": "0be6afb912a3eabfbad2b5c6eaa5a857a0a764c3168d48aa561e7e02d475f6e7",
+    "docs/results/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_EVIDENCE_INDEX.json": "5703b9a114a22fdbf4c663221c3b34764d9ccf1b166221cc5595043e4b312c5a",
+    "docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json": "6bf91bb449a39fd1876f247bb23c049132f967c0f176e7449c4b5be2ebea1de5",
+    "docs/results/CONTACT_SOURCE_TIMING_LEDGER_EVIDENCE_INDEX.json": "cc21d75e3832f6a9f6fbd3cd5cde9f7c6fce035eae55533fe63619f668b97f6c",
+    "docs/results/CONTACT_SELECTED_SOURCE_QUALIFICATION_EVIDENCE_INDEX.json": "04dad56f15f92f07c8f1d293bd712fb730ad73bc3bcd194e9d8f1da274673e48",
+    "docs/reference/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT.md": "649f178553434a032f99f9fd6c28407aa7802543573f7bb6f5444823187e3877",
+    "docs/guides/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_BUILD.md": "13041f0108dfb905af9023be47acc13b87771a544a611a4263a177eeb0e1750b",
+    "docs/results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_VALIDATION.md": "378650da65dfe0a8b232c4e788f651dac7f76711878ebb94b4aa09a43891b687"
+  },
+  "protocol_sha256": "14e1c6691df94e9afd0f270a686ae458cfd63ae173b86d895eb0feca177dae07",
+  "original_protocol_and_pose_correction_retained": true,
+  "source_frozen_before_development": {
+    "source_sha256": {
+      "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/run_development.py": "d3d5355f9025885b858f4211dad83be6c8ff02c8803ceb82f809838758712cf4",
+      "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/bounded_harmonic.py": "bd42f80600f7cc64bad89144517b5bb1c5dce3caaa76baaa108c6bad4cccc7b6",
+      "src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_bounded_harmonic.py": "76a52803c2810c0bf2ea53751a184fcf20158663bcde399fd3eb203578a43ba0"
+    },
+    "phase": "before_unit_tests_and_any_development_output",
+    "H_s": 0,
+    "GOAL": "ACTIVE"
+  },
+  "reader_prior_and_zero_amplitude_fix_retained": true,
+  "mathematical_tests": 5,
+  "independent_reader_guard_tests": 3,
+  "batch_exit": {
+    "exit_code": 1,
+    "elapsed_s": 88.61517373402603,
+    "after_available_bytes": {
+      "/": 140853248,
+      "/home": 1262084096
+    },
+    "log_sha256": "e255140c60a9e9205a1f2fa7a6a1c4c189a5aae608a30762c60f47d4d0b58fbb"
+  },
+  "pause_failure_audit": {
+    "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_failure_audit.json",
+    "sha256": "ede3c6a39f5a4961371821500165e8ad9f4251441077ff5caed3eb6b7230c2a0"
+  },
+  "all_twenty_operational_FAIL_preserved": true,
+  "accuracy_gate": "NOT_EVALUABLE",
+  "no_complete_partial_LP_tree_retained": true,
+  "prior_complete_module": "CONTACT_SELECTED_SOURCE_QUALIFICATION",
+  "prior_source_index_snapshot": {
+    "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/before_pause_documentation/docs/results/CONTACT_SELECTED_SOURCE_QUALIFICATION_EVIDENCE_INDEX.json",
+    "sha256": "cda5d4b66de9d8aeef05ba93f4f971d5def490e71fccad52a3a41900e10f16e9"
+  },
+  "no_new_calibration_test_controller_plant": true,
+  "old_failures_gates_and_sources_unchanged": true,
+  "HEAD": "bfd94916eb1ddcd01a9b3931192297b9e444c839",
+  "stage_commit_push": false,
+  "remaining": [
+    "精确因果6DoF与状态相关集合/原5mm可用性、连续性/执行失配/完整50ms",
+    "完整观测窗口四态NMPC首次接触反弹有限驻留及长失效续接",
+    "未见controller/非对齐和像素完整上游/公平基线三权重消融与全轨迹统计"
+  ],
+  "retention": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/paused_development.tar.xz",
+      "bytes": 748460,
+      "sha256": "3851a3cb4539e20a7bf2f4f8c0071a8c61f09e9463eb1a0889cc0df6c138db9a",
+      "format": "standard_lossless_tar_xz",
+      "rows": [
+        {
+          "name": "before_pause_documentation/README.md",
+          "bytes": 83417,
+          "sha256": "19a6227a8fa6e69f260b37b961ae088bfa05a2259e0504fcc995c1da9d9218d2",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/guides/OPERATIONS.md",
+          "bytes": 87187,
+          "sha256": "94acb29d780d4bd8c3c3e2e7a0d488fd885c3572540b8d4435b60c9349392f67",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md",
+          "bytes": 43464,
+          "sha256": "db53ee519e3e6cccd64aeb8dd01cec97083d5ad07c89e0d6de35df06e3806549",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+          "bytes": 47756,
+          "sha256": "dae42be76388a8a451d8d2ee23354999af611ca4170ae02cecc1fc5662ab1636",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/reference/SYSTEM_OVERVIEW.md",
+          "bytes": 349288,
+          "sha256": "aeeb6fb335ff5d6127980029f0f0c2920b6e06617f80ed69da5c15084bf0663e",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json",
+          "bytes": 37271,
+          "sha256": "1f56cf865e6950c5594d4bdafa5769d17161b6b21fd99305a554eb3200a2a6a5",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/results/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_EVIDENCE_INDEX.json",
+          "bytes": 69012,
+          "sha256": "d3f905b168d6807b0e77ab07bf3829eed74ebd2cf925f946d9b5aa244a4ba87b",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json",
+          "bytes": 76171,
+          "sha256": "d180336a9c4407c555d8b6dcd27e82ac2ceee772a7629accb07ea15ee9482343",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/results/CONTACT_SELECTED_SOURCE_QUALIFICATION_EVIDENCE_INDEX.json",
+          "bytes": 522931,
+          "sha256": "cda5d4b66de9d8aeef05ba93f4f971d5def490e71fccad52a3a41900e10f16e9",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json",
+          "bytes": 123818,
+          "sha256": "d2d001b9604aa669e3502f5c7c88716417159dac65b87fb3954bef959c9faeb0",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/docs/results/CONTACT_SOURCE_TIMING_LEDGER_EVIDENCE_INDEX.json",
+          "bytes": 128860,
+          "sha256": "8935b2b66858a31ef2b6baaf8ca7d8216e55fe11e2086c9ac35a335088d3b0eb",
+          "mode": 436
+        },
+        {
+          "name": "before_pause_documentation/src/aruco_precision_landing_cpp/README.md",
+          "bytes": 80523,
+          "sha256": "112e0ed46e8c9d7b0c55f1df79ab992014aa69dff5b22244b3d457a885455751",
+          "mode": 436
+        },
+        {
+          "name": "before_reader_zero_amplitude_fix/independent_replay.py",
+          "bytes": 11158,
+          "sha256": "9a82975008cbcf3d9993d875ec6f2ba12d152215da899f828d75be881aade667",
+          "mode": 436
+        },
+        {
+          "name": "before_reader_zero_amplitude_fix/reader_freeze.json",
+          "bytes": 322,
+          "sha256": "07b521d83834cc1306110b5b4248cd9bc56ccb7d9df019b854cfd2d9cb57a5ac",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick100/input.json",
+          "bytes": 12510,
+          "sha256": "ebb65963d60537f8e9a61bb37835404d676d033e5967795f4b1b75b1044e2d4c",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick100/receipt.json",
+          "bytes": 230,
+          "sha256": "528c18f89407534754fffa8d83f0fa6f6ec0f072107b3bc569714808c8c53f30",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick100/result.json",
+          "bytes": 1284,
+          "sha256": "6377d534de449e5f5c5bed8d548bbd1c367606a58262829fe6975f43779b273e",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick300/input.json",
+          "bytes": 29593,
+          "sha256": "8a5c47d7b969bcaab68a737e1fc31ef13b73668dc2e040ef2c1eabd1561aa142",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick300/receipt.json",
+          "bytes": 229,
+          "sha256": "5bc68a32dcbf139d39a974549f872dcaf59c26734fbfa73d3438aa47533c1b30",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick300/result.json",
+          "bytes": 1284,
+          "sha256": "861e9df9c99591cd5292459d499905bd50556adaf2960833410532f826f12685",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick400/input.json",
+          "bytes": 41322,
+          "sha256": "5df03a8f6cb1e307ec628047337c58de34382f78e94f7d3dd59bea5c14d5ced7",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick400/receipt.json",
+          "bytes": 230,
+          "sha256": "5317a074e05820524e81689c2180ad549117a3ad33cb0cd441847c32dbb733b3",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick400/result.json",
+          "bytes": 1285,
+          "sha256": "66123cd5421f6d3ce4723b663f43ba923e7b216ff1781291fc0d3372969d4cdd",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick600/input.json",
+          "bytes": 57777,
+          "sha256": "3716cbd511ee417f16ecf88360a881fb52b2136515957b785f4e9c969b41062f",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick600/receipt.json",
+          "bytes": 231,
+          "sha256": "63e0407bbc5b4cdc498a729eea7242ffc9e33cccb1c15f569d609042db154b78",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_combined_1100400001_tick600/result.json",
+          "bytes": 1289,
+          "sha256": "e1a5dc9046e4435752e06f7eeed5528172d6ceeaf30353f308362b25460df882",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick100/input.json",
+          "bytes": 12686,
+          "sha256": "f3d530771d0c64d72d8170198c717c425095cfd99a58a500129efacf6b881582",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick100/receipt.json",
+          "bytes": 228,
+          "sha256": "3f217ad33e8eb3be099642d6c0f28aa1aa09fdea30040c1cbabc3c2b62afe2a0",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick100/result.json",
+          "bytes": 1282,
+          "sha256": "903b8b40a89a474dec856fa67efc58efdbe1070daef2c2b08fcc1d432b8bd4a8",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick300/input.json",
+          "bytes": 29894,
+          "sha256": "914763050c81a13d4b573c35d4412bc115f53b22a686f9fc349effcf6cbb9b3b",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick300/receipt.json",
+          "bytes": 229,
+          "sha256": "6e32e76bc1ceb0ea21f47fd3c20dd5b921ba1b281e8d34c4276f0e1610dd39bd",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick300/result.json",
+          "bytes": 1284,
+          "sha256": "05904cc255af8f098db2109d0d08844366e517ee6fc5c95a24aa903084c212ad",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick400/input.json",
+          "bytes": 41787,
+          "sha256": "39bafbedc69971ec50cb2282e7ef0cda41db07f08311e27ca34bb3387b99b8b4",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick400/receipt.json",
+          "bytes": 230,
+          "sha256": "95b66a835bfcebc006b4cb83704d121d1481bcf0ddee590f5f1fb242e126e153",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick400/result.json",
+          "bytes": 1285,
+          "sha256": "cdcf3eae58a13ed7d4375696d2e8b2c084a23621ff98d0d421c2129b825a402e",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick600/input.json",
+          "bytes": 58395,
+          "sha256": "910bbc7bb7aa09d439d26b30b03fc85233d6207ca973b7f0d9ca5301ce544585",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick600/receipt.json",
+          "bytes": 230,
+          "sha256": "0206d353dabfe2ce5be32e26ed4589725e364645fedf0cdacf83d2f6897e3e74",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_constant_1100100001_tick600/result.json",
+          "bytes": 1285,
+          "sha256": "0295c21a9737a9956f89a62facf899416a4dd430b54da66ec8288e717696695f",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick100/input.json",
+          "bytes": 13060,
+          "sha256": "ffb26d95f42e8795712a49f01b7cef44bf94f99c2aac796ce9e82800fda9c8b7",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick100/receipt.json",
+          "bytes": 229,
+          "sha256": "60df3ac248413501436e6da0859e9f4cb3486e21d52a104e975a834a9bb9b72a",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick100/result.json",
+          "bytes": 1280,
+          "sha256": "f930d391e844803f21c06c8a61b80e04bd108a9e3a24e95b09374e6c9dcd2eff",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick300/input.json",
+          "bytes": 30277,
+          "sha256": "5adcbf79353f15cd21efbddb30dc39e811ea9c14e59502402a8932143c35b14a",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick300/receipt.json",
+          "bytes": 230,
+          "sha256": "e1f4c36b0ff9d726087a1d02ddc3f66275f6ce81ebfba305b07d52dcad01d190",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick300/result.json",
+          "bytes": 1285,
+          "sha256": "35c2dcead919544d673714e2c6485a69936065617b3beeb5ed61b0466fedbe3b",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick400/input.json",
+          "bytes": 42597,
+          "sha256": "898332c542fcd4c6fb89470b25a4a32289ca19f0078d5051ed63d8dd58da03e1",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick400/receipt.json",
+          "bytes": 230,
+          "sha256": "6d33748023dd659b7705b4d1f4e84566cc11a72b0011204aad092f1996b4420f",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick400/result.json",
+          "bytes": 1285,
+          "sha256": "33b7d49132f71bb2d3f783614451af51e198a14d328c3aa7b21dc51b0db4e8e4",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick600/input.json",
+          "bytes": 60357,
+          "sha256": "ade156667b09b51962f074911bde584c17da3c51050dea5e53dbc11cdbca2931",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick600/receipt.json",
+          "bytes": 230,
+          "sha256": "e8a5c9b15996175fb91a2c7c61d17880f8251367c6496b7c91e0d0f805ae1a28",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_heave_1100200001_tick600/result.json",
+          "bytes": 1285,
+          "sha256": "873c88357dfb630a18d657345a8aa4b10ebd44bd0c5d4b65d995fe1775804760",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick100/input.json",
+          "bytes": 12835,
+          "sha256": "e3205cab798c561b7f5106e5effa34cc24b3e154143b2efae34f3d5aa621e589",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick100/receipt.json",
+          "bytes": 228,
+          "sha256": "4a6ccb67a43ddc3fa3ae083645e5abb05c611fe9719824838d5d4ced3c38e9fc",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick100/result.json",
+          "bytes": 1283,
+          "sha256": "4c50c08b98ab50326d9c6110b6277a2f1382e54369156868f2f533b9e0c7c934",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick300/input.json",
+          "bytes": 30540,
+          "sha256": "1a495134eeca5b6191ddf3923e8e6eccf3b89becb3091d2b32c59be00a373a7a",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick300/receipt.json",
+          "bytes": 228,
+          "sha256": "5f53260a0969202c2085f9d5aa4890e0ec890127c0369e9bd5c69ce3a92e913c",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick300/result.json",
+          "bytes": 1284,
+          "sha256": "d151abf8385a8a8effc907c65d04ecdbacdb700665eaa28ac4754d0ca3927482",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick400/input.json",
+          "bytes": 42384,
+          "sha256": "5e325df339b774ef007b85f4bb7f34647eb1e623cb6b6e3093e974376229c666",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick400/receipt.json",
+          "bytes": 230,
+          "sha256": "792347223613824173b4516e259deb014bb01fe71532b030023f92acb3a322f2",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick400/result.json",
+          "bytes": 1286,
+          "sha256": "d3383bd5c322bfa9ad19b649f47539a7765248eac7e2c3d00c7b08982d9fa6ba",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick600/input.json",
+          "bytes": 59705,
+          "sha256": "434cefc9ed0b4e7fee9a503258b84659910d353d4e62a609033fd86fb607a295",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick600/receipt.json",
+          "bytes": 230,
+          "sha256": "ca942ecc9bc5ace29c9684ec90e96718505c6c7c1072fef563c90062b44ff873",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_rollpitch_1100300001_tick600/result.json",
+          "bytes": 1286,
+          "sha256": "8c56c214b1dcba0a3205662517629e3dc1304b15770eba95b9d2cc498d1603ee",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick100/input.json",
+          "bytes": 12838,
+          "sha256": "241020ec92820992ed47d79ba6721c5d39ffbe093ffd3ff2a58af9f6e01d3cad",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick100/receipt.json",
+          "bytes": 229,
+          "sha256": "51649ac0fb2a160fd2fd0d1971a5845dd34c37775748db75651fcf721fff19fa",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick100/result.json",
+          "bytes": 1281,
+          "sha256": "95ccd80cdaf70231687f62a18dc1f752b0379d16394849b795de66451a5ef1c9",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick300/input.json",
+          "bytes": 30358,
+          "sha256": "bc79a7105fe2a0e01a4c18a5a234fe92c26956aed38e4392c4c51edd9dbcb884",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick300/receipt.json",
+          "bytes": 230,
+          "sha256": "162da84d412aac5595102b0ad01d9a0b4d582304b785b203c87425a5d4f00cbf",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick300/result.json",
+          "bytes": 1283,
+          "sha256": "fa3410e9aa2e141a4db2c47589887b10644674ac7bf9e3c8ade0bf5cb7213043",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick400/input.json",
+          "bytes": 42680,
+          "sha256": "6fc257ed5edcf974b518523ccd40a0774eb670c91981005f27620483cc955df5",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick400/receipt.json",
+          "bytes": 230,
+          "sha256": "1bef9334b119150f05a4ecc2e963419f43be06de1f562ac3678d5532882fc660",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick400/result.json",
+          "bytes": 1286,
+          "sha256": "358395e267b92998f0260f75d13b10687b219b7b64da83f955fc2967328d4b17",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick600/input.json",
+          "bytes": 60210,
+          "sha256": "2e5b275172cfb68bdf7a4eb9a735197f8019054459bb8d6cbadde45f5e946393",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick600/receipt.json",
+          "bytes": 230,
+          "sha256": "873f52256b379b8da9dca77896f5c29beb66a83313720ac9f3889328c5dbc432",
+          "mode": 436
+        },
+        {
+          "name": "cases/controller_development_static_1100000001_tick600/result.json",
+          "bytes": 1286,
+          "sha256": "1b5eea83e598c21caf19ae85fb8135d8aff256cf49a2bc0cb4160ae665cc010d",
+          "mode": 436
+        },
+        {
+          "name": "inputs/canonical_profiles.csv",
+          "bytes": 1003,
+          "sha256": "a2848882a33d299cf962d709dd4471d0da2d5f7d1651fac8875066e2f96343ca",
+          "mode": 436
+        },
+        {
+          "name": "inputs/frame_meta.csv",
+          "bytes": 357105,
+          "sha256": "b7598ac025d6de9d7578e83522782692ec5990bf5a7fc704b508ea61b3a8c55e",
+          "mode": 436
+        },
+        {
+          "name": "inputs/observations.csv",
+          "bytes": 952265,
+          "sha256": "08615019eb2c1993fdece5937a5d425cf27a550add0a5144a5ee3577422e4a08",
+          "mode": 436
+        },
+        {
+          "name": "repo/README.md",
+          "bytes": 83712,
+          "sha256": "16e3614ae7f3e88a80a502a3f7159f59e229b0a518057a0aacdb7de3c4c10603",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/guides/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_BUILD.md",
+          "bytes": 2224,
+          "sha256": "13041f0108dfb905af9023be47acc13b87771a544a611a4263a177eeb0e1750b",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/guides/OPERATIONS.md",
+          "bytes": 87480,
+          "sha256": "13000d655164b52fc696dbcc253adc128927f2b42cc5fc05f555ffab21a7058b",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md",
+          "bytes": 45061,
+          "sha256": "531bee9b6d813224636fc5c5ee0aa12e558d15db6d319b333a6b4eb7fc7da620",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+          "bytes": 48201,
+          "sha256": "64c1c1a88ff07a05164ed4f2d3af15db5221a2f5dcb6cd679bcdec940ab94f5a",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/reference/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT.md",
+          "bytes": 5383,
+          "sha256": "649f178553434a032f99f9fd6c28407aa7802543573f7bb6f5444823187e3877",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/reference/SYSTEM_OVERVIEW.md",
+          "bytes": 350222,
+          "sha256": "4a62c9e31e06519a2df2ac5571ed52f62a68b22788ea3295e7c92b2016f21662",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_EVIDENCE_INDEX.json",
+          "bytes": 5447,
+          "sha256": "9cc661c5e8239bbe8f1b7e0f966a22126ccf70e03aa8f03e31245d063be425e8",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_VALIDATION.md",
+          "bytes": 3002,
+          "sha256": "378650da65dfe0a8b232c4e788f651dac7f76711878ebb94b4aa09a43891b687",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json",
+          "bytes": 37620,
+          "sha256": "00e05281cc70afb7c47b4f913355fd79e27c48dc79cc096225d431f38e2a5f3b",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_EVIDENCE_INDEX.json",
+          "bytes": 69361,
+          "sha256": "5703b9a114a22fdbf4c663221c3b34764d9ccf1b166221cc5595043e4b312c5a",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json",
+          "bytes": 76520,
+          "sha256": "6bf91bb449a39fd1876f247bb23c049132f967c0f176e7449c4b5be2ebea1de5",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_SELECTED_SOURCE_QUALIFICATION_EVIDENCE_INDEX.json",
+          "bytes": 523620,
+          "sha256": "04dad56f15f92f07c8f1d293bd712fb730ad73bc3bcd194e9d8f1da274673e48",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json",
+          "bytes": 124167,
+          "sha256": "0be6afb912a3eabfbad2b5c6eaa5a857a0a764c3168d48aa561e7e02d475f6e7",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_SOURCE_TIMING_LEDGER_EVIDENCE_INDEX.json",
+          "bytes": 129209,
+          "sha256": "cc21d75e3832f6a9f6fbd3cd5cde9f7c6fce035eae55533fe63619f668b97f6c",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/README.md",
+          "bytes": 80824,
+          "sha256": "bb306ae7dbfe3b3f1d844c7a45811232740ef6fdbe8105a235a9c8f1d3b61e18",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/bounded_harmonic.py",
+          "bytes": 8132,
+          "sha256": "bd42f80600f7cc64bad89144517b5bb1c5dce3caaa76baaa108c6bad4cccc7b6",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/independent_replay.py",
+          "bytes": 11226,
+          "sha256": "c72bc60a6be85efeb0a925bed2ecde39f1af096e74f80f1c182b0375cb4077b1",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/run_development.py",
+          "bytes": 5301,
+          "sha256": "d3d5355f9025885b858f4211dad83be6c8ff02c8803ceb82f809838758712cf4",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_bounded_harmonic.py",
+          "bytes": 2754,
+          "sha256": "76a52803c2810c0bf2ea53751a184fcf20158663bcde399fd3eb203578a43ba0",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_bounded_harmonic_offline/test_independent_replay.py",
+          "bytes": 1453,
+          "sha256": "9c9a51f0356058328a55e44596d0d17e294206a98ade9de57580d0e4a2e32161",
+          "mode": 436
+        },
+        {
+          "name": "run/development_four_workers.command.json",
+          "bytes": 1015,
+          "sha256": "8913cc80d9e517d8f8ea65968b8cb416484a3f22c38c49a4d54cb681471267c5",
+          "mode": 436
+        },
+        {
+          "name": "run/development_four_workers.exit.json",
+          "bytes": 217,
+          "sha256": "582eb5faeee69d313f1a27a9b9f807e8644f36a778fca3f33417b2ac26bd167c",
+          "mode": 436
+        },
+        {
+          "name": "run/development_four_workers.log",
+          "bytes": 7821,
+          "sha256": "e255140c60a9e9205a1f2fa7a6a1c4c189a5aae608a30762c60f47d4d0b58fbb",
+          "mode": 436
+        },
+        {
+          "name": "run/development_index.json",
+          "bytes": 7452,
+          "sha256": "e42e86f88a9c4653bc6856d890e22d5a8a17940c5f921ac6c1054418e0d4cfbc",
+          "mode": 436
+        },
+        {
+          "name": "run/implementation_freeze.json",
+          "bytes": 618,
+          "sha256": "95edb5ee84710f3deaa39676fc8e60dc021d11b53590c3bcde3d3a6e60cd3e79",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_guards.command.json",
+          "bytes": 926,
+          "sha256": "5a6cacaa688f3cd98cdf42417e7e0922896f6914d8a4b02773df28d3792a64ab",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_guards.exit.json",
+          "bytes": 218,
+          "sha256": "884112790a87e376c5aaf05a41727c2bc02ad483d4db84e80b85c1e7b7f63f3d",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_guards.log",
+          "bytes": 101,
+          "sha256": "98800759b13a22531fa06ec8930cf93cc9988685fc18b9f51f986a3477f8d7e8",
+          "mode": 436
+        },
+        {
+          "name": "run/jobs.json",
+          "bytes": 721826,
+          "sha256": "3c16fa346efefca9ee511eccbb8cc0d0766631e4653fb9688bcfa0e6a345a2bf",
+          "mode": 436
+        },
+        {
+          "name": "run/mathematical_unit.command.json",
+          "bytes": 924,
+          "sha256": "d99c15fa340939a417e2759c027f0be7a54ff08b993804867af095cb243c6272",
+          "mode": 436
+        },
+        {
+          "name": "run/mathematical_unit.exit.json",
+          "bytes": 219,
+          "sha256": "c24fa0f2e6a72ad52870d30c7fa0c77894752bc30bb9551d11d35d3007def2f9",
+          "mode": 436
+        },
+        {
+          "name": "run/mathematical_unit.log",
+          "bytes": 103,
+          "sha256": "3f5a380af80da6074ffdd20535f676bf02840e54257dc08bf36f750a2d8ab62d",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_documentation.command.json",
+          "bytes": 906,
+          "sha256": "1ba90be8cc61fb06ede4060347ae72aee0e58dd0d2dc947ac849a6a33f19015f",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_documentation.exit.json",
+          "bytes": 219,
+          "sha256": "8dc8dd06d708a7d39ea0dae64ab0a2c38fa70aa1d629f346576bcbf8265845a9",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_documentation.log",
+          "bytes": 102,
+          "sha256": "c7c0e6a2302ad820033333cb780e51c8cf50c22201b36b0d769d5b70b89e6b48",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_documentation.py",
+          "bytes": 11303,
+          "sha256": "61c33db685aefff7216598be4abe0496fd1f0ea9508c67783e5556455cf03efa",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_failure_audit.json",
+          "bytes": 14182,
+          "sha256": "ede3c6a39f5a4961371821500165e8ad9f4251441077ff5caed3eb6b7230c2a0",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_input_failure_audit.command.json",
+          "bytes": 910,
+          "sha256": "7a6d13971eb4fec70cc58b739440e52569d54f08f1cfef447d5d5d8e63328daa",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_input_failure_audit.exit.json",
+          "bytes": 219,
+          "sha256": "229be6f28184db0702dfaa0740430b837fc266e38dcdb637e010150d11cbc47e",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_input_failure_audit.log",
+          "bytes": 1053,
+          "sha256": "abf0710976d5733da4b3e2e0b37d7d7bdaef1f03ddd9019030f4780e25e078f0",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_input_failure_audit.py",
+          "bytes": 5221,
+          "sha256": "cf84ca17f68617bb3d1c7582b115d6c80970a0f8190778cdcc15b9cb3b3933b1",
+          "mode": 436
+        },
+        {
+          "name": "run/pause_seal.py",
+          "bytes": 6340,
+          "sha256": "5087171391f738b0a3c46872a896ac7a9693473ebc5ea623e584f26388ebea61",
+          "mode": 436
+        },
+        {
+          "name": "run/post_pause_metadata_helper_failure.json",
+          "bytes": 211,
+          "sha256": "10e62f26d6ec552ce5fda9205bd4939f1a592117ced3faf3dcb6ce866395c11e",
+          "mode": 436
+        },
+        {
+          "name": "run/previous_turn_probe_failure.json",
+          "bytes": 212,
+          "sha256": "ef653acdae808d1cc71cf6ec5574edc92b4feb03a543170c40b07b8dc5f9f6b8",
+          "mode": 436
+        },
+        {
+          "name": "run/protocol.json",
+          "bytes": 1890,
+          "sha256": "815fabca4f972414547f99548cbb8a19279daf409d449df8e93eadc3c648f874",
+          "mode": 436
+        },
+        {
+          "name": "run/protocol_pose_order_corrected.json",
+          "bytes": 2137,
+          "sha256": "14e1c6691df94e9afd0f270a686ae458cfd63ae173b86d895eb0feca177dae07",
+          "mode": 436
+        },
+        {
+          "name": "run/reader_freeze.json",
+          "bytes": 322,
+          "sha256": "07b521d83834cc1306110b5b4248cd9bc56ccb7d9df019b854cfd2d9cb57a5ac",
+          "mode": 436
+        },
+        {
+          "name": "run/reader_truth.py",
+          "bytes": 17622,
+          "sha256": "e5d4b6ba457a83129076d6275dbb7e69c107a30935e3b73ecf0984bf0c356124",
+          "mode": 436
+        },
+        {
+          "name": "run/reader_zero_amplitude_fix.json",
+          "bytes": 334,
+          "sha256": "32c170d9303a74e4cd426636d6f051d5694f1e4af10cc2aaeb05aa89d082b847",
+          "mode": 436
+        },
+        {
+          "name": "run/run.py",
+          "bytes": 1023,
+          "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33",
+          "mode": 436
+        }
+      ]
+    },
+    "actual_restore": {
+      "pass_": true,
+      "files": 128,
+      "all_full_files_actually_written_fsynced_reread": true,
+      "archive_sha256": "3851a3cb4539e20a7bf2f4f8c0071a8c61f09e9463eb1a0889cc0df6c138db9a",
+      "all_20_restored_failure_inputs_and_results_verified": true,
+      "maximum_independent_pose_difference": 1.3877787807814457e-17,
+      "no_complete_LP_tree_or_prediction_replay_claimed": true
+    },
+    "sealed_index_difference": "Only retention and final_command_audit are added after this paused snapshot.",
+    "post_seal_command_logs": "Final pause_seal/final_audit lifecycle command, exit and log records stay adjacent to the archive and are referenced by final_command_audit."
+  },
+  "final_command_audit": {
+    "result": {
+      "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_final_audit_result.json",
+      "sha256": "289fe0d1636125f693ee034526fcd96d925928a865099ca95bde663d10088eae"
+    },
+    "command_files": {
+      "pause_seal": {
+        "command.json": {
+          "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_seal.command.json",
+          "sha256": "f62a545be4bb4f4c8fa18fff7e92975ef63ac91f984d9aa99e117e59e8a19318"
+        },
+        "exit.json": {
+          "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_seal.exit.json",
+          "sha256": "5b3d87525d1ced638eae8d4db6e9a6274b5b51923271325105f5d033e8db3c26"
+        },
+        "log": {
+          "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_seal.log",
+          "sha256": "6ca95b4354ab2a0528de61702cea91c728ab311184172fd00f64e8e1ab4ab68c"
+        }
+      },
+      "pause_final_audit": {
+        "command.json": {
+          "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_final_audit.command.json",
+          "sha256": "3cfcc7e08b9b3e7fedf25c6a6c2512635772396cdac3a60bb05634df47dc6135"
+        },
+        "exit.json": {
+          "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_final_audit.exit.json",
+          "sha256": "e185e2ced09e013befa63284bbab004a19f6e03487f61f0334abb276ffa2262c"
+        },
+        "log": {
+          "path": "/home/j/ws_aruco_landing/build/contact_bounded_harmonic_development_20261018/pause_final_audit.log",
+          "sha256": "9d6e01059a83a03f2886d19c7cb8ad5f8742b8633b23620cc8b9818b38e1a9b3"
+        }
+      }
+    },
+    "audit_source_sha256": "f67c05eb04c1929ba2d324792b57e898417c2e1e9a4d9495fa19b93b9a8839a2",
+    "all_original_jobs_terminal": true,
+    "goal_status": "PAUSED_BY_USER_REQUEST"
+  }
+}

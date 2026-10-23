@@ -1,0 +1,246 @@
+{
+  "status": "COMPLETE_FINITE_NATIVE_FOREST_AND_CONTINUOUS_MATH_MODULE",
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "not_full_source_or_control_or_offline_goal_complete": true,
+  "frozen_development_inputs": 20,
+  "axes": 120,
+  "math": {
+    "nodes": 9786,
+    "phase_certificates": 591,
+    "support_certificates": 116048,
+    "rows": 2900093,
+    "phase_failures": 0
+  },
+  "numerical_original29_classification": {
+    "equivalent_original_coordinate_certificates": 16,
+    "support_calls_in_three_proved_empty_branches": 12,
+    "precise_basis_feasible_LP_with_exact_gap": 1,
+    "gap": 4.548119284474657e-14,
+    "all_original_status_and_matrix_SHA_reproduced": true
+  },
+  "continuous": {
+    "cells": 4000,
+    "nodes": 4020,
+    "GT_points_after_math_pass": 8020,
+    "all_interval_ball_gap_violations": 0,
+    "ideal_inside_cells": 1003,
+    "static_longest_ideal_run_s": 0.09,
+    "not_reachable_window_or_actual_UAV": true
+  },
+  "timing": {
+    "n": 20,
+    "mean_s": 3.5431810484442394,
+    "P95_s": 8.871391308959574,
+    "P99_s": 9.856941156089306,
+    "max_s": 9.856941156089306,
+    "deadline50ms_exceeded": 20,
+    "quantile": "nearest_rank"
+  },
+  "cold": {
+    "all20_full_math_exit0": true,
+    "non_time_records_identical": 9926,
+    "continuous_inputs_payload_reports_GT_errors_byte_identical": true,
+    "raw_storage": "PERSISTENT_BASE_PLUS_EXACT_LEXICAL_TIMING_OVERLAY",
+    "cold_original_paths_require_materialization": true,
+    "all20_original_cold_XZ_reconstructed_by_public_entry_and_SHA_identical": true
+  },
+  "delivery": {
+    "copy_entire_directory_with_sidecars": "build/contact_native_forest_delivery_20261019",
+    "data_directory": "build/contact_native_forest_delivery_20261019/bundle",
+    "required_manifest_series": [
+      "directory_manifest.json",
+      "continuous_supplement_manifest.json",
+      "final_metadata_manifest.json",
+      "completion_manifest.json"
+    ],
+    "all_series_actual_restore_receipts_required": true,
+    "base_and_timing_overlay_both_required": true,
+    "completion_actual_restore": "build/contact_native_forest_delivery_20261019/completion_actual_restore.json",
+    "prototype_snapshot": "bundle/prototypes/query_slot/repo",
+    "prototype_not_cold_qualified": true
+  },
+  "replay": "docs/guides/CONTACT_NATIVE_FREQUENCY_FOREST_REPLAY.md",
+  "evidence": [
+    {
+      "path": "build/contact_native_forest_20261019/original20_actual.exit.json",
+      "sha256": "c6d558e49779c5242a6745b934c3d5408543f1ecd9693c4134bf6586f7b17ceb",
+      "bytes": 216
+    },
+    {
+      "path": "build/contact_native_forest_20261019/original_output_freeze.json",
+      "sha256": "94f80a82b4ae710be77239a5c1e1bfbe94c3cf35ab867d57ac779905617ee08f",
+      "bytes": 5744
+    },
+    {
+      "path": "build/contact_native_forest_20261019/numerical_failure_summary.json",
+      "sha256": "17550ec5651f5ef9bdaf118faeafce4a5c92127a0410bebf5f123b9c9a8179e1",
+      "bytes": 221
+    },
+    {
+      "path": "build/contact_native_forest_20261019/numerical_failure_repro_inputs.json",
+      "sha256": "528fa2f0a71c73f7d7d0c5ddb8445448b33e463c9c4f688eea1d491ad2761dad",
+      "bytes": 1134782
+    },
+    {
+      "path": "build/contact_native_forest_20261019/independent_report.json",
+      "sha256": "65130cbdd13af01c92eaeff0039314f187ff1c033f9096bd238ec02c2dab3fad",
+      "bytes": 4546
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/implementation_freeze.json",
+      "sha256": "296eaf1fe645cff5ab77daf1f03581fc5ed356e817ee40034d0b7b0afe986709",
+      "bytes": 8722
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/output_freeze.json",
+      "sha256": "8c42af77d49d4520ca1336017614345805263138c3ffaf873af5763d79d6c20c",
+      "bytes": 8362
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/full20_actual.exit.json",
+      "sha256": "fd01935a88e098eed2774f22760cdadc4ba9e09f78763139cc3702b6454204b0",
+      "bytes": 216
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/independent_full_actual.exit.json",
+      "sha256": "c52c5eca41454932821ee2d5b4b1759e7429214f6c6cb11d76e85485cc00b908",
+      "bytes": 216
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/independent_report.json",
+      "sha256": "51f538bbc3f335ef5dad70132154484ce3f837644873e69dc7138bdcf3827f92",
+      "bytes": 4545
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/reproduction_independent_report.json",
+      "sha256": "7d3e2a1f0d45a7dc7ea7e2ee02d24e18a3f09d207a48437bf0ddf6ebdf67574e",
+      "bytes": 1601
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/classified_precise_reproduction_exit.json",
+      "sha256": "18e07a469591205ca8d1dfbabaefb683664195c35dba6c7777d4a49583088c54",
+      "bytes": 108
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/legacy3005_regression.json",
+      "sha256": "698110a5d375b3321107b3c5f41322dab2f0cc6661612dcc6cbcc6fb1c7ec01a",
+      "bytes": 380
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/legacy16080_regression.json",
+      "sha256": "b2a5186b9350e184c93795be220b749f698296a8d7ddf859f045eb3f90a6ec54",
+      "bytes": 382
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/complete_timing_samples.csv.xz",
+      "sha256": "741915614df20f475c880ffdeeb965608bc4245f5d76a74d0a9bf1baf9b7d4d6",
+      "bytes": 7129332
+    },
+    {
+      "path": "build/contact_native_forest_equilibrated_20261019/complete_timing_summary.json",
+      "sha256": "35dda2f2e79a2a47294fe2294eb5ef4051e18bfc0d26765c8cbe5c034e1f6474",
+      "bytes": 21320
+    },
+    {
+      "path": "build/contact_native_forest_continuous_20261019/verified_input_receipt.json",
+      "sha256": "39529e6c81fb557f39b1fa2e71d8ba341f0212231672eb65265aa00de140c1fe",
+      "bytes": 10389
+    },
+    {
+      "path": "build/contact_native_forest_continuous_20261019/independent_report.json",
+      "sha256": "c1ceb1e25deaee504014d5f3319118cce1ce6d556f2cd01f7f9513f99ce3daf2",
+      "bytes": 586
+    },
+    {
+      "path": "build/contact_native_forest_continuous_20261019/development_evaluation/report.json",
+      "sha256": "57bec33c6bcad325e5a0c1f212eb19468dfadfd83546999141e51dc3182f6987",
+      "bytes": 2030
+    },
+    {
+      "path": "build/contact_native_forest_continuous_20261019/development_evaluation/errors.csv.xz",
+      "sha256": "aa846f1307c7170bec4b8b4e7acad64bfef7f4698e7d6fdb08006ad1c2bfd052",
+      "bytes": 4055852
+    },
+    {
+      "path": "build/contact_native_forest_continuous_20261019/ideal_contiguous_runs_diagnostic.json",
+      "sha256": "ccffe33eea5faa8161655ca2313abd3c90b73372123e5d01534bc8d649e9153a",
+      "bytes": 6173
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/directory_manifest.json",
+      "sha256": "3fee09df2ba480e7f8983673315f9a0824e7c3821d3b00c1aa3ecd0340ceed21",
+      "bytes": 308747
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/directory_actual_restore.json",
+      "sha256": "0c9cac8883f7ae044100942a42f3a17579de0a044d31b3f09cecf93770adcc95",
+      "bytes": 13029
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/continuous_supplement_manifest.json",
+      "sha256": "dff93cb2fd3d895950fbddd5fed2049319dc2f9616bf5d372ad81bbc77c42835",
+      "bytes": 17366
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/continuous_supplement_actual_restore.json",
+      "sha256": "75025ffc34b44a380fef033b1874dced8b1ccab3ee65172eedb9c6052497c38a",
+      "bytes": 170
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/final_metadata_manifest.json",
+      "sha256": "dab923b0e0f72448b1ef181842832799efc48a93874754c5ccbf57c623aad075",
+      "bytes": 91313
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/final_metadata_actual_restore.json",
+      "sha256": "db693a4309659b55ad493d00a03da4f16fc34ecb658463c15862640b68e7ae7f",
+      "bytes": 244
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/continuous_restored_proofs.json",
+      "sha256": "4d60016ba6415ff5ccafdfe54b8970692b7ff0cc4548daafe54188b7b1c1c4d4",
+      "bytes": 299
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/cold_timing_overlay_manifest.json",
+      "sha256": "74ebd65b0174ce06b1feb0066e646cfdce39b689023ad171ef43d983a59a2ffe",
+      "bytes": 18350
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/cold_literal_recovery_receipt.json",
+      "sha256": "4b43421c873dc7a4c5c8e91d7801f7da1dd49bfd49cf56a00ccf7587ed1bffa7",
+      "bytes": 535
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/restore_entry_actual_report.json",
+      "sha256": "42bc44fb1f0a584fd52daf25ec5d778f556467edd8123ae1702cfd39a8b20cc4",
+      "bytes": 4081
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/final_worktree_audit.json",
+      "sha256": "8e1cd7f4dcd56310b8dadba0775b64a0eb4e8545a207337ae37c2031469b91e3",
+      "bytes": 1492
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/restored/repo/build/contact_native_forest_cold_20261019/restored_proofs.json",
+      "sha256": "73f93f81baa4c9de82e1c52fe3456436a538fa5459a57bf21b56af1f35fb2954",
+      "bytes": 368
+    },
+    {
+      "path": "build/contact_native_forest_delivery_20261019/restored/repo/build/contact_native_forest_cold_20261019/storage_mapping.json",
+      "sha256": "da1ce099c365d955f9d542a8e00acde03b453011214dfc4f1200e99075d3c337",
+      "bytes": 443
+    }
+  ],
+  "still_required": [
+    "persistent complete causal source and 50ms development gate",
+    "typed state-dependent uncertainty and actual reachable window",
+    "observation-driven original-state mission through contact/rebound/dwell/hold/recovery",
+    "execution/model mismatch and unseen controller protocol/test",
+    "five scenes baseline/full-constraint cost-only arms/ablations",
+    "full upstream-to-plant timing",
+    "final full repository build and tests"
+  ]
+}

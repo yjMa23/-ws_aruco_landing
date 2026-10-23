@@ -1,0 +1,1092 @@
+{
+  "status": "STOP_FIXED_PROTOTYPE_NO_WINDOW_IMPROVEMENT",
+  "development_only": true,
+  "H_s": 0,
+  "full_source_gate_pass": false,
+  "full_offline_goal_pass": false,
+  "run": "build/contact_bernstein_development_probe_20261019",
+  "original_raw_sha256": "7c5186cec09751a647e7862073aac73345eaee1c33f5ab2c2f2e5f9fee44b971",
+  "pass_math": {
+    "pass_math": true,
+    "counts": {
+      "original_records": 37112,
+      "frames": 194,
+      "physical_contexts": 275,
+      "row_first": 87675,
+      "row_refreshes": 705205,
+      "rhs_versions": 17672,
+      "jet_coefficients": 17190,
+      "frequency_remainders": 2475,
+      "physical_Taylor_remainders": 825,
+      "native_power_records": 22140,
+      "support_certificates": 39600,
+      "whole_subinterval_proofs": 7308,
+      "complete_geometry_cells": 600
+    },
+    "exact_original_rows_and_versions": true,
+    "formal_series_high_derivatives_and_symbolic_frequency_Hessian": true,
+    "all_supports_and_whole_subintervals_verified": true,
+    "GT_read": false,
+    "same_nominal_original_raw_and_intersection_kept": true,
+    "not_registered_source_or_actual_window_or_control": true,
+    "H_s": 0
+  },
+  "GT": {
+    "after_complete_math_pass": true,
+    "development_static_only": true,
+    "variants": {
+      "original_taylor": {
+        "counts": {
+          "points": 401,
+          "error_interval_violations": 0,
+          "four_ball_violations": 0,
+          "foot_budget_violations": 0,
+          "ideal_false_safe": 0
+        },
+        "maximum_abs_error": [
+          [
+            5.296555735667674e-05,
+            7.606271521293229e-05,
+            0.0
+          ],
+          [
+            0.00021300147038427752,
+            1.4159050282069874e-05,
+            0.0
+          ],
+          [
+            0.0013848371837203999,
+            0.0019788925741607236,
+            0.003039283684878236
+          ],
+          [
+            2.765510818240847e-06,
+            1.903173295663232e-06,
+            0.0
+          ],
+          [
+            0.0007407321675497054,
+            0.0012012766531180378,
+            0.0008998812368507555
+          ],
+          [
+            0.0006813769607335345,
+            0.0019696508478975667,
+            0.0018465587569969927
+          ]
+        ],
+        "minimum_error_slack_mixed_units": 2.0000000000000014e-10,
+        "decision": {
+          "ideal_intervals_exact": [
+            [
+              "0",
+              "7926335344172073/72057594037927936"
+            ]
+          ],
+          "longest_ideal_s": 0.11,
+          "longest_ideal_exact": "7926335344172073/72057594037927936",
+          "maximum_remaining_after_old_source_s": 0.0,
+          "maximum_remaining_after_old_source_exact": "0",
+          "old_source_delay_condition_retains_Tc": false,
+          "minimum_inside_gap_m": 0.003345605142521654,
+          "not_actual_new_source_adoption": true
+        }
+      },
+      "raw_joint": {
+        "counts": {
+          "points": 401,
+          "error_interval_violations": 0,
+          "four_ball_violations": 0,
+          "foot_budget_violations": 0,
+          "ideal_false_safe": 0
+        },
+        "maximum_abs_error": [
+          [
+            5.296555735667674e-05,
+            7.606271521293229e-05,
+            0.0
+          ],
+          [
+            0.00021300147038427752,
+            1.4159050282069874e-05,
+            0.0
+          ],
+          [
+            0.0013848371837203999,
+            0.0019788925741607236,
+            0.003039283684878236
+          ],
+          [
+            2.765510818240847e-06,
+            1.903173295663232e-06,
+            0.0
+          ],
+          [
+            0.0007407321675497054,
+            0.0012012766531180378,
+            0.0008998812368507555
+          ],
+          [
+            0.0006813769607335345,
+            0.0019696508478975667,
+            0.0018465587569969927
+          ]
+        ],
+        "minimum_error_slack_mixed_units": 2.0000000000000117e-10,
+        "decision": {
+          "ideal_intervals_exact": [],
+          "longest_ideal_s": 0.0,
+          "longest_ideal_exact": "0",
+          "maximum_remaining_after_old_source_s": 0.0,
+          "maximum_remaining_after_old_source_exact": "0",
+          "old_source_delay_condition_retains_Tc": false,
+          "minimum_inside_gap_m": 29.66007373525058,
+          "not_actual_new_source_adoption": true
+        }
+      },
+      "certified_intersection": {
+        "counts": {
+          "points": 401,
+          "error_interval_violations": 0,
+          "four_ball_violations": 0,
+          "foot_budget_violations": 0,
+          "ideal_false_safe": 0
+        },
+        "maximum_abs_error": [
+          [
+            5.296555735667674e-05,
+            7.606271521293229e-05,
+            0.0
+          ],
+          [
+            0.00021300147038427752,
+            1.4159050282069874e-05,
+            0.0
+          ],
+          [
+            0.0013848371837203999,
+            0.0019788925741607236,
+            0.003039283684878236
+          ],
+          [
+            2.765510818240847e-06,
+            1.903173295663232e-06,
+            0.0
+          ],
+          [
+            0.0007407321675497054,
+            0.0012012766531180378,
+            0.0008998812368507555
+          ],
+          [
+            0.0006813769607335345,
+            0.0019696508478975667,
+            0.0018465587569969927
+          ]
+        ],
+        "minimum_error_slack_mixed_units": 2.0000000000000014e-10,
+        "decision": {
+          "ideal_intervals_exact": [
+            [
+              "0",
+              "7926335344172073/72057594037927936"
+            ]
+          ],
+          "longest_ideal_s": 0.11,
+          "longest_ideal_exact": "7926335344172073/72057594037927936",
+          "maximum_remaining_after_old_source_s": 0.0,
+          "maximum_remaining_after_old_source_exact": "0",
+          "old_source_delay_condition_retains_Tc": false,
+          "minimum_inside_gap_m": 0.0033456051425173466,
+          "not_actual_new_source_adoption": true
+        }
+      }
+    },
+    "points": 1203,
+    "strict_ideal_interval_improvement": false,
+    "stop_this_fixed_prototype_if_no_improvement": true,
+    "old_source_delay_exact": "2580144616409077/9007199254740992",
+    "Tc_exact": "3602879701896397/36028797018963968",
+    "delay_plus_Tc_exact": "13923458167532705/36028797018963968",
+    "error_intervals_not_expanded": true,
+    "sampling_not_continuous_proof": true,
+    "GT_evaluation_only": true,
+    "H_s": 0,
+    "source_gate_pass": false,
+    "not_actual_window_or_controller_or_contact_or_unseen_test": true
+  },
+  "cold_replay": {
+    "pass_replay": true,
+    "rebuilt_kernel_GTests": 15,
+    "rebuilt_geometry_regression_GTests": 18,
+    "Python_unit_cases": 15,
+    "native_records": {
+      "power": 22140,
+      "support": 4950,
+      "range": 7308,
+      "geometry": 3
+    },
+    "independent_math": {
+      "pass_math": true,
+      "counts": {
+        "original_records": 37112,
+        "frames": 194,
+        "physical_contexts": 275,
+        "row_first": 87675,
+        "row_refreshes": 705205,
+        "rhs_versions": 17672,
+        "jet_coefficients": 17190,
+        "frequency_remainders": 2475,
+        "physical_Taylor_remainders": 825,
+        "native_power_records": 22140,
+        "support_certificates": 39600,
+        "whole_subinterval_proofs": 7308,
+        "complete_geometry_cells": 600
+      },
+      "exact_original_rows_and_versions": true,
+      "formal_series_high_derivatives_and_symbolic_frequency_Hessian": true,
+      "all_supports_and_whole_subintervals_verified": true,
+      "GT_read": false,
+      "same_nominal_original_raw_and_intersection_kept": true,
+      "not_registered_source_or_actual_window_or_control": true,
+      "H_s": 0
+    },
+    "GT_rows_and_report_identical": true,
+    "all_exits": {
+      "configure_kernel": {
+        "exit_code": 0,
+        "elapsed_s": 0.21533090702723712,
+        "log_sha256": "9029ff32cb747b7f3f005e4776460b1d90238e5f558152fa3feabc480fd28777"
+      },
+      "build_kernel": {
+        "exit_code": 0,
+        "elapsed_s": 6.153510814066976,
+        "log_sha256": "ea08afa5fbeb3e5d5158cef53ca11a041e0eea42b62c85db2c1c3749e7b35401"
+      },
+      "kernel_cpp_tests": {
+        "exit_code": 0,
+        "elapsed_s": 0.008331938995979726,
+        "log_sha256": "9e834de83ea4328b0a22e5eaee4b10db53dd5284bbf64a47f2f6110b3904af37"
+      },
+      "configure_geometry": {
+        "exit_code": 0,
+        "elapsed_s": 0.20500906102824956,
+        "log_sha256": "1fee9c1cfe637b48008921995e6afefee6442c6c9efbaa0c977dad299e999728"
+      },
+      "build_geometry": {
+        "exit_code": 0,
+        "elapsed_s": 6.762695375015028,
+        "log_sha256": "7d07a72c07a6a4f461629922e3d1bd20b0ae2cb13ca8bdda4367ea0914901ed2"
+      },
+      "geometry_cpp_tests": {
+        "exit_code": 0,
+        "elapsed_s": 0.06187835696619004,
+        "log_sha256": "ca589c4995e8336fc50b864c840e29c3f3e917b5e0427b5a836e0ba36f755750"
+      },
+      "test_construction": {
+        "exit_code": 0,
+        "elapsed_s": 0.09725456207524985,
+        "log_sha256": "63fcb2811ce09367aadb0cd55b4209ccb9ee841ffedbf0db3255a2770c1b354a"
+      },
+      "test_independent_physics": {
+        "exit_code": 0,
+        "elapsed_s": 0.04310584906488657,
+        "log_sha256": "3a8ef88d1de1c419f5cb6b7eda6f98f5707972d8cd40c32dc49fca0c9e4128f8"
+      },
+      "test_evaluate_probe": {
+        "exit_code": 0,
+        "elapsed_s": 0.07768880703952163,
+        "log_sha256": "ccbb653f08ab09aa797283fd1f1c4fd8815a621a0373b10f6b26a96f690144fd"
+      },
+      "construct_power": {
+        "exit_code": 0,
+        "elapsed_s": 8.343359299004078,
+        "log_sha256": "bd1b7ae66f39f9e4371b0f85042732807919422fdd242cd149a5a479b4fe9e84"
+      },
+      "native_power": {
+        "exit_code": 0,
+        "elapsed_s": 0.7329102650983259,
+        "log_sha256": "7dc1c40cbea9f5dcb1c28e4102f280a9339dd8f5e7fa9c52136b7d84f54a9fbf"
+      },
+      "construct_support": {
+        "exit_code": 0,
+        "elapsed_s": 1.9299471409758553,
+        "log_sha256": "f8413452301ca6c3fedd0cf6d60109752c99e0cb0d71f06df446782ac8772257"
+      },
+      "native_support": {
+        "exit_code": 0,
+        "elapsed_s": 1.4343579120468348,
+        "log_sha256": "6c5b99266eb868c6b078a35557409b8556e01f7572080cc9cac37d18a83e4c04"
+      },
+      "construct_range": {
+        "exit_code": 0,
+        "elapsed_s": 1.1691733549814671,
+        "log_sha256": "6df3cb1ee7f58151f870789699a491a59a2101fd364dbfeceaaa347510f2eb77"
+      },
+      "native_range": {
+        "exit_code": 0,
+        "elapsed_s": 0.20521296106744558,
+        "log_sha256": "a8b45df4923a0afb8f2e11e132c450063fd9a2e779d02262003334f99eeeabb9"
+      },
+      "finish_geometry": {
+        "exit_code": 0,
+        "elapsed_s": 0.23762290796730667,
+        "log_sha256": "9a38f66c7e924247e3305a5f40a64e1506a9b77c1492bbe3e4258f553eb65bb3"
+      },
+      "independent_math_actual": {
+        "exit_code": 0,
+        "elapsed_s": 41.999197670957074,
+        "log_sha256": "9f0f98e9d956a13af52b54a0e8ecad175c5fbd18ec029f887f80e153cbcd32c7"
+      },
+      "development_GT_actual": {
+        "exit_code": 0,
+        "elapsed_s": 1.6033523400546983,
+        "log_sha256": "712cbfd3af6a725056cb6f04e437e2d3473859cd3a8df77128f27293e8e7bb56"
+      }
+    },
+    "no_new_cal_test_controller": true,
+    "not_source_or_actual_window_or_contact_qualification": true
+  },
+  "faults": {
+    "full_proof_corruptions_rejected": 2,
+    "both_expected_exit_one": true,
+    "geometry_invalid_requests": [
+      {
+        "name": "incomplete_grid",
+        "expected_exit": 1,
+        "actual_exit": 1,
+        "stderr": "complete six-axis200-cell input required"
+      },
+      {
+        "name": "future_reference",
+        "expected_exit": 1,
+        "actual_exit": 1,
+        "stderr": "reference clock outside source age"
+      },
+      {
+        "name": "incomplete_axes",
+        "expected_exit": 1,
+        "actual_exit": 1,
+        "stderr": "complete six-axis200-cell input required"
+      }
+    ],
+    "original_data_kept": true
+  },
+  "timing": {
+    "kernel_raw_statistics": {
+      "power": {
+        "samples": 22140,
+        "mean_ms": 0.014693441327913281,
+        "P95_ms": 0.023216,
+        "P99_ms": 0.027326880000000005,
+        "max_ms": 0.043909000000000004,
+        "over50ms": 0
+      },
+      "support": {
+        "samples": 4950,
+        "mean_ms": 0.031074446262626263,
+        "P95_ms": 0.04358875,
+        "P99_ms": 0.04639221000000002,
+        "max_ms": 0.099965,
+        "over50ms": 0
+      },
+      "range": {
+        "samples": 7308,
+        "mean_ms": 0.0037095570607553366,
+        "P95_ms": 0.004470949999999999,
+        "P99_ms": 0.0067976500000000014,
+        "max_ms": 0.029192000000000003,
+        "over50ms": 0
+      },
+      "geometry": {
+        "samples": 3,
+        "mean_ms": 3.5450936666666664,
+        "P95_ms": 3.7500581000000004,
+        "P99_ms": 3.77468042,
+        "max_ms": 3.7808360000000003,
+        "over50ms": 0
+      }
+    },
+    "actual_sequential_wrapper_wall_s": {
+      "construct_power_actual": 8.483095039962791,
+      "native_power_actual": 0.739221210940741,
+      "construct_support_actual": 1.9607411780161783,
+      "native_support_actual": 1.6136069509666413,
+      "construct_range_actual": 1.1690126470057294,
+      "native_range_actual": 0.21120749705005437,
+      "finish_geometry_requests_actual": 0.25343722593970597,
+      "geometry_actual": 0.08458712405990809
+    },
+    "total_sequential_wrappers_s": 14.51490887394175,
+    "scope": "Static193 offline proof diagnostic. Wrapper includes construction or native parse/process/write/compression; kernel samples exclude parse/write. Neither is source/controller/plant-cycle timing.",
+    "excluded_from_total": [
+      "independent mathematical verification",
+      "post-math GT evaluation",
+      "pixel/observation upstream",
+      "estimation complete source",
+      "window/owner/NMPC",
+      "actual command adoption",
+      "plant"
+    ],
+    "full50ms_gate_pass": false,
+    "full_timing_still_required": true
+  },
+  "evidence": {
+    "build/contact_bernstein_development_probe_20261019/original_geometry_literal_regression.json": {
+      "bytes": 97,
+      "sha256": "e5a817328c869f48ac7b72038a78ce48acc9cc935a9652d2556b837fbdafcf3b"
+    },
+    "build/contact_bernstein_development_probe_20261019/finish_geometry_requests_actual.command.json": {
+      "bytes": 911,
+      "sha256": "fba08780418a564896e6e96002a8c58a76b3099a02983c91f3ab78e339724505"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_build_actual.command.json": {
+      "bytes": 825,
+      "sha256": "d6c26df37de6133de691db9cc7ccdef4ac6e481ff60240297abfb9b92898537d"
+    },
+    "build/contact_bernstein_development_probe_20261019/support_requests.jsonl.xz": {
+      "bytes": 3400476,
+      "sha256": "aa371aaf9b01be94a539752b3c720c9571e3f4dea50259a194289c61638efaf5"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_geometry_underbound_actual.log": {
+      "bytes": 524,
+      "sha256": "fdc1ff069d07d00a39c20c4dccb4d0b99d403dba98cf207a09583e89810941a1"
+    },
+    "build/contact_bernstein_development_probe_20261019/run_geometry.py": {
+      "bytes": 2309,
+      "sha256": "9011f78f2ce7a53a1269e8ca4d674b4ec6769ffa1b5bf704d73d1f47d13244ea"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_linked_tests_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "9cbe66b43df060de7ceaadf2b4338c1a7efd4854c829acb8a6e007ff02c1e5e5"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_range_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "6d6a0e69fb995d80522fda16d492f54cff95e6a9801c1189f3deb352c5a95be4"
+    },
+    "build/contact_bernstein_development_probe_20261019/diagnostic_timing_samples.csv.xz": {
+      "bytes": 159456,
+      "sha256": "6ec438f34a3fa4a08d00840ae865f4826aba4aabd8414cd096e5daaa68224bff"
+    },
+    "build/contact_bernstein_development_probe_20261019/support_native_receipt.json": {
+      "bytes": 277,
+      "sha256": "8c3e863c31957f37950665d5188dfca26081210b65326b0ce417da401bf789a9"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "0483f73d075de835b59263c98183c13d9d76e7f86bc55918f44c41fc3a80c8c7"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_physics_unit_actual.log": {
+      "bytes": 413,
+      "sha256": "3a8ef88d1de1c419f5cb6b7eda6f98f5707972d8cd40c32dc49fca0c9e4128f8"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_geometry_underbound_actual.command.json": {
+      "bytes": 1062,
+      "sha256": "d19d16865e4ea61e286a089099c95701885d396c3715a22484c200e3e2c97b75"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_range_actual.command.json": {
+      "bytes": 925,
+      "sha256": "dc4b6f2469a527d1e97fae047ad45a4073434a7c334cf98c0173d108fda1b576"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_support_underbound_actual.log": {
+      "bytes": 544,
+      "sha256": "275ac175e5c8c7ce4b29da9cc14d93261f80e064bc955a0fbf9f87f865eac877"
+    },
+    "build/contact_bernstein_development_probe_20261019/implementation_freeze_before_data.json": {
+      "bytes": 1994,
+      "sha256": "6599ea55280053fc2be3add9961a2ca2c8909adae161d382885f9bfa90b7ff34"
+    },
+    "build/contact_bernstein_development_probe_20261019/cold_replay_report.json": {
+      "bytes": 4517,
+      "sha256": "c7ffc4b983941cb31522062f1fb43954ef3a9c804bf11440c26ac5f0a64bb632"
+    },
+    "build/contact_bernstein_development_probe_20261019/diagnostic_timing_scope.json": {
+      "bytes": 1877,
+      "sha256": "e491080dceb8efc618816f74b022e10808444c49057d8425c9e17b5eabf4c621"
+    },
+    "build/contact_bernstein_development_probe_20261019/range_requests.jsonl.xz": {
+      "bytes": 87696,
+      "sha256": "857d7e2689c50d83350814db338a620d3ea8c097e50f1563049fe149d5e6c02d"
+    },
+    "build/contact_bernstein_development_probe_20261019/power_native_receipt.json": {
+      "bytes": 279,
+      "sha256": "0ca9ddd06d6277c0f21cde99ca1e6059fa6d44f85615e7e8d91689f11f614adb"
+    },
+    "build/contact_bernstein_development_probe_20261019/causal_row_identity.json": {
+      "bytes": 229,
+      "sha256": "318dd9c69e06ef91a991d97acae191b6070e6b7e6e11527433170f2d8756006a"
+    },
+    "build/contact_bernstein_development_probe_20261019/isolated_replay_actual.log": {
+      "bytes": 2735,
+      "sha256": "34e2f5aca04476281d950b1071e7f1a45fe591917ce3825b0d9dda0b9ab46680"
+    },
+    "build/contact_bernstein_development_probe_20261019/development_GT_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "8c7ae4d169496ac243dd48d02d3a0d7b779703cf928f931178a611ecfa0f586f"
+    },
+    "build/contact_bernstein_development_probe_20261019/power_native_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_build_actual.log": {
+      "bytes": 1722,
+      "sha256": "63db4c326c77edd8e1f95e06bab36a0cd63dc2fd4e6682059d5169caa532dfa6"
+    },
+    "build/contact_bernstein_development_probe_20261019/finish_geometry_requests_actual.log": {
+      "bytes": 34,
+      "sha256": "9a38f66c7e924247e3305a5f40a64e1506a9b77c1492bbe3e4258f553eb65bb3"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_geometry_underbound_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "3820184c795772848b4a18a1cc9d0cfcd266caa11c285507f30c43367048f032"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_math_actual.log": {
+      "bytes": 699,
+      "sha256": "9f0f98e9d956a13af52b54a0e8ecad175c5fbd18ec029f887f80e153cbcd32c7"
+    },
+    "build/contact_bernstein_development_probe_20261019/power_requests.jsonl.xz": {
+      "bytes": 638108,
+      "sha256": "18287fb3df9dbdbdf485841fe09937bfc59e9dff159d49844e096a8735780f8b"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_actual.command.json": {
+      "bytes": 819,
+      "sha256": "a28af2a683d9e226f8b20794eac5c80f5e01c5ee8d979328c8b5894f300d78df"
+    },
+    "build/contact_bernstein_development_probe_20261019/range_native.jsonl.xz": {
+      "bytes": 222324,
+      "sha256": "19a8870822fa928fd8e446fc3c4dd3334e735e1771caf0d21d3c74da7ef4914a"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_power_actual.log": {
+      "bytes": 12,
+      "sha256": "bd1b7ae66f39f9e4371b0f85042732807919422fdd242cd149a5a479b4fe9e84"
+    },
+    "build/contact_bernstein_development_probe_20261019/range_native_receipt.json": {
+      "bytes": 276,
+      "sha256": "37031a62dd39e0cdd780d11e132086e8ab4d1772f788868e083417a9c89f405c"
+    },
+    "build/contact_bernstein_development_probe_20261019/support_construction_receipt.json": {
+      "bytes": 226,
+      "sha256": "052ee35d25da105e46f78926e17bc31a81744ef0c813ffb9102c823b7c12e38d"
+    },
+    "build/contact_bernstein_development_probe_20261019/development_GT_actual.command.json": {
+      "bytes": 908,
+      "sha256": "022e0606b803f145bf458c781fd84bb838cfe0ec38d8985422ae8d11415adbbe"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_native_receipt.json": {
+      "bytes": 239,
+      "sha256": "3260c39ef52e834e984d97f6af1f0ca6a0d253b6710f30bc53c3315fb8f1873c"
+    },
+    "build/contact_bernstein_development_probe_20261019/evaluation_boundary_units_actual.log": {
+      "bytes": 362,
+      "sha256": "ccbb653f08ab09aa797283fd1f1c4fd8815a621a0373b10f6b26a96f690144fd"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_configure_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "d28f6e29d9020bbb33513da5d7192af9b9bacf81fd21aaed7497c5f8b0733c56"
+    },
+    "build/contact_bernstein_development_probe_20261019/exact_boundary_addendum.json": {
+      "bytes": 319,
+      "sha256": "e20c6df6e7f1940c3a46e80fa9cabb2ed7ed816dab0949a1db6803df04e9641f"
+    },
+    "build/contact_bernstein_development_probe_20261019/restore_delivery.py": {
+      "bytes": 2724,
+      "sha256": "00a231a3d4cc591625335bd5457dc839fc6e76d3bf15ddba58d342eb4597ad87"
+    },
+    "build/contact_bernstein_development_probe_20261019/snapshot.json.xz": {
+      "bytes": 53636,
+      "sha256": "5ba6246021df64f29f0d0ad63f94494026f819a3024350b93b15b1e9242d08ec"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_math_report.json": {
+      "bytes": 775,
+      "sha256": "4c881e5d8f4ef492ca92d3f624c7e5d4052a8b31e1453163882e94a1ed30f4c6"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_qualification.json": {
+      "bytes": 604,
+      "sha256": "0fd0c920942fd61e58eb18c6a81e34b7a4a8fbb7e8b0e79429ab71845b7b41d9"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_protocol_before_execution.json": {
+      "bytes": 953,
+      "sha256": "79e077b4033baf563e608c492feab25ce005880017ae6924017f9fd4bf0297c3"
+    },
+    "build/contact_bernstein_development_probe_20261019/run.py": {
+      "bytes": 1023,
+      "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_support_actual.command.json": {
+      "bytes": 1047,
+      "sha256": "f198bc59c120a266a9623e56d9c7b5711a150590bffd883c1317adaa82e9ecac"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_configure_actual.log": {
+      "bytes": 625,
+      "sha256": "b9371e3069247d4fbaa887f18a5e3bb6e90303abdb0d065f3486ae0e2a4b4aed"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_range_actual.log": {
+      "bytes": 258,
+      "sha256": "dbc5efbcba31967cd16c3368993e02ac1dd82bcc8cc316f2fda4d7b44ba67ee2"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_power_actual.log": {
+      "bytes": 261,
+      "sha256": "69412ded76f759e2f7144704c7ac02e8ae73d2649fa99a14b52d1be80c0a083b"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_protocol_before_execution.json": {
+      "bytes": 11859,
+      "sha256": "69ff6643b6d8efb2d27dec4c1443493a44d2a26aa172353d37d9e07571006cee"
+    },
+    "build/contact_bernstein_development_probe_20261019/isolated_replay_actual.command.json": {
+      "bytes": 888,
+      "sha256": "aeb62548bb071ff02b8714594f0ccb9f0d852f61f68ab9d9315c1918edbbde18"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_power_actual.command.json": {
+      "bytes": 1043,
+      "sha256": "c77080e7f8ba9c239a9cb0a618e9d474857d57618494c459fb52c6392a97586b"
+    },
+    "build/contact_bernstein_development_probe_20261019/isolated_prepare_actual.command.json": {
+      "bytes": 902,
+      "sha256": "95cbe5308ddb229f3fbcfe7d70662bcfa788f74c099c9b5e00324814d58669f1"
+    },
+    "build/contact_bernstein_development_probe_20261019/range_native_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_bernstein_development_probe_20261019/power_construction_receipt.json": {
+      "bytes": 225,
+      "sha256": "4ea71d9191ebb7ff8d98c90ab8ef1e235ef594166792b61069df0a2c34e37695"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_support_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "14062dd1176090924b5aa3e071be44ddfe56f39ea6788b816674a8d9cba6db1d"
+    },
+    "build/contact_bernstein_development_probe_20261019/protocol_before_implementation.json": {
+      "bytes": 2811,
+      "sha256": "8d0b1c9a0ba8a81deab28ba105a08e5298d39ab0cf3f6926c32a2682d3adf3eb"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_range_actual.log": {
+      "bytes": 11,
+      "sha256": "6df3cb1ee7f58151f870789699a491a59a2101fd364dbfeceaaa347510f2eb77"
+    },
+    "build/contact_bernstein_development_probe_20261019/evaluation_boundary_units_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "da6d7f0276ecc5b262db78b74a0ee4e4b52d720e66c5a10c7aca86970e7fba90"
+    },
+    "build/contact_bernstein_development_probe_20261019/construction_unit_actual.log": {
+      "bytes": 970,
+      "sha256": "cbcf5ee23d268d6dc4ff94d04b12e9920dabdfdf32484cefb54d1894ffcf6122"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_range_actual.command.json": {
+      "bytes": 1045,
+      "sha256": "aedbaf3b996120732b8c380e0427d8270cb200bb240d928d34884f3467ba54c9"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_support_underbound_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "442e6d4e9a05840204c2d0e941038ffbce98de2755607021371731d514e1b848"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_range_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "2cba2547a0f3ad756da10b65944543b74530e18687ff6bf024ef9ff5580ec9de"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_linked_tests_actual.command.json": {
+      "bytes": 853,
+      "sha256": "c7574b5a35f1e283c1dcaaefbfaaf9a5b2864339d2f35b522e5c6fcfb144a405"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_support_actual.log": {
+      "bytes": 13,
+      "sha256": "f8413452301ca6c3fedd0cf6d60109752c99e0cb0d71f06df446782ac8772257"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_request_summary.json": {
+      "bytes": 178,
+      "sha256": "023cc86e2b085566a6f599210f54e1f9d77d306273deea5830002bfb5a93264a"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_build_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "0e8d289fc32ebddfca238d8d8a34098dde6477ce948752abf2ab118e9014a6fe"
+    },
+    "build/contact_bernstein_development_probe_20261019/intersection_errors.json.xz": {
+      "bytes": 39024,
+      "sha256": "9b55de80768fcaa30bf6585d48bdd22d90c696050cd8871b395e412e2d49ee80"
+    },
+    "build/contact_bernstein_development_probe_20261019/cold_literal_comparison.json": {
+      "bytes": 594,
+      "sha256": "b1146abc520e4308f6075df6e1f6472e525266b2ff33bda54ef276d10bdfdd4a"
+    },
+    "build/contact_bernstein_development_probe_20261019/isolated_replay_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "a749c55c0db2447a23254f892443c476ee7c0f26cd49ea8c79877066fcd03968"
+    },
+    "build/contact_bernstein_development_probe_20261019/finish_geometry_requests_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "f65f045255d6bf782524ebf6636500ac72f0f25274d124195afc7f12851d31ac"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_math_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "3712e6d148f68ae63ca011afd7cdb3a93f726b359fa3d32fcfe59b92b4b011e3"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_support_actual.log": {
+      "bytes": 259,
+      "sha256": "9200923b28c955b457a0ecb58e423f5bad1f98a8d8735121c725a8e92333feea"
+    },
+    "build/contact_bernstein_development_probe_20261019/native_power_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "7f3c4cfc99a589017d1513e438be1683bbd692d4c83614c96816e79ba2ac7e4e"
+    },
+    "build/contact_bernstein_development_probe_20261019/negative_result_diagnosis.json": {
+      "bytes": 10162,
+      "sha256": "e8ec46dcd89f6a4a081c8d3430dcede790a4795ac6724384cccf29ad56c04ac2"
+    },
+    "build/contact_bernstein_development_probe_20261019/construction_unit_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "a9a5c6b7e50d905a69d1b1eeb7c5895749a5cfbe55c7b59f32b384afde9eb709"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_power_actual.command.json": {
+      "bytes": 925,
+      "sha256": "412d9d33ae7306c97cc1002a742b0211b8663c00312ea89acfa75cfc3d8926e0"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_requests.jsonl.xz": {
+      "bytes": 97340,
+      "sha256": "ebb257730806a183c34e600e3efe49c49d371e61c54fec2dd4be99c720859b06"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_execution_protocol.json": {
+      "bytes": 333,
+      "sha256": "6e915be1c59b6986058014ac5f7a0a15ca501a8225f5525e217ec695d6b5909d"
+    },
+    "build/contact_bernstein_development_probe_20261019/fault_support_underbound_actual.command.json": {
+      "bytes": 1060,
+      "sha256": "ef103a8350d33cd77f80e6f6502ad38dc10cee646e4372f9928ac73d353858f6"
+    },
+    "build/contact_bernstein_development_probe_20261019/evaluation_boundary_units_actual.command.json": {
+      "bytes": 920,
+      "sha256": "11520607a4a3e8898fadf2fca28ad21fbc715e4469dabb6ce69e03e6a97fddba"
+    },
+    "build/contact_bernstein_development_probe_20261019/isolated_prepare_actual.log": {
+      "bytes": 77,
+      "sha256": "37b54b5716018f5c8724f89cff38df45e679b5ecc9890a5b70084e7a64043beb"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_native.jsonl.xz": {
+      "bytes": 135752,
+      "sha256": "5f6fcd1d067b3eeb27c2c5e1cfba4290ff2f6e65a3c44cce32bbac59c293a7d1"
+    },
+    "build/contact_bernstein_development_probe_20261019/isolated_preparation_receipt.json": {
+      "bytes": 135250,
+      "sha256": "491b38241a79bf3ebb14f1825230e1c226b57c784d710ce1f97333e3973aa0ae"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_physics_unit_actual.exit.json": {
+      "bytes": 218,
+      "sha256": "7ce92578cd54c85817f8e17fb067ae419a771abefa9608075fb09cd858606b9c"
+    },
+    "build/contact_bernstein_development_probe_20261019/isolated_prepare_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "e0dbb5b8633de964c500250d61f5d2fad256e4dc810f68cd0394dc3a121bd895"
+    },
+    "build/contact_bernstein_development_probe_20261019/evaluation_protocol_before_execution.json": {
+      "bytes": 6923,
+      "sha256": "1c3c459ec68fae5ef194bccaf397519ba391951265b3edd2e87ae84af73caa37"
+    },
+    "build/contact_bernstein_development_probe_20261019/support_native.jsonl.xz": {
+      "bytes": 6898052,
+      "sha256": "7b2cb8098c14ce54464f592dfc9d88780d3815197834d962eb2b20266fb72909"
+    },
+    "build/contact_bernstein_development_probe_20261019/raw_joint_errors.json.xz": {
+      "bytes": 50812,
+      "sha256": "56e7c494e126a9ca77783fc2c73aff51e2aa2a361647df8daed78fb7c1a49dac"
+    },
+    "build/contact_bernstein_development_probe_20261019/construction_unit_actual.command.json": {
+      "bytes": 907,
+      "sha256": "9e2ded6fe2f77f7ba57436106cb51eeb1685a8f8af408a6a3af1b910a53d51a8"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_physics_unit_actual.command.json": {
+      "bytes": 920,
+      "sha256": "c945669719b6e434ad73b2e98819f3ef5d3245a76f195b87ea1e7f6d6a1e3702"
+    },
+    "build/contact_bernstein_development_probe_20261019/aggregate_controls.json.xz": {
+      "bytes": 6504,
+      "sha256": "9979d1e25b99feb472edbb53ff0a4e5457e5a82f9cde217f46c7222ba22e6b96"
+    },
+    "build/contact_bernstein_development_probe_20261019/leaf_contexts.json.xz": {
+      "bytes": 1272016,
+      "sha256": "b4bb06b2483170b687a8b75b441e9ff6d2adfe062d5e60e6c22396821390b36c"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_linked_tests_actual.log": {
+      "bytes": 568,
+      "sha256": "855fea07b6cf4a0df2a394ef597f268b7440f89c4262a7b61600758a0fe34439"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_configure_actual.command.json": {
+      "bytes": 1045,
+      "sha256": "402cc7f72ad1fd003a4a7a5b03be6798aef1af41d43582f1a5fb30565778e341"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_power_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "2a24d10b628a0b8d9a935b3c1c5d965cbfb55cf9dd5d05617dd575c37024255b"
+    },
+    "build/contact_bernstein_development_probe_20261019/independent_math_actual.command.json": {
+      "bytes": 1014,
+      "sha256": "4217b39dd317e4052ac07307db7df5abc79d663e6530ba403e4b1a28428c14c1"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_support_actual.exit.json": {
+      "bytes": 217,
+      "sha256": "d71879669b1217b50c32d6c7b18ca0359385bb9420918c15830ee4e86d5c7cbb"
+    },
+    "build/contact_bernstein_development_probe_20261019/cold_replay_first_executed.py": {
+      "bytes": 8310,
+      "sha256": "0217409bb83c71800def81e813219646fe03dd9d35748be09b443eea67009b76"
+    },
+    "build/contact_bernstein_development_probe_20261019/cold_replay.py": {
+      "bytes": 8388,
+      "sha256": "f86dda077f3ca4d625afbe16a1ff1ac1bd4f7093c729c49f5eaa6d76af166b1e"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_actual.log": {
+      "bytes": 57,
+      "sha256": "e26f21fbbb2bec4452ac33de62514925c4a8095cbebd1fc9713fec12c8215727"
+    },
+    "build/contact_bernstein_development_probe_20261019/prepare_isolated.py": {
+      "bytes": 3872,
+      "sha256": "e5dcd1454cf7f0d1c37d9771569963eb5d967624011df712e55d710c5d3dfadb"
+    },
+    "build/contact_bernstein_development_probe_20261019/development_GT_actual.log": {
+      "bytes": 3543,
+      "sha256": "712cbfd3af6a725056cb6f04e437e2d3473859cd3a8df77128f27293e8e7bb56"
+    },
+    "build/contact_bernstein_development_probe_20261019/power_native.jsonl.xz": {
+      "bytes": 2468156,
+      "sha256": "ca523002b426bc747d8e9a2800e43b08429b68908764035a1839d6fbc7bd81c7"
+    },
+    "build/contact_bernstein_development_probe_20261019/range_construction_receipt.json": {
+      "bytes": 224,
+      "sha256": "718ea91e3aee8bc393af58fd1a0e47b544221f75d9bf2c0a46ee9973b095568a"
+    },
+    "build/contact_bernstein_development_probe_20261019/construct_support_actual.command.json": {
+      "bytes": 928,
+      "sha256": "b3d0bb271546bd1e6cbff7e7b045ecf96f6da6598b0372e7eb9c31b36257bb79"
+    },
+    "build/contact_bernstein_development_probe_20261019/certified_intersection_before_implementation.json": {
+      "bytes": 584,
+      "sha256": "1fb3c44586cdf8d80d5a6c9f03a79c5b72aeb6a2d4bde3a475120ccfdd42d1bc"
+    },
+    "build/contact_bernstein_development_probe_20261019/support_native_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_bernstein_development_probe_20261019/temporary_data_storage.json": {
+      "bytes": 1347,
+      "sha256": "ef4566e41279618b5f63d4b835bb9c07d1356fe4fb7e22fe6146e25901788366"
+    },
+    "build/contact_bernstein_development_probe_20261019/evaluation_inputs/static_100.json": {
+      "bytes": 27751,
+      "sha256": "94246d5787255173d63191bdb67aae00e2d6833607f3267fc3ca35ec76e1bb9d"
+    },
+    "build/contact_bernstein_development_probe_20261019/evaluation_inputs/prefixes.json": {
+      "bytes": 6099,
+      "sha256": "7c82834db01f0fc208081bd6154c3430dad6653e1ff61ebfce30731535910a50"
+    },
+    "build/contact_bernstein_development_probe_20261019/evaluation_inputs/canonical_profiles.csv": {
+      "bytes": 1003,
+      "sha256": "a2848882a33d299cf962d709dd4471d0da2d5f7d1651fac8875066e2f96343ca"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/protocol_before_execution.json": {
+      "bytes": 192,
+      "sha256": "e1d86d98c7c4a3b8ac3362962d13320e26f8d61e6c8df401b2627ff246c9eb31"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/incomplete_grid.stderr": {
+      "bytes": 41,
+      "sha256": "9f8d4c2ef50fb9dd37265a2339c253b7e021a2e26e56ebf42fd2372347437da6"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/future_reference.jsonl": {
+      "bytes": 170130,
+      "sha256": "f9ef5cf22c81ff7fa0ea5ee17ba2fba3b02311bd961316b02fcd24fb907a66a9"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/incomplete_grid.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/incomplete_axes.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/incomplete_axes.stderr": {
+      "bytes": 41,
+      "sha256": "9f8d4c2ef50fb9dd37265a2339c253b7e021a2e26e56ebf42fd2372347437da6"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/incomplete_axes.jsonl": {
+      "bytes": 169995,
+      "sha256": "c93aff5837a53f39fb1c4ebd61acf80466a81b923578314f6301d59b26677323"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/future_reference.stderr": {
+      "bytes": 35,
+      "sha256": "d6f6b95cfb5fdc2bfbc2021095ff5fa3d18126823c276ea51731a52a13b89030"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/future_reference.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_bernstein_development_probe_20261019/geometry_invalid_inputs/incomplete_grid.jsonl": {
+      "bytes": 169290,
+      "sha256": "05a2f6a8c6c9ccf7831b886d1fdb3f6b9cb4c5efdd73a322826bba0df24d7515"
+    },
+    "build/contact_bernstein_development_probe_20261019/development_evaluation/errors.csv.xz": {
+      "bytes": 357384,
+      "sha256": "4fd7b33d097aad8237a7a0d296354858ce0ce02fa3d5a66ab58b20ba52601e36"
+    },
+    "build/contact_bernstein_development_probe_20261019/development_evaluation/report.json": {
+      "bytes": 5041,
+      "sha256": "19ff18fd9b65a160bd040a735eb783f89abda07d9586d0f8e087b7d61fb41735"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/verify_probe_math.py": {
+      "bytes": 18770,
+      "sha256": "1cd084c4beb38f15bcab294e76d547210a6e766694f8563b2ad61df0c9c19fa7"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/finish_geometry.py": {
+      "bytes": 2790,
+      "sha256": "eff9023f2bf75db002fd4c64f47ab5bd0cb72868c425d7464166df6f28c9aab0"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/native_batch.py": {
+      "bytes": 3038,
+      "sha256": "1100f7e4b78e146347b9a66c470d12022fcbf5007f8defbca55a527e1ed6234c"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/probe.py": {
+      "bytes": 12209,
+      "sha256": "dbb7d4bb40126047a416ad1393f99e95e9908f6633c0c9d4b70b8888087b4a96"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/test_evaluate_probe.py": {
+      "bytes": 1467,
+      "sha256": "5abedb28b33a0012e3f5826ef3d00a34c38c4d8aae272090c56eaeee735e9518"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/test_independent_physics.py": {
+      "bytes": 1350,
+      "sha256": "0c20b4852618ffd0fdf8f7db597c78b206a858b3d1cec29b192120098f5bb376"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/test_construction.py": {
+      "bytes": 6196,
+      "sha256": "62d91a9c27ce3e1e648f4146ed4af23612698acceadf426de9c9ec8f54e48edd"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/export_geometry.cpp": {
+      "bytes": 5388,
+      "sha256": "f5b53567d763c9e8525af2ffb0c13797e48c8c5af22db875d87db06b154299d1"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/construction.py": {
+      "bytes": 9365,
+      "sha256": "d68ab506aad5131830b76ba24c4f09d1ab2aec2c81831a8aac889a2da164ce39"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/CMakeLists.txt": {
+      "bytes": 569,
+      "sha256": "2288a10cc76543c8f3cf0a65b2cfd3c51520ed7f8c22a5bc898d92f28a6d650f"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/independent_physics.py": {
+      "bytes": 5806,
+      "sha256": "ef7a419314d8c573457e1fc0f435cfcf9cf1460222419d41460cf8afb6dbb1dc"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_bernstein_probe_offline/evaluate_probe.py": {
+      "bytes": 7563,
+      "sha256": "20696ddc1cf6b877278aee9760d66922a47ba80c3a9847cf6d713516e48877ad"
+    },
+    "build/contact_bernstein_development_probe_20261019/delivery_archive_identity.json": {
+      "bytes": 461,
+      "sha256": "c309440d599a485356ea2359645d0e34971e5a5a59191c8b2e39893469317ea3"
+    },
+    "build/contact_bernstein_development_probe_20261019/delivery_actual_restore.json": {
+      "bytes": 401,
+      "sha256": "e4eba98e5e879436bae15c5af8a4bdf7fa0a0fa0992d3f9430a854c06c1d8f89"
+    },
+    "build/contact_bernstein_development_probe_20261019/metadata_archive_identity.json": {
+      "bytes": 356,
+      "sha256": "e44291f8c0973b973ca5c458f9b0fba2c0d02f445c00d86802de2796c84032db"
+    },
+    "build/contact_bernstein_development_probe_20261019/metadata_actual_restore.json": {
+      "bytes": 409,
+      "sha256": "f67554b4bafe330bfe6dcb0d27e7fd8fe6bc53734d567b84d0ed4a3b4bd676a7"
+    },
+    "build/contact_bernstein_development_probe_20261019/completion_protection.json": {
+      "bytes": 452,
+      "sha256": "67c1431c17d992db1e860b25267aade0c8cb3eb67a1ce8f8c76c437a245b6b36"
+    },
+    "build/contact_bernstein_development_probe_20261019/delivered_replay_report.json": {
+      "bytes": 4515,
+      "sha256": "7911dd89f9aa106959b77398645bee0fcd77d261184f256c3df88b72ca4db349"
+    },
+    "build/contact_bernstein_development_probe_20261019/delivered_documented_replay_actual.command.json": {
+      "bytes": 949,
+      "sha256": "a3c734e5cb73626fdf7a6a847dc321610e492bf5f53dfacc879d06b8273c2e51"
+    },
+    "build/contact_bernstein_development_probe_20261019/delivered_documented_replay_actual.exit.json": {
+      "bytes": 216,
+      "sha256": "6b060e0df38edc8373e031e02612b5256999c06a2c54df41448b35eccf1683a6"
+    },
+    "build/contact_bernstein_development_probe_20261019/delivered_documented_replay_actual.log": {
+      "bytes": 2733,
+      "sha256": "457289fe1b32961977aeb1dc2ef213427c8d3f962ebae8d344dd7e5a6bf6b188"
+    }
+  },
+  "delivery": {
+    "state": "PRIMARY_AND_SUPPLEMENT_ACTUAL_RESTORE_CLOSED",
+    "archive": {
+      "archive_bytes": 74605740,
+      "archive_sha256": "58feed705cf664e9a069bd879949de01be465084297f96f0d900340480e608f7",
+      "actual_archive": "/var/tmp/contact_bernstein_probe_20261019/delivery_bundle.tar.xz",
+      "manifest_sha256": "2ed87015d3aaa6a2dedbf211ef1830faf88595a7d787bf599144206d44795458",
+      "member_count": 621,
+      "all_file_bytes_excluding_manifest": 80781028,
+      "restore_tool": "build/contact_bernstein_development_probe_20261019/restore_delivery.py"
+    },
+    "restore": {
+      "pass_restore": true,
+      "archive_sha256": "58feed705cf664e9a069bd879949de01be465084297f96f0d900340480e608f7",
+      "archive_bytes": 74605740,
+      "members": 621,
+      "actual_written_fsync_reread_bytes": 80939364,
+      "all_member_hashes_and_modes_equal": true,
+      "all_regular_files": true,
+      "no_parent_or_cache_dependency": true,
+      "actual_destination": "/tmp/contact_bernstein_probe_delivered_20261019"
+    },
+    "documented_replay_seconds": 73.12673093308695,
+    "fresh_replay_report": "build/contact_bernstein_development_probe_20261019/delivered_replay_report.json",
+    "metadata_supplement_pending": false,
+    "supplement_archive": {
+      "archive_bytes": 16315252,
+      "archive_sha256": "08ec5615396f7a77388e03fde68b4a667b498375e7068fe3fdfd880833a5095c",
+      "member_count": 235,
+      "actual_archive": "/home/j/ws_aruco_landing/build/contact_bernstein_development_probe_20261019/delivery_metadata_supplement.tar.xz",
+      "original_main_not_rebuilt": true,
+      "second_cold_raw_all_preserved": true
+    },
+    "supplement_restore": {
+      "pass_restore": true,
+      "archive_sha256": "08ec5615396f7a77388e03fde68b4a667b498375e7068fe3fdfd880833a5095c",
+      "archive_bytes": 16315252,
+      "members": 235,
+      "actual_written_fsync_reread_bytes": 18367287,
+      "all_member_hashes_and_modes_equal": true,
+      "all_regular_files": true,
+      "no_parent_or_cache_dependency": true,
+      "actual_destination": "/tmp/contact_bernstein_probe_metadata_restored_20261019"
+    },
+    "root_index_is_postseal_current_and_archived_indices_are_preseal_snapshots": true
+  },
+  "protected_initial_dirty_kept": true,
+  "no_stage_commit_push": true,
+  "remaining": [
+    "direction-correct tight support under original observations",
+    "source initialization and complete50ms",
+    "actual adoptable/reachable window",
+    "new frozen calibration/test after source development gate",
+    "complete observed state machine and ownership/NMPC/plant first-touch rebound Tc dwell hold recovery",
+    "long visual-loss coarse recovery and reacquisition",
+    "unseen controller nonaligned delay jitter loss mismatch",
+    "five-scene frozen baseline three full-constraint cost-only arms ablations",
+    "whole-repo final build/test"
+  ],
+  "protection": {
+    "HEAD": "bfd94916eb1ddcd01a9b3931192297b9e444c839",
+    "staged": [],
+    "original_constructor_and_six_dirty_bytes_unchanged": true,
+    "git_diff_check_exit": 0,
+    "new_source_whitespace_pass": true,
+    "primary_immutable_members_rechecked": 620,
+    "actual_delivered_documentation_replay_exit": 0,
+    "actual_delivered_documentation_replay_seconds": 73.12673093308695,
+    "whole_repo_final_build_test_not_yet_done": true,
+    "no_stage_commit_push": true
+  },
+  "next_started_input_audit": "build/contact_direction_matched_support_probe_20261019/input_audit_before_model_work.json"
+}

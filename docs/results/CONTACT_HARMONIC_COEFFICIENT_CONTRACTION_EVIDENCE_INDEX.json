@@ -1,0 +1,145 @@
+{
+  "status": "MATHEMATICAL_DEVELOPMENT_VERIFIED_NOT_SOURCE_WINDOW_REALTIME_QUALIFIED",
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "real_time_qualified": false,
+  "actual_window_or_execution_qualified": false,
+  "new_calibration_test_controller_plant": false,
+  "new_workspace_build": false,
+  "no_stage_commit_push": true,
+  "original_cases": 20,
+  "all_operational_pass": true,
+  "raw_timing": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/raw_timing_ledger.json",
+    "sha256": "3c122c0036f9e2b593abf399ae447375d4d5115ea19ae16fc4ff85037a8aebe1",
+    "bytes": 6038
+  },
+  "candidate_budgets": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/candidate_budget_snapshot.json",
+    "sha256": "6686dda130bb35afedd1554a3b5b1c3bd18daea80dca0f346eaf6361b6aa54c0",
+    "bytes": 19705
+  },
+  "reader_process": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/reader_process_checkpoint.json",
+    "sha256": "4476e35cd3b713ea22e81d8217dc799412d0fc829b30fc02965547fd37b672f9",
+    "bytes": 1105
+  },
+  "protocol": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/protocol_before_implementation.json",
+    "sha256": "ba0b9ca20358734188199c66fb81340a77abf02772a2d70ed1e44ad2343b3c56",
+    "bytes": 1723
+  },
+  "implementation": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/implementation_freeze.json",
+    "sha256": "2b800883865ac710a1820a84777dad6c46f1406d0d0a740c906bbec197b3d505",
+    "bytes": 6101
+  },
+  "reader_freeze": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/reader_freeze.json",
+    "sha256": "27dd328949acb072da563b345cd0a79cfd62be5803b43dfc8867460aec559293",
+    "bytes": 461
+  },
+  "prediction_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/contraction_predictions.tar.xz",
+    "sha256": "c910cd938a4e67ea0daf999a7df407e16d6ae5bfc1be4f3a58a00df5e26033ab",
+    "bytes": 45621916
+  },
+  "prediction_manifest": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/prediction_archive_manifest.json",
+    "sha256": "ba1b8e116fde3648c9d87ef46643c4a403c5123c3e63c4c072a2c0bf6adf4d2b",
+    "bytes": 51263
+  },
+  "prediction_actual_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/prediction_actual_restore.json",
+    "sha256": "fcdf9f6d5d860e54221726f86eaa09232b5885c980ce1b9400c57d6a66d0f5df",
+    "bytes": 210
+  },
+  "tests": {
+    "mathematical": 4,
+    "independent_guard": 3,
+    "failure": 2,
+    "related_rotation": 5,
+    "related_fields": 4
+  },
+  "full_independent_gate": "PASS_MATHEMATICAL_ONLY",
+  "parent_dependency": {
+    "parent_run": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/restored/repo/build/contact_state_rotation_enclosure_20261018",
+    "parent_proof": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/independent_report.json",
+    "parent_proof_sha256": "c90ce9e1c13aebb315042a16d0c30a16a5dc193578d98cefd543fc58bf425944",
+    "parent_prediction_freeze_sha256": "3eb1ae824624c604c3a28fe2d97877ae0da69e9f3292695cae19f6f885e37079",
+    "base_run": "/home/j/ws_aruco_landing/build/contact_harmonic_enclosure_solver_replay_20261018/restored/repo/build/contact_harmonic_enclosure_solver_replay_20261018",
+    "base_proof": "/home/j/ws_aruco_landing/build/contact_harmonic_enclosure_solver_replay_20261018/independent_fixed_report.json",
+    "base_proof_sha256": "fbd81b35a58649ba38cfe302edb38c49da318f90dd90464ffe2b14fe6e232af0",
+    "docs_sha256": {
+      "docs/reference/CONTACT_HARMONIC_COEFFICIENT_CONTRACTION.md": "27665d9dc4b641d2e042cd8f4516a9099fb01ec460f89957ad8ff3e833198c6d",
+      "docs/guides/CONTACT_HARMONIC_COEFFICIENT_CONTRACTION_BUILD.md": "9114abbe5df5c674987e0440775d85f8f1c1fc79758e280176f318d00483b9d8"
+    },
+    "source_contract_sha256": {
+      "src/aruco_precision_landing_cpp/test/contact_singer_process_noise_calibration_offline/sensor_generator.cpp": "70154ce0f387564d0b9a67bdabca18386d6fcb70e38995fe86a9245ea2147eac",
+      "src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp": "584bdd4879d4b901f8930e7cbd6646b62b4ab0000065b8b7c4e2f7cf65b92484",
+      "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4"
+    },
+    "rule": "ONE_PASS_FOUR_COEFFICIENT_SUPPORTS_PER_RETAINED_LEAF",
+    "H_s": 0
+  },
+  "previous_restored_product_replay_exit": {
+    "path": "/home/j/ws_aruco_landing/build/contact_product_ball_capture_obstruction_20261018/restored_independent_original60.exit.json",
+    "sha256": "e5650dc19d8feda285cbc486c73bffd7662ce4e8c713e6d46e56b71a31da9dfc",
+    "bytes": 218
+  },
+  "progress_delivery": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/progress_metadata.tar.xz",
+      "sha256": "64054f4708acef072677d805f5e838ac65f9eb1f96b92edfd5e9e855dd329cdf",
+      "bytes": 272188
+    },
+    "actual_restore": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/progress_actual_restore.json",
+      "sha256": "689a2ff7a12943bcad1491b62ca16bf020a1c31107aa131028a8657ac4eac141",
+      "bytes": 303
+    },
+    "manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/progress_manifest.json",
+      "sha256": "32e2fb638e9a8cc88c4849516abad0b7eccd41136da99237668b0ac03cae66d5",
+      "bytes": 21362
+    },
+    "sealed_index_is_snapshot_before_this_link": true
+  },
+  "full_independent_report": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/independent_report.json",
+    "sha256": "7fdbf258e38dd020a780b7dc152efe0655015d79c2ac2c8cb309236d455e30ad",
+    "bytes": 54012
+  },
+  "verified_completion": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/verified_completion.json",
+    "sha256": "1ab3e05911971ce62da590e513bc4adac0d3d9f2a148406faf2ab6955a9c83dd",
+    "bytes": 861
+  },
+  "active_reader_terminal": true,
+  "prior_reader_checkpoint_is_historical": true,
+  "new_pruned_leaves": 522,
+  "contracted_leaves": 26808,
+  "fallback": 0,
+  "forecasts_verified": 60,
+  "product_empty": 43,
+  "unresolved": 17,
+  "verified_lifecycle": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/verified_lifecycle.tar.xz",
+      "sha256": "65e391dea54d7be6ad9c632aae4340ff96948c628588c2a68906b4e1b87b4b39",
+      "bytes": 239468
+    },
+    "manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/verified_lifecycle_manifest.json",
+      "sha256": "ced53fcdeb99c24f41f58aebe27fa20d40765c8f1781a2205fef69d826bcff65",
+      "bytes": 13265
+    },
+    "actual_restore": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/verified_lifecycle_actual_restore.json",
+      "sha256": "0c3dda694d2ba2443afc1e6cde14932b92928bcffc247046ed2a70b73940b551",
+      "bytes": 336
+    },
+    "sealed_index_is_snapshot_before_this_link": true
+  }
+}

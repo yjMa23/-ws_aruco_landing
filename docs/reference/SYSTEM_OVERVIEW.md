@@ -2,6 +2,8 @@
 
 本文档是当前实现与验证边界的唯一事实源。未来工作见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)，控制与几何推导见[控制理论](LANDING_CONTROL_THEORY.md)。
 
+当前离线最新状态见§14.123及对应证据索引。原193联合支持诊断数学/GT/冷重放通过，但窗口改善失败，固定原型停止；H0，完整离线闭环与时限未验收。
+
 ## 1. 系统目标
 
 系统在 PX4 SITL、Gazebo Harmonic 和 ROS 2 Humble 中完成：
@@ -1285,3 +1287,419 @@ RUN build/contact_original_window_acceptance_20261016；两套空目录各14 C++
 首include错build exit2、helper非法字段名解析exit1、相关环境漏copy exit1及源码/日志均保留，仅工具修正；三个非法generator输入为预期exit1无输出。两套Source8、后Source8/父Singer7、joint4/codec4及两套4stream+11估计器、父隔离三包791通过；prefix复用。按照已授权清理，2105个可重建Zotero HTTP cache文件释放929083392B，先核未被项目证据引用；项目/文库/FAIL/档案不动。源/编译依赖/ELF/环境/所有命令/日志/退出/SHA均封存。主/副共1195990帧cost全部保留，当前生产者帧不含像素生成/检测、owner/control/plant，部分test末段与包回归重叠，不称完整上游/WCET，旧291次/历史deadline FAIL保持。
 
 完整观测一般窗口/四态/NMPC、source/连续/全运动/执行合同登记和可实际采用的精确估计/不确定集、未见controller、非对齐/上游、全程误差/失配与公平contact仍待验收。已看本轮cal/test不得再调参，未来模型须development选择后另新cal/test。原Tc/39/42/50ms、dirty/sole staged/baseline、全部禁令和GT边界保持，landing_success=null、GOAL ACTIVE，无stage/commit/push。理论/构建/VALIDATION/EVIDENCE_INDEX见CONTACT_SINGER_JOINT_CALIBRATION。
+
+
+## 14.71 Singer连续条件界与原接触窗口适配离线验证
+
+2026-10-17，RUN `/var/tmp/contact_singer_continuous_source_20261016`。这是test-only离线适配模块，不是runtime接线。输入为原对齐Producer的21格四通道联合球、有效性/支持/年龄及 `SYNTHETIC_AGE0` 身份；输出为201个连续时间均值/条件球，并只将严格 `H <= 1s` 内的原20端点送入窗口适配。全运动界与原Singer状态转移固定，未修改原端点球、5mm必要半径或严格可信时域；GT只用于独立数值重放与评价。连续界以冻结21格联合事件为条件，不是无条件真实安全概率。
+
+两套隔离构建的builder各5项、source/window各7项通过；独立数学重放5项通过。9个完整episode（5 development、2 calibration、2 held-out test）共5409帧、3601个有效起点、723801个连续输出点及52812次原binder尝试。所有literal归档实际恢复、逐文件核SHA、独立重放；两构建5409帧状态、命令、窗口与路径裕量相同。固定probe有1808帧 `H=0` 未执行、2591帧 `WAIT`（没有接触可行机会）、1010帧因固定初态违反原硬路径几何/边界进入 `RECOVER`，5409帧均无控制命令。故本结果没有COMMIT、plant执行或接触成功。
+
+从粗帧读取/解析至cost record的两构建均值/max为1.037/4.162ms和1.020/3.279ms，均未观察到单帧超过50ms。此边界不含像素生成/检测、完整估计owner/任务状态机、NMPC、plant、逐帧fsync或退出成本，不能替代完整上游周期/WCET或原tick272故障验收。完整逐阶段分位数、窗口原因、39维初态裕量、原始命令/配置/退出/日志及九份archive SHA见[验证记录](../results/CONTACT_SINGER_CONTINUOUS_SOURCE_VALIDATION.md)和[证据索引](../results/CONTACT_SINGER_CONTINUOUS_SOURCE_EVIDENCE_INDEX.json)。
+
+普通控制包测试与相关回归已通过；一次全工作区Release构建因根分区 `ENOSPC` 中断，未通过。模块没有接入完整观察→估计→一般窗口→WAIT/COMMIT/RECOVER/ABORT→NMPC→独立执行评价；视觉失效恢复后的终端采用、非对齐延迟、全上游耗时、共同执行模型基线/三组cost-only权重/必要消融及first-touch/rebound/finite-settle仍待验收。完整离线未ACHIEVED，SITL、在线接管、真实动态接触、正式采集和实机禁令保持；`landing_success=null`。
+
+## 14.72 Singer过程噪声development筛选及冻结重放
+
+2026-10-17，RUN build/contact_singer_process_noise_selection_20261017。只在原五个DEVELOPMENT scene、3005帧、同一原接受状态/观测/机体位置、T=.25s和冻结R/P/姿态流上，按事前协议筛选四个连续白jerk幅值。两套独立Release构建四候选均完成；预测CSV压缩与解压SHA逐候选相同，更新状态/协方差与source列除计时外逐字段相同。独立SciPy在完整实际恢复的数据上重建230180行，状态/协方差/预测最大差2.22e−15，supported/invalid与角运动通道保持原值。滤波数学5项、粗恢复/流式观测5项、估计器11项通过。
+
+g=.005和.01通过同一development max误差门，按预登记排序选g=.005，仅允许另行冻结calibration/test协议。所选50ms/1s最大位置误差21.715703/65.666065mm、速度46.970201/49.352928mm/s，仍明显高于原5mm必要余量；它没有覆盖率或安全概率资格，原g=.02的49.232168mm联合球不能转用于新均值。H=0/NOT_CALIBRATED，没有启动cal/test/controller/plant，landing_success=null。原原始门拒绝与所有FAIL不变。
+
+所选候选3005周期分段统计均完整保存。同步through-output mean/P95/P99/max=2.432365/.317786/.597912/554.124341ms，23周期超过50ms；候选内部max .416649ms但不覆盖输出长尾。该数据不含像素/检测/owner/实际控制/plant/加载，也不是controller时限或WCET。首次parity断言误比raw forecast、初次编译接口错误、环境漏配及一次恢复视图误选均保留；修复后通过的两套数据实际literal封存/恢复/fsync/SHA重核，候选归档SHA-256 71d8fdcdb02897f24c3d19b237f505d4ddb7e3bf2182fb4e73f3a421a1ad0934。
+
+下一步先按顶层优先级复核原IMPACT tick272周期与5 raw4/21 raw0原门拒绝，按原request/previous/donor闭合任何剩余FAIL；随后才冻结新cal/test协议/seed。随后仍需未见controller、完整可信域到一般窗口/四态/NMPC、非对齐和全上游执行时限，以及实际命令的首次接触/反弹/有限驻留评价。详见[结果](../results/CONTACT_SINGER_PROCESS_NOISE_SELECTION_VALIDATION.md)与[证据索引](../results/CONTACT_SINGER_PROCESS_NOISE_SELECTION_EVIDENCE_INDEX.json)。完整离线GOAL仍ACTIVE且未ACHIEVED，SITL、在线接管、真实动态接触、正式采集和实机禁令保持。
+
+
+## 14.73 选定过程噪声模型的development Producer重放
+
+2026-10-17，RUN `build/contact_singer_process_noise_calibration_20261017`。仅实现隔离、H0的观测到均值Producer：原6DoF估计与接纳状态不变，平移使用development筛选出的`T=.25s, g=.005`，姿态和角运动流保持原值。输入为严格身份/时钟连续的image-time对齐观测；不读取GT/profile/未来信息，不连接生产、window、controller或plant。
+
+两套独立Release构建及同一原五development episode的实际3005帧重放均通过；每套2项C++测试通过。原状态、supported/invalid集合、g=.020父Producer及原角通道保持一致。g=.005的新21点预测与冻结筛选文件1,145,340个浮点逐值相同；独立SciPy/SO(3)重建548,127个稠密点，最大差`2.220446049250313e-16`。primary/secondary的非计时输出逐字节相同。两份输出共10个成员、195,061,089字节封存；真实恢复、fsync、逐成员SHA核验后，从恢复副本再次独立重放通过。完整命令/配置/失败历史/时延分位数及SHA见[验证报告](../results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_VALIDATION.md)与[证据索引](../results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json)。
+
+该次结果只验证development均值源，当时没有生成新校准/独立测试数据，也没有概率、连续时间、runtime或完整周期资格。分段through-output无>50ms样本仅适用于本离线读/算/写边界，不包含传感器/像素生成、视觉检测、owner/controller、plant或调度；不能覆盖旧selected exporter已有的23次>50ms同步输出样本或原完整周期失败。后续generator/evaluator与协议冻结事实见14.74；原49.232mm球、5mm空捕获结果、所有旧FAIL和运行禁令保持，`landing_success=null`、完整离线GOAL仍ACTIVE。
+
+## 14.74 选定Singer模型的独立统计与封存流水线
+
+2026-10-18，同RUN新增sensor generator、独立201×4 episode误差与统计evaluator、双实际构建及literal恢复重放流水线。两套generator共10次复现原五development seed，观测CSV逐字节相同；两原始构建及实际恢复副本的development scales SHA均为`d267e04589359c93ea670cc9bc40b51ca202e4bf34cb4b50304e8bc2e5ee5d22`。五个完整development病例共3005帧、1997个supported起点、548127个dense点；独立sensor/KF-mean/dense最大差分别为`2.22e-16/1.33e-13/2.22e-16`。五份70,174,192B literal档案、135成员、217,507,840B raw tar均实际全恢复/fsync/核SHA并独立复算一致后才回收本轮成功重复缓存。
+
+统计/数据保护12项、两套Producer各2项、两套原stream4+estimator11和复用codec4通过。复现并修正了未冻结代码中“test支持失败可计入5个覆盖失败”的统计合同偏差，最终要求500个episode全部支持门通过且各scene至少95/100联合覆盖；没有放宽原门。reader的601/episode tick/global cost索引、恢复目录误选、shell包装及dirty输出目录拒绝等FAIL全部保留。原dirty CSV字节SHA不变。当前未重跑全工作区colcon，既有ENOSPC失败仍保留。
+
+两套新development病例的全3005帧through-cost-record mean/P95/P99/max为`0.263468/.311661/.459577/.566033 ms`和`0.268886/.314038/.496116/.569950 ms`，0次>50ms；每病例包含独立误差评价、压缩/真实恢复/再次独立重放的外层进程约24.19–25.59s，所有帧样本与各阶段/进程成本保留。这不含像素/检测、owner/controller/plant或调度，不是完整上游时限或WCET，旧23次输出长尾FAIL不覆盖。
+
+prospective protocol SHA `a513534ec76f673410b599828853cc51c3f14bc510e091bb075f178ad505cd4d`冻结184个源码/合同及58个运行依赖SHA，连同两实际ELF、profiles、dev尺度和seed清单封存195成员并真实恢复核验。原495 calibration已完整结束：五scene各99、全部支持门与逐病例实际恢复/独立重放通过，原批次退出0，完整索引SHA为`e7b08b5a1613285e79d306aecf926ceea8bdde9ecf50251fca73e93d406b1e47`。rank99 artifact SHA为`da020f2b387ec39bfebaac7d4099ac5bc864f79dc43ca6589e073ecd375dc67a`，两成员355,592B literal已实际恢复。新增独立495原始误差核验退出0（545.539250s），五scene rank99及804个全局界与原结果一致，结果自身封存并实际恢复后才启动固定500 test。500 test仍在运行，尚未完成全量测试及独立原始事件核验；H0、未登记runtime、landing_success=null、完整GOAL ACTIVE。 完整命令/日志/退出/SHA见[验证报告](../results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_VALIDATION.md)、[证据索引](../results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json)与handoff。
+
+g=.005的development 50ms位置max仍21.715703mm>原5mm必要余量，未获得一般窗口可行性、COMMIT、连续时间/执行资格或runtime登记，H0/NOT_CALIBRATED。完整观测→一般窗口→四态→冲击约束NMPC→独立接触执行、未见controller、非对齐/完整上游、全程误差/失配及公平contact仍未验收；旧球、所有FAIL、GT边界与SITL/在线接管/真实动态接触/正式采集/实机禁令保持，landing_success=null、GOAL ACTIVE。
+
+## 14.75 原始误差流的独立统计读者与顺序续接
+
+2026-10-18，RUN `build/contact_calibration_trace_audit_20261018`。新增只读Python统计核验器，不导入原episode evaluator/joint统计函数；从literal的errors.bin和原meta重建accepted/support，对全部201×4原误差逐坐标求max/score。原五development病例3005帧、2727个valid/1997个supported起点全部读取，4020个maxima与原评价/receipt及冻结scale逐值相同，自尺度score均严格1。它没有重新构造GT误差/滤波状态，也不是未见controller测试。
+
+10项格式/统计/保护测试通过；新增反例曾复现UPDATED早于初始化漏检exit1，修正前源码/测试/manifest与FAIL保留，最终要求先初始化才有valid/UPDATED。9个源码/合同与全部开发日志封存37成员、62,408B literal，SHA`bfbbcf12ddedc34a548da3ba45f2dc5d057c7a7f823518c3a41865b495f6cf33`，真实恢复/fsync/核SHA后，从恢复代码再次执行10项测试和五场景4020个最大值复算，全部一致。读者源码SHA`16dc9dcfa853b5e0b61c1b1a1027b75834365a42d719aaae3a15ab10df4406db`。
+
+原顺序执行器按原calibration PID/start ticks/argv等待到其退出0，没有重启原cohort。原artifact封存/恢复和独立495原始误差/score/rank99/804全局界核验及结果封存/恢复已实际通过；独立核验读取此前已实际恢复病例的literal内存解码，不宣称再次逐病例落盘恢复，也没有重建GT误差或滤波状态。固定500 test仅在全部前置门通过后由同一顺序进程启动，完整500原始事件/支持门/FAIL分类核验尚未完成。源码变化、PID复用、缺退出/完整索引或任何操作失败均停止，不重生失败输入。
+
+原184源码/58运行依赖、模型、seed、bounds和39/42、5mm、50ms门没有修改。原source age=0及solver起点0/1限制仍在，不能修改元数据冒充非对齐资格；完整闭环/未见/非对齐/上游/公平contact尚未验收，H0、landing_success=null、GOAL ACTIVE。详见[读者报告](../results/CONTACT_CALIBRATION_TRACE_AUDIT_VALIDATION.md)与[独立索引](../results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json)，活handle/PID按handoff核实际状态。
+
+2026-10-18校准完成元数据复核：原184源码、58运行依赖与读者9源码SHA全部一致，两个结果literal档案及实际恢复成员再次逐SHA读取一致；HEAD、空暂存区及受保护dirty CSV字节保持。文档更新前7份原文档/索引已持久保存，证明与命令见RUN `calibration_completion_metadata.json`。只读source-count检查曾把整数计数字段当列表而退出1，原stdin/输出/退出及SHA已保存于`source_count_probe_failure`；更正为184/9计数比较，没有修改冻结数据。
+
+
+## 14.76 冻结独立测试的四进程并行执行
+
+2026-10-18并行执行修订：用户要求加速测试，已按[执行约定](../reference/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION.md)启用4个独立病例进程；调度前186例完整，保留下一例1610100087给同一原驱动，余313例并行。原驱动PID794375/start78347503在调度期间为T，只有当前原子例自然完成后才派发；没有启动第二个cohort。进度读新RUN/state.json（原test_state在恢复前不推进），新handle4476，原顺序handle36447/监督783203继续持有。并行结束后恢复原驱动、由原代码有序汇总全部500并执行独立raw500核验；不把当前部分病例称完整通过。原184/58/读者9和artifact冻结SHA保持，统计FAIL与操作FAIL不覆盖、不重生成。所有原始wall样本保留，但并行资源条件单列，不用于串行基准或50ms控制资格。调度保护4项及实际恢复源码的同4项均通过；新源码/协议11成员literal已实际恢复/fsync/核SHA。GOAL ACTIVE、H0、landing_success=null，所有运行禁令保持。
+
+
+## 14.77 选定过程噪声模型的5ms连续条件包络
+
+2026-10-18：选定g=.005模型新增5ms锚连续条件包络，复用原Singer/SO3内核，201原球逐binary64保持；SO3中点沿原50ms粗cell取值，避免非交换旋转重基错误。两新空目录各5项C++保护测试、两套原五development共3005帧/800797输出点通过；独立SciPy均值/四球/200全cell余量最大差8.881784197001252e−16，所有1997个受支持起点满足本条件运动域。8个新模块文件及实际编译头依赖、原输入与理论/构建封存并实际恢复；恢复源码另行空目录构建5项通过，恢复读者4项及两份完整恢复数据的独立重放一致，原selected Producer各2项回归通过。此为条件数学，H0/未登记：没有一般窗口采用、controller或plant，不补统计/执行或真实安全概率资格。当前g=.005固定500 test仍在四进程运行，须等待原有序500汇总+独立raw500+封存恢复；原184/58/读者9和artifact SHA不变。新位置球最小41.574989mm仍大于原5mm必要半径；不得据此放宽门或把空窗/恢复称着陆。GOAL ACTIVE，landing_success=null，原Tc/39/42/5mm/50ms、GT和全部运行禁令保持。
+
+完整源/输入/ELF/档案SHA、实际恢复凭证与全部耗时见[验证报告](../results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_VALIDATION.md)及[证据索引](../results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json)。本次没有修改生产/估计器/guard/owner/窗口/物理代码；没有重跑全工作区colcon，原ENOSPC失败保持。
+
+
+## 14.78 新过程噪声完整995统计资格与耗时账本
+
+2026-10-18最新完成：g=.005固定495校准与500独立预测测试及两个全量原始误差审计均结束；五scene各100/100 joint inside、全部支持门通过，统计FAIL=0。artifact da020f2b…5dc67a未改，test index SHA e5f96d2e9870e68174ac86e597b27d9db83b9a05c6cb5658a27ed809e988d692。313例四进程完成后，同一原驱动恢复并按原seed顺序汇总全部500；原监督继续完成raw500和结果封存/实际恢复。原handle4476、36447均已终止，不再poll/重启。完整耗时账本实际读取995病例两构建的1195990帧成本，逐项与原receipt一致，按串行前缀/四并行/串行续接分组；源码和两账本封存/实际恢复，并由恢复读者重新核SHA/全部统计与超时身份通过。该统计只适用于canonical exact-odometry、有限episode/201格/原支持集合；不是未见controller、真实安全概率、完整上游或WCET。Producer仍H0/未登记，5ms连续条件数学不自动给H1；新球最小41.575mm仍超过原5mm必要半径。完整观测→一般窗口→四态→NMPC→接触、未见controller/非对齐/完整上游/公平contact仍未闭合，GOAL ACTIVE、landing_success=null；全部原门/FAIL/GT及运行禁令保持，无stage/commit/push。
+
+完整命令/退出/log、源/账本/档案SHA、恢复凭证和分组成本见[验证记录](../results/CONTACT_SOURCE_TIMING_LEDGER_VALIDATION.md)及[证据索引](../results/CONTACT_SOURCE_TIMING_LEDGER_EVIDENCE_INDEX.json)。历史14.74–14.77的运行中状态是当时捕获，当前以本段为准。
+
+
+## 14.79 选定源的离线条件H1与共享接线
+
+2026-10-18：新g=.005源的独立offline joint tuple已登记。原Producer的H0/均值/支持门不改；新派生Packet仅在原age0支持集合及全200个5ms cell运动门通过时为条件H1。两套实际完整3005 development帧保持原coarse/dense/meta/summary四文件逐字节同一，1997起点/401397派生点经共享guard接纳，独立SciPy/原201球逐点核验max差8.881784197001252e−16；其余H0不补值。原共享guard在新tuple同一Packet上退出1已保留，登记后两构建各5项通过，原Packet二进制/身份JSON逐字节同一。旧源/guard/trajectory/rollout/candidate/window/Producer相关105项、全新Release工作区3包build/test/result共791项通过。完整源码757成员、两份输出各7成员已封存并实际恢复，从恢复读者重放一致；只回收自身已验证重复export缓存，旧证据/FAIL/baseline不动。
+
+这只交付源资格与共享forecast接线；Runtime/ObservedNominal/Known重标/非age0/非对齐和执行资格继续拒绝，所有旧tuple/floor、39/42、5mm、50ms、Tc与运行禁令保持。单元窗口20次仍为原ROBUST_GAP_NECESSARY_SET_EMPTY，无命令或solver诊断；固定新球最小41.575mm>5mm，不称完整任务或着陆成功。原30秒任务的两次视觉失效触发5m粗恢复符合原合同，本轮没有改其恢复高度/门或延长旧预算。完整观测→owner/NMPC→接触、5mm可行性、未见controller/非对齐/像素上游/公平contact仍待完成，GOAL ACTIVE、landing_success=null。
+
+此次仅四个共享guard/trajectory文件有意改变；历史a513534e…协议的184源不能再全部与工作树比较为同一。原四文件字节/SHA及完整统计源封存在原档案与本轮before_shared_registration中，其余180源、58运行库、读者源和原数据保持。完整证据见[验证记录](../results/CONTACT_SELECTED_SOURCE_QUALIFICATION_VALIDATION.md)及[索引](../results/CONTACT_SELECTED_SOURCE_QUALIFICATION_EVIDENCE_INDEX.json)。
+
+
+## 14.80 有界谐波原型失败收尾与用户暂停
+
+2026-10-18按用户请求收尾暂停：有界谐波开发20例全部数值FAIL已保留，H0/5mm门未验收，不再自动运行。既有离线源资格与全部运行禁令保持，完整目标未完成。本轮五数学/三读者保护测试通过，四进程20开发用例全操作FAIL(14 support/6 phase1，HiGHS scaled/unscaled状态)，没有可验收预测；20原前缀独立重构和SHA核验通过。异常前LP局部树未落盘，不能称完整树重放。未读cal/test、未运行controller/plant；原184源码四个已登记预期差异及58运行依赖保持。旧成功和FAIL不重分类。无stage/commit/push，landing_success=null。详见[开发收尾](../results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_VALIDATION.md)及[证据索引](../results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_EVIDENCE_INDEX.json)。用户明确恢复前不启动后续任务。
+
+## 14.81 原20个LP数值修复与强制枚举预算反例
+
+2026-10-18用户恢复完整离线开发。原冻结源码/原20输入逐字节同一复现14 support/6 phase1失败，保存每个首失败完整矩阵及异常前局部树。仅改变原型LP求解策略为highs-ds、presolve=false、primal/dual tolerance=1e-9；同20矩阵全部成功，最大原始不等式违反6.245004514e-17。独立重构全部矩阵/原频率与objective、Fraction对偶/box余项和70位基核验通过，最大基误差8.371317e-16。没有接受NOTSET、改变模型/噪声/球/门或以成功状态代替证书。
+
+进一步精确反例：四个原static前缀的z/roll/pitch测量区间各有共同常量见证，该零振幅函数对任意频率均可行，因此有效phase1证书不能排除任何节点。原强制深度15需要65535节点，冻结预算8191必不足。修复后原static tick100/z实际数值正常，8191节点/4frontier、50.967570s后返回BUDGET_EXHAUSTED；独立逐节点全部支持/精确证书/70位基和frontier覆盖重放通过。这只证明原算法预算不充分，不证明5mm物理不可行；尚无完整20预测或GT预测误差评价，H0、landing_success=null。原20 FAIL/原档案/全部旧球及阈值保持，未启新cal/test/controller/plant/SITL。下一算法必须保留所有频率覆盖，不能删剩余区间或增原预算。
+
+理论、复现命令、原输入/源码/LP/计时、独立核验、相关回归及实际恢复范围见[报告](../results/CONTACT_HARMONIC_NUMERICAL_QUALIFICATION_VALIDATION.md)和[证据索引](../results/CONTACT_HARMONIC_NUMERICAL_QUALIFICATION_EVIDENCE_INDEX.json)。原五数学、三独立保护和新增四数值/失败留存检查通过；整仓构建与闭环验收不由这些检查替代。GOAL ACTIVE，无stage/commit/push，完整离线未完成。
+
+## 14.82 全频率连续外包络与有限数值修复
+
+2026-10-18：新六变量频率Taylor外包络保留完整连续频率区间，二阶余项/精确对偶/向外右端构建，原模型/20输入/噪声不变。固定ε/64分辨率停止规则下，整个原30s/1s域最多4095节点，低于原8191；原15深度/门不改。首轮20例13完整/7数值FAIL，247.049936s，完整原输入/首失败LP/局部树/输出封存并实际恢复。恢复源码独立31214已输出节点、精确证书/70位算术最大加权误差6.412857285e-14，13条完整四球均含GT；完整20与开发门FAIL不改。
+
+一个事前声明的highs-ipm替代策略在7原失败矩阵全部通过，最大原始约束违反8.627151751e-18。只在status4最多一次替代，原失败状态保留；basis/余项/约束AST与原协议同一。修复后20例全部完整、518.043864s、exit0，全部支持树/预测封存并实际恢复。其完整逐节点/70位/GT独立读者仍在同一实际进程运行，不能称全20证明通过。原static最佳50ms位置球5.546584mm仍不满足5mm。提升8项/独立3项/最终矩阵字段4项、原12项Python及相关C++39项通过；未重建整仓，不借父791项充新验收。参见[记录](../results/CONTACT_HARMONIC_ENCLOSURE_DEVELOPMENT_VALIDATION.md)与索引。
+
+## 14.83 同一集合的连续名义截距中心映射
+
+2026-10-18：原名义minimax历史误差未最小化固定首预测时刻的球。新只读映射使用同20的原完整集合，平移a项到固定τ=.05区间中点，其它参数/速度/加速度/角通道不改；所有时域由一条连续曲线生成。四球从原全区间与新均值按Fraction平方/向外舍入重算，不修改旧球/集合/实际状态。20映射已完成、封存及实际恢复；原输出各scene最小50ms位置球static/constant/heave/rollpitch/combined=4.627119/1.737998/2.273583/3.520068/1.340388mm，仅为待完整核验的候选。4数学与3独立损坏证据检查通过。父完整20数学通过后，由唯一监督执行恢复源码的新中心/全盒覆盖/60GT误差核验；当前新开发门仍未验收。
+
+原型数十至数百秒数学计算50ms不合格，不能拿映射小成本代替。只有三点/canonical exact-odometry条件开发输出，未证明连续源/一般6DoF/联合噪声/执行误差，尚未新cal/test/controller/plant或一般窗口采用。原static失败、全部旧球/门/GT和运行禁令保持，GOAL ACTIVE、landing_success=null，无stage/commit/push。命令、原始成本、档案/恢复、活reader及监督身份见[记录](../results/CONTACT_HARMONIC_CAPTURE_CENTER_VALIDATION.md)与[索引](../results/CONTACT_HARMONIC_CAPTURE_CENTER_EVIDENCE_INDEX.json)。根分区已满造成临时文件/缺读者冻结的操作FAIL，保留后改用/home临时路径恢复，不改数据。
+
+2026-10-18收尾增补覆盖上述运行中状态：同一父reader完成20例58,304节点、Fraction支持/排除与70位算术，最大加权误差6.893395445e-14；全部60项GT四球通过，但旧static5mm门FAIL保持/exit1。监督从恢复源码完成新中心的名义/精确全盒/完整字段/60GT，五scene原开发门全部通过，reader及监督exit0并终止。最终日志/报告封存和实际恢复完成，不再poll/重启原进程。该开发门仍非可用窗口：static250ms/1s位置球5.545420/7.487394mm、50ms姿态球.0196425rad，完整提前量/联合几何与50ms计算、连续源和执行资格均待补。旧球/失败/运行禁令不变。
+
+存储能力恢复仅涉及旧项目编译器`.o`中间缓存：2159原对象349452968B去重为199唯一字节成员、7982368B无损档案；每个完整原对象均实际写出/fsync/重读核SHA后移除旧中间缓存，根可用恢复154841088B。原运行ELF、库、源码、观测/命令/结果/所有FAIL未改；逐路径/模式/时间戳及恢复图在中心RUN/compiler_cache_retention。本操作不代表新构建/测试或物理资格，GOAL仍ACTIVE。
+
+## 14.84 原旋转cube的状态相关支持外包络
+
+2026-10-18：同原20前缀/噪声，利用左乘旋转cube的Euler梯度积分，收紧逐帧角观测外界，复用已证明对偶更新同一父频率分区。20例完整、60项矩阵导数/GT四球从恢复源码独立通过，精确新排除488叶/0保守回退；父58,304节点证明SHA固定。静态600/50ms姿态球降至.004161224rad，位置仍4.627119mm、理想充分gap预算5.383890mm。数学5/独立3及相关5+3+25回归通过，完整读者277.351294s；集合更新mean/P95/P99/max=16.326949/50.425393/50.812607/50.909411s，20/20超过50ms，不含父识别与完整上游。H0，无窗口/执行/新全仓构建资格，旧失败和全部门不变。源码、原支持/20输入、命令及实际恢复见[验证](../results/CONTACT_STATE_DEPENDENT_ROTATION_ENCLOSURE_VALIDATION.md)和[索引](../results/CONTACT_STATE_DEPENDENT_ROTATION_ENCLOSURE_EVIDENCE_INDEX.json)。
+
+## 14.85 导出位置球与姿态球乘积的必要排除
+
+2026-10-18：原四足对角线给出任意UAV姿态下的必要宽度`2ρp+d sin(min(ρR,π/2))≤.01m`，独立精确有理下界核对60份证书，50个导出乘积认证为空、10个未决。静态最佳600/50ms超限下界0.767204mm，零执行误差也不能满足此乘积。4数学与独立全60检查通过；不读GT。此结论仅否定球乘积表示的充分性，不证明原观测物理不可能，不改变原噪声/5mm/Tc/约束或Goal范围。完整离线仍ACTIVE，landing_success=null。记录与恢复见[验证](../results/CONTACT_PRODUCT_BALL_CAPTURE_OBSTRUCTION_VALIDATION.md)和[索引](../results/CONTACT_PRODUCT_BALL_CAPTURE_OBSTRUCTION_EVIDENCE_INDEX.json)。
+
+## 14.86 谐波系数与频率偏移乘积的一遍收缩输出
+
+2026-10-18：新每保留叶固定phase1+四个系数支持，Fraction认证c/d范围后收紧e=cΔω/h=dΔω的box及原Taylor幅值，复用父future对偶；无新参数搜索/噪声改变/删未认证叶。原20例全完整/exit0，342.854561s，全部输出及恢复源码封存并逐成员实际恢复。数学4/独立保护3/故障2与相关5+4回归通过。候选static600/50ms理想gap预算4.756658mm，250ms/1s仍5.940805/7.899892mm；不把原30s末尾的预测当任务成功。更新mean51.727395s/max158.430345s，20/20超50ms，不含完整上游。唯一恢复源码独立reader仍在逐叶/全60GT核验，完整门未验收，H0，无实际窗口/控制或新全仓构建资格。原球、50个旧乘积反例、全部历史FAIL/门保持。事实及活进程续接见[记录](../results/CONTACT_HARMONIC_COEFFICIENT_CONTRACTION_VALIDATION.md)和[索引](../results/CONTACT_HARMONIC_COEFFICIENT_CONTRACTION_EVIDENCE_INDEX.json)。
+
+2026-10-18本段收尾覆盖上述运行中状态：原同一reader session2259自然结束/exit0、972.536010s，20例/60项完整字段/GT四球独立通过。新增认证排除522叶、26808收缩叶、0保守回退，加父已排除488恰覆盖原27818叶；最大future算术6.89339544544055e-14。新导出乘积43空/17未决，旧50反例保持；不是实际窗口。完整报告/退出/日志及最终生命周期已封存实际恢复，H0/50ms FAIL/一般6DoF与执行资格不变，GOAL ACTIVE。
+
+## 14.87 条件集合的连续0..1s包络
+
+2026-10-18：固定200个5ms cell，以五次/三次/线性Hermite分别外包f/f'/f''误差，用Fraction Bernstein范围与解析6/5/4阶导数余项覆盖完整连续域和初段短外插；不微分含未知ξ的余项。原20输出/135成员实际恢复，独立读者另解Hermite系统和Bernstein配点，4,000cell/4,020名义节点/8,020GT重放全部通过/exit0，24.168156s；标量算术最大8.765316010981198e-16，采样仅回归。数学7、独立/故障5、相关4+4通过，原临时零宽支持导出FAIL先复现后修复且保留，未新全仓构建。
+
+构造mean/P95/P99/max=.532236/.900487/.916989/.921115s，20/20超过50ms；不含父识别、窗口/控制/plant，不称完整deadline通过。原20前缀在原30s内理想gap合格cell为combined209/constant163/rollpitch58/static0/heave0；末前缀的7静态/97升沉cell超出原预算，不当任务成功，不排除未检查前缀或真实联合集合。H0、一般6DoF/源/执行/实际窗口未过，未开新cal/test/controller/plant；完整Goal ACTIVE。证据及恢复见[验证](../results/CONTACT_HARMONIC_CONTINUOUS_ENVELOPE_VALIDATION.md)和[索引](../results/CONTACT_HARMONIC_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json)。
+
+另从恢复源码与原输入在空目录实际重建20个预测payload，全部xz逐字节同一，exit0、19.973399s；Python3.10.12/NumPy1.21.5/SciPy1.8.0/mpmath1.3.0及OMP/OPENBLAS各1已记录。该重放不是新全仓构建或完整50ms验收。
+
+
+## 14.88 因果相对6DoF谐波候选与联合代理负结果
+
+2026-10-18：新test-only C++17候选用原3005帧available对齐观测、固定QR变量投影频率网格/局部细化，输出完整ZXY及旋转机体参考中的p/v/a、R/ω/α和12维联合shape。共同仿射里程计偏差/共同yaw的抵消、非对齐接收与因果快照等10项数学/异常通过，恢复源码空目录编译同10通过；Python15及相关5+4回归通过。首版角速率Jacobian列/半正定接纳3FAIL与评价时钟2FAIL均先复现后修复，源码/原输出保留。独立SVD/矩阵导数读者核完3005帧、2426有效origin/54966导出点，均值最大差1.082921e-6、shape相对差2.132220e-6；冷恢复二进制全部预测/参数CSV逐字节同一、全201摘要一致。stream保存21锚及201摘要，不冒称直接存全密矩阵。
+
+局部有效预测through-export mean/P95/P99/max=7.173344/7.950529/8.417707/12.532409ms，2426/2426≤50ms；原20全201前缀max12.238022ms。全部3005帧原分段计时保留；排除getline/journal自身写入、像素/坐标时间上游、窗口/NMPC/实际采用/plant和完整记录，非完整时限资格。
+
+GT只在development评价侧；q_dev=4.912652289257682为全记录诊断、非校准。五场景最佳理想gap预算14.587667–17.615029mm，全部原5mm门FAIL。以原30s内记录见证所需较小尺度，Fraction必要条件排除全部54966点（预算内52916），最近法向半径下界14.424760mm；精确回归leverage还排除2426个origin的全未来代理定义，最近下界6.472859mm。另恢复读者不导入被测实现，用矩阵SO3/特征分解/精确LDLᵀ、Hamilton和原始矩公式核完全部误差/预算/证书，exit0，最大误差差1.110224e-16、score相对差3.298229e-12。这只拒绝该proxy；不证明观测物理不可能，不把连续精确定义结论冒称全浮点函数证明。
+
+原开发档案53成员完整实际恢复，最终metadata/两版评价/新代码另封存实际恢复；自身PASS重复CSV只读同字节共享释放79400168B，映射和原始字面档案保留。H0，无实际窗口/源/执行资格，未开新cal/test/controller/plant，未新增全仓构建结论；原球、失败、所有门和禁令保持。理论/重放/命令/退出/日志/恢复见[验证](../results/CONTACT_CAUSAL_HARMONIC_RELATIVE_VALIDATION.md)及[索引](../results/CONTACT_CAUSAL_HARMONIC_RELATIVE_EVIDENCE_INDEX.json)。完整Goal ACTIVE，landing_success=null，无stage/commit/push。
+
+
+## 14.89 原30s任务的固定接近/恢复策略时间审计
+
+2026-10-18：按父manifest实际提取五任务15个coarse/events/metrics并逐SHA核验，完整3000周期/30s、初态/原33物理/恢复分段均一致；五项MISSION_BUDGET、0终端命令、实际视觉参考最小1.411814–1.739279m。旧接近harness没有一般窗口/NMPC调用，terminal_commands固定0，其PASS不代表闭环。原分段速率/.5m入口/.5s交接/5m粗恢复及baseline保持。
+
+从每项首次/续接的实际参考出发调用原RelativeDescentController，乐观连续允许下降且无跟踪等待，10case/2492行由独立Fraction逐IEEE舍入逐值相同，含离散跨阈值的有理时间下界通过；原下降11测试及读者边界2测试通过。首次理想到达13.50–13.60s，实际续接static17.0s、其它22.2–22.9s；续接4.792716–5.079730m参考仍需12.05–12.65s到.5m，理想到达29.45–35.55s，均晚于下一实际25.5s恢复。结论只限已记录分段/固定参考，不证明新策略/原观测或物理合同不可能。
+
+探针CRLF解析与测试文件名操作FAIL均保存，修正后同cases/原内核exit0，恢复源码另空目录编译/字节重放和独立核验通过。输入/源/输出/全部FAIL和命令已封存实际恢复，无新controller/plant/cal/test或全仓构建资格；完整Goal ACTIVE/H0/landing_success=null。见[验证](../results/CONTACT_MISSION_POLICY_AUDIT_VALIDATION.md)、[索引](../results/CONTACT_MISSION_POLICY_AUDIT_EVIDENCE_INDEX.json)和[理论构建](../guides/CONTACT_MISSION_POLICY_REACHABILITY_AUDIT_BUILD.md)。
+
+
+## 14.90 有界条带的原生联合参数椭球外更新
+
+2026-10-18：新test-only六维算子对E(c,Q)与|aᵀθ−y|≤ε作二次组合/Woodbury外更新。β候选只影响效率，精确存储β重新以逐步向外区间配方；区间LDLᵀ、中心误差球/Young不等式与Gershgorin舍入膨胀认证存储shape外包含。η=2^-20仅外膨胀，不修改原噪声/旧球/约束；K严格负才判空，未认证/溢出回退原字节。
+
+11项C++数学/异常和恢复源码同11项通过，2项独立读者测试含中心/shape/支持三种损坏拒绝，相关提升8项/因果15项及diff --check通过。64单次+8×64连续共576条全部原数值保留：394更新/179保持/2严格空/1回退/0非法。独立Fraction不调用实现，逐条精确中心、Loewner半正定、K判空及方向支持以0数学容差通过/exit0，1.507723s；恢复源码空目录unit/export编译后数值CSV逐字节同一、再次完整精确读者通过。假设固定GCC11/IEEE最近舍入/渐进下溢、禁fast-math/实际ffp-contract=off，不外推为任意平台或完整浮点形式化证书。
+
+原单次更新mean/P95/P99/max=8.925259/15.776500/16.456500/26.759000μs，含支持/数值flush局部mean33.615271μs/max64.179000μs，原576均无50ms miss。原始样本/计时范围保持：不含完整频率联合估计、观测/时间上游、窗口/NMPC/实际采用/plant及完整记录，非全链时限。源/夹具40成员和最终metadata实际恢复，全部原失败/球/门/冻结baseline保持。这个基础算子无完整相对/连续频率源或实际窗口资格，未开新cal/test/controller/plant，H0/landing_success=null/完整Goal ACTIVE。见[验证](../results/CONTACT_STRIP_ELLIPSOID_VALIDATION.md)、[索引](../results/CONTACT_STRIP_ELLIPSOID_EVIDENCE_INDEX.json)及[重放](../guides/CONTACT_STRIP_ELLIPSOID_REPLAY.md)。
+
+
+## 14.91 因果联合条带完整候选：开发窗口和时限拒绝
+
+2026-10-19：test-only联合候选以固定128闭叶覆盖原[.1,3]频率域，保留原噪声立方体及Taylor余项，跨长失效保留平移/roll/pitch历史、yaw歧义时单独重建。共同仿射odom偏差抵消与旋转参考相对p/v/a、R/ω/α使用已验证数学；新增批量支持的父11项及576条完整数值/精确证书回归通过。新模型12项C++、恢复源码空目录同12项、6项Python和相关8+15通过。初版接收时钟/观测域2项FAIL和GT评价首参考2项FAIL均先复现再修复，原源码、二进制和日志保留。
+
+同原20起点201点及全部3005原帧实际完成，2426有效stream起点各21锚，无数值退出；恢复源码重编译后两种模式预测/参数逐字节同一，两套3005帧非时间journal与全快照摘要一致。独立无GT读者核20快照7740叶、1661快照严格排除证书（含重复）和54966导出记录（含420重叠），支持/预算差0、相对几何最大差4.440893e-16；未独立重放全部内部更新矩阵。GT只在原development评价，4692真参数成员检查及18通道外界均无违反；不称未见episode/校准资格。
+
+五场景最佳理想脚点预算53.790180–57.536147mm，全部原5mm门拒绝，无实际连续窗口资格。20例均构造满足存储椭球和先验box却违反已用观测条带的Fraction反例，严格违反3.912319–133.876467mm；另一精确Gauss-Jordan核算通过。这证明该外包丢失硬信息，不是满足完整真实频率乘积/物理域的世界反例，不能据此判原观测物理不可能。
+
+原20密查询mean/max625.062433/822.917788ms（20/20超50ms）；stream有效查询mean/P95/P99/max72.440708/94.109759/96.205453/99.559104ms，1742/2426超50ms。冷热四组12020条回调原样本保存；范围从getline后解析至预测/参数flush，含更新/查询/摘要/序列化，排除像素/检测/时间上游、窗口/NMPC/实际采用/plant/完整记录，非全链资格。
+
+原数据/源码102成员及后续metadata、独立核验/GT/反例均实际恢复，独立数学和可迁移评价重放见[验证](../results/CONTACT_CAUSAL_JOINT_STRIP_VALIDATION.md)、[索引](../results/CONTACT_CAUSAL_JOINT_STRIP_EVIDENCE_INDEX.json)和[重放](../guides/CONTACT_CAUSAL_JOINT_STRIP_REPLAY.md)。原旧球/全部FAIL/门/冻结baseline及dirty保护，H0/landing_success=null，未开新cal/test/controller/plant，未新增全仓构建结论。完整离线Goal ACTIVE，无stage/commit/push。
+
+
+## 14.92 保留全部观测半空间与共享频率的有限点态审计
+
+2026-10-19：test-only参考实现保留全部available因果观测条带，以历史中点换基和七维unitbox表达原[.1,3]频率、谐波系数/共享频率偏移的McCormick必要关系及原幅值圆外包。原8191/depth15/噪声/5mm/Tc/50ms/30s/39/42保持；三提前量仅value，H0，不登记完整相对12状态源。理论/构建在编码前冻结；批常数形状3ERROR及乘积闭顶点1FAIL先实际复现/保留，再按事前换基修正解决，开发前9项数学/异常exit0。
+
+原20个起点单进程实际完成exit0/931.093820s，120轴/75530节点/36304叶完整，无数值退出；补充独立/输入故障后17项及相关8+15回归均通过；独立GT后评价加入后完整19项亦通过。完整原始输出中，匀速tick300的50/250ms理想预算2.809253/4.219684mm、tick400的三提前量1.878704/2.201561/4.086626mm；静态tick300/400的50ms为7.080215/8.050926mm，tick600的4.898073mm在原任务预算外。五场景预算内最佳static7.080215、constant1.878704、heave5.727563、rollpitch3.841870、combined1.533922mm；45点内11个理想点通过，静态/升沉0。独立20/120轴/219345证书/60预算完整exit0（566.555035s），最大已用基中点误差3.638201e−13；不称连续可达窗口或开发源门通过。case mean/max46.544626/146.972563s，20/20超50ms，参考前缀重建非增量实时实现。求解/数学不读GT，单独后评价读取同五development：60点6通道与假想四足预算均无违反，11个预算内理想点无实际gap越5mm；全部原数值/负结果保留。GT仅canonical exact-image-odometry评价，无实际UAV轨迹、新cal/test/controller/plant或全仓新构建资格。
+
+原PID833408和数学PID834321均自然结束exit0，同身份监督亦终态exit0。原源码/输入/全部结果200成员字面封存且实际恢复；冷监督已在数学PASS后从恢复源/输入空目录完整重放原20（exit0、120数值xz/20输入/全部非时间摘要字节同一），失败停止下游、不重启实验。实际/proc、退出/log及当前SHA检查点见[验证](../results/CONTACT_RETAINED_HALFSPACE_VALIDATION.md)、[索引](../results/CONTACT_RETAINED_HALFSPACE_EVIDENCE_INDEX.json)和[入口](../guides/CONTACT_RETAINED_HALFSPACE_REPLAY.md)。恢复读者及最终metadata/收据恢复和最终交付仍未完成，完整Goal ACTIVE，无stage/commit/push。
+
+2026-10-19收尾补充：恢复全数学读者报告/progress逐字节同原，恢复19单元和小repo GT60点两输出字节同原；base200与metadata111均实际恢复，最终收据另实际恢复。原/冷/数学/恢复作业均终态。当前只交付有限value/理想点参考审计，静态/升沉、全时域/连续参考、相对12状态/执行与实时及完整离线闭环仍未验收，Goal ACTIVE/H0。
+
+
+## 14.93 谐波极值支持的原模型可实现性诊断
+
+2026-10-19：固定原20×上下z极值叶/50ms共40身份，复用原矩阵/求解策略。每身份1支持/1内部点提案，经Fraction混合后40外点均严格满足全部原矩阵/unitbox；最大混合权重9.536762e−7，最多改变lifted未来值28.022613nm。独立40身份/有理关系/80位原曲线核验通过：40点均违反频率乘积关系，同a0/b/c/d/ω原谐波候选均严格违反原sqrt(3)·.015观测噪声；幅值圆、原叶频率/绝对漂移/截距先验均通过。
+
+静态400上下候选原函数与提升值差4.271635/10.716135mm，升沉400为−1.321062/−8.967012mm；这些外点不是可直接用于物理不可能结论的真实世界见证，也未证明原非凸模型最优支持必较小。6数学/异常/损坏及父19通过，夹具漏spec的一次实际FAIL/源码保留。100成员全实际恢复，恢复源空repo40非时间记录同一；恢复6单元/独立报告字节同一。
+
+源码/所有原始矩阵、提案/有理点/逐观测区间、原/冷耗时及命令/退出/日志/恢复见[验证](../results/CONTACT_HARMONIC_SUPPORT_REALIZABILITY_VALIDATION.md)和[索引](../results/CONTACT_HARMONIC_SUPPORT_REALIZABILITY_EVIDENCE_INDEX.json)。无GT/新cal/test/控制/plant，全局Goal ACTIVE/H0；所有原噪声/球/FAIL/门保持，无stage/commit/push。
+
+
+## 14.94 观测认证局部系数及原生三导数联合包络实现
+
+2026-10-19：已按编码前理论实现test-only一遍局部c/d支持认证、局部McCormick/幅值Taylor余项、全原叶逐一保留/严格排除，以及值/一阶/二阶和一条连续名义参考。保留原尺度、频率/历史/噪声/约束与任务预算；输出coasting图R/ω/α和向外四状态球，尚不称实际body相对12状态/执行源。13项数学/异常/读者/评价夹具和相关父19、诊断6通过。首个终态原case早期独立771叶/17721证书、三导数/运动/四球/三理想脚点通过；不是全20/全源资格。
+
+原20单进程及封存→全数学→独立development GT严格顺序监督已经实际启动；完整审计、冷恢复和完整源/窗口/实时/闭环尚未验收。所有输入/旧FAIL/门/baseline/dirty保护，H0/landing_success=null/Goal ACTIVE，无stage/commit/push。当前实际进度、命令/退出/log和复现见[验证](../results/CONTACT_LOCAL_COEFFICIENT_VALIDATION.md)及[索引](../results/CONTACT_LOCAL_COEFFICIENT_EVIDENCE_INDEX.json)。
+
+
+2026-10-19原20重放补充：实际20/120轴完整exit0、1393.280824s，36304父叶逐一处理，35523保留、781新严格排除，无操作性求解失败。原45预算内点中23个理想点低于5mm，五scene最佳static3.675250/constant1.132317/heave2.156354/rollpitch2.533608/combined0.573760mm；完整全20独立证书尚未完成，不能称诊断或完整源门通过。原case mean/P95/P99/max=69.638282/229.904060/231.937720/232.446135s，20/20超50ms，仅全前缀参考重建。原PID838839终态、不再重启，数学PID840337仍活，GT/冷重放严格在前序通过后运行；见本模块验证索引。原6保护SHA/HEAD/空staged保持，Goal ACTIVE/H0。
+
+
+2026-10-19局部系数全数学补充：120轴/36304父叶/35523新保留叶、781新排除和820694证书完整exit0/989.506629s；70位核所有实际非零对偶历史基及全部三导数未来objective，最大已用基中点误差1.217861e−12。后置同development GT60点18通道、四球、理想足点预算和23理想点实际gap均0违反，五场景有限点态诊断通过；完整源/连续可达/执行/实时门仍未通过。457成员93178286B已实际恢复、89.208536MB字面档案，恢复13单元通过，冷20进行中。原数学PID840337已自然终态，不再poll/重启；实际冷任务/后续恢复读者见对应log/exit。
+
+## 14.95 原生有限半空间支持算子
+
+2026-10-19：复用pinned HPIPM/BLASFEO，普通C++17零H LP和向外unitbox残差/归一化phase证书通过7数学异常/3独立读者和相关12 C++。固定旧40矩阵280调用均status0/有效，280 Fraction证书与40严格有理见证通过，无错误phase排除；支持界比父HiGHS最多宽.754249μm。局部support mean/max.724450/1.948463ms，phase .906514/1.882857ms，280无50ms超期，但不含完整频率模型/上游/窗口/NMPC/采用/plant，非全源实时。原/冷完整子进程.954342/.987982s。
+
+260成员全实际恢复，恢复源空目录编译7/3通过，原fixture重生字节同一，冷280所有非时间record同一、精确证书再通过。严格空support原/冷均status2/8iter，valid=false/NaN且保留原始数值，不以求解失败冒充排除证书。编译夹具2/首次依赖路径127均保留且修复操作，不改core/profile。无GT/新cal/test/controller/plant，完整Goal ACTIVE/H0，无stage/commit/push。范围/证据和成本见[验证](../results/CONTACT_NATIVE_HALFSPACE_SUPPORT_VALIDATION.md)及[索引](../results/CONTACT_NATIVE_HALFSPACE_SUPPORT_EVIDENCE_INDEX.json)。
+
+2026-10-19原生支持收尾：原260成员及后续127 metadata均字面封存并全实际恢复，全部native作业终态，当前仅交付数学支持算子；最终收据/哈希见14.95索引，完整Goal ACTIVE/H0。
+
+2026-10-19局部系数模块最终交付：原/冷20、两套完整数学与GT均终态exit0；冷140输入/轴及非时间case同一，报告/progress与GT两输出字节同一。457 base和158 metadata已全部实际恢复，冷120数值文件还从原literal逐文件实际写出/fsync/重读后才只读共享；762原始成本样本/冷热账本和恢复映射完整。source尚无实际相对/执行/实时/可达窗口资格，H0/完整Goal ACTIVE，见14.94验证索引。
+
+## 14.96 六通道连续联合包络和理想脚点区间
+
+2026-10-19：test-only完整20快照逐叶核对父35523保留叶，六轴值/一/二阶采用同曲线及精确Hermite/Bernstein外包，输出4000闭cell/4020node；独立Fraction/80位整cell几何与节点R/ω/α通过。原30s内3000cell中1297理想脚点预算<5mm，五scene数量71/400/312/277/237、最小3.705777/1.146464/2.164135/2.549114/.577291mm。数学PASS后GT8020点18通道/四球/预算及理想gap均0违反。10单元、旧连续12/父13通过；评价器combined漂移覆盖失败原样保留后根因修复，不修改预测模型。
+
+146 base成员实际写出/fsync/重读；恢复源码10/冷20/完整数学/GT全exit0，20payload及非时间case、数学report/progress、GTreport/errors均字节同一。162原/冷耗时原样本：原through_payload mean/P95/P99/max=.616868/.691909/.979722/1.051675s，20/20>50ms；排除父识别/像素/对齐/窗口/NMPC/采用/plant，不是完整时限。仅理想跟踪连续机会，实际相对/执行/可达窗口及完整源仍未通过/H0，完整Goal ACTIVE。最终恢复凭证见[验证](../results/CONTACT_JOINT_CONTINUOUS_ENVELOPE_VALIDATION.md)、[索引](../results/CONTACT_JOINT_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json)和[重放](../guides/CONTACT_JOINT_CONTINUOUS_ENVELOPE_REPLAY.md)。
+
+## 14.97 固定半空间缓存基支持：数学通过与紧致性失败
+
+2026-10-19：固定40原矩阵/6旧dual种子，C++7/独立5/父7通过；201×双号×40=16080稀疏原行残差证书、40严格有理见证与50ms网格1680原LP完整dual精确通过，全部reference status0。原query mean/P95/P99/max=4.737982/8.344/10.862420/51.255μs，prepare .961921ms；仅固定矩阵局部成本，非全源/全任务实时。但1680对照中128宽化>1mm、最差73.761995m；matrix27三锚近原LP而.85s缓存73.770438m、原LP.008442518m。有效外界太宽，固定基不通过接触源紧致性，未用于窗口；不是物理不可行反例。
+
+原全密LP日志空间失败及exit1/源码/53252096B部分literal保留；在执行前冻结记录密度修订，缓存仍16080、LP参考1680，不改变算法/物理门。实际ENOSPC probe在19.451ms内退出native -15并join线程，关闭BrokenPipe日志也保留。264 base成员实际写出/fsync/重读，恢复空构建7+7/5、全16080/1680及完整独立读者通过；16120非时间记录、质量CSV与非时间数学报告相同。原/冷全作业终态；49044耗时原样本分列cache/LP各段/子进程，完整上下游未计。完整Goal ACTIVE/H0、无新cal/test/controller/plant/全仓build/test或stage/commit/push。见[验证](../results/CONTACT_CACHED_BASIS_SUPPORT_VALIDATION.md)、[索引](../results/CONTACT_CACHED_BASIS_SUPPORT_EVIDENCE_INDEX.json)及[重放](../guides/CONTACT_CACHED_BASIS_SUPPORT_REPLAY.md)。
+
+## 14.98 有界对偶支持面重优化与已认证后端回退
+
+2026-10-19：原40固定矩阵/16080方向，100替换/1e−9保持。最早违反198次预算/16质量FAIL，最大违反规则965次数值停止/66质量FAIL（均停止），两原始源码/binary/数据/数学与根因exit1保留。最终仅非最优停止时调一次原固定HPIPM，同原约束/profile并保留完整dual，取最小有效证书，不以失败推空。22 C++、4新独立及父5/3通过；16080稀疏、965全status0后端完整dual、40严格有理见证全精确通过。1680已验参考复用，最大宽化0、0条>1μm，有限算子紧致性门通过，不是全源/未见资格。
+
+345 base成员实际写出/fsync/重读；恢复源码空构建22/4、全16080/965及完整独立重放通过，16120非时间原始记录、非时间报告/质量CSV相同。含回退单query整调用原mean/P95/P99/max=58.713502/595.601300/1077.600630/1748.041μs，0/16080超50ms；但402查询+两个prepare的矩阵计算和mean25.429842ms/max236.226039ms，7/40>50ms，尚排除I/O，不能宣称完整源实时。原/冷whole child3.161584/3.199365s；265090实际时钟字段和80显式派生和保留，不含完整观测/频率源/窗口/NMPC/采用/plant。
+
+所有作业终态，raw/archive外置及全部logical/physical/SHA恢复链见[验证](../results/CONTACT_HYBRID_HALFSPACE_SUPPORT_VALIDATION.md)、[索引](../results/CONTACT_HYBRID_HALFSPACE_SUPPORT_EVIDENCE_INDEX.json)、[重放](../guides/CONTACT_HYBRID_HALFSPACE_SUPPORT_REPLAY.md)。未启动新cal/test/controller/plant/全仓build-test，旧球/FAIL/全部门/dirty保持，完整Goal ACTIVE/H0，无stage/commit/push。
+
+## 14.99 原生联合图的状态相关四足间隙收紧
+
+2026-10-19：test-only新数学核用任意输入COM/姿态/杆臂及一般yaw，Interval/Hessian余项给四足真实gap外区间；只精化原39/42中的gap分量，其余逐值保留，旧球/物理门/数值判据不改。7新C++、5Python及原uncertainty单元/独立回归通过。原20源固定8020时刻加20增高/20clock1ms，共8060构造姿态，32240区间80位全核；完整39/42另独立重算最大差3.979040e−13，16124刚体矩阵扰动无违反（采样不替代证明）。构造对齐全约束旧3835/新4101，五scene原预算内137/802/596/552/468；20抬高5m仍terminal拒绝。不是实际可达窗口或执行/接触证据。
+
+消费前修正coasting/world mean舍入与原守卫NED→deck角速度误差转换，原输入/源码/exit1保留。最终8060输入精确clock/父20字段/投影合同独立通过；154 base成员实际写出/fsync/重读。恢复源新构建/全8060/完整独立/原回归通过，所有非时间raw字段及非时间报告同一。单点完整调用mean/max33.242290/84.673μs，32250原/冷时钟字段/原始I/O及全子进程保存；不含完整source/窗口/NMPC/采纳/plant。source批7/40>50ms及全部旧失败保持。
+
+全部作业终态，literal/metadata/最终收据actual restore、外置数据和复现见[验证](../results/CONTACT_NATIVE_GAP_TIGHTENING_VALIDATION.md)、[索引](../results/CONTACT_NATIVE_GAP_TIGHTENING_EVIDENCE_INDEX.json)、[入口](../guides/CONTACT_NATIVE_GAP_TIGHTENING_REPLAY.md)。无新源注册/H、cal/test/controller/plant、全仓build-test或stage/commit/push，完整Goal ACTIVE/H0。
+
+## 14.100 六通道原生连续误差包络
+
+2026-10-19。新test-only原生200闭区间/六通道三导数/四球算子沿用原Hermite/Bernstein公式，消费同20合格锚点/导数界，不改变噪声/先验/网格/原球及5mm/Tc/50ms/39/42，H0。6 C++/5 Python、4000 cell/72000导数区间独立Fraction全通过，最大额外端点2.731733e-14；40父payload字段独立核同一。热全200区间mean/max.572636/.743611ms，含新权重构造首次mean/max8.257862/9.130004ms；parse+构造+两predict+全输出flush max12.353214ms，20/20无50ms miss，仅该算子范围。176 base成员全部实际恢复，冷源码新构建/6+5/完整20数学通过，非时间数据和输入逐字节同一。原10连续/gap7/uncertainty与NumPy相关回归通过；编译GTest宏/父独占输出保护FAIL保留。完整增量源更新/名义节点/geometry/窗口/实际执行/接触/未见/公平/全上游时限仍未验收，旧支持批7/40超期和全部旧FAIL保持，无stage/commit/push。完整结果与恢复见[验证](../results/CONTACT_NATIVE_CONTINUOUS_ENVELOPE_VALIDATION.md)、[索引](../results/CONTACT_NATIVE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json)。
+
+## 14.101 固定参数坐标的因果追加半空间基础
+
+2026-10-19。共享Session新增原子append，稳定旧行/box索引和缓存；29 C++/4 Python通过，未追加的原16080查询全部非时间字段保持。新固定首可见帧+15s坐标按原3005观测追加六通道，20原prefix逐值同一；27384行80位及2160支持Fraction/31完整后端dual全通过，10 yaw重捕获。原source append mean/max15.344/44.343μs，20个含108支持的全parse/append/query/serialize/flush帧mean/max8.719684/18.270870ms、0miss；仅根叶基础，不含完整森林/上游/窗口/控制/plant。根叶z宽最小146.726584mm，未达源紧致性/实际窗口门，H0，不能替代已验局部细分或当物理不可行。354 base及实际vendor全字面恢复，冷构建29/4、16080/3005/独立数学全exit0，8170非时间stream/输入/报告同一；首帧缺失错误假设exit1/原生成器保留。完整时钟与最后收据actual restore见[验证](../results/CONTACT_INCREMENTAL_HALFSPACE_SOURCE_VALIDATION.md)、[索引](../results/CONTACT_INCREMENTAL_HALFSPACE_SOURCE_EVIDENCE_INDEX.json)。旧球/原7/40时限FAIL及所有门保持，完整离线Goal ACTIVE，无stage/commit/push。
+
+
+## 14.102 完整原生频率森林与29个数值失败核验
+
+2026-10-19。相同原20/120轴完整森林最终exit0，9786节点/591严格排除/116048支持/2900093行由80位及Fraction全核通过；38 C++/5 Python及3005/16080非时间回归通过。原29实际矩阵/status复现：16等价恢复、12属于3个证实为空分支、1精度基恢复，其精确可行LP系数见证/dual gap4.54812e−14。原FAIL/完整失败源码与数据保持，不以数值失败推空。新120曲线身份/2测试、4000连续cell/4020节点独立数学及后置8020 GT均0违反；原30s理想cell共1003，static仅90ms连续段，非实际窗口或执行/接触。完整source快照mean/max3.543181/9.856941s，20/20超50ms；1093284成本原样本分scope留存，不含上游/控制/plant。
+
+目录1115 base/73连续补充均全实际写出/fsync/重读；冷源码构建38/7、20数值/全数学、连续/GT均exit0；9926非时间记录及连续compact/payload/报告/GT误差字节同一，全部作业终态。20个成功冷raw以无损计时覆盖层完整实际重建176706344B且SHA同一，原路径物化/存储映射见索引，FAIL/原literal保持。新只读warm_rows供后续查询缓存，原冻结source在bundle内独立保存。无新源注册/cal/test/controller/plant或全仓build-test，完整Goal ACTIVE/H0，旧球/所有门/FAIL/baseline/保护dirty保持，无stage/commit/push。见[验证](../results/CONTACT_NATIVE_FREQUENCY_FOREST_VALIDATION.md)、[索引](../results/CONTACT_NATIVE_FREQUENCY_FOREST_EVIDENCE_INDEX.json)与[重放](../guides/CONTACT_NATIVE_FREQUENCY_FOREST_REPLAY.md)。
+
+
+## 14.103 查询槽缓存的固定矩阵原型
+
+2026-10-19。新增test-only 18槽按实际方向缓存基/顶点，append只检查新行，每次仍对原行/box残差向外认证；只读warm_rows不改变旧support入口。6新C++及父22通过；同原40/16080独立Fraction证书、5232全后端dual、40严格有理见证与原1680对照通过，最大宽化0。9852缓存查询mean1.96258μs，但完整query mean318.933μs，构造/402查询/parse/JSON/flush批mean/max157.365/690.390ms、22/40超50ms。未消费输入原6固定种子，不能冒称公平性能改进；后台实际最优基未反馈缓存的影响仍待核验。追加流/冷验收/完整森林未完成，原型性能门FAIL/H0。首次GTest同线宏编译FAIL、ENOSPC部分raw/空exit及ELF复制权限FAIL均保留；同输入/源码/ELF在新RUN完整exit0后才独立核验，未重启同一活作业。见[原型验证](../results/CONTACT_QUERY_SLOT_SUPPORT_VALIDATION.md)。完整Goal ACTIVE，未开新cal/test/controller/plant或stage/commit/push。
+
+
+## 14.104 实际后端最优候选基反馈
+
+2026-10-19。相同40矩阵/16080方向，原matrix0/query1→19回归先实际CTest8，包装器再复用既有Cache从实际后端dual选独立行并全行核验后缓存。7新/父22 C++通过；16080支持/883全后端/1680参考独立通过，最大宽化0，14402缓存、840后端基prepare，后端调用5232→883。完整批mean/max35.929/252.516ms，11/40超50ms，仍性能FAIL/H0。249成员20482910B实际恢复，冷构建29/40/16080/完整数学通过，16160非时间记录及数学字段同一，计时另存。旧18槽源码在归档内，当前22槽/prime不能混编替换。所有旧FAIL/输入保持，无新cal/test/控制/plant或完整源资格。见[验证](../results/CONTACT_QUERY_BACKEND_BASIS_FEEDBACK_VALIDATION.md)、[索引](../results/CONTACT_QUERY_BACKEND_BASIS_FEEDBACK_EVIDENCE_INDEX.json)与[重放](../guides/CONTACT_QUERY_BACKEND_BASIS_FEEDBACK_REPLAY.md)。
+
+## 14.105 持续频率森林完整开发流
+
+2026-10-19。固定初始化分区/原旧面、因果append及4系数cap收紧、22实际方向槽完成原3005开发帧，40轴初始化/10 yaw重捕获；原和隔离恢复59 C++及独立4 Python通过。TwoSum任务终点修复的199/200-cell原失败保留，不扩30s。全数学exit0：626124行/196100支持/11480消费全dual/32043 cap更新/430严格phase排除，20连续快照/72000区间；原2584bootstrap仅在逐值同一后复用旧完整证明。1742无效后端原诊断保留，不用作支持或推空。后置GT6594锚点+8020连续点0违反/理想false-safe0；不是实际UAV轨迹。
+
+static/constant/heave/rollpitch/combined的最小理想预算4.1591/1.7922/2.0013/2.8112/2.2666mm，最长理想段75/470/1000/135/595ms，非实际可达窗。全部native3005周期mean/P95/P99/max95.748/330.709/597.965/2499.718ms、1637miss，非初始化ready2183周期1598miss；计入parse/append/初始化/全部支持/名义/200cell/geometry/frameflush，但排除最终timing记录与reader压缩fsync（wrapper另存）及上游/窗口/owner/NMPC/采用/plant，源时限FAIL/H0。
+
+原容量终止2195帧/132787256B有效XZ保留，38547前缀非计算时间字节同一；旧评价哈希清单在GT前拒绝，保留后用独立协议通过。255源码/vendor成员4785808B实际恢复，冷新构建/全3005均exit0，45240非计算耗时字节同一，物理秒量不掩盖，数学/GT按此条件复用。完整冷XZ155341420B从基流+1018049时钟字面量实际重建/fsync/重读SHA通过，重复临时PASS回收，恢复入口/覆盖层/原CSV保留。最新证据见[验证](../results/CONTACT_PERSISTENT_FREQUENCY_FOREST_VALIDATION.md)、[索引](../results/CONTACT_PERSISTENT_FREQUENCY_FOREST_EVIDENCE_INDEX.json)、[重放](../guides/CONTACT_PERSISTENT_FREQUENCY_FOREST_REPLAY.md)。未改旧球/5mm/Tc/50ms/39/42/noise/baseline，无新cal/test/controller/plant/全仓最终验收或stage/commit/push，完整Goal ACTIVE。当前工作树后续暖基候选试验有独立源码/测试证据，不能反向替换本冻结源。
+
+
+## 14.106 查询槽自身暖基候选传递的有限核验
+
+2026-10-19。原7D matrix0/query1绑定追加保留严格有理可行见证，先实际CTest8，旧stop4/1pivot/backend1；共享Session仅新增结构校验候选接口，包装器在缓存miss时传本槽行，新同输入stop1/1pivot/backend0。32查询/父C++及持续源耦合61通过；非法/重复/越界/退化候选与原子性覆盖。默认Session未调用接口的16080/16120非时间原始字节同一。相同40/16080和1680参考独立Fraction通过、最大宽化0，847后端/14402缓存；批mean/max36.523/249.022ms、9/40>50ms，性能门仍FAIL/H0。全3005新source重放及独立数学/GT/冷资格未由该有限算子替代。原完整持续源独立快照保持，见[有限验证](../results/CONTACT_QUERY_SLOT_WARM_CANDIDATE_VALIDATION.md)与[索引](../results/CONTACT_QUERY_SLOT_WARM_CANDIDATE_EVIDENCE_INDEX.json)。原FAIL/所有物理门/dirty与Goal ACTIVE保持，无stage/commit/push。
+
+同修复源实际全3005流exit0/277.182s，原始112800908B保留；非初始化ready2183周期mean/P95/P99/max116.401/350.665/493.762/857.781ms，1599miss（全部3005为1638miss），仍源时限FAIL，static理想段仍75ms。随后独立数学exit0/512.582s，490970行/182268支持/3816消费全dual/28585cap/430phase/72000区间通过，后置6594+8020 GT0违反；有限算子276成员27632906B实际恢复，冷32 C++/16080/1680及16160非时间记录同一。该暖基源完整原版冷资格未由诊断插桩替代；无新控制资格，原14.105冻结交付不变。
+
+
+## 14.107 全流缓存失效原因诊断
+
+2026-10-19。只对冻结副本插入整数计数，61 C++/原3005实际重放通过，41782普通非计算时间字节同一，H_s/物理持续时间不忽略。2183非初始化ready帧8100040调用：缓存6857424、无旧基1941、仅新面切顶点444090、仅方向使lambda失效774781、两者21804；1242616重优化中方向单失效62.3508%。19570871替换、58893后端，完整逐帧与原calls/cached/backend一致。原数学及GT完成后才复用，插桩不提供源冷资格/周期性能。112812324B普通流从base+972919原时钟字面量实际重建/fsync/重读SHA通过，再回收重复临时成功副本。原始整数流/所有失败/来源与恢复见[诊断](../results/CONTACT_QUERY_MISS_DIAGNOSTIC_VALIDATION.md)与[索引](../results/CONTACT_QUERY_MISS_DIAGNOSTIC_EVIDENCE_INDEX.json)，H0。
+
+## 14.108 方向变化时从可行顶点的原始基重优化
+
+2026-10-19。显式新Session入口，原始/对偶共用100替换、原1e-9候选门/同一残差证书和一次后端。12边形同输入先CTest8，旧initial2/3pivot，新initial3/1pivot；无状态投影或新seed。36模块/65耦合C++及4独立读者单元通过，204边形实际100步Budget/退化/空集/输入原子性覆盖。默认Session16080/16120非时间字节同一。原40/16080与1680参考Fraction通过、最大宽化0，313后端，完整批mean/P95/P99/max18.129/41.988/44.226/44.297ms，原/冷40批均0miss，仅有限算子范围。
+
+新源原3005实际exit0/144.787s，2198ready/40初始化/10 yaw重捕获；460647行/182268支持/3495消费全dual/28585cap/430严格phase/72000区间独立exit0/486.104s，1742无效后端原诊断保持。随后6594锚点+8020连续GT点0违反/理想false-safe0。完整native全部3005 mean/P95/P99/max48.030/151.553/309.530/2732.132ms、867miss；非初始化ready2183为57.783/166.931/304.810/524.342ms、837miss；初始化15周期10miss。包括parse/append/初始化/全部支持/名义/200cell/geometry/frameflush，最终timing记录/reader/压缩fsync入wrapper，上游/窗口/owner/NMPC/采用/plant排除，仍源门FAIL/H0；static理想段75ms，非实际窗口。
+
+冻结源码/vendor/input实际写/fsync/重读后隔离构建65项C++通过，冷16080/1680全独立/16160非时间同一。原版无插桩源冷全3005/41782普通字节同一，物理秒量不掩盖；完整108690220B冷XZ实际重建SHA通过后回收可再生PASS临时文件，base+970893时钟字面量保留，数学/GT只在base完成及逐字节同一后复用。原108683164B raw、实际路径、数据目录包与恢复见[验证](../results/CONTACT_PRIMAL_BASIS_REOPTIMIZATION_VALIDATION.md)、[索引](../results/CONTACT_PRIMAL_BASIS_REOPTIMIZATION_EVIDENCE_INDEX.json)及[重放](../guides/CONTACT_PRIMAL_BASIS_REOPTIMIZATION_REPLAY.md)。首次事后列举测试数遗漏LD而127的记录保留，正确环境确认65；实际冷ctest已先0。所有旧球/FAIL/noise/先验/5mm/Tc/50ms/39/42/baseline/dirty保持，无新cal/test/controller/plant/全仓最终资格或stage/commit/push，完整Goal ACTIVE。
+
+## 14.109 名义求解成本与锚点偏差的开发诊断
+
+2026-10-19。仅读同一原始基源：2183 ready非初始化的六个名义phase求解mean3.462ms/P95=5.681ms/max10.199ms，尚排除逐历史行构建。20快照1080标量锚点诊断不读GT，原任务内static z参考偏离自身支持区间中心最高2.951mm、pitch0.002095rad；只是标量盒中心偏差，不能当物理最小不确定性或可达窗口。原始CSV/退出/输入SHA在build/contact_reference_anchor_bias_20261019，成本样本在完整原始基源RUN。复用既有Hermite核构造C2居中参考的理论/构建文档已保存，尚无新参考实现或资格，见[理论](CONTACT_SUPPORT_MIDPOINT_HERMITE_REFERENCE.md)与[构建](../guides/CONTACT_SUPPORT_MIDPOINT_HERMITE_REFERENCE_BUILD.md)。不声明全局C6，不把中心写入实际UAV状态，H0。
+
+## 14.110 支持居中C2参考的完整开发验证与未过源门
+
+2026-10-19。新增显式support_midpoint_hermite：同一三锚p/v/a中心定义分段五次参考，使用区间系数/精确实数锚距，复用原Hermite与Bernstein核。只证明C2及分段高阶界；无GT、状态重置或源注册。73耦合/隔离C++、4独立参考及5读者单元通过；120曲线/1440端点恒等式/72000区间/144360点通过独立Fraction，最大点误差3.318e-15，原2e-10预算不变。旧20/4000cell/72000区间逐值相同。
+
+原3005实际134.589s，数学489.298s通过460647行/182268支持/3495消费全dual/28585cap/430严格phase/72000区间；1742原无效后端原样保留且不消费。后置GT6594+8020点0违反/理想false-safe0。原始基源41782记录的全部物理支持界/证书/观测/收缩/剪枝/状态完全相同，仅名义/连续及指定计算时间排除，物理秒未掩盖。隔离350源码/vendor/输入成员实际写/fsync/重读后构建73通过，冷120及全3005/41782非时间字面量相同；107927296B冷XZ已实际恢复并保留，SHAfaeb8c5dac70f5b6e3a7924246ecae34cec003e3f080b731e13b0426ce51ce68。并行数学期间冷时钟只作诊断，不用于性能比较。
+
+完整native全部mean/P95/P99/max44.636/145.528/302.959/2627.741ms、788miss；ready非初始化2183为53.516/158.907/292.817/527.531ms、760miss；初始化15为853.263/2595.377/2621.268/2627.741ms、9miss。计时包含parse/append/初始化/全部支持/参考/200cell/geometry/frameflush，最终timing记录/压缩等入wrapper；像素/对齐/窗口/owner/NMPC/采用/plant未包含。static理想段仍75ms，五场景最长75/510/1000/160/1000ms均非实际窗。完整源FAIL/H0，未创建新cal/test/controller或完成完整离线/全仓最终验收。
+
+3677叶快照精确诊断：static旧观测幅值余项最大额外0.345223mm、已有位置稀疏证书RHS加权差最高0.708059mm；五场景最高1.372753mm。仅诊断，尚无RHS修改、重优化或窗口结论。首次编译/空频率读者/冷目录配置/比较缺省字段FAIL及0匹配测试记录均保留，实际修复后测试单列。全部旧球/失败/原始输入/5mm/Tc/50ms/39/42/baseline/六份保护dirty保持。详见[验证](../results/CONTACT_SUPPORT_MIDPOINT_HERMITE_VALIDATION.md)、[索引](../results/CONTACT_SUPPORT_MIDPOINT_HERMITE_EVIDENCE_INDEX.json)、[恢复](../guides/CONTACT_SUPPORT_MIDPOINT_HERMITE_REPLAY.md)。
+
+## 14.111 已认证幅值驱动的历史观测RHS单调收紧
+
+2026-10-19。显式Session/Support原子同A更新，保留box/原行索引，重算22槽顶点并全行复验；旧default/append和100替换/1e-9/一次后端保持。持续轴在旧版本cap证明之后，以认证余项差分收紧测量RHS，输入/epsilon/实际状态不改。A字典不变，每个新版本重新输出消费行实际b；支持/全dual/phase拒绝旧版本。79耦合及隔离C++、10读者单元通过；二维80更新/243查询/2916精确顶点、原默认16080/16120普通记录相同及查询槽16080/1680参考0宽化通过。
+
+原3005完整流170.549s；数学1082.328s通过6179076消费行（5706489次RHS刷新）/646174支持/6314消费全dual/144565 cap与同数RHS版本/430严格phase/72000连续区间；1818无效后端保留且不消费。58915726为producer记录的改变行计数，不等同逐行独立消费数。随后6597锚点+8020连续GT点0违反、理想false-safe0，仅原development。354源码/vendor/输入7911967B各实际写/fsync/重读后隔离构建79通过，实际新读者76依赖另存。冷全3005/302318非计算时间字面量相同，物理秒与RHS版本不屏蔽；240977984B冷XZ已实际重建/fsync/重读SHA=d02fce6bb236fd7fd24b37eedf40a4916bc064c3ff10a147ae1c327d9c0a97d2。冷时钟与独立数学并行，不用作性能比较。
+
+完整native全部mean/P95/P99/max56.568/195.512/378.655/2664.064ms、1138miss；ready非初始化2184为69.321/214.251/371.771/715.738ms、1103miss；初始化15为882.113/2627.824/2656.816/2664.064ms、12miss。包括parse/append/初始化/全部支持/参考/200cell/理想geometry/frameflush，最终timing记录/reader/压缩/fsync在wrapper；像素/对齐/窗口/owner/NMPC/采用/plant排除。相对居中参考53.516ms成本增加；static最小理想足点gap4.096777mm、最长80ms，五场景最长80/525/1000/185/1000ms，不是实际可达窗。原已注册球与捕获合同未修复，完整源仍FAIL/H0，无新cal/test/controller/plant或全仓最终资格。
+
+容量首流1044帧/111892132B FAIL保留，释放逐SHA完全相同旧恢复副本约1066045440B后新RUN同实现重放，150806条失败前缀普通记录相同。原读者误清系数误差缓存，复现exit1/修复后108组未缓存公式逐值同；新完整数学通过后才终止旧慢读者，保留7个共同快照同计数及部分结果/-15。根分区临时文件准备失败造成的首数学拒绝、两空脚本exit0均保留且不计通过，有效重跑另收据。旧输入/FAIL/六保护dirty/所有物理与求解门保持，未stage/commit/push。证据见[验证](../results/CONTACT_MONOTONE_OBSERVATION_RHS_VALIDATION.md)、[索引](../results/CONTACT_MONOTONE_OBSERVATION_RHS_EVIDENCE_INDEX.json)及[复现](../guides/CONTACT_MONOTONE_OBSERVATION_RHS_REPLAY.md)。
+
+## 14.112 连续二阶一致性的独立开发诊断
+
+2026-10-19。仅数学诊断，未新增运行时源或登记：从同一C2误差的Green/Taylor积分恒等式，用已有加速度误差外界与原位置区间相交。3个解析公式单元通过；原居中参考已合格20快照及原3005中全部5个静态理想帧均保留，不读GT/cal/test。部分动态理想段改善（combined/300由90至145ms），但静态最难帧仍75ms，故没有将该方案加入native或宣称解决捕获。理论/构建与原始输入SHA、逐例结果在contact_derivative_consistency_20261019和对应文档，H0/完整Goal ACTIVE。
+
+## 14.113 后验乘积约束与额外静态前缀
+
+2026-10-19增量，理论/构建见CONTACT_POSTERIOR_PRODUCT_SUPPORT_BOUNDS及BUILD，已完成部分的证据见CONTACT_DEVELOPMENT_CAPTURE_PREFIX_VALIDATION。当前主源码增加默认关闭的4个派生乘积单位面：由已认证c/d范围和原频率半径推出u4/u5界，与观测RHS合并一次原子更新；不改维度、物理先验、噪声或原5mm/Tc/50ms/预算。初始化面、旧box候选平移4行、仅乘积更新、当前版本实际b均有独立核验。83 C++/16读者通过；旧RHS-only原3005/302318普通记录相同；隔离83与新源3005/386263冷普通记录相同，619975920B cold已实际恢复/fsync/重读校SHA。
+
+静态第193帧不在原20固定快照中，已用原194因果前缀增加其完整证明。803018消费行、80588支持、7200连续区间数学0；其后282+802开发GT点零违反；前36338普通记录及第193全部共同物理字段一致。原5mm下[15,120]ms理想区间的认证长度为.10499999999999998s>原Tc=.1，不是从5m初态可达/命令采用/实际接触证明。prefix最终交付505成员、每份46947356B已真实写出/fsync/重读SHA和mode；首封存误含自身运行中空stdout的元数据快照保留，最终改由父RUN封存，使用final_prefix_bundle_*及更正凭证。
+
+完整后验乘积源3005/2199ready已经执行，raw619953108B SHA08009b17b5e8d9b633583c2c6101482f62fdbbc10780eab3ef7dc8af2e064b10。全数学已终态0/2964.757s：21425444消费行、811346支持、36714消费全dual、185940个RHS版本（8141仅乘积）、431严格phase及72000连续区间通过；1850原无效后端未消费。后置GT0/50.249s，6597锚点+8020连续点零违反。原PID885020/handle69309已终态，不能重启。ready非初始化142.717/370.006/577.375/1159.222ms(mean/P95/P99/max)、1523/2184 miss；初始化15次953.358ms均值、2646.961ms max。范围含native解析/追加/森林/支持/名义/200cell/理想几何/帧JSON flush，缺像素/对齐/窗口owner/NMPC/采用/plant，完整源FAIL/H0。全source发布审计确认210434个H_s均0；500初始历史、276 STALE、30 yaw重捕获等待，无未解释数值失效帧。额外只使用交付vendor的隔离83测试与完整3005/386263字面冷重放通过，cold619950352B实际恢复0/157.153s；与原cold相同采用base+精确时钟overlay恢复，不屏蔽物理时间。三份原始raw1247676604B逐份实际写/fsync/重读通过，成功重复副本回收而原始/负例保留。原193源自身470.230741ms，计入本次实测延迟后其105ms理想段已过期，非物理不可能证明。完整源交付以CONTACT_POSTERIOR_PRODUCT_SUPPORT_EVIDENCE_INDEX/bundle_closure_audit为准。没有新cal/test/controller，完整离线仍ACTIVE。
+
+## 14.114 已拒绝的单调RHS对偶缓存实验
+
+按CONTACT_MONOTONE_DUAL_CACHE合同实际开发、测试了不依赖旧基点可行性的非负对偶外界，同时保留对新追加观测的检查。87 C++/243查询/2916独立顶点通过，但原3005实际native ready非初始化均值140.897ms、P99 573.696ms、1490次超过50ms，初始化943.051ms均值；源门仍FAIL。相同几何最长105ms不弥补耗时，也没有模型完整数学/GT资格；不推广、不生成新cal/test/controller、不再搜索此开关参数。实验完整591494764B raw、冻结输入/源码/ELF与拒绝凭证保留在contact_monotone_dual_20261019。
+
+7个实验主源码文件已逐SHA恢复，当前112个后验乘积依赖、原ELF及6份初始dirty均一致；HEAD不变、staged空。源码仍是14.113版本，相关83回归复验。后验乘积完整数学后GT已通过；已完成实际成本诊断而未修改该源数值算法。不能只删除统计中的慢帧/初始化或屏蔽实际记录。可达窗口、联合族资格、全观测/长失效恢复/owner/NMPC/plant接触驻留、未见controller/非对齐失配、全上游时限及五场景公平比较仍全部待验收。
+
+## 14.115 因果源成本诊断
+
+2026-10-19，CONTACT_CAUSAL_SOURCE_COST_PROFILE_VALIDATION记录实际完成的纯诊断。冻结194前缀-pg独立构建/执行0，普通及插桩两流各37112条非计算时间字面相同；gmon/flat/callgraph完整保存，两个精确时钟流均实际恢复校SHA。GNU gprof2.38/GCC11.4/Release，库源码/物理输出未改。采样热点在Session/QuerySlot、Eigen LU/逆、认证与basis构造，也有序列化/RHS；未插桩外部库及I/O不能由self占比完全归因。support图中cycle/合并次数不用来宣称实际递归或调用数，producer实际QuerySlot计数为551270。
+
+原普通ELF额外194帧计时：子进程user12.273982s、system.095015s，父读者/压缩CPU12.355248498s，wrapper wall15.139571217s，RSS69892kB。不能把wall-CPU全算作压缩等待，也不能以CPU代替完整50ms。该结果仅定位数值计算/记录成本；无实际控制或plant，无新cal/test/controller，H0/全源时限FAIL边界不变。
+
+
+## 14.116 当前状态Taylor标量核
+
+2026-10-19，按先写合同完成current_state_taylor.hpp/.cpp及独立Fraction读者。仅从已认证同刻p/v/a外盒和J构造共同二次参考与三阶积分余项，不产生或缩小状态支持。新增7测试，与原83共90个耦合GTest通过；288记录/576整cell公式/9216角点检查、哈希正确但数学错误负例拒绝和独立源码构建/精确重放通过。首编译测试宏重复标签exit2及修复源码保留。实际写/fsync/重读恢复已核SHA，原六dirty/HEAD/空暂存保护通过。见CONTACT_CURRENT_STATE_TAYLOR_KERNEL_VALIDATION及EVIDENCE_INDEX。
+
+完整Axis当前支持、新kind连续几何/GT及3005源还未接入，不能把标量核通过算源门或controller通过。14.113原后验乘积源仍冻结H0、时限FAIL；新cal/test/controller、实际5m到连续接触/恢复、完整上游50ms和公平实验未验收。
+
+
+## 14.117 当前状态Taylor源接线及完整执行
+
+2026-10-19，显式当前状态模式已实现，默认旧模式保留；6个当前支持/物理J和严格新kind/共同参考/200cell几何已接线。94 C++、25读者及交付vendor隔离构建/相同测试通过，196源码依赖与606322100B原始流已实际复制/fsync/重读恢复。完整development3005执行0/253.520s、2199ready。完整独立数学及两条字面冷回归仍在运行，GT尚未执行，见CONTACT_CURRENT_STATE_TAYLOR_SOURCE_VALIDATION/EVIDENCE_INDEX。隔离配置遗漏两个CMake目标依赖的exit1/补全凭证等原始失败保留。
+
+输出诊断的五场景最长理想段约110/380/710/205/925ms；静态帧193约110ms、3.345605mm，native through-flush 363.566341ms，未补该帧完整cell证明，也非实际可达/执行证据。ready非初始化mean/P95/P99/max为106.973/302.845/451.852/684.099ms、1294/2184 miss；15次初始化mean909.057ms、max2563.464ms。计时范围仍缺像素/对齐/窗口owner/NMPC/采用/plant，完整源FAIL/H0。不同运行背景不作公平速度比较。无新cal/test/controller或实际闭环验收，旧product冻结证据不变；14.116未接线是此前标量验收时状态。
+
+14.117回归补充：新ELF原默认3005已终态0/371.495s，386263条非计算耗时字面记录同原，原物理时间未屏蔽；对应精确冷数据实际恢复进行中。完整数学及隔离新模式冷重放仍未终态，GT未执行，不提前报PASS。
+
+
+## 14.118 当前状态静态前缀证明与冷恢复
+
+2026-10-19，CONTACT_CURRENT_STATE_CAPTURE_PREFIX_VALIDATION/EVIDENCE_INDEX记录同一冻结模型额外193证明：至192的36338记录字面同原，193共享物理输出完全相同；194前缀独立数学0/129.598s，792880物理行/73988支持/1950消费dense/7200整cell检查通过。后置GT0/3.262s、282锚点+802连续评价点零违反。理想段精确[0,.11]s，计入原363.566341ms source耗时后剩余0；仅这次源耗时条件诊断，不是实际controller/plant或物理不可兼容证明，H0/源门FAIL保持。
+
+619成员46927515B闭合前缀/模型/vendor/父证明归档已实际写/fsync/逐成员重读核SHA；原数据保留。原默认及隔离新模式的两次完整3005字面冷重放都386263记录同原，620023456B和606349396B精确冷流均已真实恢复核SHA，只有成功的新重复副本回收。其后原版本完整3005数学/GT终态见14.119，不从本前缀外推全流资格。
+
+相同普通194前缀的CPU观测保留全部记录，37112条非计算时间字面同原；新raw33982716B实际恢复通过。子进程user9.804303s/system.093374s，父读者压缩CPU10.447566446s，wrapper wall12.312224653s。CPU不替代完整50ms，也不把wall-CPU等同单一等待来源。剩余初始化/全源及完整上游时限、可实际采用窗口、全观测控制与连续接触、未见controller/失配/公平实验未验收，无新cal/test或源登记。
+
+
+## 14.119 当前状态源完整数学和后置GT
+
+2026-10-19，原worker40321终态0/2972.527s：3005帧、21381687消费物理行、767414支持、36067消费dense、431严格phase及72000连续区间全部通过，1742原无效后端记录保留且未消费。185940个RHS版本检查通过，70316624为producer更新行计数，不冒称全部独立消费。其后GT10873终态0/49.082s，6597锚点+8020连续评价点五场景包络/四球/脚点/ideal false-safe违反均0。两个旧handle均不再等待或重启。
+
+完整发布审计0/30.878s，210434个H_s均0；500初始历史、276 STALE、30 yaw重新捕获，806非ready均有明确原因，无未解释数值非ready帧。源未注册，原计时FAIL、静态source延迟后Tc剩余0保持。见CONTACT_CURRENT_STATE_TAYLOR_SOURCE_VALIDATION/EVIDENCE_INDEX及SOURCE_REPLAY；完整输入/输出/工具/恢复均与当前冻结版本绑定，不从数学/GT推控制资格。
+
+## 14.120 已拒绝的同基逆复用成本实验
+
+仅隔离candidate_repo增加同A/有序基/nearest逆复用，当前RHS/primal/乘子/全行检查/向外证书保持。99 C++、16080查询/1680参考、243 RHS查询/2916精确顶点通过；原/候选两份194流各37112非计算时间记录同原，raw实际恢复通过。配对wall候选11.572065s、原11.491755s，C++CPU9.377007s、原9.306670s，二者均78/93非初始化ready超50ms；不据一次配对作统计速度结论，但未见所需收益，停止推广/调参，不做候选全3005。主C++355快照/196依赖仍原字节，无需回退。实验metadata实际恢复，见CONTACT_STABLE_BASIS_INVERSE_REUSE_VALIDATION/EVIDENCE_INDEX。
+
+14.119交付补充：879封存成员均校SHA，874份代码/metadata 55510434B实际写出/fsync/重读恢复，5份共享大raw有独立真实恢复凭证。交付目录原ELF/private vendor再194帧37112记录字面同原、33971388B冷流真正恢复；准备工具current/default及非法mode拒绝通过，原879成员重核不变。该旧交付的196依赖和原六dirty/HEAD/空暂存保护不变；其不含后来14.121的无损日志增量，不赋源或控制资格。
+
+## 14.121 无损完整证明日志与实际源成本
+
+2026-10-19，test-only CPJCB001编码/原生转换器/独立Python读者及显式--current-state-taylor-cbor-proof完整接线，全部证明/轨迹/原始失败和时间保留，不改数值模型/预算。核11、耦合和private-vendor隔离105 C++、隔离25+6读者、14 CLI检查通过。194前缀37112条非计算时间字面同原，独立float bits/tag1字节同一；数学792880行/73988支持/7200整cell、后置GT282+802零违反。旧196依赖仅export/CMake格式入口与链接变更，原六dirty/HEAD/空暂存保护保持。
+
+隔离完整3005执行0/189.101s，386263记录/2199ready；解码字面比较0/186.782s，全部非计算时间同旧完整Taylor。独立CBOR核验0/472.650s，所有type/float bits/tag1字节同一，最大深度7。数学37339终态0/2875.102s，21381687消费物理行/767414支持/36067消费dense/431严格phase/72000连续区间及185940 RHS版本通过；1742原无效后端保留未消费，70316624是producer更新行计数。随后GT12782终态0/48.947s，五场景6597锚+8020连续点包络/四球/脚点/ideal false-safe违反全0，均不再等待/重启。发布审计0/31.899s，210434个H_s全0，500初始/276 STALE/30 yaw非ready均有原因。
+
+native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证明编码写出/frame flush；全3005 mean62.747166/P95201.088448/P99304.501380/max2156.272797ms、1187miss；非初始化ready mean79.278456/P99306.497520ms、1152/2184miss；15次初始化mean740.236861/max2156.272797ms、11miss。父压缩/最终收尾另有全部样本，未包括像素/对齐/窗口/owner/NMPC/实际采用/plant，源时限与实际窗口门仍FAIL/H0/未注册。单次同194串行配对wrapper编码9.094365/JSON11.360191s、非初始化ready平均73.856702/95.254438ms，仅本次观测，不作统计速度/WCET结论。
+
+前缀metadata701成员11.74MB全实际恢复。完整decoded606234636B+wire348974852B由持久base/literal/converter实际重建/fsync/重读核SHA，共955209488B，0/323.935s；默认JSON全3005回归0/356.906s、386263非计算时间同旧product，619978188B冷流实际恢复0/157.855s。主metadata1344成员56467142B已实际独立写/fsync/重读核SHA/mode，32394296B主包SHA111491e211c322b1bd8f895ef6e0a612f7ea1bfcfe7f9b74a3504941e4d66ba0；修复恢复补充21成员1330333B实际恢复，258884B补充SHA883fa58e7c8b38383968593a8ea802ca05034f62a603a9d5b24940a376964fe9。首次恢复器拒绝tar硬链接exit1及部分目录/原归档保留，最终入口restore_codec_bundle.py将该成员实际写成独立文件，未改模型/主包。恢复后的准备工具、private-vendor ELF空任务拒绝、converter字面往返通过，非再次完整source/controller实验。cbor/json两准备RUN仅准备未执行；非法mode exit2且未建目录。
+
+源/记录完整数学和数据恢复已闭合，原base/全部新旧FAIL保持；发布域/实际可采用窗口与完整离线目标仍未验收。新旧snapshot严格分开，根最新索引在preseal归档之外。572份自身闭合的冻结源/准备输入副本按byte/mode/mtime一致共享存储，原始输入/工作树/旧base/失败均未删，源树保持只读。详见CONTACT_LOSSLESS_PROOF_JOURNAL_VALIDATION/EVIDENCE_INDEX/REPLAY。
+
+## 14.122 保留后验参数关联的Bernstein支持核
+
+2026-10-19，先写CONTACT_BERNSTEIN_JOINT_SUPPORT/BUILD，新增test-only控制点支持/幂基转换/闭子区间范围三项函数。任意有限M只产生非负候选乘子，沿原native::certify以真实行和unitbox残差认证，不改LP/森林或求解策略。核8+原native7共15 GTest、3读者测试，在原和private-vendor隔离构建均通过。固定133数学输入的107控制点证书、4084可行顶点评价、180基变换系数、64整子区间/288限制系数由独立Fraction核验；整区间用collocation线性系统，未重复native细分或以采样证明。两套输出除kernel_only_s外字面相同，hash正确但upper减1的数学错误实际被拒绝。
+
+完整核数据/源码/ELF/原错误目标构建exit2及全部失败251成员4987751B已实际写/fsync/逐成员重读，1100712B归档SHA c40a0b869113af6642b987c36fea3775e4fbe225ddd4f8e4691cdbe4db075ba0。原六dirty保持；旧源码及正在消费的365文件未改。解析p/v关联例的改善仅是核测试，不赋予甲板窗口/source/控制资格。见CONTACT_BERNSTEIN_SUPPORT_KERNEL_VALIDATION/EVIDENCE_INDEX/REPLAY；原5mm/Tc/50ms/30s/39/42、旧球/FAIL/baseline保持，未新cal/test或登记源。
+
+
+## 14.123 原193联合支持诊断的负结果
+
+2026-10-19，按固定K=6/三段与原275叶完整构造，87675首次行、705205刷新和17672 RHS版本一致。原/冷独立数学各核22140幂变换、39600支持、7308整闭子区间、600几何cell通过；原200cell逐字面回归。后置三variant共1203 GT行包络/四球/脚点/false-safe全0；隔离新构建33 C++/15 Python及全部非计算秒数字面/GT重放通过。两个错误证书exit1和三个非法几何请求exit1保留。
+
+原Taylor/原始联合/已证交集的最小脚点预算分别3.345605142522mm/29.660073735251m/3.345605142517mm，最长理想段110/0/110ms；原完整CBOR source本帧286.453596ms后剩余均0，不能保留Tc=.1。严格理想改善false，按预冻停止规则不接源、不搜索阶数/分段。真实x仿射非端点控制方向的逆转置乘子约[-.178571,1.178571]，截负虽有效却放大残差，控制点界13.16817；仅定位一类紧致性失败，不证明物理不兼容。
+
+八个顺序离线构造/执行wrapper14.514909s，所有原始核秒数及mean/P95/P99/max/50ms另存；核耗时不包括上游/完整估计源/窗口/owner/NMPC/实际采用/plant，完整时限FAIL/H0保持。原/冷raw、原194输入、源码/vendor、所有失败/命令及数据恢复见CONTACT_BERNSTEIN_DEVELOPMENT_PROBE_VALIDATION/EVIDENCE_INDEX/REPLAY；根索引记实际封存恢复终态。未新cal/test/controller或实际plant稳定接触，完整目标、未见控制及公平矩阵仍待完成，无stage/commit/push。
+
+14.123恢复补充：主归档621成员80939364B已真实恢复校SHA/mode；来自恢复树的文档全流程再构建/完整重放73.126731s通过，完整数学和GT同原。下一方向支持工作仅完成194因果输入审计，尚无新算法/源资格。
+
+恢复补充封存终态：metadata supplement 16315252B，SHA 08ec5615396f7a77388e03fde68b4a667b498375e7068fe3fdfd880833a5095c；235成员18367287B逐个真实写/fsync/重读并校mode通过。补充含封存后原始第二套冷重放、实际恢复收据、文档快照及下一任务194输入审计；主包原件不改。全部作业已终态，不重启旧handles。原六dirty/HEAD/空暂存保护及git diff --check通过；完整离线目标与全仓最终验收仍待完。

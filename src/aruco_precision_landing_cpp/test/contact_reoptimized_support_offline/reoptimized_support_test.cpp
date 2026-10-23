@@ -1,0 +1,159 @@
+// Copyright 2026 user
+// SPDX-License-Identifier: Apache-2.0
+#include "reoptimized_support.hpp"
+#include <gtest/gtest.h>
+#include <cmath>
+#include <limits>
+#include <stdexcept>
+namespace a=aruco_precision_landing_cpp::reoptimized_support_offline;
+namespace n=aruco_precision_landing_cpp::native_support_offline;
+TEST(ReoptimizedSupport, BoxSignsAndZero)
+{
+  a::Session solver(n::Problem{2,{},{}},{});
+  for(const auto & q:std::vector<std::vector<double>>{{1.,2.},{-1.,2.},{-1.,-2.}}) {
+    const auto r=solver.support(q);EXPECT_EQ(r.stop,a::Stop::kNumericOptimum);
+    EXPECT_GE(r.certificate.bound,3.);EXPECT_LT(r.certificate.bound,3.+1e-12);
+  }
+  EXPECT_EQ(solver.support({0.,0.}).stop,a::Stop::kZero);
+}
+TEST(ReoptimizedSupport, ObliqueFaceChanges)
+{
+  a::Session solver(n::Problem{2,{1.,1.,1.,-1.,-1.,0.},{.2,.4,.9}},{});
+  auto r=solver.support({3.,1.});EXPECT_EQ(r.stop,a::Stop::kNumericOptimum);
+  EXPECT_GE(r.certificate.bound,.8);EXPECT_LT(r.certificate.bound,.8+1e-12);
+  r=solver.support({-3.,-1.});EXPECT_EQ(r.stop,a::Stop::kNumericOptimum);
+  EXPECT_GE(r.certificate.bound,3.7-1e-14);EXPECT_LT(r.certificate.bound,3.7+1e-12);
+}
+TEST(ReoptimizedSupport, DuplicateAndDegenerateRows)
+{
+  a::Session solver(n::Problem{2,{1.,0.,1.,0.,0.,1.,0.,0.},{.2,.2,.3,1.}},{{1.,0.,1.,0.}});
+  const auto r=solver.support({1.,1.});EXPECT_EQ(r.stop,a::Stop::kNumericOptimum);
+  EXPECT_GE(r.certificate.bound,.5);EXPECT_LT(r.certificate.bound,.5+1e-12);
+}
+TEST(ReoptimizedSupport, Exact100PivotBudget)
+{
+  n::Problem p;p.columns=1;
+  for(int i=0;i<101;++i) {
+    const double scale=std::ldexp(1.,2*(100-i));
+    p.a.push_back(scale);p.b.push_back(scale*(1.-(i+1)/200.));
+  }
+  a::Session solver(p,{});const auto r=solver.support({1.});
+  EXPECT_EQ(r.stop,a::Stop::kBudget);EXPECT_EQ(r.pivots,100);
+  EXPECT_GE(r.certificate.bound,p.b.back()/p.a.back());EXPECT_LT(r.certificate.bound,.5+1e-12);
+}
+TEST(ReoptimizedSupport, EmptyIsNotAnInfeasibilityProof)
+{
+  a::Session solver(n::Problem{1,{1.,-1.},{-.5,-.5}},{});
+  const auto r=solver.support({1.});EXPECT_EQ(r.stop,a::Stop::kNumerical);
+  EXPECT_TRUE(std::isfinite(r.certificate.bound));EXPECT_LE(r.pivots,100);
+  EXPECT_TRUE(r.backend_attempted);EXPECT_FALSE(r.backend.valid);
+  EXPECT_FALSE(r.used_backend);EXPECT_DOUBLE_EQ(r.final_bound,r.certificate.bound);
+}
+TEST(ReoptimizedSupport, HoldsInputCopyAndWarmStaysFixedProblem)
+{
+  n::Problem p{1,{1.},{.2}};a::Session solver(p,{});p.b[0]=.9;
+  auto r=solver.support({1.});EXPECT_LT(r.certificate.bound,.2+1e-12);
+  r=solver.support({2.});EXPECT_EQ(r.initial,0);EXPECT_LT(r.certificate.bound,.4+1e-12);
+}
+TEST(ReoptimizedSupport, InvalidAndNonfinite)
+{
+  EXPECT_THROW((a::Session(n::Problem{0,{},{}},{})),std::invalid_argument);
+  EXPECT_THROW((a::Session(n::Problem{1,{1.},{0.}},{{-1.}})),std::invalid_argument);
+  a::Session solver(n::Problem{1,{1.},{0.}},{});
+  EXPECT_THROW(solver.support({}),std::invalid_argument);
+  EXPECT_THROW(solver.support({std::numeric_limits<double>::infinity()}),std::invalid_argument);
+}
+TEST(ReoptimizedSupport, TightensInitialAndAppendedRhsWithStableBoxRows)
+{
+  a::Session solver(n::Problem{2,{1.,0.,0.,1.},{.5,.75}},{});
+  solver.support({1.,1.});solver.append({2,{1.,1.},{1.4}});
+  const auto matrix=solver.problem().a;solver.tighten_bounds({0,2},{.25,.8});
+  EXPECT_EQ(solver.problem().a,matrix);EXPECT_EQ(solver.problem().b,(std::vector<double>{.25,.75,.8}));
+  const auto r=solver.support({1.,1.});EXPECT_EQ(r.stop,a::Stop::kNumericOptimum);
+  EXPECT_GE(r.final_bound,.8);EXPECT_LT(r.final_bound,.8+1e-12);
+  EXPECT_NEAR(solver.support({-1.,-1.}).final_bound,2.,1e-12);
+}
+TEST(ReoptimizedSupport, InvalidRhsBatchDoesNotPartiallyMutate)
+{
+  a::Session solver(n::Problem{2,{1.,0.,0.,1.},{.5,.75}},{});solver.support({1.,1.});
+  const auto bounds=solver.problem().b;const auto rows=solver.warm_rows();
+  EXPECT_THROW(solver.tighten_bounds({0},{.25,.5}),std::invalid_argument);
+  EXPECT_THROW(solver.tighten_bounds({0,0},{.25,.2}),std::invalid_argument);
+  EXPECT_THROW(solver.tighten_bounds({-1},{.2}),std::invalid_argument);
+  EXPECT_THROW(solver.tighten_bounds({2},{.2}),std::invalid_argument);
+  EXPECT_THROW(solver.tighten_bounds({0,1},{.25,.8}),std::invalid_argument);
+  EXPECT_THROW(solver.tighten_bounds({0},{std::numeric_limits<double>::quiet_NaN()}),std::invalid_argument);
+  EXPECT_THROW(solver.tighten_bounds({0},{-std::numeric_limits<double>::infinity()}),std::invalid_argument);
+  EXPECT_EQ(solver.problem().b,bounds);EXPECT_EQ(solver.warm_rows(),rows);
+  solver.tighten_bounds({},{});EXPECT_NEAR(solver.support({1.,1.}).final_bound,1.25,1e-12);
+}
+
+TEST(ReoptimizedSupport, DoesNotWalkEveryRedundantHistoryFace)
+{
+  n::Problem p;p.columns=1;
+  for(int i=0;i<101;++i) {p.a.push_back(1.);p.b.push_back(1.-(i+1)/200.);}
+  a::Session solver(p,{});const auto r=solver.support({1.});
+  EXPECT_EQ(r.stop,a::Stop::kNumericOptimum);EXPECT_EQ(r.pivots,1);
+  EXPECT_LT(r.certificate.bound,.495+1e-12);
+}
+
+TEST(ReoptimizedSupport, CandidateRowsValidateAtomicallyAndRemainOnlyCandidates)
+{
+  a::Session solver(n::Problem{2,{1.,0.,0.,1.},{.5,.75}},{});
+  ASSERT_TRUE(solver.use_basis_candidate({0,1}));const auto old=solver.warm_rows();
+  EXPECT_FALSE(solver.use_basis_candidate({0}));EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_FALSE(solver.use_basis_candidate({0,0}));EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_FALSE(solver.use_basis_candidate({-1,1}));EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_FALSE(solver.use_basis_candidate({0,6}));EXPECT_EQ(solver.warm_rows(),old);
+  solver.append({2,{1.,0.},{.25}});ASSERT_TRUE(solver.use_basis_candidate({6,1}));
+  const auto cut=solver.support({1.,1.});EXPECT_EQ(cut.initial,0);EXPECT_NEAR(cut.final_bound,1.,1e-12);
+  // 两个互异行也可能线性相关；support重新factor，失败时仍走原安全回退。
+  ASSERT_TRUE(solver.use_basis_candidate({0,2}));
+  EXPECT_NEAR(solver.support({1.,1.}).final_bound,1.,1e-12);
+}
+
+TEST(ReoptimizedSupport, PrimalCandidateValidatesBeforeChangingWarm)
+{
+  a::Session solver(n::Problem{2,{1.,0.,0.,1.},{.5,.75}},{});
+  solver.support({1.,1.});const auto old=solver.warm_rows();
+  EXPECT_THROW(solver.support_primal_candidate({1.},{0,1}),std::invalid_argument);
+  EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_THROW(solver.support_primal_candidate({1.,1.},{0,0}),std::invalid_argument);
+  EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_THROW(solver.support_primal_candidate({1.,1.},{-1,1}),std::invalid_argument);
+  EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_THROW(solver.support_primal_candidate({1.,1.},{0,6}),std::invalid_argument);
+  EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_THROW(solver.support_primal_candidate({1.,std::numeric_limits<double>::infinity()},old),std::invalid_argument);
+  EXPECT_EQ(solver.warm_rows(),old);
+  EXPECT_EQ(solver.support_primal_candidate({0.,0.},old).stop,a::Stop::kZero);
+}
+
+TEST(ReoptimizedSupport, InfeasibleAndSingularPrimalCandidatesUseOriginalRoute)
+{
+  a::Session solver(n::Problem{2,{1.,0.,0.,1.},{.5,.75}},{});
+  solver.append({2,{1.,0.},{.25}});
+  const auto cut=solver.support_primal_candidate({-1.,-1.},{0,1});
+  EXPECT_NE(cut.initial,3);EXPECT_NEAR(cut.final_bound,2.,1e-12);
+  const auto singular=solver.support_primal_candidate({1.,-1.},{0,2});
+  EXPECT_NE(singular.initial,3);EXPECT_NEAR(singular.final_bound,1.25,1e-12);
+  a::Session empty(n::Problem{1,{1.,-1.},{-.5,-.5}},{});
+  const auto rejected=empty.support_primal_candidate({1.},{0});
+  EXPECT_EQ(rejected.stop,a::Stop::kNumerical);EXPECT_TRUE(rejected.backend_attempted);
+  EXPECT_FALSE(rejected.backend.valid);EXPECT_FALSE(rejected.used_backend);
+  EXPECT_DOUBLE_EQ(rejected.final_bound,rejected.certificate.bound);
+}
+
+TEST(ReoptimizedSupport, PrimalAndDualDoNotReceiveSeparate100PivotBudgets)
+{
+  n::Problem p;p.columns=2;
+  for(int k=0;k<204;++k) {
+    const double angle=2.*std::acos(-1.)*k/204.;
+    p.a.push_back(std::cos(angle));p.a.push_back(std::sin(angle));p.b.push_back(.8);
+  }
+  a::Session solver(p,{});solver.support({1.,.01});
+  const auto r=solver.support_primal_candidate({-1.,-.01},solver.warm_rows());
+  EXPECT_EQ(r.initial,3);EXPECT_EQ(r.stop,a::Stop::kBudget);EXPECT_EQ(r.pivots,100);
+  EXPECT_TRUE(r.backend_attempted);EXPECT_TRUE(r.backend.valid);
+  EXPECT_TRUE(std::isfinite(r.final_bound));
+}

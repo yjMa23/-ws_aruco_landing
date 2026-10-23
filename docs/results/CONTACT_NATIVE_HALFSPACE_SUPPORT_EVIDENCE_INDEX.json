@@ -1,0 +1,164 @@
+{
+  "status": "NATIVE_OPERATOR_VERIFIED_DELIVERED_NOT_FULL_SOURCE_OR_CHAIN",
+  "RUN": "build/contact_native_support_20261019",
+  "H_s": 0,
+  "goal_status": "ACTIVE",
+  "native_operator_numerical_gate_pass": true,
+  "not_full_source_or_full50ms_chain": true,
+  "counts": {
+    "cpp_unit": 7,
+    "python_reader_unit": 3,
+    "related_cpp": 12,
+    "fixed_matrices": 40,
+    "original_calls": 280,
+    "cold_calls": 280,
+    "all_original_and_cold_exact_certificates": 560,
+    "backend_failure_probe_original_and_cold": true
+  },
+  "original_report": {
+    "independent_exact_checks_pass": true,
+    "GT_read": false,
+    "fixed_delivered_matrices": 40,
+    "queries": 280,
+    "valid_exact_certificates": 280,
+    "invalid_backend_or_certificate_calls": 0,
+    "invalid_ids": [],
+    "backend_statuses": {
+      "0": 280
+    },
+    "false_phase_exclusions": 0,
+    "all40_exact_strict_witnesses_checked": true,
+    "maximum_interval_vs_fraction_padding": 8.780454681395496e-11,
+    "maximum_primal_constraint_violation_diagnostic_only": 0.0,
+    "support_limit_difference_vs_parent_m": {
+      "samples": 240,
+      "min": 8.854919835571406e-13,
+      "max": 7.542484024848064e-07
+    },
+    "statistics": {
+      "support/prepare_s": {
+        "samples": 240,
+        "mean_s": 2.328338333333333e-05,
+        "P95_s": 4.5094849999999984e-05,
+        "P99_s": 8.486954999999999e-05,
+        "max_s": 0.000159252,
+        "over50ms": 0
+      },
+      "support/solve_s": {
+        "samples": 240,
+        "mean_s": 0.0005824152083333332,
+        "P95_s": 0.0011279474,
+        "P99_s": 0.0012344890599999998,
+        "max_s": 0.001698422,
+        "over50ms": 0
+      },
+      "support/certify_s": {
+        "samples": 240,
+        "mean_s": 0.0001187515375,
+        "P95_s": 0.0001919577,
+        "P99_s": 0.00019453205999999998,
+        "max_s": 0.000227422,
+        "over50ms": 0
+      },
+      "support/total_s": {
+        "samples": 240,
+        "mean_s": 0.0007244501291666667,
+        "P95_s": 0.0013451933499999996,
+        "P99_s": 0.0014552932999999997,
+        "max_s": 0.001948463,
+        "over50ms": 0
+      },
+      "phase/prepare_s": {
+        "samples": 40,
+        "mean_s": 2.5996725000000003e-05,
+        "P95_s": 4.514544999999999e-05,
+        "P99_s": 9.812726999999996e-05,
+        "max_s": 0.000130149,
+        "over50ms": 0
+      },
+      "phase/solve_s": {
+        "samples": 40,
+        "mean_s": 0.0007630254750000001,
+        "P95_s": 0.0013561246999999996,
+        "P99_s": 0.00161814369,
+        "max_s": 0.001662771,
+        "over50ms": 0
+      },
+      "phase/certify_s": {
+        "samples": 40,
+        "mean_s": 0.00011749129999999998,
+        "P95_s": 0.0001908077,
+        "P99_s": 0.00019135999,
+        "max_s": 0.000191656,
+        "over50ms": 0
+      },
+      "phase/total_s": {
+        "samples": 40,
+        "mean_s": 0.0009065135,
+        "P95_s": 0.0015842955499999994,
+        "P99_s": 0.0018381509099999998,
+        "max_s": 0.001882857,
+        "over50ms": 0
+      }
+    },
+    "native_operator_numerical_gate_pass": true,
+    "not_full_source_or_50ms_chain": true,
+    "timing_scope": "COLD_PER_LP_PREPARE_SOLVE_DUAL_INTERVAL_CERTIFICATION; EXCLUDES_INPUT_PARSE_AND_OUTPUT_PRINT; WRAPPER_WALL_SEPARATE; CONCURRENT_WITH_EXISTING_MATH_READER",
+    "H_s": 0,
+    "landing_success": null
+  },
+  "literal_archive": {
+    "pass_": true,
+    "members": 260,
+    "raw_bytes_actually_written_fsynced_reread": 16273635,
+    "archive_sha256": "fd9a2634f3ee135e668b31e01db0b1c42e57da6b8d08865564e921883d7b788a",
+    "archive_bytes": 9953392
+  },
+  "sha256": {
+    "build/contact_native_support_20261019/protocol_before_code.json": "a9ea8beb592e6784d03f80b9f81133cc889f108cdda32d8edb5e6259a1740a03",
+    "build/contact_native_support_20261019/implementation_freeze.json": "d100dbf0d1eff31c8965fb85e85d9a99079d85ca72dcbfe3e7ffd7228557e5f6",
+    "build/contact_native_support_20261019/input_protocol_before_execution.json": "e6d8db5635201cea4e547b72e8ab785d6cd6840583a6cb1adfcfeb6c25d11e8e",
+    "build/contact_native_support_20261019/benchmark_protocol_before_execution.json": "4e0b158a81a4d916492ca478e9358de1566fbee4fbd904a61ebd325ad24160f9",
+    "build/contact_native_support_20261019/independent_protocol_before_execution.json": "00ca8693e79814b621d803fa0d6687051f2e1f165cc5b43ee68ed641ea298830",
+    "build/contact_native_support_20261019/independent_report.json": "da145cf2dc29cd4f1d294a722aeb9b20e64201655e38d373889168d2b126ea99",
+    "build/contact_native_support_20261019/native_timing_samples.csv": "29432a9982577b00b655f76a947bf807b76aab457072214f8ec64b5498274c6f",
+    "build/contact_native_support_20261019/delivery_manifest.json": "d738a4740749d3883f1b442d444baee550d5a5db2b2eaaca0af05bd5616eff1b",
+    "build/contact_native_support_20261019/actual_restore.json": "fba2df4895c47f559dc9d95206cad49cccdd57672cea112bfe49ec813c8476aa",
+    "build/contact_native_support_20261019/restored_proofs.json": "c1b5526b719ec96d92d517f5ba76bec177ab2818e077b86fb18f84351fc234a5",
+    "build/contact_native_support_20261019/archive_actual.exit.json": "f7653149c44fdef93d6f7c66dd8dcad0d94fde8f6348ae6326b46338bab56a1b",
+    "build/contact_native_support_20261019/backend_fault_before_execution.json": "a6ac2b347351e510b6294738a592e1f773d863fd3350242ef4c288456307b00c",
+    "build/contact_native_support_20261019/backend_fault_actual.exit.json": "8e661962e432b41a861d3a08710175aff4151e64e90ea92a451fd3009447e2ac",
+    "build/contact_native_support_20261019/backend_fault_replay_verified.json": "965b6a72b759e8a14e25c8d992a0b31e8729bfc57b22057c7c760ee3dd0b706c",
+    "build/contact_native_support_20261019/local_verified_payload_sharing_plan.json": "ce2782ddb5974104f27aaee7f1acdc2213d921f9aac83afcbb60b7c0a81f774a",
+    "build/contact_native_support_20261019/local_verified_payload_sharing_verified.json": "ba5c9eccd51357fba4138b9eb257b7cbf8563ee9146d753b6eff1aa3b1c1041a",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/CMakeLists.txt": "7111580eb70532244fbbe848a1ebd91026b27b82b48759796db45d667fd510a1",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/backend_fault_probe.cpp": "01b93f89cf58775d27de29696e54051c1a61365b617eaa7a08869707f143485b",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/export_native.cpp": "2a725e2ee197f71e6ff01da2aec15c468ea2500ead8c4df473862d4938fbc710",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/make_fixtures.py": "bbc2a43537d05dea0c68fa1df1b349d229da39c34d7c9de627d9e82f0be44b7f",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/native_support.cpp": "fb06d238d29a85b79d733560df629d1eee99ff89d3867db28d8b4c4c8080404b",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/native_support.hpp": "f82f9d28a3cfcf89832d705bd3d8755b6645a0be385392c45fa93152d656a257",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/native_support_test.cpp": "4b055701b3872201bd62dbeafc0fb002b85a3ab3159a8454ec840452272ceee0",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/run_export.py": "299aabaeff5de99b8624db94931f4b1f4640914ad403cc24d47542f35ebfbc6d",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/test_independent.py": "721c294b78836b2b32004df9029c7041c6f2a5e258b3ead7c1811d0a01c03da6",
+    "src/aruco_precision_landing_cpp/test/contact_native_support_offline/verify_native.py": "8d37bb52a1e470738e7c9f70ee68134efebed0ff7205e6f30b423fc1c09c68a6",
+    "build/contact_native_support_20261019/final_audit.json": "d5ba5148f3a3826217c6a7ecaabd75695476c85890f189cd31d8e930cc5af572",
+    "build/contact_native_support_20261019/verified_lifecycle_manifest.json": "86b9ef960ec2a198856d4ef58f941873f408e567adcd49ccc1ccaee65413dbde",
+    "build/contact_native_support_20261019/verified_lifecycle_actual_restore.json": "045ab8cdd992b956f660133cf81b9e208e24c0ea5a247d541fad81e205b09a4e",
+    "build/contact_native_support_20261019/final_metadata_actual.exit.json": "d935a5f6f4420582cb488f472a9e31d54c0e2de0d7c12f4fb42e9b009373238b"
+  },
+  "new_full_workspace_build_test": false,
+  "verified_lifecycle_actual_restore": {
+    "pass_": true,
+    "members": 127,
+    "raw_bytes_actually_written_fsynced_reread": 9967239,
+    "archive_sha256": "f0506f8cd71e539f8a05664d716b52eaa8c18a941357159be311ba819e0d550f",
+    "archive_bytes": 4676804,
+    "all_original_and_cold_raw_timing_and_dual_samples_retained": true
+  },
+  "all_own_jobs_terminal": true,
+  "completion_receipt_paths": {
+    "archive": "build/contact_native_support_20261019/completion_receipts.tar.xz",
+    "manifest": "build/contact_native_support_20261019/completion_manifest.json",
+    "actual_restore": "build/contact_native_support_20261019/completion_actual_restore.json"
+  }
+}

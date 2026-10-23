@@ -1,0 +1,81 @@
+{
+  "status": "MATH_COLD_DEVELOPMENT_EVALUATION_PASS_SOURCE_TIMING_AND_ACTUAL_WINDOW_NOT_QUALIFIED_H0",
+  "run": "build/contact_persistent_forest_complete_20261019",
+  "evaluation": "build/contact_persistent_forest_evaluation_20261019",
+  "delivery": "build/contact_persistent_forest_delivery_20261019",
+  "bundle_manifest_sha256": "b863790037b7da3dfa3d5e6485f228746014448b15286cb494d09f2c14954ae3",
+  "cold_raw_storage": "complete original base plus exact lexical timing overlay; cold temporary literal reclaimed only after actual155341420B write/fsync/reread",
+  "frozen_producer_version": "22slots_prime_no_Session_candidate_feedback",
+  "counts": {
+    "pass_math": true,
+    "GT_read": false,
+    "counts": {
+      "physical_rows": 626124,
+      "support_certificates": 196100,
+      "consumed_dense_backend_certificates": 11480,
+      "raw_invalid_backend_records": 1742,
+      "cap_updates": 32043,
+      "strict_phase_prunes": 430,
+      "continuous_derivative_intervals": 72000,
+      "continuous_snapshots": 20,
+      "reused_identical_bootstrap_records": 2584,
+      "yaw_bootstrap_supports": 180,
+      "frames": 3005
+    },
+    "bootstrap_complete_math_reused_only_after_all_non_time_records_identical": true,
+    "all_logged_cap_updates_and_phase_prunes_verified": true,
+    "H_s": 0,
+    "not_full_source_gate_or_actual_control_or_plant": true
+  },
+  "full_system_or_controller_or_unseen_acceptance": false,
+  "evidence": {
+    "build/contact_persistent_forest_delivery_20261019/source_vendor_manifest.json": {
+      "sha256": "4c26351c881c55b45718a9d2215fc802ec8910721f95bdbcfc6a43984cb9adfd",
+      "bytes": 53178
+    },
+    "build/contact_persistent_forest_delivery_20261019/source_vendor_actual_restore.json": {
+      "sha256": "0814ef7b3d4f1c287db8c1ae906b3181a8fe96479ddf29630838018a5f0f7b0d",
+      "bytes": 216
+    },
+    "build/contact_persistent_forest_delivery_20261019/bundle_manifest.json": {
+      "sha256": "bb2e3d0a29fb11901d57ec9f7bb9bf360a51ad9957c3fc6370dc0f12873a595f",
+      "bytes": 208209
+    },
+    "build/contact_persistent_forest_delivery_20261019/metadata_actual_restore.json": {
+      "sha256": "57380684aa5f18543bbf24b98009ca7b7ca03337536439dff0fe6b432a75e1d1",
+      "bytes": 91037
+    },
+    "build/contact_persistent_forest_delivery_20261019/cold_stream_report.json": {
+      "sha256": "ae5d8f434a796886f9a525fce24002bc4e9b180f0f67bcae2d76a2bea793b593",
+      "bytes": 586
+    },
+    "build/contact_persistent_forest_delivery_20261019/cold_literal_actual_restore.json": {
+      "sha256": "cd98f6102c4b1680affc079a6dcc8e08046437083d632be13dfdf4155e1eee93",
+      "bytes": 608
+    },
+    "build/contact_persistent_forest_delivery_20261019/cold_stream_actual.exit.json": {
+      "sha256": "da2ba7473318cafa7680737011e61e0268b05ee52b3fb3db22bece429e79f971",
+      "bytes": 215
+    },
+    "build/contact_persistent_forest_delivery_20261019/cold_literal_restore_actual.exit.json": {
+      "sha256": "d147f1d08f6c83b76657a9243a0c7e6386904742963055bf5b55d80ab517c398",
+      "bytes": 216
+    },
+    "build/contact_persistent_forest_complete_20261019/capacity_failure_prefix_identity.json": {
+      "sha256": "eff3dd7eaea69e498aa03f18771af842eee290a0b3c8d192fcb23700f4e6646b",
+      "bytes": 406
+    },
+    "build/contact_persistent_forest_complete_20261019/timing_summary.json": {
+      "sha256": "638474dc7ff29576e8c83ed6adb35ee49885f2d8b3f6c5b1bd4d1aa0129224de",
+      "bytes": 976
+    },
+    "build/contact_persistent_forest_evaluation_20261019/development_evaluation/report.json": {
+      "sha256": "e9e799a7ef4ad5b0ee7199288bb6e278154e4d58effbdbb2fbc84f9c848668e8",
+      "bytes": 1117
+    }
+  },
+  "intermediate_bundle_manifest_is_historical": true,
+  "final_bundle_manifest": "build/contact_persistent_forest_delivery_20261019/final_bundle_manifest.json",
+  "bundle_closure_audit": "build/contact_persistent_forest_delivery_20261019/bundle_closure_audit.json",
+  "final_bundle_members": 892
+}

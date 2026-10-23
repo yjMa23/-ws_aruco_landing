@@ -1,0 +1,177 @@
+{
+  "status": "PROTOTYPE_MATH_PASS_BATCH_PERFORMANCE_FAIL",
+  "H_s": 0,
+  "goal_status": "ACTIVE",
+  "independent": {
+    "pass_exact_certificates": true,
+    "matrices": 40,
+    "support_queries": 16080,
+    "cached_queries": 9852,
+    "full_reoptimizations": 6228,
+    "backend_calls": 5232,
+    "invalid_backend_calls": 0,
+    "maximum_interval_padding": 1.0595786557075293e-12,
+    "qualified_reference_values_reused": 1680,
+    "quality_above1um": 0,
+    "maximum_reference_widening_m": 0.0,
+    "query_timing": {
+      "samples": 16080,
+      "mean_s": 0.00031893337251243776,
+      "P95_s": 0.00135615465,
+      "P99_s": 0.001541617789999999,
+      "max_s": 0.002480986,
+      "over50ms": 0
+    },
+    "cached_timing": {
+      "samples": 9852,
+      "mean_s": 1.962580592773041e-06,
+      "P95_s": 2.5578999999999976e-06,
+      "P99_s": 3.6833899999999978e-06,
+      "max_s": 7.952e-06,
+      "over50ms": 0
+    },
+    "batch_prepare_queries_parse_json_flush_timing": {
+      "samples": 40,
+      "mean_s": 0.15736510447500002,
+      "P95_s": 0.5390971255999998,
+      "P99_s": 0.6562972066599999,
+      "max_s": 0.690389605,
+      "over50ms": 22
+    },
+    "one_prepare_timing": {
+      "samples": 40,
+      "mean_s": 1.4064399999999999e-05,
+      "P95_s": 3.02685e-05,
+      "P99_s": 3.2348199999999996e-05,
+      "max_s": 3.3526e-05,
+      "over50ms": 0
+    },
+    "not_append_stream_or_full_source_or_50ms_system_gate": true,
+    "GT_read": false,
+    "H_s": 0
+  },
+  "old_ENOSPC_partial_raw_preserved": true,
+  "old_empty_exit_not_success": true,
+  "old_native_child_exit_not_registered": true,
+  "new_complete_native_child_exit": 0,
+  "all_inputs_source_binary_identical_on_new_RUN": true,
+  "snapshot_in_delivery": "build/contact_native_forest_delivery_20261019/bundle/prototypes/query_slot/repo",
+  "evidence": [
+    {
+      "path": "build/contact_query_slot_replay_20261019/implementation_freeze.json",
+      "sha256": "be6480caf35a33afa1b36eb11389263d8bad465a2e3c1423a54f1cee6f5ca30c",
+      "bytes": 5303
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/verified_input_receipt.json",
+      "sha256": "15f29fd3c2ad44d99961001b56d0971be44116a31d44b419e491ce2f8730a5ee",
+      "bytes": 519
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/storage_capacity_before_repeat.json",
+      "sha256": "1454b6f0d61ea76422f65c2adef2ad0afa6dd3ea6d0048d8c01743e1b76cdd4f",
+      "bytes": 406
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/fixed16080_actual.exit.json",
+      "sha256": "782b042c71b67868f6536f188e4732f11f3b7f7bdb5ef9ea4058cf5227ebb665",
+      "bytes": 216
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/fixed16080_executable_actual.exit.json",
+      "sha256": "93e5a4874a163835387a48373be076a9a10fa0e4767cf90e6aa0d7eef0a7c808",
+      "bytes": 214
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/native_wrapper.json",
+      "sha256": "d0300a947cf028936b4ce388f74f9eb80bcce6c2e6c6cdc2a95d94ff49192611",
+      "bytes": 404
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/native_raw.jsonl.xz",
+      "sha256": "2e8aac9142ab32486a78044997ebf3448a7a47adf408022c7264c58bb3e94b68",
+      "bytes": 38976596
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/independent16080_actual.exit.json",
+      "sha256": "a7624e9d049685870b2738dde8aef77387fcea121d8703e5b5e0590d4b9b1db4",
+      "bytes": 215
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/independent_report.json",
+      "sha256": "a5fb28e7c2324519ea44c9e5a4c6fd4b1bef9bda7ff7d1b9355e294970e8224a",
+      "bytes": 1265
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/timing_samples.csv",
+      "sha256": "158bc276a15604565c66890bf35be34924e2500b65d9ba03a9cb294ec47bb039",
+      "bytes": 914686
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/quality_samples.csv",
+      "sha256": "c2cbe9cd298658994f776ed9f0e9daf7645c5b38456c5f27ee996e18c7819382",
+      "bytes": 123230
+    },
+    {
+      "path": "build/contact_query_slot_replay_20261019/executable_mode_repair.json",
+      "sha256": "5a6473e95f3011043ce5be7c30967194c7b9282affb5c3b55ae628b0c5d568b0",
+      "bytes": 133
+    },
+    {
+      "path": "build/contact_query_slot_20261019/protocol_before_code.json",
+      "sha256": "9bc4cb8601f5d3dd52eeaa8738fdd8de3781facd23394c91025f0f21b82da29f",
+      "bytes": 276
+    },
+    {
+      "path": "build/contact_query_slot_20261019/build_actual.exit.json",
+      "sha256": "ca6c6c38b9c15fb05f97b1aa6d0823996aa3c4ac96e9119e30189a7025160d49",
+      "bytes": 215
+    },
+    {
+      "path": "build/contact_query_slot_20261019/first_compile_test.cpp",
+      "sha256": "fae76998d9d6bf63ea7d1e791521133118e29b7d5f867db35045461c46c03038",
+      "bytes": 2344
+    },
+    {
+      "path": "build/contact_query_slot_20261019/unit_actual.exit.json",
+      "sha256": "42e498662d71d319fb5535f24fb72dd3b4fd9eb499512afb896ad147cc62a157",
+      "bytes": 217
+    },
+    {
+      "path": "build/contact_query_slot_20261019/ENOSPC_actual_receipt.json",
+      "sha256": "986e7e0ed087c24d38a1b2b349b0b57b9efa811cdf0ec81a785cbb239113b67b",
+      "bytes": 546
+    },
+    {
+      "path": "build/contact_query_slot_20261019/native_raw.jsonl.xz",
+      "sha256": "8484919f96b6692a2a595632070f99e0d40fee8c797c35d2374171b5bb3e53bc",
+      "bytes": 36331520
+    },
+    {
+      "path": "build/contact_query_slot_20261019/fixed16080_actual.exit.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/contact_query_slot_20261019/independent_ENOSPC_empty.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/contact_query_slot_20261019/closed_package_object_recovery_plan.json",
+      "sha256": "319d14619b6ff145a5a9554bf485e3362c0c712cef10946d0d0d741d85a76a18",
+      "bytes": 61566
+    },
+    {
+      "path": "build/contact_query_slot_20261019/closed_package_object_recovery_receipt.json",
+      "sha256": "cdfb7bf4427aa2bb1c95bd4bb9a0704138ac92cff7fe67681fa20e2c669b99ef",
+      "bytes": 136
+    }
+  ],
+  "not_done": [
+    "independent append stream",
+    "cold rebuild/verification",
+    "backend optimum basis feedback audit",
+    "persistent complete forest and full chain"
+  ]
+}

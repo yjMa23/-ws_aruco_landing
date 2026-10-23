@@ -1,0 +1,65 @@
+{
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "real_time_qualified": false,
+  "actual_window_or_execution_qualified": false,
+  "new_calibration_test_controller_plant": false,
+  "no_stage_commit_push": true,
+  "new_workspace_build": false,
+  "status": "EXPORTED_PRODUCT_OBSTRUCTION_VERIFIED_NOT_OBSERVATIONAL_IMPOSSIBILITY",
+  "independent_report": {
+    "path": "/home/j/ws_aruco_landing/build/contact_product_ball_capture_obstruction_20261018/independent_report.json",
+    "sha256": "6eda08fe6d0134166245d179adf8e2e4ca3459d6395c41bdf52ff47979b1bcd6",
+    "bytes": 12959
+  },
+  "report": {
+    "path": "/home/j/ws_aruco_landing/build/contact_product_ball_capture_obstruction_20261018/report.json",
+    "sha256": "a107868e400bca13978a31bb5a783136673a8214f02b19e964956af7c281bfbb",
+    "bytes": 80506
+  },
+  "protocol": {
+    "path": "/home/j/ws_aruco_landing/build/contact_product_ball_capture_obstruction_20261018/protocol_before_implementation.json",
+    "sha256": "a35c010729ea41647849ffa10476b5841700d123e72c92cf0a42d4c3ea0da04e",
+    "bytes": 845
+  },
+  "implementation": {
+    "path": "/home/j/ws_aruco_landing/build/contact_product_ball_capture_obstruction_20261018/implementation_freeze.json",
+    "sha256": "0639fccd9a972c722cca9d49dc788b6c62ab2af6555f6ed6be7616bf624e9b7e",
+    "bytes": 637
+  },
+  "tests": 4,
+  "certified_product_empty": 50,
+  "unresolved": 10,
+  "GT_read": false,
+  "observation_impossibility_proven": false,
+  "parent_prediction_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/rotation_predictions.tar.xz",
+    "sha256": "a21c57ca201cb77d9d68bae9bd0a157fe1d46276987c570739050bd0d34a2d64",
+    "bytes": 35962136
+  },
+  "parent_prediction_actual_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/prediction_actual_restore.json",
+    "sha256": "6c39d5edb6e03cf1bbc60dd261923f0f70d1ec213e8f3a5eeeabf4b8ee4cc58f",
+    "bytes": 313
+  },
+  "implementation_freeze_phase": "After original diagnostic, before independent original60 replay; original report preserved",
+  "delivery": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/verified_module_delivery.tar.xz",
+      "sha256": "0fdbf59a1fdb68f8472ff4a3b2dae2cbd0e144d77e08725f84714ff6e6aad518",
+      "bytes": 288308
+    },
+    "manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/delivery_manifest.json",
+      "sha256": "38991c534462c46256faefa80bfc21e6e4251a71f40dfb3fb9e209eaaeb99477",
+      "bytes": 20715
+    },
+    "actual_restore": {
+      "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/delivery_actual_restore.json",
+      "sha256": "d31a9d26f00dd75494d530d782627de51bdba1f0468519e5ff0899e992ff5fdf",
+      "bytes": 334
+    },
+    "sealed_index_is_snapshot_before_this_link": true
+  }
+}

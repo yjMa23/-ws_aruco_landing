@@ -1,0 +1,1288 @@
+{
+  "actual_touchdown": false,
+  "archive_audit": {
+    "all_archive_and_member_sha256_checked": true,
+    "cohort": {
+      "accepted_origins": 3601,
+      "actual_original_binder_attempts": 52812,
+      "all_archive_and_member_sha256_checked": true,
+      "all_archive_members_literal_restored_before_replay": true,
+      "archive_bytes_total": 146133940,
+      "continuous_points": 723801,
+      "episodes": 9,
+      "frames": 5409,
+      "primary_and_reproduced_endpoint_decisions_identical": true,
+      "raw_tar_bytes_total": 353054720,
+      "roles": {
+        "calibration": 2,
+        "development": 5,
+        "test": 2
+      }
+    },
+    "command_values": {
+      "primary": {
+        "0": 5409
+      },
+      "reproduced": {
+        "0": 5409
+      }
+    },
+    "endpoint_reason_rows": {
+      "primary": {
+        "INVALID_TIME": 9940,
+        "REQUEST_GEOMETRY_OR_STATE_REJECTED": 19190,
+        "ROBUST_GAP_NECESSARY_SET_EMPTY": 51802,
+        "STALE_OBSERVATION": 15960,
+        "STRICT_WIRE_HORIZON_NOT_COVERED": 18,
+        "UNSUPPORTED_ORIGIN": 10260,
+        "request/source/initial identity invalid: initial fixed state/control violates frozen hard path geometry/bounds": 1010
+      },
+      "reproduced": {
+        "INVALID_TIME": 9940,
+        "REQUEST_GEOMETRY_OR_STATE_REJECTED": 19190,
+        "ROBUST_GAP_NECESSARY_SET_EMPTY": 51802,
+        "STALE_OBSERVATION": 15960,
+        "STRICT_WIRE_HORIZON_NOT_COVERED": 18,
+        "UNSUPPORTED_ORIGIN": 10260,
+        "request/source/initial identity invalid: initial fixed state/control violates frozen hard path geometry/bounds": 1010
+      }
+    },
+    "endpoint_status_attempt_rows": {
+      "primary": {
+        "status=-1,attempted=0": 55368,
+        "status=0,attempted=1": 1010,
+        "status=2,attempted=1": 51802
+      },
+      "reproduced": {
+        "status=-1,attempted=0": 55368,
+        "status=0,attempted=1": 1010,
+        "status=2,attempted=1": 51802
+      }
+    },
+    "frame_state_counts": {
+      "primary": {
+        "NOT_EXECUTED_H0": 1808,
+        "RECOVER_ISOLATED_REQUEST_REJECTION": 1010,
+        "WAIT_ISOLATED_PROBE": 2591
+      },
+      "reproduced": {
+        "NOT_EXECUTED_H0": 1808,
+        "RECOVER_ISOLATED_REQUEST_REJECTION": 1010,
+        "WAIT_ISOLATED_PROBE": 2591
+      }
+    },
+    "frame_window_reason_counts": {
+      "primary": {
+        "": 1808,
+        "no contact-feasible opportunity": 2591,
+        "request/source/initial identity invalid: initial fixed state/control violates frozen hard path geometry/bounds": 1010
+      },
+      "reproduced": {
+        "": 1808,
+        "no contact-feasible opportunity": 2591,
+        "request/source/initial identity invalid: initial fixed state/control violates frozen hard path geometry/bounds": 1010
+      }
+    },
+    "initial_path_margins": {
+      "primary": {
+        "all_finite_and_positive": false,
+        "dimensions": 39,
+        "minimum_by_constraint": [
+          23.60556899666306,
+          0.9831620757928998,
+          -2.8710699626141074,
+          0.7159892948949895,
+          -0.1481566464285646,
+          23.63209822963355,
+          0.7749290999430236,
+          -2.6627366430429897,
+          0.7156889670980778,
+          -0.14813996105104643,
+          23.569021559756894,
+          0.9825538393043547,
+          -2.8710523078646495,
+          0.935787999648753,
+          -0.3681566235827964,
+          23.595550792727384,
+          0.7743208634544786,
+          -2.662718988293532,
+          0.9354876718518412,
+          -0.36813993820527824,
+          0.4905,
+          0.5095,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9993640450046554,
+          0.75,
+          1.25
+        ],
+        "samples": 191568,
+        "valid_frames_with_path_certificate": 4912
+      },
+      "reproduced": {
+        "all_finite_and_positive": false,
+        "dimensions": 39,
+        "minimum_by_constraint": [
+          23.60556899666306,
+          0.9831620757928998,
+          -2.8710699626141074,
+          0.7159892948949895,
+          -0.1481566464285646,
+          23.63209822963355,
+          0.7749290999430236,
+          -2.6627366430429897,
+          0.7156889670980778,
+          -0.14813996105104643,
+          23.569021559756894,
+          0.9825538393043547,
+          -2.8710523078646495,
+          0.935787999648753,
+          -0.3681566235827964,
+          23.595550792727384,
+          0.7743208634544786,
+          -2.662718988293532,
+          0.9354876718518412,
+          -0.36813993820527824,
+          0.4905,
+          0.5095,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9993640450046554,
+          0.75,
+          1.25
+        ],
+        "samples": 191568,
+        "valid_frames_with_path_certificate": 4912
+      }
+    },
+    "literal_restore_and_independent_replay_checked": true,
+    "primary_and_reproduced_endpoint_decisions_identical": true
+  },
+  "archives": [
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 16353692,
+      "episode": "controller_development_static_1100000001",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/controller_development_static_1100000001.sjc",
+      "raw_tar_bytes": 39116800,
+      "raw_tar_sha256": "faf232f25867f69484d2d76b7d5bda18abc65d8bbd87b9b7334bad2a96c4a989",
+      "role": "development",
+      "sha256": "d397b5a92b87f9204ad9c9e076fae6b91b348508be780ca453ca745181cdef6f"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 15943592,
+      "episode": "controller_development_constant_1100100001",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/controller_development_constant_1100100001.sjc",
+      "raw_tar_bytes": 39229440,
+      "raw_tar_sha256": "7d1e348f824cd363de007c7492ae70067f4ded567ff8eb1bd2fbdeab3d0aa557",
+      "role": "development",
+      "sha256": "9b2569beb7caece359565dc2086cc581aa896f1be076a7b88196db7f7e0a364c"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 16426528,
+      "episode": "controller_development_heave_1100200001",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/controller_development_heave_1100200001.sjc",
+      "raw_tar_bytes": 39249920,
+      "raw_tar_sha256": "b924c7116435293d97934a30fc6ea051b5cb0f420cc28873a855d4e6f81a8da2",
+      "role": "development",
+      "sha256": "d39cd2cd92e3449cdfc39ef9dc63df5382ef58a8057651c78e25e3c82d1623f4"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 16401448,
+      "episode": "controller_development_rollpitch_1100300001",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/controller_development_rollpitch_1100300001.sjc",
+      "raw_tar_bytes": 39454720,
+      "raw_tar_sha256": "e7672b505ec6bac5c6b4e91a96205114fde90b334cf1f2982c0b2b5c26703bc4",
+      "role": "development",
+      "sha256": "88df19b7bda4f1830827984d72b9e21e712442637eaf1334e4b34cfcb8e028d2"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 15995928,
+      "episode": "controller_development_combined_1100400001",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/controller_development_combined_1100400001.sjc",
+      "raw_tar_bytes": 39229440,
+      "raw_tar_sha256": "037ba9940f76b2f219971684872b2c723d673c2121b06f2dc55b6c591b129729",
+      "role": "development",
+      "sha256": "6963f1926dfe50cd89ad3ed51e1d270cb2eef3877c85ed8a119169a1fdecc6f2"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 16476048,
+      "episode": "singer_calibration_static_1210000001",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/singer_calibration_static_1210000001.sjc",
+      "raw_tar_bytes": 39352320,
+      "raw_tar_sha256": "23d7d801a81db5686f4bfb342974b47f0b1938555bf628ef410eea35b0695e8a",
+      "role": "calibration",
+      "sha256": "4812535d79ba33670c49522b5fed8ce392b6f9b5a314897dc0bc24995220a945"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 16066296,
+      "episode": "singer_calibration_combined_1210400099",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/singer_calibration_combined_1210400099.sjc",
+      "raw_tar_bytes": 39311360,
+      "raw_tar_sha256": "c16a75b2a8ab2d451f003f989bd6f8905650dace088a98bbc339beb3563a1642",
+      "role": "calibration",
+      "sha256": "d156a8817e5439758c2fc167f09cd5f04f1001e5c83327f84779299299b9e61f"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 16403240,
+      "episode": "singer_test_static_1310000001",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/singer_test_static_1310000001.sjc",
+      "raw_tar_bytes": 38983680,
+      "raw_tar_sha256": "03e81a8cbf0066e6d5bd4f0feeb73632e6bb39f94d2043b5820a22ac370f05ec",
+      "role": "test",
+      "sha256": "9bd364c4fd572731039f019a04fae4c472365bcb0a95cae418875a3b72a80d7f"
+    },
+    {
+      "all_members_sha256_listed": true,
+      "bytes": 16067168,
+      "episode": "singer_test_combined_1310400100",
+      "exists_now": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/cases_request_classification/singer_test_combined_1310400100.sjc",
+      "raw_tar_bytes": 39127040,
+      "raw_tar_sha256": "c336bb7d01964be9c83c92606601f42aefb2a7e29e1ec374e072c7aa21d95315",
+      "role": "test",
+      "sha256": "3a9d0fa658ff179fa47dbc33232038c72749664e9637b05e69713001838d4b4b"
+    }
+  ],
+  "checkpoint_commit": "bfd94916eb1ddcd01a9b3931192297b9e444c839",
+  "contract": {
+    "assumptions": [
+      "canonical synthetic episodes",
+      "aligned observations",
+      "frozen Singer transition",
+      "fixed all-motion bounds",
+      "continuous event conditional on frozen 21-grid joint event"
+    ],
+    "excluded_claims": [
+      "unconditional real safety probability",
+      "runtime/execution qualification",
+      "controller mission success",
+      "contact/landing success"
+    ],
+    "input": "Original 21-cell four-channel joint source, validity/support/age, SYNTHETIC_AGE0 identity, fixed original request/actual initial state and control.",
+    "module_contract": {
+      "bytes": 545,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/module_contract.json",
+      "sha256": "580627db27e8cc04d2004fb098e8367465fe2263a9aec06a991442c34a0df615"
+    },
+    "output": "201 continuous mean/conditional-ball points; only original 20 endpoints satisfying strict H <= 1 s are forwarded to the window adapter.",
+    "unchanged_gates": [
+      "original endpoint balls",
+      "5 mm necessary radius",
+      "strict H <= 1 s",
+      "original path/terminal/window gates"
+    ]
+  },
+  "current_head": "bfd94916eb1ddcd01a9b3931192297b9e444c839",
+  "documentation_files": [
+    {
+      "bytes": 7800,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/AGENTS.md",
+      "sha256": "8ca7bffd45eba9f1ec7c71a3f4127378a408236ec82415e3be02b3a36e84976b"
+    },
+    {
+      "bytes": 34549,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md",
+      "sha256": "46a138343d766adedd0f892e7bd9658c7a05fbc276d1652726fface7fa7d696d"
+    },
+    {
+      "bytes": 4595,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/docs/reference/CONTACT_SINGER_CONTINUOUS_SOURCE.md",
+      "sha256": "d6e60b19121b9b81904d218129fa44c39e20d0a7df4fe040d56fec541c92960a"
+    },
+    {
+      "bytes": 3003,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/docs/guides/CONTACT_SINGER_CONTINUOUS_SOURCE_BUILD.md",
+      "sha256": "5e8ba4ce9a8f89ded9237be8ce3dfb4dcef4694240828b704addcf5389a6803e"
+    },
+    {
+      "bytes": 6499,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_SINGER_CONTINUOUS_SOURCE_VALIDATION.md",
+      "sha256": "b35612e67e01524c0604f68739b0dea8820134f254881e915cb17cd46b85c428"
+    },
+    {
+      "bytes": 332528,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/docs/reference/SYSTEM_OVERVIEW.md",
+      "sha256": "e1f12411224b4e07495be224241f3d4cc2b3c9ef0f0ac2e1a18a8fede9aecab9"
+    },
+    {
+      "bytes": 45993,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+      "sha256": "6e088f92632a1eb52db9ddc66d1ac9590575856d68cd74a9edba785b4c4fcee6"
+    }
+  ],
+  "frozen_input_artifacts": {
+    "all_cases_independent_verification": {
+      "bytes": 314,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/all_cases_final_verified.json",
+      "sha256": "3691bd35a5bb1f1932f8fc9e2c80c77c173d4fc0625ff41948820c1f62314596"
+    },
+    "audit_script": {
+      "bytes": 12255,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives.py",
+      "sha256": "4149a73df7c66d9c2f59893ba6fc3bb689c57aef3f409165aafe4ae4a22fa3a7"
+    },
+    "control_package_colcon_log_record": {
+      "command": {
+        "bytes": 1302,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_colcon_test.command.json",
+        "sha256": "db74f2177e5455d737d8c057ebbd667109cfe0cb52aaa21d4db81a4c81c80885"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 215,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_colcon_test.exit.json",
+        "sha256": "3d141dfe5f9346e34d1b9b2dc77f6f803b19c7b7dfe7c2c02499ca1e3d7d101c"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 270984,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_colcon_test.log",
+        "sha256": "632fea45b8eef3ca682d0635155a240c6bdd247f444f4d1ed4e5f5de41b490ea"
+      },
+      "log_sha256_in_exit_record": "632fea45b8eef3ca682d0635155a240c6bdd247f444f4d1ed4e5f5de41b490ea",
+      "name": "control_package_colcon_test"
+    },
+    "control_package_test_result_log_record": {
+      "command": {
+        "bytes": 902,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_test_result.command.json",
+        "sha256": "ddd4a51f980ae062adc2510a25aa70b0b5d708e414ee1a9311d4a4f2b408b64d"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_test_result.exit.json",
+        "sha256": "35688532d9af3ca9b5d11d7a34dfa4f72e842f3685e9e86e1437b14f77fbbe2e"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 8333,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_test_result.log",
+        "sha256": "c32ec372593cc9820da48c3eaa583da960dae9eb18d1fca612307a09ded4b886"
+      },
+      "log_sha256_in_exit_record": "c32ec372593cc9820da48c3eaa583da960dae9eb18d1fca612307a09ded4b886",
+      "name": "control_package_test_result"
+    },
+    "derived_proof": {
+      "bytes": 1354,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/derived_proof.json",
+      "sha256": "43728c1bad555fc19af2c1d0407d73a408a1f5d461aea5613eb6add78ca87a84"
+    },
+    "qualification_contract": {
+      "bytes": 2493,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/qualification_contract.json",
+      "sha256": "dd5d1b925e1988af94008a8c9b3f277b72ef6c7cde8507baad1594604edaf727"
+    },
+    "related_regression_summary": {
+      "bytes": 2717,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression_verified.json",
+      "sha256": "b49de4c9fd9e346238bd0528b2bc411081016b04f8ada457e8c042c28f790406"
+    },
+    "request_classification_case_index": {
+      "bytes": 100852,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/case_index_request_classification.jsonl",
+      "sha256": "1e052fa75a80761b58e11e2940a5c2391f1cd36dbd7c734c85e0b89dc2333b81"
+    },
+    "timing_and_classification_audit": {
+      "bytes": 38516,
+      "exists": true,
+      "path": "/var/tmp/contact_singer_continuous_source_20261016/all_cases_timing_and_classification_summary_v2.json",
+      "sha256": "e2b7883b5b047483c1bfcb47940138577dd38a6f0f136e0844f4da49c05f4e91"
+    }
+  },
+  "goal_status": "ACTIVE",
+  "implementation_files": [
+    {
+      "bytes": 2024,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/CMakeLists.txt",
+      "sha256": "8dfaf32febb1fbe245e7061676b88a7b69866179fc1c8b9a287e8592b4e390be"
+    },
+    {
+      "bytes": 2215,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/calibration_bounds.hpp",
+      "sha256": "6726551be5c699d56a269cc488b2005c84d5505cee00d251b9df8ebf635d45e5"
+    },
+    {
+      "bytes": 3518,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/continuous_builder_test.cpp",
+      "sha256": "1297d79774ec92a985f75e1ecdc998a7307cf60ebf67b753645b402cfbe7b326"
+    },
+    {
+      "bytes": 11402,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/continuous_export.cpp",
+      "sha256": "f7f7b8dae7a1dc2391338df8c7195c54984d0cbc64d098f5a77cd2a034cb3611"
+    },
+    {
+      "bytes": 4421,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/continuous_source.hpp",
+      "sha256": "cea759f0ab2a45fe0f5e689c3071875efb7967e66382e6645943c522825ba4a3"
+    },
+    {
+      "bytes": 6703,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/continuous_source_test.cpp",
+      "sha256": "e49ab26c663baafd27cf682594270f8a0b79e82724b4a548a893aa81805cdc15"
+    },
+    {
+      "bytes": 12502,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/independent_replay.py",
+      "sha256": "eb7efdeb1e74fd7aa6b14a9937963a8a9dcb2e67a691546300a0d7a26c7cd315"
+    },
+    {
+      "bytes": 468,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/source_identity.hpp",
+      "sha256": "9f89c537325dc19caf02764219956fd2e35bf713ff371af0decb5c50b714cfe1"
+    },
+    {
+      "bytes": 3556,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/test_independent_math.py",
+      "sha256": "09d34bcbdc61eace12c687d487ae92a383adde17eb80d6d872e75c7c077e927d"
+    },
+    {
+      "bytes": 4197,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/window_adapter.hpp",
+      "sha256": "8cce7e044ce775dbbce9e79dd137c7876ffe73af9322c82005924de0cd6228f0"
+    },
+    {
+      "bytes": 2305,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/window_probe.hpp",
+      "sha256": "10036712494f9df7cf964a04a4535d885c414d26f215a399a5129f4821fcdb1c"
+    },
+    {
+      "bytes": 3649,
+      "exists": true,
+      "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_singer_calibration_offline/literal_codec.py",
+      "sha256": "d1656c3fd8a455dcaa8221041a386b88a217ed8dee57b999a892d4172a4af0c7"
+    }
+  ],
+  "landing_success": null,
+  "offline_stage_achieved": false,
+  "protected_limits": [
+    "SITL prohibited",
+    "online takeover prohibited",
+    "real dynamic contact prohibited",
+    "formal data collection prohibited",
+    "hardware prohibited",
+    "GT only for sensor simulation, explicit offline inputs, and independent evaluation"
+  ],
+  "purpose": "Evidence for the offline Singer continuous conditional bound and original-window adapter; does not qualify runtime or execution.",
+  "recorded_attempts": [
+    {
+      "command": {
+        "bytes": 886,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/build_builder.command.json",
+        "sha256": "7ab31938aa1ee769503f185a744764e84540a563d466d59594d529f84b4a5c4f"
+      },
+      "exit_code": 1,
+      "exit_record": {
+        "bytes": 218,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/build_builder.exit.json",
+        "sha256": "c76ff988b5c5d2cc26d1bcb4e8da1569e567f622f0209596f50993ad30567b0c"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 28,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/build_builder.log",
+        "sha256": "229f90d3c919e8949959f349733dba7c5a2ef9c240c87663fe61e20ac363e36e"
+      },
+      "log_sha256_in_exit_record": "229f90d3c919e8949959f349733dba7c5a2ef9c240c87663fe61e20ac363e36e",
+      "name": "build_builder"
+    },
+    {
+      "command": {
+        "bytes": 885,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/build_source_after_reconfigure.command.json",
+        "sha256": "d7a3eff5a286c690a3435fc7e48b40eac969bc290aed865ceff9e8cfede27cd6"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 216,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/build_source_after_reconfigure.exit.json",
+        "sha256": "9c94d677ea5b8f795317d81bb62524b205ace44aaa3aeb52698cc5df0722c704"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 3730,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/build_source_after_reconfigure.log",
+        "sha256": "385d17631d0a25092c477ed8570b3b6f4ae0f1bc9dc7299344e55c5e7dec9aff"
+      },
+      "log_sha256_in_exit_record": "385d17631d0a25092c477ed8570b3b6f4ae0f1bc9dc7299344e55c5e7dec9aff",
+      "name": "build_source_after_reconfigure"
+    },
+    {
+      "command": {
+        "bytes": 926,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/builder_tests.command.json",
+        "sha256": "ed301e8ec5ec89e10d8bc122ce6edc428ee82771c977c5ad37c124b987fb781a"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 219,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/builder_tests.exit.json",
+        "sha256": "dcf5e0116b659bedf63c5ce9f95153d67357f93297a558fee0cf80922e42e9c3"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1257,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/builder_tests.log",
+        "sha256": "36d4bf6632b7bd3a0c94c63658a10780fe13dd61c3aecf4c493aae92c430d01e"
+      },
+      "log_sha256_in_exit_record": "36d4bf6632b7bd3a0c94c63658a10780fe13dd61c3aecf4c493aae92c430d01e",
+      "name": "builder_tests"
+    },
+    {
+      "command": {
+        "bytes": 942,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/reproduced_builder_tests.command.json",
+        "sha256": "d70afdd1a400313f69f81c0a1a74c4da1b3842fccab7486a1996743c9bdeda09"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 219,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/reproduced_builder_tests.exit.json",
+        "sha256": "b80a2fd5196f597ab095a77adb0e00d898c2ced7ecd9881b563162da76253c70"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1257,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/reproduced_builder_tests.log",
+        "sha256": "36d4bf6632b7bd3a0c94c63658a10780fe13dd61c3aecf4c493aae92c430d01e"
+      },
+      "log_sha256_in_exit_record": "36d4bf6632b7bd3a0c94c63658a10780fe13dd61c3aecf4c493aae92c430d01e",
+      "name": "reproduced_builder_tests"
+    },
+    {
+      "command": {
+        "bytes": 925,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests.command.json",
+        "sha256": "fd637d52ff0fa87af975fd50f277941201e7154c73c4cffe8dea339f0ec0ef4a"
+      },
+      "exit_code": 1,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests.exit.json",
+        "sha256": "92ad3c07c64401a57ecc9c75f67574d1a1d0661e0f83f944a887d5e30b3b5878"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 2714,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests.log",
+        "sha256": "8bbf4b81a5defdfa922400ae4cd8a7dc016defce744ef4cbcf478a79c8ab8c72"
+      },
+      "log_sha256_in_exit_record": "8bbf4b81a5defdfa922400ae4cd8a7dc016defce744ef4cbcf478a79c8ab8c72",
+      "name": "source_tests"
+    },
+    {
+      "command": {
+        "bytes": 931,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_fixed.command.json",
+        "sha256": "4b2bca50bdf293422acc0816f39b298f27b5c3b2d8ec1d79df6cb6008c4f28fc"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 218,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_fixed.exit.json",
+        "sha256": "ba83c4c30210abf1450785b896a1ac37734ed9af3f4a2d909758584ba73f8b15"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1263,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_fixed.log",
+        "sha256": "becb91eb8eae3955999f122d2e7bdde55d56277090a51851cf650386fe4bfad3"
+      },
+      "log_sha256_in_exit_record": "becb91eb8eae3955999f122d2e7bdde55d56277090a51851cf650386fe4bfad3",
+      "name": "source_tests_fixed"
+    },
+    {
+      "command": {
+        "bytes": 933,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_covered.command.json",
+        "sha256": "3e139ac6a9ac8e5b67103bf607d13d19d35f77fe6058d6094e9dc798d1eed9bc"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 218,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_covered.exit.json",
+        "sha256": "892cbdb97be7491d7d33d7049024753871c5c5a55621593ae2162ae8b0b04a40"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1450,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_covered.log",
+        "sha256": "59b9b9529eafe9e2f02f9724e8cec0d40ed178fd0a6dd0a605dd467aae98b168"
+      },
+      "log_sha256_in_exit_record": "59b9b9529eafe9e2f02f9724e8cec0d40ed178fd0a6dd0a605dd467aae98b168",
+      "name": "source_tests_covered"
+    },
+    {
+      "command": {
+        "bytes": 948,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_covered_reproduced.command.json",
+        "sha256": "3b1148f6f0159f8c8bfc8056bcd2c59e6ef824119bd5c3aec47db95aadb43339"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 218,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_covered_reproduced.exit.json",
+        "sha256": "caf7f1d53211ce694d3cab78c13411650d7c9e3a885952cd2dd22121f2171d20"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1450,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_covered_reproduced.log",
+        "sha256": "59b9b9529eafe9e2f02f9724e8cec0d40ed178fd0a6dd0a605dd467aae98b168"
+      },
+      "log_sha256_in_exit_record": "59b9b9529eafe9e2f02f9724e8cec0d40ed178fd0a6dd0a605dd467aae98b168",
+      "name": "source_tests_covered_reproduced"
+    },
+    {
+      "command": {
+        "bytes": 938,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_final_primary.command.json",
+        "sha256": "e650cbe508823ed0a6dd58aad1b41d447776f52dd378641a0ed9267cea00210d"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_final_primary.exit.json",
+        "sha256": "0f9803cfa272230a7f44ff78baac1bb4bd746b522e82545f687f8ec2c417a82f"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1643,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_final_primary.log",
+        "sha256": "1873e49f450d02fcd5dcf433c3381aa6c4ebe875466ab40ac21bc1ddfa94194c"
+      },
+      "log_sha256_in_exit_record": "1873e49f450d02fcd5dcf433c3381aa6c4ebe875466ab40ac21bc1ddfa94194c",
+      "name": "source_tests_final_primary"
+    },
+    {
+      "command": {
+        "bytes": 946,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_final_reproduced.command.json",
+        "sha256": "71456ab6509ad76424ef162b6a41abff9aa98e5e2cb5fa6be4fc00c43247a452"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_final_reproduced.exit.json",
+        "sha256": "4f2d5f22c8ab742b686a22ac4b41d8d88de0289086741520a9c8159022005b09"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1643,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/source_tests_final_reproduced.log",
+        "sha256": "82d362326f3341a84b7d6660c329175805d881369c0cbf18e3ea882d61169c7d"
+      },
+      "log_sha256_in_exit_record": "82d362326f3341a84b7d6660c329175805d881369c0cbf18e3ea882d61169c7d",
+      "name": "source_tests_final_reproduced"
+    },
+    {
+      "command": {
+        "bytes": 912,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/independent_math.command.json",
+        "sha256": "81e3afe8cf3e43bab29c6d58d973574021c4391df7cd67b448cb4b49cd266528"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/independent_math.exit.json",
+        "sha256": "1a687baf669558fd82db7d1f21f1026d625ec1d0a33cc11741dda2fb0583b3b8"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1417,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/independent_math.log",
+        "sha256": "c84c5b5b05305d3a78a1328bb0ab0e2bc05fc694a9dac55863fcaa0a9cda11c9"
+      },
+      "log_sha256_in_exit_record": "c84c5b5b05305d3a78a1328bb0ab0e2bc05fc694a9dac55863fcaa0a9cda11c9",
+      "name": "independent_math"
+    },
+    {
+      "command": {
+        "bytes": 950,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/post_independent_math.command.json",
+        "sha256": "8f5b13fc98ad953b9bb237678b9618ceff776186c5c1d0208306818eeaa60ef6"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 218,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/post_independent_math.exit.json",
+        "sha256": "0535f6bb96b960d2f67cd0d6f705d36f4c9894bfc01adfd6a9b820934105b61a"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 1423,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/post_independent_math.log",
+        "sha256": "1da0d0a0844de74e5bbc8c3e475035a228aa144410e67a66038645e0e11abb38"
+      },
+      "log_sha256_in_exit_record": "1da0d0a0844de74e5bbc8c3e475035a228aa144410e67a66038645e0e11abb38",
+      "name": "post_independent_math"
+    },
+    {
+      "command": {
+        "bytes": 956,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/post_fileclose_fix_independent_math.command.json",
+        "sha256": "2f28c7fdddc9dd6e4842ecfb56726557eb8046049c22f189c6304e7b11481b41"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 216,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/post_fileclose_fix_independent_math.exit.json",
+        "sha256": "4b2d3b894d4fe87ea8165befa362a9139d314b77606bea5016b0de8a57fb664d"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 608,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/post_fileclose_fix_independent_math.log",
+        "sha256": "2f4e7f5b2c2abebd9c6a694ab23ded0ea0a8df46cdae0ef8454b65d17947409c"
+      },
+      "log_sha256_in_exit_record": "2f4e7f5b2c2abebd9c6a694ab23ded0ea0a8df46cdae0ef8454b65d17947409c",
+      "name": "post_fileclose_fix_independent_math"
+    },
+    {
+      "command": {
+        "bytes": 832,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression.command.json",
+        "sha256": "4fdd0a552a2b76957dfc4b20911b1fc7288c03c70d41b1b672690a1d5eb36fab"
+      },
+      "exit_code": null,
+      "exit_record": {
+        "bytes": 0,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression.exit.json",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit_record_parseable": false,
+      "log": {
+        "bytes": 3789,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression.log",
+        "sha256": "2e831247ca2b80bfb32ade22117258072f6ef8af14813f94e81975f5d5f5f75e"
+      },
+      "log_sha256_in_exit_record": null,
+      "name": "related_regression"
+    },
+    {
+      "command": {
+        "bytes": 832,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression_after_space.command.json",
+        "sha256": "faebb6aed455095a583e585da285ac9bc35c3957dcc3da555a21d6cd3c40a4fc"
+      },
+      "exit_code": 1,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression_after_space.exit.json",
+        "sha256": "93c4205011e87188d3be24385ecb9e0299052befd6cb805407b8240e11cc94a0"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 816,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression_after_space.log",
+        "sha256": "df5931edb723809d689902fe3779e097ea5ea9d6318ab742a78b4a95ce3a28f4"
+      },
+      "log_sha256_in_exit_record": "df5931edb723809d689902fe3779e097ea5ea9d6318ab742a78b4a95ce3a28f4",
+      "name": "related_regression_after_space"
+    },
+    {
+      "command": {
+        "bytes": 832,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression_after_partial_xml_fix.command.json",
+        "sha256": "bf19ed312218fb4e3af31590f33bffcf06e6c46fa7a76d54493f17ab2ab27c15"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression_after_partial_xml_fix.exit.json",
+        "sha256": "3d71290cd322aa845c77f43e15599706d6d2c30630cb7fd3e16c304369eb1e43"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 2290,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/related_regression_after_partial_xml_fix.log",
+        "sha256": "dc4725ff2a72327a188b0ef4846c8e427d6c0f9a74235ebf67b1924196087bb3"
+      },
+      "log_sha256_in_exit_record": "dc4725ff2a72327a188b0ef4846c8e427d6c0f9a74235ebf67b1924196087bb3",
+      "name": "related_regression_after_partial_xml_fix"
+    },
+    {
+      "command": {
+        "bytes": 1302,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_colcon_test.command.json",
+        "sha256": "db74f2177e5455d737d8c057ebbd667109cfe0cb52aaa21d4db81a4c81c80885"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 215,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_colcon_test.exit.json",
+        "sha256": "3d141dfe5f9346e34d1b9b2dc77f6f803b19c7b7dfe7c2c02499ca1e3d7d101c"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 270984,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_colcon_test.log",
+        "sha256": "632fea45b8eef3ca682d0635155a240c6bdd247f444f4d1ed4e5f5de41b490ea"
+      },
+      "log_sha256_in_exit_record": "632fea45b8eef3ca682d0635155a240c6bdd247f444f4d1ed4e5f5de41b490ea",
+      "name": "control_package_colcon_test"
+    },
+    {
+      "command": {
+        "bytes": 902,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_test_result.command.json",
+        "sha256": "ddd4a51f980ae062adc2510a25aa70b0b5d708e414ee1a9311d4a4f2b408b64d"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 217,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_test_result.exit.json",
+        "sha256": "35688532d9af3ca9b5d11d7a34dfa4f72e842f3685e9e86e1437b14f77fbbe2e"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 8333,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/control_package_test_result.log",
+        "sha256": "c32ec372593cc9820da48c3eaa583da960dae9eb18d1fca612307a09ded4b886"
+      },
+      "log_sha256_in_exit_record": "c32ec372593cc9820da48c3eaa583da960dae9eb18d1fca612307a09ded4b886",
+      "name": "control_package_test_result"
+    },
+    {
+      "command": {
+        "bytes": 1635,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/package_build_offline_assets.command.json",
+        "sha256": "b81d80ae225921584412770d47e7b78d232fd14847935c1d339c33c583b51370"
+      },
+      "exit_code": -15,
+      "exit_record": {
+        "bytes": 218,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/package_build_offline_assets.exit.json",
+        "sha256": "b451f32fbebadedfdf1179be1bc71d185114bbab708506f9d171d5f701ea5976"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 4096,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/package_build_offline_assets.log",
+        "sha256": "ec212f2e2c1d79e77db432768231384da6e656d753799478827f09384b33af7a"
+      },
+      "log_sha256_in_exit_record": "ec212f2e2c1d79e77db432768231384da6e656d753799478827f09384b33af7a",
+      "name": "package_build_offline_assets"
+    },
+    {
+      "command": {
+        "bytes": 906,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives.command.json",
+        "sha256": "e3c9f356aabae601702bcb5140329def625bd3fef22fd9962f1f5cdf5669db7d"
+      },
+      "exit_code": 1,
+      "exit_record": {
+        "bytes": 215,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives.exit.json",
+        "sha256": "de355ee8098dd62eac2f78ef649918dffba5d6cb3c080c61557a2500d85ce79e"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 971,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives.log",
+        "sha256": "8e10152c4832a5d636cf8ca38290730eb1e065d47442d730260c6e8dd59ecacf"
+      },
+      "log_sha256_in_exit_record": "8e10152c4832a5d636cf8ca38290730eb1e065d47442d730260c6e8dd59ecacf",
+      "name": "audit_case_archives"
+    },
+    {
+      "command": {
+        "bytes": 906,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_after_quantile_fix.command.json",
+        "sha256": "0ef35e066f978e90b57e3bf1d38d1d80984a1c1b8dd7923adcc6bb78e8cccc82"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 214,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_after_quantile_fix.exit.json",
+        "sha256": "65fd2fedc610a114b76d9d2118499bd71ce22cf5aa6cdc54bfe540202ab7c0ab"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 4230,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_after_quantile_fix.log",
+        "sha256": "1d7a1b9e3f3ab29d628214d50811645d58b5bcda5525bb997c1dc941b2759fef"
+      },
+      "log_sha256_in_exit_record": "1d7a1b9e3f3ab29d628214d50811645d58b5bcda5525bb997c1dc941b2759fef",
+      "name": "audit_case_archives_after_quantile_fix"
+    },
+    {
+      "command": {
+        "bytes": 905,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_with_frames.command.json",
+        "sha256": "1f7e05e0a07bdde4aa2ebe03fff06aadea87d3bbfbc4fa47c57b24bbe729fd02"
+      },
+      "exit_code": 1,
+      "exit_record": {
+        "bytes": 214,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_with_frames.exit.json",
+        "sha256": "e9dd6ee31bb7c55884fd7f408fcc93ab31843e216a29c490dbd008ebfa2c415b"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 462,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_with_frames.log",
+        "sha256": "f57943f564f6e0eed646f5f463a17213884440f7cb15bbf4a66d566aa7d260d1"
+      },
+      "log_sha256_in_exit_record": "f57943f564f6e0eed646f5f463a17213884440f7cb15bbf4a66d566aa7d260d1",
+      "name": "audit_case_archives_with_frames"
+    },
+    {
+      "command": {
+        "bytes": 161,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_with_frames_headerfix.command.json",
+        "sha256": "19faae906ee65c403be7e63dd84ad717e98c3540ec8396b9fccc21709e935255"
+      },
+      "exit_code": 0,
+      "exit_record": {
+        "bytes": 375,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_with_frames_headerfix.exit.json",
+        "sha256": "e8e348b439493a74ac57416628e142c0744129c3aaf0b0a6f5cb590040198bc2"
+      },
+      "exit_record_parseable": true,
+      "log": {
+        "bytes": 4233,
+        "exists": true,
+        "path": "/var/tmp/contact_singer_continuous_source_20261016/audit_case_archives_with_frames_headerfix.log",
+        "sha256": "cba6bebeb2e4610225fa5fe3a3cec8efbe43373805c2d0977c87bb8234fc4f07"
+      },
+      "log_sha256_in_exit_record": "cba6bebeb2e4610225fa5fe3a3cec8efbe43373805c2d0977c87bb8234fc4f07",
+      "name": "audit_case_archives_with_frames_headerfix"
+    }
+  ],
+  "repository": "/home/j/ws_aruco_landing",
+  "retained_failures_and_limits": [
+    "Earlier source test and build failures, parser/reader failures, ENOSPC interruption, and failed first attempts remain in the listed run records.",
+    "Full workspace Release colcon build exited -15 after ENOSPC in its logger while moving_deck_sim was starting; this remains a failed/incomplete full build.",
+    "No control command was emitted in the fixed probe; 1808 frames were H=0 not executed, 2591 WAIT, 1010 RECOVER.",
+    "No complete estimator-owner, task state machine, NMPC, plant, non-aligned delay, long-loss recovery, unseen controller cohort, or first-touch/rebound/finite-settle evaluation was delivered."
+  ],
+  "runtime_qualified": false,
+  "schema": "CONTACT_SINGER_CONTINUOUS_SOURCE_EVIDENCE_INDEX_V1",
+  "starting_commit": "80afcbc47f4ecd9c800cdb5285de90874e32ef41",
+  "test_summary": {
+    "builder_tests_each_build": 5,
+    "colcon_test_result_summary_cases": 711,
+    "controller_package_ctest_entries": 140,
+    "independent_math_tests_after_file_handle_fix": 5,
+    "related_regression": {
+      "pass": true,
+      "per_target": [
+        {
+          "completed_before_space_failure": true,
+          "target": "contact_prediction_guard_test",
+          "tests": 25,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related/contact_prediction_guard_test/tests.xml"
+        },
+        {
+          "completed_before_space_failure": true,
+          "target": "contact_uncertainty_tightening_test",
+          "tests": 12,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related/contact_uncertainty_tightening_test/tests.xml"
+        },
+        {
+          "completed_before_space_failure": true,
+          "target": "contact_approach_coverage_test",
+          "tests": 23,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related/contact_approach_coverage_test/tests.xml"
+        },
+        {
+          "completed_before_space_failure": true,
+          "target": "contact_candidate_rollout_test",
+          "tests": 18,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related/contact_candidate_rollout_test/tests.xml"
+        },
+        {
+          "completed_before_space_failure": true,
+          "target": "contact_terminal_candidate_test",
+          "tests": 23,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related/contact_terminal_candidate_test/tests.xml"
+        },
+        {
+          "completed_before_space_failure": true,
+          "target": "contact_window_task_test",
+          "tests": 23,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related/contact_window_task_test/tests.xml"
+        },
+        {
+          "target": "contact_window_protocol_test",
+          "tests": 7,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related_after_space/contact_window_protocol_test/tests.xml"
+        },
+        {
+          "target": "singer_source_test",
+          "tests": 8,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related_after_space/singer_source_test/tests.xml"
+        },
+        {
+          "target": "streamed_estimator_regression",
+          "tests": 11,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related_after_space/streamed_estimator_regression/tests.xml"
+        },
+        {
+          "target": "streamed_observation_test",
+          "tests": 4,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related_after_space/streamed_observation_test/tests.xml"
+        },
+        {
+          "target": "controller_prediction_test",
+          "tests": 4,
+          "xml": "/var/tmp/contact_singer_continuous_source_20261016/related_after_space/controller_prediction_test/tests.xml"
+        }
+      ],
+      "targets": 11,
+      "tests": 158
+    },
+    "source_window_tests_each_final_build": 7,
+    "warning": "The 711 colcon test-result aggregate includes CTest entries and GTest XML case totals; do not add it to the 158 related regression count."
+  },
+  "timing_definition": {
+    "excludes": [
+      "pixel image generation/detection",
+      "full estimator owner and task state machine",
+      "NMPC solve",
+      "plant execution",
+      "per-frame fsync"
+    ],
+    "input_scope": "starts at reading/parsing saved coarse frame; includes builder, window/binder call, explicit output and cost-record wall",
+    "percentile_method": "numpy linear quantile on per-frame samples",
+    "units": "milliseconds"
+  },
+  "timing_ms": {
+    "primary": {
+      "builder_s": {
+        "count": 5409,
+        "max_ms": 0.503151,
+        "mean_ms": 0.20225172582732484,
+        "over_50ms": 0,
+        "p95_ms_linear": 0.31879439999999987,
+        "p99_ms_linear": 0.45129268000000006
+      },
+      "input_read_parse_s": {
+        "count": 5409,
+        "max_ms": 0.026137,
+        "mean_ms": 0.0047249395452024405,
+        "over_50ms": 0,
+        "p95_ms_linear": 0.00940699999999999,
+        "p99_ms_linear": 0.014570520000000003
+      },
+      "publisher_window_s": {
+        "count": 5409,
+        "max_ms": 3.751377,
+        "mean_ms": 0.8047152678868553,
+        "over_50ms": 0,
+        "p95_ms_linear": 1.5630021999999997,
+        "p99_ms_linear": 2.4024645200000005
+      },
+      "through_cost_record_s": {
+        "count": 5409,
+        "max_ms": 4.1618949999999995,
+        "mean_ms": 1.0373941589942688,
+        "over_50ms": 0,
+        "p95_ms_linear": 1.9078649999999997,
+        "p99_ms_linear": 2.93953352
+      },
+      "through_output_s": {
+        "count": 5409,
+        "max_ms": 4.161551,
+        "mean_ms": 1.0370689034941762,
+        "over_50ms": 0,
+        "p95_ms_linear": 1.9075513999999996,
+        "p99_ms_linear": 2.9390247200000004
+      }
+    },
+    "reproduced": {
+      "builder_s": {
+        "count": 5409,
+        "max_ms": 0.478339,
+        "mean_ms": 0.19909119744869658,
+        "over_50ms": 0,
+        "p95_ms_linear": 0.3066426,
+        "p99_ms_linear": 0.33075760000000004
+      },
+      "input_read_parse_s": {
+        "count": 5409,
+        "max_ms": 0.017062,
+        "mean_ms": 0.004481769828064338,
+        "over_50ms": 0,
+        "p95_ms_linear": 0.008375999999999993,
+        "p99_ms_linear": 0.010839960000000001
+      },
+      "publisher_window_s": {
+        "count": 5409,
+        "max_ms": 2.9073100000000003,
+        "mean_ms": 0.7909989417637271,
+        "over_50ms": 0,
+        "p95_ms_linear": 1.5485805999999998,
+        "p99_ms_linear": 1.7265210400000002
+      },
+      "through_cost_record_s": {
+        "count": 5409,
+        "max_ms": 3.278962,
+        "mean_ms": 1.019595892031799,
+        "over_50ms": 0,
+        "p95_ms_linear": 1.890547,
+        "p99_ms_linear": 2.09117404
+      },
+      "through_output_s": {
+        "count": 5409,
+        "max_ms": 3.278663,
+        "mean_ms": 1.0192734891846924,
+        "over_50ms": 0,
+        "p95_ms_linear": 1.8902321999999998,
+        "p99_ms_linear": 2.0908742
+      }
+    }
+  },
+  "working_tree_at_index_generation": {
+    "index_is_not_self_hashed": true,
+    "no_new_commit_or_push_performed": true,
+    "no_staging_performed": true,
+    "status_porcelain": [
+      " M docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+      " M docs/reference/SYSTEM_OVERVIEW.md",
+      " M src/aruco_precision_landing_cpp/test/contact_singer_continuous_offline/test_independent_math.py",
+      "?? docs/results/CONTACT_SINGER_CONTINUOUS_SOURCE_VALIDATION.md"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "status": "REJECTED_NO_MEASURED_COST_BENEFIT_PRIMARY_CPP_UNCHANGED",
+  "files": [
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/actual_cpp_inventory.json",
+      "bytes": 5764,
+      "sha256": "67ab052626ef1d8ffef39ddb3ce7a84d95006ff960cb8861a453a5e2dc452b15"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/build_actual.command.json",
+      "bytes": 906,
+      "sha256": "293b94dd5e2a5349d701200a3f08c8a32588b405b557b0379c43e0303404378c"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/build_actual.exit.json",
+      "bytes": 217,
+      "sha256": "119d0e653ffeda2f8374a5e57e43e6389051ecbe224141ad1c4752f41d481da0"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/build_actual.log",
+      "bytes": 6369,
+      "sha256": "4343c823e68de70493bab5be7b3c18d859fedf069573999aca6e3583fc8a847c"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/close_rejected_candidate.py",
+      "bytes": 4108,
+      "sha256": "a533bbcf0ae332ea421055225f8902c7c2bfa3a6a76675d826331dcfa9232558"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/configure_actual.command.json",
+      "bytes": 1182,
+      "sha256": "a11cfe2656c73908727eab286e505cc14ab5d96d79b1c9c39ee89b4b4b0d48df"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/configure_actual.exit.json",
+      "bytes": 217,
+      "sha256": "ae3fe3a01cffe93b8ded1aa8900f8a539f7b4d79f7d27152f3eb612a7fac2b79"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/configure_actual.log",
+      "bytes": 737,
+      "sha256": "f9c4a47291ff81816f1f5e6f0764cbc0ef6a7a5e5566a402c887d311afdf6d59"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/cpp_unit_actual.command.json",
+      "bytes": 944,
+      "sha256": "ffc7d08e8eacf5b86cbe72ee8a267f1b52241dbf990bcd36a586c9c2acba36a7"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/cpp_unit_actual.exit.json",
+      "bytes": 217,
+      "sha256": "38f45b9e2a0999de30e9326c2a77e9e30a972ed6c2801d691ee2b355e9852553"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/cpp_unit_actual.log",
+      "bytes": 1368,
+      "sha256": "99d36d1ae4705cd0be33c3dc812a8b22f24619787b7c063b96c2bbfbd37e59a8"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prefix_setup_actual.command.json",
+      "bytes": 924,
+      "sha256": "1b8503f590d0063694990190cf1ce68968ad2fa786d8cb395178c42664e13afb"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prefix_setup_actual.exit.json",
+      "bytes": 219,
+      "sha256": "f63f71c6498c3f5c258f64388ebbaa54b88d0da33cd883777162995f47148bb3"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prefix_setup_actual.log",
+      "bytes": 53,
+      "sha256": "52097c34bfc60c87b430ffb738b6803f8c5966af7dbd9ca185c936f456bcb133"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prepare_math_actual.command.json",
+      "bytes": 918,
+      "sha256": "1851e590031b9128fb67e201fa0577274aab2e993b2b69c80e05c98da5a1921a"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prepare_math_actual.exit.json",
+      "bytes": 219,
+      "sha256": "7964c535d281bc83ba480140a32b94b5d47e893e544bfa11996ebf7f8901c49e"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prepare_math_actual.log",
+      "bytes": 53,
+      "sha256": "4075142a21ef99a8734d062ef7d6660da7be7a836cd9bd4eb1f0ec58997fbe58"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prepare_math_replays.py",
+      "bytes": 2257,
+      "sha256": "34e938ae1b89da3544be029f3a683d53cef8b04b6b3997c3e5375f319a36b4d5"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/prepare_prefix_comparison.py",
+      "bytes": 1952,
+      "sha256": "b218074107a0524ae817d3ddecd92323da2a46835291bccef5dbb860da82dacc"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/protocol_before_implementation.json",
+      "bytes": 75073,
+      "sha256": "c454018daef5ad76df0f39f9c8c6f297ec710b33bac03972b98dd1fde537497e"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rejected_candidate_metadata.tar.xz",
+      "bytes": 6631328,
+      "sha256": "c2bda98d59c194afd74201e2ab17b411386f4e3f33bccf391c17efe102bb802f"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rejected_metadata_restore_actual.json",
+      "bytes": 101162,
+      "sha256": "379de04431b1f4d8f4d0f27753b1b0ddd920700ca280485b4debde11e713e7a6"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rejection_decision.json",
+      "bytes": 1202,
+      "sha256": "26d0ad9aa5b534e9f9afc3f949f024b64ce82dfb3257f879e24e308d88218a4e"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_independent_actual.command.json",
+      "bytes": 962,
+      "sha256": "4dde3929bdb01ab14db88b20974f4a37d6635f89d67c124db2bbdd4146093ea7"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_independent_actual.exit.json",
+      "bytes": 217,
+      "sha256": "f242ab1e18dccf8d31c75b717c7338474d9a2c41ca2c42cd8c614b37cd47231b"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_independent_actual.log",
+      "bytes": 259,
+      "sha256": "eae7ebe2e03aece5efc5699ee262de002921276e60304497dfe2cb071da255d9"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_independent_report.json",
+      "bytes": 279,
+      "sha256": "7bcacd48b43dea51085a4568da7d2a61e90500b310e2d8880debe8b161c22057"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_native_stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_native_wrapper.json",
+      "bytes": 232,
+      "sha256": "5df5d1f824f7733305cb1e31832543aac4d1ff835832befb74551265a0d35b61"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_protocol_before_execution.json",
+      "bytes": 74671,
+      "sha256": "9d385336f00e64eb11081362a5f14a01e7ec1d34846fe6f40356e0064db7a664"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/rhs_updates_raw.jsonl.xz",
+      "bytes": 20820,
+      "sha256": "5d1fe2f5c712b4c3a0b63cc62e8af99170f5dd26a35c4a6312e4b45625514e47"
+    },
+    {
+      "path": "build/contact_stable_inverse_reuse_20261019/run.py",
+      "bytes": 1023,
+      "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33"
+    },
+    {
+      "path": "docs/guides/CONTACT_STABLE_BASIS_INVERSE_REUSE_BUILD.md",
+      "bytes": 2082,
+      "sha256": "a90f6069f1310bacffd17191412709c17d111ccb0ae95a9249c35ce17964e96a"
+    },
+    {
+      "path": "docs/reference/CONTACT_STABLE_BASIS_INVERSE_REUSE.md",
+      "bytes": 3509,
+      "sha256": "9e65c917e6034847da46c1620b6eef673731897df8b957342cd1d0f023d8f686"
+    },
+    {
+      "path": "docs/results/CONTACT_STABLE_BASIS_INVERSE_REUSE_VALIDATION.md",
+      "bytes": 2357,
+      "sha256": "879e62ad2d5117d98cc1eae526e32a2c5c45c6c10c3a8a5bd21f349d987b32c8"
+    }
+  ]
+}

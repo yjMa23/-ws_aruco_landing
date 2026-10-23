@@ -1,0 +1,209 @@
+{
+  "date": "2026-10-19",
+  "goal_status": "ACTIVE",
+  "complete_offline_goal_achieved": false,
+  "source_gate_pass": false,
+  "H_s": 0,
+  "physics_incompatibility_proven": false,
+  "development_only": true,
+  "new_calibration_test_controller_generated": false,
+  "actual_control_or_plant_executed": false,
+  "runs": [
+    "contact_rhs_contraction_20261019",
+    "contact_rhs_default_20261019",
+    "contact_rhs_source_20261019",
+    "contact_rhs_source_complete_20261019",
+    "contact_rhs_source_verified_20261019",
+    "contact_rhs_delivery_20261019",
+    "contact_derivative_consistency_20261019"
+  ],
+  "reports_sha256": {
+    "build/contact_rhs_contraction_20261019/rhs_independent_report.json": "7bcacd48b43dea51085a4568da7d2a61e90500b310e2d8880debe8b161c22057",
+    "build/contact_rhs_contraction_20261019/default_session_regression.json": "c64cfc548256402d5afb9b11015a73d26ab940704a72eaf87febc46995d8018e",
+    "build/contact_rhs_default_20261019/independent_report.json": "40c9694ee3313045f9a9b536be8b5a7786de22f2071249e9697699111b252cc4",
+    "build/contact_rhs_contraction_20261019/reader_cache_prefix_equivalence.json": "e5000dc3c3f18c291f412f668d88c7b950c244e65dcb9da02e627d5a5c005762",
+    "build/contact_rhs_contraction_20261019/slow_reader_superseded_decision.json": "7aa156ce0e3c42bd5be7e45477db13a25691a494b2bf698e16f14cb6e4c0479b",
+    "build/contact_rhs_contraction_20261019/storage_retry_prefix_identity.json": "4015b7f05cee47eb0b947934a6e0df5d12604a21a8e7049df62c449cc110bec1",
+    "build/contact_rhs_contraction_20261019/closed_restore_data_dedup_receipt.json": "d4db03eb9466a7995476cf7c20efe3448fc4e51dd9e22c6eb092613960b461ea",
+    "build/contact_rhs_source_20261019/native_wrapper.json": "ea7243cbf91ca80a4420d0b9295fee063713547a5919a8693b048abfb6c50157",
+    "build/contact_rhs_source_complete_20261019/native_wrapper.json": "86b7b3cfa4df8b7353ef20414d66dc13d6e37a4829eb30e58184afc6f7cf4535",
+    "build/contact_rhs_source_complete_20261019/timing_summary.json": "f78f500213f5db873cfc9c7388a45e6d0b520dc6fc000f3cd01f3f8de7d672ca",
+    "build/contact_rhs_source_complete_20261019/model_development_summary.json": "f40cd96268feebc16de709e82d60c38f5296f845d5e68353f0c540a8f40387be",
+    "build/contact_rhs_source_verified_20261019/independent_report.json": "1e8cb3489fc48e053ec3767556e147b2dc7451ea15e78f8e0616f98107b24199",
+    "build/contact_rhs_source_verified_20261019/development_evaluation/report.json": "77bba286999312712d7d7419834b288a6ce19e526554ac236c92b51a5435cfff",
+    "build/contact_rhs_delivery_20261019/source_vendor_input_manifest.json": "27368fd2cc57f76b45e296e88ae90cc5d57ec941ed3e04ac9906154c8fdbe6ae",
+    "build/contact_rhs_delivery_20261019/cold_stream_report.json": "d033b14bcb053cd2993a02837113f3958f6dbbd996cc478c2ea020e1480b17af",
+    "build/contact_rhs_delivery_20261019/cold_literal_actual_restore.json": "3877656fdae20783c6c7ddfb3b01024339534a8acb383e58f41cd4d644bab8a0",
+    "build/contact_rhs_delivery_20261019/actual_gtest_inventory.json": "835cdeef4e8ee2820861846094eb04c62a468fbd74653c2d57345150c84e609c",
+    "build/contact_rhs_delivery_20261019/protection_and_diff_audit.json": "634e5800fe76fa5f551e72e10974b61543555b9db9a63803ed6a97d51f905737",
+    "build/contact_derivative_consistency_20261019/diagnostic_report.json": "a5ae985b220c2c79d078fac6cd7c81c352d810d84f03a37698c673f47bf87cab"
+  },
+  "actual_job_receipts": {
+    "build/contact_rhs_contraction_20261019/default_regression_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "ea2c89a9bb4876bcea3dd914454c1e189c0643649350c8f81682d03a2ee709fb"
+    },
+    "build/contact_rhs_contraction_20261019/build_core_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "7f2e9cadf15c52ba9022c7f8b7f1ec8963511f1e34d11a919ca2f63711ec23ba"
+    },
+    "build/contact_rhs_contraction_20261019/build_math_export_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "85d5310a4e31a1496e5f35d602c8499daf211efd66d69d201f5d73d1a021bd62"
+    },
+    "build/contact_rhs_contraction_20261019/reader_cache_prefix_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "7249fe3565187f28b7d6380f84b461b606ee8149b72ec954d26284e0942af666"
+    },
+    "build/contact_rhs_contraction_20261019/axis_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "ed118dd971c6aec1b4db7a199751c7fc7e393d28b6648954982a6e77e1764589"
+    },
+    "build/contact_rhs_contraction_20261019/reader_cache_prefix_retry_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "959ab05128be58017f2271100bab0d8af3bd838b87ce03263001d2a7471090f0"
+    },
+    "build/contact_rhs_contraction_20261019/reader_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "ce9a0419370d4c754cc6b52b1c3eb6897ebe979ebaf78ef470a1606e23337c6b"
+    },
+    "build/contact_rhs_contraction_20261019/reader_cache_reproducer_actual.exit.json": {
+      "exit_code": 1,
+      "sha256": "b33343f0053f5842cea67c6ac8105f4c12c977768e19a9dbdc3a685b54e2662a"
+    },
+    "build/contact_rhs_contraction_20261019/reader_cache_repair_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "18aea6dbe60ee7753b64cf3e011e1e88df84022c51c838b3c19ccc60934ffa53"
+    },
+    "build/contact_rhs_contraction_20261019/rhs_independent_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "574be311069484f333c072126a5c9ee3eee56725a6afebedc9027ecfebfa4968"
+    },
+    "build/contact_rhs_contraction_20261019/build_axis_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "9857ce2c3e97ee8517590cf11eec52b621bdff062df01f15b1b216c02d323eee"
+    },
+    "build/contact_rhs_contraction_20261019/storage_retry_prefix_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "fbb39d91456501d96da0be806cf26307c87bd4036b4c495cb9bc4a1829de9fa3"
+    },
+    "build/contact_rhs_contraction_20261019/core_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "d59fa7e75349ad6b5c02b7f0fd4f65f12aacc56dff9876475b03e47308618cec"
+    },
+    "build/contact_rhs_default_20261019/independent16080_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "a9d28b8db562aef50dab39eeb8ce2c38dd27df1293f4cff69648b58f52ea3c3e"
+    },
+    "build/contact_rhs_default_20261019/fixed16080_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "66a356f87961d5a8bf5d2ad78e8638f37ec9b9f84be326eddb3754b6ae2f0ef6"
+    },
+    "build/contact_rhs_source_20261019/source3005_actual.exit.json": {
+      "exit_code": 1,
+      "sha256": "feb93d95d165d8c473e7482a8d3ab55ad9d295a379b774c7ea0ec1769754c93e"
+    },
+    "build/contact_rhs_source_complete_20261019/model_summary_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "018b06bbe06209c6027c4b087a5199dc57c2d658d69e68c4d17578ac7b5f2080"
+    },
+    "build/contact_rhs_source_complete_20261019/source3005_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "17c799adc4d25b7ece16c6d076fe9b0bce0e11a1a3e00b8c5d0dfd4f35392080"
+    },
+    "build/contact_rhs_source_complete_20261019/full_math_retry_actual.exit.json": {
+      "exit_code": -15,
+      "sha256": "de7b2215b7f6d4ee84e8ac4097b4bd56508264cde90bc589beb20faee2d99466"
+    },
+    "build/contact_rhs_source_complete_20261019/full_math_actual.exit.json": {
+      "exit_code": 1,
+      "sha256": "fd3a1ddc8b5d4e9cee0c7a2e20458ee57464fc4cbd38ad3c55454dcd07c199ad"
+    },
+    "build/contact_rhs_source_verified_20261019/development_gt_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "5b7c96ead803097a3fe05e0f6ae3c93830e457f145cf29b6c681a4c0cdc7a98c"
+    },
+    "build/contact_rhs_source_verified_20261019/full_math_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "241048cd9cfb0d12d8c9b79e9743c9ba9f36f2a9e70947fa294e5359780fb5d5"
+    },
+    "build/contact_rhs_delivery_20261019/configure_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "29e3309d3c239e5bc7e1bffddc3790659b5e43ee0e53a9642d83e2d61643e1be"
+    },
+    "build/contact_rhs_delivery_20261019/build_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "c960005085b4c75ed3b35e9e2f2b574e5caa90dc5215574cd1c9c834ac08949a"
+    },
+    "build/contact_rhs_delivery_20261019/source_cold_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "43885eef709ba704e5a7bcbca388028b213d3697503b47fb373c8e8618d0a091"
+    },
+    "build/contact_rhs_delivery_20261019/cold_literal_restore_retry_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "6eec47aa7e622e9ca39663086343ca2b1f1521b55ce28390db7a12352d23eda8"
+    },
+    "build/contact_rhs_delivery_20261019/unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "a939dd53d6bc723b23f99f4164311d5ce96a26918ceffb4ccf6e5cde31efddef"
+    },
+    "build/contact_rhs_delivery_20261019/cold_literal_restore_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "eeb22b0e7a493dadec7c290a06c576be30274737a4f4f5decef4785ccac0a3d8"
+    },
+    "build/contact_derivative_consistency_20261019/formula_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "db9d55716b39f37d65d8927bd02d8aee76b8b1b3f98755cd4461e659d70d2780"
+    },
+    "build/contact_derivative_consistency_20261019/diagnostic25_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "94037338501443869d9bf95631133b617cb9e11da2c9c050e8819d67b4630b81"
+    }
+  },
+  "excluded_exit0_not_pass": [
+    "build/contact_rhs_delivery_20261019/cold_literal_restore_actual.exit.json",
+    "build/contact_rhs_contraction_20261019/reader_cache_prefix_actual.exit.json"
+  ],
+  "original_slow_reader_terminated_only_after_replacement_full_pass": "build/contact_rhs_contraction_20261019/slow_reader_superseded_decision.json",
+  "source_raw": {
+    "path": "build/contact_rhs_source_complete_20261019/native_raw.jsonl.xz",
+    "bytes": 240947920,
+    "sha256": "6adb54d5b986c075b2e8e237f7b58cafc3ae9c6b7fb1caa3a7553b49ff95254a"
+  },
+  "preserved_capacity_failure": {
+    "path": "build/contact_rhs_source_20261019/native_raw.jsonl.xz",
+    "bytes": 111892132,
+    "sha256": "44cb86a57284a6b7b84edd58935780d6bb4c02a22e388da16e7e3c9338b61308"
+  },
+  "cold_restore_recipe": {
+    "base": "build/contact_rhs_source_complete_20261019/native_raw.jsonl.xz",
+    "overlay": "build/contact_rhs_delivery_20261019/cold_timing_literals.xz",
+    "bytes": 240977984,
+    "sha256": "d02fce6bb236fd7fd24b37eedf40a4916bc064c3ff10a147ae1c327d9c0a97d2",
+    "actual_restore_receipt": "build/contact_rhs_delivery_20261019/cold_literal_actual_restore.json",
+    "PASS_temporary_materialization_excluded_from_bundle_manifest": true
+  },
+  "bundle": {
+    "directory": "build/contact_rhs_delivery_20261019/bundle",
+    "manifest": "build/contact_rhs_delivery_20261019/bundle_manifest.json",
+    "closure": "build/contact_rhs_delivery_20261019/bundle_closure_audit.json",
+    "producer_snapshot": "bundle/repo",
+    "actual_new_reader": "bundle/independent_reader/repo",
+    "updated_docs": "bundle/final_docs/repo"
+  },
+  "external_frozen_parent_dependencies": [
+    "docs/results/CONTACT_SUPPORT_MIDPOINT_HERMITE_EVIDENCE_INDEX.json",
+    "docs/results/CONTACT_PRIMAL_BASIS_REOPTIMIZATION_EVIDENCE_INDEX.json and its full native forest/original29failure parents"
+  ],
+  "next_unimplemented_theory": "docs/reference/CONTACT_POSTERIOR_PRODUCT_SUPPORT_BOUNDS.md",
+  "next_build": "docs/guides/CONTACT_POSTERIOR_PRODUCT_SUPPORT_BOUNDS_BUILD.md",
+  "remaining": [
+    "static Tc and full source50ms including initialization",
+    "joint source qualification and fresh independent calibration/test",
+    "reachable approach/long-loss recovery/window/owner/39-and42 NMPC/independent actual plant/contact dwell",
+    "unseen controller/nonaligned delays/mismatch",
+    "fair five-scene baseline/three full-constraint cost-only arms/ablations and complete upstream timing",
+    "final entire-workspace build/test"
+  ],
+  "no_stage_commit_push": true
+}

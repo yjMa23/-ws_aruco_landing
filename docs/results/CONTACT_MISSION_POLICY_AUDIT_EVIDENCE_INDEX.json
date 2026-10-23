@@ -1,0 +1,99 @@
+{
+  "status": "RECORDED_REFERENCE_POLICY_LIMITATION_NOT_PHYSICAL_IMPOSSIBILITY",
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "actual_periods_verified": 3000,
+  "reference_cases": 10,
+  "reference_rows": 2492,
+  "related_tests": 11,
+  "reader_tests": 2,
+  "cold_byte_identical": true,
+  "new_controller_plant_calibration_test": false,
+  "new_full_workspace_build_test": false,
+  "no_stage_commit_push": true,
+  "FAIL_history_preserved": [
+    "compile_related",
+    "reference_actual",
+    "independent_actual"
+  ],
+  "actual_policy": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/actual_policy_audit.json",
+    "sha256": "80e0564c29c167d5347b727221efb3757569c33bbfdc9dfc0fea44eb5188565d",
+    "bytes": 29958
+  },
+  "independent": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/independent_report.json",
+    "sha256": "da45242f58663664b7e600b5622d74d42c79e32471634bb61e0cd2a49c28dbed",
+    "bytes": 5177
+  },
+  "cold_independent": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/cold_independent_report.json",
+    "sha256": "da45242f58663664b7e600b5622d74d42c79e32471634bb61e0cd2a49c28dbed",
+    "bytes": 5177
+  },
+  "source": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/implementation_fixed_freeze.json",
+    "sha256": "2abf3bdaff62e0830617d3db9db4cf9dfc92f8044aeb7d029bdd8cd6fc29e891",
+    "bytes": 1078
+  },
+  "archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/audit_data_source.tar.xz",
+    "sha256": "f4b7871fe6adc16023327307dad44e8715ca30506597c29e73107f1ccb31c80e",
+    "bytes": 687412
+  },
+  "archive_manifest": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/audit_archive_manifest.json",
+    "sha256": "4db0fe79ebe2c4c45037276bcd881cb4a8c99e7df79a03303c0bb68206d17dec",
+    "bytes": 16628
+  },
+  "archive_actual_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/audit_archive_actual_restore.json",
+    "sha256": "72b5cd37b4d3182e6425c162657c1adab9d81bf85ebb0deb679b8eadbba6e411",
+    "bytes": 199
+  },
+  "inputs": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/extracted_inputs_manifest.json",
+    "sha256": "a56f93a51d6a26a80dd67adac8214b78f1505cf9bc73daaa9a0af51d941f683b",
+    "bytes": 10330
+  },
+  "verified_lifecycle": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/verified_lifecycle.tar.xz",
+      "sha256": "18ef1efbd6a77a95b6bf74fb28943a0c26fa7b111a1d3986f44826b3e9418693",
+      "bytes": 900900
+    },
+    "manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/verified_lifecycle_manifest.json",
+      "sha256": "441c5562e3da770aeecc18849edd84a6ead4891b22ce51754f815f544921da97",
+      "bytes": 25883
+    },
+    "actual_restore": {
+      "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/verified_lifecycle_actual_restore.json",
+      "sha256": "1b5bca169b16f4a34397e3d068ab1fe2872d490437c7db6cf610f23cdb2a3251",
+      "bytes": 194
+    },
+    "sealed_index_before_this_link": true
+  },
+  "full_restored_independent": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/full_restored_independent_report.json",
+    "sha256": "da45242f58663664b7e600b5622d74d42c79e32471634bb61e0cd2a49c28dbed",
+    "bytes": 5177
+  },
+  "full_restored_exit": {
+    "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/full_restored_reader.exit.json",
+    "sha256": "1420f06e76751a411f4f8fa8e85da83ef1ae84c56314d295f9b745639b634639",
+    "bytes": 218
+  },
+  "git_diff_check_exit": 0,
+  "protected_dirty_and_HEAD_verified": true,
+  "completion_receipts": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_mission_policy_audit_20261018/completion_receipts.tar.xz",
+      "sha256": "a5508a8369694391ba29381699183fac27bc1843428f9fb07f40461f150e50ea",
+      "bytes": 7724
+    },
+    "members_actually_written_fsynced_reread": 7,
+    "index_snapshot_before_this_link": true
+  }
+}

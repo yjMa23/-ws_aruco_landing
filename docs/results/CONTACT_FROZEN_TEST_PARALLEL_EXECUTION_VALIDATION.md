@@ -1,0 +1,7 @@
+# 冻结独立测试并行执行验证
+
+2026-10-18并行执行修订：用户要求加速测试，已按[执行约定](../reference/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION.md)启用4个独立病例进程；调度前186例完整，保留下一例1610100087给同一原驱动，余313例并行。原驱动PID794375/start78347503在调度期间为T，只有当前原子例自然完成后才派发；没有启动第二个cohort。进度读新RUN/state.json（原test_state在恢复前不推进），新handle4476，原顺序handle36447/监督783203继续持有。并行结束后恢复原驱动、由原代码有序汇总全部500并执行独立raw500核验；不把当前部分病例称完整通过。原184/58/读者9和artifact冻结SHA保持，统计FAIL与操作FAIL不覆盖、不重生成。所有原始wall样本保留，但并行资源条件单列，不用于串行基准或50ms控制资格。调度保护4项及实际恢复源码的同4项均通过；新源码/协议11成员literal已实际恢复/fsync/核SHA。GOAL ACTIVE、H0、landing_success=null，所有运行禁令保持。
+
+现有源码与执行修订的SHA、原串行index前缀、实际/proc身份、313个固定病例的原命令清单，以及运行中进度快照保存在[证据索引](CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_EVIDENCE_INDEX.json)。本验收只确认安全调度与实际启动，不宣称全313/500统计完成。
+
+本轮两个只读辅助探针分别误读了不存在的RUN/EVIDENCE_INDEX.json路径和父索引字段名，实际退出1；错误及更正后的路径/字段在RUN/auxiliary_probe_failures.json保留，未修改科学输入或生成统计病例。

@@ -1,0 +1,786 @@
+{
+  "schema": "contact-calibration-raw-trace-reader-evidence-v1",
+  "goal_status": "ACTIVE",
+  "landing_success": null,
+  "module_status": "RAW495_RAW500_AND_LITERAL_RESTORE_VERIFIED_H0",
+  "scope": {
+    "actual_calibration_audit_complete": true,
+    "actual_test_audit_complete": true,
+    "controller_or_plant_run": false,
+    "real_safety_probability": false,
+    "H_s": 0
+  },
+  "checkpoint": {
+    "head": "bfd94916eb1ddcd01a9b3931192297b9e444c839",
+    "staged_paths": [],
+    "protected_dirty_stream_predictions_sha256": "66849a504907f8bb9065392c0c9170564d3dc5c234e0e0c7de2f2c5173ce2440"
+  },
+  "current_source_and_document_sha256": {
+    "src/aruco_precision_landing_cpp/test/contact_calibration_trace_audit_offline/trace_audit.py": "16dc9dcfa853b5e0b61c1b1a1027b75834365a42d719aaae3a15ab10df4406db",
+    "src/aruco_precision_landing_cpp/test/contact_calibration_trace_audit_offline/test_trace_audit.py": "33cfb1d9f52ebf96b4f5d3f3df9718fd32da8c32a06ab9e4e1728dabe7ea5079",
+    "docs/reference/CONTACT_CALIBRATION_TRACE_AUDIT.md": "15a10d2d0f1b258957f1393ecca376406babea8d4d6ba65f32791b3d950d24ae",
+    "docs/guides/CONTACT_CALIBRATION_TRACE_AUDIT_BUILD.md": "e7b58dcc83170629f42c71c48d5a38c66dc051df09e9d43dc854e935b7bd1571",
+    "docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_VALIDATION.md": "a3f77b33a753ee393872ffaebc74ab4dedb1380b12260c61b2dd34f0db173501",
+    "docs/reference/SYSTEM_OVERVIEW.md": "4a62c9e31e06519a2df2ac5571ed52f62a68b22788ea3295e7c92b2016f21662",
+    "docs/plans/NEXT_DEVELOPMENT_PLAN.md": "64c1c1a88ff07a05164ed4f2d3af15db5221a2f5dcb6cd679bcdec940ab94f5a",
+    "docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md": "531bee9b6d813224636fc5c5ee0aa12e558d15db6d319b333a6b4eb7fc7da620",
+    "docs/results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_VALIDATION.md": "f1475812839b8d26118490a0f6e59ae76e64e2ef9a5b36a49bd792397d4a041b",
+    "docs/reference/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION.md": "47f524a7265000a4b96056a86769585a1300548345b8d1813a511c2f7a3d9702",
+    "docs/guides/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_BUILD.md": "6129189ddea00bdce8a5c401fc8ef2a32c0a3cfede45c4150a83f62380088580"
+  },
+  "frozen_source_capsule": {
+    "pass_": true,
+    "source_sha256": {
+      "src/aruco_precision_landing_cpp/test/contact_calibration_trace_audit_offline/trace_audit.py": "16dc9dcfa853b5e0b61c1b1a1027b75834365a42d719aaae3a15ab10df4406db",
+      "src/aruco_precision_landing_cpp/test/contact_calibration_trace_audit_offline/test_trace_audit.py": "33cfb1d9f52ebf96b4f5d3f3df9718fd32da8c32a06ab9e4e1728dabe7ea5079",
+      "build/contact_calibration_trace_audit_20261018/continue_frozen_cohorts.py": "9e20c244b7e73f8cf35be904589c50017c16753a23e6a2d182d39a0d3b4b0136",
+      "build/contact_calibration_trace_audit_20261018/replay_development_errors.py": "97c9b15eb378d33faad6099eccf351bc52d91b05aa5716f6c7145fbd1a1bbae2",
+      "build/contact_calibration_trace_audit_20261018/run.py": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33",
+      "build/contact_calibration_trace_audit_20261018/freeze_reader.py": "d5982c4348980a1b59cb33db415afa3ff7e893d6a8a3dbc3c078250f54cbee88",
+      "src/aruco_precision_landing_cpp/test/contact_singer_calibration_offline/literal_codec.py": "d1656c3fd8a455dcaa8221041a386b88a217ed8dee57b999a892d4172a4af0c7",
+      "build/contact_calibration_trace_audit_20261018/frozen_contracts/build.md": "e7b58dcc83170629f42c71c48d5a38c66dc051df09e9d43dc854e935b7bd1571",
+      "build/contact_calibration_trace_audit_20261018/frozen_contracts/theory.md": "15a10d2d0f1b258957f1393ecca376406babea8d4d6ba65f32791b3d950d24ae"
+    },
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/reader.literal.sjc",
+      "bytes": 62408,
+      "sha256": "bfbbcf12ddedc34a548da3ba45f2dc5d057c7a7f823518c3a41865b495f6cf33",
+      "raw_tar_sha256": "5f0d32aa3ec3581d8af0a1d2640ecec65a3fe6559738da855152c995f45cd087",
+      "raw_tar_bytes": 174080,
+      "rows": [
+        {
+          "name": "before_initialize_guard/manifest.json",
+          "bytes": 282,
+          "sha256": "c481bcc49f9ecfea5cf50fd738018499a07a4b250add65c5d69011a9ad58f294",
+          "mode": 436
+        },
+        {
+          "name": "before_initialize_guard/replay_development_errors.py",
+          "bytes": 2284,
+          "sha256": "b0fda83769bad668a644b406e56f71ece48b3c4132d45179301b06bacc5f4ea8",
+          "mode": 436
+        },
+        {
+          "name": "before_initialize_guard/test_trace_audit.py",
+          "bytes": 6077,
+          "sha256": "5bcbc3784feb431a97c9b5973976b085ad8330f8d4b47d4bc713a34354a4a168",
+          "mode": 436
+        },
+        {
+          "name": "before_initialize_guard/trace_audit.py",
+          "bytes": 14786,
+          "sha256": "cf1710c4a60e1770d6912c8e0ede6d50c1e7f54b527dbe976296f20a58d2b4ba",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay.command.json",
+          "bytes": 900,
+          "sha256": "e109c1e6b68fdc852e3a8a83721eb07d148fa20ca3094d7b4c342476ddc89761",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay.exit.json",
+          "bytes": 218,
+          "sha256": "41a1afb8b4d6fc31a370ec89e996a51d51f7c47a77f76fdc2d46b13c0d6d322e",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay.json",
+          "bytes": 2932,
+          "sha256": "4fd6dd5f5cba09549b8222e7d8b79a3282f4763c9842f324ccf2f6a4083bddc0",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay.log",
+          "bytes": 1996,
+          "sha256": "2b5ab9ff677232a08b56c36b9b5a926876a84ee769c0fd1ad66f480cf481ade0",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_final.command.json",
+          "bytes": 901,
+          "sha256": "a7c31ec794278eb2844d89c8beb3a37683aefee64163d767b89bcae2e5d6098c",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_final.exit.json",
+          "bytes": 219,
+          "sha256": "e3edfa638e56a837d000d9ec92c836767585967dd6deb82b82469aaaa45162ef",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_final.json",
+          "bytes": 2932,
+          "sha256": "55327874b3b8fd68c22e22c107b22e1de78f98b992b73bb7ad10464e1db75d48",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_final.log",
+          "bytes": 1996,
+          "sha256": "2b5ab9ff677232a08b56c36b9b5a926876a84ee769c0fd1ad66f480cf481ade0",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_frozen.command.json",
+          "bytes": 901,
+          "sha256": "fbf1729d50db3d38847616c42f8cf9f1c408fdde445d2903245abaa30054440b",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_frozen.exit.json",
+          "bytes": 219,
+          "sha256": "93774dc3253e9ce24912036ebc34de70851785a592977ebe8cad18ba06fe4198",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_frozen.json",
+          "bytes": 2932,
+          "sha256": "178de3ff92c81b1a4821bc8d7d311228f5d13302fed871173e65b87999227ae6",
+          "mode": 436
+        },
+        {
+          "name": "run/development_raw_error_replay_frozen.log",
+          "bytes": 1996,
+          "sha256": "2b5ab9ff677232a08b56c36b9b5a926876a84ee769c0fd1ad66f480cf481ade0",
+          "mode": 436
+        },
+        {
+          "name": "run/missing_initialize_reproduction.command.json",
+          "bytes": 991,
+          "sha256": "a63b25602bd47de79081d2b68121eb5b9029a0bc70ec679beca78648ff8c7865",
+          "mode": 436
+        },
+        {
+          "name": "run/missing_initialize_reproduction.exit.json",
+          "bytes": 220,
+          "sha256": "dc3d0cda468e85108302c49cbd11b88a6ef01acc9b064bb8367ffc4ab602f6db",
+          "mode": 436
+        },
+        {
+          "name": "run/missing_initialize_reproduction.log",
+          "bytes": 1524,
+          "sha256": "403e564ca7236665d2201f4a054d021c88da8b56c67a983233e98292a5f7ddcb",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit.command.json",
+          "bytes": 991,
+          "sha256": "a6125a9f649dfbf321cd57f57fa102af0a6eecb764b9328b95e1b2c1667639e2",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit.exit.json",
+          "bytes": 219,
+          "sha256": "6e7dd4d153be933d0b2890745ce971e87169b6af4b87e602a4e3e248d6b4895f",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit.log",
+          "bytes": 852,
+          "sha256": "42aa243c2f6ceaabaa11f5f026027180fd3890950e0132194e200e18eeeeb338",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit_final.command.json",
+          "bytes": 990,
+          "sha256": "27921f935c4c1f30cb3b08ba10a19d97549ea28dfc3100638b3a378fe4c334ff",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit_final.exit.json",
+          "bytes": 220,
+          "sha256": "105492ea867094bcce74ec40ae38dc046952e045c948d528b7bad1260e3224cf",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit_final.log",
+          "bytes": 944,
+          "sha256": "d6e9a0dee837d68824f3bd9ccaa2af18a3d03a95f1959512cacef3855c011426",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit_frozen.command.json",
+          "bytes": 991,
+          "sha256": "2669a22a403e31d1f6d7dcfb94acfb6e2c1a5f2d07d63953535001915dfb64a1",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit_frozen.exit.json",
+          "bytes": 220,
+          "sha256": "b9e57ed3ad6e41f38fc22dde4f0c66e269ab9fb066e1582d8f7d0f8a58e770a4",
+          "mode": 436
+        },
+        {
+          "name": "run/unit_raw_trace_audit_frozen.log",
+          "bytes": 1051,
+          "sha256": "cc93c85c493d220238dfc5f032f3ecdebd59cd4026fe4ee5b7935468de5fe1d2",
+          "mode": 436
+        },
+        {
+          "name": "sources/build/contact_calibration_trace_audit_20261018/continue_frozen_cohorts.py",
+          "bytes": 9118,
+          "sha256": "9e20c244b7e73f8cf35be904589c50017c16753a23e6a2d182d39a0d3b4b0136",
+          "mode": 436
+        },
+        {
+          "name": "sources/build/contact_calibration_trace_audit_20261018/freeze_reader.py",
+          "bytes": 4370,
+          "sha256": "d5982c4348980a1b59cb33db415afa3ff7e893d6a8a3dbc3c078250f54cbee88",
+          "mode": 436
+        },
+        {
+          "name": "sources/build/contact_calibration_trace_audit_20261018/frozen_contracts/build.md",
+          "bytes": 3764,
+          "sha256": "e7b58dcc83170629f42c71c48d5a38c66dc051df09e9d43dc854e935b7bd1571",
+          "mode": 436
+        },
+        {
+          "name": "sources/build/contact_calibration_trace_audit_20261018/frozen_contracts/theory.md",
+          "bytes": 3884,
+          "sha256": "15a10d2d0f1b258957f1393ecca376406babea8d4d6ba65f32791b3d950d24ae",
+          "mode": 436
+        },
+        {
+          "name": "sources/build/contact_calibration_trace_audit_20261018/replay_development_errors.py",
+          "bytes": 2291,
+          "sha256": "97c9b15eb378d33faad6099eccf351bc52d91b05aa5716f6c7145fbd1a1bbae2",
+          "mode": 436
+        },
+        {
+          "name": "sources/build/contact_calibration_trace_audit_20261018/run.py",
+          "bytes": 1023,
+          "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33",
+          "mode": 436
+        },
+        {
+          "name": "sources/src/aruco_precision_landing_cpp/test/contact_calibration_trace_audit_offline/test_trace_audit.py",
+          "bytes": 6714,
+          "sha256": "33cfb1d9f52ebf96b4f5d3f3df9718fd32da8c32a06ab9e4e1728dabe7ea5079",
+          "mode": 436
+        },
+        {
+          "name": "sources/src/aruco_precision_landing_cpp/test/contact_calibration_trace_audit_offline/trace_audit.py",
+          "bytes": 15983,
+          "sha256": "16dc9dcfa853b5e0b61c1b1a1027b75834365a42d719aaae3a15ab10df4406db",
+          "mode": 436
+        },
+        {
+          "name": "sources/src/aruco_precision_landing_cpp/test/contact_singer_calibration_offline/literal_codec.py",
+          "bytes": 3649,
+          "sha256": "d1656c3fd8a455dcaa8221041a386b88a217ed8dee57b999a892d4172a4af0c7",
+          "mode": 436
+        }
+      ]
+    },
+    "actual_restore": {
+      "pass_": true,
+      "files": 37,
+      "all_full_files_actually_written_fsynced_reread": true,
+      "full_episode_simultaneously_restored": true,
+      "archive_sha256": "bfbbcf12ddedc34a548da3ba45f2dc5d057c7a7f823518c3a41865b495f6cf33",
+      "raw_tar_sha256": "5f0d32aa3ec3581d8af0a1d2640ecec65a3fe6559738da855152c995f45cd087"
+    },
+    "unit_tests": 10,
+    "development_episodes": 5,
+    "all_4020_scalar_maxima_identical": true,
+    "development_replay_sha256": "178de3ff92c81b1a4821bc8d7d311228f5d13302fed871173e65b87999227ae6",
+    "actual_calibration_or_test_audit_started": false,
+    "H_s": 0,
+    "GOAL": "ACTIVE"
+  },
+  "development_replay": {
+    "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay_frozen.json",
+    "bytes": 2932,
+    "sha256": "178de3ff92c81b1a4821bc8d7d311228f5d13302fed871173e65b87999227ae6"
+  },
+  "restored_reader_replay": {
+    "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/restored_reader_development_replay.json",
+    "bytes": 1339,
+    "sha256": "722105ef4332b00a119c2e8474d9b641a2a34880af257aa2f0b26015e89b1453"
+  },
+  "development_results": {
+    "episodes": 5,
+    "frames": 3005,
+    "valid_origins": 2727,
+    "supported_origins": 1997,
+    "valid_error_scalars": 2192508,
+    "supported_error_scalars": 1605588,
+    "all_4020_scalar_maxima_identical": true,
+    "unique_unit_tests": 10,
+    "restored_source_unit_tests": 10,
+    "GT_error_or_filter_not_reconstructed": true
+  },
+  "commands_logs_exit_codes": [
+    {
+      "label": "development_raw_error_replay",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay.exit.json",
+        "bytes": 218,
+        "sha256": "41a1afb8b4d6fc31a370ec89e996a51d51f7c47a77f76fdc2d46b13c0d6d322e"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay.command.json",
+        "bytes": 900,
+        "sha256": "e109c1e6b68fdc852e3a8a83721eb07d148fa20ca3094d7b4c342476ddc89761"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay.log",
+        "bytes": 1996,
+        "sha256": "2b5ab9ff677232a08b56c36b9b5a926876a84ee769c0fd1ad66f480cf481ade0"
+      }
+    },
+    {
+      "label": "development_raw_error_replay_final",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay_final.exit.json",
+        "bytes": 219,
+        "sha256": "e3edfa638e56a837d000d9ec92c836767585967dd6deb82b82469aaaa45162ef"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay_final.command.json",
+        "bytes": 901,
+        "sha256": "a7c31ec794278eb2844d89c8beb3a37683aefee64163d767b89bcae2e5d6098c"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay_final.log",
+        "bytes": 1996,
+        "sha256": "2b5ab9ff677232a08b56c36b9b5a926876a84ee769c0fd1ad66f480cf481ade0"
+      }
+    },
+    {
+      "label": "development_raw_error_replay_frozen",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay_frozen.exit.json",
+        "bytes": 219,
+        "sha256": "93774dc3253e9ce24912036ebc34de70851785a592977ebe8cad18ba06fe4198"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay_frozen.command.json",
+        "bytes": 901,
+        "sha256": "fbf1729d50db3d38847616c42f8cf9f1c408fdde445d2903245abaa30054440b"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_raw_error_replay_frozen.log",
+        "bytes": 1996,
+        "sha256": "2b5ab9ff677232a08b56c36b9b5a926876a84ee769c0fd1ad66f480cf481ade0"
+      }
+    },
+    {
+      "label": "freeze_reader",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/freeze_reader.exit.json",
+        "bytes": 219,
+        "sha256": "60d94e077b6742373edea33e0138aed50eb803af4279a82336745a3f32036606"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/freeze_reader.command.json",
+        "bytes": 889,
+        "sha256": "dacc2bdceb628b9c74940bfff9cdb2d5f60b57cb95bd707ae86c0c78f35e96f2"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/freeze_reader.log",
+        "bytes": 117,
+        "sha256": "754f677f6d333746498b3a292d0dda5aeb692155e4bf4d25a4a5464375842bd5"
+      }
+    },
+    {
+      "label": "missing_initialize_reproduction",
+      "exit_code": 1,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/missing_initialize_reproduction.exit.json",
+        "bytes": 220,
+        "sha256": "dc3d0cda468e85108302c49cbd11b88a6ef01acc9b064bb8367ffc4ab602f6db"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/missing_initialize_reproduction.command.json",
+        "bytes": 991,
+        "sha256": "a63b25602bd47de79081d2b68121eb5b9029a0bc70ec679beca78648ff8c7865"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/missing_initialize_reproduction.log",
+        "bytes": 1524,
+        "sha256": "403e564ca7236665d2201f4a054d021c88da8b56c67a983233e98292a5f7ddcb"
+      }
+    },
+    {
+      "label": "restored_reader_development_replay",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/restored_reader_development_replay.exit.json",
+        "bytes": 218,
+        "sha256": "9fe8175e4bdd9537514f79c0cb75027592706764fce41e0e22df717ad45e1677"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/restored_reader_development_replay.command.json",
+        "bytes": 922,
+        "sha256": "5f8555faf0909105000d1a72c78ac38fab498b1226a17ae05226572a25d903a7"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/restored_reader_development_replay.log",
+        "bytes": 101,
+        "sha256": "a446481f2f23292d9d23d8d962dd114ecc64abf8a6883c2375ab3fce703fdf63"
+      }
+    },
+    {
+      "label": "restored_reader_unit_tests",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/restored_reader_unit_tests.exit.json",
+        "bytes": 219,
+        "sha256": "94b2b7fffe0ef335607530f2d954ef49f4b9ff13e44222a63ba214fc6da57e28"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/restored_reader_unit_tests.command.json",
+        "bytes": 1086,
+        "sha256": "3750e8b5898e6f85d6875fad357d1c372452227faf11f8fa0287fc6ba30ec61d"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/restored_reader_unit_tests.log",
+        "bytes": 1051,
+        "sha256": "d9b1a580a6bfa201516f6f01bf220db40501b6fa8366039a74b2cacf39405109"
+      }
+    },
+    {
+      "label": "unit_raw_trace_audit",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit.exit.json",
+        "bytes": 219,
+        "sha256": "6e7dd4d153be933d0b2890745ce971e87169b6af4b87e602a4e3e248d6b4895f"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit.command.json",
+        "bytes": 991,
+        "sha256": "a6125a9f649dfbf321cd57f57fa102af0a6eecb764b9328b95e1b2c1667639e2"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit.log",
+        "bytes": 852,
+        "sha256": "42aa243c2f6ceaabaa11f5f026027180fd3890950e0132194e200e18eeeeb338"
+      }
+    },
+    {
+      "label": "unit_raw_trace_audit_final",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit_final.exit.json",
+        "bytes": 220,
+        "sha256": "105492ea867094bcce74ec40ae38dc046952e045c948d528b7bad1260e3224cf"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit_final.command.json",
+        "bytes": 990,
+        "sha256": "27921f935c4c1f30cb3b08ba10a19d97549ea28dfc3100638b3a378fe4c334ff"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit_final.log",
+        "bytes": 944,
+        "sha256": "d6e9a0dee837d68824f3bd9ccaa2af18a3d03a95f1959512cacef3855c011426"
+      }
+    },
+    {
+      "label": "unit_raw_trace_audit_frozen",
+      "exit_code": 0,
+      "exit_record": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit_frozen.exit.json",
+        "bytes": 220,
+        "sha256": "b9e57ed3ad6e41f38fc22dde4f0c66e269ab9fb066e1582d8f7d0f8a58e770a4"
+      },
+      "command": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit_frozen.command.json",
+        "bytes": 991,
+        "sha256": "2669a22a403e31d1f6d7dcfb94acfb6e2c1a5f2d07d63953535001915dfb64a1"
+      },
+      "log": {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/unit_raw_trace_audit_frozen.log",
+        "bytes": 1051,
+        "sha256": "cc93c85c493d220238dfc5f032f3ecdebd59cd4026fe4ee5b7935468de5fe1d2"
+      }
+    }
+  ],
+  "preserved_failure": {
+    "label": "missing_initialize_reproduction",
+    "exit_code": 1,
+    "before_source_manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/before_initialize_guard/manifest.json",
+      "bytes": 282,
+      "sha256": "c481bcc49f9ecfea5cf50fd738018499a07a4b250add65c5d69011a9ad58f294"
+    }
+  },
+  "active_sequence": {
+    "phase": "COMPLETED",
+    "actual_proc_snapshots": [],
+    "all_command_handles_terminal": true,
+    "calibration_episodes": 495,
+    "test_episodes": 500,
+    "independent_raw495_and_raw500_complete": true,
+    "supervisor_exit_code": 0,
+    "sequence_completion_sha256": "2387b54b5787ad77ae6addf7bdcb1ce029834b1a42471d0cc89ad5ac781c71f6",
+    "no_new_cohort_or_test_start": true
+  },
+  "parent_frozen_184_sources_and_58_runtime_hashes_unchanged": false,
+  "remaining": [
+    "5mm usable relative-state and uncertainty qualification",
+    "complete observed owner/NMPC/contact execution",
+    "unseen controller/nonaligned/full upstream/fair common baselines costs ablations"
+  ],
+  "delivery_retention": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_delivery.literal.sjc",
+      "bytes": 566048,
+      "sha256": "b04be8645cb10f2657bcb0b9a472f00c95a986e3c39abfd44d047d26db8021c4"
+    },
+    "restore_receipt": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_delivery_restore_receipt.json",
+      "bytes": 11251,
+      "sha256": "a0a7c54620ab3989ec14492b606c36a7aea6fba11e14d358596358cbd2485512"
+    },
+    "sealed_evidence_index_sha256": "7d4fc5593aa8a81d640da0c16fac825d0342f896e2e2b4a7fa4f3c5f7437e98b",
+    "current_index_appends_retention_record": true,
+    "final_audit": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/development_delivery_final_audit.json",
+      "sha256": "bce4853e57c14b5fd8d6672c6091d2da1bd3d408af77e754f3464514165dfae6"
+    },
+    "final_audit_script": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/verify_development_delivery.py",
+      "sha256": "6ffe1952eb141722a0f775416c0164e95363fbe8f2a589c0e03bd1d57a65d5a9"
+    }
+  },
+  "before_calibration_completion_update": {
+    "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/before_calibration_completion_doc_update/docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json",
+    "bytes": 25343,
+    "sha256": "25da3616193ea98ba5f4d0dbecffb30d937a63fa2b3c78c6f807515a8dfb82c9"
+  },
+  "calibration_completion": {
+    "calibration_episodes": 495,
+    "all_support_and_original_case_restore_gates_passed": true,
+    "original_cohort_exit": {
+      "path": "/home/j/ws_aruco_landing/build/contact_singer_process_noise_calibration_20261017/calibration_cohort.exit.json",
+      "bytes": 219,
+      "sha256": "665f7b52c56885c468b5b0305c827af544076c9910e34b4f9dae09c20621aab4"
+    },
+    "complete_receipt": {
+      "path": "/home/j/ws_aruco_landing/build/contact_singer_process_noise_calibration_20261017/calibration_cohort_completed.json",
+      "bytes": 455,
+      "sha256": "78ace169f0345fb7337bc5a7ef5a7e9685459f3a71fcecf6191c415c48b9cd25"
+    },
+    "full_index": {
+      "path": "/home/j/ws_aruco_landing/build/contact_singer_process_noise_calibration_20261017/calibration_case_index.jsonl",
+      "bytes": 301707,
+      "sha256": "e7b08b5a1613285e79d306aecf926ceea8bdde9ecf50251fca73e93d406b1e47"
+    },
+    "artifact": {
+      "path": "/home/j/ws_aruco_landing/build/contact_singer_process_noise_calibration_20261017/calibration_artifact.json",
+      "bytes": 639221,
+      "sha256": "da020f2b387ec39bfebaac7d4099ac5bc864f79dc43ca6589e073ecd375dc67a"
+    },
+    "artifact_restore_receipt": {
+      "path": "/home/j/ws_aruco_landing/build/contact_singer_process_noise_calibration_20261017/calibration_artifact_restore_receipt.json",
+      "bytes": 1534,
+      "sha256": "bbf8513a8f4ef8380f701a8d9a5bab4dee0430b3bc90062ba4995909d027ab73"
+    },
+    "independent_raw_audit": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/calibration_raw_error_audit.json",
+      "bytes": 265956,
+      "sha256": "b4103083ea5ff27603d4dbb8d5aef619c5f08455e82d7ea252cf3f52fca60d85"
+    },
+    "independent_raw_exit": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/actual_calibration_raw_error_audit.exit.json",
+      "bytes": 218,
+      "sha256": "7cdab6d69924f2303d038833f0751b52b73a8d4dc828b685b5e8dfcd9c6c0a22"
+    },
+    "independent_raw_restore_receipt": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/calibration_raw_error_audit_restore_receipt.json",
+      "bytes": 3406,
+      "sha256": "20a42084207671e564c95ee90d195e4adb2b50937d8d1ded8f7d3fa59e8c7ccc"
+    },
+    "completion_metadata": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/calibration_completion_metadata.json",
+      "bytes": 9054,
+      "sha256": "90f70aa276c25e95ea067af25b17ae9a6bfdc1ead908b77fb324037fa29750be"
+    },
+    "verifier_source": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/verify_calibration_completion_metadata.py",
+      "bytes": 6097,
+      "sha256": "cce225d83355eb88b32031e0e5e229b181a57a50fe0bab920b88fe450e64be44"
+    },
+    "verifier_command_files": [
+      {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/verify_calibration_completion_metadata.command.json",
+        "bytes": 914,
+        "sha256": "8660ef4ee4507287d4f8569883ec182559494f47a4480e694027f4782326c273"
+      },
+      {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/verify_calibration_completion_metadata.exit.json",
+        "bytes": 220,
+        "sha256": "764a856d6a895628e5926ca740aafab2801d9c04d1a3b4cd6f51a9a828f6737b"
+      },
+      {
+        "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/verify_calibration_completion_metadata.log",
+        "bytes": 259,
+        "sha256": "b069f1a60f577071bbae237a3e58d83a3e10d10f38660fb1ac02e81256349af0"
+      }
+    ],
+    "current_scope": "CANONICAL_SIMULATION_EXACT_IMAGE_TIME_ODOMETRY_FINITE_EPISODE_201_GRID",
+    "H_s": 0,
+    "real_safety_probability": false
+  },
+  "additional_metadata_probe_failure": {
+    "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/source_count_probe_failure/manifest.json",
+    "bytes": 800,
+    "sha256": "8cb12c49c5805375d37b116f5433b22b88faf2b7e962edb14ed25ed7b6ed5dc8"
+  },
+  "completion_document_update_script": {
+    "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/update_calibration_completion_docs.py",
+    "bytes": 17233,
+    "sha256": "58a844c0be20d40a484df72c38eb21a5d2d58579ec4de684b3d6a5f8e9703e91"
+  },
+  "current_validation_scope": "495 calibration and independent raw audit complete; 500 prediction test running; H0, no controller/plant/continuous/runtime qualification",
+  "scope_at_prior_development_capture": {
+    "actual_calibration_audit_complete": false,
+    "actual_test_audit_complete": false,
+    "controller_or_plant_run": false,
+    "real_safety_probability": false,
+    "H_s": 0
+  },
+  "calibration_completion_delivery_command_prefix": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/finalize_calibration_completion_delivery",
+  "calibration_completion_delivery_retention": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/calibration_completion_delivery.literal.sjc",
+      "bytes": 857080,
+      "sha256": "6ce2ebe125936b5eca0cba463454f187f726bdd5b99b9d6f9a3d3f93eb8d1767"
+    },
+    "restore_receipt": {
+      "path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/calibration_completion_delivery_restore_receipt.json",
+      "bytes": 11797,
+      "sha256": "ea0de94ba4063b65e313f7413f8884798e543371fdee6451f8470ecffdc2c3de"
+    },
+    "sealed_evidence_index_sha256": "7e825e8e6518112ff0dd6b930b85c42fb4777ccc236cbf3678389c749a0dd58f",
+    "current_index_adds_only_this_retention_record": true
+  },
+  "parallel_execution": {
+    "captured_utc": "2026-10-18T07:20:55.562468+00:00",
+    "RUN": "/home/j/ws_aruco_landing/build/contact_frozen_test_parallel_20261018",
+    "amendment_sha256": "dc1babf5043a1d0145d9a8326efccae1c3c16bda2eaecb86713cdb3254b60c25",
+    "coordinator_pid": 799304,
+    "original_driver": {
+      "pid": 794375,
+      "state": "T",
+      "start_ticks": "78347503",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/j/ws_aruco_landing/build/contact_singer_process_noise_calibration_20261017/cohort_runner.py",
+        "--role",
+        "test"
+      ]
+    },
+    "parallel_exec_session_id": 4476,
+    "original_sequence_exec_session_id": 36447,
+    "workers": 4,
+    "existing_complete_at_dispatch": 186,
+    "reserved_for_original_seed": 1610100087,
+    "parallel_progress_at_capture": {
+      "completed_parallel": 20,
+      "target_parallel": 313,
+      "active": 4,
+      "dispatched": 24,
+      "statistical_failures": 0,
+      "operational_failures": [],
+      "elapsed_s": 168.146010067896,
+      "driver_pid": 794375,
+      "coordinator_pid": 799304,
+      "GOAL": "ACTIVE"
+    },
+    "original_index_prefix_sha256": "842fe3de913b7e10421952b8c48ba4300ee7e59b043b05c146430c07829fbb13",
+    "current_progress_requires_parallel_state_and_proc": true,
+    "authoritative500_and_raw500_still_required": true
+  },
+  "next_envelope_document_update": {
+    "captured_utc": "2026-10-18T07:42:22.748543+00:00",
+    "index": "docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json",
+    "before_snapshot_sha256": "e59d38995033263df372618b6437a64c3505047455029c9f865a785cdeed9562",
+    "scope": "conditional_math_only_H0_unregistered",
+    "note": "Current document hashes advance; earlier sealed snapshot and its historical retention statements remain evidence of that capture, not current document bytes."
+  },
+  "complete_statistical_and_timing_delivery": {
+    "captured_utc": "2026-10-18T08:07:45.923874+00:00",
+    "index": "docs/results/CONTACT_SOURCE_TIMING_LEDGER_EVIDENCE_INDEX.json",
+    "original_sequence_complete": true,
+    "independent_test500_complete": true,
+    "source_still_H0_unregistered": true,
+    "prior_index_sha256": "a992bbcef3476e4e402f813b77bd91b8105fe6ce886a24a5e75e08c599125f70"
+  },
+  "post_registration_worktree_transition": {
+    "registered_offline_joint": true,
+    "raw_Producer_H_s": 0,
+    "derived_offline_joint_H_max_s": 1,
+    "runtime_and_execution_qualified": false,
+    "old_statistical_source_current_tree_differences": [
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp",
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp",
+      "src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp",
+      "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp"
+    ],
+    "before_registration_sha256": {
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp": "cd89a7257e41bb8fee6cad32bb761c7dade862d293e1c3e0172cff3cce4c1041",
+      "src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp": "da000652abaa91f07de201614b24cdbbc63d3aa300ce8d827aa536034569ad4a",
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp": "d2e57516def0b48234e657541164014e33aac0042178f6cd6867c4d098d2cf5d",
+      "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp": "5f58247bf38047a31ce0efe588eb1445da9520396c63beab972103f540ca2af5"
+    },
+    "current_registered_sha256": {
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp": "fb9c0d7e8e0800b50e795aeb1d6005eb21278d6e66edbd62e489f06baaf65c60",
+      "src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp": "c1f89883cc9d88951e2a26f0e32c62d7dc17997af368a92403e40ccd02adc97c",
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp": "d625bf836582abc3ed715113feb677a964e4257925e01f04bd2d7318494654b1",
+      "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp": "0ba969d17bd3a233be62cf1ea9352375c4f7ea782a4d30b889a22cc52404b82d"
+    },
+    "historical_source_and_data_archives_unchanged": true,
+    "index": "docs/results/CONTACT_SELECTED_SOURCE_QUALIFICATION_EVIDENCE_INDEX.json"
+  },
+  "source_hash_flags_at_prior_delivery_capture": {
+    "parent_frozen_184_sources_and_58_runtime_hashes_unchanged": true
+  },
+  "historical_active_sequence_capture": {
+    "captured_utc": "2026-10-18T06:25:39.163694+00:00",
+    "actual_proc_snapshots": [
+      {
+        "pid": 783203,
+        "state": "S",
+        "start_ticks": "77258016",
+        "argv": "python3 /home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/continue_frozen_cohorts.py --calibration-pid 780586 --calibration-start-ticks 77061999"
+      },
+      {
+        "pid": 794375,
+        "state": "S",
+        "start_ticks": "78347503",
+        "argv": "/usr/bin/python3 /home/j/ws_aruco_landing/build/contact_singer_process_noise_calibration_20261017/cohort_runner.py --role test"
+      }
+    ],
+    "sequential_exec_session_id": 36447,
+    "original_calibration_exec_session_id": 60675,
+    "original_calibration_completed_exit_code": 0,
+    "original_calibration_handle_is_terminal": true,
+    "test_cohort_pid": 794375,
+    "test_start_ticks": "78347503",
+    "completed_test_at_capture": 58,
+    "expected_test": 500,
+    "test_failures_at_capture": 0,
+    "future_liveness_requires_poll_or_actual_process_check": true,
+    "sequence_state_path": "/home/j/ws_aruco_landing/build/contact_calibration_trace_audit_20261018/sequence_state.json",
+    "no_duplicate_cohort_or_freeze_or_test_start": true
+  },
+  "remaining_at_prior_module_capture": [
+    "Complete original fixed 500 test and independently audit all raw joint events, support gates and FAIL classes; seal/actually restore results without changing artifact or seeds.",
+    "Full continuous source/window/four-state/impact-NMPC/contact execution, unseen controller, nonaligned/full upstream timing and fair matrix remain unqualified."
+  ],
+  "current_user_pause_handoff": {
+    "user_requested": true,
+    "report": "docs/results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_VALIDATION.md",
+    "report_sha256": "378650da65dfe0a8b232c4e788f651dac7f76711878ebb94b4aa09a43891b687",
+    "new_development_operational_failures": 20,
+    "prior_sealed_snapshot_and_final_audit_not_rewritten": true
+  }
+}

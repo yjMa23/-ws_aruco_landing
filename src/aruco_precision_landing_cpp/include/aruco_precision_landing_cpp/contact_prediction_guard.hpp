@@ -155,10 +155,16 @@ public:
     "dd5d1b925e1988af94008a8c9b3f277b72ef6c7cde8507baad1594604edaf727";
   static constexpr const char * kSingerJointDerivedProofSha256 =
     "43728c1bad555fc19af2c1d0407d73a408a1f5d461aea5613eb6add78ca87a84";
+  static constexpr const char * kSelectedProcessNoiseArtifactSha256 =
+    "da020f2b387ec39bfebaac7d4099ac5bc864f79dc43ca6589e073ecd375dc67a";
+  static constexpr const char * kSelectedProcessNoiseQualificationSha256 =
+    "11089ed90cde24be67bb3b75fd5d2f22f562fdd40564997e2a68503a675b1239";
+  static constexpr const char * kSelectedProcessNoiseDerivedProofSha256 =
+    "81bcc962eb0899d21a6a2f3b01d585a596e9006194493c80e2f4dfa54e8ef11e";
   /** @brief 仅接纳固定仿真proof；哈希身份不替代loader的源认证。 */
   static bool registered_simulation_derived_proof(const std::string & sha)
   {return sha == kSimulationJointDerivedProofSha256 || sha == kControllerDevelopmentDerivedProofSha256 ||
-    sha == kSingerJointDerivedProofSha256;}
+    sha == kSingerJointDerivedProofSha256 || sha == kSelectedProcessNoiseDerivedProofSha256;}
   static constexpr double kSimulationJointMinimumPositionRadiusM = 0.05199825531284588;
   /**
    * @brief 创建明确epoch/domain/purpose；新仿真域只登记已独立验证的唯一derived proof。

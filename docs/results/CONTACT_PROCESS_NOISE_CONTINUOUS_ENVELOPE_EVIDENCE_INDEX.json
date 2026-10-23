@@ -1,0 +1,1875 @@
+{
+  "schema": 1,
+  "goal_status": "ACTIVE",
+  "landing_success": null,
+  "H_s": 0,
+  "module_status": "CONDITIONAL_ENVELOPE_DEVELOPMENT_VERIFIED_UNREGISTERED",
+  "source_and_document_sha256": {
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/calibration_bounds.hpp": "25135d3623218f62f34cf18613debcd2fda91f0e18fb4af9e57d00ac6ad5798a",
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope_export.cpp": "187266c5c1a6d6faf4a83551cf7838fcc942de5ab3d4d4ea8ce752fa900c531b",
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/generate_bounds.py": "1e3ba13b5c8d59d27ad53739c8ab4b5633cd3ba8be3ee58018e59381d0aa219d",
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/independent_replay.py": "5bc06482af4d680ed3cbed552bc84fe234308a1a590b0187cb2129412b60e47c",
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/CMakeLists.txt": "0d07dc89e6e197253371c3c99e9539162da2ade99dd4981a9e6d4551ebddc1b9",
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/test_independent_replay.py": "3d90f3f7c9c298cbc557280afd387fc6d37000dbb50b12c8a1cf61147104a1a5",
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope_test.cpp": "cbdf2d47c2aa2f6692153d9ef8910df2cb58d69e09396eb895ea21d88d9ccf0d",
+    "src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope.hpp": "05497d1353b1c58d82f56c5cad5b651864419b29a1163ca459d05c95ef929014",
+    "docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_VALIDATION.md": "017c1b1b7476edfa16f01a8eeea33470bc01232f832c985db1f1df1a187e64a5",
+    "docs/reference/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE.md": "e378cda8118ec89d6d55dec74a79eb4afc75ff0572b7d4403aa69408bbd6dc18",
+    "docs/guides/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_BUILD.md": "0918e182486e94eb4ceba374d23ce4d247842e24b16b28e1cc8aa21113087372",
+    "README.md": "16e3614ae7f3e88a80a502a3f7159f59e229b0a518057a0aacdb7de3c4c10603",
+    "src/aruco_precision_landing_cpp/README.md": "bb306ae7dbfe3b3f1d844c7a45811232740ef6fdbe8105a235a9c8f1d3b61e18",
+    "docs/guides/OPERATIONS.md": "13000d655164b52fc696dbcc253adc128927f2b42cc5fc05f555ffab21a7058b",
+    "docs/reference/SYSTEM_OVERVIEW.md": "4a62c9e31e06519a2df2ac5571ed52f62a68b22788ea3295e7c92b2016f21662",
+    "docs/plans/NEXT_DEVELOPMENT_PLAN.md": "64c1c1a88ff07a05164ed4f2d3af15db5221a2f5dcb6cd679bcdec940ab94f5a",
+    "docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md": "531bee9b6d813224636fc5c5ee0aa12e558d15db6d319b333a6b4eb7fc7da620",
+    "docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json": "00e05281cc70afb7c47b4f913355fd79e27c48dc79cc096225d431f38e2a5f3b",
+    "docs/results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json": "0be6afb912a3eabfbad2b5c6eaa5a857a0a764c3168d48aa561e7e02d475f6e7",
+    "docs/results/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_EVIDENCE_INDEX.json": "5703b9a114a22fdbf4c663221c3b34764d9ccf1b166221cc5595043e4b312c5a"
+  },
+  "source_retention": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/source.literal.sjc",
+      "bytes": 6336200,
+      "sha256": "8a009259f92e5a43eb9368a09c1c631edd733507e772ea24aca6d612a6237a26",
+      "raw_tar_sha256": "7077a915c3aee3726ea4499b3dcfd0fe99fe5387dddfcb59be01509f05e455b9",
+      "raw_tar_bytes": 10444800,
+      "rows": [
+        {
+          "name": "inputs/artifact.json",
+          "bytes": 639221,
+          "sha256": "da020f2b387ec39bfebaac7d4099ac5bc864f79dc43ca6589e073ecd375dc67a",
+          "mode": 436
+        },
+        {
+          "name": "inputs/coarse.bin",
+          "bytes": 9186777,
+          "sha256": "302b6034c002883d1cc5341867f54a2d84627165c6dbf982431e52f677363712",
+          "mode": 436
+        },
+        {
+          "name": "inputs/frame_meta.csv",
+          "bytes": 357105,
+          "sha256": "b7598ac025d6de9d7578e83522782692ec5990bf5a7fc704b508ea61b3a8c55e",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/guides/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_BUILD.md",
+          "bytes": 2155,
+          "sha256": "0918e182486e94eb4ceba374d23ce4d247842e24b16b28e1cc8aa21113087372",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/reference/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE.md",
+          "bytes": 3802,
+          "sha256": "e378cda8118ec89d6d55dec74a79eb4afc75ff0572b7d4403aa69408bbd6dc18",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp",
+          "bytes": 10143,
+          "sha256": "cd89a7257e41bb8fee6cad32bb761c7dade862d293e1c3e0172cff3cce4c1041",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_relative_state.hpp",
+          "bytes": 5697,
+          "sha256": "d2cc9e7623d3b2e97d67ab2c525660f1b7063f66fb5ab766ec62c1878c987f3c",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_uncertainty_tightening.hpp",
+          "bytes": 3913,
+          "sha256": "7919fa0f8dd43fdcecbda477e148186cb037deac237d2222af3f5bbe5c601ef4",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/coordinate_transform.hpp",
+          "bytes": 5392,
+          "sha256": "6c6537c08a2b9996f1456aec35eafc7378ab70cb310cbd5e6401dd98c3265410",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/deck_motion_estimator.hpp",
+          "bytes": 10208,
+          "sha256": "7503f29142c2812c001c100c6a3bf14d43dfc0cf74f03d6c3d96eab62cc1b838",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_nominal_model.hpp",
+          "bytes": 9715,
+          "sha256": "40448b9260622215a0a28968f201ca8c018989595caf4bdbe5987daaae686514",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_observed_common_offline/observed_common_source.hpp",
+          "bytes": 3083,
+          "sha256": "03d6cd3728137befc5f0f8307f4e9dcfa37ed71ad5cee29c6ec96bb5ab78e0b8",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_observed_prediction_offline/observed_prediction.hpp",
+          "bytes": 11386,
+          "sha256": "2f06072e45f5c357cbd7027d261cca47fa51a9189cbfbcedf4d85eb1a0e241b4",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/CMakeLists.txt",
+          "bytes": 781,
+          "sha256": "0d07dc89e6e197253371c3c99e9539162da2ade99dd4981a9e6d4551ebddc1b9",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/calibration_bounds.hpp",
+          "bytes": 18418,
+          "sha256": "25135d3623218f62f34cf18613debcd2fda91f0e18fb4af9e57d00ac6ad5798a",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope.hpp",
+          "bytes": 5758,
+          "sha256": "05497d1353b1c58d82f56c5cad5b651864419b29a1163ca459d05c95ef929014",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope_export.cpp",
+          "bytes": 6970,
+          "sha256": "187266c5c1a6d6faf4a83551cf7838fcc942de5ab3d4d4ea8ce752fa900c531b",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope_test.cpp",
+          "bytes": 4282,
+          "sha256": "cbdf2d47c2aa2f6692153d9ef8910df2cb58d69e09396eb895ea21d88d9ccf0d",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/generate_bounds.py",
+          "bytes": 1079,
+          "sha256": "1e3ba13b5c8d59d27ad53739c8ab4b5633cd3ba8be3ee58018e59381d0aa219d",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/independent_replay.py",
+          "bytes": 8479,
+          "sha256": "5bc06482af4d680ed3cbed552bc84fe234308a1a590b0187cb2129412b60e47c",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/test_independent_replay.py",
+          "bytes": 2083,
+          "sha256": "3d90f3f7c9c298cbc557280afd387fc6d37000dbb50b12c8a1cf61147104a1a5",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_singer_source_offline/singer_source.hpp",
+          "bytes": 6752,
+          "sha256": "c74ddae1bb53e59208da46c99bd8bdc71443d3e4e6c584ff80bb6c94e0a53b81",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_singer_translation_offline/singer_translation.hpp",
+          "bytes": 6107,
+          "sha256": "a2446b448d435fa0820405bdf4a14ffb99cfdee74671723c6a01d9b0ba83c66b",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_streamed_observation_offline/streamed_observation.hpp",
+          "bytes": 6049,
+          "sha256": "ee5c96f6e5ef7c441ecad4246aaad30ad122f0be10b4024735d80ff1272999df",
+          "mode": 436
+        },
+        {
+          "name": "source_manifest.json",
+          "bytes": 83320,
+          "sha256": "8aad1dd6690e94dd055f089b92c38a173a62033052df3a79334d6fc22083ecdf",
+          "mode": 436
+        }
+      ]
+    },
+    "actual_restore": {
+      "pass_": true,
+      "files": 25,
+      "all_full_files_actually_written_fsynced_reread": true,
+      "full_episode_simultaneously_restored": true,
+      "archive_sha256": "8a009259f92e5a43eb9368a09c1c631edd733507e772ea24aca6d612a6237a26",
+      "raw_tar_sha256": "7077a915c3aee3726ea4499b3dcfd0fe99fe5387dddfcb59be01509f05e455b9"
+    }
+  },
+  "output_retention": {
+    "archives": {
+      "primary_static": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/primary_static.literal.sjc",
+        "bytes": 25933504,
+        "sha256": "221454f61eeea7c7d4120149327ae2e08f7bf31033627688b1f2a3d558530fca",
+        "raw_tar_sha256": "34c6f443f43af8ba50b6c558bc5d525388c0c9338b2b133375423b08dfe004fa",
+        "raw_tar_bytes": 33935360,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30325,
+            "sha256": "173d1c2d12fc1f0910f412f178295b587c9f3709c3f521335045ebda1f3db71d",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3188838,
+            "sha256": "98dde966081103152b554d01be4793f46e471cb3f2dbb379c60f5b327875fc93",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30647660,
+            "sha256": "f374cebb5585ec6b3c28409d5e62cf6184ff1071e4d5154560a656d3c51a2196",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54094,
+            "sha256": "7c0952cc26b0daac9f6db57d68a493c58646aad9a8e9b8376b6662eef765ac87",
+            "mode": 436
+          }
+        ]
+      },
+      "primary_constant": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/primary_constant.literal.sjc",
+        "bytes": 25941616,
+        "sha256": "998cebcdb8041b2d9c2fc5d61f3cdceef6062b0f367c75f19d8a0a1576f59a6f",
+        "raw_tar_sha256": "a40322ae6990239b30edd68ab12267dff69423bb23a76f142e8d6c1631ecacd1",
+        "raw_tar_bytes": 34017280,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30340,
+            "sha256": "8b8488469539ce38a9d1e457112d0c669bfdf12717305a56907621e932b78a39",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3196838,
+            "sha256": "4f9d6af9785c562cccfcf8e315d353a3064521abb2f1f04f4c9f211783e23afa",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30724652,
+            "sha256": "5285a5615b0b2d15e20a4b26c7ead120f8e20985b615832b0db306ac7887d1fa",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54417,
+            "sha256": "53281f19f9ef289e4de0fc41e4443776acde554c81fe0349aba1f48dbfe73300",
+            "mode": 436
+          }
+        ]
+      },
+      "primary_heave": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/primary_heave.literal.sjc",
+        "bytes": 26065740,
+        "sha256": "bf4aede448336daa692702b888049270f5a15bb6c13d306ab297d520bd832b15",
+        "raw_tar_sha256": "42536e5375d0f6c03ffe7aed3a5c666370ad3095b1dcc943c5d10fbf61d994e8",
+        "raw_tar_bytes": 34109440,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30363,
+            "sha256": "d6a6b4c806e3295150c288dd42ae88768b54e1a3a4e3f57ca8721d43c6153be2",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3204838,
+            "sha256": "0d70e71e9ddd731ac17b9f59ac7e680489c7ce2425e8fc70cd1904ddb39a7364",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30801644,
+            "sha256": "f6dc7b6243beadc7cff840dfbb296485847ef68caa8a86e733ec6c7add18218e",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54424,
+            "sha256": "0698af6041a05af89b319fe43ac1060138b9a690dda070521a4a91c9c5bd59ea",
+            "mode": 436
+          }
+        ]
+      },
+      "primary_rollpitch": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/primary_rollpitch.literal.sjc",
+        "bytes": 26089196,
+        "sha256": "97772a2c4fa89ec6a36e2267a03acb6936b8fc7ba0e7051f9e8e91d2a704ad7e",
+        "raw_tar_sha256": "2f9999af2936b4c08a2b5a15316beb73064d6c9651d0185f3431ae674db09d4a",
+        "raw_tar_bytes": 34191360,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30388,
+            "sha256": "5377e56f916db4e07ebc9daf126e5382e112d6bc3a513d4eb0c39a12ba5b96ea",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3212838,
+            "sha256": "37ab5e998d83d1d1804c42d6d0b16e609562a3977df5fff7b58c80ec1d8bc156",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30878636,
+            "sha256": "521f83ee9d2142b11dbea193ec9f3c9a933c8767018b582733d1f77958418cf0",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54568,
+            "sha256": "db6f526a16929b0a28c4d84dbcdbcaffcd4bea1955a98420e1e4e98960139eb2",
+            "mode": 436
+          }
+        ]
+      },
+      "primary_combined": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/primary_combined.literal.sjc",
+        "bytes": 25888352,
+        "sha256": "553aef02737bc267428ab9517ca3b1a80fd996bac97a235f69da1020911fe94f",
+        "raw_tar_sha256": "3bcfff88ff8f512a44674c0c5f06550cc7ae1434f4ecec1840ce1b7951977c37",
+        "raw_tar_bytes": 34017280,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30340,
+            "sha256": "8b8488469539ce38a9d1e457112d0c669bfdf12717305a56907621e932b78a39",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3196838,
+            "sha256": "0b04a8fa77bcfdb5140c7e966bb53ac678531061e02e4fe82dd4adb84df707d1",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30724652,
+            "sha256": "87b641e62cf342a6c06a749dfdd4cb18073f8b358cd5d763ca5441c4f7011567",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54562,
+            "sha256": "4849365a603fabcf783e396923f234e7c8c55839d6c0ac973e62b303f123a8b1",
+            "mode": 436
+          }
+        ]
+      },
+      "secondary_static": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/secondary_static.literal.sjc",
+        "bytes": 25933496,
+        "sha256": "b34ca9349a10d91231e5fca2aacc0905d428942b989f8d5cff77a207ef878233",
+        "raw_tar_sha256": "711b47e14fa634eaa4edfc29d3c84959824fb3177221b60af977f70f80509fce",
+        "raw_tar_bytes": 33935360,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30325,
+            "sha256": "173d1c2d12fc1f0910f412f178295b587c9f3709c3f521335045ebda1f3db71d",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3188838,
+            "sha256": "98dde966081103152b554d01be4793f46e471cb3f2dbb379c60f5b327875fc93",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30647660,
+            "sha256": "f374cebb5585ec6b3c28409d5e62cf6184ff1071e4d5154560a656d3c51a2196",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 53678,
+            "sha256": "159ddb8de1793a3cd2537c95d1a3306551460c3ffb22ce34c052632cca913318",
+            "mode": 436
+          }
+        ]
+      },
+      "secondary_constant": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/secondary_constant.literal.sjc",
+        "bytes": 25941396,
+        "sha256": "596a58793a924d554b8682234cb4d443901c9d4bc756af6b727a6e5ca14716eb",
+        "raw_tar_sha256": "264466b05c050e8c81ec3bf2696c319b74c3f5022055f2d33d213c204687bf66",
+        "raw_tar_bytes": 34017280,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30340,
+            "sha256": "8b8488469539ce38a9d1e457112d0c669bfdf12717305a56907621e932b78a39",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3196838,
+            "sha256": "4f9d6af9785c562cccfcf8e315d353a3064521abb2f1f04f4c9f211783e23afa",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30724652,
+            "sha256": "5285a5615b0b2d15e20a4b26c7ead120f8e20985b615832b0db306ac7887d1fa",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 53858,
+            "sha256": "582922580df0e9e30e0ad2592ca6fab88905e2c02704606b258afbc3dea64da9",
+            "mode": 436
+          }
+        ]
+      },
+      "secondary_heave": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/secondary_heave.literal.sjc",
+        "bytes": 26065680,
+        "sha256": "eaf8c68f203178e5cdbc38ad6f4b650c218e307976f1ab570ace7cb2fa990018",
+        "raw_tar_sha256": "e5602b96a4d98269efa2d34dec7127111a961011e1ea2ce21698b456e279df6d",
+        "raw_tar_bytes": 34109440,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30363,
+            "sha256": "d6a6b4c806e3295150c288dd42ae88768b54e1a3a4e3f57ca8721d43c6153be2",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3204838,
+            "sha256": "0d70e71e9ddd731ac17b9f59ac7e680489c7ce2425e8fc70cd1904ddb39a7364",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30801644,
+            "sha256": "f6dc7b6243beadc7cff840dfbb296485847ef68caa8a86e733ec6c7add18218e",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54535,
+            "sha256": "ed53a6fa6ae0c9daf6c9b96e17d7ed06d2c781b71c015f880e1884894dcc789c",
+            "mode": 436
+          }
+        ]
+      },
+      "secondary_rollpitch": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/secondary_rollpitch.literal.sjc",
+        "bytes": 26089228,
+        "sha256": "d89e50150a20e46fc7d710e141769f756f82691f9bdd38f5641f424bcebee51e",
+        "raw_tar_sha256": "e2c7f94c2a612eafa802d7e2554521ba4d1cbb8e8275467a62adcdf74469b228",
+        "raw_tar_bytes": 34191360,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30388,
+            "sha256": "5377e56f916db4e07ebc9daf126e5382e112d6bc3a513d4eb0c39a12ba5b96ea",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3212838,
+            "sha256": "37ab5e998d83d1d1804c42d6d0b16e609562a3977df5fff7b58c80ec1d8bc156",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30878636,
+            "sha256": "521f83ee9d2142b11dbea193ec9f3c9a933c8767018b582733d1f77958418cf0",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54530,
+            "sha256": "e122c51339d7712f611d1ece9e8438fa7935e60c47d0018e9f1acb957de4f5cd",
+            "mode": 436
+          }
+        ]
+      },
+      "secondary_combined": {
+        "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/secondary_combined.literal.sjc",
+        "bytes": 25888464,
+        "sha256": "488ee94afbf84a2280c22e91803d7b44926e505e7c9d3428b3eca31e05101b3c",
+        "raw_tar_sha256": "afef3bf5133d0a742d04eb805792fe873f3ea4af70546c746488e6f00868c9d8",
+        "raw_tar_bytes": 34017280,
+        "rows": [
+          {
+            "name": "frames.csv",
+            "bytes": 30340,
+            "sha256": "8b8488469539ce38a9d1e457112d0c669bfdf12717305a56907621e932b78a39",
+            "mode": 436
+          },
+          {
+            "name": "motion_margins.bin",
+            "bytes": 3196838,
+            "sha256": "0b04a8fa77bcfdb5140c7e966bb53ac678531061e02e4fe82dd4adb84df707d1",
+            "mode": 436
+          },
+          {
+            "name": "points.bin",
+            "bytes": 30724652,
+            "sha256": "87b641e62cf342a6c06a749dfdd4cb18073f8b358cd5d763ca5441c4f7011567",
+            "mode": 436
+          },
+          {
+            "name": "timing.csv",
+            "bytes": 54771,
+            "sha256": "4e0f9bf090914581c0e72daf97babfbc7e10264703bf3536f5c77eb00d069683",
+            "mode": 436
+          }
+        ]
+      }
+    },
+    "actual_restores": {
+      "primary_static": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "221454f61eeea7c7d4120149327ae2e08f7bf31033627688b1f2a3d558530fca",
+        "raw_tar_sha256": "34c6f443f43af8ba50b6c558bc5d525388c0c9338b2b133375423b08dfe004fa"
+      },
+      "primary_constant": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "998cebcdb8041b2d9c2fc5d61f3cdceef6062b0f367c75f19d8a0a1576f59a6f",
+        "raw_tar_sha256": "a40322ae6990239b30edd68ab12267dff69423bb23a76f142e8d6c1631ecacd1"
+      },
+      "primary_heave": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "bf4aede448336daa692702b888049270f5a15bb6c13d306ab297d520bd832b15",
+        "raw_tar_sha256": "42536e5375d0f6c03ffe7aed3a5c666370ad3095b1dcc943c5d10fbf61d994e8"
+      },
+      "primary_rollpitch": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "97772a2c4fa89ec6a36e2267a03acb6936b8fc7ba0e7051f9e8e91d2a704ad7e",
+        "raw_tar_sha256": "2f9999af2936b4c08a2b5a15316beb73064d6c9651d0185f3431ae674db09d4a"
+      },
+      "primary_combined": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "553aef02737bc267428ab9517ca3b1a80fd996bac97a235f69da1020911fe94f",
+        "raw_tar_sha256": "3bcfff88ff8f512a44674c0c5f06550cc7ae1434f4ecec1840ce1b7951977c37"
+      },
+      "secondary_static": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "b34ca9349a10d91231e5fca2aacc0905d428942b989f8d5cff77a207ef878233",
+        "raw_tar_sha256": "711b47e14fa634eaa4edfc29d3c84959824fb3177221b60af977f70f80509fce"
+      },
+      "secondary_constant": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "596a58793a924d554b8682234cb4d443901c9d4bc756af6b727a6e5ca14716eb",
+        "raw_tar_sha256": "264466b05c050e8c81ec3bf2696c319b74c3f5022055f2d33d213c204687bf66"
+      },
+      "secondary_heave": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "eaf8c68f203178e5cdbc38ad6f4b650c218e307976f1ab570ace7cb2fa990018",
+        "raw_tar_sha256": "e5602b96a4d98269efa2d34dec7127111a961011e1ea2ce21698b456e279df6d"
+      },
+      "secondary_rollpitch": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "d89e50150a20e46fc7d710e141769f756f82691f9bdd38f5641f424bcebee51e",
+        "raw_tar_sha256": "e2c7f94c2a612eafa802d7e2554521ba4d1cbb8e8275467a62adcdf74469b228"
+      },
+      "secondary_combined": {
+        "pass_": true,
+        "files": 4,
+        "all_full_files_actually_written_fsynced_reread": true,
+        "full_episode_simultaneously_restored": true,
+        "archive_sha256": "488ee94afbf84a2280c22e91803d7b44926e505e7c9d3428b3eca31e05101b3c",
+        "raw_tar_sha256": "afef3bf5133d0a742d04eb805792fe873f3ea4af70546c746488e6f00868c9d8"
+      }
+    }
+  },
+  "commands_logs_exit_codes": {
+    "build_primary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "83c1fc2f6fa4701186078b84ca250a2ffb88e0280cd3ff43506dd5c1e08c2727",
+        ".exit.json": "4858a45547a013ad4e41f1ca96f579ac135a24556f206cbe97a427b1b37ecb1c",
+        ".log": "86891a60187268da3c37557cbb6bd353bc77f5dc59c08eaa289e6480f403edab"
+      }
+    },
+    "build_secondary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "fdc77cc1912291df2268d08b6781e0545fec41c431b9ebc12c98319655cb9301",
+        ".exit.json": "dc581f9ef7dac5c58ac77c505d41fa87365a34c22335beb25cc6780c2828832f",
+        ".log": "86891a60187268da3c37557cbb6bd353bc77f5dc59c08eaa289e6480f403edab"
+      }
+    },
+    "configure_primary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "098157842d95714b0eb3e9723a44fd61de870c7f145625da2ce8e29f98203cd3",
+        ".exit.json": "3fc63b569330db66ab16efd5b944b28a84779cb35baf5bffc674920d2fcbd472",
+        ".log": "2335689b11317d384e18a71d29e529ff22b3ac56d4e554f9886b3fe41ec7a14b"
+      }
+    },
+    "configure_secondary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "da5ec6f076c283c23a1d20fbf098b8683195882706ac0efdba529f2299152727",
+        ".exit.json": "7fad34671b161f62806aa4ff91b4225f09e78a60ed5fb33e15c76d6b1e393f03",
+        ".log": "3f6626f34c66af67538c50b80002449407a6ac78633d9e13103e13cb5ce3bc9f"
+      }
+    },
+    "export_primary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "40375a14d4ccec79f62b3a69bb3fd2426b81a34dd9a82bea2306aad9ff6bfe67",
+        ".exit.json": "29a86f49e61af9c36dd3ec752989705b50bf08c7731a44cd531e33bbed41a046",
+        ".log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "export_secondary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "dfba37cc32f78cd4fcba667ecfaa76671f8331c7d7239fa41d6f6214d414323f",
+        ".exit.json": "b8981b69db972714ac1d9093af04ee82dc8e86dfb7a77879fd8bf5221402e0d3",
+        ".log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "generate_bounds": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "e0c4e97848c0e488334fc92fc307f34ca087075ac9dc14e90a6b98fefecc22e8",
+        ".exit.json": "806900d64f05811598aad272b01d16df1fd4668200865c4cbe25b9e8e6188116",
+        ".log": "6c729e1763a056d3666e2dcfb015232c0cac604588a0ffb16589d9f65063738e"
+      }
+    },
+    "independent_math_guards": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "51a7a2f6ed1f0b162d30111473c871082ce6398cb319944349c2c3b2c7d03ba8",
+        ".exit.json": "ba52c1b711b13636b395d6f2ed70a7d84bd634852fc0f79c0b7b3c64ba789e13",
+        ".log": "5d8a174d448d59185fd227bcbab9c964e39b10a9c2e28965972cfb0c833dd854"
+      }
+    },
+    "independent_primary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "a355982e2fe51a0cf94d3f4e04ad699de0a687dadf8fb289b86c590d0171278d",
+        ".exit.json": "37588461780b804947c1ec36e47c35b0de5f503c4669867ae60e38d0857e8ddb",
+        ".log": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a"
+      }
+    },
+    "independent_secondary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "1565bc6f0e8a4eff9f1b02670d9dac842e111cb2bf23262942237e90e5bbe74a",
+        ".exit.json": "7acf6ee73dbdf0a4ac497b25a2a2fbedd01e7861cfe2b06bdc1f76670ffaa27e",
+        ".log": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a"
+      }
+    },
+    "related_primary_selected_source": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "3b690ae6f55e44d21927d50a52d53e2700d5e21cb368dfcf215fb066f8d5b838",
+        ".exit.json": "d51321dfce66afbc504b1b5601c2341459a237c8e48c4db49ce7bf311d1c3b88",
+        ".log": "753162ac13c40f78d27dccd929f6ea6c364bb0c445ad2e71ccf8865a6a07afec"
+      }
+    },
+    "related_secondary_selected_source": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "60e23ccabeac6c7874c1960fa24a6dc201d18a517e934edf86cfe384d5f299ff",
+        ".exit.json": "5f9b07669c69a6bcb8eabe69c868479146e1f6dcd5220ae5de8b9cf1a10326bc",
+        ".log": "4a131bb1f489003b5ec3ff41052253882a80ca5028a5333994ae1bd64f9ac85c"
+      }
+    },
+    "restored_build": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "7355e33a6e5dc0d63a12a7549417adae8708880ff12d7d34f7ccb47705c5b6f9",
+        ".exit.json": "5f2f2c1eeca7abb1a97e1eb9e4c43606501e8691cbfb1421c7330527480b2ec9",
+        ".log": "4f6ead77694bef2457fe595dd0fb59051712f8b2b7a458c820bcee5e1a4199c6"
+      }
+    },
+    "restored_configure": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "d13fe33c935e07825bf3ce35c9bb64811e828954ed20f82a783ec19625b8f9be",
+        ".exit.json": "6b2e021a63f7d277456da8d7965a84fdb219ea014f8ee0bff4c3c8613ddc6e63",
+        ".log": "aaa692363bd576bc6616646f3d0c67a37158b042e14ee981a206414f6f92f294"
+      }
+    },
+    "restored_cpp_guards": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "f8206d0c0c4411e9df69818d46d1a42bd1b05438d69adc6b8c401a044a0e7bba",
+        ".exit.json": "afd4f9bcb59d9fa2c1200b3b831c1cbae333c794947999609d36efc0ae7969e1",
+        ".log": "3dbfa36b8d459698a27a28055ab4a731226c40301f6856e82f8e9e14d4fb8bc1"
+      }
+    },
+    "restored_independent_primary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "bf55f7a3c1e2342f2d88ec8e38045e47ce85bf2cbb0a6821977fa16dcd7df613",
+        ".exit.json": "ea3e69bcafde0ea55b773a04b782f938f67ec8533feb393701c97e47e37aabae",
+        ".log": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a"
+      }
+    },
+    "restored_independent_secondary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "5b50d5e0c4a6449f32ad37fefc2a459456cf893e04083af04d0e8070e26c164e",
+        ".exit.json": "aed00547f078490027c13283a4ea750bd5fcce3f6f3d77df253087ab3a87f23f",
+        ".log": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a"
+      }
+    },
+    "restored_python_guards": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "a42bb3db1dc9189766fd13397cebc79d5fea3d7fdeafe35dbea6aac74af39d3e",
+        ".exit.json": "5ee5e2cac819b6d5f5e4829bc7d2e21a3aa903a4e0328bcbd6f16e57fbbe8b7c",
+        ".log": "5d8a174d448d59185fd227bcbab9c964e39b10a9c2e28965972cfb0c833dd854"
+      }
+    },
+    "retain_and_replay": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "5d1c0069f6fcac2886ece035b65a5a53a04630ec3df392a8cc26c25ca7b39573",
+        ".exit.json": "5f4c3d516158843dee974b89d96ce58a3c453361986683e4eddb7adaa54d6475",
+        ".log": "cc3fb12bfa82f5b6ae6653f3f038d10d3ee166a9c72a187307e27ea13a8e5b2f"
+      }
+    },
+    "test_primary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "25a114472a354f17b193bd1157c38ed9995c166b2df318400d7c5c5cd898f972",
+        ".exit.json": "fed309fbbd5707af354c973d37d69afc3b0aa6df650dc5fa301841832a031841",
+        ".log": "3dbfa36b8d459698a27a28055ab4a731226c40301f6856e82f8e9e14d4fb8bc1"
+      }
+    },
+    "test_secondary": {
+      "exit_code": 0,
+      "files": {
+        ".command.json": "14ce82b5e2995d039673f4bfd9002a95d89cfaad08f03772959275ea03e515d8",
+        ".exit.json": "aa87e5e4a8db8db99fe2f8147edf703ae9133094fe3d6aa0d161584a864f0e93",
+        ".log": "3dbfa36b8d459698a27a28055ab4a731226c40301f6856e82f8e9e14d4fb8bc1"
+      }
+    }
+  },
+  "ELF_sha256": {
+    "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/primary/continuous_envelope_test": "86343e4ae4b07a1d17ace691a85d4bf89ea478f87de4233628ed926b0537bbd6",
+    "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/primary/continuous_envelope_export": "1dcd5a756550a58b2284b0bd6ef9158a7dbbd12a6a8a6782b19e4cab82c291f8",
+    "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/secondary/continuous_envelope_test": "86343e4ae4b07a1d17ace691a85d4bf89ea478f87de4233628ed926b0537bbd6",
+    "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/secondary/continuous_envelope_export": "1dcd5a756550a58b2284b0bd6ef9158a7dbbd12a6a8a6782b19e4cab82c291f8",
+    "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/restored_build/continuous_envelope_test": "bad220e0863cdd02cd7a01eac7b64241cb4e46c513dfcfe529333d9d22fee290"
+  },
+  "linked_runtime_sha256": {
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128",
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": "3dd5511ae94785c9f921429b0f2b2f7aabb461b6f0e6de6dfdbef15f24bdfee6",
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": "b2cf6c33b74d2f22543b7a469a75b538911e690f769d0b238843a49465b83793",
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "41daf7836f7fce21a40ca63a00c5caf21b05a35a76ccc075d86f1716212cdf01"
+  },
+  "independent_reports": {
+    "primary": {
+      "pass_": true,
+      "scope": "conditional_math_only_unregistered",
+      "frames": 3005,
+      "points": 800797,
+      "conditional_domain": 1997,
+      "maximum_independent_difference": 8.881784197001252e-16,
+      "scenes": {
+        "static": {
+          "frames": 601,
+          "points": 159598,
+          "conditional_domain": 398,
+          "reasons": {
+            "UNSUPPORTED_ORIGIN": 57,
+            "STALE_OR_INVALID_AGE": 92,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 398,
+            "INVALID_PREDICTION": 54
+          }
+        },
+        "constant": {
+          "frames": 601,
+          "points": 159999,
+          "conditional_domain": 399,
+          "reasons": {
+            "INVALID_PREDICTION": 57,
+            "UNSUPPORTED_ORIGIN": 57,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 399,
+            "STALE_OR_INVALID_AGE": 88
+          }
+        },
+        "heave": {
+          "frames": 601,
+          "points": 160400,
+          "conditional_domain": 400,
+          "reasons": {
+            "UNSUPPORTED_ORIGIN": 57,
+            "STALE_OR_INVALID_AGE": 88,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 400,
+            "INVALID_PREDICTION": 56
+          }
+        },
+        "rollpitch": {
+          "frames": 601,
+          "points": 160801,
+          "conditional_domain": 401,
+          "reasons": {
+            "UNSUPPORTED_ORIGIN": 57,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 401,
+            "STALE_OR_INVALID_AGE": 89,
+            "INVALID_PREDICTION": 54
+          }
+        },
+        "combined": {
+          "frames": 601,
+          "points": 159999,
+          "conditional_domain": 399,
+          "reasons": {
+            "INVALID_PREDICTION": 57,
+            "UNSUPPORTED_ORIGIN": 57,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 399,
+            "STALE_OR_INVALID_AGE": 88
+          }
+        }
+      },
+      "timing_seconds": {
+        "input_read_parse_s": {
+          "n": 3005,
+          "mean": 4.3587943427620625e-06,
+          "P95": 7.8786e-06,
+          "P99": 4.353408000000001e-05,
+          "max": 0.000493458,
+          "above50ms": 0
+        },
+        "envelope_s": {
+          "n": 3005,
+          "mean": 0.00020707610282861896,
+          "P95": 0.00033914899999999996,
+          "P99": 0.00044231235999999996,
+          "max": 0.000516367,
+          "above50ms": 0
+        },
+        "through_output_s": {
+          "n": 3005,
+          "mean": 0.0006352486918469219,
+          "P95": 0.0010254245999999998,
+          "P99": 0.00131196536,
+          "max": 0.001581089,
+          "above50ms": 0
+        },
+        "through_cost_record_s": {
+          "n": 3005,
+          "mean": 0.0006356284708818636,
+          "P95": 0.0010259625999999998,
+          "P99": 0.0013128784400000002,
+          "max": 0.001581745,
+          "above50ms": 0
+        }
+      },
+      "H_s": 0,
+      "controller_or_plant": false,
+      "continuous_statistical_or_execution_qualified": false,
+      "landing_success": null,
+      "GOAL": "ACTIVE",
+      "inputs_sha256": {
+        "build/contact_singer_process_noise_calibration_20261017/development_export_primary_final/coarse.bin": "302b6034c002883d1cc5341867f54a2d84627165c6dbf982431e52f677363712",
+        "build/contact_singer_process_noise_calibration_20261017/development_export_primary_final/frame_meta.csv": "b7598ac025d6de9d7578e83522782692ec5990bf5a7fc704b508ea61b3a8c55e",
+        "build/contact_singer_process_noise_calibration_20261017/calibration_artifact.json": "da020f2b387ec39bfebaac7d4099ac5bc864f79dc43ca6589e073ecd375dc67a"
+      },
+      "reader_sha256": "5bc06482af4d680ed3cbed552bc84fe234308a1a590b0187cb2129412b60e47c"
+    },
+    "secondary": {
+      "pass_": true,
+      "scope": "conditional_math_only_unregistered",
+      "frames": 3005,
+      "points": 800797,
+      "conditional_domain": 1997,
+      "maximum_independent_difference": 8.881784197001252e-16,
+      "scenes": {
+        "static": {
+          "frames": 601,
+          "points": 159598,
+          "conditional_domain": 398,
+          "reasons": {
+            "UNSUPPORTED_ORIGIN": 57,
+            "STALE_OR_INVALID_AGE": 92,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 398,
+            "INVALID_PREDICTION": 54
+          }
+        },
+        "constant": {
+          "frames": 601,
+          "points": 159999,
+          "conditional_domain": 399,
+          "reasons": {
+            "INVALID_PREDICTION": 57,
+            "UNSUPPORTED_ORIGIN": 57,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 399,
+            "STALE_OR_INVALID_AGE": 88
+          }
+        },
+        "heave": {
+          "frames": 601,
+          "points": 160400,
+          "conditional_domain": 400,
+          "reasons": {
+            "UNSUPPORTED_ORIGIN": 57,
+            "STALE_OR_INVALID_AGE": 88,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 400,
+            "INVALID_PREDICTION": 56
+          }
+        },
+        "rollpitch": {
+          "frames": 601,
+          "points": 160801,
+          "conditional_domain": 401,
+          "reasons": {
+            "UNSUPPORTED_ORIGIN": 57,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 401,
+            "STALE_OR_INVALID_AGE": 89,
+            "INVALID_PREDICTION": 54
+          }
+        },
+        "combined": {
+          "frames": 601,
+          "points": 159999,
+          "conditional_domain": 399,
+          "reasons": {
+            "INVALID_PREDICTION": 57,
+            "UNSUPPORTED_ORIGIN": 57,
+            "CONDITIONAL_MATH_ONLY_H0_UNREGISTERED": 399,
+            "STALE_OR_INVALID_AGE": 88
+          }
+        }
+      },
+      "timing_seconds": {
+        "input_read_parse_s": {
+          "n": 3005,
+          "mean": 3.431373377703827e-06,
+          "P95": 7.5233999999999964e-06,
+          "P99": 1.1596520000000005e-05,
+          "max": 0.000145337,
+          "above50ms": 0
+        },
+        "envelope_s": {
+          "n": 3005,
+          "mean": 0.0002054957224625624,
+          "P95": 0.0003443077999999997,
+          "P99": 0.00046616388,
+          "max": 0.000523527,
+          "above50ms": 0
+        },
+        "through_output_s": {
+          "n": 3005,
+          "mean": 0.0007607502755407654,
+          "P95": 0.0010961761999999998,
+          "P99": 0.0013694845200000001,
+          "max": 0.112031639,
+          "above50ms": 4
+        },
+        "through_cost_record_s": {
+          "n": 3005,
+          "mean": 0.0007611121434276208,
+          "P95": 0.0010968488,
+          "P99": 0.00137010584,
+          "max": 0.112032197,
+          "above50ms": 4
+        }
+      },
+      "H_s": 0,
+      "controller_or_plant": false,
+      "continuous_statistical_or_execution_qualified": false,
+      "landing_success": null,
+      "GOAL": "ACTIVE",
+      "inputs_sha256": {
+        "build/contact_singer_process_noise_calibration_20261017/development_export_primary_final/coarse.bin": "302b6034c002883d1cc5341867f54a2d84627165c6dbf982431e52f677363712",
+        "build/contact_singer_process_noise_calibration_20261017/development_export_primary_final/frame_meta.csv": "b7598ac025d6de9d7578e83522782692ec5990bf5a7fc704b508ea61b3a8c55e",
+        "build/contact_singer_process_noise_calibration_20261017/calibration_artifact.json": "da020f2b387ec39bfebaac7d4099ac5bc864f79dc43ca6589e073ecd375dc67a"
+      },
+      "reader_sha256": "5bc06482af4d680ed3cbed552bc84fe234308a1a590b0187cb2129412b60e47c"
+    }
+  },
+  "preserved_probe_failures": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/read_only_probe_failures.json",
+  "frozen_sources_and_inputs_unchanged": false,
+  "all_original_FAIL_preserved": true,
+  "active_test_parallel_capture": {
+    "completed_parallel": 202,
+    "target_parallel": 313,
+    "active": 4,
+    "dispatched": 206,
+    "statistical_failures": 0,
+    "operational_failures": [],
+    "elapsed_s": 1454.8615956499707,
+    "driver_pid": 794375,
+    "coordinator_pid": 799304,
+    "GOAL": "ACTIVE"
+  },
+  "active_handles": {
+    "parallel": 4476,
+    "original_sequence": 36447
+  },
+  "continuous_joint_event_or_execution_qualified": false,
+  "runtime_registered": false,
+  "controller_or_plant": false,
+  "remaining": [
+    "5mm usable relative-state and uncertainty qualification",
+    "complete observed owner/NMPC/contact execution",
+    "unseen controller/nonaligned/full upstream/fair common baselines costs ablations"
+  ],
+  "delivery_retention": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/delivery_metadata.literal.sjc",
+      "bytes": 1540124,
+      "sha256": "53718405d3cd96a0206d44fa759b21c53b181a4ebcaf8824e1e9e9fc94bda809",
+      "raw_tar_sha256": "81966d36d203a439578d05a13dc8293e9fd00fd35da964d5d4f08f48add1d3fb",
+      "raw_tar_bytes": 4321280,
+      "rows": [
+        {
+          "name": "before_envelope_doc_update/README.md",
+          "bytes": 82361,
+          "sha256": "1cdd0a9e0ae507954fe25737726289a37b981390c26c0531aeaacacb767b93c7",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/docs/guides/OPERATIONS.md",
+          "bytes": 86137,
+          "sha256": "3dae51af84a6e2343dd1b780b068e21f7ba87c49d1ede9710e655f437b8e338d",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md",
+          "bytes": 38084,
+          "sha256": "c3505d2931a033d4b669503858eba998c787d405548892606b45ff028348a822",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+          "bytes": 48552,
+          "sha256": "4a107481ed2f6935383b7bc468a963ab38596d42dd4b3f9d2264f157829c28c5",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/docs/reference/SYSTEM_OVERVIEW.md",
+          "bytes": 344022,
+          "sha256": "723156f0101414494fe9d89175f2273fb408abec94c30dea9eef376ce9b792ab",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json",
+          "bytes": 33379,
+          "sha256": "e59d38995033263df372618b6437a64c3505047455029c9f865a785cdeed9562",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/docs/results/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_EVIDENCE_INDEX.json",
+          "bytes": 65669,
+          "sha256": "3599168f0bfa69e16e48dd67e9ccf6a23c6de0cb6d9cfc0bfca435d3fb177b4b",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/docs/results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json",
+          "bytes": 120070,
+          "sha256": "213381880a0d023573fe3254949044978ce7a8adc86c13d634f2114bc1f90219",
+          "mode": 436
+        },
+        {
+          "name": "before_envelope_doc_update/src/aruco_precision_landing_cpp/README.md",
+          "bytes": 79449,
+          "sha256": "8b44d6454826d5f5cc31f303982174b30889b66955fe5fc65da4bc6ca8c171b7",
+          "mode": 436
+        },
+        {
+          "name": "binaries/primary/CMakeCache.txt",
+          "bytes": 12978,
+          "sha256": "4b32814f17d163998e36d506cad8d64cce1720a2822137e1d398fee1f460b4e9",
+          "mode": 436
+        },
+        {
+          "name": "binaries/primary/compile_commands.json",
+          "bytes": 1238,
+          "sha256": "f6c7c0a75b36d238eaeb1932a121bdee1f9e2e263bfd07ec3e21867f4806c5e0",
+          "mode": 436
+        },
+        {
+          "name": "binaries/primary/continuous_envelope_export",
+          "bytes": 119584,
+          "sha256": "1dcd5a756550a58b2284b0bd6ef9158a7dbbd12a6a8a6782b19e4cab82c291f8",
+          "mode": 436
+        },
+        {
+          "name": "binaries/primary/continuous_envelope_test",
+          "bytes": 592232,
+          "sha256": "86343e4ae4b07a1d17ace691a85d4bf89ea478f87de4233628ed926b0537bbd6",
+          "mode": 436
+        },
+        {
+          "name": "binaries/restored_build/CMakeCache.txt",
+          "bytes": 13248,
+          "sha256": "5696547543ca7185063ba69f87b8f71ce57239a727e5bdd243d6cf989f46ab07",
+          "mode": 436
+        },
+        {
+          "name": "binaries/restored_build/continuous_envelope_test",
+          "bytes": 592232,
+          "sha256": "bad220e0863cdd02cd7a01eac7b64241cb4e46c513dfcfe529333d9d22fee290",
+          "mode": 436
+        },
+        {
+          "name": "binaries/secondary/CMakeCache.txt",
+          "bytes": 12984,
+          "sha256": "893f70dd636815d682199986868cdb35ea5b6b7735b9563af8bc8619905825c0",
+          "mode": 436
+        },
+        {
+          "name": "binaries/secondary/compile_commands.json",
+          "bytes": 1242,
+          "sha256": "f94ebca8e301139729b3508e3c1b81716e0b1af83ba0e7ea4bf63f6b52a4c5a5",
+          "mode": 436
+        },
+        {
+          "name": "binaries/secondary/continuous_envelope_export",
+          "bytes": 119584,
+          "sha256": "1dcd5a756550a58b2284b0bd6ef9158a7dbbd12a6a8a6782b19e4cab82c291f8",
+          "mode": 436
+        },
+        {
+          "name": "binaries/secondary/continuous_envelope_test",
+          "bytes": 592232,
+          "sha256": "86343e4ae4b07a1d17ace691a85d4bf89ea478f87de4233628ed926b0537bbd6",
+          "mode": 436
+        },
+        {
+          "name": "export_summaries/primary/summary.json",
+          "bytes": 137,
+          "sha256": "439d101b36c08386d861c568f7c7885daecfb8e17965b551b7d0e1b165a8ba99",
+          "mode": 436
+        },
+        {
+          "name": "export_summaries/secondary/summary.json",
+          "bytes": 137,
+          "sha256": "439d101b36c08386d861c568f7c7885daecfb8e17965b551b7d0e1b165a8ba99",
+          "mode": 436
+        },
+        {
+          "name": "repo/README.md",
+          "bytes": 82729,
+          "sha256": "7ba208c415dc55aabbc3efec3d1a08b436a766ab34c3f782a144b1a0a032f241",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/guides/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_BUILD.md",
+          "bytes": 2155,
+          "sha256": "0918e182486e94eb4ceba374d23ce4d247842e24b16b28e1cc8aa21113087372",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/guides/OPERATIONS.md",
+          "bytes": 86503,
+          "sha256": "1b8bb0da2078e39d5bd7364a521bdef7870bb0f9aaf3c8d9df1394871364a0f8",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md",
+          "bytes": 39570,
+          "sha256": "dd26a89dc974d041c48b932da1d4b8b88233b5aad6b059770211b87f41b6642b",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+          "bytes": 48741,
+          "sha256": "34f27969c7af47d75e3bcaeacb03060e8074e84054375a9062b85eb9c1705e0b",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/reference/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE.md",
+          "bytes": 3802,
+          "sha256": "e378cda8118ec89d6d55dec74a79eb4afc75ff0572b7d4403aa69408bbd6dc18",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/reference/SYSTEM_OVERVIEW.md",
+          "bytes": 345611,
+          "sha256": "a328052c4442d8075866592ce193c786d46b837403aa4b262dff08bff35dc837",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_CALIBRATION_TRACE_AUDIT_EVIDENCE_INDEX.json",
+          "bytes": 33892,
+          "sha256": "a992bbcef3476e4e402f813b77bd91b8105fe6ce886a24a5e75e08c599125f70",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_FROZEN_TEST_PARALLEL_EXECUTION_EVIDENCE_INDEX.json",
+          "bytes": 66182,
+          "sha256": "e66e95f389b999ab183e1cf4c16995d36ea0df6bf09861913b6079700f433484",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX.json",
+          "bytes": 44295,
+          "sha256": "d489f2399f250b1776f1edaadd0ad4f2379b63a6d9d4c894988a053432f2d5e9",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_VALIDATION.md",
+          "bytes": 4597,
+          "sha256": "b44d7c63e3aec9d1a3f9c380da9df76df4313d83e07a9081edcc5bd48421a630",
+          "mode": 436
+        },
+        {
+          "name": "repo/docs/results/CONTACT_SINGER_PROCESS_NOISE_CALIBRATION_EVIDENCE_INDEX.json",
+          "bytes": 120583,
+          "sha256": "737db4717e474f4b1b884212f07a7e734c708fd70a0f236f0a532b731ba9796e",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/README.md",
+          "bytes": 79823,
+          "sha256": "69b20211ce170af7f4cf42bc9fc769889997a691c8957851aad5a75a53d93a4a",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/CMakeLists.txt",
+          "bytes": 781,
+          "sha256": "0d07dc89e6e197253371c3c99e9539162da2ade99dd4981a9e6d4551ebddc1b9",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/calibration_bounds.hpp",
+          "bytes": 18418,
+          "sha256": "25135d3623218f62f34cf18613debcd2fda91f0e18fb4af9e57d00ac6ad5798a",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope.hpp",
+          "bytes": 5758,
+          "sha256": "05497d1353b1c58d82f56c5cad5b651864419b29a1163ca459d05c95ef929014",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope_export.cpp",
+          "bytes": 6970,
+          "sha256": "187266c5c1a6d6faf4a83551cf7838fcc942de5ab3d4d4ea8ce752fa900c531b",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/continuous_envelope_test.cpp",
+          "bytes": 4282,
+          "sha256": "cbdf2d47c2aa2f6692153d9ef8910df2cb58d69e09396eb895ea21d88d9ccf0d",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/generate_bounds.py",
+          "bytes": 1079,
+          "sha256": "1e3ba13b5c8d59d27ad53739c8ab4b5633cd3ba8be3ee58018e59381d0aa219d",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/independent_replay.py",
+          "bytes": 8479,
+          "sha256": "5bc06482af4d680ed3cbed552bc84fe234308a1a590b0187cb2129412b60e47c",
+          "mode": 436
+        },
+        {
+          "name": "repo/src/aruco_precision_landing_cpp/test/contact_process_noise_envelope_offline/test_independent_replay.py",
+          "bytes": 2083,
+          "sha256": "3d90f3f7c9c298cbc557280afd387fc6d37000dbb50b12c8a1cf61147104a1a5",
+          "mode": 436
+        },
+        {
+          "name": "run/all_output_archive_manifests.json",
+          "bytes": 11107,
+          "sha256": "aa08ed7780b1314c120aaa020d8e5d2bfd5b2781dee79c00b8af71154f964f79",
+          "mode": 436
+        },
+        {
+          "name": "run/all_output_restore_receipts.json",
+          "bytes": 3535,
+          "sha256": "90d8f05ee1dbfbd5bb20a7c988fc605831d08708e0a73568f5c34d9f46e09364",
+          "mode": 436
+        },
+        {
+          "name": "run/build_primary.command.json",
+          "bytes": 903,
+          "sha256": "83c1fc2f6fa4701186078b84ca250a2ffb88e0280cd3ff43506dd5c1e08c2727",
+          "mode": 436
+        },
+        {
+          "name": "run/build_primary.exit.json",
+          "bytes": 218,
+          "sha256": "4858a45547a013ad4e41f1ca96f579ac135a24556f206cbe97a427b1b37ecb1c",
+          "mode": 436
+        },
+        {
+          "name": "run/build_primary.log",
+          "bytes": 404,
+          "sha256": "86891a60187268da3c37557cbb6bd353bc77f5dc59c08eaa289e6480f403edab",
+          "mode": 436
+        },
+        {
+          "name": "run/build_secondary.command.json",
+          "bytes": 905,
+          "sha256": "fdc77cc1912291df2268d08b6781e0545fec41c431b9ebc12c98319655cb9301",
+          "mode": 436
+        },
+        {
+          "name": "run/build_secondary.exit.json",
+          "bytes": 218,
+          "sha256": "dc581f9ef7dac5c58ac77c505d41fa87365a34c22335beb25cc6780c2828832f",
+          "mode": 436
+        },
+        {
+          "name": "run/build_secondary.log",
+          "bytes": 404,
+          "sha256": "86891a60187268da3c37557cbb6bd353bc77f5dc59c08eaa289e6480f403edab",
+          "mode": 436
+        },
+        {
+          "name": "run/configure_primary.command.json",
+          "bytes": 1055,
+          "sha256": "098157842d95714b0eb3e9723a44fd61de870c7f145625da2ce8e29f98203cd3",
+          "mode": 436
+        },
+        {
+          "name": "run/configure_primary.exit.json",
+          "bytes": 218,
+          "sha256": "3fc63b569330db66ab16efd5b944b28a84779cb35baf5bffc674920d2fcbd472",
+          "mode": 436
+        },
+        {
+          "name": "run/configure_primary.log",
+          "bytes": 513,
+          "sha256": "2335689b11317d384e18a71d29e529ff22b3ac56d4e554f9886b3fe41ec7a14b",
+          "mode": 436
+        },
+        {
+          "name": "run/configure_secondary.command.json",
+          "bytes": 1058,
+          "sha256": "da5ec6f076c283c23a1d20fbf098b8683195882706ac0efdba529f2299152727",
+          "mode": 436
+        },
+        {
+          "name": "run/configure_secondary.exit.json",
+          "bytes": 218,
+          "sha256": "7fad34671b161f62806aa4ff91b4225f09e78a60ed5fb33e15c76d6b1e393f03",
+          "mode": 436
+        },
+        {
+          "name": "run/configure_secondary.log",
+          "bytes": 515,
+          "sha256": "3f6626f34c66af67538c50b80002449407a6ac78633d9e13103e13cb5ce3bc9f",
+          "mode": 436
+        },
+        {
+          "name": "run/export_primary.command.json",
+          "bytes": 1221,
+          "sha256": "40375a14d4ccec79f62b3a69bb3fd2426b81a34dd9a82bea2306aad9ff6bfe67",
+          "mode": 436
+        },
+        {
+          "name": "run/export_primary.exit.json",
+          "bytes": 217,
+          "sha256": "29a86f49e61af9c36dd3ec752989705b50bf08c7731a44cd531e33bbed41a046",
+          "mode": 436
+        },
+        {
+          "name": "run/export_primary.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mode": 436
+        },
+        {
+          "name": "run/export_secondary.command.json",
+          "bytes": 1225,
+          "sha256": "dfba37cc32f78cd4fcba667ecfaa76671f8331c7d7239fa41d6f6214d414323f",
+          "mode": 436
+        },
+        {
+          "name": "run/export_secondary.exit.json",
+          "bytes": 218,
+          "sha256": "b8981b69db972714ac1d9093af04ee82dc8e86dfb7a77879fd8bf5221402e0d3",
+          "mode": 436
+        },
+        {
+          "name": "run/export_secondary.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mode": 436
+        },
+        {
+          "name": "run/generate_bounds.command.json",
+          "bytes": 1077,
+          "sha256": "e0c4e97848c0e488334fc92fc307f34ca087075ac9dc14e90a6b98fefecc22e8",
+          "mode": 436
+        },
+        {
+          "name": "run/generate_bounds.exit.json",
+          "bytes": 220,
+          "sha256": "806900d64f05811598aad272b01d16df1fd4668200865c4cbe25b9e8e6188116",
+          "mode": 436
+        },
+        {
+          "name": "run/generate_bounds.log",
+          "bytes": 95,
+          "sha256": "6c729e1763a056d3666e2dcfb015232c0cac604588a0ffb16589d9f65063738e",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_math_guards.command.json",
+          "bytes": 925,
+          "sha256": "51a7a2f6ed1f0b162d30111473c871082ce6398cb319944349c2c3b2c7d03ba8",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_math_guards.exit.json",
+          "bytes": 218,
+          "sha256": "ba52c1b711b13636b395d6f2ed70a7d84bd634852fc0f79c0b7b3c64ba789e13",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_math_guards.log",
+          "bytes": 102,
+          "sha256": "5d8a174d448d59185fd227bcbab9c964e39b10a9c2e28965972cfb0c833dd854",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_primary.command.json",
+          "bytes": 1454,
+          "sha256": "a355982e2fe51a0cf94d3f4e04ad699de0a687dadf8fb289b86c590d0171278d",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_primary.exit.json",
+          "bytes": 218,
+          "sha256": "37588461780b804947c1ec36e47c35b0de5f503c4669867ae60e38d0857e8ddb",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_primary.json",
+          "bytes": 3253,
+          "sha256": "a7a9c720ac67b193c9211497f913adc940daa2a2a208ca506d09228cf1312a09",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_primary.log",
+          "bytes": 135,
+          "sha256": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_secondary.command.json",
+          "bytes": 1457,
+          "sha256": "1565bc6f0e8a4eff9f1b02670d9dac842e111cb2bf23262942237e90e5bbe74a",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_secondary.exit.json",
+          "bytes": 218,
+          "sha256": "7acf6ee73dbdf0a4ac497b25a2a2fbedd01e7861cfe2b06bdc1f76670ffaa27e",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_secondary.json",
+          "bytes": 3245,
+          "sha256": "82ce94caee9eada9ed79d71ff68de2359a75397c9fdf5fe4f0bbb9c077d8f4e1",
+          "mode": 436
+        },
+        {
+          "name": "run/independent_secondary.log",
+          "bytes": 135,
+          "sha256": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a",
+          "mode": 436
+        },
+        {
+          "name": "run/read_only_probe_failures.json",
+          "bytes": 900,
+          "sha256": "c62e00203236117dc4726c3d315ef24234ea6aa4a335fca195046c96326984b1",
+          "mode": 436
+        },
+        {
+          "name": "run/related_primary_selected_source.command.json",
+          "bytes": 955,
+          "sha256": "3b690ae6f55e44d21927d50a52d53e2700d5e21cb368dfcf215fb066f8d5b838",
+          "mode": 436
+        },
+        {
+          "name": "run/related_primary_selected_source.exit.json",
+          "bytes": 217,
+          "sha256": "d51321dfce66afbc504b1b5601c2341459a237c8e48c4db49ce7bf311d1c3b88",
+          "mode": 436
+        },
+        {
+          "name": "run/related_primary_selected_source.log",
+          "bytes": 751,
+          "sha256": "753162ac13c40f78d27dccd929f6ea6c364bb0c445ad2e71ccf8865a6a07afec",
+          "mode": 436
+        },
+        {
+          "name": "run/related_secondary_selected_source.command.json",
+          "bytes": 956,
+          "sha256": "60e23ccabeac6c7874c1960fa24a6dc201d18a517e934edf86cfe384d5f299ff",
+          "mode": 436
+        },
+        {
+          "name": "run/related_secondary_selected_source.exit.json",
+          "bytes": 218,
+          "sha256": "5f9b07669c69a6bcb8eabe69c868479146e1f6dcd5220ae5de8b9cf1a10326bc",
+          "mode": 436
+        },
+        {
+          "name": "run/related_secondary_selected_source.log",
+          "bytes": 751,
+          "sha256": "4a131bb1f489003b5ec3ff41052253882a80ca5028a5333994ae1bd64f9ac85c",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_build.command.json",
+          "bytes": 981,
+          "sha256": "7355e33a6e5dc0d63a12a7549417adae8708880ff12d7d34f7ccb47705c5b6f9",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_build.exit.json",
+          "bytes": 217,
+          "sha256": "5f2f2c1eeca7abb1a97e1eb9e4c43606501e8691cbfb1421c7330527480b2ec9",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_build.log",
+          "bytes": 198,
+          "sha256": "4f6ead77694bef2457fe595dd0fb59051712f8b2b7a458c820bcee5e1a4199c6",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_configure.command.json",
+          "bytes": 1136,
+          "sha256": "d13fe33c935e07825bf3ce35c9bb64811e828954ed20f82a783ec19625b8f9be",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_configure.exit.json",
+          "bytes": 218,
+          "sha256": "6b2e021a63f7d277456da8d7965a84fdb219ea014f8ee0bff4c3c8613ddc6e63",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_configure.log",
+          "bytes": 520,
+          "sha256": "aaa692363bd576bc6616646f3d0c67a37158b042e14ee981a206414f6f92f294",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_cpp_guards.command.json",
+          "bytes": 919,
+          "sha256": "f8206d0c0c4411e9df69818d46d1a42bd1b05438d69adc6b8c401a044a0e7bba",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_cpp_guards.exit.json",
+          "bytes": 221,
+          "sha256": "afd4f9bcb59d9fa2c1200b3b831c1cbae333c794947999609d36efc0ae7969e1",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_cpp_guards.log",
+          "bytes": 1155,
+          "sha256": "3dbfa36b8d459698a27a28055ab4a731226c40301f6856e82f8e9e14d4fb8bc1",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_primary.command.json",
+          "bytes": 1652,
+          "sha256": "bf55f7a3c1e2342f2d88ec8e38045e47ce85bf2cbb0a6821977fa16dcd7df613",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_primary.exit.json",
+          "bytes": 217,
+          "sha256": "ea3e69bcafde0ea55b773a04b782f938f67ec8533feb393701c97e47e37aabae",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_primary.json",
+          "bytes": 3289,
+          "sha256": "797359a2b6d25c1a70885ac05a13c9028ca0b1862fc4bbd8954e1390f97b64f4",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_primary.log",
+          "bytes": 135,
+          "sha256": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_secondary.command.json",
+          "bytes": 1656,
+          "sha256": "5b50d5e0c4a6449f32ad37fefc2a459456cf893e04083af04d0e8070e26c164e",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_secondary.exit.json",
+          "bytes": 217,
+          "sha256": "aed00547f078490027c13283a4ea750bd5fcce3f6f3d77df253087ab3a87f23f",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_secondary.json",
+          "bytes": 3281,
+          "sha256": "9a1136b52bb637f475e06cdd30c04d26de82f291a1271d43837bc7ffefdf3ee4",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_independent_secondary.log",
+          "bytes": 135,
+          "sha256": "c258476b2978b048981b525b20cc2056db6d5aab11e425f5013af202de462e9a",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_python_guards.command.json",
+          "bytes": 1027,
+          "sha256": "a42bb3db1dc9189766fd13397cebc79d5fea3d7fdeafe35dbea6aac74af39d3e",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_python_guards.exit.json",
+          "bytes": 219,
+          "sha256": "5ee5e2cac819b6d5f5e4829bc7d2e21a3aa903a4e0328bcbd6f16e57fbbe8b7c",
+          "mode": 436
+        },
+        {
+          "name": "run/restored_python_guards.log",
+          "bytes": 102,
+          "sha256": "5d8a174d448d59185fd227bcbab9c964e39b10a9c2e28965972cfb0c833dd854",
+          "mode": 436
+        },
+        {
+          "name": "run/retain_and_replay.command.json",
+          "bytes": 890,
+          "sha256": "5d1c0069f6fcac2886ece035b65a5a53a04630ec3df392a8cc26c25ca7b39573",
+          "mode": 436
+        },
+        {
+          "name": "run/retain_and_replay.exit.json",
+          "bytes": 217,
+          "sha256": "5f4c3d516158843dee974b89d96ce58a3c453361986683e4eddb7adaa54d6475",
+          "mode": 436
+        },
+        {
+          "name": "run/retain_and_replay.log",
+          "bytes": 1916,
+          "sha256": "cc3fb12bfa82f5b6ae6653f3f038d10d3ee166a9c72a187307e27ea13a8e5b2f",
+          "mode": 436
+        },
+        {
+          "name": "run/retain_and_replay.py",
+          "bytes": 6931,
+          "sha256": "0122d9ea7a2957d13615da673cf8f6c094e470693e716d015e3a657da5df5e76",
+          "mode": 436
+        },
+        {
+          "name": "run/retained_replay_verified.json",
+          "bytes": 24996,
+          "sha256": "36e7b2d0cd8d529ca2cf518be882adbd064174aa5303e3e5fad903d70f1fb398",
+          "mode": 436
+        },
+        {
+          "name": "run/run.py",
+          "bytes": 1023,
+          "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33",
+          "mode": 436
+        },
+        {
+          "name": "run/seal_delivery.command.json",
+          "bytes": 885,
+          "sha256": "56f3b8bddd8d8ef5c6552a094da2ff061bf51871375f6414c2d0deda4175883d",
+          "mode": 436
+        },
+        {
+          "name": "run/seal_delivery.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "mode": 436
+        },
+        {
+          "name": "run/seal_delivery.py",
+          "bytes": 5758,
+          "sha256": "3c3fdcca0c0af86873b94cb65aeb4bf68660996915f8ac78821de6928e86373a",
+          "mode": 436
+        },
+        {
+          "name": "run/source_archive_manifest.json",
+          "bytes": 6332,
+          "sha256": "f7f8c305c999da66e8650b88a9458e52652368ff414f14659f49fd906b8ba28a",
+          "mode": 436
+        },
+        {
+          "name": "run/source_restore_receipt.json",
+          "bytes": 317,
+          "sha256": "c8c7a42fb020d783837ffe081698f0fe2e37039a2e2d30eeb0827d70da8c89e0",
+          "mode": 436
+        },
+        {
+          "name": "run/test_primary.command.json",
+          "bytes": 889,
+          "sha256": "25a114472a354f17b193bd1157c38ed9995c166b2df318400d7c5c5cd898f972",
+          "mode": 436
+        },
+        {
+          "name": "run/test_primary.exit.json",
+          "bytes": 221,
+          "sha256": "fed309fbbd5707af354c973d37d69afc3b0aa6df650dc5fa301841832a031841",
+          "mode": 436
+        },
+        {
+          "name": "run/test_primary.log",
+          "bytes": 1155,
+          "sha256": "3dbfa36b8d459698a27a28055ab4a731226c40301f6856e82f8e9e14d4fb8bc1",
+          "mode": 436
+        },
+        {
+          "name": "run/test_secondary.command.json",
+          "bytes": 889,
+          "sha256": "14ce82b5e2995d039673f4bfd9002a95d89cfaad08f03772959275ea03e515d8",
+          "mode": 436
+        },
+        {
+          "name": "run/test_secondary.exit.json",
+          "bytes": 221,
+          "sha256": "aa87e5e4a8db8db99fe2f8147edf703ae9133094fe3d6aa0d161584a864f0e93",
+          "mode": 436
+        },
+        {
+          "name": "run/test_secondary.log",
+          "bytes": 1155,
+          "sha256": "3dbfa36b8d459698a27a28055ab4a731226c40301f6856e82f8e9e14d4fb8bc1",
+          "mode": 436
+        },
+        {
+          "name": "run/two_build_output_parity.json",
+          "bytes": 1622,
+          "sha256": "6bae5ec01deb4b255c779c26a89dfc45c3c1caee611b3a916667c9c5963b7b71",
+          "mode": 436
+        },
+        {
+          "name": "run/update_delivery_docs.command.json",
+          "bytes": 892,
+          "sha256": "2ec637bf0dfe29237a05e27352bfd66661fcb90b38dd0befabaeddb6459af0b8",
+          "mode": 436
+        },
+        {
+          "name": "run/update_delivery_docs.exit.json",
+          "bytes": 218,
+          "sha256": "c005b87ad5eb98a06e6a251c51e5384b43e7cef5295dd2c0e10e8c13c5b604a4",
+          "mode": 436
+        },
+        {
+          "name": "run/update_delivery_docs.log",
+          "bytes": 173,
+          "sha256": "9603e3a89e4941a247852a8372a7cabc68ce4b753c1524274da990f342c62299",
+          "mode": 436
+        },
+        {
+          "name": "run/update_delivery_docs.py",
+          "bytes": 11934,
+          "sha256": "b1289ba87bf4268c81ef908ce99fad890d4e1e9d1c0a9e08563d35f61f5e8aee",
+          "mode": 436
+        }
+      ]
+    },
+    "actual_restore": {
+      "pass_": true,
+      "files": 125,
+      "all_full_files_actually_written_fsynced_reread": true,
+      "full_episode_simultaneously_restored": true,
+      "archive_sha256": "53718405d3cd96a0206d44fa759b21c53b181a4ebcaf8824e1e9e9fc94bda809",
+      "raw_tar_sha256": "81966d36d203a439578d05a13dc8293e9fd00fd35da964d5d4f08f48add1d3fb"
+    },
+    "sealed_index_difference": "Only delivery_retention and successful_duplicate_export_reclamation are added after this sealed index snapshot."
+  },
+  "successful_duplicate_export_reclamation": {
+    "receipt": "/home/j/ws_aruco_landing/build/contact_process_noise_envelope_20261018/successful_duplicate_export_reclamation.json",
+    "sha256": "9e83663ecbd616ac458c97b53e507b849874ee26b29e6414e4a3539c3b8a2b26",
+    "files": 42,
+    "bytes": 340402091,
+    "complete_current_payload": "restored_primary and restored_secondary plus delivery_metadata_restored/export_summaries; archives retained"
+  },
+  "complete_statistical_and_timing_delivery": {
+    "captured_utc": "2026-10-18T08:07:45.923874+00:00",
+    "index": "docs/results/CONTACT_SOURCE_TIMING_LEDGER_EVIDENCE_INDEX.json",
+    "original_sequence_complete": true,
+    "independent_test500_complete": true,
+    "source_still_H0_unregistered": true,
+    "prior_index_sha256": "061095a90a74b935dfbba3a53f95048e98d9de1d5a523b96506871ce4355e9c3"
+  },
+  "post_registration_worktree_transition": {
+    "registered_offline_joint": true,
+    "raw_Producer_H_s": 0,
+    "derived_offline_joint_H_max_s": 1,
+    "runtime_and_execution_qualified": false,
+    "old_statistical_source_current_tree_differences": [
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp",
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp",
+      "src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp",
+      "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp"
+    ],
+    "before_registration_sha256": {
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp": "cd89a7257e41bb8fee6cad32bb761c7dade862d293e1c3e0172cff3cce4c1041",
+      "src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp": "da000652abaa91f07de201614b24cdbbc63d3aa300ce8d827aa536034569ad4a",
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp": "d2e57516def0b48234e657541164014e33aac0042178f6cd6867c4d098d2cf5d",
+      "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp": "5f58247bf38047a31ce0efe588eb1445da9520396c63beab972103f540ca2af5"
+    },
+    "current_registered_sha256": {
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_prediction_guard.hpp": "fb9c0d7e8e0800b50e795aeb1d6005eb21278d6e66edbd62e489f06baaf65c60",
+      "src/aruco_precision_landing_cpp/src/contact_prediction_guard.cpp": "c1f89883cc9d88951e2a26f0e32c62d7dc17997af368a92403e40ccd02adc97c",
+      "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp": "d625bf836582abc3ed715113feb677a964e4257925e01f04bd2d7318494654b1",
+      "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp": "0ba969d17bd3a233be62cf1ea9352375c4f7ea782a4d30b889a22cc52404b82d"
+    },
+    "historical_source_and_data_archives_unchanged": true,
+    "index": "docs/results/CONTACT_SELECTED_SOURCE_QUALIFICATION_EVIDENCE_INDEX.json"
+  },
+  "source_hash_flags_at_prior_delivery_capture": {
+    "frozen_sources_and_inputs_unchanged": true
+  },
+  "remaining_at_prior_module_capture": [
+    "complete original fixed500 and raw500 audit/seal",
+    "continuous source identity/full motion/execution qualification",
+    "general windows and owner NMPC complete observed control",
+    "unseen controller, nonaligned delays and full upstream timing",
+    "common baseline three costs necessary ablations and actual contact/rebound/dwell"
+  ],
+  "current_user_pause_handoff": {
+    "user_requested": true,
+    "report": "docs/results/CONTACT_BOUNDED_HARMONIC_DEVELOPMENT_VALIDATION.md",
+    "report_sha256": "378650da65dfe0a8b232c4e788f651dac7f76711878ebb94b4aa09a43891b687",
+    "new_development_operational_failures": 20,
+    "prior_sealed_snapshot_and_final_audit_not_rewritten": true
+  }
+}

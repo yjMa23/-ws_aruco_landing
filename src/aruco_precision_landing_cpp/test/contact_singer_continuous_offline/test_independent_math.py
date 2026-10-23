@@ -39,11 +39,13 @@ class IndependentSingerContinuous(unittest.TestCase):
     def test_artifact_proof_and_all84_literal_bounds_remain_frozen(self):
         r = Path(sys.argv[1]); sha = lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
         self.assertEqual(sha(r/'parent_artifact.json'),'6d150f79decf5bc7aa5b6e5d08134e9429e8640e74617a0f649aea1c552b1ccc')
-        proof = json.load(open(r/'derived_proof.json'))
+        with (r/'derived_proof.json').open() as stream:
+            proof = json.load(stream)
         self.assertEqual(proof['qualification_sha256'],sha(r/'qualification_contract.json'))
         root = Path.cwd()
         for name, value in proof['implementation'].items(): self.assertEqual(sha(root/name),value)
-        artifact = json.load(open(r/'parent_artifact.json'))
+        with (r/'parent_artifact.json').open() as stream:
+            artifact = json.load(stream)
         grid = artifact['global_bounds']; self.assertEqual(np.array(grid).shape,(21,4))
         self.assertTrue(all(Fraction.from_float(row[0])>Fraction.from_float(.005)for row in grid[1:]))
 

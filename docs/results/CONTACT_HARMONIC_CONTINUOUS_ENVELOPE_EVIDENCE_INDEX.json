@@ -1,0 +1,141 @@
+{
+  "status": "CONTINUOUS_CONDITIONAL_MATH_VERIFIED_NOT_SOURCE_WINDOW_REALTIME_QUALIFIED",
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "real_time_qualified": false,
+  "actual_window_or_execution_qualified": false,
+  "new_calibration_test_controller_plant": false,
+  "new_workspace_build": false,
+  "no_stage_commit_push": true,
+  "verified_completion": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/verified_completion.json",
+    "sha256": "332bd4cc533e43fec1b3bdb9631bb514857e85d37db0e4d77f15c51287309c0e",
+    "bytes": 777
+  },
+  "independent_report": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/independent_report.json",
+    "sha256": "ecc39d9874671fc028fcac57d5f58060dc0a3380747f85a6bdafb750a42a679f",
+    "bytes": 3597951
+  },
+  "cold_replay": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/cold_replay_report.json",
+    "sha256": "6d4fb1571051245b7a2fe0d2ac24f0735f7c79a69d53b8adffff3141db6de18c",
+    "bytes": 6782
+  },
+  "runtime_versions": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/runtime_versions.json",
+    "sha256": "ea913067f6b3ed4c3f0b633e70374cd8eb968d14787a997946eadab46fe92e62",
+    "bytes": 287
+  },
+  "raw_timing": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/raw_timing_ledger.json",
+    "sha256": "fd5d344602f05070822933cfa6102e0c9ee3f1be34a8137935deb25c1fdcdccb",
+    "bytes": 6116
+  },
+  "ideal_original_task_diagnostic": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/ideal_geometry_original_task_diagnostic.json",
+    "sha256": "1c680b341551edb366e441b42bc3c358721e19106e321a7a09b6578497cf02d3",
+    "bytes": 10766
+  },
+  "protocol": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/protocol_before_implementation.json",
+    "sha256": "78032a4e62610b96b44511ac98ab6a91c5622bc11d136351e1f38306508a802b",
+    "bytes": 1637
+  },
+  "implementation": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/implementation_freeze.json",
+    "sha256": "901159bccfd12dbe6eb9c3e9a06d5b31ca72a6d4d1c790b1eb1d7aeaf84707f3",
+    "bytes": 7516
+  },
+  "parent_receipt": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/verified_parent_receipt.json",
+    "sha256": "15628cbeb132f5df984684268c42ebc27c97f24fad7d9e1eecffd3bd0c36ea33",
+    "bytes": 1147
+  },
+  "prediction_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/continuous_predictions.tar.xz",
+    "sha256": "e2e30d2c36e5ac155f11a9e960b622ad25dc501c3b1771b2e39a31ee96d3baba",
+    "bytes": 10245564
+  },
+  "prediction_manifest": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/prediction_archive_manifest.json",
+    "sha256": "c872938cceabbea61d320e02f7c37a6709bd21e210cfd8911b3d287590d43a16",
+    "bytes": 32160
+  },
+  "prediction_actual_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/prediction_actual_restore.json",
+    "sha256": "93664e7985adfa28066adb0d5a6b37bf498cc843f8579e514b0fa043777ada39",
+    "bytes": 210
+  },
+  "tests": {
+    "mathematical": 7,
+    "independent_and_fault": 5,
+    "related_coefficient": 4,
+    "related_fields": 4
+  },
+  "cells_verified": 4000,
+  "fields_verified": 4020,
+  "GT_replay_points": 8020,
+  "maximum_nominal_scalar_error": 8.765316010981198e-16,
+  "cold_byte_identical_cases": 20,
+  "active_processes_terminal": true,
+  "parent_dependency": {
+    "parent_run": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/restored/repo/build/contact_harmonic_coefficient_contraction_20261018",
+    "parent_prediction_freeze_sha256": "da09b21105ed3013080841aaafc018c550c0f0bfced323cb54ec41edd7a86f05",
+    "expected_parent_proof": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/independent_report.json",
+    "expected_parent_exit": "/home/j/ws_aruco_landing/build/contact_harmonic_coefficient_contraction_20261018/independent_full_replay.exit.json",
+    "base_run": "/home/j/ws_aruco_landing/build/contact_harmonic_enclosure_solver_replay_20261018/restored/repo/build/contact_harmonic_enclosure_solver_replay_20261018",
+    "docs_sha256": {
+      "docs/reference/CONTACT_HARMONIC_CONTINUOUS_ENVELOPE.md": "d4b6d55dd8de2e9f1183e6b3d60d3e06df5cfdc76d023790fdb9fd2004dba89c",
+      "docs/guides/CONTACT_HARMONIC_CONTINUOUS_ENVELOPE_BUILD.md": "0f1561d4c1098feb924ce878c0ae2e4ce6f87a00d15767bfd345795e2e56fa68"
+    },
+    "source_contract_sha256": {
+      "src/aruco_precision_landing_cpp/test/contact_singer_process_noise_calibration_offline/sensor_generator.cpp": "70154ce0f387564d0b9a67bdabca18386d6fcb70e38995fe86a9245ea2147eac",
+      "src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp": "584bdd4879d4b901f8930e7cbd6646b62b4ab0000065b8b7c4e2f7cf65b92484",
+      "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4"
+    },
+    "full_data_requires_verified_parent_receipt": true,
+    "cell_endpoints": "exact rational values of float(i/200), i=0..200",
+    "H_s": 0
+  },
+  "all_historical_failures_preserved": true,
+  "failed_checks": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/before_implementation.exit.json",
+      "sha256": "ef78a9cac3d8605113ac1ea76e493c3125f408c2136a23c8cf179e02639f8dbb",
+      "bytes": 218
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/zero_support_export_reproduction.exit.json",
+      "sha256": "43f25138474366934c3beda8d589241238c83180aeab26ca2593202ef879f2f9",
+      "bytes": 216
+    }
+  ],
+  "full_goal_remaining": [
+    "real-time causal general 6DoF relative/joint uncertainty source",
+    "new frozen independent calibration/test after development gate",
+    "actual observation-owner-NMPC-plant contact and continuous dwell",
+    "unseen controller faults and complete upstream timing",
+    "common full-constraint baseline/cost-only/ablations",
+    "final full workspace build/test"
+  ],
+  "verified_lifecycle": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/verified_lifecycle.tar.xz",
+      "sha256": "2ffb5ca3ee644d1ad09e488ca3aae4123326c1a6e6f05fee0098e39f43310e61",
+      "bytes": 754916
+    },
+    "manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/verified_lifecycle_manifest.json",
+      "sha256": "3f9fbfc098ef9ad09ebdd26bd485ff79f28ba02da851b784c0c843cf7aa679fb",
+      "bytes": 14748
+    },
+    "actual_restore": {
+      "path": "/home/j/ws_aruco_landing/build/contact_harmonic_continuous_envelope_20261018/verified_lifecycle_actual_restore.json",
+      "sha256": "fcbd125529d3e5e9f38929abc09c5b107b6d97765ee20e9d68c5049e3f21a8b8",
+      "bytes": 332
+    },
+    "sealed_index_is_snapshot_before_this_link": true
+  }
+}

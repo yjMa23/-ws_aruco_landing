@@ -1,0 +1,14 @@
+# 冻结测试并行执行与复现
+
+先读对应reference约定及原CONTACT_SINGER_PROCESS_NOISE_CALIBRATION/CONTACT_CALIBRATION_TRACE_AUDIT构建说明。使用已有Python3标准库和原冻结运行库，不安装依赖、不重编译、不改冻结文件。
+
+执行落点：build/contact_frozen_test_parallel_20261018/parallel_remaining.py。先运行同目录test_parallel_remaining.py；记录命令、退出与SHA后封存执行amendment.json，再调用parallel_remaining.py。输入PID来自原真实/proc，不能以历史state代替存活检查。每例原CLI仅scene/replica/output随既定seed变化；OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=1。当前硬件6物理核/12逻辑核、约7GiB可用内存，选4并发，每例完整raw tar约43.5MB；空间不足1GiB+每active例128MiB时不派发新病例并保留失败。
+
+可复现调度命令（在仓库根目录，运行目录内均以绝对路径记录）：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 build/contact_frozen_test_parallel_20261018/test_parallel_remaining.py
+PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 build/contact_frozen_test_parallel_20261018/run.py parallel_remaining python3 build/contact_frozen_test_parallel_20261018/parallel_remaining.py
+```
+
+amendment.json保存原进程身份、协议/artifact/源文件SHA、workers=4、serial前缀和环境；调度器events.jsonl逐事件fsync，state.json为进度快照，completed.json含全部结果与恢复事件。原driver/test_state只有恢复后才追上并行病例进度，应同时读取新state。原总批次supervisor继续持有独占锁且不替换、不启动第二个cohort。完成后按原判决、独立raw500与实际封存恢复验收；测试运行失败不可改称统计允许的漏包。

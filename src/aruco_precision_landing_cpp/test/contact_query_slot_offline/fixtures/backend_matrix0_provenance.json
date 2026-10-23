@@ -1,0 +1,11 @@
+{
+  "parent": "build/contact_query_slot_replay_20261019/fixtures.json.xz",
+  "sha256": "780f7170439078ee3f4b25da5365f7329b895b0e481f665989a1dde614b54db4",
+  "matrix": 0,
+  "query_ids": [
+    1,
+    19
+  ],
+  "fixture_sha256": "620fa4d55410a796463592e78bc60a4253b88f579048b9b399f14c57be7850a3",
+  "original_numerical_FAIL_retained": true
+}

@@ -1,0 +1,228 @@
+{
+  "date": "2026-10-19",
+  "goal_status": "ACTIVE",
+  "complete_offline_goal_achieved": false,
+  "full_source_gate_pass": false,
+  "H_s": 0,
+  "development_only": true,
+  "new_calibration_test_or_controller_generated": false,
+  "actual_control_or_plant_executed": false,
+  "runs": [
+    "contact_hermite_reference_20261019",
+    "contact_hermite_snapshot_20261019",
+    "contact_hermite_snapshot_verified_20261019",
+    "contact_hermite_source_20261019",
+    "contact_hermite_delivery_20261019"
+  ],
+  "reports_sha256": {
+    "build/contact_hermite_reference_20261019/reference_independent_report.json": "212b4dabf3fee28ed9e02784ec8a6d3afaa58bb9c3e03df7ae7bfe5fc747078a",
+    "build/contact_hermite_reference_20261019/legacy_envelope_regression.json": "739f394257cc7cd54d7526480f4d4b7f61233966e729486812b9ff005786f5f7",
+    "build/contact_hermite_snapshot_verified_20261019/independent_report.json": "9e3558c5ef31973deb1a78ebe4ecdd6de87965a61663b96715bd7dc29a564b56",
+    "build/contact_hermite_snapshot_verified_20261019/development_evaluation/report.json": "2406265a4906ac8f2aac35e3af2b9c779c45e4df74a40009006ba8c5a25ba3d2",
+    "build/contact_hermite_source_20261019/independent_report.json": "8a2ae6855ee5e77d8bcd9dd8bd28fecb458a47a23e585a5ee98731757117a38e",
+    "build/contact_hermite_source_20261019/development_evaluation/report.json": "e9e799a7ef4ad5b0ee7199288bb6e278154e4d58effbdbb2fbc84f9c848668e8",
+    "build/contact_hermite_source_20261019/physical_parent_identity.json": "3c48ccc93b0f1ae4fc1eeaea91b27eb0ad48694097c017b0b64de5e05ea8cf58",
+    "build/contact_hermite_source_20261019/timing_summary.json": "d00a1a04094d43640a8863b397bb77fdc1c21c4cbb975c078680cafbed3be0d8",
+    "build/contact_hermite_source_20261019/model_development_summary.json": "a67291e943f6aa02decac981c070e79aa869e0e84566a7caf9792857ebd55bbe",
+    "build/contact_hermite_source_20261019/old_row_remainder_diagnostic.json": "540c96c9b81344c9d8023b2a0c77c42a32b6b8bdbc75f4ff0734497d7b1fd742",
+    "build/contact_hermite_delivery_20261019/cold_stream_report.json": "0b18d3ee6de3634ea221249b39567a742838770f74cbb09866ac8149ef3b7687",
+    "build/contact_hermite_delivery_20261019/cold_literal_actual_restore.json": "5426717b4a69915071d14d0c40e1fac1337735d1bc90a144d1c0d46e5a7aef94",
+    "build/contact_hermite_delivery_20261019/kernel120_cold_identity.json": "f6ebcfbc0e28b0b230497645a6c11d6cd492c0b6eabc799b667c22424cb5c918",
+    "build/contact_hermite_delivery_20261019/actual_gtest_inventory.json": "8c925cc28bb2111b6e26e7936bb552ddf4c91c3f3919b4fec0f4ad8242f4eeab",
+    "build/contact_hermite_delivery_20261019/protection_and_diff_audit.json": "434ea9addb90122515a74e34ce3201767fabd1d31329fe1b73b3e95d82359ef8"
+  },
+  "actual_job_receipts": {
+    "build/contact_hermite_reference_20261019/build_kernel_repair_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "c86c963fa3ab45c5aa7fd13897ebba437bb9bac7e25e4fbd7b34b00043d72687"
+    },
+    "build/contact_hermite_reference_20261019/build_kernel_actual.exit.json": {
+      "exit_code": 2,
+      "sha256": "4dade05a6ddb6b9f06f5d9435567ec4dc9980099744958f1e98c5afd63ac4b12"
+    },
+    "build/contact_hermite_reference_20261019/build_export_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "2213a2bcd663073320d16fd852c017f3aa9f89aa002753cffb2ab2e75cddc7d6"
+    },
+    "build/contact_hermite_reference_20261019/reference120_math_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "5225cf4472b94f2b5468d4be255246cd9bd7a69d28818413734516cefa63f1af"
+    },
+    "build/contact_hermite_reference_20261019/build_export_final_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "c928f7edd6f2f139ef032a16385e77ceb42c7dc36e0fe13bfd8874fc6744f45c"
+    },
+    "build/contact_hermite_reference_20261019/reference120_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "116f201bea317e2270714998f2cbbe61e7c3624db21cec33cd90483f4fddac8a"
+    },
+    "build/contact_hermite_reference_20261019/unit_kernel_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "303f8c193d90b5bfd4d1de422cec41a80db8e6b53c580eeab5f7c8ad011e5d4a"
+    },
+    "build/contact_hermite_reference_20261019/configure_kernel_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "6265f34445ce2fe0eb853755b1afe3fe527ed318cc88030b6b573e0896e7acc0"
+    },
+    "build/contact_hermite_reference_20261019/legacy_envelope_regression_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "431daac5b7f29724b74e5a0e5428df8b37e6c9f91a26a47783ce484a2e39805a"
+    },
+    "build/contact_hermite_reference_20261019/independent_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "1f9397d4d97d847efa49baa0049f1f65081bf04851a214ad1669727a7395dd6e"
+    },
+    "build/contact_hermite_snapshot_20261019/configure_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "be88d12082cf8227aff688df633929cd4df9405fff42532248a77ce306355200"
+    },
+    "build/contact_hermite_snapshot_20261019/build_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "b362dab69f553575f80c7fbae403c80d7d8662c61646bb870df1091871c063f0"
+    },
+    "build/contact_hermite_snapshot_20261019/unit_final_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "7b489f7d3379b76b66ea670c3f8140dda7b388a0637c62b19090203b528c0e06"
+    },
+    "build/contact_hermite_snapshot_20261019/build_final_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "d9d240471547889014a722e52490917610b3da5e12745d337b2eaba6bc672d4e"
+    },
+    "build/contact_hermite_snapshot_20261019/reference20_math_actual.exit.json": {
+      "exit_code": 1,
+      "sha256": "f3420bf826abb4c5f4c981608e77b5e06b9fdf4dbb42c827cc8c954e0ddfff4f"
+    },
+    "build/contact_hermite_snapshot_20261019/unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "1887be50d4be270a6b5857f9875a10f0950ba6bcbe2da6aa0a57bdc9f1fe15f2"
+    },
+    "build/contact_hermite_snapshot_20261019/reference20_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "7db1a5266308f05ef91273fe4e03713a7719032b08972c4ba06163d8b8aeafea"
+    },
+    "build/contact_hermite_snapshot_verified_20261019/development_gt_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "8bdd0086c09f5692caf172599d1715ac09538a04066d95dff7a197d4aa1954c9"
+    },
+    "build/contact_hermite_snapshot_verified_20261019/independent_reader_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "2f0d8618c1b6b29939d23673e791f3d9b74896f61323a0f7098696f2692adddc"
+    },
+    "build/contact_hermite_snapshot_verified_20261019/reference20_math_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "3981e93068b6175d36e66d202dbeac512ae8ae91882d8e15f6d4fdfa1157daf5"
+    },
+    "build/contact_hermite_source_20261019/full_development_gt_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "8b4ea6bca7a607f4f20829f936449be67016240c94505e29465ba2a5df9460f0"
+    },
+    "build/contact_hermite_source_20261019/stream_reader_unit_retry_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "cb5b025ab68629e1cd054ecd73cac7bed1d9424c4fa49876dfaf260f9a75a46f"
+    },
+    "build/contact_hermite_source_20261019/stream_reader_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "948e0168de42323b5e53f513073d9a46ce80e840a0602db0bf5150d80c2935f7"
+    },
+    "build/contact_hermite_source_20261019/model_summary_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "f207634a223e8453e2c39e2326ecaf038b50f461b6ba05105091de09d9e518e2"
+    },
+    "build/contact_hermite_source_20261019/build_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "a25e92fc86bc10ec0e55d6f78b83503897817422fba2737ce64baadf6463598b"
+    },
+    "build/contact_hermite_source_20261019/source3005_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "b171083f1e1561e54e30de335a1e69cdc1f3a11996e4ac9487dd43c79eb840a3"
+    },
+    "build/contact_hermite_source_20261019/reference_reader_unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "8a9c7fd1bfcbad15fce61ed7a2989b1421b9bad017c374e27dad141ae94e0f81"
+    },
+    "build/contact_hermite_source_20261019/full_math_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "59d6bd1981ae3d7ace40f214c52731a0b1adaac92e7a9f61059adb8105410331"
+    },
+    "build/contact_hermite_source_20261019/physical_parent_identity_retry_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "c74c41a8a205a041e6fcaaf2a9da5d2a406b6da1c17fed53b63f55562bb184d9"
+    },
+    "build/contact_hermite_source_20261019/old_row_remainder_diagnostic_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "3bafa27d87241e96bc64aa1f1874cc5ad701940af8251f638a214eb025460060"
+    },
+    "build/contact_hermite_source_20261019/physical_parent_identity_actual.exit.json": {
+      "exit_code": 1,
+      "sha256": "f63d7ed4d66bc23431224f77db8cd589fbd8f7eabb85647e29f59ca0aec59d4d"
+    },
+    "build/contact_hermite_source_20261019/unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "29b816245dee39e7db3d967af6183f233132119414c2cd155a474893c8409338"
+    },
+    "build/contact_hermite_delivery_20261019/configure_actual.exit.json": {
+      "exit_code": 1,
+      "sha256": "fd319dbd1c064893d3e94bf2e3ff8e8de526895ab3d1396b7665de19df61cba0"
+    },
+    "build/contact_hermite_delivery_20261019/kernel120_cold_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "48d9c9bbb8f3c2f08282e5249f7624fff94dab653f5c2c9c4a851ead3ab4ff62"
+    },
+    "build/contact_hermite_delivery_20261019/build_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "6bb70625cc0d835d5920566f254f2a84ca0e70cc898a0247fe5d0cd8015e9f86"
+    },
+    "build/contact_hermite_delivery_20261019/configure_retry_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "1254824b3f5486fe0e661d1add21ce7ea7ba328c7c1c8f97e84938044a88d490"
+    },
+    "build/contact_hermite_delivery_20261019/source_cold_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "4c42af030789a6acd1abac93892e3dcd3f51c8e85e79fa5e9c616ab201277b22"
+    },
+    "build/contact_hermite_delivery_20261019/literal_actual_restore_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "9ecc846a5d59ff632e3be23de445bd85dd8802979b9ae820cac89e94c292d89d"
+    },
+    "build/contact_hermite_delivery_20261019/unit_actual.exit.json": {
+      "exit_code": 0,
+      "sha256": "778d3edb04cab1617925bd7f66782a7a544dacad5c52f1ce6db77116cabae9fa"
+    }
+  },
+  "not_counted_as_coverage": "contact_hermite_source_20261019/stream_reader_unit_actual matched0; retry actual5",
+  "source_raw": {
+    "logical": "build/contact_hermite_source_20261019/native_raw.jsonl.xz",
+    "physical": "/var/tmp/contact_hermite_source_raw_20261019/native_raw.jsonl.xz",
+    "bytes": 107923652,
+    "sha256": "1625aa6fb4bde6724e4071f1f573579bf4f8f793ef38a7a36b21f0cce4e2f443"
+  },
+  "cold_actual_restored": {
+    "pass_": true,
+    "actual_bytes_written_fsynced_and_reread": 107927296,
+    "sha256": "faeb8c5dac70f5b6e3a7924246ecae34cec003e3f080b731e13b0426ce51ce68",
+    "physical_path": "/var/tmp/contact_hermite_delivery_20261019/cold_actual_restored.jsonl.xz",
+    "exact_cold_stdout_literals_reconstructed": true,
+    "all_physical_seconds_never_masked": true,
+    "GT_read": false
+  },
+  "bundle": {
+    "logical": "build/contact_hermite_delivery_20261019/bundle",
+    "physical": "/var/tmp/contact_hermite_delivery_20261019/bundle",
+    "manifest": "build/contact_hermite_delivery_20261019/bundle_manifest.json",
+    "closure_and_metadata_actual_restore": "build/contact_hermite_delivery_20261019/bundle_closure_audit.json",
+    "immutable_producer_docs": "bundle/repo/docs",
+    "updated_docs": "bundle/final_docs/repo/docs"
+  },
+  "parent_full_forest_and_original29failures_external_dependencies": "docs/results/CONTACT_PRIMAL_BASIS_REOPTIMIZATION_EVIDENCE_INDEX.json and its indexed complete_native_forest parents; not silently included",
+  "remaining": [
+    "static Tc and source50ms",
+    "typed joint-family source qualification and fresh calibration/test",
+    "reachable approach/recovery/window/owner/NMPC/independent plant/contact dwell",
+    "unseen controller/nonaligned delays/mismatch",
+    "fair five-scene baseline/three full-constraint cost-only arms/ablations and full upstream timing",
+    "final whole-workspace build/test"
+  ],
+  "next_theory": "docs/reference/CONTACT_MONOTONE_OBSERVATION_RHS_CONTRACTION.md",
+  "next_build": "docs/guides/CONTACT_MONOTONE_OBSERVATION_RHS_CONTRACTION_BUILD.md",
+  "no_stage_commit_push": true
+}

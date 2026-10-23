@@ -1,0 +1,33 @@
+{
+  "status": "NATIVE_CONTINUOUS_ERROR_KERNEL_VERIFIED_DELIVERED_NOT_FULL_SOURCE_OR_WINDOW",
+  "goal_active": true,
+  "H_s": 0,
+  "run": "build/contact_native_continuous_20261019",
+  "source": "src/aruco_precision_landing_cpp/test/contact_native_continuous_offline",
+  "base_archive": "build/contact_native_continuous_20261019/original_reference.tar.xz",
+  "base_manifest": "build/contact_native_continuous_20261019/original_manifest.json",
+  "base_actual_restore": "build/contact_native_continuous_20261019/original_actual_restore.json",
+  "base_sha256": "e894758e90ef712a30c2a7ed3cbf177865b7f2f2b6701adad327286048a27e00",
+  "original_report": "build/contact_native_continuous_20261019/independent_report.json",
+  "input_transfer_receipt": "build/contact_native_continuous_20261019/independent_transfer_receipt.json",
+  "cold_proofs": "build/contact_native_continuous_20261019/restored_proofs.json",
+  "timing_raw": "build/contact_native_continuous_20261019/complete_timing_samples.csv",
+  "timing_summary": "build/contact_native_continuous_20261019/complete_timing_summary.json",
+  "source_freeze": "build/contact_native_continuous_20261019/delivery_source_freeze.json",
+  "cache_recovery_plan": "build/contact_native_continuous_20261019/closed_build_cache_recovery_plan.json",
+  "cache_recovery_receipt": "build/contact_native_continuous_20261019/closed_build_cache_recovery_receipt.json",
+  "metadata_archive": "build/contact_native_continuous_20261019/verified_lifecycle.tar.xz",
+  "metadata_manifest": "build/contact_native_continuous_20261019/verified_lifecycle_manifest.json",
+  "metadata_actual_restore": "build/contact_native_continuous_20261019/verified_lifecycle_actual_restore.json",
+  "completion_archive": "build/contact_native_continuous_20261019/completion_receipts.tar.xz",
+  "completion_manifest": "build/contact_native_continuous_20261019/completion_receipts_manifest.json",
+  "completion_actual_restore": "build/contact_native_continuous_20261019/completion_receipts_actual_restore.json",
+  "not_claimed": [
+    "full causal source update or registration",
+    "nominal full forecast/geometry runtime",
+    "actual reachable continuous window",
+    "observation-driven control/contact",
+    "heldout controller and fair experiments",
+    "full repository final build/test"
+  ]
+}

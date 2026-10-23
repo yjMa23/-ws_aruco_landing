@@ -1,0 +1,176 @@
+{
+  "pass_": true,
+  "status": "MATH_VERIFIED_PROXY_CAPTURE_DEVELOPMENT_REJECTED",
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "new_calibration_test_controller_plant": false,
+  "actual_window_or_execution_qualified": false,
+  "full_workspace_build_test_new": false,
+  "original_development_members_actually_restored": 53,
+  "cold_source_build_and_10_tests": true,
+  "python_tests": 15,
+  "related_tests": [
+    5,
+    4
+  ],
+  "source_independent_frames": 3005,
+  "valid_origins": 2426,
+  "evaluated_points": 54966,
+  "necessary_point_exclusions": 54966,
+  "necessary_exact_proxy_origins": 2426,
+  "not_observational_impossibility": true,
+  "all_historical_failures_preserved": true,
+  "no_stage_commit_push": true,
+  "completion": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_completion.json",
+    "bytes": 741,
+    "sha256": "2f35134d5a085364781400112eea2d3239d40f86e6d604609506646f181adca7"
+  },
+  "development_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/original_development.tar.xz",
+    "bytes": 27040208,
+    "sha256": "0a88b8f955c24bc9b5ff2ee15ba7ac6bf97ec2d898ed03f94163a19dc5f97293"
+  },
+  "development_manifest": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/development_archive_manifest.json",
+    "bytes": 10887,
+    "sha256": "c9879c1cf29df39826fbb7a88ef37e316b3bc467b848d2bb525650fadaf1b06c"
+  },
+  "development_actual_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/development_actual_restore.json",
+    "bytes": 209,
+    "sha256": "19475109bb50f48010be86599caf3a9e80a3143200636b52e7fd7e5695b60060"
+  },
+  "independent_math": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/independent_report.json",
+    "bytes": 518402,
+    "sha256": "20415aee68bf73e41f82d661834bfe8cd0f868b330bdadeac7acd8e1cf0e3db7"
+  },
+  "independent_evaluation": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/independent_evaluation_report.json",
+    "bytes": 2155,
+    "sha256": "b08fabb142742b9bb06f04545198fbbbd6247fdb697c2f9197be1b2795a3dcff"
+  },
+  "cold_replay": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/restored_stream_replay_report.json",
+    "bytes": 576,
+    "sha256": "c16749172b733264e8189f027e808467c5fa8effdeb2430b08c464322ce72a5c"
+  },
+  "raw_timing": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/raw_timing_ledger.json",
+    "bytes": 11327,
+    "sha256": "9f647642503a661ecefb1d46bbe83b6bcb98880c989d6743cafe544384869e71"
+  },
+  "delivery_audit": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/delivery_audit.json",
+    "bytes": 1281,
+    "sha256": "500af30dca64f0a8644f1271f6271546e280333356d724eec76556e894f4a10e"
+  },
+  "PASS_duplicate_retention": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/own_pass_duplicate_retention.json",
+    "bytes": 1205,
+    "sha256": "e8eb579e4f6b08e8ce39c537bef8d5b7ae0d745985e19177bc88a689e87c30db"
+  },
+  "toolchain": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/binary_and_toolchain.json",
+    "bytes": 491,
+    "sha256": "bf9fe1fcda53fc549fa74617c6550faf02e810535d8dccae9867400034450b45"
+  },
+  "runtime_libraries": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/runtime_dependencies.json",
+    "bytes": 960,
+    "sha256": "3fdf3884af1a07b8ffa851ebd79b4e11c85386200b8218a1189fbf3f9431343c"
+  },
+  "corrected_evaluation": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/development_evaluation_time_aligned/report.json",
+    "bytes": 3921,
+    "sha256": "4afe1c9861017554cdd0b97f39334cef5e53a2708d4838e16d6e457f9bab1b22"
+  },
+  "necessary_exclusion": {
+    "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/capture_exclusion/report.json",
+    "bytes": 6990,
+    "sha256": "863c204d6dc288f9bdbabc90d254f81aec645cddb3e3b9af1f3f4e2d418a2ff9"
+  },
+  "FAIL_history": {
+    "unit_initial": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/unit_initial.exit.json",
+      "bytes": 219,
+      "sha256": "fef81880940b9483aac273938e924c0d0dc7ca582daf10a720351a6256de68a3"
+    },
+    "evaluation_clock_reproduction": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/evaluation_clock_reproduction.exit.json",
+      "bytes": 218,
+      "sha256": "127665f728eebc40695d7249995abaff83400c51bd08190bb5f40e80cfbd427d"
+    }
+  },
+  "recovery": "Merge original_development.tar.xz and verified_lifecycle.tar.xz in a fresh directory; every duplicate member must match SHA; original and corrected evaluation both retained.",
+  "current_documents_sha256": {
+    "README.md": "f7914256f5e4c6b9ea697f0367225d009764efeff4197eb92f193ed822e5781c",
+    "src/aruco_precision_landing_cpp/README.md": "f3b54a93f21086f76f46e19b95f54ae2ffbcd69847dd6dc6846ef5ff9f146569",
+    "docs/guides/OPERATIONS.md": "ab2e735581eec135e7c04b9f42df992bd2b15fa00b7e108fedbfb831ea397d27",
+    "docs/reference/SYSTEM_OVERVIEW.md": "1232b299630227e437a17906b60e067092a3eeb44bcab474c05edb7e0e4cf3c7",
+    "docs/plans/NEXT_DEVELOPMENT_PLAN.md": "b91f5a2e611968fdcf3c753f85446d608467928ac984eb08936dd92d2695d6f3",
+    "docs/plans/CONTACT_OFFLINE_COMPLETION_HANDOFF.md": "2f6111151f6051b1d0469b2d6d8814ca4d98f05379ca2caa0b8ac96ab5a8567c",
+    "docs/results/CONTACT_CAUSAL_HARMONIC_RELATIVE_VALIDATION.md": "7c450cff82b2ea869ad1e37c2a1873d7c5409cd626251e637876b5e978b373de",
+    "docs/guides/CONTACT_CAUSAL_HARMONIC_RELATIVE_REPLAY.md": "c06670eee33f66cecf4ac3f0c1a23879288201e6e438c5f48f73b4b95457f3d1"
+  },
+  "verified_lifecycle": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_lifecycle.tar.xz",
+      "bytes": 16397584,
+      "sha256": "39caf5951320e42fbe9a84c48c96e318f2d936fba7d7790a15d984d0a73ead50"
+    },
+    "manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_lifecycle_manifest.json",
+      "bytes": 29143,
+      "sha256": "7e7e87a873e8277579efef8e4102b9adac71738ddc08d556cc016b39eb5ba788"
+    },
+    "actual_restore": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_lifecycle_actual_restore.json",
+      "bytes": 314,
+      "sha256": "528c87dc1565f822e35011c7912e328dfcef0f93bd4e7ae3b6b2ca30afae810c"
+    },
+    "sealed_index_is_snapshot_before_this_link": true
+  },
+  "additional_frozen_raw_duplicate_retention": {
+    "verified_raw_duplicate_retention_plan.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_raw_duplicate_retention_plan.json",
+      "sha256": "b6e2962c51168834113cc8cb9aa4869f73f6a5229d322aa16a4b772983be88b0",
+      "bytes": 9441
+    },
+    "verified_raw_duplicate_retention_verified.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_raw_duplicate_retention_verified.json",
+      "sha256": "3f261f72357fcafe9b10a4080d8ab08abe85e4b793e2d36ac6af943d36ef99e0",
+      "bytes": 216
+    },
+    "verified_raw_duplicate_retention.tar.xz": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_raw_duplicate_retention.tar.xz",
+      "sha256": "6cfb0c8396169f23c15dc108555db76ac1e2012b3af2515c957a5f8ec42616b5",
+      "bytes": 1796
+    },
+    "verified_raw_duplicate_retention_restore.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_raw_duplicate_retention_restore.json",
+      "sha256": "9a4ac54c4a64406bf04e65679e41f22f9b429bbddc3c154ea8f23238f9f0180f",
+      "bytes": 161
+    }
+  },
+  "completion_receipts": {
+    "final_close_audit.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/final_close_audit.json",
+      "sha256": "3f9fc8f7d304b527f39032bb2846a50f05c372104142dbea1f7c5d74dddcda81",
+      "bytes": 348
+    },
+    "verified_completion_receipts.tar.xz": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_completion_receipts.tar.xz",
+      "sha256": "f15271b5574faf91f8bdd583c78df7a8f459dd34ca32a38ec2299c5274551897",
+      "bytes": 9404
+    },
+    "verified_completion_receipts_actual_restore.json": {
+      "path": "/home/j/ws_aruco_landing/build/contact_causal_harmonic_relative_20261018/verified_completion_receipts_actual_restore.json",
+      "sha256": "22af8b450146be11c4ae4eb90483d12757d0c4bcb7623100cedfed06e47a6d35",
+      "bytes": 211
+    },
+    "sealed_index_is_snapshot_before_this_link": true
+  }
+}

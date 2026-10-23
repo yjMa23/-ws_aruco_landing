@@ -1,0 +1,102 @@
+{
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "real_time_qualified": false,
+  "actual_window_or_execution_qualified": false,
+  "new_calibration_test_controller_plant": false,
+  "no_stage_commit_push": true,
+  "new_workspace_build": false,
+  "status": "DEVELOPMENT_SET_VERIFIED_EXPORTED_PRODUCT_INSUFFICIENT",
+  "independent_report": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/independent_report.json",
+    "sha256": "c90ce9e1c13aebb315042a16d0c30a16a5dc193578d98cefd543fc58bf425944",
+    "bytes": 32287
+  },
+  "prediction_archive": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/rotation_predictions.tar.xz",
+    "sha256": "a21c57ca201cb77d9d68bae9bd0a157fe1d46276987c570739050bd0d34a2d64",
+    "bytes": 35962136
+  },
+  "prediction_manifest": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/prediction_archive_manifest.json",
+    "sha256": "2c5c441bd8581f56b59f6551f678ad044b8cf08930b9160433c2f1a623cf8070",
+    "bytes": 51869
+  },
+  "prediction_actual_restore": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/prediction_actual_restore.json",
+    "sha256": "6c39d5edb6e03cf1bbc60dd261923f0f70d1ec213e8f3a5eeeabf4b8ee4cc58f",
+    "bytes": 313
+  },
+  "timing": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/raw_timing_ledger.json",
+    "sha256": "c26f8584c171e3c849932d647cd2d6e7d57cfe5a8e25085c440e031207530ebd",
+    "bytes": 6093
+  },
+  "protocol": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/protocol_before_implementation.json",
+    "sha256": "a9ca79171bf8dc4c27ed41ce93f1427ac74d57471cd392bff369db5e412f419d",
+    "bytes": 1367
+  },
+  "implementation": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/implementation_freeze.json",
+    "sha256": "e2ab2248b8f3644322d26615fcdb6e8eff65f005c259ec53e23832cb69b785c6",
+    "bytes": 5416
+  },
+  "new_pruned_leaves": 488,
+  "conservative_parent_fallbacks": 0,
+  "forecasts_verified": 60,
+  "tests": {
+    "mathematical": 5,
+    "independent_guard": 3,
+    "prior_math": 5,
+    "prior_center": 3,
+    "existing_Cpp_guard": 25
+  },
+  "dependency": {
+    "docs_sha256": {
+      "docs/reference/CONTACT_STATE_DEPENDENT_ROTATION_ENCLOSURE.md": "d1acb0e0c9c1a13dbfdc5201891e5a23b256c82391b4f2e8d855c6a9f1f0dde4",
+      "docs/guides/CONTACT_STATE_DEPENDENT_ROTATION_ENCLOSURE_BUILD.md": "e18ff32dc5b13b5dfae22ee768686c4248d8675e7710730edbf88416be72cc4f"
+    },
+    "source_contract_sha256": {
+      "src/aruco_precision_landing_cpp/test/contact_singer_process_noise_calibration_offline/sensor_generator.cpp": "70154ce0f387564d0b9a67bdabca18386d6fcb70e38995fe86a9245ea2147eac",
+      "src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp": "584bdd4879d4b901f8930e7cbd6646b62b4ab0000065b8b7c4e2f7cf65b92484",
+      "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4"
+    },
+    "parent_run": "/home/j/ws_aruco_landing/build/contact_harmonic_enclosure_solver_replay_20261018/restored/repo/build/contact_harmonic_enclosure_solver_replay_20261018",
+    "parent_proof": "/home/j/ws_aruco_landing/build/contact_harmonic_enclosure_solver_replay_20261018/independent_fixed_report.json",
+    "parent_proof_sha256": "fbd81b35a58649ba38cfe302edb38c49da318f90dd90464ffe2b14fe6e232af0",
+    "parent_prediction_freeze_sha256": "802c644b1fc425f5eba947e527e8142f774731374daaf712eb047f86192230ae",
+    "cases": 20,
+    "H_s": 0,
+    "new_calibration_test_controller_plant": false
+  },
+  "protected": {
+    "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/delivery_protection.json",
+    "sha256": "0c1dea6d989a4b71bf5c42b316aa7477e3f253f160a042857efa88b8197d9e56",
+    "bytes": 1004
+  },
+  "compiler_cache_recovery": {
+    "path": "/home/j/ws_aruco_landing/build/contact_harmonic_capture_center_development_20261018/compiler_cache_retention/completed.json",
+    "sha256": "859eab51d9cdc63225c3f8a8a346c0d8a4012ef6cdc3afe02f4c8179b8c1c2ab",
+    "bytes": 302
+  },
+  "delivery": {
+    "archive": {
+      "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/verified_module_delivery.tar.xz",
+      "sha256": "0fdbf59a1fdb68f8472ff4a3b2dae2cbd0e144d77e08725f84714ff6e6aad518",
+      "bytes": 288308
+    },
+    "manifest": {
+      "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/delivery_manifest.json",
+      "sha256": "38991c534462c46256faefa80bfc21e6e4251a71f40dfb3fb9e209eaaeb99477",
+      "bytes": 20715
+    },
+    "actual_restore": {
+      "path": "/home/j/ws_aruco_landing/build/contact_state_rotation_enclosure_20261018/delivery_actual_restore.json",
+      "sha256": "d31a9d26f00dd75494d530d782627de51bdba1f0468519e5ff0899e992ff5fdf",
+      "bytes": 334
+    },
+    "sealed_index_is_snapshot_before_this_link": true
+  }
+}

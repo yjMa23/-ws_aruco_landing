@@ -1,5 +1,30 @@
 # ws_aruco_landing
 
+2026-10-19当前：原193联合Bernstein诊断的完整独立数学、后置1203行GT及隔离冷重放通过，33 C++/15 Python通过；但窗口改善失败，交集仍110ms、旧源延迟286.453596ms后剩余0。固定原型按预定规则停止，不搜索阶数/分段。真实新方向的当前稀疏基乘子失去非负性是一个已定位原因，并非物理不兼容证明。见[负结果与证据](docs/results/CONTACT_BERNSTEIN_DEVELOPMENT_PROBE_VALIDATION.md)及对应REPLAY。H0/源与完整离线门仍FAIL，完整控制/接触、未见controller、完整50ms和公平矩阵待验收；无stage/commit/push。
+
+2026-10-19最新：固定坐标追加基础3005帧/27384面/2160支持独立通过；29 C++/4 Python、原16080非时间同一、全冷重放通过。354 base含vendor与metadata实际恢复按CONTACT_INCREMENTAL_HALFSPACE_SOURCE_EVIDENCE_INDEX；全部作业终态。根叶最小z宽146.727mm，未达可用窗口，H0；下一步完整频率森林/局部收紧及实际窗口/控制接触，Goal ACTIVE，无stage/commit/push。
+
+2026-10-19最新：原生连续误差包络20原/冷、4000 cell/72000区间独立通过；6 C++/5 Python及相关回归通过，完整200区间热mean .573ms、首次含构造max9.130ms。176 base与metadata实际恢复按CONTACT_NATIVE_CONTINUOUS_ENVELOPE_EVIDENCE_INDEX；原/冷作业均终态。仅数学算子，H0，完整增量源/实际窗口与观测控制接触、未见/公平/完整时限仍待验收，Goal ACTIVE。仅207个可重建.o/.a缓存回收，原输入/FAIL/可执行/档案保持；无stage/commit/push。
+
+2026-10-19当前：状态相关原生gap收紧原/冷8060构造姿态、32240足区间80位及完整39/42独立验证通过；未改分量逐值同一。7新C++/5Python及原回归通过，构造对齐全约束可行3835→4101，20增高状态仍拒绝。不是实际窗口/执行轨迹；source批7/40>50ms保持，增量源/联合消费接线/完整闭环仍H0，Goal ACTIVE。见[验证](docs/results/CONTACT_NATIVE_GAP_TIGHTENING_VALIDATION.md)。
+
+2026-10-19极值诊断：40精确可行外点均违反原频率乘积关系，对应原谐波候选均不满足原观测噪声；严格混合最多影响未来值28nm。6单元/父19、恢复源40与独立重放通过，支持下一步数据认证的局部系数收紧。见[验证](docs/results/CONTACT_HARMONIC_SUPPORT_REALIZABILITY_VALIDATION.md)。当前仍无完整源/窗口/执行资格，Goal ACTIVE/H0。
+
+2026-10-18策略审计：五条原30s恢复任务的3000周期已从档案恢复核验，原下降内核10个case/2492行独立通过，11项相关测试通过。续接原4.79–5.08m参考即使连续允许下降仍需12.05–12.65s，均晚于下一实际恢复；旧harness无窗口/NMPC调用。此为旧策略局限，非物理不可能；新联合集合与可达proposed接近仍待完成，Goal ACTIVE。见[验证](docs/results/CONTACT_MISSION_POLICY_AUDIT_VALIDATION.md)。
+
+2026-10-18最新：因果6DoF相对谐波候选完成10项C++/15项Python、相关5+4、3005帧独立数学及冷重放；局部有效预测mean7.173ms/max12.532ms，但原5mm捕获开发门FAIL。全部2426个origin的精确定义proxy及54966导出点已有独立必要排除，这不是观测物理不可能；H0，未开新cal/test/controller/plant。见[验证](docs/results/CONTACT_CAUSAL_HARMONIC_RELATIVE_VALIDATION.md)，完整Goal ACTIVE。
+
+2026-10-18最新：条件谐波连续0..1s包络原20例已独立通过4,000cell/4,020字段/8,020GT；恢复源码空目录重建20个payload均逐字节同一。构造20/20超50ms，原20前缀在30s内static/heave仍无理想预算cell，H0、无实际窗口/控制资格。见[当前验证](docs/results/CONTACT_HARMONIC_CONTINUOUS_ENVELOPE_VALIDATION.md)，完整Goal ACTIVE。
+
+2026-10-18当前：原旋转cube状态相关集合20例/60预测已独立通过，仍有50个导出位置球×姿态球必然无法满足原脚点gap约束。此为表示损失证据，未证明观测物理不可能；集合更新20/20超50ms，H0，无实际窗口或闭环资格。见[当前验证](docs/results/CONTACT_STATE_DEPENDENT_ROTATION_ENCLOSURE_VALIDATION.md)及[必要排除](docs/results/CONTACT_PRODUCT_BALL_CAPTURE_OBSTRUCTION_VALIDATION.md)，完整Goal ACTIVE。
+
+2026-10-18离线续接：原20例58,304节点/精确支持/70位与新中心60项GT已独立通过，五scene三时域开发门通过，static50ms球4.627mm；旧5.547mm FAIL保持。长提前量/姿态联合预算、连续源与实时仍未验收，H0，无窗口或闭环资格；原集合计算数十至数百秒，50ms未过。见[当前记录](docs/results/CONTACT_HARMONIC_CAPTURE_CENTER_VALIDATION.md)，完整目标保持ACTIVE。
+
+2026-10-18恢复离线开发：原20个LP数值失败已逐例复现、保存矩阵并在同模型下修复，独立有理数/70位核验通过。原强制深度枚举另有确定预算障碍（静态需65535节点>8191），实际原输入仍BUDGET_EXHAUSTED，5mm与完整闭环尚未验收。下一步改进保留全频率覆盖的集合求界；旧失败/球/门保持，GOAL ACTIVE。见[数值资格报告](docs/results/CONTACT_HARMONIC_NUMERICAL_QUALIFICATION_VALIDATION.md)。
+
+2026-10-18最新：新g=.005派生源已通过离线条件H1资格接线；原Producer仍H0。两构建完整3005开发帧/恢复独立重放、相关105项及全新工作区791项通过。Runtime/执行资格和完整接触链仍为空，原5mm/全部FAIL不变，GOAL ACTIVE。见[报告](docs/results/CONTACT_SELECTED_SOURCE_QUALIFICATION_VALIDATION.md)。
+2026-10-18最新：新g=.005的495cal+500test及独立raw审计全完成，五scene均100/100覆盖/支持通过；完整两构建1195990帧成本账本已实际恢复核验。仍H0/未登记，原5mm与完整窗口/NMPC/接触链未闭合。GOAL ACTIVE。见[报告](docs/results/CONTACT_SOURCE_TIMING_LEDGER_VALIDATION.md)。
+2026-10-18最新离线：新g=.005连续条件包络完成两构建、完整3005开发帧及封存后独立重放；H0/未登记，固定500测试仍在4路并行。新球仍大于原5mm必要半径，完整窗口/NMPC/接触及未见/非对齐/完整上游未完成，GOAL ACTIVE。见[报告](docs/results/CONTACT_PROCESS_NOISE_CONTINUOUS_ENVELOPE_VALIDATION.md)。
 2026-10-16最新：冻结Singer完成全新495cal，封存artifact后才生成500独立test，五场景均100/100 joint inside；995轨迹两实际构建、完整literal封存/实际恢复/独立重放通过。位置球future最小49.23mm，仍超过原5mm必要半径门，源未登记/H0，未见controller及完整链路未完成。所有FAIL/门/禁令保持，GOAL ACTIVE。见[报告](docs/results/CONTACT_SINGER_JOINT_CALIBRATION_VALIDATION.md)。
 
 2026-10-16最新：只消费对齐观测的Singer生产者及201连续均值完成两最终8项测试/同原3005帧与独立恢复重放；57267粗点同冻结模型、548127密点独立差≤2.23e−16，输出溢出固定反例已修复并保留FAIL。新cal/test协议和controller保留seed冻结，尚未生成，H0/条件数学，未接控制。原球/FAIL/禁令保持，GOAL ACTIVE。见[报告](docs/results/CONTACT_SINGER_PREDICTION_SOURCE_VALIDATION.md)。
@@ -286,3 +311,13 @@ marine 已切换到官方 VRX WAM-V base mesh/PBR 资产，并启用 `waterlow.d
 2026-10-16：持久存储恢复后，原静态/FULL controller的共享计时完整回归及15550步新全量独立重放完成；原Tc外接触/反弹/82ms驻留FAIL保持。缓存清理、档案原路径/SHA和数据恢复见[报告](docs/results/CONTACT_EVIDENCE_STORAGE_RECOVERY_VALIDATION.md)；未见/非对齐/完整上游与公平contact仍待验收，GOAL ACTIVE，禁令保持。
 
 2026-10-16：原窗口采样评价漏检已反例修复；两套14+2检查、原15550步实际/726恢复/当前独立重算通过，原窗口外首触与82ms驻留仍FAIL。仅已见静态离线，不含连续证书/完整观测或上游资格；当轮物理接触合同选择待明确；当前已获批准，见SYSTEM §14.60。详见SYSTEM §14.59及CONTACT_ORIGINAL_WINDOW_ACCEPTANCE_VALIDATION/EVIDENCE_INDEX，GOAL ACTIVE，运行禁令保持。
+
+2026-10-19离线增量：后验乘积源额外静态194帧前缀数学/GT已核验原5mm下105ms理想区间，见docs/results/CONTACT_DEVELOPMENT_CAPTURE_PREFIX_VALIDATION.md及其EVIDENCE_INDEX。完整3005数学/后置GT已通过，交付vendor隔离83测试/冷3005及实际恢复已验证；native时限仍FAIL/H0，计入193帧实测source延迟后其理想段已过期，尚无实际可达/接触闭环。对偶缓存负实验已保存回退，成本诊断完成。最新看CONTACT_POSTERIOR_PRODUCT_SUPPORT_VALIDATION/EVIDENCE_INDEX/REPLAY、SYSTEM14.113–14.115和HANDOFF顶部；当前状态Taylor源已接线并完成3005执行、94 C++/25读者及隔离构建测试；两条3005字面冷重放及精确冷流恢复均通过；静态194前缀数学/GT和619成员实际恢复通过，但source延迟后Tc剩余0；完整3005数学/后置GT均通过，完整发布H0审计通过，源时限/可采用窗口仍失败，见CONTACT_CURRENT_STATE_TAYLOR_SOURCE_VALIDATION/EVIDENCE_INDEX及SYSTEM14.117–14.120；ready均值106.973ms仍FAIL/H0。
+
+2026-10-19交付补充：当前Taylor源879成员闭合，874份55.51MB metadata及交付ELF194/37112重放/精确冷流恢复通过，见CONTACT_CURRENT_STATE_TAYLOR_SOURCE_REPLAY。源仍H0/时限和实际窗口FAIL；同基逆实验因无成本收益已拒绝，根C++未推广。该旧交付不含后来的无损日志增量，以下段最新结论为准。
+
+2026-10-19无损日志增量：显式 --current-state-taylor-cbor-proof 已接test-only完整证明记录，默认JSON入口保留。核/隔离105 C++、25+6读者、14故障检查和194全记录/数学/后置GT及精确数据重建通过；完整3005执行、386263非计算时间字面同原和H0发布审计通过，完整新流数学/后置GT与最终闭合仍以最新索引为准。新完整非初始化ready均值79.278456ms、1152/2184超50ms，仍FAIL/H0，未赋可采用窗口或控制资格。见CONTACT_LOSSLESS_PROOF_JOURNAL_VALIDATION/EVIDENCE_INDEX/REPLAY与SYSTEM14.121；完整观测接触、未见controller/失配/公平和全上游50ms仍未验收。
+
+2026-10-19联合支持核：Bernstein连续支持数学核两构建各15 C++/3读者、133数学输入独立Fraction及251成员实际恢复通过；仅核与解析关联例，实际193开发构造/窗口和source资格仍待验证。见SYSTEM14.122及CONTACT_BERNSTEIN_SUPPORT_KERNEL_VALIDATION/EVIDENCE_INDEX/REPLAY；未改变旧模型、观测、原门或控制入口。
+
+2026-10-19最终补充：无损源完整数学2875.102s/后置GT48.947s均exit0，6597+8020点五场景零违反；1344成员主交付和21成员修复恢复补充均实际写/fsync/重读核SHA/mode。首次tar硬链接恢复拒绝及部分目录保留，正确入口看最新REPLAY。所有旧worker终态，不重启；source时限/实际窗口仍FAIL/H0。下一按已冻结CONTACT_BERNSTEIN_DEVELOPMENT_PROBE协议做原193实际构造，尚未实现；全离线其余验收不变。

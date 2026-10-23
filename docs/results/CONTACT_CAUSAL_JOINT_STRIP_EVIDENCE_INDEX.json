@@ -1,0 +1,990 @@
+{
+  "status": "DEVELOPMENT_REJECTED_NO_IDEAL_GAP_AND_DEADLINE_FAIL",
+  "updated": "2026-10-19 Asia/Shanghai",
+  "run": "build/contact_joint_strip_20261018",
+  "goal_status": "ACTIVE",
+  "H_s": 0,
+  "landing_success": null,
+  "new_calibration_test_or_controller_episodes": false,
+  "actual_window_controller_plant_qualified": false,
+  "physical_impossibility_proven": false,
+  "full_workspace_build_test_newly_run": false,
+  "staged_commit_push": false,
+  "protocols_and_proofs": [
+    {
+      "path": "build/contact_joint_strip_20261018/protocol_before_implementation.json",
+      "sha256": "356fc4f2043088a825834ae5359887e7f19548d1f0ed013952489b022d5963b6",
+      "bytes": 1522
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/implementation_freeze.json",
+      "sha256": "4b740b7146dc3b5496f52a6e636d723ae0af10c6c6fb1ab29f552c6bbb00ca73",
+      "bytes": 1186
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/stream_storage_contract_before_data.json",
+      "sha256": "8109517e61dc81c820ef99723c286a62c503cf2694d695ff4855f50a3582cd76",
+      "bytes": 492
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/original_output_freeze.json",
+      "sha256": "99249c1d56e1213ece903be73b4a56ef1a64f5057b9791d141af5ffa083f6445",
+      "bytes": 909
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/independent_protocol_before_execution.json",
+      "sha256": "da083818d3ab0eff9559154f66c7fe82848839c4638f9463fa89435c17d00100",
+      "bytes": 1047
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/evaluation_protocol_before_execution.json",
+      "sha256": "a9cde6f0ccc1c928acc2f7a4958063726aeae9a854372921fd6b16e7eb1b17c0",
+      "bytes": 919
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/constraint_loss_protocol_before_execution.json",
+      "sha256": "cb9be42e8805a45332122c531058a6b58ab7b566aa11952370ef9b7d08e4a28b",
+      "bytes": 1200
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/cold_replay_report.json",
+      "sha256": "2e33850ceda41f6e679a2b130942e5a790a9a1c1be1f8ae27d7b6a09697cdc5b",
+      "bytes": 486
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/independent_report.json",
+      "sha256": "1455cec9e1619032ec3d9a1d5c02b61b1186cb906e55b622c431aa4bf2a53b48",
+      "bytes": 641
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/parent_independent_report.json",
+      "sha256": "2c7d30fd2f4c3b607918d3c6559124cc8a06666377693ef4b362a0e495d4c7c0",
+      "bytes": 543
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/development_evaluation/report.json",
+      "sha256": "3209685f1e3bd95aac4c022ff0679470cb23f4e535189606a0dea2fc04862280",
+      "bytes": 2984
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/constraint_loss/report.json",
+      "sha256": "3b4732fbaa10ab1abe2af8bdeab6dd8849deb0b8d91f34fc92d306fdbd8ecbdc",
+      "bytes": 66886
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/constraint_loss/independent_recheck.json",
+      "sha256": "727d87def1c43759cf1d91f2fcd4a823398d99f61f4307c33818c0ab008e154b",
+      "bytes": 312
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/complete_timing_ledger.json",
+      "sha256": "83c74484773428cb4fe26e577eed904885cc526d43412eaba04a575376cfc397",
+      "bytes": 700515
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/raw_timing_ledger.json",
+      "sha256": "e8190f3277253501fc7006888f9acde6710138eec0cebc3b8b3c9e2e8bd84477",
+      "bytes": 346751
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/preseal_audit.json",
+      "sha256": "247ba3598a8d0216bfae8597c43d3db2ca63ec31052e3bb60b247a1839f74999",
+      "bytes": 6293
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/toolchain_runtime.json",
+      "sha256": "3c82580754aa777dd9f290db68654e32b785fc49ca6dff91dbfe0127ce87b5da",
+      "bytes": 1976
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/own_verified_raw_retention_plan.json",
+      "sha256": "0706f2aaf47d9d543d02dc46e55ccb6ba795eb747955133c842fd85317a797ea",
+      "bytes": 3266
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/own_verified_raw_retention_verified.json",
+      "sha256": "f8329d666ac3870a33268390dbf286ab8017cb914a821c14412f58c92839e5c5",
+      "bytes": 128
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/cold_pass_raw_retention_plan.json",
+      "sha256": "5c83c48b64bef7b71852ad232945905c26e5405657e9ff86c659cf7700a1485a",
+      "bytes": 2087
+    },
+    {
+      "path": "build/contact_joint_strip_20261018/cold_pass_raw_retention_verified.json",
+      "sha256": "7a0b6a460de46ca3eaec9557786629098539a1423937cc63d66e0e629b272e98",
+      "bytes": 119
+    }
+  ],
+  "math_scope": {
+    "raw_frames": 3005,
+    "full_parameter_snapshots": 20,
+    "snapshot_leaves": 7740,
+    "exact_pruned_snapshot_certificates": 1661,
+    "certificate_count_includes_prefix_repeats": true,
+    "prefix_records": 4020,
+    "stream_records": 50946,
+    "overlap_records": 420,
+    "true_parameter_membership_checks": 4692,
+    "membership_includes_zero_amplitude_frequency_aliases": true,
+    "all_internal_update_matrices_replayed": false,
+    "not_full_floating_program_formal_proof": true,
+    "stream_dense_201_calculated_or_stored": false,
+    "stream_21_anchors_and_full_snapshot_FNV_only": true
+  },
+  "tests": {
+    "native_GTest_final": 12,
+    "native_GTest_restored_empty_directory": 12,
+    "Python_final": 6,
+    "parent_GTest": 11,
+    "parent_exact_fixtures_byte_identical": 576,
+    "related_lifted": 8,
+    "related_causal": 15,
+    "all_final_exit_codes": 0,
+    "expected_failures_preserved": {
+      "time_fault_reproduction": {
+        "count": 2,
+        "scope": "estimator receiving-clock and observed chart-domain invalidation"
+      },
+      "evaluation_reference_reproduction": {
+        "count": 2,
+        "scope": "GT evaluator first available observation reference"
+      },
+      "preseal_audit_actual": {
+        "scope": "delivery reader counted attempted rather than nonempty queries; no model/data change"
+      }
+    }
+  },
+  "development_gate_recount": {
+    "development_prefixes": {
+      "records": 4020,
+      "minimum_ideal_gap_m": 0.07181525015976031,
+      "ideal_passing_records": 0,
+      "cold_predictions_and_parameters_byte_identical": true
+    },
+    "development_stream": {
+      "records": 50946,
+      "minimum_ideal_gap_m": 0.053790179961660446,
+      "ideal_passing_records": 0,
+      "cold_predictions_and_parameters_byte_identical": true
+    }
+  },
+  "timing": {
+    "ledger": {
+      "path": "build/contact_joint_strip_20261018/complete_timing_ledger.json",
+      "sha256": "83c74484773428cb4fe26e577eed904885cc526d43412eaba04a575376cfc397",
+      "bytes": 700515
+    },
+    "raw_callbacks": 12020,
+    "original_valid_stream_queries": 2426,
+    "original_valid_stream_misses_50ms": 1742,
+    "original_selected_dense_queries": 20,
+    "original_selected_dense_misses_50ms": 20,
+    "not_full_loop_timing": true,
+    "scope": "after getline parsing through predictions/parameters flush including update/snapshot/predict/geometry/gap/FNV/serialize",
+    "excluded": [
+      "getline",
+      "journal own write",
+      "pixels/detection/coordinate-time upstream",
+      "window",
+      "NMPC",
+      "actual adoption",
+      "plant",
+      "complete trajectory recording"
+    ],
+    "no_other_recorded_RUN_job_overlap": true,
+    "not_WCET": true
+  },
+  "source_files": [
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/constraint_loss_diagnostic.py",
+      "sha256": "b88a9f9ab344a2de9f0cca53e5ced8714340dd35b080e57e368750d6f3f1f2c2",
+      "bytes": 4215
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/evaluate_development.py",
+      "sha256": "5e2fb4029b73bc410b0d06297fcc043342169f329c674d667d48d1e46e8bda11",
+      "bytes": 8519
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/export_development.cpp",
+      "sha256": "0343a227db9352f55ddc52329f296ffbbe720bdd5ffd398cce936dee1088fcaf",
+      "bytes": 9793
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/independent_intervals.py",
+      "sha256": "1414e297aebb39f4257505a34778cf996341dc365fd2eb58f8ab81e6ec5b80f8",
+      "bytes": 6776
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/interval.hpp",
+      "sha256": "4033b8ae95b63b62a951c6cee7878af5e74441dc142b7af46b327685d00b3571",
+      "bytes": 3384
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/joint_strip.cpp",
+      "sha256": "0fd48be352ef76602d4063df397ee414915300d6833cd50924f3c09c61831125",
+      "bytes": 17818
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/joint_strip.hpp",
+      "sha256": "bd4a82392ab5bedfa3cfa5816e416812c53c04ae7d319a7b8c2cd0789a1486c9",
+      "bytes": 4640
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/joint_strip_test.cpp",
+      "sha256": "820a0d244636e5ed98ebd48ed305f01d2faf287b372f96c705b84235d5819014",
+      "bytes": 9532
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/replay_restored_evaluation.py",
+      "sha256": "2b40b866e9c4daaad39615de114430b0178adf8f147caa601aa60ecc6dcf677b",
+      "bytes": 2396
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/test_constraint_loss.py",
+      "sha256": "3bbf56ed3ecb8d0e7baf0f8b0114c2f10ffc16d82e3f27a23e0e33627eb4eb59",
+      "bytes": 1590
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/test_evaluation_reference.py",
+      "sha256": "a32b48d678e2431843d8118fb42b0dfc07a026e6b90c78dcee82807cfe46d083",
+      "bytes": 819
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/test_independent.py",
+      "sha256": "5e307abddcb65437d6fd06c05f665e9066367f9ac353f19999f433c295b53180",
+      "bytes": 798
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_joint_strip_offline/verify_development.py",
+      "sha256": "7dbbe66bd7ca828059219c6067cd77cb268de90b58f4a52b00a78c10e70796c5",
+      "bytes": 11814
+    }
+  ],
+  "jobs": [
+    {
+      "label": "cold_compile_export",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/cold_compile_export.command.json",
+        "sha256": "e1b8f76fdc8bf7acd7fc83bb7d5629f8346eb6c062184c39e6a0558f59ace14b",
+        "bytes": 1897
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/cold_compile_export.exit.json",
+        "sha256": "20baaf6b217daa7bee7a944c0599e4d9baa9e9c201160288e6f54de03b11c3a1",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/cold_compile_export.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "cold_compile_unit",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/cold_compile_unit.command.json",
+        "sha256": "8e3a004b7864b97ca9dce0e567264c480d8cc89853af70f1245c0b99a1ea8fe0",
+        "bytes": 1944
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/cold_compile_unit.exit.json",
+        "sha256": "712fed86b208bed7627ddb8286787a8a82d13c7f6f17f8012c7538f2ddf85b9d",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/cold_compile_unit.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "cold_prefix_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/cold_prefix_actual.command.json",
+        "sha256": "c2293eed54ff77d449cb3fbea010468eac85220215fc99d6f130d8d12cff82ff",
+        "bytes": 1028
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/cold_prefix_actual.exit.json",
+        "sha256": "698aca04c4c7be16c87ed76cf277a4607b2c2b359d1dd035700fe3cc38dbe3fb",
+        "bytes": 215
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/cold_prefix_actual.log",
+        "sha256": "ca2214724d6a629ae4a46e5de959fc1b829adc1188fd4bf4470460c9a8301030",
+        "bytes": 110
+      }
+    },
+    {
+      "label": "cold_stream_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/cold_stream_actual.command.json",
+        "sha256": "593095f6c39516adfe09854ab6c3a32e245b5a4fd4877131428f2227b35dd933",
+        "bytes": 1025
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/cold_stream_actual.exit.json",
+        "sha256": "d9dffd46eac1b3ac96abd67a5f14b2efd6bb8f1375f5188edfefb827ad824afa",
+        "bytes": 214
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/cold_stream_actual.log",
+        "sha256": "c577fb642483b16f0278f62ef8d0b65567b96e13538e02f7394296c57bddd230",
+        "bytes": 114
+      }
+    },
+    {
+      "label": "cold_unit_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/cold_unit_actual.command.json",
+        "sha256": "bf3cf42e29abe90312c799ca2403b1f81d2fac6fbac0fb851e235ff6535bde62",
+        "bytes": 917
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/cold_unit_actual.exit.json",
+        "sha256": "62da6a2378c17b35408efd559f257d187a972f6e40e00d9d5af7f47ed10a9a19",
+        "bytes": 215
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/cold_unit_actual.log",
+        "sha256": "d5de9301502e0db129a6dc1443a797e6fb1f255d24c530a32a5e0d7f0cd0b97d",
+        "bytes": 2223
+      }
+    },
+    {
+      "label": "compile_export",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/compile_export.command.json",
+        "sha256": "aac2bcb5419901230aebe78207c5db518440ed11e26cb6d11d98be8d698eb203",
+        "bytes": 1561
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/compile_export.exit.json",
+        "sha256": "5ea60acf2321b59266e7a775772e93a528fe72d941efd3d95dbb44cad9cbde2e",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/compile_export.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "compile_initial",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/compile_initial.command.json",
+        "sha256": "39ffcacdd769eb73cb518ad27707bb498f276001792589bae712af1dbb275588",
+        "bytes": 1605
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/compile_initial.exit.json",
+        "sha256": "97695fe800ad0e90ddd59d2626b2d03daba2951fe7aa1f8a93446c45665172af",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/compile_initial.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "compile_time_fixed",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/compile_time_fixed.command.json",
+        "sha256": "2f6c8f74369805a572a3b024b0415202af2fc429d1b1ed40406b39a466317fd1",
+        "bytes": 1608
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/compile_time_fixed.exit.json",
+        "sha256": "35547b1415d3f45ea545fafd1e38fafb84a07da30cab98037883dae527853211",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/compile_time_fixed.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "compile_time_reproduction",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/compile_time_reproduction.command.json",
+        "sha256": "a18ad6626f1fee1ec2ec1e5eb9861a997f5b6991d451d7e51212d1d29b9c2894",
+        "bytes": 1615
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/compile_time_reproduction.exit.json",
+        "sha256": "fc0aa5cce1a9f1b041ab0f3d6a42d6f91970412b4184fedce8abc74bf2a59369",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/compile_time_reproduction.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "constraint_loss_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/constraint_loss_actual.command.json",
+        "sha256": "ce403fff6786bf99eb21939a640189f3c8150a910054b6f8ef6d783a5d51a5e6",
+        "bytes": 960
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/constraint_loss_actual.exit.json",
+        "sha256": "f1911d7f76e34eba155b807ec7dc7b2955177848274c67af086cb10fe28adf09",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/constraint_loss_actual.log",
+        "sha256": "e743e3ebd3edf71c5aa5b835a4b4f43eda822618374ebadcbca94050e6201d94",
+        "bytes": 31
+      }
+    },
+    {
+      "label": "constraint_loss_unit",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/constraint_loss_unit.command.json",
+        "sha256": "93808725eb8eaff4af62d9c07ef7ec9cfa0cea51d9888dbab47ebff56fed0a78",
+        "bytes": 968
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/constraint_loss_unit.exit.json",
+        "sha256": "d12bec86fabddddcef0a2b74f639efc0e26dada11c190ea14730593f18934034",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/constraint_loss_unit.log",
+        "sha256": "24adda79e21044fef19cdc7f0606a9cd7770fc9a99c705a8622ee923c13bce5d",
+        "bytes": 100
+      }
+    },
+    {
+      "label": "development_GT_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/development_GT_actual.command.json",
+        "sha256": "148d475299a873f870ee88bb9d1777a79c4c76a4ddbb4b671b2a20240b978038",
+        "bytes": 955
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/development_GT_actual.exit.json",
+        "sha256": "8f9661c3cbd45666cc0eea0287702f4511bb8b4a1e336c3038ef8c174e30a463",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/development_GT_actual.log",
+        "sha256": "4a4c64b5bc81d39a6dc21f33430f371d30935bd0f2627a80233ed28c66c3b20f",
+        "bytes": 3766
+      }
+    },
+    {
+      "label": "evaluation_reference_fixed",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/evaluation_reference_fixed.command.json",
+        "sha256": "d1dea882d4abc781defa6124a93be2e846f16b60c0911493725f4e08218ab5b9",
+        "bytes": 974
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/evaluation_reference_fixed.exit.json",
+        "sha256": "2bac4ff04b3672a0cc7d708480fb631f659600128825d0346e420cb3c477dea5",
+        "bytes": 218
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/evaluation_reference_fixed.log",
+        "sha256": "6f283ee6225d2cef4c0127d95456a6f954c45141c92b97dd89016cb1c630e8f4",
+        "bytes": 100
+      }
+    },
+    {
+      "label": "evaluation_reference_reproduction",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/evaluation_reference_reproduction.command.json",
+        "sha256": "ae91307d42483a98e8a1ebba737a163334d9899720eef1709fa35c89201251c2",
+        "bytes": 973
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/evaluation_reference_reproduction.exit.json",
+        "sha256": "f42454159ea75bde9b00c85d6850cedc4f2d05b098ca08cb7e2305bf4ca8a177",
+        "bytes": 218
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/evaluation_reference_reproduction.log",
+        "sha256": "11aee5feda21613f34f49c648c5be420fada63b3b4269cf6d561ebc7eefa517a",
+        "bytes": 1824
+      }
+    },
+    {
+      "label": "final_python_unit",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/final_python_unit.command.json",
+        "sha256": "5f06a8ec5b9a07235b611f0a9f65c9b773960350ba1d73329db37c335b314bbc",
+        "bytes": 953
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/final_python_unit.exit.json",
+        "sha256": "37a9e1d5fb0cb7f1781fefb0e79d1ecec9009c2529f67629b26247a5e04e3604",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/final_python_unit.log",
+        "sha256": "1e43b905e11ca028139fe5078016515111aaf7cebf8d6a3e224b7d03b9cb6ac9",
+        "bytes": 104
+      }
+    },
+    {
+      "label": "full_development_stream",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/full_development_stream.command.json",
+        "sha256": "3ca2e53df2ea1e4538f89f8f0745b2b138af451647d1fc06870acf8211769638",
+        "bytes": 991
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/full_development_stream.exit.json",
+        "sha256": "0e8fd46d7e1583b4bf8f963c37d66f65407b946eac19249236e6c1c458913a17",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/full_development_stream.log",
+        "sha256": "c577fb642483b16f0278f62ef8d0b65567b96e13538e02f7394296c57bddd230",
+        "bytes": 114
+      }
+    },
+    {
+      "label": "full_restored_GT",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/full_restored_GT.command.json",
+        "sha256": "510746314f3087031f473d737a0e81d87e2578d68694e228e5605ac8bd6a1d9b",
+        "bytes": 1146
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/full_restored_GT.exit.json",
+        "sha256": "81f403a8c529794b5a351a1792dd7fe519c9a5d95c7bcd66d3eaf05999ba7518",
+        "bytes": 215
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/full_restored_GT.log",
+        "sha256": "6c99aa0c50317c0ea55052453b8992c9df86c476f03108e9d36034a695958095",
+        "bytes": 3805
+      }
+    },
+    {
+      "label": "full_restored_math",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/full_restored_math.command.json",
+        "sha256": "775939678084c2d4b65e631cae11de6e8cde06b2432e4aec024418dce2dd9c16",
+        "bytes": 1139
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/full_restored_math.exit.json",
+        "sha256": "a0e765b119dc12b973ba35e5dc9eea866780bfea451203e3f0afcc80127105c3",
+        "bytes": 215
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/full_restored_math.log",
+        "sha256": "83ddb61e75e6a504708a7a7e0e1f00fdac7e8cf8c41a2f65c8bf4541049e59f0",
+        "bytes": 3266
+      }
+    },
+    {
+      "label": "independent_development",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/independent_development.command.json",
+        "sha256": "c8aa584ae69e1bc48b7a0e524486d60889cc06e02b633dc9b6a09eba908a035c",
+        "bytes": 1035
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/independent_development.exit.json",
+        "sha256": "3e041f69a99e72470a0e3477e5d136af4892d16f57f23db60d56946100a2f7de",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/independent_development.log",
+        "sha256": "83ddb61e75e6a504708a7a7e0e1f00fdac7e8cf8c41a2f65c8bf4541049e59f0",
+        "bytes": 3266
+      }
+    },
+    {
+      "label": "independent_unit",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/independent_unit.command.json",
+        "sha256": "8c4e8e42e19f25c359fe7fcade37ca9d51fa5657b1efb41c6f07e29d6ae62893",
+        "bytes": 965
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/independent_unit.exit.json",
+        "sha256": "1f616a9c6ca51f41e391e30eafbcb2c55cdae2ce3440a61ec8e45d8f18438eab",
+        "bytes": 218
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/independent_unit.log",
+        "sha256": "24adda79e21044fef19cdc7f0606a9cd7770fc9a99c705a8622ee923c13bce5d",
+        "bytes": 100
+      }
+    },
+    {
+      "label": "metadata_seal_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/metadata_seal_actual.command.json",
+        "sha256": "1f603d163d088c7afb374f13414d89ceeb2fcdd96c3c079512a51956f3bf1217",
+        "bytes": 862
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/metadata_seal_actual.exit.json",
+        "sha256": "3dd8bafdb96947ff83a2b5a9291cfe3ea27d169773cd4179cdebad9eedfa4a9e",
+        "bytes": 214
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/metadata_seal_actual.log",
+        "sha256": "535fad00bcfe0c1bf32a0a7b7298e5d6a6e63f1306581bb0137faf5a51d5bc54",
+        "bytes": 41
+      }
+    },
+    {
+      "label": "original20_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/original20_actual.command.json",
+        "sha256": "c7a4be461422aad0d526a0a8cde32dac4a4927c17c111b9ce2683293b6a9299f",
+        "bytes": 995
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/original20_actual.exit.json",
+        "sha256": "e7b3fd307ba932b43efdd51fb0456a2e2c0f67deead97db590c5aebfce05ce7c",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/original20_actual.log",
+        "sha256": "ca2214724d6a629ae4a46e5de959fc1b829adc1188fd4bf4470460c9a8301030",
+        "bytes": 110
+      }
+    },
+    {
+      "label": "parent_batch_compile",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/parent_batch_compile.command.json",
+        "sha256": "d11b87dd6f88a149efe3d476229d87e6090c35b9bd21f2bfcf2614704558a32b",
+        "bytes": 1276
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/parent_batch_compile.exit.json",
+        "sha256": "beea4bac5924e197a01e4e2e11477b15fbbec1e101eca742a34a36a7bed85b9f",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/parent_batch_compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "parent_batch_unit",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/parent_batch_unit.command.json",
+        "sha256": "369a045124fc21589836e8db2081bc39fa61ca47cb764cf2ff2ae9121c0ae83c",
+        "bytes": 922
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/parent_batch_unit.exit.json",
+        "sha256": "3da72ece239fd66317eb57e85b550bae047268c8da2df275ad105684eac38c5e",
+        "bytes": 220
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/parent_batch_unit.log",
+        "sha256": "a47f60d29730df9bcb561f59b72a8a17bee4b7a338c8a25d9a1d2a5c086bac17",
+        "bytes": 1860
+      }
+    },
+    {
+      "label": "parent_exact",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/parent_exact.command.json",
+        "sha256": "a761fb54f60c6f18584d9c32ae612d2234b1343bf9deba1138f08dd610831e7c",
+        "bytes": 1071
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/parent_exact.exit.json",
+        "sha256": "8666ed498883663d6988b2a37a891063a71019bfbbd2b5f8bf58404f6484ac03",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/parent_exact.log",
+        "sha256": "a194e6b0394b84206b0c59a31a1cc18487973af0d8975b1b44d68db1057f4022",
+        "bytes": 697
+      }
+    },
+    {
+      "label": "parent_export_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/parent_export_actual.command.json",
+        "sha256": "b4f379e2ec4cb12b238e46e41f3d00bc54feb749d6595c54500aaa2ea0bb8416",
+        "bytes": 904
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/parent_export_actual.exit.json",
+        "sha256": "5b527a943557487513f76f779530aeb262a10244294bffbc94ec4f32585f5db0",
+        "bytes": 219
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/parent_export_actual.log",
+        "sha256": "1489cef8bd590f65cd2be3d28b3ace94b5c90d6de07c396f7aa41c0da80d9523",
+        "bytes": 42
+      }
+    },
+    {
+      "label": "parent_export_compile",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/parent_export_compile.command.json",
+        "sha256": "5db4e9d116a65b4641aa7acaa98202efa94e0ea6f3ff970c84518effcbf68a12",
+        "bytes": 1220
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/parent_export_compile.exit.json",
+        "sha256": "d1ea8011c50796ef63eb4a8af0cf456f6f4e86234a52d458faa12056899c2072",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/parent_export_compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "label": "preseal_audit_actual",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/preseal_audit_actual.command.json",
+        "sha256": "479bf97cfcf8c01c02b70c64bdca57f4b239fed478a142e84019ed4f33479cb1",
+        "bytes": 891
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/preseal_audit_actual.exit.json",
+        "sha256": "000d78ed105c38631c56f06ff2ed45bfe20b938624985425a45f69d3cf371de6",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/preseal_audit_actual.log",
+        "sha256": "182d447c21fab000470e0c148c6d5ea0aea0ca0674d023652b60339e6b5ff8f9",
+        "bytes": 218
+      }
+    },
+    {
+      "label": "preseal_audit_fixed",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/preseal_audit_fixed.command.json",
+        "sha256": "21de82ec6af0ba2096a24d57330bfcbd6c35339d9499e6404ab493d01466d65a",
+        "bytes": 890
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/preseal_audit_fixed.exit.json",
+        "sha256": "d18edb5fc68be84720566afda33bf456d1e6d0fff28e4e6fe6b842e50166c155",
+        "bytes": 215
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/preseal_audit_fixed.log",
+        "sha256": "14685572e3be1d0718448f192816f4daa6d7ad9b854bf8c185db5246377b4794",
+        "bytes": 27
+      }
+    },
+    {
+      "label": "related_joint_math",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/related_joint_math.command.json",
+        "sha256": "2ffdd3c5c347db562a83205928094abb1b1fb8b22feceb274023c6df1918d3e3",
+        "bytes": 958
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/related_joint_math.exit.json",
+        "sha256": "f7ce0f2d8512cd40165f7a2599c369f7cd921c14dd77555c370eda594bf12308",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/related_joint_math.log",
+        "sha256": "6462c561077ba56fc0731ccf766e0b9c5c948807cd33564f810d1b4991d4e0d7",
+        "bytes": 114
+      }
+    },
+    {
+      "label": "related_lifted_math",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/related_lifted_math.command.json",
+        "sha256": "374ce7dfb57cd23dd4375faa507fb485f2ac34f9d80845812283e140b73eb60d",
+        "bytes": 973
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/related_lifted_math.exit.json",
+        "sha256": "178a9b9e0696c57a4e92703a96ab4941ed84bf2856900878a2da52efc116c3a8",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/related_lifted_math.log",
+        "sha256": "d679fc3ad8e7eab020d24d55774886d0d611584cafd122a5cfd169337c6f9cbb",
+        "bytes": 106
+      }
+    },
+    {
+      "label": "restored_python_unit",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/restored_python_unit.command.json",
+        "sha256": "127dffb1889d38d4850ad05d527425f37065ac0cb8da95caaf277dcc704aed3e",
+        "bytes": 1003
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/restored_python_unit.exit.json",
+        "sha256": "b6b6c7b123ecd53c3f9415f643414346ba15bf75985443783b16f6aed86e98e0",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/restored_python_unit.log",
+        "sha256": "1e43b905e11ca028139fe5078016515111aaf7cebf8d6a3e224b7d03b9cb6ac9",
+        "bytes": 104
+      }
+    },
+    {
+      "label": "time_fault_reproduction",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/time_fault_reproduction.command.json",
+        "sha256": "e2d1e8bdf881f51e6360c37674840d0199a22fb7dbebd7e142cc11983453e33e",
+        "bytes": 1093
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/time_fault_reproduction.exit.json",
+        "sha256": "8d00f51b811f366ccb36379ba18ef566171033e6cac68ef72820eaa2af4c76b3",
+        "bytes": 217
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/time_fault_reproduction.log",
+        "sha256": "f929a65ec30df59c1e1db68c5e684329d2acd3da4d8f508f0c0b9ba6aeec7c07",
+        "bytes": 1675
+      }
+    },
+    {
+      "label": "unit_initial",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/unit_initial.command.json",
+        "sha256": "5096adbea96eb7bb1a99e41254d02b7f59da20a46431c8d67edac2e865cee072",
+        "bytes": 924
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/unit_initial.exit.json",
+        "sha256": "2e85580b414895f5f36edf0e403d36e5aa430eb90bdcfa750f0327bc87d5ae70",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/unit_initial.log",
+        "sha256": "ee01d059a859b67f6142497ddd49cff582f238d7d7028d140597efe04739cafb",
+        "bytes": 1901
+      }
+    },
+    {
+      "label": "unit_time_fixed",
+      "command": {
+        "path": "build/contact_joint_strip_20261018/unit_time_fixed.command.json",
+        "sha256": "9eef9153e8a6cd79a869119dff3d105455734e61a3c5d10cbb2bd52c523baf68",
+        "bytes": 930
+      },
+      "exit": {
+        "path": "build/contact_joint_strip_20261018/unit_time_fixed.exit.json",
+        "sha256": "7ccb170efcaa973c43bce7fd8b2733c01b1e4afefc5042ac4030fd341f148002",
+        "bytes": 216
+      },
+      "log": {
+        "path": "build/contact_joint_strip_20261018/unit_time_fixed.log",
+        "sha256": "1f50b7d078e51f4e13b7feefaee6aafb33c4795107bb4436fd6c7541b02487cc",
+        "bytes": 2223
+      }
+    }
+  ],
+  "recovery": {
+    "base_archive": {
+      "path": "build/contact_joint_strip_20261018/original_development.tar.xz",
+      "sha256": "bb3a3a6c43002bc57878fe590eca7619494f6f9c0a6ec28280551d46a8279de7",
+      "bytes": 27528212
+    },
+    "base_manifest": {
+      "path": "build/contact_joint_strip_20261018/development_archive_manifest.json",
+      "sha256": "e3e5198cc195d510934452b186532376a80781157c61dbf37f1d7895aaeefa51",
+      "bytes": 22025
+    },
+    "base_actual_restore": {
+      "path": "build/contact_joint_strip_20261018/development_archive_actual_restore.json",
+      "sha256": "65ca8000b185d870583ef3a61c3634237b7eb400ce36c51f60710f9178cd8b9a",
+      "bytes": 202
+    },
+    "base_members": 102,
+    "base_uncompressed_bytes": 109174560,
+    "base_all_members_actually_written_fsynced_reread": true,
+    "metadata_archive_pending": false,
+    "index_snapshot_rule": "This preseal index is archived as a historical snapshot; current index gains archive and later replay receipts. Final completion receipt pins the final index without rewriting literal prior archives.",
+    "metadata_archive": {
+      "path": "build/contact_joint_strip_20261018/verified_lifecycle.tar.xz",
+      "sha256": "06ebfa36a602f602eceabe7c6b7e7d98f89f257a467eec6cd6fe183782bafbc1",
+      "bytes": 4717920
+    },
+    "metadata_manifest": {
+      "path": "build/contact_joint_strip_20261018/verified_lifecycle_manifest.json",
+      "sha256": "08b654024629d7cfc23ea56e9cbde782f99c00954952fd724d06a1bb7e8101e9",
+      "bytes": 22216
+    },
+    "metadata_actual_restore": {
+      "path": "build/contact_joint_strip_20261018/verified_lifecycle_actual_restore.json",
+      "sha256": "89ca8249231c4f3f40697b38c9a929f42c0afa79da47c39f814f2be5e7e460cf",
+      "bytes": 495
+    },
+    "metadata_members": 105,
+    "metadata_all_written_fsynced_reread": true,
+    "full_restored_math": {
+      "path": "build/contact_joint_strip_20261018/full_restored_math_report.json",
+      "sha256": "1455cec9e1619032ec3d9a1d5c02b61b1186cb906e55b622c431aa4bf2a53b48",
+      "bytes": 641
+    },
+    "full_restored_proofs": {
+      "path": "build/contact_joint_strip_20261018/full_restored_proofs.json",
+      "sha256": "d893777449a418ac993d1338c595d21b28cfd76fc4c9c5dfb367ae4e71ee47be",
+      "bytes": 975
+    },
+    "portable_restored_GT_receipt": {
+      "path": "build/contact_joint_strip_20261018/restored_evaluation_work/replay_verified.json",
+      "sha256": "765bb4c9a7953e6a299ad4ff7589777189a21c2c0d3f0282d7831e61528aae3b",
+      "bytes": 679
+    },
+    "completion_archive_path": "build/contact_joint_strip_20261018/completion_receipts.tar.xz",
+    "completion_manifest_path": "build/contact_joint_strip_20261018/completion_receipts_manifest.json",
+    "completion_actual_restore_path": "build/contact_joint_strip_20261018/completion_receipts_actual_restore.json"
+  },
+  "documentation": [
+    {
+      "path": "docs/reference/CONTACT_CAUSAL_JOINT_STRIP_MODEL.md",
+      "sha256": "42a36ce39f45361d70a982a8b700ee10c5cc50c5e410af011ce33ee15b4077dd",
+      "bytes": 7808
+    },
+    {
+      "path": "docs/guides/CONTACT_CAUSAL_JOINT_STRIP_MODEL_BUILD.md",
+      "sha256": "34ef1dd9068a1aee775e62659de643517627e25bcd7f75108551a0f1166adf32",
+      "bytes": 2818
+    },
+    {
+      "path": "docs/reference/CONTACT_JOINT_STRIP_RETAINED_CONSTRAINT_DIAGNOSTIC.md",
+      "sha256": "18ed9941d73600d006ecaaa80cbffd1c75e2f3a6bf447f9479ab8f4c194e1c42",
+      "bytes": 1875
+    },
+    {
+      "path": "docs/results/CONTACT_CAUSAL_JOINT_STRIP_VALIDATION.md",
+      "sha256": "0c9bf4c4c1bbd75ce86bbf8a2527e919111a0bbe8f7a81313e514800f1a5e226",
+      "bytes": 5933
+    },
+    {
+      "path": "docs/guides/CONTACT_CAUSAL_JOINT_STRIP_REPLAY.md",
+      "sha256": "58848675adfdb412d88d0bdc7c1aee8b21718a7a3722a0e02c1d722f8b2d2b7d",
+      "bytes": 3592
+    }
+  ],
+  "remaining_full_goal": [
+    "retained original constraints and physical joint 12-state uncertainty with actual continuous 5mm windows",
+    "new independent calibration/test only after development gate",
+    "observation-driven full initial-to-contact dwell mission including proposed reachable recovery/owner/NMPC",
+    "unseen controller delay/jitter/dropout/long loss/mismatch protocol and tests",
+    "common plant/observations fair baseline, same-constraint cost-only three arms and ablations",
+    "full upstream/adoption/plant/recording timing and final whole-workspace build/test"
+  ]
+}

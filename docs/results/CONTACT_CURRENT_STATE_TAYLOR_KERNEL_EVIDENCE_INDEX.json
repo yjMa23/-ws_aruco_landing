@@ -1,0 +1,281 @@
+{
+  "status": "PASS_SCALAR_KERNEL_ONLY_SOURCE_PENDING",
+  "run": "build/contact_current_state_taylor_20261019",
+  "files": [
+    {
+      "path": "build/contact_current_state_taylor_20261019/build_actual.command.json",
+      "bytes": 897,
+      "sha256": "695f9d52ee74ef80cbe1f46dc0e7c960ac75ae59833378f4068d3cdff6e41d80"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/build_actual.exit.json",
+      "bytes": 219,
+      "sha256": "f71eded07b5dea62a34f48e10efbbe5d9a24db19211a24ff93d456499249d077"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/build_actual.log",
+      "bytes": 17257,
+      "sha256": "7fa05403f38ce0572ac277f1b61630091abdacac23b7bac2b5e76e566a998705"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/build_retry_actual.command.json",
+      "bytes": 896,
+      "sha256": "e6ef66f2844416f5e6e94e890ce89837678e7c52abafcd1bc8f17265eaeb3103"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/build_retry_actual.exit.json",
+      "bytes": 219,
+      "sha256": "c975b2d24bc7516385687fc525ba4bd8e8b7b48d9dcad348e27a45e782524afc"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/build_retry_actual.log",
+      "bytes": 1242,
+      "sha256": "4a77f63101892a661d6e06612395f740ed15ab00b8916246da172a0a4c974d03"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/close_scalar_kernel.py",
+      "bytes": 2440,
+      "sha256": "13816ed7693c6777a04565109ba25fa028e9862ebd8b3b2271e7ba9579c43f13"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/configure_actual.command.json",
+      "bytes": 1003,
+      "sha256": "6e80aca75db3ef746525982416673816a521fc1f92c2e05be3aeeb371374f823"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/configure_actual.exit.json",
+      "bytes": 220,
+      "sha256": "9fe9f01663204c6794a45496410d0eeb92f26ac10d57b6e6b3978a1706686779"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/configure_actual.log",
+      "bytes": 510,
+      "sha256": "19b15c120c9907d967007c62bb91f83a87da10a7e2986895a37ebb63b0ad2992"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/coupled_test_inventory.json",
+      "bytes": 5276,
+      "sha256": "f22f6b64f96277492fab73c8b11c897a5515413bcd892d110e3ba7a9494d408c"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/export_kernel_actual.py",
+      "bytes": 1723,
+      "sha256": "8a6a6f575eb1efc68d861647cdbc39fcc4d795c7284eba1463591a7a9bf0d578"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/implementation_freeze.json",
+      "bytes": 1546,
+      "sha256": "b7aae99fb0cdcf7b39a2e1a2cecaddf268b89c0258e947846814b608a186f36b"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/independent_math_actual.command.json",
+      "bytes": 990,
+      "sha256": "3c4d114d6cffdda7053df408545b1516e63f89900e1b1f6903a09d35b3bb48e2"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/independent_math_actual.exit.json",
+      "bytes": 220,
+      "sha256": "fdb3c1525f6d245feb358ffae8bb450ebe2943c42e568049df2ea03bc52f2251"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/independent_math_actual.log",
+      "bytes": 254,
+      "sha256": "91108d89fd0953736df2af28dede8426c34a39012c7c5327f019a640f1a236ec"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/independent_protocol_before_execution.json",
+      "bytes": 1460,
+      "sha256": "51c6a5b313973ca6f873b2e8c52afe8e095ed698faf762348061f641741cb647"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_export_actual.command.json",
+      "bytes": 892,
+      "sha256": "4f979f9aad87b3c2e542c452e9ba3d62a611f2498089d9006bbb257bc0777177"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_export_actual.exit.json",
+      "bytes": 221,
+      "sha256": "d6ddac8e4f0340fa8d94138ea798985a80988bd1a3fc42d5e4afeb1cb4b9e609"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_export_actual.log",
+      "bytes": 38,
+      "sha256": "c08c4e2cadcb8b1ce3c52dc8a2673fcc58d9b6279979d6f59a06906ac7ec26a6"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_independent_report.json",
+      "bytes": 270,
+      "sha256": "f165a4c86c38e77ebd6b53885fe80ff3080e2ccb85d6ae7ee0ce7e9e79e8ba1a"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_native_wrapper.json",
+      "bytes": 232,
+      "sha256": "1415b81b09f42bac7dd60cdeac5d31422a086572a6e16359d6cb5dde813e916e"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_protocol_before_execution.json",
+      "bytes": 1289,
+      "sha256": "c2f48f803d5f3c36806334b3e8b64f75a19533d8a9349fd11edba96901c4019a"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_raw.txt",
+      "bytes": 76832,
+      "sha256": "c9bdf0fc04f4b3f2e62e47c255656b52d4bab1493b10d641351c6afc090e949a"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/kernel_stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/negative_replay_actual.json",
+      "bytes": 103,
+      "sha256": "f99782aca7c0d55c8852960632b3883d3ab795bdec6113fa892e63c1b109807a"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/prepare_kernel_replay.py",
+      "bytes": 2558,
+      "sha256": "a345eea55660181b568a2cd09f88e9c58d3081600d79cf460e427d88fbbb5402"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/prepare_replay_actual.command.json",
+      "bytes": 823,
+      "sha256": "a7243ab900b1552be948fea4135f65fa1db1a8fabc4e6243b3045254f8a10e49"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/prepare_replay_actual.exit.json",
+      "bytes": 220,
+      "sha256": "e599ab5f4c99dcfa5be13fc43a6add08e5fe5b64085cc1d63d721f4e9887f8ff"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/prepare_replay_actual.log",
+      "bytes": 58,
+      "sha256": "69d4b4a8ecea8756ed064be532a2b7c65c2c748f8fe05ce9cb040be8cc3e112c"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_build_actual.command.json",
+      "bytes": 914,
+      "sha256": "905b08764d3659ce3c434d0171104e8a04c68ebc0fbcbb4bb3947adac748b281"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_build_actual.exit.json",
+      "bytes": 218,
+      "sha256": "fff865b9580fccec6956bb2d3df436a039cd23a6215da10c162842bfa92b3914"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_build_actual.log",
+      "bytes": 1454,
+      "sha256": "95ffe3687363bec0d39a27ff6706ef400a42b9f31745c48ca3aa9b48b83599d0"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_configure_actual.command.json",
+      "bytes": 1066,
+      "sha256": "e0f6e0266efd8ef485d9f978f2d2afaeed274146ccc33bc97a7baef522295cb1"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_configure_actual.exit.json",
+      "bytes": 219,
+      "sha256": "09c4ea9e4a9d06f9450b67debf85e816ed33e5530d0d998e1d46ec7f4c65106c"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_configure_actual.log",
+      "bytes": 517,
+      "sha256": "17f056191d9945ffc12bd23b26b624f66c3f1732517a6897917728ff9bcc2de7"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_unit_actual.command.json",
+      "bytes": 854,
+      "sha256": "235d6589aa6972313720cd92cb75d01b72c5a87ce8d565ef73dad5c451ddb6cc"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_unit_actual.exit.json",
+      "bytes": 220,
+      "sha256": "9d790ffb00bb40e163276768bb285c652ff585338d435bc1cbee8d69c5815c15"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay_unit_actual.log",
+      "bytes": 618,
+      "sha256": "5e0d8970c8aac5f656e9cb8807420931196738e058f4fdf224914c9a596a3280"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/run.py",
+      "bytes": 1023,
+      "sha256": "d178fca91a51eb2ee569fb2a98cc020be4879dfe72f4ec3d16585fad02babf33"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/scalar_closure_actual.command.json",
+      "bytes": 910,
+      "sha256": "b3462621e025742723be6a88b04f96586f19e852e8f23fbaa82317e3ca8d2124"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/scalar_closure_actual.exit.json",
+      "bytes": 220,
+      "sha256": "e18f9d9a207452c356b9a2bd31ed452f32e45236b94d91c9fe2c63b44d900b74"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/scalar_closure_actual.log",
+      "bytes": 60,
+      "sha256": "54baa2bdc6229f60dfbea381525b9d93b05e288dfa0126725588346518a637be"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/scalar_kernel_closure.json",
+      "bytes": 530,
+      "sha256": "dbbc5d9a1e377a20c3e5abc9f41b6ab12768a05687472e99900b19aa7d89c0f5"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/source_copy_actual.json",
+      "bytes": 5228,
+      "sha256": "a0083de9d2a70eba7c3ca3615592aef5de0bcebb8c6ed37c464a12a32564d289"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/unit_actual.command.json",
+      "bytes": 916,
+      "sha256": "d53f82deed99f61e56f24644ab18b6c3f8fad27e0f9c091accc4092df9e8b616"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/unit_actual.exit.json",
+      "bytes": 220,
+      "sha256": "8cc35a9cf97208342c032dcb100051df2681091dd22fe9842e41569497df3a8b"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/unit_actual.log",
+      "bytes": 604,
+      "sha256": "a4e6a6005039642c8c0795919fcea20cc54886c323106735fbb23f92916b1038"
+    },
+    {
+      "path": "build/contact_current_state_taylor_coupled_20261019/unit_actual.exit.json",
+      "bytes": 219,
+      "sha256": "5eff40139780a5dd2765d37e14aae6892b843caa6c4e848052ff63554d1945af"
+    },
+    {
+      "path": "build/contact_current_state_taylor_coupled_20261019/unit_actual.log",
+      "bytes": 1384,
+      "sha256": "96b30ed4192843afa49e6e26d45bde5882255ed76be7386676ae1bf69c5a08e0"
+    },
+    {
+      "path": "docs/results/CONTACT_CURRENT_STATE_TAYLOR_KERNEL_VALIDATION.md",
+      "bytes": 2545,
+      "sha256": "339c27453609c451972eb114f71bf4753d1db4f8ceea66c337788084082fa30d"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/frozen_reader_replay_actual.command.json",
+      "bytes": 1020,
+      "sha256": "bc1ca1dde9824544a2e064834c59141dd775e23fd8ed3f7d2155ab62445cd517"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/frozen_reader_replay_actual.exit.json",
+      "bytes": 219,
+      "sha256": "3765c599e1e91250e52e8d5881ec8897544bc6c51f669c54b9df423b86e53822"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/frozen_reader_replay_actual.log",
+      "bytes": 254,
+      "sha256": "91108d89fd0953736df2af28dede8426c34a39012c7c5327f019a640f1a236ec"
+    },
+    {
+      "path": "build/contact_current_state_taylor_20261019/replay/repo/build/kernel_independent_replay/kernel_independent_report.json",
+      "bytes": 270,
+      "sha256": "f165a4c86c38e77ebd6b53885fe80ff3080e2ccb85d6ae7ee0ce7e9e79e8ba1a"
+    }
+  ]
+}

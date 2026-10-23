@@ -1,0 +1,33 @@
+{
+  "status": "FIXED_COORDINATE_INCREMENTAL_ROW_FOUNDATION_VERIFIED_NOT_TIGHT_SOURCE_OR_WINDOW",
+  "goal_active": true,
+  "H_s": 0,
+  "run": "build/contact_incremental_halfspace_20261019",
+  "source": "src/aruco_precision_landing_cpp/test/contact_incremental_halfspace_offline",
+  "shared_source_changed": "src/aruco_precision_landing_cpp/test/contact_reoptimized_support_offline/reoptimized_support.cpp/hpp",
+  "base_archive": "build/contact_incremental_halfspace_20261019/original_reference.tar.xz",
+  "base_manifest": "build/contact_incremental_halfspace_20261019/original_manifest.json",
+  "base_actual_restore": "build/contact_incremental_halfspace_20261019/original_actual_restore.json",
+  "base_sha256": "d1de77b9e5b8dfc6a4eb9c710891581aa99051499a23e5c4ee365065ed8ac8ad",
+  "independent_report": "build/contact_incremental_halfspace_20261019/independent_report.json",
+  "old16080_same": "build/contact_incremental_halfspace_20261019/regression_non_time_same.json",
+  "provenance": "build/contact_incremental_halfspace_20261019/independent_provenance_audit.json",
+  "cold_proofs": "build/contact_incremental_halfspace_20261019/restored_proofs.json",
+  "timing_raw": "build/contact_incremental_halfspace_20261019/complete_timing_samples.csv.xz",
+  "timing_scope_and_query20": "build/contact_incremental_halfspace_20261019/complete_timing_ledger.json",
+  "root_tightness_not_qualified": "build/contact_incremental_halfspace_20261019/finite_root_scope_diagnostic.json",
+  "vendor_freeze": "build/contact_incremental_halfspace_20261019/vendor_dependency_freeze.json",
+  "metadata_archive": "build/contact_incremental_halfspace_20261019/verified_lifecycle.tar.xz",
+  "metadata_manifest": "build/contact_incremental_halfspace_20261019/verified_lifecycle_manifest.json",
+  "metadata_actual_restore": "build/contact_incremental_halfspace_20261019/verified_lifecycle_actual_restore.json",
+  "completion_archive": "build/contact_incremental_halfspace_20261019/completion_receipts.tar.xz",
+  "completion_manifest": "build/contact_incremental_halfspace_20261019/completion_receipts_manifest.json",
+  "completion_actual_restore": "build/contact_incremental_halfspace_20261019/completion_receipts_actual_restore.json",
+  "not_achieved": [
+    "full adaptive frequency forest and local contraction",
+    "actual usable window/source/calibration qualification",
+    "observation control/owner/NMPC/contact/heldout/fair experiments",
+    "complete upstream/adoption/plant timing",
+    "full repository final build/test"
+  ]
+}
