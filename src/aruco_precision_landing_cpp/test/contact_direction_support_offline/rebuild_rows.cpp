@@ -8,6 +8,7 @@
 #include <cmath>
 #include <cstring>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -73,14 +74,18 @@ struct State
   int revision{0},product_start{-1},final_index{-1};
   bool boxed{false},pending_rhs{false};
 };
+using Observer=std::function<void(const std::string &,const Json &,const n::Problem &,
+  const std::vector<f::Measurement> &,const std::string &,std::size_t)>;
 
 /**
  * @brief 按原因果观测和逐次RHS区间运算恢复完整物理行，逐bit核对已发表行。
  * @param frames 原194帧观测数组；stdin为同一前缀原JSONL证明日志。
+ * @param observer 可选只读快照接收器，在base/refined及消费事件的RHS变化前读取完整行；
+ * 默认空，不改变旧CLI输出，接收器异常使重建失败，不允许继续输出伪完整数据。
  * @return 仅全部版本与275最终活叶一致后输出完整矩阵；错误抛异常并保留日志前缀。
  * @note 不求解新目标，不读取GT，不注册源或发布控制命令。
  */
-void rebuild(const Json & frames)
+void rebuild(const Json & frames,const Observer & observer={})
 {
   const auto started=Clock::now();require(frames.is_array() && frames.size()==194,"original 194 frames required");
   std::map<Key,State> states;std::map<HistoryKey,std::vector<f::Measurement>> histories;
@@ -153,10 +158,12 @@ void rebuild(const Json & frames)
       const int axis=e.at("axis"),ep=e.at("episode"),gen=e.at("axis_generation");const auto & h=histories.at({ep,axis,gen});
       auto spec=specification(e.at("spec"),axis);n::Problem extra{static_cast<int>(spec.scale.size()),e.at("base_extra_a").get<std::vector<double>>(),e.at("base_extra_b").get<std::vector<double>>()};
       const f::FixedLeaf base(spec,h,extra);require(e.at("base_rows")==base.problem().b.size() && e.at("base_matrix_sha256")==matrix_sha(base.problem()),"bootstrap base matrix mismatch");
+      if(observer) {observer("bootstrap_base",e,base.problem(),h,line,records);}
       auto augmented=base.problem();box(augmented);pool(e.at("base_pool"),augmented);++bootstrap_models;
       if(e.at("kind")=="PRUNED") {continue;}
       spec.amplitude=e.at("cap");extra.a=e.at("extra_a").get<std::vector<double>>();extra.b=e.at("extra_b").get<std::vector<double>>();
       const f::FixedLeaf refined(spec,h,extra);require(e.at("refined_rows")==refined.problem().b.size() && e.at("refined_matrix_sha256")==matrix_sha(refined.problem()),"bootstrap refined matrix mismatch");
+      if(observer) {observer("bootstrap_refined",e,refined.problem(),h,line,records);}
       augmented=refined.problem();box(augmented);pool(e.at("refined_pool"),augmented);
       if(e.at("kind")!="RETAINED") {continue;}
       State s;s.spec=spec;s.spec_json=e.at("spec");s.spec_json["amplitude"]=spec.amplitude;s.interval=e.at("interval");s.initial_ranges=e.at("ranges");
@@ -191,6 +198,7 @@ void rebuild(const Json & frames)
       require(e.at("changed_rows")==changed,"RHS changed-row count differs");s.pending_rhs=false;++s.revision;++rhs_versions;changed_rows+=changed;
     } else if(e.contains("row_pool")) {
       auto & s=states.at(key(e));check_pool(e,s);
+      if(observer) {observer(kind,e,s.problem,histories.at({std::get<0>(key(e)),std::get<1>(key(e)),std::get<2>(key(e))}),line,records);}
       if(kind=="cap_event" || kind=="product_support_event") {
         bit_equal(e.at("old_cap").get<double>(),s.spec.amplitude,"previous cap mismatch");const double next=e.at("new_cap");require(std::isfinite(next) && next>=0. && next<=s.spec.amplitude,"invalid cap update");
         s.spec.amplitude=next;s.spec_json["amplitude"]=next;s.pending_rhs=true;if(s.product_start>=0) {s.pending_products=e.at("new_product_bounds");}

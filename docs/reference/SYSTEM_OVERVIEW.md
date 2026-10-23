@@ -1769,3 +1769,18 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 独立核冷100旧4950三锚支持位于分区/物理行构造之后，原逐项whole和444.356706ms，仅供旧摘要/nominal/prime/启动门；nominal6次1.912360ms，prime4950次9.837263ms。18prime失败均affine d2零q、Session写warm前早退，不误称其已改constructor warm；跳过仍改变后续current缓存/数值路径，需新源重新证明。物理forest.phase1088次553.426736ms、constructor272批收缩245.921349ms/1088系数/199后端/42600行仍必要；原两项工作量即使理想12路仍66.612340ms>50。因此仅删旧18+线程也实现前筛掉，非新算法或物理不可行证明。
 
 原193全proof/journal免费仍242.381264ms，仅QuerySlot+proof理想12路仍54.812039ms；新3850尚未源执行。下一按NEXT先冻减少phase/支持发现工作量和版本化必要证明的最小联合算法及BUILD，不做单JSON/单线程微改或复活已停止候选。H0/源50ms/真实可达采用/完整观测命令NMPC接触驻留恢复/独立未见controller/失配非对齐与五场景公平及最终全仓均未验收。
+
+
+## 14.132 连续原始支持候选：120项紧致性失败后停止
+
+2026-10-23，先冻结CONTACT_CAUSAL_JOINT_SUPPORT/BUILD与三独立设计审查，再新增test-only因果QR严格非空见证和同版本连续原始支持；原完整A/b/box/噪声/频率/先验保持。共享rebuild只加默认空只读observer，原275完整模型JSON值回归一致；2182组/1088phase/15340支持输入准备完成，无QR/LP/GT。24批未发表193收缩仅恢复必要q/未变版本，不补旧λ/status。
+
+唯一实际固定六模型120支持，120非负残差证书均独立有效，紧致性117/120。model107/key[0,4,0,27]/rhs72在.135/.14/.145正d0的fresh row208微负被严格拒绝，唯一完整HPIPM守门gap1.5760609376e−7/1.2787457838e−7/1.0123179711e−7超预冻1e−7门。36独立评价LP+84旧精确点全部当前完整行重核，未使用producer点作L。按门STOP，不调精度/顺序/seed/阈值、不跑完整电池/成本/源/cal/test。旧同P/q紧证书存在；后备稠密λ的非互补约束余量贡献约99.66%gap，非巨大残差或物理不可能。评价侧固定基Fraction诊断显示row208 exact0和完整可行点，只解释舍入机制，未替换失败或翻案。
+
+静态筛选必要math15.022287ms、子摘要前24.393321ms、完整outer35.099429ms，外解释器wrapper64.729420ms；不含全源初始化/更新/重捕获/所有叶/连续包络，不是50ms资格。8套CTest/67 GTest+原admission5检查在开发与隔离构建通过；新Python52、玩具CLI37、旧direction104与共享重建8通过，首次错误入口/缺lib/fixture类型失败保留。18KB完整真实失败夹具及证据封存/全仓构建状态见CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION/EVIDENCE_INDEX，未用测试通过替代source门。
+
+全仓独立colcon按既有solver前缀修正查找后3包build/test/result通过，791测试/0错误/0失败/0跳过；首次缺OSQP前缀失败和全部日志/固定VRX资产过程保留，未启动节点。该包级结果不代替新standalone8套测试或任何完整任务验收。
+
+主包10,354,400B/SHAa9e444b2…4ba8d7，1038payload+MANIFEST共1039文件真实独占写/fsync/重开逐SHA/size/mode恢复；恢复源码/vendor再次Release构建、8套CTest与52 Python通过，原payload未变。根最终状态/全仓收据为postseal增量，不回写主包。
+
+原理想160ms/假定50ms后110ms保持，原真实source193=288.105586ms后仍0。H0/未注册/真实可达采用和完整观测命令NMPC接触驻留恢复未通过；未见controller/失配非对齐/五场景公平待验。下一只按NEXT开头处理独立的发现/证书分离理论，不能复活已停方法。

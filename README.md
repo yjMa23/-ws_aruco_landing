@@ -1,5 +1,7 @@
 # ws_aruco_landing
 
+2026-10-23当前：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
+
 2026-10-19当前：原193联合Bernstein诊断的完整独立数学、后置1203行GT及隔离冷重放通过，33 C++/15 Python通过；但窗口改善失败，交集仍110ms、旧源延迟286.453596ms后剩余0。固定原型按预定规则停止，不搜索阶数/分段。真实新方向的当前稀疏基乘子失去非负性是一个已定位原因，并非物理不兼容证明。见[负结果与证据](docs/results/CONTACT_BERNSTEIN_DEVELOPMENT_PROBE_VALIDATION.md)及对应REPLAY。H0/源与完整离线门仍FAIL，完整控制/接触、未见controller、完整50ms和公平矩阵待验收；无stage/commit/push。
 
 2026-10-19最新：固定坐标追加基础3005帧/27384面/2160支持独立通过；29 C++/4 Python、原16080非时间同一、全冷重放通过。354 base含vendor与metadata实际恢复按CONTACT_INCREMENTAL_HALFSPACE_SOURCE_EVIDENCE_INDEX；全部作业终态。根叶最小z宽146.727mm，未达可用窗口，H0；下一步完整频率森林/局部收紧及实际窗口/控制接触，Goal ACTIVE，无stage/commit/push。
