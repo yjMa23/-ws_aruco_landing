@@ -1,0 +1,255 @@
+{
+  "status": "POINT_NECESSARY_PASS_ACTUAL_RESTORE_CLOSED",
+  "run": "build/contact_direct_future_support_20261023",
+  "decision": {
+    "status": "POINT_NECESSARY_GATE_PASS_ONLY",
+    "pass_math": true,
+    "necessary_point_gate_pass": true,
+    "queries": 1100,
+    "maximum_certified_support_gap": 1.0064867761365699e-13,
+    "maximum_gap_query": 573,
+    "point_budgets_m": [
+      0.004890721628603873,
+      0.004992742364029656
+    ],
+    "physical_direction_proofs": 1100,
+    "complete_current_leaves": 275,
+    "raw_negative_duals": 0,
+    "original_continuous_window_s": [
+      0,
+      0.11
+    ],
+    "latest_certified_continuous_window_s": [
+      0,
+      0.13
+    ],
+    "latest_certified_remaining_after_assumed_50ms_s": 0.08,
+    "Tc_s": 0.1,
+    "source_registered": false,
+    "H_s": 0,
+    "full_window_qualified": false,
+    "source_gate_pass": false,
+    "actual_reachable_adoptable_window_qualified": false,
+    "full_offline_goal_pass": false,
+    "costs_s": {
+      "offline_diagnostic_process_launch_through_exit": 6.350783396046609,
+      "independent_process_launch_through_exit": 67.56888965400867
+    },
+    "next_required": "Freeze endpoint-curvature continuous contract; point results do not prove an interval or source/controller qualification."
+  },
+  "evidence": {
+    "build/contact_direct_future_support_20261023/CONTACT_DIRECT_FUTURE_SUPPORT_BUILD_before_implementation.md": {
+      "bytes": 2227,
+      "sha256": "8cc079f1199552fc34bb0e30dd67ef55169163787ed73b2ac6f9ebc74c975fcf"
+    },
+    "build/contact_direct_future_support_20261023/CONTACT_DIRECT_FUTURE_SUPPORT_before_implementation.md": {
+      "bytes": 4250,
+      "sha256": "474337e60c7121be59edf5ed03f4afbaa64775ced4a2cf8a096aa11a121f3e3c"
+    },
+    "build/contact_direct_future_support_20261023/actual_command_before_execution.json": {
+      "bytes": 981,
+      "sha256": "8463e3be7a44867f0e88e92f7408745503c22afdae562b1e51d7d48a8729f2d7"
+    },
+    "build/contact_direct_future_support_20261023/actual_execution_receipt.json": {
+      "bytes": 1214,
+      "sha256": "748fb47cd2cd7b29d0530fd04bd4f7187162ad1848e14997c5b8546b8b2ef8dd"
+    },
+    "build/contact_direct_future_support_20261023/actual_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_direct_future_support_20261023/actual_stdout.log": {
+      "bytes": 91,
+      "sha256": "2e7683be291fbfccd764dcc293a9b133f8c0b47757ccbdfe8c2dcb470b3db992"
+    },
+    "build/contact_direct_future_support_20261023/build.log": {
+      "bytes": 3097,
+      "sha256": "afd35160303acb13f2cb256b173fa2baa172c478a16f14b33eeb3a9723fc7f83"
+    },
+    "build/contact_direct_future_support_20261023/build_receipt.json": {
+      "bytes": 372,
+      "sha256": "beba00a6af32c73a521f54ef2fce725902bfe6fd4420cbdc8d335386bb0d1324"
+    },
+    "build/contact_direct_future_support_20261023/configure.log": {
+      "bytes": 796,
+      "sha256": "102973c540b7de0444849ac1cd2c5b6860d2922910653d1eae42fce5d96f53ea"
+    },
+    "build/contact_direct_future_support_20261023/configure_receipt.json": {
+      "bytes": 603,
+      "sha256": "22ec3cdc5f2844f0063c6eb858722176af2495138685a37dc2c8a3bffebbf124"
+    },
+    "build/contact_direct_future_support_20261023/continuous_build.log": {
+      "bytes": 996,
+      "sha256": "6f8570a40033449b1bc74eef5700d031f7084c633db1b769f9f9dc62767dc03e"
+    },
+    "build/contact_direct_future_support_20261023/continuous_build_receipt.json": {
+      "bytes": 303,
+      "sha256": "48683804dff189addc86e9634ff4316b15ff7dbb8d8c2673eb343c51356f84f0"
+    },
+    "build/contact_direct_future_support_20261023/continuous_configure.log": {
+      "bytes": 515,
+      "sha256": "56cfce2a8827821a33632f22e06517e638e5cfe6bd0bf1e846068780036b0457"
+    },
+    "build/contact_direct_future_support_20261023/continuous_configure_receipt.json": {
+      "bytes": 327,
+      "sha256": "13ae8323b0c6b2a1213d84e0bc3054ecc5051ceee9f7fdb2639016bfda453111"
+    },
+    "build/contact_direct_future_support_20261023/continuous_tests.log": {
+      "bytes": 614,
+      "sha256": "22f67cab5b7209848a6e99b4312b11ada0a1a015126e78cd4d60771f492aee08"
+    },
+    "build/contact_direct_future_support_20261023/continuous_tests_receipt.json": {
+      "bytes": 215,
+      "sha256": "010157e8f8e66c679c8a2b2367eb0d437e3ce8262f6c32571e5c4fe1d2c42cf2"
+    },
+    "build/contact_direct_future_support_20261023/ctest.log": {
+      "bytes": 916,
+      "sha256": "a6d749865c856c0844e07d3287908195bca9f74223fdc06f326b9da18324720d"
+    },
+    "build/contact_direct_future_support_20261023/ctest_receipt.json": {
+      "bytes": 212,
+      "sha256": "64c40b6edeb1571dde8826eb69bae1d6e979ce8ae999c638e2330500d20a756e"
+    },
+    "build/contact_direct_future_support_20261023/direction_command.json": {
+      "bytes": 267,
+      "sha256": "db012fe2d89e8b5fcbedddef777a8c961278a5136a0ef6800468483ad3c5eb2a"
+    },
+    "build/contact_direct_future_support_20261023/direction_native.jsonl.xz": {
+      "bytes": 164228,
+      "sha256": "a22474760ddd99c3fb069ccec56935b6d6bada33f003cca4840e926a823da046"
+    },
+    "build/contact_direct_future_support_20261023/direction_native_receipt.json": {
+      "bytes": 390,
+      "sha256": "48878af2dfffbe9677b6ffe411e731d6ed3280d443518bbb1d06a19e78651a1a"
+    },
+    "build/contact_direct_future_support_20261023/direction_requests.jsonl.xz": {
+      "bytes": 38004,
+      "sha256": "af74af46e49bc7553f7af19a2ba940a3da044f4503f38836e26ccc0db5fde5bc"
+    },
+    "build/contact_direct_future_support_20261023/direction_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_direct_future_support_20261023/execution_receipt.json": {
+      "bytes": 24325,
+      "sha256": "c0e07407dc64169b2767a1c2441470104669d72bf3b9ffe411d12f94eccd6098"
+    },
+    "build/contact_direct_future_support_20261023/final_decision.json": {
+      "bytes": 1083,
+      "sha256": "7da61124fad059fc2003a71717382f57b442932049151545eefe0690ec7813ab"
+    },
+    "build/contact_direct_future_support_20261023/gate_report.json": {
+      "bytes": 543,
+      "sha256": "4f54816465def1298831476b235f41e8a5666f4ff9826abcfbcf917e5457f814"
+    },
+    "build/contact_direct_future_support_20261023/geometry_command.json": {
+      "bytes": 267,
+      "sha256": "f391eae10d73a8b529b8fda7456eb597b2c6cad4886e85d993c3d235db6901b7"
+    },
+    "build/contact_direct_future_support_20261023/geometry_native.jsonl.xz": {
+      "bytes": 1064,
+      "sha256": "fb7607b69a188c7ffd77ae6e1ef58149ad004b6c99c5256eb57fc1c883f263df"
+    },
+    "build/contact_direct_future_support_20261023/geometry_native_receipt.json": {
+      "bytes": 384,
+      "sha256": "d54c8e9e9537b27339aeb9390eb454fcaf9c2e628bb5546229423c5f4c58dca6"
+    },
+    "build/contact_direct_future_support_20261023/geometry_requests.jsonl.xz": {
+      "bytes": 732,
+      "sha256": "c10361c6e2153f36233985f29dd6db0b806a9c3be07aa54901c7f8d5f1bb2be5"
+    },
+    "build/contact_direct_future_support_20261023/geometry_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_direct_future_support_20261023/implementation_before_execution.json": {
+      "bytes": 509,
+      "sha256": "98e7d7e631f8f392dee67bf1fb7083b0a893c2fcf60d9f992ef365ea9afe3957"
+    },
+    "build/contact_direct_future_support_20261023/independent_execution_receipt.json": {
+      "bytes": 551,
+      "sha256": "7462ccaf619fa12de82c91baa539d370ea234bdf77221c5d559cbb32e4fb0bbf"
+    },
+    "build/contact_direct_future_support_20261023/independent_implementation_before_execution.json": {
+      "bytes": 829,
+      "sha256": "4d563c9ec3ead5163daf1b99d44c925137b8318ae6031aa4208c338c38b8da5b"
+    },
+    "build/contact_direct_future_support_20261023/independent_report.json": {
+      "bytes": 7519781,
+      "sha256": "39263dfd2cf2899ce262844647a2e01fa2b6d68f1df2247375f253506edd27fe"
+    },
+    "build/contact_direct_future_support_20261023/independent_stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_direct_future_support_20261023/independent_stdout.log": {
+      "bytes": 139,
+      "sha256": "b4a1218394b19f65705894a684733dec389f48d3ef06f1931f000833f5c707d1"
+    },
+    "build/contact_direct_future_support_20261023/parent_regression.log": {
+      "bytes": 158,
+      "sha256": "2a07b4781eb16c6b39e2c4f3c7e1c1ec31e97fb6c0bd1d69004daabc1964202f"
+    },
+    "build/contact_direct_future_support_20261023/parent_regression_receipt.json": {
+      "bytes": 639,
+      "sha256": "5c3487bca4fa4742d401219067119eb292ed78f93cf3b3d5e3547bf1e2e03c65"
+    },
+    "build/contact_direct_future_support_20261023/producer_source_before_build.json": {
+      "bytes": 648,
+      "sha256": "d3ec1e69c92ff74f3444278e6dc1ac3e935e84f3284ebf1e70b3b821e89db76a"
+    },
+    "build/contact_direct_future_support_20261023/producer_unit.log": {
+      "bytes": 102,
+      "sha256": "feabb4add9e2ca3374e538560634d1ec97dc4f4ce89aab12f3d726e36ea9b2f6"
+    },
+    "build/contact_direct_future_support_20261023/producer_unit_receipt.json": {
+      "bytes": 136,
+      "sha256": "8cdc444356a8a1408e084bd38ac125ca8f1e6d84d7558d8737793821909e4105"
+    },
+    "build/contact_direct_future_support_20261023/protocol_before_implementation.json": {
+      "bytes": 3831,
+      "sha256": "79d65718bf5c6abaa8e05b11e74d71f2377660c7e7ae13c81fa11fd7fe047f15"
+    },
+    "build/contact_direct_future_support_20261023/reader_unit.log": {
+      "bytes": 107,
+      "sha256": "ebdd7797445ad6c4095d2650eefd1880e019056a76520bc7438f0ebb8957158c"
+    },
+    "build/contact_direct_future_support_20261023/reader_unit_receipt.json": {
+      "bytes": 142,
+      "sha256": "dd5a6faa7f9854149b4aba2ce70ca65d88f75cfad52aa2cdc820bc791c541598"
+    },
+    "build/contact_direct_future_support_20261023/rebuild_unit.log": {
+      "bytes": 106,
+      "sha256": "004475e6ee922aed49fb00f6545706cc2f089f70b97134a5e955b7b6d83bd5e1"
+    },
+    "build/contact_direct_future_support_20261023/rebuild_unit_receipt.json": {
+      "bytes": 388,
+      "sha256": "644c601b8c58d9d3166015ec71a91dee5081f37f796a699d98485d8f5a9d8cd3"
+    },
+    "build/contact_direct_future_support_20261023/support_raw.jsonl.xz": {
+      "bytes": 4546660,
+      "sha256": "3db0f7a0a3cbdb86dc85f81e55da1aa74591004045cf2d74e87ddd49c3750201"
+    },
+    "build/contact_direct_future_support_20261023/union_errors.json.xz": {
+      "bytes": 440,
+      "sha256": "89c124188656fbb2e58ac1f03ed93d4d7ca8c9c8b626451e4e26b0114944abc8"
+    }
+  },
+  "scope": "Point diagnostic only; latest continuous window remains130ms/assumed50ms remainder80ms, source/control/goal false.",
+  "delivery": {
+    "pass_actual_restore": true,
+    "archive": "build/contact_direct_future_delivery_20261023/contact_direct_future_evidence_20261023.tar.xz",
+    "archive_bytes": 32178656,
+    "archive_sha256": "eb4ef557a3c6ecec7307ca634311f365d34166a227ac9bb7a1ce0f62981f6500",
+    "manifest_sha256": "a2d4e732bde7fd1b1d23e2b31707d0de243c0a931a4b32e983dc9129a5959209",
+    "payload_files": 1375,
+    "payload_bytes": 147080619,
+    "restored": "build/contact_direct_future_delivery_20261023/actual_restore",
+    "all_bytes_mode_fsync_reopen_verified": true,
+    "parent_dependency_preserved": true,
+    "not_clean_machine_qualification": true,
+    "H_s": 0,
+    "full_offline_goal_pass": false,
+    "archive_index_is_preseal_snapshot": true
+  }
+}

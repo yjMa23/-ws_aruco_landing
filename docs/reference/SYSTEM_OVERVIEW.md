@@ -1717,3 +1717,10 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 ## 14.125 固定边界逐叶合并：无必要改善
 
 2026-10-23，先冻结CONTACT_LEAFWISE_SUPPORT_AGGREGATION/BUILD，仅对cell25/26/31复用已证控制点，先每叶限制再取并，0新LP/GT。独立核4950整闭范围/275叶/三个cell几何与其余197cell字面保持通过，5+7回归通过。预算改善仅0.681767/0.539588/0.138173µm，cell26/31仍5.006353/5.328351mm，未达原5mm及预冻1µm改善门；STOP，不运行全200逐叶合并或源。生产步骤wall11.492225s不含完整源/控制链，H0/目标未完成。该结果只拒绝合并顺序候选，未证明物理不兼容；下一直接未来方向诊断见NEXT唯一入口。证据见CONTACT_LEAFWISE_SUPPORT_AGGREGATION_VALIDATION/EVIDENCE_INDEX，父方向支持与所有历史失败保持。
+
+
+## 14.126 原193直接未来支持：点时必要门通过
+
+2026-10-23，先冻CONTACT_DIRECT_FUTURE_SUPPORT/BUILD与1100固定d0查询，无旧K/段/solver搜索。真实1100原始dual全非负，独立完整行/RHS/精确可行下界/残差/紧致性全过，max gap1.006487e-13；独立80位方向/pad/两参考精确相加时钟、叶并集与点脚点几何通过。150/160ms预算4.890722/4.992742mm，原覆盖cell29/31为5.199986/5.328489mm；点必要5mm及1µm改善门过。点和cell覆盖域不同，不是新连续窗证明，最新连续仍[0,130ms]、假定50ms后80ms<Tc100ms。下一仅另冻6cell端点曲率构造，不接源/新cal/test。
+
+外层整个离线诊断6.350783s、独立核67.568890s，非完整因果源50ms或控制链资格；80 Python、53 GTest及16接纳断言通过，共享数学/旧源未改。原失败/输入/全部计时保留，H0/未注册/可达采用与完整goal未通过。见CONTACT_DIRECT_FUTURE_SUPPORT_VALIDATION/EVIDENCE_INDEX；物理/窗口合同及最终观测→NMPC→原plant接触驻留/恢复、未见controller和公平矩阵均保持。
