@@ -1,6 +1,8 @@
 # 当前离线目标交接（2026-10-24）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.139和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.140和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+
+新批量原始—对偶内点候选已STOP（SYSTEM §14.140）：新理论/BUILD先冻，完整原G/h、正乘子/单位盒残差、联合严格点/phase，13 GTest及8请求22支持独立Fraction、开发/隔离32 Python通过。唯一实际原六模型120，52合格/60未返回/8耗尽，三case LLT_FAILURE，outer56.405093ms超25ms；615执行前后文件不变，同raw复制读者报告字节一致。8预算最终λ非负且fresh U紧，7点精确微出界、1点仍Interval不合格；原status不改。三个LLT无H/状态快照，不能声称条件数/病态原因已证。下一仅按NEXT冻单case0诊断（不改运算、不重跑6/120、不推广/调参翻案），之后才基于根因作新联合理论。62580B原case0/1投影与2356B合成夹具保留，不声称native最小重跑；全部原P/raw/L/FAIL和旧包不删。见CONTACT_BATCH_INTERIOR_SUPPORT_RESULTS/对应理论与构建。无完整battery/source/caltest/新窗口/真实采用或接触成功，H0/全目标未完成。
 
 联合支持只读审计已闭合（SYSTEM §14.139）：原2182/1088/15340及275模型完整覆盖，39600连续支持/3850端点的864/84组各唯一owner；旧完整发现成本不免费，不授权固定删leaf。原数组值85270037B占测试raw86.6324%，不是完整源日志成本。按原inclusive时钟，即current/future免费，冷100/193其余流程仍1.451140631/.471059671s；全部phase/support免费仍.302627422/.310295669s。故不实施“仅合并极值”的局部候选，下一只按NEXT冻结同时削减phase、coeff→RHS及必要证明/输出的新联合理论。主审计/独立实现/隔离完整读者核948组及45冻结SHA一致，59只读回归和隔离12通过；首次缺TRANSACTION_PROBE的discovery setUpClass失败保留，未重跑native。无新LP/source/GT，源50ms/实际可达采用及完整接触驻留恢复仍未验收；见CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT合同/结果/索引。
 

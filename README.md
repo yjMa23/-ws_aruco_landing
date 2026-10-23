@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-24最新：联合支持只读审计已闭合，原全部275模型中864组连续控制/84组端点各唯一owner；这不授权省略其他leaf。即current/future全免费，原193其余协议仍471ms、冷初始化1.451s，单独合并极值不足。59项只读回归、隔离12项及完整第二读者通过，无新LP/source/GT。下一仅从NEXT开头进入；见SYSTEM §14.139及[审计与证据](docs/results/CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT.md)。旧完整LP及其他STOP保持；完整源50ms、实际可采用可达窗口和命令接触驻留恢复仍未验收。
+2026-10-24最新：新批量原始—对偶内点候选已完成合成独立认证和隔离验证，但原193固定120唯一筛选FAIL/STOP：52合格、60未返回、8迭代耗尽，完整outer56.405ms超事前25ms。三个LLT失败缺矩阵快照，8个最终支持界实际紧致却被严格点门拒绝；不调profile重跑或接源。13 GTest/32 Python与同raw独立重读已通过，失败输入和两份小夹具保留。唯一入口NEXT开头，见SYSTEM §14.140及[结果与证据](docs/results/CONTACT_BATCH_INTERIOR_SUPPORT_RESULTS.md)。完整源50ms、实际可达采用及命令接触驻留恢复仍未验收。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

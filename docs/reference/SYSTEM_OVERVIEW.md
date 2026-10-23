@@ -1885,3 +1885,17 @@ cold/193 math1.646952616/.726559549s均超450ms。phase inclusive .576011599/0s�
 审计raw报告533599B/SHA705d5e817f9aad46f08eab90cf5135c989190ce4f9b71e73ca54b8c5626178ef；独立复核d90fde95…a8071，45文件事前冻结080ac943…67f8e。原输入、全部失败及冻结baseline均保留；合同/复现与证据见CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT（guides/results）。旧160ms理想窗、假定50ms后110ms及旧实际source193288.105586ms后0保持，本轮无新窗口或采用资格。
 
 H0/source/adoptable/fullgoal=false；源50ms、真实发布/交接/采用/当前可达、原初态30s/5mm/Tc100/39或42/原NMPC门下命令plant接触/反弹/驻留恢复、未见controller/失配非对齐/五场景公平均未通过。下一唯一入口NEXT，所有停止路线保持。
+
+## 14.140 批量原始—对偶内点：合成通过，固定原193筛选停止
+
+2026-10-24，0cf2204后先冻新理论/BUILD/合成独立合同。test-only同P多方向原始—对偶内点用当次LLT两rhs，乘子保持正，原完整G/h及单位盒残差向外认证；无旧基/逆/QR/选行、clip/jitter或隐藏重启。当前原P严格点可同时证明非空，否则phase按原物理权重和S_I与D核；不把无盒δ当support。新模块独立，未改共享源/NMPC/plant，GT不进入核。
+
+首10合成GTest通过后审查修正准备位置/失败新版本消费/预算诊断，原实现及日志保留、profile不变。13 GTest及唯一8请求22支持的独立Fraction全过，21非零maxgap1.541327066e−10，空集与非Slater未知正确；606文件/实际ldd先冻，合成outer3.068182ms不是真实时限。新screen driver合成异常及复制源隔离构建通过；最终32 Python在开发/空隔离读者通过（含6新真实失败投影回归），覆盖错版/错时钟/非有限/期限恢复、缺失/多余输入、输出失败、原L及非法证书。没有新全仓colcon或旧已停止源重跑。
+
+先只读重核旧身份全部四数据SHA和120个原固定L完整P可行，零新评价LP。615文件及运行库先冻，仅一次原六模型0/1/78/96/107/268×20：52提交支持有效且原紧致性通过、60批中未返回明确列BATCH_UNRETURNED、8返回ITERATION_BUDGET。model0/78/268为LLT_FAILURE，model1仅12合格，model96/107各20合格。全部120义务、6结果/6实际flush时钟/summary保留，未称全部已求解。52合格maxgap6.033057756e−10；native exit1，765189B raw SHAffa6767140e2e8cb0d76a809d93d21aad35b72a1909f4a36a72d3bb3c57a5bcf。父outer56.405093ms超事前25ms，含input/output open、spawn/wait、实际编码/flush/close/fsync/exit，父hash/收据另报；不是公平80%或完整source50ms。
+
+独立报告及复制源只读同raw均exit1，字节同SHAa287e4c744fa24da27ecab880e79775f7cdac3a1a95e34f868b843766f6cd5cc；实际615文件执行前后不变。只读8最终预算记录，全部λ非负，fresh U−固定L为1.43309–1.67105e−12且内部gap也满足；7原点精确微出界（max8.17191e−18），1精确可行但8个均不满足Interval严格点。该诊断不回填原status或修改原筛选。三LLT失败未存H/s/λ状态，不能声称已证明条件数/病态根因。
+
+62580B/292a3eed…486d77已见夹具保留原case0/1 input literal/result/时钟及40固定严格L，6纯只读回归通过；只读投影，不是native最小重跑。2356B合成raw夹具539ab481…d837e及所有原始数据/失败/冻结基准保留。新增中文算法说明只改注释，原筛选源码另存、非注释行完全一致，未再运行真实candidate。证据/复现/实际外置依赖见CONTACT_BATCH_INTERIOR_SUPPORT_RESULTS及理论/BUILD/SCREEN合同，不另称新archive恢复。
+
+按门STOP，不换LLT/profile/精度/步数/缩放/严格点门翻案，不跑完整battery/窗/source/caltest；算法失败非物理不可行。下一唯一入口NEXT，先有限单case0诊断，不重跑6/120或把调试当成功实验。旧160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0保持。H0/adoptable/source/fullgoal=false；完整源50ms、长失效重捕获、真实发布交接采用/当前可达、原初态30s/5mm/Tc100/39或42/NMPC门下命令plant接触/反弹/驻留恢复、未见controller/失配非对齐/五场景公平均未验收，所有旧STOP及离线禁令保持。

@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-联合支持只读审计已完成（SYSTEM §14.139），复现与边界见[合同](CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT.md)、[结果及证据](../results/CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT.md)。它没有生成新支持/窗口/source；极值owner少不授权删leaf，current/future免费仍无法过旧450ms门。只按NEXT为能同时削减phase、coeff→cap/RHS、版本化必要证明与输出成本的新联合方法先写理论/BUILD。固定持久LP及旧路线STOP保持，不重跑/换profile或扩评价翻案。原输入、所有失败/慢帧和完整源50ms/原物理接触门保持，H0/source/adoptable/fullgoal=false。
+最新批内点候选按原193唯一筛选失败STOP（SYSTEM §14.140）；[结果/证据](../results/CONTACT_BATCH_INTERIOR_SUPPORT_RESULTS.md)保留所有原数据、固定L和52/60/8终态。不要重跑真实6/120、完整battery/source或改LLT/profile/严格点门翻案。可编译合成GTest/toy driver和只读raw/夹具回归；它们不读真实P、不授源资格。下一仅按NEXT先冻结单个LLT失败case诊断合同，不重跑整套筛选、不把诊断翻成成功实验。完整源50ms、真实交接/采用/可达窗口及原plant接触驻留恢复仍H0，原禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 
