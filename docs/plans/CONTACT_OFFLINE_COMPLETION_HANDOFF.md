@@ -1,6 +1,6 @@
 # 当前离线目标交接（2026-10-23）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.132和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.133和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
 原193完整当前矩阵上3850原始非负直接支持已独立认证；固定七端点/曲率必要窗达到160ms，继而0新LP用原因果Taylor基底+固定[.11,.13]桥去掉旧poly连续误差依赖。独立3600 Taylor公式、全叶J、原raw193身份、190cell/all-d1d2字面及完整200几何通过；理想窗110→160ms、假定50ms后60→110ms≥Tc100ms，原286.453596ms source后仍0。整个两段支持实际6.350783/13.533010s、0LP闭合.390297s，不是完整源时限。后置1203已见development GT零违反，112 Python/53 GTest/32断言与第三读者通过；原失败/输入均保留。H0/未注册/实际可达采用及完整goal未通过。
 
@@ -9,6 +9,8 @@
 固定六方向working-row已完成并停止（CONTACT_WORKING_ROW_SUPPORT_VALIDATION/EVIDENCE_INDEX/REPLAY）：当前完整A/b+box保留，六最终严格非负/精确全行残差/紧致性通过；首次5subset成功、pitch违反完整行8.270934e-5后现场full回退。全部7进程42查询/46后端尝试/4次现场回退均保留。三对完整outer work/full=98.486648%/99.608031%/100.740379%，全部失败原80%门；不再调seed/solver/encoding/计时、不追加3850/接源。29 Python与隔离6套GTest通过，352文件真实恢复SHA/mode/fsync重开通过。数学PASS和本体约17%节省不改变完整成本FAIL，也非物理不可行证明。H0/旧实际源窗口剩0/完整goal false。
 
 实际251证明生命周期审计已完成（CONTACT_SOURCE_PROOF_LIFECYCLE_AUDIT/EVIDENCE_INDEX）：42102原包122710831B顺序/长度及原trajectory字面/字段编码长度核过，输入/源码原SHA保持；不是重跑CBOR逐值解码或source/LP。A首次92724项、后续858702项只刷b，原source并无每query完整A回显。row_caps及静态extra_a/b同层41417233B可考虑精确展开表示；当前204582次内部支持只发表1650项current witness，原无损不等于全部内部query逐项独立核。基报告pending由独占增量/completion闭合、首KeyError失败保留。旧4950三锚支持不直接决定物理分区/行，但影响current暖槽和启动门；原phase+constructor收缩799.348085ms，即使理想12路仍66.612340ms，故仅删旧18+线程也在实现前筛掉，不写这种不够的局部实现。
+
+最新独立精确证书方法的固定120已全过（SYSTEM §14.133）：统一对每合格非零q用实际基整数Bareiss构造exact非负λ，再按固定整数下舍生成新w/原Interval U，保留原raw不变。113 exact+6zero+1内部backend，无guard；120完整身份/精确等式/严格符号/转换/残差/独立L紧致性通过，最大gap1.4009941655e−11，原三失败gap降至约1.46–1.82e−14。static math25.884133ms/exact21.369039ms/outer67.044258ms，非完整50ms源。下一仅按NEXT开头完成完整历史约束身份资格，过门后一次固定开发电池；尚未运行1088phase/15340支持或成本配对、完整源、新cal/test。以下旧v1停止结果永久保留，不能回填。
 
 最新固定连续原始支持候选已停止，见SYSTEM §14.132和CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION/EVIDENCE_INDEX。原275模型逐值回归、完整输入2182组/1088phase/15340方向已准备，但真实只运行冻结六模型120支持：120非负残差证书有效，独立精确紧致性117/120；原model107的.135/.14/.145正d0唯一完整回退gap为1.57606094e−7/1.27874578e−7/1.01231797e−7，超原1e−7门，STOP。17微负raw保留并严格拒绝，无截负；36独立评价LP+84旧精确点均全行重核，不能使用producer数值点作L。未运行完整电池、成本配对、窗口重算或新source/cal/test。精确固定基诊断只说明3个row208乘子应为0及原问题有紧证书，未替换原失败，非物理不可能证明。18KB失败夹具及全部原始输入/失败/阶段/退出证据保留。
 

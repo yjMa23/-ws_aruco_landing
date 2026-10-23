@@ -1,5 +1,7 @@
 # ws_aruco_landing
 
+2026-10-23最新：独立精确非负证书方法通过固定120项，最大gap1.40e−11；尚未通过完整电池、源50ms或接触驻留。下一只按NEXT开头完成历史约束身份资格，见SYSTEM §14.133及[当前结果](docs/results/CONTACT_EXACT_SUPPORT_CERTIFICATE_VALIDATION.md)；旧117/120停止证据保持。
+
 2026-10-23当前：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 
 2026-10-19当前：原193联合Bernstein诊断的完整独立数学、后置1203行GT及隔离冷重放通过，33 C++/15 Python通过；但窗口改善失败，交集仍110ms、旧源延迟286.453596ms后剩余0。固定原型按预定规则停止，不搜索阶数/分段。真实新方向的当前稀疏基乘子失去非负性是一个已定位原因，并非物理不兼容证明。见[负结果与证据](docs/results/CONTACT_BERNSTEIN_DEVELOPMENT_PROBE_VALIDATION.md)及对应REPLAY。H0/源与完整离线门仍FAIL，完整控制/接触、未见controller、完整50ms和公平矩阵待验收；无stage/commit/push。
