@@ -1,0 +1,45 @@
+# 实际251帧证明生命周期与下一候选的必要边界
+
+2026-10-23，2157883之后只读审计原成本实验的42102条control记录、已通过身份核验的profile和冻结源码；没有重跑source、LP、GT或已停止的六点候选。此报告是原执行路径的事实审计，尚未冻结或实现新算法，不授予新源资格。
+
+原流精确计数：20246条rhs_event、19709条cap_event、537条product_support_event、545条bootstrap_node、275条current_query_proof、272条product_bounds_initialized、各7条bootstrap_axis/persistent_axis_initialized、各251条frame/frame_timing及setup/summary各1。
+
+原profile当前支持204582次，逐项成功witness只输出1650项、全在frame100的275个proof包；其余202932次未按原节奏逐项输出。193的proof=false不停止六方向的实际计算。原无损合同保留全部原本输出的记录，不能外推为所有内部LP均有独立wire witness。新源须明确全部必要查询的内部认证与独立验证/实际输出范围及成本，不能补造旧witness或把新增3850当已执行。
+
+系数支持96832次，24208个实际contract批；收缩事件20246批、已记录80984项系数支持。另3962批无cap/product变化，却已构造15848项result_json；这些数学查询仍必要，不能因DOM未消费而删除数学。该部分构造成本尚未单列，不据数量推算加速。
+
+## 物理行与证明对象
+
+原certificate_record已通过emitted_rows按稳定行ID首次发A，RHS版本变化只再发被消费行的b。原实际source没有六点诊断入口的完整A/b逐query回显。重复构造在spec、row_caps、extra_a/b、supports及frame published拷贝等；canonicalize/to_cbor不重复求解LP。
+
+同一leaf/generation/坐标下，contract四个系数支持先用旧RHS产生cap/product证明，再提交RHS更新；current六方向在最终版本，未来十四方向也须在该最终版本。不能把24方向当同一个RHS、跨yaw重建复用旧行或把旧乘子作为新证明。bootstrap base/refined和product面插入也是明确版本边界。
+
+若以后采用模型/版本引用或typed proof，必须保留全部实际事件、数值、失败、时钟和有序消费；context复用不能替代每个实际新q的非负证书与完整行/残差紧致性义务。每个声称独立认证的查询必须有实际可核证据，不能沿用原稀疏输出节奏声称全覆盖。
+
+实际逐包字节增量已完成，全部42102个原CPJCB001包顺序/长度、trajectory字面、proof字段编码长度与原decode字面SHA核过：wire122710831B，其中payload122500313B、header210510B、magic8B；压缩wire24398808B、展开JSONL223576472B。此读者未再执行producer或converter，不冒称重新逐值解码CBOR；数值身份依赖前次已冻结decode/独立检查，所有输入SHA重核。
+
+稳定行首次A共92724项，A值5343604B；后续仅b的版本刷新858702项、entry14706123B，其中166152项数值b没变，但仍有新版本消费资格含义，不能直接删。共20246次连续RHS版本变化，实际5068106个变更行；不是每个变更行都在当次证明中消费。
+
+20521个row_caps均逐值同质且等于该event.spec.amplitude，共2796858标量、字段entry25269513B；extra_a/extra_b在275个有已发表行的版本上下文内各只有275个唯一值，却各重复20521次，两字段entry合16147720B。三项同层不重叠共41417233B，提示可精确展开的模型引用/cap加长度表示，尚未实现或计时。276个声明的retained generation/leaf上下文与275个已发表行上下文必须区分，不能跨yaw重建合并。不可用最后cap替代历史RHS构造。
+
+该前缀已发表nested status均0；bootstrap backend对象未必包含成功原始dual，原current成功也非逐项发表。因此这些status不证明未记录的raw乘子非负；新源全查询数值证据合同仍待冻结。
+
+## 完整成本约束
+
+251帧proof_record inclusive共940.411ms、journal inclusive共645.874ms；encoding465.323ms等属于journal子项，不能重加。193 profile完整288.041470ms，proof_record+journal全免费仍242.381264ms；QuerySlot全部免费仍79.269569ms。当前2738+新增3850共6588个必要查询，若其他工作冻结，支持与证明总预算仅16.390637ms，即平均2.487953µs；这只是原路径反事实预算，不是可实现速度。
+
+本机affinity为12 CPU。独立分析按原互斥账做极乐观均分：仅QuerySlot+证明/日志并行仍54.812039ms；整个predict完美均分才是28.836313ms，尚未含新增3850真实工作。冷100整帧2110.170358ms即使完美十二路仍175.847530ms。单改JSON、只并行查询或只加线程均不能据此宣称完整50ms通过；冷初始化、重捕获、全部包络和实际输出仍须实测。
+
+## 按需初始化的待证方向
+
+只读依赖核确认冷100保留275叶时执行旧三锚18支持共4950次；它们位于base/refined phase、系数收缩及SPLIT判定之后，不直接决定频率分区/cap/extra/A/b。其结果供旧三锚摘要、nominal target/curve、slot0..17 prime及启动失败/complete门。当前Taylor参考来自现场current六方向，旧nominal curve未保存为Axis状态。
+
+这提示可另行设计按实际所需查询初始化的新变体；尚未实施。不能删除旧流/失败或把没有执行的旧调用编造为成功。跳过旧18改变current预热槽及后续缓存/数值路径，必须重新证明物理模型、版本、当前/未来支持及因果时钟，不能沿用旧字面身份。constructor在product面加入后的272×4=1088次系数支持及RHS更新仍是实际物理依赖，不能作为旧摘要冗余移除。
+
+独立成本核：冷100旧4950支持的原逐项whole之和444.356706ms，另2164次forest系数支持之和329.867995ms；profile合并forest.support为778.035680ms，不能再加两项原逐项和。nominal六次1.912360ms、prime4950次9.837263ms。18次prime失败均为affine的d2零方向，Session在写warm前早退，不能据失败数断言本次constructor系数warm已改变；后续current槽改变的边界仍成立。
+
+仍必须处理的原路径包括forest.phase1088次553.426736ms、constructor物理contract245.921349ms（272批/1088支持/199后端/42600个变更行）；首predict的275次contract只是全部跳过，共20.924µs。即使只保留前两项的原工作量、理想十二路均分，也需66.612340ms>50ms，其他必要支持/证明/输出尚未计。因此“只删旧三锚+加线程”也在实现前筛掉，不能据此接源或重跑完整3850。此预算只拒绝保持原工作量的局部改动，不证明新的可行性判定/支持算法或物理任务不可能。
+
+逐包精确字节/字段体积/行版本发布细计数已作为独占增量报告保存，基报告中的当时pending不回写，以AUDIT_COMPLETION_RECEIPT及根EVIDENCE_INDEX明确闭合。首遍因SPLIT节点无supports而KeyError退出，失败保留；修正后的实际只读脚本先冻结后运行，21.06s通过，未重试solver/source。初次inline脚本原全文仅在工具记录，不伪造历史原日志。原source和旧FAIL/baseline不变，H0、source50ms、可达采用/接触驻留/完整goal均未通过。当前唯一下一入口仍在NEXT开头；下一候选的理论/BUILD与停止门必须在任何实现或实验前冻结。
+
+14份审计/脚本/命令/失败及独立review加MANIFEST共15文件已实际写/fsync/重开核SHA/size/mode；小包29908B、SHA ea09695ef3d8d23cd6bcbfbdbcdb02a2ac8e1d1ff5ad59597347e16ea838bc3d。大原流/源码按exact-SHA外置，不重复复制或删除。当前结果及主状态文档为封包后根索引引用，不回写包内报告；恢复只证明文件身份，不新增数值或控制资格。

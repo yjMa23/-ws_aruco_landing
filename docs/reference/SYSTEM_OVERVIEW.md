@@ -1756,3 +1756,16 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 29 Python、隔离6套GTest（含新7组异常/回退）和独立只读复核通过；原共享源不改。351payload+MANIFEST共352文件/16196954B已真实写/fsync/重开核SHA/size/mode，包2090260B SHAab11e13d9b8751b3f7d1fa956391182dbae8a36936c74ee23a13137e63b475e3；全部七raw保留，原大输入按exact-SHA外置声明，首次开发宏编译错误仅tooloutput边界明确。根postseal结果/最终review不回写主包。详见CONTACT_WORKING_ROW_SUPPORT_VALIDATION/EVIDENCE_INDEX/REPLAY。
 
 六点不更新完整窗：旧理想160ms/假定50ms后110ms保持，原完整source193=288.105586ms后仍0。H0/源50ms/真实可达采用/接触驻留/完整goal=false，未见controller/失配非对齐/五场景公平和最终全仓仍待验。下一按NEXT唯一入口先核实际251必要证明及模型/RHS生命周期与冷初始化/重捕获预算，再冻联合支持/必要证明成本设计；原proof_record+journal全免费仍242.381264ms，全部QuerySlot免费仍79.269569ms，新增3850不能免费。
+
+
+## 14.131 实际251证明生命周期及初始化依赖审计
+
+2026-10-23，精确本地提交2157883保留working-row的数学PASS/成本STOP之后，只读遍历原251的42102记录及已验profile。原wire122710831B顺序/长度、trajectory字面与proof字段编码长度和原decode SHA核过，未重跑producer/LP/converter/GT，也不冒称重新CBOR逐值解码。首次SPLIT无supports的KeyError保留，修正审计脚本先冻后21.06s通过，基报告pending由独占增量/completion闭合而不回写。原输入/源码/流SHA不变。详见CONTACT_SOURCE_PROOF_LIFECYCLE_AUDIT/EVIDENCE_INDEX。
+
+20246 RHS、19709 cap、537 product、545 bootstrap节点、275 current proof及251frame/timing均实数。当前内部支持204582次，但成功逐项current witness仅1650、全在frame100；193 proof=false仍实际求解，不从无损原输出推所有内部raw非负。系数96832次，80984项在收缩事件发表，另15848项已构造result JSON却无收缩事件；数学不能据此删除，DOM成本未单列。A已按稳定ID增量发表：92724首次A、858702后版b刷新；其中166152次b数值不变仍有版本资格，不直接删。
+
+20521份row_caps均同质且等于同event amplitude，2796858标量/字段entry25269513B；extra_a/b在275已发表行上下文内各常量却重复20521次，字段entry合16147720B，三项同层41417233B。276声明generation/leaf与275已发表行上下文分开，不跨重捕获合并。可精确展开引用尚未实现或计时，不能拿最终cap替代历史RHS；coeff4旧版本→cap/product证书→RHS更新→current6/future14最终版本依赖保持。
+
+独立核冷100旧4950三锚支持位于分区/物理行构造之后，原逐项whole和444.356706ms，仅供旧摘要/nominal/prime/启动门；nominal6次1.912360ms，prime4950次9.837263ms。18prime失败均affine d2零q、Session写warm前早退，不误称其已改constructor warm；跳过仍改变后续current缓存/数值路径，需新源重新证明。物理forest.phase1088次553.426736ms、constructor272批收缩245.921349ms/1088系数/199后端/42600行仍必要；原两项工作量即使理想12路仍66.612340ms>50。因此仅删旧18+线程也实现前筛掉，非新算法或物理不可行证明。
+
+原193全proof/journal免费仍242.381264ms，仅QuerySlot+proof理想12路仍54.812039ms；新3850尚未源执行。下一按NEXT先冻减少phase/支持发现工作量和版本化必要证明的最小联合算法及BUILD，不做单JSON/单线程微改或复活已停止候选。H0/源50ms/真实可达采用/完整观测命令NMPC接触驻留恢复/独立未见controller/失配非对齐与五场景公平及最终全仓均未验收。
