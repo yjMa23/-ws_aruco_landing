@@ -1939,3 +1939,17 @@ raw699019B/SHA7ad02741ba7cd2bfe82bbaed21418d9f25b37d7d3463ef0c27f9f418a1ce5d5f�
 24796B小夹具保留失败、锚点、同q旧正证书/固定L/成本。新增5只读真实投影后最终开发/隔离22 Python通过；合成先复现bool False/revision0漏拒，仅加强独立读者int门，同raw新报告逐字节同原SHA。复核另以原分组结构合成成功路径复现读者缺少native exit0/protected成功门，收紧后两树22 Python通过、同actual raw最终报告同SHA，无真实重跑。C++仍22通过；AGENTS另建三包colcon build/test/test-result全0，791测试/0错误/0失败/0跳过，无节点启动，共享源/NMPC/plant未改。见CONTACT_JOINT_DUAL_LIFT_VALIDATION/EVIDENCE_INDEX及completion；全部原件/旧失败/冻结基准保留。
 
 本候选不继续完整battery/连续窗/新源/caltest，不用静态39.507920ms扣旧窗当实际source/当前可达采用。原110−假定50仅60ms不足Tc100，旧另160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0不回填。完整phase→coeff4→cap/product/RHS→current/future源init/update/长失效reacq/所有必要支持/连续包络/实际输出50ms、真实发布交接/命令采用/当前可达、原约5m/30s/5mm/Tc100/39或42/NMPC下plant接触反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平均未验收。H0/source/adoptable/fullgoal=false；唯一当前入口NEXT，层级联合证明尚无代码/验收，不能把旧owner发现免费化，所有离线禁令保持。
+
+## 14.144 原物理叶层级并集包含：最终紧致，访问和条件成本失败
+
+2026-10-24，6cac4ec后先冻CONTACT_CERTIFIED_UNION_ENVELOPE理论/BUILD，再实现独立test-only变换/两次Jacobi/固定中分/非负块残差界；只复用Problem/Interval/CBOR头，旧源/安全门/NMPC/plant未改。原275模型全物理P/单位盒、原q/常数精确和/版本/观测1009.65与reference1000保持，原revision0合法，旧原P乘子映射显式新增盒行仅补零。没有owner白名单/GT/负值截断/新LP/QR/源调用。
+
+前置开发/空复制源20 GTest/18 Python通过；实际源/ELF/输入/旧证明先SHA冻结并复制。唯一原12组（全axis/sign，derivative0/branch0/control0）550义务回放：旧合格oracle首次访问才进入池，不免其原已付发现/原P与cap/reference精构造成本。Fraction独立精确T/R逆、原行盒外包、2922触及变换行对所有后代包含、全部非零λ/非对称盒残差/原严格叶点/完整无重叠frontier与严格支配通过，12最终同尺度紧致性全过。两复制源读者同raw报告逐字节同一，native/数学读者均exit0。
+
+访问295/550，仅减少46.36%，超过冻结110上限；native到summary前931.325120ms，完整parent outer967.121723ms>450，资格driver exit1，reduction/cost/screen=false，固定表示STOP。outer含open/spawn/实际输入读取解析/全部变换盒树/λ池试算遍历/证明构造/编码/实际输出flush/close/fsync/exit，其余35.796603ms不是纯IO。旧oracle历史total_s合0.8291684214491397s只作已付记录；准备原始SHA/解析/550原点和λ预核/16,304,948B输入编码另19.925720296s，不能当新源免费输入或叠加成新实测。raw1,590,819B/SHA56c331089efc639badb4efc267ece571d4a9decb8157da59aed02071f7ec814b，input SHAce222d1becd997ce62c59b15c8bcfc347cb136e72193f32ec9713113fcdb9479。未调树/坐标/轮次/λ、补求解或追加本候选864组/窗口/完整源/caltest。
+
+STOP后先冻只读诊断合同，重核550原点全P/box和非负支持证书。固定12首根中6单叶/6聚合分开处理；四聚合根对任意λ≥0的表达式下界均超过原组已认证U+1e−7：axis2负方向7.562259773943541e−6、axis4正4.4836776738763914e−5、axis5负2.1406591281915338e−5/正2.278619477597215e−5。这是该聚合丢失常数/约束关联的反例，不是原E下界或物理不可行证明，仅换乘子不能修复这四个根。原q与sign*q0只10/550字面同一，余原单位盒残差max4.718447854656915e−15保留；只读身份审计未实现新仿射表示。15264B真实fixture重核单叶model95及根松弛算术，外部原94叶完整组上界由绑定原输入/独立报告证明，不在小夹具中冒充自足证明。
+
+首GTest同一行标签编译日志、诊断单叶根误当块源/日志及合成复现、全仓未加载ROS的ament查找失败均留存。仅修测试排版、诊断分支和规定构建环境；STOP后强化driver超时部分输出收据/当前22测试前置，原实际版本保留且无真实native重跑。最终开发/复制源隔离21 GTest/22 Python通过，覆盖原逆/盒/负中心/覆盖/严格叶见证、缺失重复/非有限/负λ/版本/stale/乱序/期限/失效后高generation恢复、关联反例、真实fixture及进程超时保留。另新三包colcon build/test/test-result全0、791测试/0错误/0失败/0跳过，14原VRX blob逐固定Git树核验复制，无新下载或节点启动。收尾另先合成复现高generation观测/调用时钟倒退漏拒，再仅加强synchronize前向门；原实际首次同步不受新拒绝门影响，原版本完整留存，无真实重跑。全部作业终态，理论/构建/结果/原源ELF与所有失败见CONTACT_UNION_ENCLOSURE_VALIDATION/EVIDENCE_INDEX。
+
+没有新完整连续窗或延迟后可采用长度结论；原110−假定50=60ms<Tc100、旧另160ms理想窗与旧实际source193288.105586ms后0保持，不能用静态回放耗时扣旧窗作实际源。完整因果init/update/长失效重捕获/全部支持/连续包络/必要编码与实际输出50ms、真实发布交接/当前可达采用、原约5m/30s/5mm/Tc/39或42/NMPC门下实际命令plant接触反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平仍待验收。H0/source/adoptable/fullgoal=false，算法失败非物理不可能；唯一当前入口NEXT的关联保留表示理论，旧输入/失败/冻结基准全保留，只离线，不push/reset/clean/删除证据，不SITL/在线/实机/Land/Disarm。

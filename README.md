@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-24最新：分组共同dual lift固定原193筛选119/120通过；model268一条原乘子负值严格拒绝，完整39.507920ms超25ms，候选STOP，无截负/补求解或源推广。开发/隔离22 GTest/22 Python及全仓791测试通过。同q旧紧正证书只读重核存在，不代表着陆物理可行已证。见SYSTEM §14.143及[结果与证据](docs/results/CONTACT_JOINT_DUAL_LIFT_VALIDATION.md)，下一唯一入口NEXT。完整源50ms、连续可达采用窗口和实际命令plant接触驻留恢复仍未验收；全部旧输入/失败/基准保留。
+2026-10-24最新：层级并集包含回放对275模型/12组/550项义务独立数学与最终紧致性通过，但访问295>110、完整967.121723ms>450ms，固定表示STOP。四个根节点有任意非负乘子都无法消除的松弛反例；15KB夹具及原源/ELF/输入完整保留。开发/隔离21 GTest、22 Python及全仓3包791测试通过。见SYSTEM §14.144及[结果与证据](docs/results/CONTACT_UNION_ENCLOSURE_VALIDATION.md)，下一唯一入口NEXT。回放不含旧oracle发现/cap构造，不代表源50ms或窗口改善；实际命令plant接触驻留恢复和完整离线目标仍未验收。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

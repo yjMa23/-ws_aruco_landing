@@ -1,6 +1,10 @@
 # 当前离线目标交接（2026-10-24）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.143和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.144和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+
+层级并集固定包含表示已终态（SYSTEM §14.144）：原275模型/12固定组550项完整P/box/q/版本/时钟保留，旧oracle回放0新LP/QR/源调用。独立精确逆、两次Jacobi、全部非负块界/严格原叶下界/完整frontier/最终紧致性通过；295访问超过110，native931.325120ms、outer967.121723ms超过450，固定候选STOP，未接全源或完整窗口/caltest。raw1590819B/SHA56c33108…ec814b，开发/复制源读者同报告。只读550原点/λ证书重核给四根任意λ松弛下界，axis2负方向至少超原组U 7.56226e−6>1e−7，不能靠换λ修复；不是原物理不可行证明。15264B小夹具只重核单原叶/根算术，全组证明仍由外部原始输入与报告承担。最终开发/隔离21 GTest/22 Python及3包791测试通过；首次GTest标签编译、诊断单叶根误当块及未source ROS的构建失败全部保留。原真实native只执行一次，后置仅合成/同raw独立读与诊断。下一仅从NEXT的关联保留表示理论入口进入；原方向q与±q0只有10/550字面相同，余差须保留原盒补偿，最大4.71845e−15；未实现新表示。所有作业终态，无旧worker待轮询，完整goal=false。见CONTACT_UNION_ENCLOSURE_VALIDATION/EVIDENCE_INDEX。
+
+以下为历史里程碑事实；旧文中的当时下一步/无代码状态不作为当前入口，当前入口仅NEXT开头。
 
 分组共同dual lift已终态（SYSTEM §14.143）：原P/20q/版本/时钟保持，42非零锚点、72转移、6零全部返回，119/120数学通过。model268/revision21/query1/tau0.13从query4/tau0.145转移，原物理行210为−0.00020552715804606284，严格拒绝，无截负/补求解。数学27.981162ms、完整outer39.507920ms>25ms，native/资格均1，固定候选STOP。511锚点QR+12组QR是真实计数，不是stage wall或公平配对结论。raw699019B/SHA7ad02741…ce5d5f，同raw两读者同报告SHA0e8e7b1a…07a97。只读正部残差gap2.05849e−4超门；同literal旧正证书gap2.99776e−10重核通过，0新native/评价LP，不改旧STOP，不推物理不可行。小型24796B失败夹具、完整原源/ELF预先复制，最终开发/隔离22 GTest/22 Python及全仓3包791测试通过；bool/revision类型漏拒合成先复现仅加强读者门，同raw报告不变。见CONTACT_JOINT_DUAL_LIFT_VALIDATION/EVIDENCE_INDEX。上一平方根120数学通过/66.794145ms成本STOP及全部旧配置保持，未跑本候选完整battery/窗口/source/caltest/实际采用接触。下一唯一入口NEXT；层级联合证明尚未实现或验收，不能免费使用已见owner。完整goal=false，离线禁令及原物理/时限门保持。
 

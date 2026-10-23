@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-分组共同dual lift原119/120及39.507920ms>25ms，固定候选STOP（SYSTEM §14.143）。[结果与证据](../results/CONTACT_JOINT_DUAL_LIFT_VALIDATION.md)保留原row210负值、完整原源/ELF/时钟与同q旧正证书；不改锚点/分组/profile、截负、补求解或重跑真实6/120。不执行该候选完整battery/新窗口/source/caltest。下一唯一入口NEXT；层级联合证明须另冻理论/构建/有限门，不能按已见owner删leaf。原source50ms/当前可达采用/命令plant接触驻留仍未验收，全部原失败/基准和离线禁令保持。
+层级并集包含原275模型/12组/550义务数学与最终紧致性通过，但295>110访问、outer967.121723ms>450ms，固定表示STOP（SYSTEM §14.144）。[结果与证据](../results/CONTACT_UNION_ENCLOSURE_VALIDATION.md)保留四个任意非负λ松弛反例、15KB回归夹具和原P/box/源/ELF/时钟。只读同raw核验按[构建说明](CONTACT_CERTIFIED_UNION_ENVELOPE_BUILD.md)，不重跑原native、改树/轮数或追加该候选窗口/source/caltest。开发/隔离21 GTest/22 Python及三包791测试通过，未启动节点。下一唯一入口NEXT的关联保留表示理论；源50ms/当前可达采用/实际命令plant接触驻留均未验收，所有原失败/冻结基准及离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 
