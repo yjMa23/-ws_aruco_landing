@@ -1,6 +1,8 @@
 # 当前离线目标交接（2026-10-24）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.140和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.141和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+
+case0唯一诊断已终态（SYSTEM §14.141）：生成副本仅失败后记录，逆变换原源逐字节一致；523文件先冻、native1、outer10.479147ms，非性能成功。lane10/iteration27完整350行、精确准备Gram det+1.79010e46而实际H det−7.01042e47，pivot0，κ界[4.86430e24,1.94572e25]仅指准备后精确浮点D Gram；原完整P/20q/参考时钟不变。17现成严格点全P核过，但快照正λ的U≈18.62058、最佳L≈1.921015、gap16.6996失败，不能只修点门。21新检查开发/隔离通过，原13 GTest/32 Python保持；20792B真实字节夹具和同raw同SHA独立重读保留，不再调用实际case0。新平方根投影rhs/联合点与凸组合下界理论及BUILD已冻、尚未实现；下一唯一入口NEXT，不形成旧Gram也不复活旧QR支持基，未授新真实筛选/源/控制。见CONTACT_BATCH_INTERIOR_FAILURE_DIAGNOSTIC_RESULTS。全部旧STOP/数据/FAIL/基准及原物理/时限门保持，完整goal=false。
 
 新批量原始—对偶内点候选已STOP（SYSTEM §14.140）：新理论/BUILD先冻，完整原G/h、正乘子/单位盒残差、联合严格点/phase，13 GTest及8请求22支持独立Fraction、开发/隔离32 Python通过。唯一实际原六模型120，52合格/60未返回/8耗尽，三case LLT_FAILURE，outer56.405093ms超25ms；615执行前后文件不变，同raw复制读者报告字节一致。8预算最终λ非负且fresh U紧，7点精确微出界、1点仍Interval不合格；原status不改。三个LLT无H/状态快照，不能声称条件数/病态原因已证。下一仅按NEXT冻单case0诊断（不改运算、不重跑6/120、不推广/调参翻案），之后才基于根因作新联合理论。62580B原case0/1投影与2356B合成夹具保留，不声称native最小重跑；全部原P/raw/L/FAIL和旧包不删。见CONTACT_BATCH_INTERIOR_SUPPORT_RESULTS/对应理论与构建。无完整battery/source/caltest/新窗口/真实采用或接触成功，H0/全目标未完成。
 

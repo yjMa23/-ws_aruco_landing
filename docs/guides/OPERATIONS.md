@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-最新批内点候选按原193唯一筛选失败STOP（SYSTEM §14.140）；[结果/证据](../results/CONTACT_BATCH_INTERIOR_SUPPORT_RESULTS.md)保留所有原数据、固定L和52/60/8终态。不要重跑真实6/120、完整battery/source或改LLT/profile/严格点门翻案。可编译合成GTest/toy driver和只读raw/夹具回归；它们不读真实P、不授源资格。下一仅按NEXT先冻结单个LLT失败case诊断合同，不重跑整套筛选、不把诊断翻成成功实验。完整源50ms、真实交接/采用/可达窗口及原plant接触驻留恢复仍H0，原禁令保持。
+原批内点候选STOP保持，case0唯一诊断已执行且定因（SYSTEM §14.141）。只读[原件与结果](../results/CONTACT_BATCH_INTERIOR_FAILURE_DIAGNOSTIC_RESULTS.md)，不要重跑单case或6/120、改profile翻案。下一从NEXT实现已冻结的平方根Newton/联合下界新合同，先普通C++/独立读者/隔离验收，未经新门不得接真实筛选或源。合成测试不读实际P，旧输入/FAIL/基准全保留；完整源50ms、可达采用及命令plant接触驻留仍H0，原离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

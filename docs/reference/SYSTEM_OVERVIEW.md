@@ -1899,3 +1899,17 @@ H0/source/adoptable/fullgoal=false；源50ms、真实发布/交接/采用/当前
 62580B/292a3eed…486d77已见夹具保留原case0/1 input literal/result/时钟及40固定严格L，6纯只读回归通过；只读投影，不是native最小重跑。2356B合成raw夹具539ab481…d837e及所有原始数据/失败/冻结基准保留。新增中文算法说明只改注释，原筛选源码另存、非注释行完全一致，未再运行真实candidate。证据/复现/实际外置依赖见CONTACT_BATCH_INTERIOR_SUPPORT_RESULTS及理论/BUILD/SCREEN合同，不另称新archive恢复。
 
 按门STOP，不换LLT/profile/精度/步数/缩放/严格点门翻案，不跑完整battery/窗/source/caltest；算法失败非物理不可行。下一唯一入口NEXT，先有限单case0诊断，不重跑6/120或把调试当成功实验。旧160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0保持。H0/adoptable/source/fullgoal=false；完整源50ms、长失效重捕获、真实发布交接采用/当前可达、原初态30s/5mm/Tc100/39或42/NMPC门下命令plant接触/反弹/驻留恢复、未见controller/失配非对齐/五场景公平均未验收，所有旧STOP及离线禁令保持。
+
+## 14.141 单case矩阵形成失效已证及下一平方根联合设计
+
+2026-10-24，9a03766后先冻单case合同及实际前补充记录范围；不修改原模块/旧ELF，只在build生成原源诊断副本，失败之后才增加序列化。逆变换逐字节得到原a2ddafe6…9fe6e61，原算术表达式不变；不声称机器码或旧未记录迭代前缀逐bit相同。原完整case0/model0/20q与时钟保持，523文件及实际运行库先冻，独占attempt只执行一次，native1、outer10.479147ms含实际输出close/fsync；不是筛选或源时限通过。
+
+本次lane10/iteration27的350完整准备行，独立Fraction核原P/盒/rho/g/h/q/c、正s/w/比值和FE/MXCSR，并用事前γ运算界核H形成/r_p/r_d。精确准备G及浮点D当有理常数的Gram det≈+1.790095635e46仍SPD，而记录H下三角的有效对称矩阵det≈−7.010419496e47，实际Eigen2×2第二pivot=0，证明GRAM_FORMATION_LOST_SPD。κ₂上下界约[4.864302042e24,1.945720817e25]只指该精确浮点D Gram，不是原未缩放LP或旧未记录矩阵，不直接解释另两失败模型。
+
+失败时原out已有17个合格非零支持系数点，全部同原完整P严格可行。补充只读canonical λ=w·rho虽全正，但原Interval残差U=[18.620580491409772,18.62058049140981]，最佳已有点L=[1.9210150106807355,1.9210150106807364]，gap≈16.69956548，原内部/固定L门均失败。raw x通过fullnumeric1e−9，但精确微出界3.4191e−17且Interval不合格，旧near谓词也未满足；只换严格点/下界不能修复当前上界失效。没有将系数点当UAV状态或使用评价L进入producer。
+
+开发/复制源隔离15项合成检查通过；新增6项实际只读夹具后共21 Python开发/空隔离通过，原13 GTest/32 Python及解析toy异常保持。20792B/849847ca…57a3c9夹具保存原input/stdout/stderr字节；同raw复制读者报告字节同SHAa4eaad8763de72fe3b41db8db1fa1282f75d3e461e9fea1b798bf3cd8b2f3c3b。全部523冻结文件前后不变、原模块/原筛选数据不变；不宣称新全仓colcon或archive恢复。证据/实际外置依赖见CONTACT_BATCH_INTERIOR_FAILURE_DIAGNOSTIC_RESULTS及合同。
+
+下一平方根Newton/联合可行下界理论和BUILD已在实现前冻结，尚无代码或验收。其推导用完整加权矩阵薄分解及投影rhs，不形成GᵀDG/Gᵀt；同版本点池/严格中心/精确凸组合下界分离支持与非空证明，保留原非负残差、fullnumeric和gap门，不使用旧QR支持基/选行模块。只有新合成/独立/隔离和一次新固定筛选全过才能继续完整开发/源，不能将设计写成当前能力。
+
+原批内点52/60/8、56.405ms FAIL/STOP不变，单case不再重跑；全部旧失败/基准/输入和离线禁令保留。旧160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0保持。H0/adoptable/source/fullgoal=false；完整因果源50ms/长失效reacq、真实发布交接采用/当前可达、原初态30s/5mm/Tc100/39或42/NMPC下命令plant接触/反弹/驻留恢复、未见controller/失配非对齐/五场景公平均未验收，唯一入口NEXT。
