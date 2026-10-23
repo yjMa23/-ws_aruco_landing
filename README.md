@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-24最新：固定持久对偶LP完整开发已STOP。全部2182/1088/15340核验闭合：1088严格非空、14720支持有效且紧致，36原始微负引发620项拒绝；两帧math1.647/0.727s超450ms。最终47 Python开发/隔离通过，真实失败与原输入保留，不重跑翻案。唯一入口NEXT开头，见SYSTEM §14.138及[当前记录](docs/results/CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS.md)。完整源50ms、实际可采用可达窗口和接触驻留恢复仍未验收。
+2026-10-24最新：联合支持只读审计已闭合，原全部275模型中864组连续控制/84组端点各唯一owner；这不授权省略其他leaf。即current/future全免费，原193其余协议仍471ms、冷初始化1.451s，单独合并极值不足。59项只读回归、隔离12项及完整第二读者通过，无新LP/source/GT。下一仅从NEXT开头进入；见SYSTEM §14.139及[审计与证据](docs/results/CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT.md)。旧完整LP及其他STOP保持；完整源50ms、实际可采用可达窗口和命令接触驻留恢复仍未验收。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

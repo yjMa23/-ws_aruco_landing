@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-固定持久对偶LP完整开发已按数学/成本失败停止（SYSTEM §14.138）。不要重跑原120/完整candidate、改变profile/次序/精度或冷重启翻案，不接源/成本配对/窗口/caltest。只按NEXT先审计联合必要工作量与证明成本，再为新方法先写理论/BUILD。完整原始输出、两读者版本和736评价raw见CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS/FULL_EVIDENCE_INDEX；依赖/读者复核见FULL_BUILD。全部原失败、输入和禁令保持，H0/source/adoptable/fullgoal=false。
+联合支持只读审计已完成（SYSTEM §14.139），复现与边界见[合同](CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT.md)、[结果及证据](../results/CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT.md)。它没有生成新支持/窗口/source；极值owner少不授权删leaf，current/future免费仍无法过旧450ms门。只按NEXT为能同时削减phase、coeff→cap/RHS、版本化必要证明与输出成本的新联合方法先写理论/BUILD。固定持久LP及旧路线STOP保持，不重跑/换profile或扩评价翻案。原输入、所有失败/慢帧和完整源50ms/原物理接触门保持，H0/source/adoptable/fullgoal=false。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

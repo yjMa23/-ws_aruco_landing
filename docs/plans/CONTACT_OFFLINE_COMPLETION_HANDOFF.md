@@ -1,8 +1,10 @@
-# 当前离线目标交接（2026-10-23）
+# 当前离线目标交接（2026-10-24）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.138和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.139和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
-固定持久LP完整开发已STOP（SYSTEM §14.138）：一次2182/1088/15340，native exit1、outer5.200948481s，raw98427417B/SHA81e75c0e…71f42d。1088独立严格非空，14720上界有效且紧、0下界pending；36真负raw引发584后续失效拒绝，合620，未clip/重试。cold/193 math1.646952616/.726559549s均超450ms；即phase/support免费仍.302627422/.310295669s残余，不能由单核修复外推50ms。固定评价736先于candidate执行，734点/2有限重建失败不补跑；原5974点/3850端点/原120及真实基有限求交仍逐全P核。v1读者INPUT_SUMMARY格式FAIL保留，只修四准备字段/类型后同raw v2退出1，数学AST不变，报告747b52e4…520e83。最终开发/隔离47 Python通过，15KB四版本真实微负历史夹具保留；completion fae740ea…2906f1绑定18模块文件及当前808文件/库不变。见CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS/FULL_EVIDENCE_INDEX。禁止换profile/精度/冷重启或新评价翻案，不做成本配对/窗口/源/caltest；下一仅按NEXT先作联合必要工作量审计和新理论。原数据/FAIL/旧包均不删，不另宣称新归档恢复，完整源和命令接触驻留目标仍未通过。
+联合支持只读审计已闭合（SYSTEM §14.139）：原2182/1088/15340及275模型完整覆盖，39600连续支持/3850端点的864/84组各唯一owner；旧完整发现成本不免费，不授权固定删leaf。原数组值85270037B占测试raw86.6324%，不是完整源日志成本。按原inclusive时钟，即current/future免费，冷100/193其余流程仍1.451140631/.471059671s；全部phase/support免费仍.302627422/.310295669s。故不实施“仅合并极值”的局部候选，下一只按NEXT冻结同时削减phase、coeff→RHS及必要证明/输出的新联合理论。主审计/独立实现/隔离完整读者核948组及45冻结SHA一致，59只读回归和隔离12通过；首次缺TRANSACTION_PROBE的discovery setUpClass失败保留，未重跑native。无新LP/source/GT，源50ms/实际可达采用及完整接触驻留恢复仍未验收；见CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT合同/结果/索引。
+
+固定持久LP完整开发已STOP（SYSTEM §14.138）：一次2182/1088/15340，native exit1、outer5.200948481s，raw98427417B/SHA81e75c0e…71f42d。1088独立严格非空，14720上界有效且紧、0下界pending；36真负raw引发584后续失效拒绝，合620，未clip/重试。cold/193 math1.646952616/.726559549s均超450ms；即phase/support免费仍.302627422/.310295669s残余，不能由单核修复外推50ms。固定评价736先于candidate执行，734点/2有限重建失败不补跑；原5974点/3850端点/原120及真实基有限求交仍逐全P核。v1读者INPUT_SUMMARY格式FAIL保留，只修四准备字段/类型后同raw v2退出1，数学AST不变，报告747b52e4…520e83。最终开发/隔离47 Python通过，15KB四版本真实微负历史夹具保留；completion fae740ea…2906f1绑定18模块文件及当前808文件/库不变。见CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS/FULL_EVIDENCE_INDEX。禁止换profile/精度/冷重启或新评价翻案，不做成本配对/窗口/源/caltest；后续审计已在§14.139闭合，新理论仍从NEXT唯一入口进入。原数据/FAIL/旧包均不删，不另宣称新归档恢复，完整源和命令接触驻留目标仍未通过。
 
 此前90fbb91只授正式core及原193固定120：114solve+6零，120非负证书/紧致性全过，maxgap1.8199987524e−11、outer33.243934ms；开发/隔离23 GTest+11新Python/原21+2真实回归通过。原检查点见CONTACT_PERSISTENT_DUAL_LP_CORE_VALIDATION/EVIDENCE_INDEX；它不覆盖后续完整电池或源资格，当前终态以上述§14.138为准。
 

@@ -1869,3 +1869,19 @@ cold/193 math1.646952616/.726559549s均超450ms。phase inclusive .576011599/0s�
 15008B/SHAc0e2efa3…dc612cc已见回归保存key[0,4,0,27]四原版本528/529/838/1467的完整input/raw literal、真微负及19次后续拒绝和独立严格非空点；仅只读历史投影，不声称native最小重跑。最终completion SHAfae740eacdce1514259d20b95a5a9ed0f450f1c25a3633a53a5105d6512906f1绑定18模块文件、808当前文件及库核同一；v1两源码按原SHA另存。完整原始数据在build保留，不另称新归档/实际archive恢复；旧输入/包/基准和全部失败均不删，外置依赖边界明确。详见CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS/FULL_EVIDENCE_INDEX。
 
 原160ms理想窗/假定50ms后110ms及旧实际193延迟后0保持。完整原因果依赖与必要证明成本、源50ms、真实发布/交接/采用/当前可达窗口、原初态/30s/5mm/Tc100/39或42/原NMPC门下实际命令plant接触/反弹/连续驻留恢复及未见controller/失配非对齐/五场景公平均未验收。H0/source/adoptable/fullgoal=false，唯一当前入口NEXT，所有停止路线保持。
+
+## 14.139 联合支持工作量与并集极值只读审计
+
+2026-10-24，9031135后先冻结审计合同/脚本/45原输入及旧独立证明，只读原2182组/1088phase/15340支持和275原模型，没有新LP/QR/source/GT。逐literal SHA/版本/q/完整EOF核同一。14744 native支持中14443完整n原面、301含slack；596无native含12零和584失效拒绝，36真负仍保留。2139完整P/坐标组内6553不同数值点/6401完整basis，跨同A/坐标6273完整basis；数值重复不是严格可行/跨RHS复用资格。
+
+39600旧合格连续控制支持按axis/d/branch/sign/control分864组，3850七端点按axis/sign/tau分84组，各组覆盖本axis全部原模型，未选新LP通过子集。对原包络表达式E=h(q)+原pad/additive，以Fraction比较旧严格L加原pad与向外U，相等保留：分别38736/3766成员必低于其他表达式下界，各864/84候选、涉及23/9不同leaf，每组恰一owner。它是包络表达式统计，非物理误差可达下界；旧发现成本不免费，未来省leaf仍须现场当前完整P有效上界及支配证书，不能按已见owner删叶或以比例预测速度。
+
+原canonical权重4735724项/101587非零、library4744604/101703，均含phase、失败及真负；两表示不相互替代。basis/map/两份权重/primal/q原JSON值跨度85270037B，占完整测试raw86.6324%，不是原完整源日志85MB成本；原源不逐内部query发布全部证书。源码消费核旧P coeff4→cap/product/RHS→新P current6/future14、全局min/max及全leaf jerk依赖，不能把24方向当一个P或仅保留future owner。
+
+同原raw按inclusive查询context分解：冷100为phase1088、coeff/current/future3252/1650/3850；193为0、1088/1650/3850。保持其余协议，假定仅future免费仍1.535684482/.578866663s，假定current+future免费仍1.451140631/.471059671s；即全部phase/support免费仍.302627422/.310295669s。条件成本界不等于普适下界或完整源50ms；它排除仅合并极值的局部实现，尚未选择新联合算法或实现新候选。
+
+主审计18.320076111s、第二独立实现15.190155819s是评价耗时；第二实现不导入主脚本，递归JSON扫描重算权重/原字节、逐948组重算Fraction支配，冻结SHA前后不变。复制源码隔离12边界测试和完整第二读者通过；开发12新项+47原只读回归共59通过。首次全目录discovery因缺TRANSACTION_PROBE在旧native测试setUpClass报错，原日志保留；随后显式六个只读模块通过，未重跑已停止native。C++/共享源/控制器/plant不变，未重做其构建或声称新全仓测试。系统Python及旧大输入外置，不另称新archive恢复。
+
+审计raw报告533599B/SHA705d5e817f9aad46f08eab90cf5135c989190ce4f9b71e73ca54b8c5626178ef；独立复核d90fde95…a8071，45文件事前冻结080ac943…67f8e。原输入、全部失败及冻结baseline均保留；合同/复现与证据见CONTACT_JOINT_SUPPORT_WORKLOAD_AUDIT（guides/results）。旧160ms理想窗、假定50ms后110ms及旧实际source193288.105586ms后0保持，本轮无新窗口或采用资格。
+
+H0/source/adoptable/fullgoal=false；源50ms、真实发布/交接/采用/当前可达、原初态30s/5mm/Tc100/39或42/原NMPC门下命令plant接触/反弹/驻留恢复、未见controller/失配非对齐/五场景公平均未通过。下一唯一入口NEXT，所有停止路线保持。
