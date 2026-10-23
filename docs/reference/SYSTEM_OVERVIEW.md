@@ -1827,3 +1827,19 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 单一STOP主包53032684B/SHA94da726a…42414b已实际恢复187文件（186 payload/572153566B加manifest），逐项SHA/size/mode及独占/fsync/重开全过，原件及测试后恢复文件均不变。恢复27 Python全过，外wall9.280701161s；最终收据SHAcad054c6…a6151。原raw/电池各收一次，v1失败/v2完整报告/fixture同包；旧capture/模型及系统依赖exact-SHA外置，不称干净机。根最终文档postseal，不回写主包；无候选/完整读者或solver重跑。
 
 原连续必要窗160ms/假定50ms后110ms保持，旧实际source193288.105586ms后仍0。H0/未注册，完整因果源50ms、真实发布/交接/采用/当前可达、原初态30s/5mm/Tc100/39或42及原求解门下NMPC实际命令plant接触/反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平均未验收。唯一当前入口NEXT开头，所有旧原型和新固定栈路线STOP保持。
+
+## 14.136 完整P持久对偶LP合成接口及原模型证书读者修正
+
+2026-10-23，c4193f1封存固定栈失败后，独立只读核原H=0、phase/coeff4/RHS/current6/future14依赖和已装原生库，未将原LP误称正则QP。新待验证转置表示min b̃'w、Ã'w=q、w>=0保留完整原A/b及box；phase另n+1等式，其row dual给u,t及δ=-t。完整非负raw w加原box残差可核支持，严格全P点或正phase下界可核非空/空；S_I需逐physical权重向外累加、除完整区间，不把rounded sum视精确1。stablekind映射覆盖box后新增physical列。独立数学2b7885f0…e7037及最终scope ffe247f1…a1c82d通过仅纯合成API资格，未授真实方向或性能。
+
+独立逐bit2182输入生命周期报告75414eee…550d4核544key/563sameA/550prefix/525changedA；base→refined仅19sameA/525changedA。同A时spec仍746变（reference变化0），当前元数据/q仍须刷新，不从samekey推复用；原input/v1无效0case草稿/v2前后SHA不变。原9840/6588 phase/query义务和非support131.019690/79.131896ms条件成本界不抹除：转置/库状态或小basis均不证明速度，原Session本已n阶。原LS263/980失败保持，新primaryLP不声称旧捷径通过。
+
+本机既存lp-solve5.5.2.5-2build2 runtime f7c84030…61576，缺头后仅下载匹配Ubuntu dev467022B/SHA6dbbd051…f2de18并提取25官方.h，未全局安装；原runtime SHA不变。公开ABI metadata源码/协议先冻，实际编译0/执行0，REAL8/MYBOOL1/COUNTER8及版本5.5.2.5、空make_lp/getters/delete核过，ELF无solve导入、未读实际行；completion2f86d738…d8b42f、8实际ldd文件SHA/size/mode闭包2957c00a…120c03。profile e0227eed…28c1e7为simplex6/scaling196、epsb1e-10/epsd1e-9/epsel1e-12/epspivot2e-7、maxpivot250/timeout0等原默认；presolve mode0，loops仍INT_MAX，参数0不是循环上限。maxpivot仅重分解间隔，未借此声称100迭代门。metadata wall不是求解性能；系统依赖外置，非干净机。
+
+理论9d529caf…d811f8、初始BUILD4569d72f…041b4及36文件/profile实施前协议a0c31cb3…4edf57已冻；固定合成协议a241d4b8…62191下唯一14solve/7对象实际native退出0，57条457072B raw SHA542137a3…2ba0、58冻结文件不变。8支持/4phase覆盖符号、改q/改b/box后追加/A变化重建、非空/空/UNKNOWN；2个n128仅API中止压力例，不能当物理源。预算100例status6/100、过期限例status6/0拒绝，实际冷计数1/重复0。原独立读者退出1，NATIVE_COLUMN_MAPPING:cost，原FAIL d35f635e…bcd9及全部程序/报告保留，不回填原资格。
+
+只读诊断核12项cost回读反缩放±1ULP，原A/b/q/rhs及非cost列系数/kind/ID/bounds逐bit一致，全部原证书可重建。先复现原FAIL，再冻结CANONICAL理论ffe9ade0…80133/REPLAY，只将cost回读改有限诊断并输出精确有理差，无ULP容差；原模型、严格非负、全行数值门、Interval U和phase向外S_I/紧致性不变。数学源段原字节一致，只有check_begin/verify变；同raw新读者报告07bd1d9f…8978核14项合成合同通过，original_frozen_API_gate_pass=false、新native0。真实11KB失败夹具及21单元、等效隔离21单元通过；不能推一般n7或源资格。wrapper15,607,397ns仅Popen至wait，排除父close/fsync，不是完整资格或源耗时。
+
+单一主包792840B/SHA b2bab0b536bdb4d79d08c96dee7597645385ea1fb2a99a2cf155096ca1014311，165payload/3083435B加manifest实际166文件恢复逐SHA/size/mode/fsync重开通过。恢复21 Python及同raw读者通过，最终收据ff0250dd…a67aa核原件/恢复件不变；无新增native。原大输入及8系统库精确SHA外置，非干净机；根postseal结果/索引不回写主包。见CONTACT_PERSISTENT_DUAL_LP_DESIGN_VALIDATION/EVIDENCE_INDEX。
+
+正式core/driver/真实120/2182/1088分类/15340紧致性/450ms、成本配对、连续窗口、新源50ms均未验收；原LS失败不回填。H0/source/adoptable/fullgoal=false，旧窗及旧延迟后0保持，观测命令plant接触驻留恢复、未见controller/失配非对齐/五场景公平仍待完成；唯一当前入口NEXT。

@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-23最新：固定等价行筛选全部2182组数学有效，但加权保留46.53%/42.74%与构图258/157ms未过门，路线已停止；完整源50ms和实际接触驻留仍未验收。唯一当前入口NEXT开头，见SYSTEM §14.135及[当前结果](../../docs/results/CONTACT_CERTIFIED_ROW_EQUIVALENCE_VALIDATION.md)；全部旧失败、真实反例与冻结输入保留。
+2026-10-23最新：等价行筛选已提交c4193f1并停止。新持久对偶LP的唯一纯合成API运行保留原cost回读身份门FAIL；同raw原模型证书读者修正通过21项、隔离21项及实际恢复21项测试，未新增native调用。正式core/真实方向、性能和源资格仍待验；完整源50ms及实际接触驻留未通过。唯一当前入口NEXT开头，见SYSTEM §14.136及[当前记录](../../docs/results/CONTACT_PERSISTENT_DUAL_LP_DESIGN_VALIDATION.md)；全部旧失败、真实反例与冻结输入保留。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](../../docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 
