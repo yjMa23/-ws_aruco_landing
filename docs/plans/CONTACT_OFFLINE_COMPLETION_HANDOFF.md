@@ -1,10 +1,12 @@
 # 当前离线目标交接（2026-10-23）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.128和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e；后续里程碑允许精确本地提交，历史不提交措辞不再适用；不push/不删除证据。无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.129和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
 原193完整当前矩阵上3850原始非负直接支持已独立认证；固定七端点/曲率必要窗达到160ms，继而0新LP用原因果Taylor基底+固定[.11,.13]桥去掉旧poly连续误差依赖。独立3600 Taylor公式、全叶J、原raw193身份、190cell/all-d1d2字面及完整200几何通过；理想窗110→160ms、假定50ms后60→110ms≥Tc100ms，原286.453596ms source后仍0。整个两段支持实际6.350783/13.533010s、0LP闭合.390297s，不是完整源时限。后置1203已见development GT零违反，112 Python/53 GTest/32断言与第三读者通过；原失败/输入均保留。H0/未注册/实际可达采用及完整goal未通过。
 
-下一可执行工作只做原251因果前缀成本诊断：先冻理论/BUILD和单独EOF/testdriver合同（旧exporter硬要求3005，不能改旧ELF），覆盖冷启动、193、长失效和247..250重捕获。只读成本收据在build/contact_causal_taylor_endpoint_closure_20261023/next_source_cost_readonly_audit.json。逐帧非计算时间字面/调用/版本/失败一致后，定位predict内部bootstrap/prime、cap与当前支持/phase/RHS/连续与编码写出flush，完整native/父wall/收尾及所有慢帧保留。已有源均79.278456ms，其中predict74.841947ms，五冷启动initialize均1907.300869ms；尚缺上游/队列/owner/NMPC/采用/plant，也未含3850端点的在线取得，不能免费复用本轮静态证据。不得重启已拒cache/逆/Singer/旧K，不以计时核/删慢帧或长期WAIT制造通过。
+固定251成本诊断已完成（CONTACT_SOURCE_COST_BREAKDOWN_VALIDATION/EVIDENCE_INDEX）：原→control→profile42101条非计算耗时字面同一，251完整树/父/outer账通过，独立读者101.012933s。关闭计时版78/251超50ms，ready非初始化119均63.611473ms，193为288.105586ms，冷100为2073.589489ms；全部初始化/200..246长失效/247..250重捕获/慢帧保留。22新Python、双11 GTest套件、双7驱动异常与关闭故障注入通过；841payload+MANIFEST实际842恢复全部SHA/mode/fsync重开通过。原私有库查找FAIL/20项数量erratum/clock归属修订/旧header与ELF均保留。H0/源时限和完整goal false。
+
+下一只做先冻理论/BUILD的原193新q working-row松弛六方向小屏：完整当前A/b+box不删，旧行ID仅作seed，新q重新求解严格非负证书，核全行/精确残差/紧致性并计入原完整回退和失败。不得退回旧dual缓存/同基逆或旧K/solver搜索。小屏过才另冻完整3850及同物理连续窗口/成本比较，尚不接源/新资格。全部QuerySlot归零193仍79.269569ms，故单换后端并不足够；row_pool微copy因全函数免费仍超门已在实现前筛掉，不再跑它。初始化/证明输出/新增3850仍须在线实际取得并计入50ms；不以长期WAIT或安全退出替代成功。
 
 源完整50ms与真实发布/交接/采用/当前可达开发门过后才另冻新源和独立资格；既有数据只作回归。最终原初态/30s/5mm/Tc/39/42下观测→四态/owner/NMPC→实际命令plant接触/反弹/驻留/连续恢复、未见controller、失配非对齐和五场景公平矩阵均待验收。只离线，GOAL ACTIVE。
 

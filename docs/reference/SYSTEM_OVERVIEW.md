@@ -1735,3 +1735,13 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 2026-10-23，先冻CONTACT_CAUSAL_TAYLOR_ENDPOINT_CLOSURE/BUILD，固定[.11,.13]桥（左Taylorcell21、右direct.13、曲率为Taylor22..25并集）及后6格同Taylor d2，0新LP。独立原raw193身份/3600 Taylor公式/全保留叶物理J、十格Fraction曲率/交集、190cell及全d1d2字面保护、200格原几何与0连通160ms/假定50ms剩110ms均通过；未读取禁止poly连续误差输入。末格4.992925mm<原5mm。证明数学输入可由原因果状态/物理界和3850直接端点取得，不证明实时源/可达采用；在线仍须实际重算全部端点与初始化/更新/重捕获/输出。
 
 本步完整wall.390297s、独立核4.649788s，原两段支持6.350783/13.533010s另存；后置三个variant共1203已见development GT的误差/四球/脚点/false-safe违反全0，非新cal/test或未见controller。本轮112 Python/53 GTest/32接纳断言通过，共享数学/旧源未改、原失败/输入保留。下一按唯一NEXT先冻251因果成本诊断，现有源predict均74.841947ms占79.278456ms约94.4%、五冷启动initialize均1907.300869ms；其source计时仍缺真实上游/队列/owner/NMPC/采用/plant。H0/未注册/完整goal保持未通过，见CONTACT_CAUSAL_TAYLOR_ENDPOINT_CLOSURE_VALIDATION/EVIDENCE_INDEX。
+
+## 14.129 固定251因果成本：身份与账目通过，时限仍失败
+
+2026-10-23，先冻CONTACT_SOURCE_COST_BREAKDOWN理论/BUILD，仅在隔离冻结源加90处旁路和独立251 EOF合同；193仍proof=false，生产数学/原ELF不改。关闭/开启两版实际251冷重放均退出0，原42101前缀非计算耗时字面完全一致（20项精确白名单，H_s/身份/观测时钟/数值/版本/失败/调用不屏蔽），各41598 proof+504 trajectory=42102包；摘要251/ready121/bootstrap7/yaw重捕获1。独立CBOR/decode/包字节/全部251树包含与互斥账、父接收/压缩/收尾/outer覆盖核通过，101.012933s。
+
+关闭细分版完整帧含frame_timing自身flush：78/251超50ms；119 ready非初始化均63.611473ms，193为288.105586ms，100冷启动2073.589489ms，247..250均245.923428ms。control/profile完整outer10.717668/10.953929s，侧账/报告/CSV/close/fsync及进程退出均覆盖，不扣计时器开销，不把父子CPU/wall相加；上游/对齐/窗口/owner/NMPC/采用/plant仍未测。193 profile的contract146.482389ms、当前支持132.565581ms；底层HPIPM核90.849838ms、证明组装31.447699ms、后端抽基27.161337ms为互斥热点，与业务inclusive不求和。当前2738支持=1088系数+1650 p/v/a，290 native后端；3850端点尚未在线取得。
+
+即使193全部native后端免费仍169.591825ms、全部Session免费仍116.986740ms、全部QuerySlot支持免费仍79.269569ms；单换后端不足以过源门。独立建议row_pool所有权微改已在实现前因理想上限不足筛掉，不跑微优化实验；下一仅按NEXT先冻原193 working-row松弛新q小屏，不沿旧dual或同基逆，完整A/b/box/版本/非负残差紧致性和失败回退成本必须保留，过门才另冻3850完整比较。新源仍须解决初始化/证明输出与所有在线支持，原160ms必要窗在288ms后剩0，非物理不可行证明。
+
+22新Python、双11原GTest套件、双7驱动EOF/因果/非有限/重捕获异常及额外close故障通过；原libblasfeo查找FAIL、数量erratum/clock修订和旧版本均保留，第三读者逐字面重建90处修改无实质剩余发现。证据包168512440B、SHA7ad78324…bd0e40，841payload+MANIFEST实际842文件逐SHA/size/mode/fsync重开通过；系统依赖外置声明，非干净机资格。原失败/输入/baseline/冻结包不删，H0/未注册、源时限/真实可达采用及完整接触驻留恢复/未见controller/公平矩阵均未通过。见CONTACT_SOURCE_COST_BREAKDOWN_VALIDATION/EVIDENCE_INDEX/REPLAY；当前唯一入口在NEXT开头。
