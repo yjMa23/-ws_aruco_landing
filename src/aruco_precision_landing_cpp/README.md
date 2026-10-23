@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-24最新：层级并集包含回放对275模型/12组/550项义务独立数学与最终紧致性通过，但访问295>110、完整967.121723ms>450ms，固定表示STOP。四个根节点有任意非负乘子都无法消除的松弛反例；15KB夹具及原源/ELF/输入完整保留。开发/隔离21 GTest、22 Python及全仓3包791测试通过。见SYSTEM §14.144及[结果与证据](../../docs/results/CONTACT_UNION_ENCLOSURE_VALIDATION.md)，下一唯一入口NEXT。回放不含旧oracle发现/cap构造，不代表源50ms或窗口改善；实际命令plant接触驻留恢复和完整离线目标仍未验收。
+2026-10-24最新：原叶内关联保留支持对275模型/12组/550义务独立数学通过，完整outer216.286448ms过450ms；但227>110次发现、数学32.394363ms>25ms，固定原始权重共享法STOP。只读审计219叶在最终有限池去自身后超门，227次发现涉及114个原行集合，不能据此声称可适配或物理不可行。开发/隔离20 GTest/20 Python及三包791测试通过。见SYSTEM §14.145及[结果与证据](../../docs/results/CONTACT_CORRELATED_UNION_SUPPORT_VALIDATION.md)，唯一下一入口NEXT。未获得源50ms/新可采用窗口或实际命令plant接触驻留资格，所有旧失败/输入/基准保留。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](../../docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

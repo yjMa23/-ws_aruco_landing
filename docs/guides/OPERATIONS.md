@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-层级并集包含原275模型/12组/550义务数学与最终紧致性通过，但295>110访问、outer967.121723ms>450ms，固定表示STOP（SYSTEM §14.144）。[结果与证据](../results/CONTACT_UNION_ENCLOSURE_VALIDATION.md)保留四个任意非负λ松弛反例、15KB回归夹具和原P/box/源/ELF/时钟。只读同raw核验按[构建说明](CONTACT_CERTIFIED_UNION_ENVELOPE_BUILD.md)，不重跑原native、改树/轮数或追加该候选窗口/source/caltest。开发/隔离21 GTest/22 Python及三包791测试通过，未启动节点。下一唯一入口NEXT的关联保留表示理论；源50ms/当前可达采用/实际命令plant接触驻留均未验收，所有原失败/冻结基准及离线禁令保持。
+原叶内关联支持原275/12/550数学通过，但227>110发现、数学32.394363ms>25ms，固定原始权重共享法STOP（SYSTEM §14.145）；完整216.286448ms过450ms不等于源50ms。见[结果与证据](../results/CONTACT_CORRELATED_UNION_SUPPORT_VALIDATION.md)，只读同raw/有限池审计按[构建说明](CONTACT_CORRELATED_UNION_SUPPORT_BUILD.md)。不新跑该固定法/旧K6/三段/profile或盲目接全源/caltest，不把114原行集合作runtime白名单。20 GTest/20 Python、三包791测试通过，旧源/安全门未改，无节点启动。唯一下一入口NEXT的原行族参数/方向适配证书理论；原始输入/FAIL/基准及离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

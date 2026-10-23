@@ -2,7 +2,7 @@
 
 本文档是当前实现与验证边界的唯一事实源。未来工作见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)，控制与几何推导见[控制理论](LANDING_CONTROL_THEORY.md)。
 
-当前离线最新状态见§14.123及对应证据索引。原193联合支持诊断数学/GT/冷重放通过，但窗口改善失败，固定原型停止；H0，完整离线闭环与时限未验收。
+当前离线最新状态见§14.145及对应证据索引，唯一下一任务见NEXT开头。原叶内关联支持数学通过，但固定共享发现法访问与数学成本失败已STOP；源50ms、实际可采用窗口和命令plant接触驻留恢复未验收，完整Goal ACTIVE。
 
 ## 1. 系统目标
 
@@ -1953,3 +1953,19 @@ STOP后先冻只读诊断合同，重核550原点全P/box和非负支持证书�
 首GTest同一行标签编译日志、诊断单叶根误当块源/日志及合成复现、全仓未加载ROS的ament查找失败均留存。仅修测试排版、诊断分支和规定构建环境；STOP后强化driver超时部分输出收据/当前22测试前置，原实际版本保留且无真实native重跑。最终开发/复制源隔离21 GTest/22 Python通过，覆盖原逆/盒/负中心/覆盖/严格叶见证、缺失重复/非有限/负λ/版本/stale/乱序/期限/失效后高generation恢复、关联反例、真实fixture及进程超时保留。另新三包colcon build/test/test-result全0、791测试/0错误/0失败/0跳过，14原VRX blob逐固定Git树核验复制，无新下载或节点启动。收尾另先合成复现高generation观测/调用时钟倒退漏拒，再仅加强synchronize前向门；原实际首次同步不受新拒绝门影响，原版本完整留存，无真实重跑。全部作业终态，理论/构建/结果/原源ELF与所有失败见CONTACT_UNION_ENCLOSURE_VALIDATION/EVIDENCE_INDEX。
 
 没有新完整连续窗或延迟后可采用长度结论；原110−假定50=60ms<Tc100、旧另160ms理想窗与旧实际source193288.105586ms后0保持，不能用静态回放耗时扣旧窗作实际源。完整因果init/update/长失效重捕获/全部支持/连续包络/必要编码与实际输出50ms、真实发布交接/当前可达采用、原约5m/30s/5mm/Tc/39或42/NMPC门下实际命令plant接触反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平仍待验收。H0/source/adoptable/fullgoal=false，算法失败非物理不可能；唯一当前入口NEXT的关联保留表示理论，旧输入/失败/冻结基准全保留，只离线，不push/reset/clean/删除证据，不SITL/在线/实机/Land/Disarm。
+
+## 14.145 原叶内关联支持：固定数值权重共享发现法停止
+
+2026-10-24，daa1533后先冻CONTACT_CORRELATED_UNION_SUPPORT/BUILD，新增test-only核。齐次常量1或原等式y=qᵀu+c严格保留，在每原叶内算λᵀb+c+原单位盒残差后才逐叶min/并集max，不分别max常数与行、不生成旧父节点松弛/坐标逆。原完整P/box、q/c精确和、版本含0、观测1009.65/reference1000、噪声/先验/频率和物理/控制门不变；任意负λ直接拒绝。旧源/共享安全门/NMPC/plant未改。
+
+前置开发/空复制源20 GTest/17 Python通过；全部实际源/头/ELF/依赖/原输入与理论先冻/复制。唯一原275模型/12固定当前组550义务，原输入16,304,948B/SHAce222d1becd997ce62c59b15c8bcfc347cb136e72193f32ec9713113fcdb9479与上次相同。初始仅零λ和原倒数两行的单位λ，现场先首叶、后最大U未访问叶；不读GT/owner作种子。原已付oracle只访问才入池，0新LP/QR/source，不免真实发现/phase/cap/参考构造成本。完整访问/池非零原权重与每叶最终残差/界输出。
+
+独立Fraction逐完整原P/box重算λ右端与残差，公开残差外包补偿、550严格原点/版本/覆盖、最终U−已访问L和U−完整固定L≤1e−7同尺度全部通过。native/两数学读者exit0，同raw报告同SHA2023130c65d424c9ce83474a1953d38cbe80fddcc677c07d4d047911f002f608。raw128039B/SHA5cf4201878300285159f0b413c3e485678ad5d4e8c7d3e9b4f575c0b52cc8e1d。
+
+旧oracle访问227/550，仅减少58.73%，超过冻结110；数学核32.394363ms>25，含Frame完整P核验/复制及全部投影/候选试算/发现/下界/残差。native到summary前191.074960ms，parent完整outer216.286448ms≤450，含open/spawn/实际输入parse/全部计算/构造/必要编码实际输出flush/close/fsync/exit。native余158.680597ms及parent余25.211488ms不全称IO；与旧967.121723ms是不同表示/输出协议的一次观测，不作正式配对/WCET或源50ms结论。预核原550点/λ另6.624768915s，旧历史oracle发现total_s合0.8291684214491397s仅作预付记录，不叠加成新实测。资格driver exit1，math/complete/outer=true、reduction/kernel/screen=false，固定数值权重共享发现法STOP，不调池/初始行/顺序/精度/门，不追加完整5500、K6/三段、窗口/source/caltest或新评价L翻案。
+
+STOP后先冻CONTACT_CORRELATED_SUPPORT_POOL_AUDIT，0新优化只读已发表最终池：219叶去掉全部自身来源λ后，余池最小精确原证书超过原组认证U+1e−7；这是该有限已观测池的限制，不证明任意新参数适配λ不可能或物理不可行。227访问涉及114个非零原行索引集合成员，精确行秩分别核，n7中有大量rank6，不能默认满秩basis或自由参数为0；重复行索引也不等于已获非负/严格原可行/可转移证书。4788B首group0/model0有限池夹具保存完整原P/box/q/c/池/精确界，去自身gap0.033203338921599136，绑定外部原组U报告。只支持下一另冻原行族参数/方向适配理论，runtime不能预装已见114行集合/owner或免旧发现成本。
+
+实际前先合成复现同步后改变SSE舍入漏拒、读者只核精确残差未核公开残差外包补偿的缺漏，再修相应入口/读者，失败源/日志保留。最终开发/复制源隔离20 GTest/20 Python通过，新增有限池精确秩/合成/真实夹具；STOP后仅增加只读审计/测试和历史driver前置计数，无C++后置修改或真实重跑。收尾另先合成复现bool False被当作原叶source=0元数据类型漏拒，再加严格int门；20测试/新复制源隔离及同raw加强报告同原SHA通过，无数学/门或真实native重跑。AGENTS新三包build/test/test-result全0、791测试/0错误/0失败/0跳过，规定ROS/传感器/OSQP环境和14原VRX blob逐固定Git树离线核验保持，无节点启动。全部原件/失败/基准与终态证据见CONTACT_CORRELATED_UNION_SUPPORT_VALIDATION/EVIDENCE_INDEX。
+
+未得到本候选完整连续窗改善、真实延迟后可采用长度或源50ms结论；原110−假定50=60ms<Tc100、旧另160ms理想窗及旧实际source193288.105586ms后0不回填，不能用静态216ms扣旧窗当实际源。完整因果phase→coeff4→cap/product/RHS→current/future/init/update/长失效重捕获/连续包络/必要编码实际输出50ms、真实发布交接/当前可达采用、原约5m/30s/5mm/Tc/39或42/NMPC下实际命令plant接触反弹/连续驻留恢复、独立未见controller/失配非对齐/五场景公平仍待验收。H0/source/adoptable/fullgoal=false，唯一当前任务入口NEXT；只离线，不push/reset/clean/删除证据，不SITL/Gazebo/在线/实机/Land/Disarm。
