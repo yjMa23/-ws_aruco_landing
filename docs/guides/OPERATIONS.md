@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-平方根联合支持的固定原120已数学通过，但完整66.794145ms超25ms，候选STOP（SYSTEM §14.142）。只读[结果与证据](../results/CONTACT_SQUARE_ROOT_JOINT_SUPPORT_VALIDATION.md)，不要重跑原6/120/旧case0或改profile翻案；不执行该候选完整battery/新窗口/source/caltest。原语/合成与同raw隔离验证不能代替完整源50ms/实际可达采用及plant接触驻留。下一唯一入口NEXT；新联合方法须另冻理论/构建/有限门。所有原输入/失败/基准及离线禁令保持。
+分组共同dual lift原119/120及39.507920ms>25ms，固定候选STOP（SYSTEM §14.143）。[结果与证据](../results/CONTACT_JOINT_DUAL_LIFT_VALIDATION.md)保留原row210负值、完整原源/ELF/时钟与同q旧正证书；不改锚点/分组/profile、截负、补求解或重跑真实6/120。不执行该候选完整battery/新窗口/source/caltest。下一唯一入口NEXT；层级联合证明须另冻理论/构建/有限门，不能按已见owner删leaf。原source50ms/当前可达采用/命令plant接触驻留仍未验收，全部原失败/基准和离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

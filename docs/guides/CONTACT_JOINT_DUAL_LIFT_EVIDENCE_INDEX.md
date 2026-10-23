@@ -1,0 +1,18 @@
+# 分组共同双重校正证据索引
+
+2026-10-24，119/120及39.507920ms>25ms，固定候选STOP，不重跑/补求解/接完整源。理论CONTACT_JOINT_DUAL_LIFT、BUILD及结果CONTACT_JOINT_DUAL_LIFT_VALIDATION对应代码前合同与事实。RUN为build/contact_joint_dual_lift_20261024，不进git。
+
+- before_implementation.json及两份代码前理论/BUILD副本：原HEAD4416d51；后置说明不回填旧字节。
+- first_compile_failure、first_python_failure：原测试标签/模块路径失败源码和日志。
+- ctest_counted.log/python_counted.log/synthetic_counted.cbor/synthetic_counted_report.json及isolated同名件：22 GTest/17前置Python、6例35义务29合格及跨面反例、CBOR位型验证。两树计数后raw同SHAbd2f3ee6882032c764e87fbb190419442aafaf3eb355edd0eba19ad47d60ad98。git合成fixture为计数字段添加前同数学版本，不从它推实际计数。
+- isolated/source_manifest.json：空复制树，按BUILD仅新模块、相邻7必要源/头/测试/读者及Problem/Interval两头，系统依赖单独声明，不链接原build。
+- actual_screen/preflight.json/before.json/frozen_source/joint_screen_probe：实际调用前必要源/文档/ELF已复制核SHA；编译头/ldd精确SHA外置。原input/L路径与SHA见理论/BUILD，120原L全P重核，0新评价LP。
+- actual_screen/stdout.cbor：699019B/SHA7ad02741ba7cd2bfe82bbaed21418d9f25b37d7d3463ef0c27f9f418a1ce5d5f；stderr.log为空，execution.json为唯一native1/完整39.507920ms。independent_report.json与isolated_report.json同SHA0e8e7b1a28f01e7dd8f6bed93d88e7e595b2368b13323c9b9181d9497c807a97，均exit1。所有义务/失败/慢时钟保留，无待轮询真实worker。
+- readonly_failure_contract.json/readonly_failure_report.json：0新求解，原row210负值及假想正部原残差gap2.0584929985e−4。existing_positive_certificate_report.json只读旧raw同literal同q正证书gap2.9977623031e−10，不改旧STOP/不作runtime输入。
+- version_guard_reproduction.log：合成bool False/revision0漏拒先复现，仅加强类型门。actual_screen/post_guard_report.json同raw同原报告SHA；未重跑native。python_final_execution.log/isolated/python_final_execution.log最终22 Python，含5已见真实投影。
+- package_commands.json/package_*log/package_completion.json/vrx_offline_asset_provenance_verified.json：新build/install/log全仓3包791测试全过，原ROS/传感器/OSQP及14固定VRX资产，无节点启动。
+- comments_only_after_screen.json证明后加关键函数Doxygen块删除后与原batch.cpp字节一致；documented_build.log/documented_ctest.log及isolated同名件再次构建/Cpp验证，不重跑真实输入。protected_versions_available_final.json逐629份原保护项核当前原件或实际预复制版本同SHA。
+- process_guard_reproduction.log先复现缺少native exit0/protected门，原结构合成成功路径及失败状态修复后两树通过；actual_screen/final_execution_report.json同raw仍同原SHA。pre_process_guard_versions保留暂存复核前源/文档原SHA。
+- completion_final.json绑定明确源/文档/证据/日志/终态，不绑定滚动CTest/compiler scratch，不另称归档恢复或干净机器。原保护源版本在frozen_source，系统依赖按before精确SHA外置；初始completion.json为复核前快照并保留；postcommit_receipt.json为精确本地提交收据。
+
+源码src/aruco_precision_landing_cpp/test/contact_joint_dual_lift_offline，相邻原语/读者未修改。小型git夹具fixtures/actual_rejection.json.xz为24796B/SHA68fccd42f626d8f7b60f332afa00e48b0dd6115e7944a362ab0cf04580bb7d93，另有合成CBOR xz；完整raw/ELF/构建/日志与原screen/L均外置不提交，CSV不提交。下一唯一入口NEXT，完整源/窗口/实际命令plant目标未完成。

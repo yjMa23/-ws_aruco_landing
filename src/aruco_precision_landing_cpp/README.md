@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-24最新：平方根Newton/同P联合可行下界已实现，原193六模型120支持的完整非负证书、原numeric及独立固定L紧致性全部通过；但完整66.794145ms超25ms，固定候选STOP，不接源/不调profile重跑。一次原失败快照线性步及开发/隔离验证通过，未重跑旧LP。见SYSTEM §14.142及[结果与证据](../../docs/results/CONTACT_SQUARE_ROOT_JOINT_SUPPORT_VALIDATION.md)，下一唯一入口NEXT开头。完整源50ms、连续可达采用窗口与实际命令plant接触驻留恢复仍未验收；所有旧失败/原输入/基准保留。
+2026-10-24最新：分组共同dual lift固定原193筛选119/120通过；model268一条原乘子负值严格拒绝，完整39.507920ms超25ms，候选STOP，无截负/补求解或源推广。开发/隔离22 GTest/22 Python及全仓791测试通过。同q旧紧正证书只读重核存在，不代表着陆物理可行已证。见SYSTEM §14.143及[结果与证据](../../docs/results/CONTACT_JOINT_DUAL_LIFT_VALIDATION.md)，下一唯一入口NEXT。完整源50ms、连续可达采用窗口和实际命令plant接触驻留恢复仍未验收；全部旧输入/失败/基准保留。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](../../docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

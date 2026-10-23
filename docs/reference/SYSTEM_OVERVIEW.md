@@ -1925,3 +1925,17 @@ H0/source/adoptable/fullgoal=false；源50ms、真实发布/交接/采用/当前
 native0但完整parent outer66.794145ms>25ms，资格driver/两读者exit1，**固定候选STOP**。数学合计51.462391ms，原协议其余全免费仍超25ms；余15.331754ms包含parse/编码/输出/调度等，不全称IO，也不是普适source下界。完整outer含input/output open、spawn、实际parse/准备/所有支持/认证/下界/构造/编码/flush/close/fsync/exit，冻结hash/独立资格另报，不能用求解核冒充完整时限。全部原件及56696B真实成本夹具/13648B原单步夹具保留；筛选后4只读真实投影及数值失败后高版本恢复，最终开发/隔离26 GTest/23 Python通过；AGENTS要求另建全仓三包build/test/test-result均0，791测试/0错误/0失败/0跳过，原共享安全门未改，未启动节点。最终合成复现SSE单独改舍入漏拒，先保留五入口失败，再仅扩环境mask至0xe040，26 GTest/23 Python及解析/进程/隔离重验通过，未重跑真实输入或改变已STOP结果；原源和原SHA一致ELF保留。随后仅从实际iteration/固定循环数1387分解/2774rhs，无新solver，无stage墙钟占比或50ms成功声明。见CONTACT_SQUARE_ROOT_JOINT_SUPPORT_VALIDATION/EVIDENCE_INDEX。
 
 本候选未跑完整2182/1088/15340、成本配对/连续窗口/新源/caltest；不能外推275模型、完整窗口或当前可达采用。原110ms假定减50ms仅60ms不足Tc100ms；旧另160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0均不回填，不能用本静态筛选耗时扣旧窗当实际source。源init/update/长失效reacq/因果phase→旧P coeff4→cap/product/RHS→新P current6/future14/全部支持/连续包络/必要编码与实际输出50ms未验收。原约5m/30s/5mm/Tc100/39或42及NMPC门下真实发布交接/命令采用/plant接触反弹/连续驻留恢复、独立未见controller/失配非对齐/五场景公平全待验收。所有旧STOP/输入/失败/基准保持，算法失败非物理不可行。H0/source/adoptable/fullgoal=false；唯一当前入口NEXT，离线禁令不变。
+
+## 14.143 固定分组共同dual lift：119/120及完整成本失败
+
+2026-10-24，4416d51后先冻CONTACT_JOINT_DUAL_LIFT理论/BUILD，新增独立Batch，仅复用原newton/witness，不调用/修改旧Batch。current单独、future d0按sign各7个取公开tau中点；完整加权G一次QR给组内校正，原P/box/q/rho/profile/参考/时钟及原非负/fullnumeric/运行时gap门保持，无Gram/逆/选行/旧λ缓存/截负或逐q补求解。全字段长度帧CBOR独立类型/位型验证，不省失败/证书或输入literal。源/实际依赖/ELF/理论/输入先冻，源/ELF在实际调用前实际复制核SHA。
+
+开发/空复制源前置22 GTest/17 Python、6解析例35义务29合格及故意跨面拒绝通过，phase/stale/nonfinite/乱序/期限/数值失败/高版本恢复/context/EOF/输出失败覆盖。测试同一行标签、读者相邻路径优先的首两失败保留，只修排版/导入，不调profile。唯一原6模型120，原input/L逐完整P核同一，0新评价LP且不入producer。42非零锚点、72转移和6零全部返回；119原证书/数值/运行时gap及固定L≤1e−7同尺度通过，max合格gap6.032879434729466e−10。
+
+model268/key[0,5,0,166]/revision21/query1（future +d0/tau0.13）从query4/tau0.145转移，原物理行210权重−0.00020552715804606284，其余该向量非负，raw numeric通过，严格拒绝并整批invalid；无clip/重试/状态替换。native/资格driver/两读者均1，math/cost/screen=false、work_reduction=true，固定候选STOP。完整父outer39.507920ms>25ms，数学27.981162ms即其余免费仍超门；余11.526758ms不是纯IO。实际511锚点QR/1022 Newton rhs、12组QR/72校正rhs；与旧1387 QR及不同输出协议wall观察不构成正式公平配对。父时钟含open/spawn/parse/全部准备发现/转移/证书/见证/构造/编码/实际flush/close/fsync/exit，freeze/hash/独立资格另报。每case50ms过不等于完整源50ms。
+
+raw699019B/SHA7ad02741ba7cd2bfe82bbaed21418d9f25b37d7d3463ef0c27f9f418a1ce5d5f，同raw两独立报告同SHA0e8e7b1a28f01e7dd8f6bed93d88e7e595b2368b13323c9b9181d9497c807a97。随后0新LP/map/QR只读精确诊断：正部残差gap2.0584929985035998e−4>1e−7，不能简单截负称成功；该锚点可行见证在失败q比固定L低1.27785e−8，不推一般共享面不可能。旧平方根raw同literal/P/q/版本/时钟已有全正紧证书gap2.9977623030914085e−10，重核通过但旧成本STOP不回填、不入runtime、不重跑native。因此本失败不是原问题无证书/物理不可行证明，条件数/数值根因亦未证。
+
+24796B小夹具保留失败、锚点、同q旧正证书/固定L/成本。新增5只读真实投影后最终开发/隔离22 Python通过；合成先复现bool False/revision0漏拒，仅加强独立读者int门，同raw新报告逐字节同原SHA。复核另以原分组结构合成成功路径复现读者缺少native exit0/protected成功门，收紧后两树22 Python通过、同actual raw最终报告同SHA，无真实重跑。C++仍22通过；AGENTS另建三包colcon build/test/test-result全0，791测试/0错误/0失败/0跳过，无节点启动，共享源/NMPC/plant未改。见CONTACT_JOINT_DUAL_LIFT_VALIDATION/EVIDENCE_INDEX及completion；全部原件/旧失败/冻结基准保留。
+
+本候选不继续完整battery/连续窗/新源/caltest，不用静态39.507920ms扣旧窗当实际source/当前可达采用。原110−假定50仅60ms不足Tc100，旧另160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0不回填。完整phase→coeff4→cap/product/RHS→current/future源init/update/长失效reacq/所有必要支持/连续包络/实际输出50ms、真实发布交接/命令采用/当前可达、原约5m/30s/5mm/Tc100/39或42/NMPC下plant接触反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平均未验收。H0/source/adoptable/fullgoal=false；唯一当前入口NEXT，层级联合证明尚无代码/验收，不能把旧owner发现免费化，所有离线禁令保持。
