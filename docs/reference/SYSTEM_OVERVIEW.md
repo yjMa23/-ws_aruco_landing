@@ -1795,3 +1795,20 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 固定120交付主包1,759,112B/SHA46d660e3…5f10fe7d，782payload+manifest共783文件真实写/fsync/重开逐SHA/size/mode恢复；恢复C++源链与freeze同一，Release重建/10套CTest/24 Python通过，原件不变，系统依赖外置。
 
 完整2182组/1088phase/15340支持及三对成本尚未运行；下一只按NEXT先独立核所有历史物理行/版本，过门才固定完整开发电池、LS≥90/原tightness/80%/450ms，再200cell与真正251完整源50ms和实际发布交接采用。原160ms/假定50ms后110ms保持，旧实际193延迟后仍0。H0/未注册/真实可达采用/完整观测命令NMPC原plant接触驻留恢复、未见controller/失配非对齐/五场景公平均未验收。
+
+
+## 14.134 精确证书完整开发电池：证书有效，完整验收失败后停止
+
+2026-10-23，270d7ff保存固定120通过及783文件真实恢复后，独立NumPy outward历史重放全部2182组/1088phase/15340方向/194frames/275final/24inferred通过，835957原pool行逐bit、17672RHS版本/4193237收紧行/21450追加观测对及全部q/pad/clock/版本通过；report SHA d655a469377220d1be6176a26c4fa0d8ef57e1542197369386c01203da82f895。首v1在frame_timing覆盖遗漏即停止、尚未数值比对；仅补原侧账身份/顺序/194计数，未改A/b/q/pad/RHS算法，v1与erratum保留。数学reader inferred_contracts接线于实际完整运行前修正并再16合成通过；独立crossreview无剩余实质问题。
+
+再冻实际ELF/完整输入/身份/两reader后，唯一full candidate2182组、1088phase、15340support全部结束；LS直接仅263/1088=24.172794%<原980必要数，cold100 math4.519547649s/193 math2.280003207s均超450ms；完整outer9.203234303s，wrapper9.267188146s。raw56108846B、SHA1ad369bed9f503ded5e0992823db7d8d9f4aaa79c1b8572fec22c9d9f1bf9a88，所有初始化/失败/回退/必要证明/实际输出保留。故STOP，不成本配对/不窗口重算/不接源或新cal/test，不调参数或编码重跑翻案。
+
+独立Fraction完整核验388.967914s、退出1：2182组/15340支持的上界证书全有效，1088phase均严格非空；原紧致性门14604通过、712个U−固定可行L超门、24个下界pending。有限下界银行按实现前冻结合同只独立重建实际基顶点，并逐全P/box严格核；193未来另重核已冻结3850端点点证。未执行新LP/QR/native、不用producer数值点作L。最终独立只读审查在712项中进一步以同P/q旧已证上界证明case1684的.145/.15正d0新U确实偏松至少2.079181287e−7/1.310124488e−7，均超1e−7；其余710仅上下界对未通过，不单独证明真实支持差或物理不可行。24项来自两个空有限点银行，不伪造零点。报告88787448B、SHA7edd58ac0dd4625a5e428a9d8385e22e6be45cbb7ac37661c7c72c635e46c472，所有输入/依赖前后SHA相同；最终review SHA445aa6c4…6c02d1，保留原失败不追加寻点。
+
+独立只读phase审计发现825个LS拒绝均有exact真实原观测行违反，775仅fullrow、50同时box/fullrow，全部满秩，无舍入边界假拒；原825后端均严格证成非空、0重试。支持结构审计解释5527/9002已有exact零与2025/2739 raw微负，但没有构造新权重。即全部exact构造免费，cold100仍.992092s、193仍.595601s，均超450ms；即phase和QR全免费，cold100仍4.148493103s，193无phase仍2.280003207s。仅修QR、精度、结构零或局部核不能使本候选通过，下一新方法必须实质减少完整必要支持/可行见证的重复工作。完整候选失败不是物理不可行证明；测试/归档与独立复核见CONTACT_EXACT_SUPPORT_CERTIFICATE_VALIDATION/EVIDENCE_INDEX。
+
+下一方法只读依赖审计进一步确认：193的1088个coeff4自身.465430197s；即全部current6/future14支持免费，cold100/193仍2.104477207s/.544562093s，均超450ms。旧RHS coeff4→cap/product→改b→新RHS current/future因果链不可删，单做union支配跳过或state多q共享也不足。14507实际exact请求对应6021个同P/基组，但coeff4几乎不共享，不能按state重复率外推冷启动收益。`next_method_audit.json` SHA138931e5…849b29只提供已量化的必要设计条件、原消费函数锚点与障碍，未选择或运行新算法。
+
+完整STOP证据33,853,636B主包及92,464B真实夹具/18,124B只读审计两个独占补包均已实际恢复，合900+18+6 payload逐SHA/size/mode/fsync重读通过；恢复32新+24原+6真实反例共62 Python全过，旧包不变。最终收据SHA88148c27…31ef4b，外置原输入/依赖明确，无新native/实际candidate/完整数学重跑；root最终文档为postseal。
+
+原160ms/假定50ms后110ms保持，旧source实际193延迟后仍0。H0/未注册/完整观测命令NMPC接触驻留恢复、源50ms/真实可达采用、独立未见controller/失配非对齐/五场景公平均未验收，唯一当前入口NEXT开头。

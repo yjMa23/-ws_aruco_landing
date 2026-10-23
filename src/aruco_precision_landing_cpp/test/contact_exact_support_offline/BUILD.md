@@ -26,3 +26,23 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
 ```
 
 新target为exact_certificate/exact_stream/exact_probe及11组exact_support_test、15组exact_stream_test；父8套测试作为旧源回归一并构建。数字只描述已写测试范围，实际退出与构建/输入/ELF freeze以RUN收据为准。原37项玩具CLI用旧test_probe_contract.py专用入口验证新exact_probe，同样不组成实际120。独立verify_exact.py必须输出新路径，固定原screen与408e55fc…下界；math通过前不能运行完整candidate电池或成本配对。
+
+完整历史身份与数学独立读者已实际执行，候选按原门STOP，详见结果/索引。以下是审查工具接口，不是重跑已停候选的许可；完整数据均已见development。`verify_battery_rows.py`依赖系统Python3.10/NumPy1.21.5与原独立outward helper，完整捕获/194frames/275models/原电池必须由结果索引的exact SHA提供。它不执行QR/LP/native；全部A/b/q/pad及历史版本逐binary64核对。`verify_battery.py`只消费已冻结身份报告、完整raw、固定3850旧端点及实现前有限L合同；逐Fraction核全部支持、phase与紧致性。无合格L即失败，不取producer数值点。输出必须使用不存在的新文件，exclusive/fsync；CLI字段及完整实际命令在RUN对应command收据中。
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
+  -s SOURCE/contact_exact_support_offline -p 'test_verify_battery*.py' -v
+python3 -B SOURCE/contact_exact_support_offline/verify_battery_rows.py --help
+python3 -B SOURCE/contact_exact_support_offline/verify_battery.py --help
+```
+
+两个新读者各16组合成，覆盖缺失/乱序/非有限/版本和物理行篡改、固定2182组/1088phase/15340方向、LS979拒绝/980接纳、控制臂不冒称LS及输出独占。完整真实数学报告退出1是保留的FAIL，不能用合成PASS代替；不继续成本配对、源或资格。新增读者不修改C++/旧安全门，包级791结果不替代独立工具测试。完整证据封存与实际恢复仅回放单元测试，不再次运行已停candidate或大规模数学读者。
+
+新增64KB完整真实偏松夹具的6项回归可独立执行：
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover \
+  -s SOURCE/contact_exact_support_offline -p test_full_battery_failure_fixture.py -v
+```
+
+此测试重新核已有原件证书与固定精确点，复现失败，不执行原candidate/新LP/寻点；结果为6项测试通过且两项实际候选tightness仍FAIL。

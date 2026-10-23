@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-23最新：独立精确非负证书方法通过固定120项，最大gap1.40e−11；尚未通过完整电池、源50ms或接触驻留。下一只按NEXT开头完成历史约束身份资格，见SYSTEM §14.133及[当前结果](docs/results/CONTACT_EXACT_SUPPORT_CERTIFICATE_VALIDATION.md)；旧117/120停止证据保持。
+2026-10-23最新：精确证书完整电池已停止：15340上界独立有效，但紧致性14604通过、712上下界对超门、24下界待证，LS263/1088及cold100/193成本4.520s/2.280s失败。源50ms、可采用窗口与接触驻留未通过；唯一下一入口为NEXT开头，见SYSTEM §14.134及[当前结果](docs/results/CONTACT_EXACT_SUPPORT_CERTIFICATE_VALIDATION.md)。全部旧失败和固定120成功里程碑保留。
 
 2026-10-23当前：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 
