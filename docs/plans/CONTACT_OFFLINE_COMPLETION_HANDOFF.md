@@ -1,6 +1,8 @@
 # 当前离线目标交接（2026-10-23）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.134和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.135和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+
+最新固定等价行筛选已STOP（SYSTEM §14.135）：一次2182图/4365记录，独立完整789500尝试与312036蕴含节点数学有效，但两帧加权保留46.53%/42.74%超20%，构图258/157ms超20/10ms；完整outer8.91775s、所有失败/编码/flush/fsync保留，无solver。原v1摘要字段覆盖FAIL先复现后仅补4安全字段，冻结v2只读同raw通过完整数学，旧报告/源不改，未重跑producer。case1684的80KB真实反例及6回归保持；总27 Python、隔离2CTest/15GTest+SHA及8CLI拒绝通过。单一53MB STOP主包已实际恢复187文件并核SHA/size/mode/fsync，恢复27 Python全过，最终收据cad054c6…a6151；无候选/完整读者/solver重跑，外置依赖明确。不能把精确等价和半行压缩当作源成功，不继续栈选行/网格/顺序调参或孤立NNLS推广；完整闭环未达。证据详见CONTACT_CERTIFIED_ROW_EQUIVALENCE结果和索引。
 
 原193完整当前矩阵上3850原始非负直接支持已独立认证；固定七端点/曲率必要窗达到160ms，继而0新LP用原因果Taylor基底+固定[.11,.13]桥去掉旧poly连续误差依赖。独立3600 Taylor公式、全叶J、原raw193身份、190cell/all-d1d2字面及完整200几何通过；理想窗110→160ms、假定50ms后60→110ms≥Tc100ms，原286.453596ms source后仍0。整个两段支持实际6.350783/13.533010s、0LP闭合.390297s，不是完整源时限。后置1203已见development GT零违反，112 Python/53 GTest/32断言与第三读者通过；原失败/输入均保留。H0/未注册/实际可达采用及完整goal未通过。
 

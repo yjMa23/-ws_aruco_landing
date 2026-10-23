@@ -1812,3 +1812,18 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 完整STOP证据33,853,636B主包及92,464B真实夹具/18,124B只读审计两个独占补包均已实际恢复，合900+18+6 payload逐SHA/size/mode/fsync重读通过；恢复32新+24原+6真实反例共62 Python全过，旧包不变。最终收据SHA88148c27…31ef4b，外置原输入/依赖明确，无新native/实际candidate/完整数学重跑；root最终文档为postseal。
 
 原160ms/假定50ms后110ms保持，旧source实际193延迟后仍0。H0/未注册/完整观测命令NMPC接触驻留恢复、源50ms/真实可达采用、独立未见controller/失配非对齐/五场景公平均未验收，唯一当前入口NEXT开头。
+
+
+## 14.135 固定等价行筛选：数学有效，压缩量及成本失败后停止
+
+2026-10-23，ce817a4后先冻结CONTACT_CERTIFIED_ROW_EQUIVALENCE理论/BUILD、两独立设计及9ddcd667…fe10a协议。新test-only固定正负pair/双栈末三行、2^-52非负且精确和1的权重与原stored-A全残差，仅在严格蕴含后移出数值scan；完整原行、单位盒、噪声/频率/先验/时钟/版本不变。无LP/QR/NNLS/GT、支持或源执行，不替代原full-A逐序numeric1e−9门。图有效即原P和无界delta phase严格等价。
+
+一次原2182组/1088phase义务/15340支持义务实际构图，4365原输出486332579B/SHA2a3a4fc8…5af96dc。cold100/193加权保留行46.531504%/42.739421%超原20%门，构图257.959629ms/157.277875ms超20/10ms；六kind各半行门全过仍FAIL。完整outer8.917749919s、wrapper9.246058203s，native与父收集器完成后exit1/无timeout，全部失败、初始化、必要对象/编码/flush/close/fsync/exit计入，不扣慢样本。family cost0仅未分摊占位，实际帧/类成本不免费。STOP，不调选行/网格/顺序/门、不接NNLS/新支持电池/源/caltest，非物理不可行证明。
+
+首次独立reader105.414864s在EOF原摘要4个安全字段覆盖处FAIL，冻结源/原报告2a1f850…bd790保留。先合成复现，再仅补严格4字段预期、逐字段缺失/篡改/extra拒绝；全部数学/门及producer不变。独立field-only复核与v2 refreeze后，只读同raw104.114227s完整数学PASS：2182组/562872原行、245592pairs、789500尝试、312036成功蕴含节点及DAG/phase/身份/前后SHA全过。报告1219385B/SHA4f701bcf…fad4f、最终只读review b7fc7f6f…397106，prefilter=false/exit1仍工程STOP，不用验证器修复翻案。
+
+开发与等效隔离2CTest（15 GTest+SHA自检）、21 Python与8 CLI拒绝通过；首测试ELF早于最后test源码的问题已实际增量重建后重验。收集器startup缺收据先复现再修；隔离metadata首次CMake路径误录及原script/FAIL保留，后续只修记录路径。未链接solver，系统依赖外置。80KB真实case1684保留原P384行/629尝试/旧真实RHS，6项回归通过、局部保留90行=23.4375%事实复现；不代替整帧门。源/证据/恢复入口见CONTACT_CERTIFIED_ROW_EQUIVALENCE_VALIDATION/EVIDENCE_INDEX/REPLAY。
+
+单一STOP主包53032684B/SHA94da726a…42414b已实际恢复187文件（186 payload/572153566B加manifest），逐项SHA/size/mode及独占/fsync/重开全过，原件及测试后恢复文件均不变。恢复27 Python全过，外wall9.280701161s；最终收据SHAcad054c6…a6151。原raw/电池各收一次，v1失败/v2完整报告/fixture同包；旧capture/模型及系统依赖exact-SHA外置，不称干净机。根最终文档postseal，不回写主包；无候选/完整读者或solver重跑。
+
+原连续必要窗160ms/假定50ms后110ms保持，旧实际source193288.105586ms后仍0。H0/未注册，完整因果源50ms、真实发布/交接/采用/当前可达、原初态30s/5mm/Tc100/39或42及原求解门下NMPC实际命令plant接触/反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平均未验收。唯一当前入口NEXT开头，所有旧原型和新固定栈路线STOP保持。
