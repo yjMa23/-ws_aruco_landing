@@ -1,8 +1,10 @@
 # 当前离线目标交接（2026-10-23）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.136和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.137和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
-新持久对偶LP唯一合成运行已终态14solve/7对象、native退出0；原v1 cost回读身份门FAIL不回填。先复现再冻结的原模型证书读者最小修正只重读同raw，21+隔离21+实际恢复21通过，原数学函数/58冻结文件不变、新native0。主包792840B/SHA b2bab0b5…14311，165payload+manifest实际166文件逐SHA/size/mode/fsync重开通过，最终恢复收据ff0250dd…a67aa。见SYSTEM §14.136及CONTACT_PERSISTENT_DUAL_LP结果/索引；仅合成合同，不授真实120/2182/一般n7/性能或源资格。下一唯一NEXT：正式完整P事务/core/driver/独立读者与异常/因果时钟/隔离构建，另冻后才实际开发电池。原H0已是LP，转置小行数不证明加速；完整P/box、每q fresh非负残差、A改变重建、stable列kind/ID、phase向外S_I、当前元数据刷新均不可省。原9840/6588义务及非support131/79ms条件成本界保持；不调profile/顺序/精度或复活旧失败。
+新完整P事务/core/静态driver/独立reader已完成开发和等效隔离23 GTest+11新Python/原21 Python及2真实回归。唯一原193固定120支持全过，114 native+6零，maxgap1.8199987524e−11；math11.386674ms、完整outer33.243934ms不是源50ms。raw9c30b95c…d2a80、独立报告8f740877…3b9fe、最终completion ad942b48…1f53f；49冻结源/ELF/头/输入/读者与实际系统库不变。原basis错误断言FAIL、旧API FAIL及原反例保留，model107三个方向15KB已见夹具2项纯Python重放通过，不新增native。见CONTACT_PERSISTENT_DUAL_LP_CORE_VALIDATION/EVIDENCE_INDEX。下一只按NEXT完成完整电池独立身份/L合同及reader再冻一次2182/1088/15340与450ms；未过不运行三对成本/窗口/源/caltest。不另宣称新归档恢复，原始全证据在build保留；系统依赖/大输入SHA外置。完整原因果依赖、源50ms及真实命令接触驻留恢复均未通过。
+
+此前943c8a1只验证合成API及原模型读者修正：唯一14solve/7对象的旧cost回读身份门FAIL保留，同raw新读者21+隔离21+恢复21通过、修正新增native0。旧API主包b2bab0b5…14311及恢复收据ff0250dd…a67aa不变；详见SYSTEM §14.136和CONTACT_PERSISTENT_DUAL_LP_DESIGN_VALIDATION/EVIDENCE_INDEX。其历史scope不覆盖后续正式core/真实120，当前状态以上述§14.137为准。
 
 最新固定等价行筛选已STOP（SYSTEM §14.135）：一次2182图/4365记录，独立完整789500尝试与312036蕴含节点数学有效，但两帧加权保留46.53%/42.74%超20%，构图258/157ms超20/10ms；完整outer8.91775s、所有失败/编码/flush/fsync保留，无solver。原v1摘要字段覆盖FAIL先复现后仅补4安全字段，冻结v2只读同raw通过完整数学，旧报告/源不改，未重跑producer。case1684的80KB真实反例及6回归保持；总27 Python、隔离2CTest/15GTest+SHA及8CLI拒绝通过。单一53MB STOP主包已实际恢复187文件并核SHA/size/mode/fsync，恢复27 Python全过，最终收据cad054c6…a6151；无候选/完整读者/solver重跑，外置依赖明确。不能把精确等价和半行压缩当作源成功，不继续栈选行/网格/顺序调参或孤立NNLS推广；完整闭环未达。证据详见CONTACT_CERTIFIED_ROW_EQUIVALENCE结果和索引。
 

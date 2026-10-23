@@ -1843,3 +1843,15 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 单一主包792840B/SHA b2bab0b536bdb4d79d08c96dee7597645385ea1fb2a99a2cf155096ca1014311，165payload/3083435B加manifest实际166文件恢复逐SHA/size/mode/fsync重开通过。恢复21 Python及同raw读者通过，最终收据ff0250dd…a67aa核原件/恢复件不变；无新增native。原大输入及8系统库精确SHA外置，非干净机；根postseal结果/索引不回写主包。见CONTACT_PERSISTENT_DUAL_LP_DESIGN_VALIDATION/EVIDENCE_INDEX。
 
 正式core/driver/真实120/2182/1088分类/15340紧致性/450ms、成本配对、连续窗口、新源50ms均未验收；原LS失败不回填。H0/source/adoptable/fullgoal=false，旧窗及旧延迟后0保持，观测命令plant接触驻留恢复、未见controller/失配非对齐/五场景公平仍待完成；唯一当前入口NEXT。
+
+## 14.137 完整P持久事务及原193固定120数学通过
+
+2026-10-23，943c8a1后先冻CORE/DRIVER/SCREEN合同，新增test-only完整P转置LP事务、静态driver与独立Python读者。只复用原Problem/Interval，不改共享源/NMPC/plant。sameA更新原b目标、prefix在稳定box后追加physical、A任意位/坐标/维度改变重建；每非零q真正solve、fresh原始非负w和完整原模型残差/fullnumeric。phase严格原点或向外S_I/D，否则UNKNOWN。所有部分失败/错版/乱序/期限失效，更高revision才恢复；固定profile/100迭代/postdeadline门保持，无clip/QR/exact/备用后端。公开basis原件保留，slack不伪造成原面。
+
+开发/复制源及25匹配头等效隔离均通过2CTest（23 GTest+11新Python）及原21 Python；实际求解失败后恢复、全行/区间/符号/非有限/时钟/身份/EOF/输出失败等覆盖。首轮20/21的失败来自错误测试要求每个基都恰有n原面，原代码已正确保留slack；原测试快照/失败保留，只修断言并加非退化角点/实际失败及回调测试，不改物理/数学门。原共享代码未改。
+
+先只读复核原6模型/120q、275模型/当前raw/3850端点身份及120个固定独立L全P可行，0新LP；再冻49文件及实际ldd闭包，只执行一次原120。native0、114solve+6零，120原非负证书/fullnumeric及独立紧致性全过，maxgap1.8199987524003536e−11（原1e−7门不变）。raw828585B/SHA9c30b95c…d2a80、独立报告8f740877…3b9fe。math11.386674ms、父完整outer33.243934ms含输入open/spawn、实际parse/验证/同步/构造/全部查询/编码/flush/close/fsync/childexit，不含父冻结hash/收据；读者6.419298642s另报。不是完整冷源、50ms或正式80%配对，旧API位回读FAIL与旧LS失败不回填。
+
+原49源/ELF/头/输入/读者和全部实际运行库前后不变。model107原三个微负方向的新raw/完整P/固定L保留15160B已见夹具SHAbd96b1cb…24eb4c，开发/隔离2回归通过，无新native。最终completion SHAad942b48266536f7792d67269286618971e2e141c435048cd64dc5e49851f53f绑定12模块文件及终态；完整原始证据在build保留，此检查点不另称新归档或archive恢复，系统依赖及既有大输入精确SHA外置。见CONTACT_PERSISTENT_DUAL_LP_CORE_VALIDATION/EVIDENCE_INDEX。
+
+完整2182/1088/15340及450ms未运行，完整battery身份/有限L合同与reader尚待完成；静态历史RHS不是新原因果phase→coeff4→cap/product/RHS→current6/future14源。旧160ms理想窗/假定50ms后110ms及旧实际193延迟后0保持。H0/source/adoptable/fullgoal=false，完整源50ms、真实发布/交接/采用/当前可达窗口、原初态/30s/5mm/Tc100/39或42/原NMPC求解门下plant接触/反弹/连续驻留恢复和未见controller/失配非对齐/五场景公平均未验收。唯一当前入口NEXT。

@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-固定等价行工具已停止并提交c4193f1。新持久对偶LP保留唯一合成API的原cost回读身份门FAIL，修正读者只重读同raw并通过原模型证书/预算/中止核验（SYSTEM §14.136）。下一仅按NEXT实现正式完整P core/driver及独立读者和隔离验证，另冻前不能运行真实120/2182或注册源/发可采用命令。匹配dev包仅提取到build，未全局安装；前提见CONTACT_PERSISTENT_DUAL_LP_BUILD，Python修正重放见CANONICAL_REPLAY及结果索引。所有旧失败/输入和STOP保持。
+完整P持久对偶LP内核/驱动/读者已通过开发与等效隔离，唯一原193固定120数学全过（SYSTEM §14.137）。下一只按NEXT冻结完整电池的历史身份/独立L合同和reader，未就绪不能运行2182、成本配对、窗口或注册源/发可采用命令；不重复原120。显式依赖及构建见CONTACT_PERSISTENT_DUAL_LP_CORE_BUILD/DRIVER_BUILD，真实单次执行边界见SCREEN_REPLAY，结果/证据见CORE_VALIDATION/EVIDENCE_INDEX。匹配dev包只提取到build；旧API FAIL、全部原输入与STOP保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

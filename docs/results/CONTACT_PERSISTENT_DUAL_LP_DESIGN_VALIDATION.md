@@ -1,5 +1,7 @@
 # 持久对偶LP：理论与接口资格记录
 
+本检查点止于943c8a1；后续正式core/原193固定120的已验收事实见CONTACT_PERSISTENT_DUAL_LP_CORE_VALIDATION，当前唯一下一任务见NEXT。
+
 2026-10-23，承接c4193f1。已完成新完整物理LP事务理论、依赖/公开ABI及唯一纯合成API运行；原v1读者资格FAIL保留，同raw的原模型证书读者修正通过。尚无正式core、真实120/2182、新source或性能资格；全部旧候选STOP、既有失败/冻结baseline/原输入不变。原HPIPM H=0，本来就是数学LP；不能宣传为正则QP到LP的化简。原Session也因子化n阶，新的小等式表示不单独证明加速。
 
 ## 设计与完整工作量
