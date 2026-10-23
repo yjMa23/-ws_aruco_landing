@@ -371,3 +371,5 @@ python3 scripts/replay_deck_motion_estimator.py \
 2026-10-19联合支持核：Bernstein连续支持数学核两构建各15 C++/3读者、133数学输入独立Fraction及251成员实际恢复通过；仅核与解析关联例，实际193开发构造/窗口和source资格仍待验证。见SYSTEM14.122及CONTACT_BERNSTEIN_SUPPORT_KERNEL_VALIDATION/EVIDENCE_INDEX/REPLAY；未改变旧模型、观测、原门或控制入口。
 
 2026-10-19最终补充：无损源完整数学2875.102s/后置GT48.947s均exit0，6597+8020点五场景零违反；1344成员主交付和21成员修复恢复补充均实际写/fsync/重读核SHA/mode。首次tar硬链接恢复拒绝及部分目录保留，正确入口看最新REPLAY。所有旧worker终态，不重启；source时限/实际窗口仍FAIL/H0。下一按已冻结CONTACT_BERNSTEIN_DEVELOPMENT_PROBE协议做原193实际构造，尚未实现；全离线其余验收不变。
+
+2026-10-23离线增量：原193完整行方向匹配支持与连续数学已核验，但理想窗仅130ms、50ms后80ms不足原Tc100ms，已停止推广，H0/未注册。见 CONTACT_DIRECTION_MATCHED_SUPPORT_VALIDATION；唯一下一工作以NEXT开头为准。未开放SITL/在线接管/实机能力。

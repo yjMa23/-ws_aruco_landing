@@ -1,0 +1,316 @@
+{
+  "status": "STOP_DIRECTION_MATCHED_ORACLE_NO_ADOPTABLE_WINDOW",
+  "checkpoint_commit": "2608a82",
+  "development_only": true,
+  "full_source_gate_pass": false,
+  "full_offline_goal_pass": false,
+  "H_s": 0,
+  "summary": {
+    "status": "STOP_DIRECTION_MATCHED_ORACLE_NO_ADOPTABLE_WINDOW",
+    "development_only": true,
+    "pass_complete_physical_rows": true,
+    "pass_support_math": true,
+    "pass_support_link": true,
+    "pass_continuous_math": true,
+    "support_queries": 39600,
+    "endpoint_transfers": 17,
+    "raw_discovery_negative_dual_failures_retained": 17,
+    "maximum_certified_support_gap": 4.982178993911683e-12,
+    "maximum_gap_query": 26351,
+    "physical_rows": 105486,
+    "published_bitwise_rows": 835957,
+    "rhs_revisions": 17672,
+    "range_certificates": 7308,
+    "geometry_cells": 600,
+    "development_GT_points": 1203,
+    "GT_violations": 0,
+    "window_improvement_gate_pass": false,
+    "original_window_s": [
+      0,
+      0.11
+    ],
+    "new_window_s": [
+      0,
+      0.13
+    ],
+    "new_remaining_after_50ms_s": 0.08,
+    "Tc_s": 0.1,
+    "minimum_ideal_gate_s": 0.16,
+    "remaining_after_old_286453596ms_s": 0,
+    "candidate_is_not_physical_infeasibility_proof": true,
+    "source_gate_pass": false,
+    "actual_reachable_adoptable_window_qualified": false,
+    "source_registered": false,
+    "H_s": 0,
+    "full_offline_goal_pass": false,
+    "wall_scopes_s": {
+      "complete_row_rebuild_read_decode_encode_write": 7.709443964995444,
+      "all_39600_discovery_prepare_solve_encode_write": 124.88389439904131,
+      "endpoint_transfer_prepare_encode_write": 24.212441690964624,
+      "aggregate_range_geometry_encode_write": 11.570864391047508,
+      "independent_support_audit_four_processes": 524.9804170858115
+    },
+    "timing_limits": "Offline oracle scopes; imports/startup partly separate, not full causal source or control-chain timing. No failed or initialization sample omitted.",
+    "next_required": "Do not tune K/segments/solver profiles or promote this oracle. Distinguish fixed continuous-representation conservatism from original-polytope direct future-direction support at the required 150/160ms boundary before another continuous source design."
+  },
+  "evidence": {
+    "build/contact_direction_matched_support_20261023/protocol_before_execution.json": {
+      "bytes": 1617,
+      "sha256": "eaf786f7d2d5d8f9d7b638235997cd63693201cf6c83f3715b45bcee91730646"
+    },
+    "build/contact_direction_matched_support_20261023/rebuild_execution.json": {
+      "bytes": 340,
+      "sha256": "a5769f86d2a7a70a57f2fa7aaadd4dfaea2ad4f02ca8e40f1061db53ab346723"
+    },
+    "build/contact_direction_matched_support_20261023/independent_physical_rows_report.json": {
+      "bytes": 775,
+      "sha256": "54936ebab639f6c2958bb06d4864242fb7f55674da0f31477526d0fb20fd983f"
+    },
+    "build/contact_direction_matched_support_20261023/screen_execution.json": {
+      "bytes": 171,
+      "sha256": "32f214964917ad186b8a78222849ac79dd5234db6ac785ea1c3841184a323185"
+    },
+    "build/contact_direction_matched_support_20261023/screen_independent_report.json": {
+      "bytes": 8765,
+      "sha256": "dd613c59e93bfd16370a8fb4672bf8c988f45b6ab96007e865ca5605c08b82c1"
+    },
+    "build/contact_direction_matched_support_20261023/screen_independent_primal_report.json": {
+      "bytes": 13604,
+      "sha256": "49bf46e02a0099570065bca84db74846f371a686c8032cb2062380a746c8952d"
+    },
+    "build/contact_direction_matched_support_20261023/native_screen_stop.json": {
+      "bytes": 518,
+      "sha256": "bacf1fd5b21f1cb31bdc23152520d42287786fd3a7815aa37e80af30018ab240"
+    },
+    "build/contact_direction_matched_support_20261023/basis_screen_execution.json": {
+      "bytes": 266,
+      "sha256": "450cad0b9c16cbfc27e5cfd64a928d389c4b55e28c869eb35a5cd841a6f621b7"
+    },
+    "build/contact_direction_matched_support_20261023/basis_screen_independent_report.json": {
+      "bytes": 14488,
+      "sha256": "9e1a2ab107f09ed31da77b10823b85cd5660a0c2e8d003ef6e1775bd0e0b7a02"
+    },
+    "build/contact_direction_matched_support_20261023/basis_screen_stop.json": {
+      "bytes": 415,
+      "sha256": "874c598b970eec83817e17d941486e79075af008bb242e4e117c5ebffd3ae69d"
+    },
+    "build/contact_direction_matched_support_20261023/highs_screen_execution.json": {
+      "bytes": 239,
+      "sha256": "3c5932c7d7e959386e5e3d64c18f9c3b5f8cf90c30981f100c0d5e7adc2bd93f"
+    },
+    "build/contact_direction_matched_support_20261023/highs_screen_independent_report.json": {
+      "bytes": 15629,
+      "sha256": "ba3f416ed8639922d2bbfdd659ac21f0149cc68c036658712d499620198dde36"
+    },
+    "build/contact_direction_matched_support_20261023/highs_complete_execution.json": {
+      "bytes": 343,
+      "sha256": "38e1da312a334d7686d458c8fe473d7f3f8680c099ac6946d0b65d7c4ce0675e"
+    },
+    "build/contact_direction_matched_support_20261023/highs_complete_stop.json": {
+      "bytes": 277,
+      "sha256": "ba9bb4ff9975dd5e3a255785de8f8cb870f249bd8bf307018643b501956729e3"
+    },
+    "build/contact_direction_matched_support_20261023/highs_complete_invalid_diagnostic.json": {
+      "bytes": 5564,
+      "sha256": "12fa9efce4a2a98bc1ab037d361bf6b6d53527e88e40148beae026df030846a8"
+    },
+    "build/contact_direction_matched_support_20261023/certified_complete_execution.json": {
+      "bytes": 504,
+      "sha256": "641a9f94602dfe25ec974491d84cc13832187ef1a9cab65433643ded48b72e05"
+    },
+    "build/contact_direction_matched_support_20261023/transferred_endpoint_independent_report.json": {
+      "bytes": 54098,
+      "sha256": "24b14621b54cc813198cb4826d3d8d8c842c8f08d9e1c4076f309483d4b48c13"
+    },
+    "build/contact_direction_matched_support_20261023/certified_complete_independent_report.json": {
+      "bytes": 107442603,
+      "sha256": "15455e797d92b79eaf0d37eb2d6fa60a271ca8864181183e9b2f50a804f57431"
+    },
+    "build/contact_direction_matched_support_20261023/support_link_report.json": {
+      "bytes": 53599,
+      "sha256": "4b1682582759db1025ba46e629e6a925b11e2d11e824fbade689640c73d172fb"
+    },
+    "build/contact_direction_matched_support_20261023/independent_windows_report.json": {
+      "bytes": 4777,
+      "sha256": "c862da7df52c1224240e4b034d016fbcb690896d95f65f052cbc7a2740a6f052"
+    },
+    "build/contact_direction_matched_support_20261023/windows_execution.json": {
+      "bytes": 227,
+      "sha256": "485a39f9db09688dd9b7d9b4d368f9218b4ec37f31a797f22c691ed32f7037c9"
+    },
+    "build/contact_direction_matched_support_20261023/development_evaluation/report.json": {
+      "bytes": 5172,
+      "sha256": "a6c3cd95302becebfac0b705bee11a2fab7ef7c9a11360475b240708091efd16"
+    },
+    "build/contact_direction_matched_support_20261023/final_decision.json": {
+      "bytes": 1909,
+      "sha256": "1f6d1092e59c2e91a4dfc405727757c6fdd9717f6d7d47963b41cb4f4eac74de"
+    },
+    "build/contact_direction_matched_support_20261023/models.jsonl.xz": {
+      "bytes": 3551080,
+      "sha256": "ee4cd459c6f692b8b72c403dd23d30aabe3b877bf3c57886d3bb4ef123b61da8"
+    },
+    "build/contact_direction_matched_support_20261023/matrices.json.xz": {
+      "bytes": 3506660,
+      "sha256": "9a2533fbad5818aa0a45ea00b6af08e2aef8a3c32394ab6c11ee094c50c91f46"
+    },
+    "build/contact_direction_matched_support_20261023/screen_raw.jsonl.xz": {
+      "bytes": 23736,
+      "sha256": "82d9967f5481dd70645503ce0ad39daa44b8eb1c1d36f2911cdb232e564920cd"
+    },
+    "build/contact_direction_matched_support_20261023/basis_screen_raw.jsonl.xz": {
+      "bytes": 11376,
+      "sha256": "501a9d85a0354210179321cd6b33f69cf3d1e6a4e65428c0a98b4c52e7041516"
+    },
+    "build/contact_direction_matched_support_20261023/highs_screen_raw.jsonl.xz": {
+      "bytes": 23924,
+      "sha256": "92d07cb2fc8aa8d3d364d416de79816584dae0df9317f15c8b51fb446e464017"
+    },
+    "build/contact_direction_matched_support_20261023/highs_complete_raw.jsonl.xz": {
+      "bytes": 34220652,
+      "sha256": "e61693f8312ca8a3ebcd37fb830f2f1ec0db4177e80481746d06da4583e48357"
+    },
+    "build/contact_direction_matched_support_20261023/certified_complete_raw.jsonl.xz": {
+      "bytes": 34249564,
+      "sha256": "3c790f53ea767f981084d33df3dc2b4e2251210a9cb4c89f413de33048faa3c1"
+    },
+    "build/contact_direction_matched_support_20261023/range_requests.jsonl.xz": {
+      "bytes": 86472,
+      "sha256": "2432fa80ed1ac3250626a4e8caabfed99b5cc5cb11105a852e83358a59230da0"
+    },
+    "build/contact_direction_matched_support_20261023/range_native.jsonl.xz": {
+      "bytes": 222768,
+      "sha256": "fe1d0288b2142ad216e669ccca8d6dec4610246cd9c6776a1629f6f5f149b20a"
+    },
+    "build/contact_direction_matched_support_20261023/geometry_requests.jsonl.xz": {
+      "bytes": 90248,
+      "sha256": "017051040eab51248601710968d7b92740162fddc3dc14e553579b6fcbacb8e0"
+    },
+    "build/contact_direction_matched_support_20261023/geometry_native.jsonl.xz": {
+      "bytes": 114080,
+      "sha256": "d2b5bee0ffa0deb7e4d0241b4c7302a4c73baba86f4420a3c31dc1addfe30054"
+    },
+    "build/contact_direction_matched_support_20261023/raw_joint_errors.json.xz": {
+      "bytes": 52120,
+      "sha256": "a649fd629e89ef7fb5f02a1b9d4df66cd016d54e3e82fd73fc193c64d25158a0"
+    },
+    "build/contact_direction_matched_support_20261023/intersection_errors.json.xz": {
+      "bytes": 50564,
+      "sha256": "a4b72d7592cad3cc512d2d70924a1eb8b87ddf2f7d47d5ba89389b6cd127c9d2"
+    },
+    "build/contact_direction_matched_support_20261023/development_evaluation/errors.csv.xz": {
+      "bytes": 304872,
+      "sha256": "8ec222ba0cf0d43440b5f22b875e6b84bdb383db897c2925e47ecdeac0b33978"
+    },
+    "build/contact_direction_matched_support_20261023/delivery_copy_manifest_prepared.json": {
+      "bytes": 357602,
+      "sha256": "0170f2ad22c52fc93bd949d1956dd1d6b0e17403836c973f38a6500312c905dd"
+    },
+    "build/contact_direction_matched_support_20261023/delivery_dependency_scope_prepared.json": {
+      "bytes": 1135,
+      "sha256": "a7bd570853c8b3df9cbfdf8df356ef693ddf5bcee06a5c0c6b6032e2203e2f71"
+    },
+    "build/contact_direction_matched_support_20261023/verified_command_exit_index.json": {
+      "bytes": 1205,
+      "sha256": "76c696a3605bca726ad641f83ff40b3ff5c3f2a72b7705108ead56308e2cd699"
+    },
+    "build/contact_direction_matched_support_20261023/regression/final_module_commands_and_exits.json": {
+      "bytes": 2581,
+      "sha256": "054fdf962a7f8e9af2fc96227da0cc665dc4bb6f15a19f82143fac9d0061a05c"
+    },
+    "build/contact_direction_matched_support_20261023/primal_diagnostic.json": {
+      "bytes": 13879,
+      "sha256": "626bc45e80122d9782fe7ceb37672e00d4427ec0eabe5ca3528596331ecbbd92"
+    },
+    "build/contact_direction_matched_support_20261023/delivery_prepare_attempt1_failure.json": {
+      "bytes": 293,
+      "sha256": "45ec62abd76438cb1bfa774bd090906f82a2357eb6c49842b17f7013117da8e9"
+    },
+    "build/contact_direction_matched_support_20261023/support_link_actual.log": {
+      "bytes": 1177,
+      "sha256": "1271eb9649dd0762e33362aa0bbb2ec252b530fb5da31e7fed858b46c605202c"
+    },
+    "build/contact_direction_matched_support_20261023/support_link_absolute_actual.log": {
+      "bytes": 46,
+      "sha256": "1767ff3ad8b8832332b3b113fdd2f72f9ee0cb75fa276812d6fb4790572262fc"
+    }
+  },
+  "new_module_source_sha256": {
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_verify_leafwise.py": "f81d55a5220a9a91fdf962d704d0a80818f3e00efa98a5b041f3a440bc745ebe",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_verify_all.py": "59c9c1ec250d3f138ccfd78c048574c5770159be19cd929e3fa73bb8d9731c0e",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_native_roll_fixture.py": "f531d8ef6b169f04a48bae9a2c4b9edf3c0440d7653ad53342e9b4c7c354616c",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_run_direction.py": "d0570a24e58a09ade31a736879e3b2f31d3652fd49770eb3633d7fd0287d8a44",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/run_direction.py": "0aa4cf8f6b4db00e66213eba4fc2cfe0b09d5b1e3675d32f24eff8b56d2f2ac1",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_rebuild_rows.py": "0b55640d4bc0af7ab9a10a277bfe32f5a962fc6f612c7b1d75e82026c603ef34",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/finish_windows.py": "f28440451e311f1219217ec06a8024986a22fc6d41a13e569593524307618dfb",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_transfer_current_witness.py": "fbe4f80ec4aa66ad6b4a90707866a2e13a99df82cb5481642d0faaa49fc60633",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/transfer_current_witness.py": "0774b8017f2b26ebf1e86199f8825cdf421c09d58bc9a13cf00528bba024b99c",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/basis_solve.cpp": "20b36024f4f0f9df076fc57d44831d6714b5deec1b1ef18652119d8f71d2f4cf",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/verify_direction_windows.py": "fcbbf186d8eeb84e2b3ab1b9a70c922e496e1f78b015d6c4d11149cd238346dd",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/CMakeLists.txt": "7921f12fb54721e975469ae2d70968770acb5d6cd05a7180355bbd533db9ff6f",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/oracle_highs.py": "6fccd25c9e0e3dc32d00e94d204d068f3cc6a79d3e65c0a3ccf13133ce487494",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_leafwise_probe.py": "8dc8b5cf18625eeef3f647d3d572cba08226b804770f091f84cd14b91a5e7e13",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_verify_direction_windows.py": "66cf9405c921dac606837be0ce60e3ea7cc83303b8a7b3e77f0e2ff1a92abc58",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/verify_models.py": "d88ebd61b43796946c65ae481dfdd40f21cd73dbc1b5046cda0b646d9025cf1b",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/verify_all.py": "9b8204ffa9797a635b4b0028cdd10c4b513b61f29dd99b57614d8623617ae39e",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/verify_direction.py": "b17c77e812343b9e34f7d8ae15069205efb91547aa29c871afb3e9eed3512631",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/rebuild_rows.cpp": "72ccf786b05403dea78fac58a8a34128ee07e92533b398500efe146115ef22bb",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_endpoint_fixture.py": "2b4d3c01edfc07332c3c2dc96d9b31f9ac481217220755ed0b9d24acbb0fdceb",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_oracle_highs.py": "d41756666d9626d61ac4e03a59e0387ee9d33bb8be4bb612403f7a120b6dfc55",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/verify_leafwise.py": "79462525e25e3caaf83a1a84ecd36c4ee3fcdfe5ac26c6ca72c7feae1c6ee43d",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_verify_direction.py": "6779b2903eeff944d191b1c0fc3ee353835db76af4df7cdd0ce2901ba82952bf",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_finish_windows.py": "c80fe67b6a706bb6dde590ab6fafb7e2a57a9ad33f258f698b5669f7889e17ec",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/leafwise_probe.py": "43169853d0f673ca2212136aa2e5429438ae2bb400df6a2819c52e8faf1199b2",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/fixtures/current_endpoint_transfer.json.xz": "4ea9ed9e022aa102fd88329518ad345af07f1a6864067216b4587a064d837d78",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/fixtures/native_roll_screen.json.xz": "7ce6b4f1f4437737f03caf9bc82a83fba361a55f858d7041be48fdd5846f1aaf"
+  },
+  "frozen_parents": {
+    "build/contact_current_state_capture_prefix_20261019/native_raw.jsonl.xz": {
+      "bytes": 33980880,
+      "sha256": "7c5186cec09751a647e7862073aac73345eaee1c33f5ab2c2f2e5f9fee44b971"
+    },
+    "build/contact_current_state_capture_prefix_20261019/independent_report.json": {
+      "bytes": 857,
+      "sha256": "c59ea0bb08dc86ceb5befb7259271cc91787b59d531281202c0c5168ec35b615"
+    },
+    "build/contact_direction_matched_support_probe_20261019/inputs/frames194.json": {
+      "bytes": 62534,
+      "sha256": "1f23b646c60963f7820860c1f98b6965b70458607e8eec6899a29d1236883ade"
+    },
+    "build/contact_bernstein_development_probe_20261019/power_native.jsonl.xz": {
+      "bytes": 2468156,
+      "sha256": "ca523002b426bc747d8e9a2800e43b08429b68908764035a1839d6fbc7bd81c7"
+    },
+    "build/contact_bernstein_development_probe_20261019/leaf_contexts.json.xz": {
+      "bytes": 1272016,
+      "sha256": "b4bb06b2483170b687a8b75b441e9ff6d2adfe062d5e60e6c22396821390b36c"
+    },
+    "build/contact_bernstein_development_probe_20261019/snapshot.json.xz": {
+      "bytes": 53636,
+      "sha256": "5ba6246021df64f29f0d0ad63f94494026f819a3024350b93b15b1e9242d08ec"
+    }
+  },
+  "all_original_failed_inputs_baselines_and_archives_preserved": true,
+  "no_push_reset_clean_or_evidence_deletion": true,
+  "delivery": {
+    "state": "ACTUAL_RESTORE_CLOSED",
+    "archive": "build/contact_direction_support_delivery_20261023/contact_direction_support_evidence_20261023.tar.xz",
+    "archive_sha256": "49bc103733db01fa2a5c86249a81aa1949014a23eb26724e1c7536f2486e8b45",
+    "archive_bytes": 132372144,
+    "manifest": "build/contact_direction_support_delivery_20261023/manifest.json",
+    "manifest_sha256": "af583ebda4a74826ff127ccca1e052a1825874857b424244f827935567cb19fe",
+    "actual_restore_report": "build/contact_direction_support_delivery_20261023/actual_restore_report.json",
+    "actual_restore_report_sha256": "acf4f9005198871f5d4b30b268c8f251781915f1fba17fb15a150d3c419d8847",
+    "actual_restored_payload_files": 894,
+    "manifest_additional_file": 1,
+    "actual_restored_payload_bytes": 233923047,
+    "all_files_SHA_mode_fsync_reread_verified": true,
+    "archived_indices_are_preseal_snapshots": true,
+    "root_indices_are_postseal_current": true,
+    "old_failures_and_prepared_copies_preserved": true,
+    "external_parent_and_system_dependency_scope_retained": true,
+    "not_clean_machine_or_full_offline_goal_qualification": true
+  },
+  "next_current_entry": "docs/plans/NEXT_DEVELOPMENT_PLAN.md (leafwise fixed-cell candidate also stopped; freeze direct future-direction necessary diagnostic)",
+  "leafwise_child_index": "docs/results/CONTACT_LEAFWISE_SUPPORT_AGGREGATION_EVIDENCE_INDEX.json"
+}

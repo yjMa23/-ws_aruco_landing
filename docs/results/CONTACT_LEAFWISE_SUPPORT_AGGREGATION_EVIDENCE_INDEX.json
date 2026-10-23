@@ -1,0 +1,235 @@
+{
+  "status": "STOP_LEAFWISE_AGGREGATION_NO_NECESSARY_IMPROVEMENT",
+  "development_only": true,
+  "new_LP_calls": 0,
+  "GT_read": false,
+  "pass_math": true,
+  "may_freeze_full200": false,
+  "full_window_qualified": false,
+  "source_gate_pass": false,
+  "full_offline_goal_pass": false,
+  "H_s": 0,
+  "summary": {
+    "pass_math": true,
+    "complete_leafwise_ranges": 4950,
+    "diagnostic_cells": [
+      25,
+      26,
+      31
+    ],
+    "budgets": {
+      "25": {
+        "old_exact": "5698268423099291/1152921504606846976",
+        "new_exact": "5697482399081697/1152921504606846976",
+        "old_m": 0.004942460002983841,
+        "new_m": 0.00494177823582584,
+        "improvement_exact": "393012008797/576460752303423488",
+        "improvement_m": 6.817671580009593e-07
+      },
+      "26": {
+        "old_exact": "2886277151456779/576460752303423488",
+        "new_exact": "5771932199953119/1152921504606846976",
+        "old_m": 0.005006892732807541,
+        "new_m": 0.005006353144502567,
+        "improvement_exact": "622102960439/1152921504606846976",
+        "improvement_m": 5.395883049741021e-07
+      },
+      "31": {
+        "old_exact": "1535832407883367/288230376151711744",
+        "new_exact": "6143170328949005/1152921504606846976",
+        "old_m": 0.005328489066242528,
+        "new_m": 0.005328350893276002,
+        "improvement_exact": "159302584463/1152921504606846976",
+        "improvement_m": 1.3817296652587213e-07
+      }
+    },
+    "may_freeze_full200": false,
+    "stop_this_aggregation_candidate": true,
+    "unchanged_geometry_cells": 197,
+    "raw_widening_before_certified_intersection": [
+      {
+        "cell": 25,
+        "axis": 0,
+        "derivative": 2,
+        "lower_expansion_exact": "9/4835703278458516698824704",
+        "upper_expansion_exact": "9/4835703278458516698824704"
+      },
+      {
+        "cell": 25,
+        "axis": 1,
+        "derivative": 2,
+        "lower_expansion_exact": "9/4835703278458516698824704",
+        "upper_expansion_exact": "9/4835703278458516698824704"
+      },
+      {
+        "cell": 25,
+        "axis": 3,
+        "derivative": 2,
+        "lower_expansion_exact": "9/4835703278458516698824704",
+        "upper_expansion_exact": "9/4835703278458516698824704"
+      },
+      {
+        "cell": 26,
+        "axis": 0,
+        "derivative": 2,
+        "lower_expansion_exact": "71/38685626227668133590597632",
+        "upper_expansion_exact": "71/38685626227668133590597632"
+      },
+      {
+        "cell": 26,
+        "axis": 1,
+        "derivative": 2,
+        "lower_expansion_exact": "71/38685626227668133590597632",
+        "upper_expansion_exact": "71/38685626227668133590597632"
+      },
+      {
+        "cell": 26,
+        "axis": 3,
+        "derivative": 2,
+        "lower_expansion_exact": "71/38685626227668133590597632",
+        "upper_expansion_exact": "71/38685626227668133590597632"
+      },
+      {
+        "cell": 31,
+        "axis": 0,
+        "derivative": 2,
+        "lower_expansion_exact": "75/38685626227668133590597632",
+        "upper_expansion_exact": "75/38685626227668133590597632"
+      },
+      {
+        "cell": 31,
+        "axis": 1,
+        "derivative": 2,
+        "lower_expansion_exact": "75/38685626227668133590597632",
+        "upper_expansion_exact": "75/38685626227668133590597632"
+      },
+      {
+        "cell": 31,
+        "axis": 3,
+        "derivative": 2,
+        "lower_expansion_exact": "75/38685626227668133590597632",
+        "upper_expansion_exact": "75/38685626227668133590597632"
+      }
+    ],
+    "new_LP_calls": 0,
+    "K_or_segment_or_input_or_gate_change": false,
+    "GT_read": false,
+    "sparse_three_cell_diagnostic_only": true,
+    "full_window_qualified": false,
+    "source_gate_pass": false,
+    "full_offline_goal_pass": false,
+    "H_s": 0,
+    "wall_s": 16.05363773391582,
+    "inputs_sha256": {
+      "protocol_before_implementation.json": "f1783c8e7498d96b8259e510d932cd2bfdb15f200f92911f2a23f8eebb45da9f",
+      "range_native.jsonl.xz": "7049be9d3f3b5f02062f5ae87c9135db2d219e350b1dfaa107ac0f8b77490742",
+      "geometry_native.jsonl.xz": "1059f4b4638407ef817040776d1e98fa37bc9a7c1c3bccc106be74e0fd5d726f",
+      "leafwise_raw_errors.json.xz": "02bb8a63ec0b6515bdf585d286e506e79cac8bd27d7c53ea792b9ba91abf49e8",
+      "intersection_errors.json.xz": "b16899b1047adde1bacfb112c070a14777b2088e9e8bf394080f8c36a52a2040"
+    }
+  },
+  "evidence": {
+    "build/contact_leafwise_support_aggregation_20261023/geometry_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/execution_receipt.json": {
+      "bytes": 222,
+      "sha256": "fd14876f2b2c8214b7c792f13b5c8fee94fb4b70125cd8b9d9327a19e141251f"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/range_requests.jsonl.xz": {
+      "bytes": 498484,
+      "sha256": "868cf190b096358db69f87244240ed79177f2969db87b2fc3769c89a3413e9d1"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/execution_before_output.json": {
+      "bytes": 522,
+      "sha256": "3af19250c7cc2a7686b8573a33371951f22d1235f9f69de3564971325fcf0cdb"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/range_native.jsonl.xz": {
+      "bytes": 652220,
+      "sha256": "7049be9d3f3b5f02062f5ae87c9135db2d219e350b1dfaa107ac0f8b77490742"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/range_native_receipt.json": {
+      "bytes": 390,
+      "sha256": "6f0ab2a7ddc4c6512545c653eb999d6d734b86331cbfab0670dea6ed8f0ce3a1"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/range_stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/geometry_native_receipt.json": {
+      "bytes": 384,
+      "sha256": "73c5c8d2037b4bd430de697669bbc38ba9fdc72743ee92b0678452d84242565f"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/protocol_before_implementation.json": {
+      "bytes": 1334,
+      "sha256": "f1783c8e7498d96b8259e510d932cd2bfdb15f200f92911f2a23f8eebb45da9f"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/geometry_command.json": {
+      "bytes": 247,
+      "sha256": "02952cd83f37bbc430f71b3d0e62457d5f11a0bd0bf3461fffc99773b3584e0b"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/leafwise_raw_errors.json.xz": {
+      "bytes": 1060,
+      "sha256": "02bb8a63ec0b6515bdf585d286e506e79cac8bd27d7c53ea792b9ba91abf49e8"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/intersection_errors.json.xz": {
+      "bytes": 50576,
+      "sha256": "b16899b1047adde1bacfb112c070a14777b2088e9e8bf394080f8c36a52a2040"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/independent_actual.log": {
+      "bytes": 124,
+      "sha256": "7e3c18b989ab8431775b43caec278ddada06871d9f8294eff4f561e036b02262"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/geometry_requests.jsonl.xz": {
+      "bytes": 50888,
+      "sha256": "078d33e13a83097a2e39ee52b7dd7c9c645cbe540c47719ebcd148895d38f82d"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/independent_report.json": {
+      "bytes": 3833,
+      "sha256": "2764558835633a8100d7d05a7ea9ff51e45fe3e4eae7408cb88a343247750972"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/geometry_native.jsonl.xz": {
+      "bytes": 62584,
+      "sha256": "1059f4b4638407ef817040776d1e98fa37bc9a7c1c3bccc106be74e0fd5d726f"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/range_command.json": {
+      "bytes": 283,
+      "sha256": "971d3cfe8499a84503eafda25536d1a1b1506497d675c2fbde21fba632f8a97a"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/gate_report.json": {
+      "bytes": 683,
+      "sha256": "91eef19ec3eb96b2b2ea60074157ae8ad75e572d17ed168460fbaed6bc425653"
+    },
+    "build/contact_leafwise_support_aggregation_20261023/actual.log": {
+      "bytes": 431,
+      "sha256": "8f8146adfdc46bc98b3241c931c34d50bbdb030bf84243038c0e33c5596782be"
+    }
+  },
+  "source": {
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/leafwise_probe.py": "43169853d0f673ca2212136aa2e5429438ae2bb400df6a2819c52e8faf1199b2",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/verify_leafwise.py": "79462525e25e3caaf83a1a84ecd36c4ee3fcdfe5ac26c6ca72c7feae1c6ee43d",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_leafwise_probe.py": "8dc8b5cf18625eeef3f647d3d572cba08226b804770f091f84cd14b91a5e7e13",
+    "src/aruco_precision_landing_cpp/test/contact_direction_support_offline/test_verify_leafwise.py": "f81d55a5220a9a91fdf962d704d0a80818f3e00efa98a5b041f3a440bc745ebe"
+  },
+  "parent_index": "docs/results/CONTACT_DIRECTION_MATCHED_SUPPORT_EVIDENCE_INDEX.json",
+  "delivery": {
+    "state": "ACTUAL_RESTORE_CLOSED",
+    "archive": "build/contact_direction_support_delivery_20261023/contact_direction_support_evidence_20261023.tar.xz",
+    "archive_sha256": "49bc103733db01fa2a5c86249a81aa1949014a23eb26724e1c7536f2486e8b45",
+    "archive_bytes": 132372144,
+    "manifest": "build/contact_direction_support_delivery_20261023/manifest.json",
+    "manifest_sha256": "af583ebda4a74826ff127ccca1e052a1825874857b424244f827935567cb19fe",
+    "actual_restore_report": "build/contact_direction_support_delivery_20261023/actual_restore_report.json",
+    "actual_restore_report_sha256": "acf4f9005198871f5d4b30b268c8f251781915f1fba17fb15a150d3c419d8847",
+    "actual_restored_payload_files": 894,
+    "manifest_additional_file": 1,
+    "actual_restored_payload_bytes": 233923047,
+    "all_files_SHA_mode_fsync_reread_verified": true,
+    "archived_indices_are_preseal_snapshots": true,
+    "root_indices_are_postseal_current": true,
+    "old_failures_and_prepared_copies_preserved": true,
+    "external_parent_and_system_dependency_scope_retained": true,
+    "not_clean_machine_or_full_offline_goal_qualification": true
+  }
+}
