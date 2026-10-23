@@ -1745,3 +1745,14 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 即使193全部native后端免费仍169.591825ms、全部Session免费仍116.986740ms、全部QuerySlot支持免费仍79.269569ms；单换后端不足以过源门。独立建议row_pool所有权微改已在实现前因理想上限不足筛掉，不跑微优化实验；下一仅按NEXT先冻原193 working-row松弛新q小屏，不沿旧dual或同基逆，完整A/b/box/版本/非负残差紧致性和失败回退成本必须保留，过门才另冻3850完整比较。新源仍须解决初始化/证明输出与所有在线支持，原160ms必要窗在288ms后剩0，非物理不可行证明。
 
 22新Python、双11原GTest套件、双7驱动EOF/因果/非有限/重捕获异常及额外close故障通过；原libblasfeo查找FAIL、数量erratum/clock修订和旧版本均保留，第三读者逐字面重建90处修改无实质剩余发现。证据包168512440B、SHA7ad78324…bd0e40，841payload+MANIFEST实际842文件逐SHA/size/mode/fsync重开通过；系统依赖外置声明，非干净机资格。原失败/输入/baseline/冻结包不删，H0/未注册、源时限/真实可达采用及完整接触驻留恢复/未见controller/公平矩阵均未通过。见CONTACT_SOURCE_COST_BREAKDOWN_VALIDATION/EVIDENCE_INDEX/REPLAY；当前唯一入口在NEXT开头。
+
+
+## 14.130 固定工作行支持：完整成本门失败后停止
+
+2026-10-23，HEAD174a906后先冻结CONTACT_WORKING_ROW_SUPPORT/BUILD与六真实新方向。原193全部当前物理A/b+unitbox保持；仅最终revision current六显式行ID作seed，工作行10/10/55/10/54/57，新q现场求解、raw负严格拒绝、全行数值核与非负残差向外证书。原旧coefficient事件均早一版本未使用，不借旧dual/primal/inverse。独立Fraction读者重核275身份、同q/版本、完整可行下界和原gap门。首次5subset成功、pitch完整行违反8.270934482870155e-5后实际full回退一次；原失败不删。
+
+先数学通过再固定三对冷full/work，所有7进程42query/46backend attempts/4次pitch现场回退均保留。42最终原始非负证书全过，max gap7.622494207e-8；三对完整outer work/full=.9848664801/.9960803144/1.0074037873，全FAIL预冻.8门。native摘要前均值11.014547→9.145715ms，但完整outer17.597386→17.527562ms，仅.40%；外层残余抵消节省，等待机制仅推断、不扣除。outer含协议读取/hash/输入/open/spawn/全部6LP和实际fallback/证书/输出flush/close/fsync/childexit，父Python解释器启动及收据后处理另报，未冒称完整因果源。STOP，不改encoding/seed/solver/时钟重试、不扩3850/接源或新cal/test；并非物理不可行证明。
+
+29 Python、隔离6套GTest（含新7组异常/回退）和独立只读复核通过；原共享源不改。351payload+MANIFEST共352文件/16196954B已真实写/fsync/重开核SHA/size/mode，包2090260B SHAab11e13d9b8751b3f7d1fa956391182dbae8a36936c74ee23a13137e63b475e3；全部七raw保留，原大输入按exact-SHA外置声明，首次开发宏编译错误仅tooloutput边界明确。根postseal结果/最终review不回写主包。详见CONTACT_WORKING_ROW_SUPPORT_VALIDATION/EVIDENCE_INDEX/REPLAY。
+
+六点不更新完整窗：旧理想160ms/假定50ms后110ms保持，原完整source193=288.105586ms后仍0。H0/源50ms/真实可达采用/接触驻留/完整goal=false，未见controller/失配非对齐/五场景公平和最终全仓仍待验。下一按NEXT唯一入口先核实际251必要证明及模型/RHS生命周期与冷初始化/重捕获预算，再冻联合支持/必要证明成本设计；原proof_record+journal全免费仍242.381264ms，全部QuerySlot免费仍79.269569ms，新增3850不能免费。

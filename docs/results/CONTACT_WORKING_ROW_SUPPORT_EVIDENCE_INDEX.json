@@ -1,0 +1,362 @@
+{
+  "status": "STOP_FIXED_WORKING_ROW_SCREEN_COST_FAIL",
+  "run": "build/contact_working_row_support_20261023",
+  "source_base_head": "174a906",
+  "pass_math": true,
+  "pass_cost": false,
+  "pass_screen": false,
+  "H_s": 0,
+  "source_gate_pass": false,
+  "full_offline_goal_pass": false,
+  "processes": 7,
+  "queries": 42,
+  "backend_attempts": 46,
+  "actual_full_fallbacks": 4,
+  "no_3850_or_source_expansion": true,
+  "core_evidence": [
+    {
+      "path": "build/contact_working_row_support_20261023/protocol_before_implementation.json",
+      "bytes": 1314,
+      "sha256": "a59af7828e63ac07c34615ae54c23805045880b51f81daa4b8465d1a956669f9"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/prepare_receipt.json",
+      "bytes": 3417,
+      "sha256": "08c66a7c2c5aa1d1c1f2b47d48637d27157a4055b0bf88ec35da570713cdff72"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/source_before_build.json",
+      "bytes": 283819,
+      "sha256": "08511ca9aef3a2ab75b5066de65a1ca4bda38d719a0fc0efd019653ec1080990"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/protocol_before_execution.json",
+      "bytes": 3034,
+      "sha256": "cb221d8bde9ff14a723dc846240ac48999fa98ad6f20559a153a2df8b6379323"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/cost_pairs_before_execution.json",
+      "bytes": 1796,
+      "sha256": "8729e6889adb2176c1ca6d8442a2db4efd23ec5cb6c358cf2e0425bb78869434"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/independent_first.json",
+      "bytes": 14905,
+      "sha256": "83e63529bc28fec36d58178a0a85fca6fa2a20147ebc765d6433c8021200896b"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/independent_cost.json",
+      "bytes": 117714,
+      "sha256": "f246e2f28e0bd3f7c50ec9460f0c2b0ffc7a1cfd2dee7aafb841e5ff3823ff07"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/cost_failure_analysis.json",
+      "bytes": 109458,
+      "sha256": "6650408c635110470580b6431812884c0e7addbf24aebbdee55ed3022d959d93"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/working_row_read_only_review.json",
+      "bytes": 4247,
+      "sha256": "42db14ded8328d32594d84905bb3792936e96fd94144d5ede3a5708d968bf98c"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/final_read_only_review.json",
+      "bytes": 13994,
+      "sha256": "4c05d43e6aa541f72da87804017c3df38916b9a3a3405b20c04ffb769636663e"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/postseal_code_review.json",
+      "bytes": 6757,
+      "sha256": "42c2b864560da353f0a7f889e07c219c85b31628552ea64c48bdfb545a8e8af5"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/final_decision.json",
+      "bytes": 2379,
+      "sha256": "ff1bc53371f75d9ebdb8c2d04b2a9823bc5fb2d92fb4b3f86357e62c377453da"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/all_module_units.exit.json",
+      "bytes": 137,
+      "sha256": "f64a4bf661bf40a218d2a7f43c18346299823393754b738d0e97d77d917d5fea"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/ctest_isolated.exit.json",
+      "bytes": 137,
+      "sha256": "e76ebaa4bc4c67df98245793cec50bc5967603876e51eb616ca298ae215b8d63"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/build_isolated.exit.json",
+      "bytes": 137,
+      "sha256": "f8cd4bc6c560822445a4aecd060bd84e603541a0e4b0fa020e664f6eb784add0"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/postseal_restored_build_test/restored_build_test.json",
+      "bytes": 1419,
+      "sha256": "7ede43dbb1833064996f4190b3407e6f197f853e66d08d189a235b6c7678f0bb"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "build/contact_working_row_support_20261023/inputs/screen.jsonl",
+      "bytes": 231020,
+      "sha256": "42bc5fd7e015856952542c75c4d194778c6caab96780942cdb4635ccfc0fd1e7"
+    },
+    {
+      "path": "build/contact_working_row_support_20261023/inputs/current_rows.jsonl",
+      "bytes": 4951,
+      "sha256": "03044c1384307f2c0852e58e69c0f641cb4cb063d11b371e8d924c96fd249a56"
+    }
+  ],
+  "process_records": [
+    {
+      "directory": "build/contact_working_row_support_20261023/first_work",
+      "files": [
+        {
+          "path": "build/contact_working_row_support_20261023/first_work/native_raw.jsonl",
+          "bytes": 295088,
+          "sha256": "4c65aa0e327d7d4b414c828c9d083e6b197585486788ae4864d54ce25fef8164"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/first_work/native_stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/first_work/outer_receipt.json",
+          "bytes": 1489,
+          "sha256": "1dcd6ced12c24afe46c2406e668faacabae0e03d35bfb227b026ff07ad7d577d"
+        }
+      ]
+    },
+    {
+      "directory": "build/contact_working_row_support_20261023/cost_pair_1_1_full",
+      "files": [
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_1_1_full/native_raw.jsonl",
+          "bytes": 394991,
+          "sha256": "b7b0109217a9864c022da5f8d123345e32a80c73984de79710c83c695d2f721d"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_1_1_full/native_stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_1_1_full/outer_receipt.json",
+          "bytes": 1505,
+          "sha256": "d54dd8cf0d4e6d579882419ed7efad5e977d597131405af4ddd584d286e44743"
+        }
+      ]
+    },
+    {
+      "directory": "build/contact_working_row_support_20261023/cost_pair_1_2_work",
+      "files": [
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_1_2_work/native_raw.jsonl",
+          "bytes": 295083,
+          "sha256": "73b9d6487e5444e5410460a60e904ce05116f2c6b3b911dc68ff05f4c9232735"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_1_2_work/native_stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_1_2_work/outer_receipt.json",
+          "bytes": 1505,
+          "sha256": "a2198e2fac7c4bff62e2a105c17e8864e9467506bbd30bb16feead510dddbfc6"
+        }
+      ]
+    },
+    {
+      "directory": "build/contact_working_row_support_20261023/cost_pair_2_1_work",
+      "files": [
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_2_1_work/native_raw.jsonl",
+          "bytes": 295090,
+          "sha256": "eca5c553f8c8a14d210ce5f84f89b9bf0625ea9d3c313a7290c3eb40d165281b"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_2_1_work/native_stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_2_1_work/outer_receipt.json",
+          "bytes": 1505,
+          "sha256": "c9eda581b01d5714e025a07d839832baf64b46225a4ee32207af6826bea05b13"
+        }
+      ]
+    },
+    {
+      "directory": "build/contact_working_row_support_20261023/cost_pair_2_2_full",
+      "files": [
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_2_2_full/native_raw.jsonl",
+          "bytes": 394998,
+          "sha256": "2c9aba1493334b3ac140203b20f265c410a68c56524d3b6ce74a5aa00bad2a47"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_2_2_full/native_stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_2_2_full/outer_receipt.json",
+          "bytes": 1505,
+          "sha256": "73a74a90714b4f98fb43311000d0343600cc9e4d1c7b832920f216eaacf59ffd"
+        }
+      ]
+    },
+    {
+      "directory": "build/contact_working_row_support_20261023/cost_pair_3_1_full",
+      "files": [
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_3_1_full/native_raw.jsonl",
+          "bytes": 394992,
+          "sha256": "519229e9a1ba3f1b229a72de67b923d5b8f223eddc3b376bf3e5abb7a080ec59"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_3_1_full/native_stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_3_1_full/outer_receipt.json",
+          "bytes": 1505,
+          "sha256": "2973cec53396506643e21a30ddf20d18bdf4d2631a45a42beb5accb32562d0d0"
+        }
+      ]
+    },
+    {
+      "directory": "build/contact_working_row_support_20261023/cost_pair_3_2_work",
+      "files": [
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_3_2_work/native_raw.jsonl",
+          "bytes": 295074,
+          "sha256": "e75a0fddb8b5301e2c44914cffe8de2e0a5b8bd52b442ef2fa6df742494842e4"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_3_2_work/native_stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "build/contact_working_row_support_20261023/cost_pair_3_2_work/outer_receipt.json",
+          "bytes": 1505,
+          "sha256": "b77baf031d75837f21d13fa89dd86915db50e3aaca787f6905421b78b933780a"
+        }
+      ]
+    }
+  ],
+  "current_module": [
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/BUILD.md",
+      "bytes": 3206,
+      "sha256": "8e1188cc4ce9ce0670a1b6c66e99eb1e2ad3b6f1a017a77c2a0a6942d664e088"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/CMakeLists.txt",
+      "bytes": 909,
+      "sha256": "3f31532a43c66bf02e9dda2c64f0cccb04dbb14d3182862e241f11727f188cc8"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/prepare_screen.py",
+      "bytes": 12467,
+      "sha256": "e086d65391012fc0e192737eb0cde15cfa7954b0fb55921283fc60deff536a72"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/run_screen.py",
+      "bytes": 3417,
+      "sha256": "80924e09841563a5adabb75644fca3366fe50dbbeb169f0fafdf5c39581b123c"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/test_prepare_screen.py",
+      "bytes": 4906,
+      "sha256": "f6043107dcf054c3da5a83c4b63a6ad3d7597ba6d23d019537005f4942565b3a"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/test_run_screen.py",
+      "bytes": 3533,
+      "sha256": "629f79831fef286127017092868f0446fda911341531ecd637edcc41c87c22b3"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/test_verify_screen.py",
+      "bytes": 16785,
+      "sha256": "761d7a12dc79ea843c886f77610a06c4a91545d00ebd46fd562234cf1aa70fe6"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/verify_screen.py",
+      "bytes": 35545,
+      "sha256": "1a75388b6cda7ae6a4cab26a854db53438d59c4820312249265fe9e237f1c480"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_row_support_offline/working_row.cpp",
+      "bytes": 22557,
+      "sha256": "e1fbb9eaac0d211b2dd694a923144b082707a1cfc5a575bd0334dd49e0e5c1c3"
+    }
+  ],
+  "theory": {
+    "path": "docs/theory/CONTACT_WORKING_ROW_SUPPORT.md",
+    "bytes": 6591,
+    "sha256": "6f3b5b61e272c1e5ae327096f4bc9224fe9c63e20db68952eae0e6c74a7dbedb"
+  },
+  "delivery": {
+    "pass_": true,
+    "archive": "/home/j/ws_aruco_landing/build/contact_working_row_support_delivery_20261023/evidence_capsule.tar.xz",
+    "archive_sha256": "ab11e13d9b8751b3f7d1fa956391182dbae8a36936c74ee23a13137e63b475e3",
+    "archive_bytes": 2090260,
+    "manifest": "/home/j/ws_aruco_landing/build/contact_working_row_support_delivery_20261023/manifest.json",
+    "manifest_sha256": "f7ddd878072ddadef8081ba6f89d8992870124b6d1f55332ba50d77679f99f14",
+    "frozen_package_list": "/home/j/ws_aruco_landing/build/contact_working_row_support_delivery_20261023/frozen_package_list.json",
+    "frozen_package_list_sha256": "c19172b3f35961fb04a97cfaf5d1a9267a7595b2083d0caab1ab3f6bde05116e",
+    "actual_restore_report": "/home/j/ws_aruco_landing/build/contact_working_row_support_delivery_20261023/actual_restore_report.json",
+    "actual_restore_report_sha256": "97c12782df74b11461bf0d878d35466b8e04cfc92e19a9387df2efcbc5684f52",
+    "payload_files": 351,
+    "restored_files": 352,
+    "all_restore_members_SHA_size_mode_fsync_reopen_verified": true,
+    "external_dependencies": "/home/j/ws_aruco_landing/build/contact_working_row_support_delivery_20261023/capsule_notes/external_dependencies.json",
+    "external_dependencies_sha256": "c931175514314d9aa5d09979e76b60e762153d96cba58c1435bb229a5130e3a3",
+    "original_evidence_deleted": false,
+    "old_archives_unchanged": true,
+    "no_source_solver_or_GT_execution": true,
+    "no_clean_machine_claim": true,
+    "preseal_doc_status": "PRESEAL immutable; later root docs/results/analysis postseal index only.",
+    "H_s": 0,
+    "source_gate_pass": false,
+    "full_offline_goal_pass": false,
+    "elapsed_s": 4.024871901841834,
+    "disk_available_bytes_after": 6344093696
+  },
+  "delivery_receipt": {
+    "path": "build/contact_working_row_support_delivery_20261023/delivery_receipt.json",
+    "bytes": 1686,
+    "sha256": "4ca94a1fd2f9eb6afd2c40893e42d1c557c400bfa9e38414ad532e140436e65b"
+  },
+  "postseal_boundary": "Immutable primary package retains PRESEAL states. This index, final_decision, final_read_only_review, postseal_code_review, restored build/test, new results and current three main docs are postseal references, never rewritten into archive.",
+  "results": [
+    {
+      "path": "docs/results/CONTACT_WORKING_ROW_SUPPORT_VALIDATION.md",
+      "bytes": 5177,
+      "sha256": "57a74e45644b09a805ba300a993c1100456aee8f704f85c2670b0881a8263f1e"
+    },
+    {
+      "path": "docs/results/CONTACT_WORKING_ROW_SUPPORT_REPLAY.md",
+      "bytes": 2677,
+      "sha256": "2886ac722a69bdfc626018fbf27f6d4ce8e46f18f7668c7a5458ae0c8de302f9"
+    }
+  ],
+  "next_task": "NEXT_DEVELOPMENT_PLAN opening paragraph; actual251 proof/model-RHS lifecycle read-only audit, then preimplementation theory/BUILD for joint support/necessary proof and cold init/reacquisition costs. Frozen working-row screen remains stopped.",
+  "unqualified": [
+    "50ms causal source including initialization/update/reacquisition/all3850/envelopes/output",
+    "actual publication/handoff/adoption/reachable continuous window",
+    "original initial state actual-command-driven NMPC/plant contact/dwell/recovery",
+    "unseen controller/mismatch/nonalignment/five scenes/fair baselines/full repository build"
+  ],
+  "postseal_submission_whitespace_only": {
+    "path": "build/contact_working_row_support_20261023/postseal_whitespace_only.json",
+    "bytes": 527,
+    "sha256": "bd028bfb7911a2193829bd2d0ecc20a131b2fde677835eb9a79d8863d8f3d6e9",
+    "runtime_frozen_reader_identity_unchanged": true
+  }
+}
