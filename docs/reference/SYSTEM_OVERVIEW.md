@@ -1855,3 +1855,17 @@ native包含parse/append/全部初始化/收缩/支持/参考/200cell/所有证�
 原49源/ELF/头/输入/读者和全部实际运行库前后不变。model107原三个微负方向的新raw/完整P/固定L保留15160B已见夹具SHAbd96b1cb…24eb4c，开发/隔离2回归通过，无新native。最终completion SHAad942b48266536f7792d67269286618971e2e141c435048cd64dc5e49851f53f绑定12模块文件及终态；完整原始证据在build保留，此检查点不另称新归档或archive恢复，系统依赖及既有大输入精确SHA外置。见CONTACT_PERSISTENT_DUAL_LP_CORE_VALIDATION/EVIDENCE_INDEX。
 
 完整2182/1088/15340及450ms未运行，完整battery身份/有限L合同与reader尚待完成；静态历史RHS不是新原因果phase→coeff4→cap/product/RHS→current6/future14源。旧160ms理想窗/假定50ms后110ms及旧实际193延迟后0保持。H0/source/adoptable/fullgoal=false，完整源50ms、真实发布/交接/采用/当前可达窗口、原初态/30s/5mm/Tc100/39或42/原NMPC求解门下plant接触/反弹/连续驻留恢复和未见controller/失配非对齐/五场景公平均未验收。唯一当前入口NEXT。
+
+## 14.138 固定持久LP完整开发：微负与完整成本失败后停止
+
+2026-10-24，90fbb91后先冻FULL_VALIDATION/BUILD和独立有限L合同。原2182输入/历史v2报告d655a469…82f895及9依赖SHA核同一，原A/b/box/噪声/频率/先验/时钟不改。评价侧沿旧5974严格点、3850端点/原120 L和本次公开真实基有限Fraction求交，逐当前完整P核，不用producer point作L。新candidate前仅按旧712gap/24pending固定736次独立HiGHS-ds/原OPTIONS：734严格点、2有限重建FAIL原raw保留无重试，outer137.541448152s；评价不读新raw、不进入源/控制。
+
+同screen ELF/原profile，808文件及实际系统库先冻，只运行一次完整candidate，native exit1、2182结果/2182时钟/summary均保留，15340支持义务/1088phase/15832真实solve。raw98427417B/SHA81e75c0e3fd56ce4510862f459df759b1f5bdfed51e3fbd16b3bcedf1971f42d。独立闭合1088严格非空，14720上界有效且紧、0 lower pending；36次status0且有限的原始w真负（−1.94257e−10至−2.12122e−14），随后584次失效事务拒绝、不调用native，合620无资格。没有截断、隐藏重试、旧最小界或把数值OPTIMAL当数学证书，相关P的严格点仍存在，不能推物理不可行。
+
+cold/193 math1.646952616/.726559549s均超450ms。phase inclusive .576011599/0s、support inclusive .768313595/.416263880s；即两函数全免费，保留其余协议仍剩.302627422/.310295669s，含更新/结果组装等，更新不重复加。它是本协议的条件成本界，非普适物理下界。完整outer5.200948481s含输入/output open、spawn、实际parse/验证/全部构造/更新/phase/支持/认证/编码/flush/close/fsync/exit，父freeze/hash及收据另报，不是源50ms或正式80%配对。全部失败/初始化/慢样本保留，按门STOP，不换profile/精度/次序/冷重启或扩评价银行翻案，不运行成本配对/窗/源/caltest。
+
+首读者末尾INPUT_SUMMARY格式FAIL保留：漏接原四个准备字段，报告ed43a0ed…ba3f73f、原源码07bdf020…b0ddd9及124.668737107s原件不改。原AST表达式/摘要先复现，再只修摘要/类型检查，数学AST完全相同；同raw v2 126.158178982s/exit1，报告747b52e4240f8024e1701ed5f1fed483f678cc370bc2a114048d9dde28520e83。没有新native或评价调用，旧FAIL不回填。最终47 Python在开发/等效隔离通过，原C++/共享源/控制器不变。
+
+15008B/SHAc0e2efa3…dc612cc已见回归保存key[0,4,0,27]四原版本528/529/838/1467的完整input/raw literal、真微负及19次后续拒绝和独立严格非空点；仅只读历史投影，不声称native最小重跑。最终completion SHAfae740eacdce1514259d20b95a5a9ed0f450f1c25a3633a53a5105d6512906f1绑定18模块文件、808当前文件及库核同一；v1两源码按原SHA另存。完整原始数据在build保留，不另称新归档/实际archive恢复；旧输入/包/基准和全部失败均不删，外置依赖边界明确。详见CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS/FULL_EVIDENCE_INDEX。
+
+原160ms理想窗/假定50ms后110ms及旧实际193延迟后0保持。完整原因果依赖与必要证明成本、源50ms、真实发布/交接/采用/当前可达窗口、原初态/30s/5mm/Tc100/39或42/原NMPC门下实际命令plant接触/反弹/连续驻留恢复及未见controller/失配非对齐/五场景公平均未验收。H0/source/adoptable/fullgoal=false，唯一当前入口NEXT，所有停止路线保持。

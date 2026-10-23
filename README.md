@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-23最新：完整P持久对偶LP内核、静态驱动和独立读者已实现，唯一原193固定120方向的非负证书与紧致性全过。开发/隔离23 GTest、11新Python、原21 Python及2真实回归通过；完整2182电池、源50ms和实际接触驻留尚未验收。唯一当前入口NEXT开头，见SYSTEM §14.137及[当前记录](docs/results/CONTACT_PERSISTENT_DUAL_LP_CORE_VALIDATION.md)。旧API位回读FAIL、已停止候选、全部真实反例与冻结输入保留。
+2026-10-24最新：固定持久对偶LP完整开发已STOP。全部2182/1088/15340核验闭合：1088严格非空、14720支持有效且紧致，36原始微负引发620项拒绝；两帧math1.647/0.727s超450ms。最终47 Python开发/隔离通过，真实失败与原输入保留，不重跑翻案。唯一入口NEXT开头，见SYSTEM §14.138及[当前记录](docs/results/CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS.md)。完整源50ms、实际可采用可达窗口和接触驻留恢复仍未验收。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-完整P持久对偶LP内核/驱动/读者已通过开发与等效隔离，唯一原193固定120数学全过（SYSTEM §14.137）。下一只按NEXT冻结完整电池的历史身份/独立L合同和reader，未就绪不能运行2182、成本配对、窗口或注册源/发可采用命令；不重复原120。显式依赖及构建见CONTACT_PERSISTENT_DUAL_LP_CORE_BUILD/DRIVER_BUILD，真实单次执行边界见SCREEN_REPLAY，结果/证据见CORE_VALIDATION/EVIDENCE_INDEX。匹配dev包只提取到build；旧API FAIL、全部原输入与STOP保持。
+固定持久对偶LP完整开发已按数学/成本失败停止（SYSTEM §14.138）。不要重跑原120/完整candidate、改变profile/次序/精度或冷重启翻案，不接源/成本配对/窗口/caltest。只按NEXT先审计联合必要工作量与证明成本，再为新方法先写理论/BUILD。完整原始输出、两读者版本和736评价raw见CONTACT_PERSISTENT_DUAL_LP_FULL_RESULTS/FULL_EVIDENCE_INDEX；依赖/读者复核见FULL_BUILD。全部原失败、输入和禁令保持，H0/source/adoptable/fullgoal=false。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

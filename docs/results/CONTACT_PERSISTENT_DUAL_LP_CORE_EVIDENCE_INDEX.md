@@ -1,5 +1,7 @@
 # 完整P事务内核及固定120证据索引
 
+本索引为90fbb91的固定120历史范围；后续完整开发STOP证据见CONTACT_PERSISTENT_DUAL_LP_FULL_EVIDENCE_INDEX，不覆盖或重写本检查点。
+
 RUN：`build/contact_persistent_lp_core_20261023`。原理论/API身份与旧FAIL见CONTACT_PERSISTENT_DUAL_LP_EVIDENCE_INDEX；本记录只授新内核/原固定120数学，不授完整源或控制。
 
 | 路径/证据 | 范围与身份 |
