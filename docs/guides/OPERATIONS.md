@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-原批内点候选STOP保持，case0唯一诊断已执行且定因（SYSTEM §14.141）。只读[原件与结果](../results/CONTACT_BATCH_INTERIOR_FAILURE_DIAGNOSTIC_RESULTS.md)，不要重跑单case或6/120、改profile翻案。下一从NEXT实现已冻结的平方根Newton/联合下界新合同，先普通C++/独立读者/隔离验收，未经新门不得接真实筛选或源。合成测试不读实际P，旧输入/FAIL/基准全保留；完整源50ms、可达采用及命令plant接触驻留仍H0，原离线禁令保持。
+平方根联合支持的固定原120已数学通过，但完整66.794145ms超25ms，候选STOP（SYSTEM §14.142）。只读[结果与证据](../results/CONTACT_SQUARE_ROOT_JOINT_SUPPORT_VALIDATION.md)，不要重跑原6/120/旧case0或改profile翻案；不执行该候选完整battery/新窗口/source/caltest。原语/合成与同raw隔离验证不能代替完整源50ms/实际可达采用及plant接触驻留。下一唯一入口NEXT；新联合方法须另冻理论/构建/有限门。所有原输入/失败/基准及离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

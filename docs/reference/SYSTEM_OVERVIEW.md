@@ -1913,3 +1913,15 @@ H0/source/adoptable/fullgoal=false；源50ms、真实发布/交接/采用/当前
 下一平方根Newton/联合可行下界理论和BUILD已在实现前冻结，尚无代码或验收。其推导用完整加权矩阵薄分解及投影rhs，不形成GᵀDG/Gᵀt；同版本点池/严格中心/精确凸组合下界分离支持与非空证明，保留原非负残差、fullnumeric和gap门，不使用旧QR支持基/选行模块。只有新合成/独立/隔离和一次新固定筛选全过才能继续完整开发/源，不能将设计写成当前能力。
 
 原批内点52/60/8、56.405ms FAIL/STOP不变，单case不再重跑；全部旧失败/基准/输入和离线禁令保留。旧160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0保持。H0/adoptable/source/fullgoal=false；完整因果源50ms/长失效reacq、真实发布交接采用/当前可达、原初态30s/5mm/Tc100/39或42/NMPC下命令plant接触/反弹/驻留恢复、未见controller/失配非对齐/五场景公平均未验收，唯一入口NEXT。
+
+## 14.142 平方根联合支持原120数学通过，完整成本停止
+
+2026-10-24，a8319c7之后先冻理论/BUILD/实现与筛选合同。新test-only完整加权G用Householder反射/三角求解，不形成Gram/Gᵀt，不选行、不用旧QR支持基/逆或评价L/GT。原完整A/b/box/q、起点/60步/0.995/σ/rho及参考/时钟保持；canonical λ=w·rho不截负。原raw fullnumeric≤1e−9，同P严格点池/严格中心或精确实数凸组合下界经完整P/box认证，原Interval U和运行时gap门不变。模型系数见证不替代实际UAV状态。共享源/controller/plant未改。
+
+两次初编译错误（旧循环片段/GTest同一行标签）原源/日志保留，仅修实现/排版，不调profile。前置24 GTest、19 Python、8进程边界及8解析批22支持/6下界/4Newton的Fraction核验在开发/复制源隔离通过。原Gram失败case0/lane10/iteration27仅一次affine线性步（0 LP迭代），原精确w/s消元及三KKT尺度误差1.37161e−20/1.79497e−31/1.19320e−19/2.43540e−34均≤1e−12；同raw两读者SHA b8468b23…21fbd5。原旧case0诊断/LP不重跑，单步outer4.365293ms不代表源资格。
+
+另冻实际依赖/ELF/原input及固定120精确L，逐原P重核，零新评价LP；只执行一次模型0/1/78/96/107/268×20。114非零+6零全部返回/接纳，6批及各case50ms均过，原canonical非负/fullnumeric/运行时gap及独立固定L≤1e−7同尺度全过，maxgap8.79536107946543e−10。86单点/28精确混合下界/6零NONE。raw1320219B/SHA8979c08ff8874e964a49c50ad6eb0bf5585fa99903af46351df9f6e255bb2aea，开发/隔离同raw独立报告同SHA58f38774154b782927b28ba723a1a5aba45f698f61ed271bc1b685864cc881c2。
+
+native0但完整parent outer66.794145ms>25ms，资格driver/两读者exit1，**固定候选STOP**。数学合计51.462391ms，原协议其余全免费仍超25ms；余15.331754ms包含parse/编码/输出/调度等，不全称IO，也不是普适source下界。完整outer含input/output open、spawn、实际parse/准备/所有支持/认证/下界/构造/编码/flush/close/fsync/exit，冻结hash/独立资格另报，不能用求解核冒充完整时限。全部原件及56696B真实成本夹具/13648B原单步夹具保留；筛选后4只读真实投影及数值失败后高版本恢复，最终开发/隔离26 GTest/23 Python通过；AGENTS要求另建全仓三包build/test/test-result均0，791测试/0错误/0失败/0跳过，原共享安全门未改，未启动节点。最终合成复现SSE单独改舍入漏拒，先保留五入口失败，再仅扩环境mask至0xe040，26 GTest/23 Python及解析/进程/隔离重验通过，未重跑真实输入或改变已STOP结果；原源和原SHA一致ELF保留。随后仅从实际iteration/固定循环数1387分解/2774rhs，无新solver，无stage墙钟占比或50ms成功声明。见CONTACT_SQUARE_ROOT_JOINT_SUPPORT_VALIDATION/EVIDENCE_INDEX。
+
+本候选未跑完整2182/1088/15340、成本配对/连续窗口/新源/caltest；不能外推275模型、完整窗口或当前可达采用。原110ms假定减50ms仅60ms不足Tc100ms；旧另160ms理想窗/假定50ms后110ms及旧实际source193288.105586ms后0均不回填，不能用本静态筛选耗时扣旧窗当实际source。源init/update/长失效reacq/因果phase→旧P coeff4→cap/product/RHS→新P current6/future14/全部支持/连续包络/必要编码与实际输出50ms未验收。原约5m/30s/5mm/Tc100/39或42及NMPC门下真实发布交接/命令采用/plant接触反弹/连续驻留恢复、独立未见controller/失配非对齐/五场景公平全待验收。所有旧STOP/输入/失败/基准保持，算法失败非物理不可行。H0/source/adoptable/fullgoal=false；唯一当前入口NEXT，离线禁令不变。

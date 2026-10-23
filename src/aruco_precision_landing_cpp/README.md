@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-24最新：原批内点case0唯一诊断已定因，lane10/迭代27精确Gram正定而实际浮点H非正定，第二pivot=0；17个原P严格点已存在，但当前上界gap仍16.6996。旧52/60/8筛选STOP不回填。21项诊断检查、隔离构建及旧13 GTest/32 Python通过。已冻结平方根Newton/联合下界新理论，尚未实现；唯一入口NEXT开头，见SYSTEM §14.141及[诊断与证据](../../docs/results/CONTACT_BATCH_INTERIOR_FAILURE_DIAGNOSTIC_RESULTS.md)。完整源50ms、实际窗口/采用和命令接触驻留仍未通过。
+2026-10-24最新：平方根Newton/同P联合可行下界已实现，原193六模型120支持的完整非负证书、原numeric及独立固定L紧致性全部通过；但完整66.794145ms超25ms，固定候选STOP，不接源/不调profile重跑。一次原失败快照线性步及开发/隔离验证通过，未重跑旧LP。见SYSTEM §14.142及[结果与证据](../../docs/results/CONTACT_SQUARE_ROOT_JOINT_SUPPORT_VALIDATION.md)，下一唯一入口NEXT开头。完整源50ms、连续可达采用窗口与实际命令plant接触驻留恢复仍未验收；所有旧失败/原输入/基准保留。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](../../docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 
