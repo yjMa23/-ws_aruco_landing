@@ -1,8 +1,18 @@
 # 当前离线目标交接（2026-10-25）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.173和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c/e6f0497/c5e6a33/ca28d94/d79fd83/3848039/d1f7fc0；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.174和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c/e6f0497/c5e6a33/ca28d94/d79fd83/3848039/d1f7fc0/0939051；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
-最新原支持工作区复用已终态（SYSTEM §14.173）：先冻理论/BUILD，7槽前n残差同序、candidate/21槽Expansion复用、旧返回接口同算法、异常进入即失效清空/别名拒绝、严格赢家独立拥有，原动态QR/数学/源P/时钟/12owner/参考不改且不启用零宏。唯一24/1100/550和726非计时类型/binary64同，617负项证明/upper77/native26/lower12/phase10、7530分解/11329试算、原1e−9/50e−6/同cell4.992745mm保持，两复制Fraction+80位报告同SHA8c2f6001…49702。
+最新原因果工作只读审计已终态（SYSTEM §14.174）：原47657记录/275当前P/3012分区帧与全部1929初始化步骤闭合，两份报告3270218B/SHA463e747e…1a7e。原193最后roll owner2/count3为95.515614ms>50，49/50ms前5/12和6/12；全部286 computed迟到/295父decode迟到和16次H0超50保留，新670/200cell未执行null，不能拼接另一支持cell25.346905ms当实测完整源。
+
+精确原调用义务1650当前+1088系数=2738，其中96系数无cap变化而未记录cap事件；总290native，余166不能整体称当前LP。关键roll owner2的29harmonic叶cap全覆盖，可推174当前/34native但时间仍null。冻结代码明确certificate_record先构造/更新emitted_rows、同步sink后才提交cap/RHS，延后构造不得读新版本；augmented_problem是const引用，不能假设完整P复制收益。现有数据不隔离出足够可消除成本，停止性能推广。
+
+两树最终20Python、13旧读者/11旧源安全门及全仓791零错误失败跳过，未改共享C++/默认源/solver且未启动原源/观测/LP。历史清单19原输入中17有历史SHA，receipts/publications两个jsonl缺口保留，本次执行前首次固定SHA，不补历史清单；全部发布payload同原hashed clock，193 receipts逐owner同原cost_diagnosis。首轮pre/post-flush全对象误断言在全流前失败，查原run.py加三schema测试/重冻reader_repair后全流过，原源/钟/门不改。1079初冻/1079修复快照/11310保护身份、1764B真实停止推广夹具及所有原始失败/输入/baseline/外置证据保留，全部作业终态，见CONTACT_CAUSAL_WORK_REQUIREMENT_AUDIT_VALIDATION/EVIDENCE_INDEX。
+
+下一唯一入口NEXT：直接实施先冻CONTACT_CAUSAL_COST_DIAGNOSTIC/BUILD，尚未实现/执行，只在原冻结源外置副本插入有限计数/计时，唯一完整251诊断分离当前/系数支持及result_json/certificate_record/同步callback/emit（嵌套不可相加）。原12分区/周期/数学不改，全部初始化/失效重捕获/输出付费，父不发frontier/merge，不以插桩成绩恢复旧源资格；缺证不猜热点无限试跑。原必要25ms和源50ms/新及时可达采用窗/真实命令接触反弹驻留恢复及五场景/未见controller/失配非对齐/baseline仍未验收，物理/GT/仅离线与所有旧STOP保持，source/adoptable/fullgoal=false，不push/reset/clean/删证据。
+
+以下为历史交接，唯一当前任务见NEXT开头。
+
+历史原支持工作区复用已终态（SYSTEM §14.173）：先冻理论/BUILD，7槽前n残差同序、candidate/21槽Expansion复用、旧返回接口同算法、异常进入即失效清空/别名拒绝、严格赢家独立拥有，原动态QR/数学/源P/时钟/12owner/参考不改且不启用零宏。唯一24/1100/550和726非计时类型/binary64同，617负项证明/upper77/native26/lower12/phase10、7530分解/11329试算、原1e−9/50e−6/同cell4.992745mm保持，两复制Fraction+80位报告同SHA8c2f6001…49702。
 
 完整core25.346905ms>25仍FAIL，DOM128.916761/内部154.263666/含fsync退出216.640771/父264.283568ms，静态5363.408333ms全留。原已编译score残差分配确已消除，但非耗时资格；固定组合STOP/CLI锁定，不调容量/容器/Eigen/顺序/线程/安排/精度/门重测。主分区4.660507+19.514870+.113955+1.057573ms闭合，最后完成pitch负而最长持续z正结束更早，不能混淆关键路径或并行相加。独立原完整200cell参考4.756050ms及全部慢owner/实际输出付费。
 

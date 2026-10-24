@@ -2435,3 +2435,22 @@ d1f7fc0后按先冻CONTACT_SUPPORT_WORKSPACE_EXECUTION/BUILD实现test内score�
 停止这条微优化路线。下一CONTACT_CAUSAL_WORK_REQUIREMENT_AUDIT/BUILD已实施前冻结，尚无代码/执行，只读原完整251/47657流/逐worker真实钟与冻结代码依赖，闭合2738支持/290LP、cap992/124、余1746/166未分解范围和49/50ms/全部初始化重捕获/必要编码实际输出。原CPJ源193最后95.515614ms>50、新670/200cell未请求，不能把本次25.346905与另一执行拼成实测完整源、把14MB夹具DOM当原因果P更新时间或凭差值继续猜热点；先有明确可消除义务再另冻有限源内方案。
 
 新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，局部cell非连续可采用可达窗，source/adoptable/fullgoal=false。原因果全源50ms全部初始化/更新/长失效重捕获/全部支持包络必要编码实际输出、及时可达采用、真实命令四态交接Terminal NMPC/原plant接触反弹连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT/仅离线不变，不以WAIT/拒绝COMMIT/安全退出代成功。
+
+
+## 14.174 原因果工作全流闭合，性能推广仍停，分离具体未知量后再改源
+
+0939051后按先冻CONTACT_CAUSAL_WORK_REQUIREMENT_AUDIT/BUILD实施纯Python只读审计，未改共享C++/默认源/solver，未启动worker/观测/LP/controller/新窗/caltest。原十二worker×251=3012分区帧、47657记录/全部275当前P/spec/171样本/版本/原独立数学报告与历史流SHA闭合；每帧整数纳秒分段和等于taken−scheduled。两份同算法复制报告3270218B/逐字节同SHA463e747eed678a641f31a6b2253b50151081c23d9364aa81edd29082e5701a7e，不称两种算法。
+
+原193最后roll owner2/count3完整父解码95.515614ms>50，49/50ms前5/12及6/12；原全部3012中286 computed/295父decode超50，全部251发布中16次H0超50保留。1929初始化步骤含十二份100及yaw250重捕获，不能并行相加；原parent12663.107953ms/startup19.674871ms保持，200..246长失效/247..249新代不足4样本/250新代初始化保留。原新670/完整200cell均未请求，钟为null，不填0，不与另一事务25.346905ms拼成实测完整源。
+
+按原控制包/唯一cap叶和冻结两个调用点逐owner闭合：275当前叶6向1650支持，272 harmonic叶4向1088支持，总2738/290native；cap事件992/124，另96次系数支持无cap变化。总余1746/166不能整体称current LP；关键roll owner2的29harmonic叶cap全覆盖，故174次当前支持/34次native可分，但其独立时间未知。原predict84.654809ms减cap已测25.595586ms不代表current/JSON/QR成本，所有未知项仍null。
+
+冻结依赖图核实certificate_record更新emitted_rows并构造原版本稀疏行池，随后同步sink，之后才提交cap及RHS版本；延后构造再读可变对象会混版。current六次支持后才Taylor参考/193完整P捕获与散列/computed，编码输出在其后。coefficient numeric_point确有复制且worker callback拒绝coefficients，但augmented_problem/ProposalView.problem是const引用，不是每次全P副本，不能捏造复制收益。14MB必要cell夹具DOM来自另一事务，不能当该原因果P更新时间。现有数据未隔离足够可消除成本，性能推广决定STOP。
+
+历史清单19输入中17有原SHA，receipts/publications两个附属jsonl未入原清单的缺口保留。本次审计前首次固定其SHA616b0e26…475fe/248d5225…6d597，不称20261024已记录、不回填清单；全部publication payload同历史hashed clock，clock仅另加post-flush时钟，193 receipt每owner逐ns同原cost_diagnosis，其余帧与原钟因果闭合。初轮读者在全流前错误要求pre/post-flush全对象同一，两失败日志和初冻源保留；查原run.py后加三schema测试、重冻reader_repair再两份全流过，不改原数据/钟/49或50ms门。
+
+两树最终20Python、13旧读者/11旧源安全门及全仓三包791零错误失败跳过通过；1764B真实停止推广夹具防止删慢帧/初始化、null当0、错分native或审计通过当源资格。1079初冻/1079修复快照/11310保护身份留存，成功后核心audit.py同修复冻结版，后置只有fixture/测试/只读调用推导/文档；全部原源/输入/钟/失败/冻结baseline/外置证据不变，作业全终态，见CONTACT_CAUSAL_WORK_REQUIREMENT_AUDIT_VALIDATION/EVIDENCE_INDEX，不push/reset/clean/删证据。
+
+下一CONTACT_CAUSAL_COST_DIAGNOSTIC/BUILD已实施前冻结，尚未代码/执行：原冻结源外置副本只加一次有界分段诊断，分当前/系数原r.total_s/native及result_json/certificate_record/同步callback/emit的wall/thread CPU，嵌套不相加，原12分区/周期/数学/物理/失败/完整251不改，父不发frontier/merge；原默认源仍STOP，不拿插桩速度授25/50ms或窗口资格，不调粒度/线程/门重跑。只有同次明确分段再冻一项有限源内方案，否则停止日志/表示优化，不能无限猜热点。
+
+完整源50ms所有初始化/更新/长失效重捕获/支持包络必要编码实际输出、及时可达采用新窗、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复、五场景/未见controller/失配非对齐/公平baseline仍未验收。新窗口/发布交接采用未执行null，旧110−假定50=60<Tc100，必要cell非完整可达可采用窗，source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT/仅离线及全部旧STOP不变，不以WAIT/安全退出代成功，算法失败非物理不可行证明。
