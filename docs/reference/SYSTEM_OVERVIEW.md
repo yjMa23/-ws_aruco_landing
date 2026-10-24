@@ -2271,3 +2271,20 @@ d6ae1b3后先冻CONTACT_DEFERRED_SUPPORT_TRANSACTION/BUILD，原275全P/单位�
 两树27CTest/264GTest，新最终23Python、旧26+20+20+27/11模块及全仓791零错误失败跳过通过，无节点。共享仅Frame显式deferred、Writer显式sparse、physical显式组合执行及默认空读者记录展开，默认eager/dense/旧报告SHAc27d2d5d…f8a18e保持；Backend/solver/生产控制不改。首次GTest同一行宏标签冲突及CTest缺BLASFEO加载留证，修正测试/环境后完整通过，实际未重跑。实际前1013源/ELF/库/输入冻结，后2348保护身份不变，后置只读/17104B真实完整P/稀疏首证书迟到fixture/STOP/测试/文档，无C++数值后改，全部实际/读者终态。
 
 原CPJ973590B/SHA740ae90a…a6460及全部原始输入/失败/冻结baseline/外置证据不删，不push/reset/clean。发布/交接/采用未执行null，110−假定50=60<Tc100，H0/source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT与离线禁令不变，完整源50ms/长失效重捕获/及时可达可采用窗/真实命令plant接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline仍未验收。见CONTACT_DEFERRED_SUPPORT_TRANSACTION_VALIDATION/EVIDENCE_INDEX。
+
+
+## 14.164 首次付费严格L行为通过，完整53.200ms失败停止
+
+6f11c96后先冻CONTACT_INITIAL_STRICT_LOWER_TRANSACTION/BUILD，原193全275/P/单位盒/spec/171观测/版本/物理幅值频域/噪声/旧参考/[155,160]ms/12轴符号owner及a后b不变，输入仍SHA407112a9…ff0ca，无档案point/λ。Frame显式initial_lower默认false，在缺全局L的首次实际upper经原非负/残差认证后立即支付同叶原POINT/MIX/必要phase；失败/CPU过期/坏版本锁存，每叶每组一次，原21点/256族及solver门不变，原deferred/sparse默认保持。Backend/solver/生产控制未改。
+
+唯一实际12owner均首upper→同叶严格lower→后续发现，24组/1100端点/550连续完整，173upper/16lower/44native含14phase，30次本次native非负稀疏证书全有效紧致/选用；两复制Fraction+80位报告同SHA8b3ef024…bfa48，全部1e−9/50e−6/物理几何门过，本cell仍4.992745mm，LP端点L非物理轨迹下界。初严格点质量不一：z−/pitch−接近最终L，z+/roll−/roll+/pitch+分别低约.346943/.052089/1.417417/.700586mm或mrad，后四项需另付部分lower。首点精确值不是未记录的中间Frame浮点L；最终证明回顾性支配不作初始免费数据或物理可行结果。
+
+完整core53.200142ms>25 FAIL，DOM129.687905/内部至flush182.888047/含fsync退出218.225420/完整父264.413945ms，静态准备和全部慢owner保留。主分区5.506096+33.798189+.172289+13.723568ms闭合，最慢roll正33.572075ms；join后已有baseline4.008540ms，余9.715028ms未细分，不能移出或称全为编码。173次upper完整有序P/q/版本序列与父完全同，未减少任何实际发现，分解仍13953/试探24801→24753，phase10→14/native40→44。提前严格L单独不足，development=false、固定候选STOP/CLI锁定，不调初叶/时机/顺序/并发/精度/阈值重跑，不接完整源/cal/test/controller；非物理不可行证明。
+
+只读按已核验族来源和upper顺序重建查询前已登记族，173次中23次包含后来实际非负证书行集，150次不包含。只是元数据集合包含，不证明旧族无其他证书/发现必需或任何在线节省，后来λ未注入runtime，无新Frame/LP执行。下一只NEXT的原完整P精确正负行结构及批量方向匹配非负初始证书合同，不剪负或以大保守界授资格；完整残差/严格LP紧致性、所有物理/成本门保持。
+
+同输入原约束结构只读核对已完成：275模型/105486原行，显式加原单位盒后109306行，60649精确反向行对（含重复方向组合），4352行无精确反向配对，负/零半宽对均0。未选择或删除任何行/计算新乘子/运行源，1464.316333ms为保留诊断成本，不证明方向证书紧致/计算时限/窗口或物理可行。下一批量提案必须继续保留所有未配对原约束与单位盒。
+
+两树28CTest/272GTest、新最终18Python、旧23+26+20+20+27/11模块及全仓791零错误失败跳过通过，无节点。覆盖首次认证反例/每叶一次/失败/负值/错版/超时上界返回不得调用lower/乱序/陈旧/新generation重付、全275与坏轴、严格点/元数据伪造及真实迟到/STOP，默认旧raw报告SHA1a5c0b68…d4694保持。本轮前置无测试失败。实际前1020文件/ELF/库/输入冻结，后2361保护身份不变，后置只读/18300B真实完整P及actual upper/strict点迟到fixture/STOP/测试/文档，无C++数值后改，全部实际/读者终态。
+
+原CPJ991698B/SHAed3ac26d…42cd3及全部输入/失败/冻结baseline/外置证据不删，不push/reset/clean。新完整窗口/发布交接命令采用未执行null，旧完整比较仍110ms，110−假定50=60<Tc100，H0/source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT及离线禁令保持。完整原因果源50ms/重捕获/及时可达可采用窗/真实命令plant接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline仍未验收。见CONTACT_INITIAL_STRICT_LOWER_TRANSACTION_VALIDATION/EVIDENCE_INDEX。

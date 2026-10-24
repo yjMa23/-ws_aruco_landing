@@ -33,7 +33,7 @@ namespace aruco_precision_landing_cpp::physical_interpolation_offline
 {
 Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point watchdog,const UpperTransform & transform,SupportExecution execution)
 {
-  Result result;result.begin_ms=std::chrono::duration<double,std::milli>(Clock::now()-core).count();std::ostringstream output;const bool deferred=execution==SupportExecution::DeferredSparse;prediction_journal_offline::Writer writer(output,true,deferred);int group=0;
+  Result result;result.begin_ms=std::chrono::duration<double,std::milli>(Clock::now()-core).count();std::ostringstream output;const bool initial=execution==SupportExecution::InitialStrictLower,deferred=execution==SupportExecution::DeferredSparse||initial;prediction_journal_offline::Writer writer(output,true,deferred);int group=0;
   result.lower=-std::numeric_limits<double>::infinity();result.upper=-std::numeric_limits<double>::infinity();
   try {
     if(sign!=-1&&sign!=1) {throw std::invalid_argument("signed owner required");}
@@ -52,7 +52,7 @@ Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point
         writer.write({{"record","lower"},{"group",group},{"leaf",leaf},{"revision",axis.models[leaf].revision},{"q",queries.at(leaf).q},{"admitted",l.admitted},{"reason",l.reason},{"phase_called",l.phase_called},
           {"phase",l.phase_called?native(l.phase):Json(nullptr)},{"bound_raw",l.bound_raw},{"point_interval",intervals(l.point)},{"total_s",l.total_s},
           {"witness",{{"valid",w.valid},{"numeric_gate",w.numeric_gate},{"kind",w.kind},{"point",w.point},{"center",w.center},{"tau",w.tau},{"value",{w.value.lo,w.value.hi}}}}});points[{group,leaf}]=l.point;return l.point;
-      },deferred);
+      },deferred,initial);
       Json families=Json::array();for(;emitted<frame.families().size();++emitted) {const auto & f=frame.families()[emitted];families.push_back({{"id",emitted},{"axis",f.axis},{"columns",f.columns},{"original_rows",f.rows},{"source_group",f.source_group},{"source_leaf",f.source_leaf},{"rows",f.ids}});}
       Json proofs=Json::array();highs[endpoint].resize(axis.models.size());for(const auto & p:r.proofs) {highs[endpoint][p.leaf]=p.upper;proofs.push_back({{"leaf",p.leaf},{"family",p.family},{"rows",p.rows},{"weights",p.weights},{"residual",intervals(p.residual)},{"upper",p.upper}});}
       const auto & s=axis.specs.at(r.lower_leaf);const auto & point=points.at({r.lower_group,r.lower_leaf});const auto elapsed=Interval(axis.origin)+Interval(tau)-Interval(s.reference);const auto q=c::analytic(s,elapsed,0);

@@ -59,11 +59,12 @@ public:
    * @param lower 默认空保持原耦合路径；非空时upper可无点，仅当前最高上界已发现后按需
    * 调用一次，须返回已按完整当前P严格认证的n维精确点外包，失败使整帧失效。
    * @param deferred 默认false保持eager；true仅刷新已认证U最大的叶，未刷新叶保留有效原证书。
+   * @param initial_lower 默认false；true须有lower，在无全局L的首次实际upper后立即付费认证严格点。
    * @return 每个原叶的安全上界及来源严格点，全局gap≤1e−9才tight。
    * @throws runtime_error 原oracle失败/负值/非有限/版本/时钟/资源错误整帧失效。
    */
   Result solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
-    const std::function<std::vector<Interval>(int)> & lower={},bool deferred=false);
+    const std::function<std::vector<Interval>(int)> & lower={},bool deferred=false,bool initial_lower=false);
   bool valid() const {return valid_;}
   const std::vector<Family> & families() const {return families_;}
 private:
