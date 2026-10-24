@@ -2174,3 +2174,19 @@ Fraction完整原行与unitbox残差证书132通过；独立整数有理算术�
 开发/隔离原native7 GTest/1 CTest、新最终16 Python及全仓三包791全通过，无共享C++修改/节点。完整box/版本/非有限/负零与类型、残差、严格一般有理点、错误status/错序/Boolean id/失败bound不消费/时间账与真实夹具回归通过。实际后410保护文件未变，后置只读校验/22456B实际优先门反例、入口STOP与文档；夹具SHAe1343f267c5ac842d4ecb6a1e41983481c1c9112faaa7df0c0cd2dd4aa5f63e0。raw1118568B/SHAf660e7a119da491c55aff9dc1079138136fa72baf57ecb0114642f8cf7c71dde，全部输入/原始输出/费用及旧失败/基准/档案保留，外置retained_evidence不作缓存清理；所有作业终态。
 
 本次无新source/连续窗/命令采用/plant接触反弹/连续驻留或恢复；完整目标与五场景/独立未见controller/失配非对齐/公平baseline仍待验收。原CPJ source193最迟95.515614ms/仅6份50ms及时、原110−假定50=60<Tc100、另160数学窗及不同旧源后0不改写。原约5m/30s/5mm/Tc100/39或42/NMPC/接触/GT合同、全部STOP和离线禁令保持，source/adoptable/fullgoal=false；唯一入口NEXT，证据CONTACT_NATIVE_RESOURCE_AUDIT_VALIDATION/EVIDENCE_INDEX。
+
+## 14.157 整类当前支持：32组有效证书，见证选择与成本停止
+
+aae4a77后先冻CONTACT_CURRENT_COHORT_SUPPORT理论/BUILD：原193整275当前P/171观测/单位盒与原spec/约束版本，6轴完整cohort各p/v/a±共36组1650义务；现场无档案点/λ。新薄适配复用原basis_direction/Frame/demand Backend；continuous_snapshot新增显式held_axes仅供公平旧参考比较，默认旧路径/中点门不变，完整200cell/5mm/任务时钟保持。未改旧support_current/current_ready/append或控制代码。
+
+唯一实际完成32组1294义务，Fraction与另一个不用Fraction的整数幂二读者全核非负原行/box残差外界、当前版本、21严格下界/15phase及全局U/L；31/32紧致。pitch正p组U0.0017667895927437976/L0.0016699994442711252，gap9.679014847267233e−5rad超原1e−9相对门，COHORT_NOT_TIGHT后4组356项不执行。259upper/21lower，44native支持+15phase=59全部保存，没有补跑或截负翻案。
+
+model186/revision34只读根因：原Backend先选择第一个数值可行的槽/重优化点，忽略本组已实付的更好native primal；该native点在完整原P严格可行/numeric门通过，距同组U仅1.1827452908655455e−13，原phase点只得原L。原档案严格点只作后置评价，在同一实际q/c下全89叶最好点距U7.281352712613931e−15；现场未使用、未改写FAIL。该raw负dual0，非负乘子截断不是此失败原因，更非物理不可行证明。见证选择修正尚未实施。
+
+源外的静态冷查询z/roll到done编码前66.215926/65.606950ms，前者已是父全部交付必要下界>25ms；未把math53.37/54.56ms或任何内核当完整源。父launcher含创建/导入/输入/工作/完整raw fsync/退出187.879964ms，exit1：原父汇总对5 done重复axis关键字，TypeError使query_delivery和transaction/completion时钟未落盘，保持null，不能以mtime/0补记。汇总错误已最小修正，完整合成1650、单轴失败、错误boot轴的父路径及句柄关闭通过；原193不重跑，预执行冻结代码/trace保持。
+
+原旧参考全部200cell/Taylor/几何/四球独立通过，理想段仍[0,110ms]。候选少4组且一组松，没有完整新当前盒/三套连续包络或新窗口；没有用旧pitch填洞，也不声称完成了完整窗口改善比较。旧110−假定50=60<Tc100仍失败，实际观测→发布/交接/采用均未执行。固定6进程候选STOP，不调进程数/组序/精度/预算重测、不接完整source/5500/caltest/controller；下个唯一任务从NEXT进入。
+
+开发/空复制隔离21CTest/204GTest、新最终20Python通过；旧owner16/CPJ13显式新worker与codec无跳过，direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6及全仓三包791/0跳过通过，无节点。首次GTest宏同一行编译错、漏动态库环境加载失败、父TypeError及句柄警告原记录保留并修正。实际后2597保护文件不变；后置仅只读/反例/合成与汇总修正/CLI STOP/注释文档，数值C++无后改。19324B完整单叶反例SHA9f7dfd2d…3966e，六原始CPJ2201185B及所有输入/旧失败/基准/档案保留。源码盘满时冻结副本迁外置retained_evidence，1022文件/7001519B逐文件SHA保持且原路径有索引，不删除证据；全部实际/读者终态。
+
+H0/source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/求解与物理接触/GT合同及离线禁令保持；原初态完整观测→命令→plant接触反弹/连续驻留恢复、长失效重捕获、五场景/未见controller/失配非对齐/公平baseline仍未验收。事实/全部SHA见CONTACT_CURRENT_COHORT_SUPPORT_VALIDATION/EVIDENCE_INDEX。

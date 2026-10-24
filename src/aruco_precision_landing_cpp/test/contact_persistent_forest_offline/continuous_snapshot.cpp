@@ -42,16 +42,19 @@ double ideal_gap(const std::array<I,3> & angle,const native_continuous_offline::
 }
 }
 Json continuous_snapshot(const Json & axes,double origin,
-  const native_continuous_offline::Envelope & envelope,bool proof)
+  const native_continuous_offline::Envelope & envelope,bool proof,const Json & held_axes)
 {
   const auto started=std::chrono::steady_clock::now();if(axes.size()!=6 || !std::isfinite(origin)) {throw std::invalid_argument("six complete axes required");}
   if(std::fegetround()!=FE_TONEAREST) {throw std::runtime_error("nearest rounding required");}
   native_continuous_offline::Input input;std::array<double,6> rates{};Json stored_anchor=Json::array();
   const bool current=axes[0]["curve"].value("kind","")=="current_state_taylor";
+  const bool held=!held_axes.is_null();
+  if(held && (!current || !held_axes.is_array() || held_axes.size()!=6)) {throw std::invalid_argument("held current axes required");}
+  std::array<std::array<double,3>,6> held_mean{};
   std::array<std::optional<native_continuous_offline::CurrentStateTaylor>,6> current_states;
   std::array<std::optional<native_continuous_offline::HermiteReference>,6> references;
   const auto nominal=[&](int j,int derivative,I tau) {
-      if(current_states[j]) {return native_continuous_offline::quadratic_reference(current_states[j]->mean_pva(),derivative,
+      if(current_states[j]) {return native_continuous_offline::quadratic_reference(held?held_mean[j]:current_states[j]->mean_pva(),derivative,
           I(origin)+tau-I(axes[j]["current_time"].get<double>()));}
       if(references[j]) {return references[j]->value(derivative,tau);}
       return legacy_nominal(axes[j]["curve"],I(origin)+tau)[derivative];
@@ -70,6 +73,17 @@ Json continuous_snapshot(const Json & axes,double origin,
       for(int d=0;d<3;++d) {bounds[d]={lower[d],upper[d]};}
       current_states[j].emplace(bounds,axes[j].at("physical_jerk_cap").get<double>());
       if(c.at("mean_pva").get<std::array<double,3>>()!=current_states[j]->mean_pva()) {throw std::invalid_argument("current center mismatch");}
+      if(held) {
+        const auto & old=held_axes.at(j);const auto & curve=old.at("curve");
+        if(!old.at("complete").get<bool>() || curve.at("kind")!="current_state_taylor" ||
+          old.at("current_time").get<double>()!=reference || curve.at("reference").get<double>()!=reference ||
+          old.at("physical_jerk_cap").get<double>()!=current_states[j]->jerk_cap()) {throw std::invalid_argument("held clock or physical cap mismatch");}
+        const auto lo=old.at("current_lower").get<std::array<double,3>>(),hi=old.at("current_upper").get<std::array<double,3>>();
+        for(int d=0;d<3;++d) {bounds[d]={lo[d],hi[d]};}
+        const native_continuous_offline::CurrentStateTaylor old_state(bounds,current_states[j]->jerk_cap());
+        held_mean[j]=curve.at("mean_pva").get<std::array<double,3>>();
+        if(held_mean[j]!=old_state.mean_pva()) {throw std::invalid_argument("held center mismatch");}
+      }
       rates[j]=nominal(j,1,I(0.,1.)).magnitude();continue;
     }
     if(c.contains("kind")) {
@@ -106,6 +120,12 @@ Json continuous_snapshot(const Json & axes,double origin,
       for(int j=0;j<6;++j) {for(int d=0;d<3;++d) {
           const I h=I(origin)+I(cell.left,cell.right)-I(axes[j]["current_time"].get<double>());
           cell.error[j][d]=current_states[j]->error(d,h);
+          if(held && held_mean[j]!=current_states[j]->mean_pva()) {
+            // 系数差先外包再求同一多项式，避免两个完整参考相减的区间依赖膨胀。
+            std::array<I,3> delta;for(int k=0;k<3;++k) {delta[k]=I(current_states[j]->mean_pva()[k])-I(held_mean[j][k]);}
+            const I shift=d==0?delta[0]+h*delta[1]+joint_strip_offline::square(h)*delta[2]/I(2.):(d==1?delta[1]+h*delta[2]:delta[2]);
+            cell.error[j][d]=cell.error[j][d]+shift;
+          }
       }}
       native_continuous_offline::state_error_balls(cell,rates[4],rates[5]);
   }}
@@ -123,6 +143,7 @@ Json continuous_snapshot(const Json & axes,double origin,
   Json out={{"rate",{input.roll_rate_max,input.pitch_rate_max}},{"ideal_inside_cells",inside},{"minimum_inside_ideal_gap_m",std::isfinite(best)?Json(best):Json(nullptr)},{"longest_ideal_run_s",longest},{"H_s",0},{"not_reachable_window",true}};
   if(current) {out["kind"]="current_state_taylor";}
   else {out["anchor"]=stored_anchor;out["derivative_cap456"]=input.derivative_cap;}
+  if(held) {out["held_reference_comparison"]=true;}
   if(proof) {out["cells"]=output_cells;}out["whole_s"]=std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();return out;
 }
 }
