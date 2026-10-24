@@ -48,7 +48,8 @@ int Frame::family(int axis,int columns,int rows,const std::vector<int> & ids,int
     if(f.axis==axis&&f.columns==columns&&f.rows==rows&&f.ids==ids) {return static_cast<int>(i);}}
   need(count<256);const int id=families_.size();families_.push_back({axis,columns,rows,group,leaf,ids});factors_.emplace_back();return id;
 }
-Result Frame::solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline)
+Result Frame::solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
+  const std::function<std::vector<Interval>(int)> & lower)
 {
   const auto start=Clock::now();
   try {
@@ -63,7 +64,7 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
       std::size_t families{},points{};int eligible{},family{-1},lower_group{-1},lower_leaf{-1};
       double score{},lower{-std::numeric_limits<double>::infinity()};std::vector<int> rows;std::vector<double> weights;
     };
-    Result out;std::vector<bool> visited(sorted.size(),false);std::map<int,Proof> direct;std::vector<CachedQuery> cached(sorted.size());
+    Result out;std::vector<bool> visited(sorted.size(),false),requested(sorted.size(),false);std::map<int,Proof> direct;std::vector<CachedQuery> cached(sorted.size());
     for(std::size_t i=0;i<sorted.size();++i) {const auto & q=sorted[i];const auto & p=models_[q.leaf].problem;
       out.proofs.push_back(certify(p,q,-1,{},{}));++out.proof_certifications;cached[i].score=score(p,q,{},{});}
     auto refresh=[&]() {
@@ -99,16 +100,23 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
         }
       };
     auto visit=[&](std::size_t index) {
-        within(deadline);need(!visited[index]);const auto & q=sorted[index];const auto data=oracle(q.leaf);need(data.admitted&&data.weights.size()==static_cast<std::size_t>(m+2*n)&&data.point.size()==static_cast<std::size_t>(n));finite(data.weights);
+        within(deadline);need(!visited[index]);const auto & q=sorted[index];const auto data=oracle(q.leaf);need(data.admitted&&data.weights.size()==static_cast<std::size_t>(m+2*n)&&(data.point.size()==static_cast<std::size_t>(n)||(lower&&data.point.empty())));finite(data.weights);
         std::vector<int> rows;std::vector<double> weights;for(int i=0;i<m+2*n;++i) {need(data.weights[i]>=0.);if(data.weights[i]>0.) {rows.push_back(i);weights.push_back(data.weights[i]);}}
         auto source=certify(models_[q.leaf].problem,q,-2,rows,weights);++out.proof_certifications;const int fid=family(first.axis,n,m,rows,group,q.leaf);
-        out.visits.push_back({q.leaf,fid,out.proofs[index].upper,data.weights,data.point});direct[q.leaf]=std::move(source);points_[q.leaf].push_back({group,q.leaf,data.point});visited[index]=true;
+        out.visits.push_back({q.leaf,fid,out.proofs[index].upper,data.weights,data.point});direct[q.leaf]=std::move(source);
+        if(!data.point.empty()) {points_[q.leaf].push_back({group,q.leaf,data.point});}visited[index]=true;
       };
-    refresh();if(out.lower_leaf<0) {visit(0);refresh();}
+    refresh();if(out.lower_leaf<0&&!lower) {visit(0);refresh();}
     while(true) {
       within(deadline);std::size_t top=0;for(std::size_t i=1;i<out.proofs.size();++i) {if(out.proofs[i].upper>out.proofs[top].upper) {top=i;}}
-      out.upper=out.proofs[top].upper;need(out.upper>=out.lower);out.tight=out.upper-out.lower<=1e-9*std::max(1.,std::abs(out.lower));
-      if(out.tight||visited[top]) {break;}visit(top);refresh();
+      out.upper=out.proofs[top].upper;need(out.upper>=out.lower);out.tight=out.lower_leaf>=0&&out.upper-out.lower<=1e-9*std::max(1.,std::abs(out.lower));
+      if(out.tight) {break;}
+      if(!visited[top]) {visit(top);}
+      else if(lower&&!requested[top]) {
+        // 上界不依赖非空点；只有全局gap确实需要该叶时才支付完整严格点证明。
+        const auto & q=sorted[top];auto point=lower(q.leaf);within(deadline);need(point.size()==static_cast<std::size_t>(n));
+        out.lower_requests.push_back({q.leaf,-1,out.proofs[top].upper,{},point});points_[q.leaf].push_back({group,q.leaf,std::move(point)});requested[top]=true;
+      } else {break;}refresh();
     }
     out.math_ms=std::chrono::duration<double,std::milli>(Clock::now()-start).count();if(!out.tight) {valid_=false;}return out;
   } catch(...) {valid_=false;throw;}

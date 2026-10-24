@@ -30,7 +30,7 @@ struct Visit {int leaf{},family{-1};double before{};std::vector<double> weights;
 /** @brief 完整组原叶证明/严格原点来源与所有真实成本计数，不代表源或控制资格。 */
 struct Result
 {
-  std::vector<Proof> proofs;std::vector<Visit> visits;double lower{},upper{},math_ms{};
+  std::vector<Proof> proofs;std::vector<Visit> visits,lower_requests;double lower{},upper{},math_ms{};
   int lower_group{-1},lower_leaf{-1},factorizations{},trials{},negative_rejections{},numeric_rejections{};
   int trial_reuses{},point_dot_calls{},point_reuses{},proof_certifications{};
   bool tight{false};
@@ -56,10 +56,13 @@ public:
    * @param oracle 只在声明的现场访问时调用；原合格λ与已核严格点，失败不重试。
    * @param now 同synchronize的调用秒，必须有效且不回退。
    * @param deadline CPU绝对watchdog；包括全部QR/试算/发现/下界，过期拒绝。
+   * @param lower 默认空保持原耦合路径；非空时upper可无点，仅当前最高上界已发现后按需
+   * 调用一次，须返回已按完整当前P严格认证的n维精确点外包，失败使整帧失效。
    * @return 每个原叶的安全上界及来源严格点，全局gap≤1e−9才tight。
    * @throws runtime_error 原oracle失败/负值/非有限/版本/时钟/资源错误整帧失效。
    */
-  Result solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline);
+  Result solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
+    const std::function<std::vector<Interval>(int)> & lower={});
   bool valid() const {return valid_;}
   const std::vector<Family> & families() const {return families_;}
 private:

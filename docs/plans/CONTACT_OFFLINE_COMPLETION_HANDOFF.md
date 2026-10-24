@@ -1,6 +1,8 @@
 # 当前离线目标交接（2026-10-24）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.149和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.150和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+
+按需严格下界已终态（SYSTEM §14.150）：按需严格下界完整必要筛选通过数学：原275模型/132组/670义务，128次上界、30次下界、11次phase（共44次native），全局最大gap1.417148e−13；两独立算术一致。冷数学74.616491ms>25ms，parent266.008645ms≤450ms，固定冷配置成本FAIL/STOP，不能称源50ms或窗口改善。开发/隔离85 GTest、新23及旧20+18 Python、全仓791测试通过；10344B完整首组/全局成本小夹具保留。唯一真实670/所有读者已结束，无旧worker待poll；raw80983537…66816f，三Fraction报告同ed393091…cb1ae，两整数同82d11367…b0348a。原CPP/真实输入未因成本或读者门修正重跑，全部运行时版本、原失败与小夹具保留，runner已锁。当前只NEXT的原生因果事务复用/增量P/必要证明输出整体合同，不调该冷profile或把phase计数与旧另一backend不完整运行作公平加速。源50ms/实际可采用可达窗/命令接触闭环仍未验收，H0/source/adoptable/fullgoal=false；见CONTACT_DEMAND_WITNESS_SUPPORT_VALIDATION/EVIDENCE_INDEX。
 
 因果提案固定均值已终态（SYSTEM §14.149）：因果缓存提案固定均值规则已STOP：原193仅188/275严格点（门248），全量认证15.145288ms（门10ms）；独立Fraction/整数确认55真实当前行越界、2区间保守拒绝、30缓存缺失/数值不合格，三类完整小反例保留。新默认空只读接口下，两次原194帧37112条非计时记录同原，旧完整792880行/73988支持证书核验通过；开发/隔离116 GTest、新17及旧25+6 Python、全仓791测试通过。源50ms/新窗口/实际命令接触闭环仍未验收。实际默认/hook各194已结束，不poll/重跑；parent10.971260819/11.591176285s，均79帧超50ms，193完整200cell仍110ms理想、假定50后60ms、实际源后0。原stdout、另流79.6MB、运行时源码/依赖/ELF、三类57448B小反例和全部失败原样保留。当前runner已锁；下一只NEXT的上界行族发现/按需严格下界分离合同，所有新点与真实发现计费，不救回固定均值或旧后端FAIL。见CONTACT_JOINT_PROPOSAL_WITNESS_VALIDATION/EVIDENCE_INDEX；H0/source/adoptable/fullgoal=false。
 

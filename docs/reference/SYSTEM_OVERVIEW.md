@@ -2065,3 +2065,18 @@ AGENTS规定在同一已隔离生产树重新colcon build/test/test-result，三
 proposals SHA cf68aa7ae07cb2c367f17a8bb1e25849a1f044d9256709b6ab0fb946ff95e459，三类完整原P小夹具57448B/SHA842a944885933b83977ea9e4ba12cec60add19a5e2fbe58ea5f42b6ba58d1533。运行时原源码/依赖/ELF/所有输入及失败保留，实际后仅加只读检查器/夹具并锁runner；完整证据与命令CONTACT_JOINT_PROPOSAL_WITNESS_VALIDATION/EVIDENCE_INDEX/BUILD。首次getter缺失、运行库加载、两项错误测试期望及旧路径失败均留原日志，无真实重跑翻案。
 
 下一唯一NEXT：先冻上界发现与按需严格下界分离的联合合同，全部当前P/非负/残差/紧致性与真实调用成本不免。原约5m/30s/5mm/Tc100/39或42/NMPC门下观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline尚未完成。H0/source/adoptable/fullgoal=false；全部旧STOP和离线禁令保持。
+
+
+## 14.150 上界行族发现与按需严格下界分离：完整670数学通过，冷成本停止
+
+按需严格下界完整必要筛选通过数学：原275模型/132组/670义务，128次上界、30次下界、11次phase（共44次native），全局最大gap1.417148e−13；两独立算术一致。冷数学74.616491ms>25ms，parent266.008645ms≤450ms，固定冷配置成本FAIL/STOP，不能称源50ms或窗口改善。开发/隔离85 GTest、新23及旧20+18 Python、全仓791测试通过；10344B完整首组/全局成本小夹具保留。
+
+56cf2ef后先冻新理论/BUILD。Frame.solve新增默认空lower callback保持原路径、显式模式才不强制每次upper带点；只有最高上界已发现后确有global gap才请求一次严格点，无点/错版/超期/原失败绝不tight，当前P点不跨代际。旧合成逐数学输出/计数身份保持。新Backend只用原query_slot/HPIPM固定配置、原失败门与WitnessBank/MIX，无LPsolve实测/新profile/重试或旧付费点/λ/owner进producer。
+
+唯一实际670完整exit0，输入原P/q/c/时钟同原b19565b7…9404f，33实际支持backend+11phase=44native；上下界全行非负残差/严格点/当前版本及原固定1e−7评价独立通过。raw1163209B/SHA80983537…66816f，三份Fraction报告同SHAed393091…cb1ae，两份整数报告同SHA82d11367…b0348a。不能用与旧另一backend不同/不完整运行的phase计数差称公平加速。
+
+upper inclusive37.998955ms（含query_slot34.719837及native18.219933），lower inclusive10.318508（含phase6.446215）；math剩26.299028含Frame准备4.685901、QR/刷新/回调编码等，子项不重复相加。parent在math外191.392154ms含快照输入/解析/编码/等待等，不能拆成未测单叶构造或冒充原因果源成本。所有冷构造/慢事务保留，数学74.616491ms超原冻结25ms，固定冷配置STOP并锁runner，不换profile/精度/次数/组顺序或扩5500/窗口/新源/caltest。分离公式是数学原语，失败非物理不可行。
+
+8 CTest/85 GTest两树（新14、原行族21/现场7/槽15/重优化14/缓存7/native7），新初16/最终23 Python、旧20+18及全仓791通过，无节点。实际后仅增加只读成本/真实小夹具、锁runner及修读者signed-zero/bool phase status漏拒；两漏拒先合成复现，原C++和数学公式没改，v2同raw报告逐字节不变。缺API、GTest作用域链接/缺ELF及读者漏洞复现原日志均保留。完整首组/132组成本夹具10344B/SHA7c714c34…413c73不是单例计时复现。
+
+下一唯一NEXT：原生因果事务复用/增量P/必要证明输出的整体合同，保留init/update/重捕获/所有支持/包络/实际输出与源/控制链真实时钟。原193110ms理想、假定50后60ms不足及另冻160ms数学窗/旧实际源后0保持；本次未获得新窗或实际可达采用资格。原约5m/30s/5mm/Tc100/39或42/NMPC门下观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，所有旧STOP/离线禁令保持；完整证据CONTACT_DEMAND_WITNESS_SUPPORT_VALIDATION/EVIDENCE_INDEX。
