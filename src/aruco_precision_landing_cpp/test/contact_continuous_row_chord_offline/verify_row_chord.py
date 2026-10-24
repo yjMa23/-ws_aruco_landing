@@ -9,7 +9,7 @@ old=module('row_chord_demand_math',HERE/'contact_demand_witness_offline/reader.p
 demand=old
 from collections import Counter
 
-def endpoint_audit(data,groups,records,signs=(-1,1,-1,1),upper_check=None):
+def endpoint_audit(data,groups,records,signs=(-1,1,-1,1),upper_check=None,family_check=None):
     models=data['models'];families=[];points={};details=[];pending_u=[];pending_l=[];declared=None;counts=Counter();g=0
     for idx,r in enumerate(records):
         need(g<len(signs),'record group range');qmap={q['leaf']:q for q in groups[g]};kind=r['record']
@@ -46,7 +46,9 @@ def endpoint_audit(data,groups,records,signs=(-1,1,-1,1),upper_check=None):
             fid=p['family']
             if fid>=0:
                 need(type(fid) is int and fid<len(families),'existing family');f=families[fid]
-                need(f['axis']==models[i]['axis'] and f['columns']==models[i]['problem']['columns'] and f['original_rows']==len(models[i]['problem']['b']) and p['rows']==f['rows'],'target full original rows')
+                need(f['axis']==models[i]['axis'] and f['columns']==models[i]['problem']['columns'] and f['original_rows']==len(models[i]['problem']['b']),'target full original family')
+                if family_check:family_check(models[i],qmap[i],f,p)
+                else:need(p['rows']==f['rows'],'target full original rows')
             elif fid==-2:need(i in events and list(zip(p['rows'],p['weights']))==[(k,w) for k,w in enumerate(events[i]['weights']) if w>0],'direct current certificate')
             else:need(fid==-1 and p['rows']==p['weights']==[],'zero original unit box')
             high.append(demand.certificate(models[i],qmap[i],p))

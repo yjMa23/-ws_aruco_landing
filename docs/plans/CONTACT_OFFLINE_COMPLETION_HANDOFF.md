@@ -1,8 +1,16 @@
 # 当前离线目标交接（2026-10-25）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.167和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.168和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c/e6f0497；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
-最新必要成本与原射线池静态审计已终态（SYSTEM §14.167）：原53.200142ms账本删去全部join后仍39.476574ms；全部Frame/provider及join后免费保留Backend/owner仍28.113714ms；全部native solve及join后免费仍32.906309ms。不是新运行下界/可删必要工作，已有缓存不算新优化。先冻理论/BUILD后仅对原275/P/单位盒/版本/物理噪声频域先验/171观测/旧参考的173真实upper，按原owner因果前缀精确理想α优化非负原权重射线；原最终严格L只诊断，当前upper后才登记，未借未来或重跑任何LP/源。独立加权中位数/左右导数和原P全残差两复制报告SHA3bbbb4a9…14892，z1/49、roll0/58、pitch0/60与固定α1覆盖相同，最乐观剩余28.113714ms>25，固定类STOP/CLI锁定，不做C++/接Frame/source/cal/controller或调α/池/来源/顺序/阈值翻案。
+最新原行非负展开执行已终态（SYSTEM §14.168）：理论/BUILD先冻，原275/P/单位盒/171观测/物理噪声频域先验/版本/旧参考不改，无档案λ/point/L。原QR按当前q/P求有符号族系数，负项完整由当前精确反向原行/四行恒等式另三原行承载，全部rhs/原box残差付费，默认旧模式不改，不剪负。唯一24/1100/550完整，617个最终负项展开证明、6570局部准备/9610负族试算/0不支持；16次本次native稀疏全选用、原负dual0，upper173→77/native40→26/lower12含10phase，发现减少门与原1e−9/50e−6/同cell4.992745mm/5mm及.5mm门过，两复制报告SHA4e061a87…53647。
+
+完整core44.690140ms>25、DOM127.983015/内部172.673155/含fsync退出217.516463/外264.179878ms、准备5108.995200ms及所有慢owner/输出全留，固定本次执行STOP/CLI锁定，不调局部/表示/排序/精度/线程/阈值重测，不接完整源/cal/controller。最慢pitch负25.110003ms，Frame扣Backend/provider11.922025ms，owner外Frame6.129220ms，join后13.784685ms未细分；不是纯编码或可删工作。只读反事实仅join后免费仍30.905455ms，全部Frame其他及join后免费保留Backend/owner其余则18.293902ms；下一只NEXT先冻保持数值/原证明义务的完整执行成本合同、核对舍入邻点/展开分配/拥有对象复制和输出等价性再有限组合实施，不再搜数学参数，不借档案/缩误差球/删必要工作。
+
+两树31CTest/307GTest、新27/旧9读者/11模块及全仓791零跳过通过，无节点，Backend/solver/生产不改；旧默认报告SHA8b3ef024…bfa48保持。初次测试括号编译失败留证修正，真正实测未重跑，收尾仅加强原族类型门，bool不冒充0号来源，前后两复制同SHA。1055冻结文件/2416保护身份不变/434 C++及CMake无后改，raw861966B/SHA9526e49d…c6c3c、46864B完整P/原native来源与反向/四行展开迟到fixture及原全失败/输入/冻结baseline/外置证据保留，见CONTACT_COMPLETED_ORIGINAL_FAMILY_VALIDATION/EVIDENCE_INDEX。全部作业终态，新完整窗/发布交接采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false，原因果源50ms/长失效重捕获/及时可达采用/真实命令接触反弹驻留恢复及五场景/未见controller/失配非对齐/baseline未验收，原物理/GT/离线禁令保持。
+
+以下为历史交接，当前下一任务只见NEXT开头。
+
+历史必要成本与原射线池静态审计已终态（SYSTEM §14.167）：原53.200142ms账本删去全部join后仍39.476574ms；全部Frame/provider及join后免费保留Backend/owner仍28.113714ms；全部native solve及join后免费仍32.906309ms。不是新运行下界/可删必要工作，已有缓存不算新优化。先冻理论/BUILD后仅对原275/P/单位盒/版本/物理噪声频域先验/171观测/旧参考的173真实upper，按原owner因果前缀精确理想α优化非负原权重射线；原最终严格L只诊断，当前upper后才登记，未借未来或重跑任何LP/源。独立加权中位数/左右导数和原P全残差两复制报告SHA3bbbb4a9…14892，z1/49、roll0/58、pitch0/60与固定α1覆盖相同，最乐观剩余28.113714ms>25，固定类STOP/CLI锁定，不做C++/接Frame/source/cal/controller或调α/池/来源/顺序/阈值翻案。
 
 只读原行族91096目标行义务中78902精确相邻反向，余12194可由四原行每列精确两两抵消后另三行表达负原行，2448不同模型/行无未匹配；未计算新查询权重/性能，不授紧致性资格。下一只NEXT先冻该原实际行族逐权重方向适配/原行非负展开合同，保留原缓存/native/strict/默认路径，计入真实rhs和全box残差，原全部数学/物理/成本门不变，不剪负或借档案。
 

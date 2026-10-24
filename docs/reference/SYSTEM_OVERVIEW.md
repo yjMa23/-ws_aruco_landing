@@ -2333,3 +2333,20 @@ z覆盖1/49、roll0/58、pitch0/60，均未达预冻50%，x/y/yaw0/2；与固定
 两树新28Python、旧8读者模块/11模块和全仓三包791零错误失败跳过通过，无节点；C++未改，17d676c已验的两树30CTest/294GTest基础保持。初次首组乱序缺漏及读者模块命名冲突保留日志/源码，修正入口与命名后通过，有限实际审计未重跑；BUILD链接在编码前修正并保留原hash。1040文件/原P/raw/report冻结，后2401保护身份不变，射线/读者数学与audit函数前缀无后改；后置仅来源元数据类型门加强/CLI STOP/回归/14368B完整P前缀池失败fixture/只读结构/文档，429个C++/CMake身份不变，所有作业终态。ray_audit.json342319B/SHAe464feae…cd500和全部原输入/失败/冻结baseline/外置证据保留，不push/reset/clean，见CONTACT_CAUSAL_RAY_POOL_AUDIT_VALIDATION/EVIDENCE_INDEX。
 
 source/adoptable/fullgoal=false，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT及离线禁令保持。原因果全源50ms/长失效重捕获/及时可达采用/真实命令四态交接Terminal NMPC接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline未验收，不以WAIT/拒绝COMMIT/安全退出代成功。
+
+
+## 14.168 原行非负展开617份证明与发现减少通过，完整44.690ms失败停止
+
+e6f0497后先冻CONTACT_COMPLETED_ORIGINAL_FAMILY/BUILD，原193完整275/P/单位盒/spec/171观测/版本/噪声频域物理先验/旧参考/[155,160]ms/12owner不改，输入仍SHA407112a9…ff0ca，无档案λ/point/L。Frame显式complete_signed默认false，保留原薄QR/缓存；负族系数完整由当前精确反向原行或四行每列成对相消后另三原行承载，原rhs全付费/重行按序累加，最后原P/box非负/全残差认证。不以浮点和==0判恒等式，不截负，不删不支持模型/原约束；原同步清缓存和时钟/版本/失败锁存不变。physical显式CompletedFamily沿deferred/sparse，无初L变化，旧默认与Backend/solver/生产控制保持。共享读者默认空family钩子仍走原所有来源/严格点/非负/残差门。
+
+唯一24/1100/550完整，617个最终证明实际有负项展开，6570次局部准备/9610负族试算/0不支持。16次本次native均形成正权重稀疏证明并选用，原raw/numeric/状态保留，原生负dual0。两复制Fraction完整当前P/q/版本/原族来源/精确反向和四行/按序累加及非负残差、严格POINT/MIX/phase及80位物理包络/几何报告同SHA4e061a87…53647，同一独立于C++读者算法不称两种算法。actual upper173→77（少55.49%）、native40→26（少35%，16支持+10phase）、lower12，过冻结upper129/native30门；分解13953→7530/试算24801→11329，全部发现/来源实际付费。
+
+全局1e−9/每符号连续50e−6通过，最大连续诊断2.070402e−12，同参考必要cell5.896604099→4.992744821mm，过5mm/.5mm门，与旧已付物理LP基本同，不是新完整窗/物理可行证明。完整core44.690140ms>25 FAIL，DOM127.983015/内部172.673155/含fsync退出217.516463/完整父264.179878ms，静态准备5108.995200ms及所有慢owner/初始化/实际输出保留。主分区5.449513+25.352601+.103341+13.784685ms闭合，最慢pitch负25.110003ms，Frame18.980783/Backend6.715169（native2.828082）/provider .343589ms；Frame扣Backend/provider11.922025ms，owner外Frame6.129220ms。join后未细分，不称全为编码或可删，并行墙钟不相加。单次55.477→44.690ms不代表源时限分布。
+
+数学与发现减少有实质收益，完整成本仍不通过，development=false/固定本次执行STOP/CLI锁定，不调局部/表示/排序/精度/线程/阈值重测，不接完整源/cal/test/controller，失败非物理不可行证明。只读新账本：仅join后免费仍30.905455ms；全部Frame其他及join后免费、保留Backend/owner其余则18.293902ms；只是代数反事实，不是新时延/资格。下一只NEXT先冻保持数值结果和原证明义务的执行合同，核对舍入邻点/展开分配/拥有对象复制及完整输出等价性，再有限组合成本实施，不重搜数学参数或删必要工作。
+
+两树31CTest/307GTest，新最终27Python、旧9读者/11模块和全仓三包791零错误失败跳过通过，无节点。覆盖原2/7维支持/减少合成发现、完整三rhs/浮点假零拒绝/不支持回原发现/重复合并/溢出非有限/错版CPU/FTZ/乱序陈旧/求解失败/新generation变P清缓存、完整275和坏轴保留10owner/伪造来源残差/真实迟到与STOP。初次测试namespace缺括号编译日志保留，修正测试后完整过，实际未重跑；收尾只加强新原族来源类型门，bool不冒充0号来源，加强前后两复制同原报告SHA。旧默认原实际报告仍SHA8b3ef024…bfa48。
+
+实际前1055源/ELF/库/input/flags/link冻结，后2416保护身份不变，434 C++/CMake无后改；后置仅只读账本/46864B完整目标及来源P、原upper/native与单反向/四行展开迟到fixture/STOP/类型门/测试/文档，全部实际/读者终态。CPJ726记录/861966B/SHA9526e49d…c6c3c及原全部输入/失败/冻结baseline/外置证据保留，不push/reset/clean；见CONTACT_COMPLETED_ORIGINAL_FAMILY_VALIDATION/EVIDENCE_INDEX。
+
+新完整200cell/窗口/观测发布/交接/命令采用未执行null，旧完整110ms，110−假定50=60<Tc100，source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT及离线禁令不变。完整源50ms/长失效重捕获/及时可达可采用/真实命令四态交接Terminal NMPC接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline未验收，不以WAIT/拒绝COMMIT/安全退出代成功。

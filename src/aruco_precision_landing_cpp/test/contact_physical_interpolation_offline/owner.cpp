@@ -33,7 +33,7 @@ namespace aruco_precision_landing_cpp::physical_interpolation_offline
 {
 Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point watchdog,const UpperTransform & transform,SupportExecution execution)
 {
-  Result result;result.begin_ms=std::chrono::duration<double,std::milli>(Clock::now()-core).count();std::ostringstream output;const bool initial=execution==SupportExecution::InitialStrictLower,deferred=execution==SupportExecution::DeferredSparse||initial;prediction_journal_offline::Writer writer(output,true,deferred);int group=0;
+  Result result;result.begin_ms=std::chrono::duration<double,std::milli>(Clock::now()-core).count();std::ostringstream output;const bool initial=execution==SupportExecution::InitialStrictLower,completed=execution==SupportExecution::CompletedFamily,deferred=execution==SupportExecution::DeferredSparse||initial||completed;prediction_journal_offline::Writer writer(output,true,deferred);int group=0;
   result.lower=-std::numeric_limits<double>::infinity();result.upper=-std::numeric_limits<double>::infinity();
   try {
     if(sign!=-1&&sign!=1) {throw std::invalid_argument("signed owner required");}
@@ -52,15 +52,16 @@ Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point
         writer.write({{"record","lower"},{"group",group},{"leaf",leaf},{"revision",axis.models[leaf].revision},{"q",queries.at(leaf).q},{"admitted",l.admitted},{"reason",l.reason},{"phase_called",l.phase_called},
           {"phase",l.phase_called?native(l.phase):Json(nullptr)},{"bound_raw",l.bound_raw},{"point_interval",intervals(l.point)},{"total_s",l.total_s},
           {"witness",{{"valid",w.valid},{"numeric_gate",w.numeric_gate},{"kind",w.kind},{"point",w.point},{"center",w.center},{"tau",w.tau},{"value",{w.value.lo,w.value.hi}}}}});points[{group,leaf}]=l.point;return l.point;
-      },deferred,initial);
+      },deferred,initial,completed);
       Json families=Json::array();for(;emitted<frame.families().size();++emitted) {const auto & f=frame.families()[emitted];families.push_back({{"id",emitted},{"axis",f.axis},{"columns",f.columns},{"original_rows",f.rows},{"source_group",f.source_group},{"source_leaf",f.source_leaf},{"rows",f.ids}});}
-      Json proofs=Json::array();highs[endpoint].resize(axis.models.size());for(const auto & p:r.proofs) {highs[endpoint][p.leaf]=p.upper;proofs.push_back({{"leaf",p.leaf},{"family",p.family},{"rows",p.rows},{"weights",p.weights},{"residual",intervals(p.residual)},{"upper",p.upper}});}
+      Json proofs=Json::array();highs[endpoint].resize(axis.models.size());for(const auto & p:r.proofs) {highs[endpoint][p.leaf]=p.upper;Json proof={{"leaf",p.leaf},{"family",p.family},{"rows",p.rows},{"weights",p.weights},{"residual",intervals(p.residual)},{"upper",p.upper}};if(completed) {proof["signed_weights"]=p.signed_weights;}proofs.push_back(std::move(proof));}
       const auto & s=axis.specs.at(r.lower_leaf);const auto & point=points.at({r.lower_group,r.lower_leaf});const auto elapsed=Interval(axis.origin)+Interval(tau)-Interval(s.reference);const auto q=c::analytic(s,elapsed,0);
       Interval value=Interval(sign)*(Interval(s.offset)-n::quadratic_reference(axis.mean,0,Interval(tau)))+c::remainder(s,elapsed)+Interval(2e-10);
       for(std::size_t k=0;k<q.size();++k) {value=value+Interval(sign)*q[k]*point[k];}result.lower=std::max(result.lower,value.lo);
-      writer.write({{"record","group"},{"id",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"families_added",families},{"visits",events(r.visits)},{"lower_requests",events(r.lower_requests)},
+      Json group_record={{"record","group"},{"id",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"families_added",families},{"visits",events(r.visits)},{"lower_requests",events(r.lower_requests)},
         {"proofs",proofs},{"upper",r.upper},{"lower",r.lower},{"lower_group",r.lower_group},{"lower_leaf",r.lower_leaf},{"analytic_lower_interval",{value.lo,value.hi}},{"tight",r.tight},
-        {"math_ms",r.math_ms},{"factorizations",r.factorizations},{"trials",r.trials}});++group;if(!r.tight) {throw std::runtime_error("ENDPOINT_NOT_TIGHT");}
+        {"math_ms",r.math_ms},{"factorizations",r.factorizations},{"trials",r.trials}};
+      if(completed) {group_record["completion_preparations"]=r.completion_preparations;group_record["completed_trials"]=r.completed_trials;group_record["completion_rejections"]=r.completion_rejections;}writer.write(std::move(group_record));++group;if(!r.tight) {throw std::runtime_error("ENDPOINT_NOT_TIGHT");}
     }
     for(std::size_t leaf=0;leaf<axis.models.size();++leaf) {const double M=axis.curvature.at(leaf),U=c::maximum(highs[0][leaf],highs[1][leaf],M,Interval(axis.b)-Interval(axis.a));result.upper=std::max(result.upper,U);++result.curves;
       writer.write({{"record","physical_interpolation"},{"leaf",leaf},{"id",axis.models[leaf].id},{"revision",axis.models[leaf].revision},{"curvature",M},{"upper",U}});}

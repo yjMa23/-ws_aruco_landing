@@ -1,6 +1,7 @@
 // Copyright 2026 user
 // SPDX-License-Identifier: Apache-2.0
 #include "kernel.hpp"
+#include "completion.hpp"
 #include <algorithm>
 #include <cfenv>
 #include <set>
@@ -49,7 +50,7 @@ int Frame::family(int axis,int columns,int rows,const std::vector<int> & ids,int
   need(count<256);const int id=families_.size();families_.push_back({axis,columns,rows,group,leaf,ids});factors_.emplace_back();return id;
 }
 Result Frame::solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
-  const std::function<std::vector<Interval>(int)> & lower,bool deferred,bool initial_lower)
+  const std::function<std::vector<Interval>(int)> & lower,bool deferred,bool initial_lower,bool complete_signed)
 {
   const auto start=Clock::now();
   try {
@@ -62,7 +63,7 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
     struct CachedQuery
     {
       std::size_t families{},points{};int eligible{},family{-1},lower_group{-1},lower_leaf{-1};
-      double score{},lower{-std::numeric_limits<double>::infinity()};std::vector<int> rows;std::vector<double> weights;
+      double score{},lower{-std::numeric_limits<double>::infinity()};std::vector<int> rows;std::vector<double> weights,signed_weights;
     };
     Result out;std::vector<bool> visited(sorted.size(),false),requested(sorted.size(),false);std::map<int,Proof> direct;std::vector<CachedQuery> cached(sorted.size());
     for(std::size_t i=0;i<sorted.size();++i) {const auto & q=sorted[i];const auto & p=models_[q.leaf].problem;
@@ -84,13 +85,21 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
               for(int j=0;j<k;++j) {factor.usable=factor.usable&&factor.r(j,j)!=0.;}
               it=cache.emplace(q.leaf,std::move(factor)).first;++out.factorizations;
             }
-            ++out.trials;const auto & factor=it->second;if(!factor.usable) {++out.numeric_rejections;continue;}
+            ++out.trials;auto & factor=it->second;if(!factor.usable) {++out.numeric_rejections;continue;}
             Eigen::Map<const Eigen::VectorXd> direction(q.q.data(),n);Eigen::VectorXd lambda=factor.r.triangularView<Eigen::Upper>().solve(factor.q.transpose()*direction);
-            if(!lambda.allFinite()) {++out.numeric_rejections;continue;}if(lambda.minCoeff()<0.) {++out.negative_rejections;continue;}
-            std::vector<double> candidate(lambda.data(),lambda.data()+lambda.size());const double value=score(p,q,f.ids,candidate);
-            if(std::isfinite(value)&&value<saved.score) {saved.score=value;saved.family=id;saved.rows=f.ids;saved.weights=std::move(candidate);changed=true;}
+            if(!lambda.allFinite()) {++out.numeric_rejections;continue;}const bool negative=lambda.minCoeff()<0.;
+            if(negative&&!complete_signed) {++out.negative_rejections;continue;}
+            std::vector<double> candidate(lambda.data(),lambda.data()+lambda.size()),signed_weights;std::vector<int> rows=f.ids;
+            if(negative) {++out.completed_trials;
+              if(!factor.completion_ready) {for(int row:f.ids) {within(deadline);factor.opposites.push_back(opposite_rows(p,row));}factor.completion_ready=true;++out.completion_preparations;}
+              const auto expanded=expand_rows(f.ids,candidate,factor.opposites);if(!expanded.valid) {++out.completion_rejections;continue;}
+              signed_weights=candidate;rows=expanded.rows;candidate=expanded.weights;
+            }
+            const double value=score(p,q,rows,candidate);
+            if(std::isfinite(value)&&value<saved.score) {saved.score=value;saved.family=id;saved.rows=std::move(rows);saved.weights=std::move(candidate);saved.signed_weights=std::move(signed_weights);changed=true;}
           }
           saved.families=families_.size();if(changed) {auto proof=certify(p,q,saved.family,saved.rows,saved.weights);++out.proof_certifications;
+            proof.signed_weights=saved.signed_weights;
             if(proof.upper<out.proofs[index].upper) {out.proofs[index]=std::move(proof);}}
           }
           if(direct.count(q.leaf)&&direct.at(q.leaf).upper<out.proofs[index].upper) {out.proofs[index]=direct.at(q.leaf);}

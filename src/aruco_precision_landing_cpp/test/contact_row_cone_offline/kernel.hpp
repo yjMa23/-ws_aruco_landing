@@ -24,7 +24,7 @@ struct Oracle {bool admitted{false};std::vector<double> weights;std::vector<Inte
 /** @brief 现场原行族；负source_group表示公开原末两行的解析初始族。 */
 struct Family {int axis{},columns{},rows{},source_group{-1},source_leaf{-1};std::vector<int> ids;};
 /** @brief 原行非负证书，family=-1为零，-2为本组本叶原发现直接证书。 */
-struct Proof {int leaf{},family{-1};std::vector<int> rows;std::vector<double> weights;std::vector<Interval> residual;double upper{};};
+struct Proof {int leaf{},family{-1};std::vector<int> rows;std::vector<double> weights;std::vector<Interval> residual;double upper{};std::vector<double> signed_weights;};
 /** @brief 已付发现及新族ID；原点由(source_group,leaf)唯一定位。 */
 struct Visit {int leaf{},family{-1};double before{};std::vector<double> weights;std::vector<Interval> point;};
 /** @brief 完整组原叶证明/严格原点来源与所有真实成本计数，不代表源或控制资格。 */
@@ -33,6 +33,7 @@ struct Result
   std::vector<Proof> proofs;std::vector<Visit> visits,lower_requests;double lower{},upper{},math_ms{};
   int lower_group{-1},lower_leaf{-1},factorizations{},trials{},negative_rejections{},numeric_rejections{};
   int trial_reuses{},point_dot_calls{},point_reuses{},proof_certifications{};
+  int completion_preparations{},completed_trials{},completion_rejections{};
   bool tight{false};
 };
 /** @brief 当前P上的原行族适配核；失效清空资格，较高generation/严格向前观测才恢复。 */
@@ -60,15 +61,16 @@ public:
    * 调用一次，须返回已按完整当前P严格认证的n维精确点外包，失败使整帧失效。
    * @param deferred 默认false保持eager；true仅刷新已认证U最大的叶，未刷新叶保留有效原证书。
    * @param initial_lower 默认false；true须有lower，在无全局L的首次实际upper后立即付费认证严格点。
+   * @param complete_signed 默认false；true将负族系数完整展开到当前精确反向原行，仍重核全部残差。
    * @return 每个原叶的安全上界及来源严格点，全局gap≤1e−9才tight。
    * @throws runtime_error 原oracle失败/负值/非有限/版本/时钟/资源错误整帧失效。
    */
   Result solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
-    const std::function<std::vector<Interval>(int)> & lower={},bool deferred=false,bool initial_lower=false);
+    const std::function<std::vector<Interval>(int)> & lower={},bool deferred=false,bool initial_lower=false,bool complete_signed=false);
   bool valid() const {return valid_;}
   const std::vector<Family> & families() const {return families_;}
 private:
-  struct Factor {bool usable{false};Eigen::MatrixXd q,r;};
+  struct Factor {bool usable{false},completion_ready{false};Eigen::MatrixXd q,r;std::vector<std::vector<int>> opposites;};
   struct Point {int group{},leaf{};std::vector<Interval> coordinates;};
   int family(int axis,int columns,int rows,const std::vector<int> & ids,int group,int leaf);
   bool valid_{false};std::uint64_t generation_{};int last_group_{-1};

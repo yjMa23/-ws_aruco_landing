@@ -43,8 +43,8 @@ def upper(model,query,record):
     need(record['weights']==expected,'actual transformed weights or unchanged fallback')
 
 
-def audit(root,input_path,actual,record_transform=None):
-    result=physical.audit(root,input_path,actual,upper_check=upper,record_transform=record_transform)
+def audit(root,input_path,actual,record_transform=None,family_check=None):
+    result=physical.audit(root,input_path,actual,upper_check=upper,record_transform=record_transform,family_check=family_check)
     with (actual/'raw.cpj').open('rb')as f:records=[r for _,_,r in cpj.records(f)]
     if record_transform:records=[record_transform(r)for r in records]
     if records[0]['record']!='setup':return result

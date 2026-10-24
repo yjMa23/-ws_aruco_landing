@@ -44,12 +44,12 @@ Axis prepare(const Json & data,const Json & reference,double origin,double a,dou
 /** @brief 本次实际upper返回后的显式变换；默认空不改变旧路径，返回元数据须完整付费记录。 */
 using UpperTransform=std::function<Json(int,const std::vector<double> &,d::Upper &,d::Clock::time_point)>;
 /** @brief 默认保留eager旧日志；显式离线组合仅延迟族求值并无损编码实际权重。 */
-enum class SupportExecution {Eager,DeferredSparse,InitialStrictLower};
+enum class SupportExecution {Eager,DeferredSparse,InitialStrictLower,CompletedFamily};
 /**
  * @brief 独占Backend/Frame求同符号a后b两完整组和物理插值，独立CPJ保存所有失败前缀。
  * @param axis 不可变当前完整P；sign仅±1；core/watchdog为共同单调CPU时钟。
  * @param transform 默认空保持旧行为；显式回调仅处理本次upper，不可借归档点/λ或跳过Frame认证。
- * @param execution 默认Eager；DeferredSparse延迟族/无损日志，InitialStrictLower另在首次发现付严格L，全部成本入原时钟。
+ * @param execution 默认Eager；DeferredSparse延迟族/无损日志，InitialStrictLower另在首次发现付严格L，CompletedFamily显式启用原行非负展开，全部成本入原时钟。
  * @return 完整支持或complete=false，包含全部实际调用/原日志/起止；无控制副作用。
  * @note 每线程检查RNE/FTZ/DAZ；不共享可变native工作空间，不重试失败或丢慢样本。
  */

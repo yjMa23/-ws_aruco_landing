@@ -20,7 +20,7 @@ def streams(records):
     tail=records[i:];need(len(tail) in (1,2) and tail[-1]['record']=='summary' and (len(tail)==1 or tail[0]['record']=='comparison'),'single aggregate after all owners');return out
 
 
-def owner_audit(data,axis,sign,records,upper_check=None):
+def owner_audit(data,axis,sign,records,upper_check=None,family_check=None):
     models=data['axes'][axis]['models'];ref=data['reference_axes'][axis]['curve'];mean=ref['mean_pva'];origin=data['origin'];a,b=data['a'],data['b'];cm=cohort.continuous.current_math;geom=cohort.continuous.geometry;v=geom.iv;bounds=geom.bounds
     directions=[r for r in records if r['record']=='directions'];need(len(directions)==2,'two signed endpoint groups');expected=[]
     for group,r in enumerate(directions):
@@ -31,7 +31,7 @@ def owner_audit(data,axis,sign,records,upper_check=None):
             need(F(q['pad'])>=required and F(q['pad'])-required<F(1e-7),'original physical frequency and rounding pad');exact=F(q['pad'])+sign*(F(spec['offset'])-reference[0])
             queries.append(dict(leaf=leaf,id=m['id'],revision=m['revision'],q=q['q'],pad=q['pad'],constant_exact=str(exact)))
         expected.append(queries)
-    endpoint=[r for r in records if r['record'] in ('directions','upper','lower','group')];proof=row.endpoint_audit(dict(models=models,axis=axis),expected,endpoint,signs=(sign,sign),upper_check=upper_check);points={}
+    endpoint=[r for r in records if r['record'] in ('directions','upper','lower','group')];proof=row.endpoint_audit(dict(models=models,axis=axis),expected,endpoint,signs=(sign,sign),upper_check=upper_check,family_check=family_check);points={}
     for r in endpoint:
         if r['record']=='lower':points[r['group'],r['leaf']]=row.old.lower(models[r['leaf']],expected[r['group']][r['leaf']],r)
     groups=[r for r in records if r['record']=='group'];lower=None
@@ -77,18 +77,18 @@ def diagnostics(parts,timing,summary):
     return dict(before_first_owner_ms=first,parallel_owners_wall_ms=last-first,after_last_owner_to_join_ms=joined-last,after_join_to_complete_flush_ms=timing['core_inclusive_ms']-joined,per_owner=owners,overlapping_owner_elapsed_values_must_not_be_added_to_core=True,max_residual_l1_upper_by_axis=residuals,actual_backend_negative_duals=negative)
 
 
-def audit(root,input_path,actual,upper_check=None,record_transform=None):
+def audit(root,input_path,actual,upper_check=None,record_transform=None,family_check=None):
     data=json.loads(input_path.read_bytes());finite_tree(data);need(same(data,prepared(root)),'original all275 model physical reference whitelist')
     with (actual/'raw.cpj').open('rb')as f:records=[r for _,_,r in cpj.records(f)]
     if record_transform:records=[record_transform(r)for r in records]
     if any(r['record']=='failure'for r in records):return dict(pass_math=False,complete=False,development_pass=False,source_gate_pass=False,adoptable=False,full_offline_goal_pass=False)
     parts=streams(records);summary=records[-1]
     if not all(clock['complete']for part,clock in parts):
-        verified=[dict(owner=id,proof=owner_audit(data,id//2,id%2*2-1,part,upper_check=upper_check)['counts'])for id,(part,clock)in enumerate(parts)if clock['complete']]
+        verified=[dict(owner=id,proof=owner_audit(data,id//2,id%2*2-1,part,upper_check=upper_check,family_check=family_check)['counts'])for id,(part,clock)in enumerate(parts)if clock['complete']]
         timing=json.loads((actual/'native.stderr').read_bytes());runner=json.loads((actual/'runner.json').read_bytes());launcher=json.loads((actual/'launcher.json').read_bytes());cost,durations=clocks(parts,timing,runner,launcher,summary,False,False)
         need(summary['all_owners_complete'] is False and summary['math_gate'] is False and summary['improvement_gate'] is False and all(summary[k]is False for k in ('source_gate_pass','adoptable','full_offline_goal_pass')),'partial failure cannot qualify')
         return dict(pass_math=False,complete=False,verified_complete_owners=verified,failures=[part[-1]for part,clock in parts if not clock['complete']],failed_owner_partial_prefix_certified=False,owner_durations_ms=durations,cost_gate=cost,development_pass=False,source_gate_pass=False,adoptable=False,full_offline_goal_pass=False)
-    outputs=[owner_audit(data,id//2,id%2*2-1,part,upper_check=upper_check)for id,(part,clock)in enumerate(parts)];comp=records[-2];upper=[[outputs[2*j+k]['upper']for k in range(2)]for j in range(6)];lower=[[outputs[2*j+k]['lower']for k in range(2)]for j in range(6)]
+    outputs=[owner_audit(data,id//2,id%2*2-1,part,upper_check=upper_check,family_check=family_check)for id,(part,clock)in enumerate(parts)];comp=records[-2];upper=[[outputs[2*j+k]['upper']for k in range(2)]for j in range(6)];lower=[[outputs[2*j+k]['lower']for k in range(2)]for j in range(6)]
     need([[F(v)for v in pair]for pair in comp['upper']]==upper and [[F(v)for v in pair]for pair in comp['lower']]==lower,'global six-axis signed bounds');math_gate=True
     for j in range(6):
         for k in range(2):
