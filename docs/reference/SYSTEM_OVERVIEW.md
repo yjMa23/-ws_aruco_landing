@@ -2288,3 +2288,16 @@ d6ae1b3后先冻CONTACT_DEFERRED_SUPPORT_TRANSACTION/BUILD，原275全P/单位�
 两树28CTest/272GTest、新最终18Python、旧23+26+20+20+27/11模块及全仓791零错误失败跳过通过，无节点。覆盖首次认证反例/每叶一次/失败/负值/错版/超时上界返回不得调用lower/乱序/陈旧/新generation重付、全275与坏轴、严格点/元数据伪造及真实迟到/STOP，默认旧raw报告SHA1a5c0b68…d4694保持。本轮前置无测试失败。实际前1020文件/ELF/库/输入冻结，后2361保护身份不变，后置只读/18300B真实完整P及actual upper/strict点迟到fixture/STOP/测试/文档，无C++数值后改，全部实际/读者终态。
 
 原CPJ991698B/SHAed3ac26d…42cd3及全部输入/失败/冻结baseline/外置证据不删，不push/reset/clean。新完整窗口/发布交接命令采用未执行null，旧完整比较仍110ms，110−假定50=60<Tc100，H0/source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT及离线禁令保持。完整原因果源50ms/重捕获/及时可达可采用窗/真实命令plant接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline仍未验收。见CONTACT_INITIAL_STRICT_LOWER_TRANSACTION_VALIDATION/EVIDENCE_INDEX。
+
+
+## 14.165 原行对提案全证书有效，但覆盖和39.848ms成本失败停止
+
+302eef8后先冻CONTACT_PAIRED_BASIS_PROPOSAL/BUILD，保持原193全275/P/单位盒/spec/171观测/噪声频域物理先验/版本/旧参考/[155,160]ms/固定12owner，输入仍SHA407112a9…ff0ca，无档案point/λ/L。仅在离线test新增精确相反原行及单位盒最紧rhs归属、固定半宽数值缩放/列主元QR取n对；按当前q求有符号项，负项完整由反向原行承载，原全P/box重核非负证书残差，不截负，不删4352未配对行。共享Frame/Backend/solver/生产控制未改。
+
+唯一实际550次准备全数值满秩、无单位盒回退，24组/1100提案/550真实物理连续外界全部完整有效。两复制Fraction原行/精确秩/当前q和版本/缩放/符号/非负残差及父实际严格LP点、80位连续几何报告同SHAf2bff2e5…c5f7cd，同一个独立于C++的读者算法不称两种算法。父同组全局L只在读者作诊断，无运行注入；相对全局L的单叶负gap可有效，不将LP点当真实物理轨迹。173原实际上界请求中z覆盖2/49、roll13/58、pitch17/60，各未过预冻50%；x/y/yaw各0/2，不表示在线避免了任何调用。最差z负第二端点leaf14高于同组L约62.218412mm，新同cell预算71.991276439mm，旧5.896604099mm/原已付物理LP4.992744821mm，紧致性未改善。
+
+完整core39.848458ms>25 FAIL，DOM130.685443/内部170.533901/含fsync退出217.698099/完整父264.155447ms与静态准备5124.437033ms全部保留。join26.148447ms、join后13.700011ms未细分不能删或全称编码；最慢z负owner18.536308ms，准备/查询核15.827228ms，其余2.709080ms。全部初始化/慢轴/输出不丢，native/strict0仅指闭式初始提案。数学有效且单次比原Frame快不等于紧致性、窗口或源通过。candidate/development=false，固定候选STOP/CLI锁定，不调缩放/选基/rank/排序/精度重测，不接Frame/完整源/cal/test/controller；失败不是物理不可行证明。下一只NEXT的原全部行方向相关非负目标优化数值合同，不再只换固定几何基或借后来点/λ。
+
+两树29CTest/282GTest、新最终25Python、旧18+23+26+20+20+27/11模块及全仓三包791零错误失败跳过通过，无节点，默认旧报告SHA8b3ef024…bfa48保持。首次合成Python误用旧资格baseline字段的断言失败留证，修正合成断言后完整通过，真实完整读者/候选/门限不变，实际没有重跑。执行前1030源/ELF/库/输入冻结，后2376保护身份不变，后置只读/16768B完整P符号承载及松界迟到fixture/STOP/测试/文档，无C++数值后改，所有实际/读者终态。
+
+CPJ2287记录/973855B/SHAeb4242a6…ff858和全部输入/失败/冻结baseline/外置证据保留，不push/reset/clean。新完整200cell/窗口/发布交接命令采用未执行null，旧完整110ms，110−假定50=60<Tc100，source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT及离线禁令不变。完整源50ms/长失效重捕获/及时可达可采用窗/真实命令plant接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline与完整goal仍未验收，不以WAIT/拒绝COMMIT或安全退出代成功。见CONTACT_PAIRED_BASIS_PROPOSAL_VALIDATION/EVIDENCE_INDEX。

@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-25最新：首次实际上界后真实认证严格L的12owner行为与全24组/1100端点/550连续通过，必要cell仍4.992745mm；173上界查询P/q/版本序列与父完全同，phase增至14/native44，完整core53.200142ms>25、外264.413945ms，固定候选STOP/入口锁定，不改时机/排序重测。两树28CTest/272GTest、新18/旧23+26+20+20+27Python、旧11模块及全仓791零跳过通过，默认旧报告SHA保持。见SYSTEM §14.164及[结果与证据](../../docs/results/CONTACT_INITIAL_STRICT_LOWER_TRANSACTION_VALIDATION.md)。唯一下一入口NEXT为原完整P的批量方向匹配非负初始证书合同；不剪负、不借后来点/档案、完整成本与物理门不变，所有证据保留，完整新窗/源50ms/实际命令接触驻留恢复及总goal仍未验收。
+2026-10-25最新：原行对初始提案的1100证书/550物理外界有效，无回退，但z/roll/pitch覆盖仅2/49、13/58、17/60，新同cell71.991276mm，完整core39.848458ms>25，固定候选STOP/入口锁定，不调选基或缩放重测、不接Frame/source/cal/controller。两树29CTest/282GTest、新25/旧18+23+26+20+20+27Python、旧11模块及全仓791零跳过通过，旧报告SHA保持。见SYSTEM §14.165及[结果与证据](../../docs/results/CONTACT_PAIRED_BASIS_PROPOSAL_VALIDATION.md)。唯一下一入口NEXT为原全部行方向相关非负目标优化有限合同；不剪负、不借后来点/λ，完整成本/物理/GT门保持，全部证据保留，新完整窗/原因果源50ms/真实命令接触驻留恢复及总goal仍未验收。
 
 2026-10-24历史：原275模型的六轴物理插值必要试验完成，24组/1100端点/550连续证明经两复制独立读者核验；同参考本cell预算5.896604→4.992745mm，通过原5mm必要几何门。但完整事务64.759ms>25ms、全部线程收齐50.393ms，固定候选按成本STOP，不重跑或搜索并发参数。两树24CTest/233GTest、新20/旧读者27Python、旧11模块及全仓791通过，原始流/迟到夹具/全部证据保留。见SYSTEM §14.160及[结果与证据](../../docs/results/CONTACT_PHYSICAL_INTERPOLATION_VALIDATION.md)；唯一下一入口NEXT，先解决完整数值事务重复计算。新完整窗口、50ms因果源与真实命令接触驻留/恢复仍未验收，完整离线目标ACTIVE。
 
