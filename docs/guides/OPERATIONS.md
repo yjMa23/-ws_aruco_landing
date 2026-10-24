@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-原行族已付oracle670必要筛选仍通过；真实现场发现固定配置已STOP：第12组model186/revision34原行348 raw乘子−2.434551566989025e−11，严格拒绝。完整outer316.586960ms>50ms；前11组461项/80次接纳发现独立通过，81支持+62phase=143真实LP，phase事务合53.759986ms。相同原P/q旧正证书gap5.963462e−17，失败非物理不可行证明。见SYSTEM §14.147、[结果与证据](../results/CONTACT_ROW_CONE_LIVE_DISCOVERY_VALIDATION.md)及[只读复核](CONTACT_ROW_CONE_LIVE_DISCOVERY_REPLAY.md)。原实际runner已锁，不重跑该backend/profile/670或追加5500/源/caltest。28 GTest/20+18 Python、三包791通过，唯一下一入口NEXT的当前P版本/严格见证生命周期与联合发现理论；所有离线禁令保持。
+原P见证生命周期审计完成：1088个初始化phase点在原P上全部严格可行，但仅4/275个保留叶到第193帧仍有合格旧点；第100帧RHS收紧已排除45个refined点。3820次检查由独立Fraction/整数算术一致复核，两个完整真实反例保留。20项Python及全仓三包791测试通过；无新LP/source运行。见SYSTEM §14.148、[结果与证据](../results/CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_VALIDATION.md)及[只读构建](CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_BUILD.md)。不能缓存初始化点跨当前RHS/新增观测免验，不能按单独revision授权；旧真实LP/profile及5500/全源/caltest不重跑。下一只按NEXT先冻联合严格点/支持开发合同，全部离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

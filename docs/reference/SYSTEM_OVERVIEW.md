@@ -2035,3 +2035,18 @@ AGENTS规定在同一已隔离生产树重新colcon build/test/test-result，三
 下一只从NEXT进入当前P版本/严格见证生命周期与联合发现理论；不能重启本backend/profile、改seed/精度/门或靠旧见证免费化phase/cap/product/RHS。还未得到本候选完整连续窗改善、真实延迟后可采用长度或当前可达性。原110−假定50=60ms<Tc100、旧另160ms理想窗及旧source193288.105586ms后0保持，不能用静态回放时间扣旧窗。完整因果init/update/长失效重捕获/全部支持/连续包络/必要编码实际输出50ms、真实发布交接/采用、原约5m/30s/5mm/Tc100/39或42/NMPC门下实际命令plant接触反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平和完整goal仍待验收。H0/source/adoptable/fullgoal=false；仅离线，不push/reset/clean/删除证据，不SITL/Gazebo/在线/实机/Land/Disarm。
 
 完整命令与证据CONTACT_ROW_CONE_LIVE_DISCOVERY_VALIDATION/EVIDENCE_INDEX；当前唯一任务入口NEXT。
+
+
+## 14.148 原因果P版本与phase见证生命周期：旧点不能跨收紧版免验
+
+2026-10-24，1c0a555后先冻CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT/BUILD，再只读原2182模型快照/1088 phase/15340方向及194帧capture。原P/单位盒及原物理行来源保持，逐矩阵binary64 SHA、source literal、完整key/坐标/版本与275 state193核同；物理构造正确性继承旧独立报告，本轮未新运行构造器/LP/QR/source/GT。
+
+全部1088原已发布phase valid/status0、无原失败/重试，去掉最后slack后逐完整原P严格可行。3820次同key自己/后继P检查，Fraction与独立二进制有理整数内积的首违反行/精确残差/计数逐项相同。base→refined544中48通过；refined→precontract100全部272通过，但→state100仅230/275；→precontract193及state193均仅4，base→state193为0。因此193仅4/275叶还有任一初始化phase点合格，不能缓存初始化非空见证免掉当前P证明，不是当前P无严格新点/物理不可行证明。
+
+18784B完整原反例：key[0,2,0,98]的refined201点在precontract425可行，同A state100/1409 RHS收紧后行210正残差519666264293149/288230376151711744；key[0,0,0,0]的refined1点在state100/1360可行，state193/1635仍revision0但追加观测行344正残差163988385082239341974572295509/324518553658426726783156020576256。原归一化行残差不统一冒称m/mm。夹具SHA9622f1de…71af12，主报告9854d207…62e2d，两隔离整数报告同SHAab8d21b5…594bca，完整SHA在VALIDATION。
+
+原因果capture100/193没有独立phase_event，初始化phase在bootstrap_node内；上一独立后端62次phase不能当一般源每周期的既定重复成本。原bootstrap phase total_s合410.324288ms包含在旧初始化/frame时钟，不再次相加。capture100 initialize2.367939864s/through-flush2.520285655s，193 through-flush0.673840214s；该7c5186…b971 raw额外含193证明，与旧original source cead1a…ec9a的363.566341ms只共享物理记录，计算时间不同，最新journal288.105586ms亦不回填。capture记录25.5/11.2MB未压缩字节不是新源最低编码或IO时长。审计wall37.099770s仅评价成本，不能当runtime改善。
+
+开发/空复制源初16合成及最终20 Python通过，覆盖精确边界/次正规数/box、RHS/追加/坐标/代际/乱序/非有限、原点资格/矩阵signed zero及两个真实反例。AGENTS同已隔离生产树三包build/test/test-result全0，791测试/0错误/0失败/0跳过，规定环境与新日志保留。没有共享源/安全门/NMPC/plant/C++修改或节点启动；原输入/失败/基准/外置证据保留。
+
+事实与证据见CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_VALIDATION/EVIDENCE_INDEX，下一仅NEXT的当前P联合严格点/支持理论。审计只覆盖已见100/193快照，未证明中间所有版本/重捕获，更未获得新支持/连续窗/50ms源/真实可采用或可达资格。原110−假定50=60ms<Tc100、旧另160ms理想窗及旧实际源延迟后0保持；原约5m/30s/5mm/Tc/39或42/NMPC门下真实观测命令plant接触反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平仍待验收。H0/source/adoptable/fullgoal=false，所有旧STOP保持，只离线，不push/reset/clean/删除证据，不SITL/在线/实机/Land/Disarm。

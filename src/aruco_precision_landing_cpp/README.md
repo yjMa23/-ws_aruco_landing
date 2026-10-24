@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-24最新：原行族已付oracle670必要筛选仍通过；真实现场发现固定配置已STOP：第12组model186/revision34原行348 raw乘子−2.434551566989025e−11，严格拒绝。完整outer316.586960ms>50ms；前11组461项/80次接纳发现独立通过，81支持+62phase=143真实LP，phase事务合53.759986ms。相同原P/q旧正证书gap5.963462e−17，失败非物理不可行证明。见SYSTEM §14.147及[结果与证据](../../docs/results/CONTACT_ROW_CONE_LIVE_DISCOVERY_VALIDATION.md)。开发/隔离28 GTest、20+18 Python及三包791测试通过；唯一下一入口NEXT，源50ms/新可采用窗/实际命令plant接触驻留和完整goal仍false，所有输入/FAIL/基准保留。
+2026-10-24最新：原P见证生命周期审计完成：1088个初始化phase点在原P上全部严格可行，但仅4/275个保留叶到第193帧仍有合格旧点；第100帧RHS收紧已排除45个refined点。3820次检查由独立Fraction/整数算术一致复核，两个完整真实反例保留。20项Python及全仓三包791测试通过；无新LP/source运行。见SYSTEM §14.148及[结果与证据](../../docs/results/CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_VALIDATION.md)。唯一下一入口NEXT；旧真实后端STOP、源50ms/可采用窗/实际命令接触闭环未验收状态保持。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](../../docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 
