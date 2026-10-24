@@ -77,6 +77,13 @@ bool Support::prime(std::size_t slot,const std::vector<int> & rows)
   if(slot>=slots_.size()) {throw std::invalid_argument("invalid prime slot");}
   return prepare(slots_[slot],rows);
 }
+std::vector<double> Support::numeric_point(std::size_t slot) const
+{
+  if(slot>=slots_.size()) {throw std::invalid_argument("invalid proposal slot");}
+  const auto & b=slots_[slot];
+  if(!b.valid || b.checked!=augmented_.b.size() || b.primal.size()!=augmented_.columns || !b.primal.allFinite()) {return {};}
+  return {b.primal.data(),b.primal.data()+b.primal.size()};
+}
 Result Support::support(std::size_t slot,const std::vector<double> & q)
 {
   if(slot>=slots_.size() || q.size()!=static_cast<std::size_t>(augmented_.columns) ||

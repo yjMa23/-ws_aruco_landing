@@ -124,3 +124,16 @@ TEST(QuerySlot,InvalidRhsUpdatePreservesProblemAndPreparedSlots)
   EXPECT_TRUE(s.support(0,{1.,1.}).cached);EXPECT_EQ(s.support(0,{1.,1.}).new_rows_checked,0u);
   s.tighten_bounds({},{});EXPECT_EQ(s.support(0,{1.,1.}).new_rows_checked,0u);
 }
+
+TEST(QuerySlot,NumericProposalIsOwnedAndRequiresCurrentFullCheck)
+{
+  q::Support s(initial());EXPECT_TRUE(s.numeric_point(0).empty());s.support(0,{1.,1.});
+  auto point=s.numeric_point(0);ASSERT_EQ(point.size(),2u);point[0]=9.;EXPECT_NE(s.numeric_point(0)[0],9.);
+  s.append({2,{1.,0.},{.6}});EXPECT_TRUE(s.numeric_point(0).empty());s.support(0,{1.,1.});EXPECT_EQ(s.numeric_point(0).size(),2u);
+}
+TEST(QuerySlot,RhsChangeClearsNumericProposalUntilActualSupport)
+{
+  q::Support s(initial());s.support(0,{1.,1.});s.tighten_bounds({0},{.25});EXPECT_TRUE(s.numeric_point(0).empty());
+  s.support(0,{1.,1.});const auto point=s.numeric_point(0);ASSERT_EQ(point.size(),2u);EXPECT_NEAR(point[0],.25,1e-9);
+  EXPECT_THROW(s.numeric_point(22),std::invalid_argument);
+}

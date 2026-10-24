@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-原P见证生命周期审计完成：1088个初始化phase点在原P上全部严格可行，但仅4/275个保留叶到第193帧仍有合格旧点；第100帧RHS收紧已排除45个refined点。3820次检查由独立Fraction/整数算术一致复核，两个完整真实反例保留。20项Python及全仓三包791测试通过；无新LP/source运行。见SYSTEM §14.148、[结果与证据](../results/CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_VALIDATION.md)及[只读构建](CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_BUILD.md)。不能缓存初始化点跨当前RHS/新增观测免验，不能按单独revision授权；旧真实LP/profile及5500/全源/caltest不重跑。下一只按NEXT先冻联合严格点/支持开发合同，全部离线禁令保持。
+因果缓存提案固定均值规则已STOP：原193仅188/275严格点（门248），全量认证15.145288ms（门10ms）；独立Fraction/整数确认55真实当前行越界、2区间保守拒绝、30缓存缺失/数值不合格，三类完整小反例保留。新默认空只读接口下，两次原194帧37112条非计时记录同原，旧完整792880行/73988支持证书核验通过；开发/隔离116 GTest、新17及旧25+6 Python、全仓791测试通过。源50ms/新窗口/实际命令接触闭环仍未验收。见SYSTEM §14.149及[结果与证据](../results/CONTACT_JOINT_PROPOSAL_WITNESS_VALIDATION.md)。唯一下一入口NEXT；不调权/顺序/点池，不重跑固定均值或旧STOP后端，不接5500/caltest，全部离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

@@ -2050,3 +2050,18 @@ AGENTS规定在同一已隔离生产树重新colcon build/test/test-result，三
 开发/空复制源初16合成及最终20 Python通过，覆盖精确边界/次正规数/box、RHS/追加/坐标/代际/乱序/非有限、原点资格/矩阵signed zero及两个真实反例。AGENTS同已隔离生产树三包build/test/test-result全0，791测试/0错误/0失败/0跳过，规定环境与新日志保留。没有共享源/安全门/NMPC/plant/C++修改或节点启动；原输入/失败/基准/外置证据保留。
 
 事实与证据见CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_VALIDATION/EVIDENCE_INDEX，下一仅NEXT的当前P联合严格点/支持理论。审计只覆盖已见100/193快照，未证明中间所有版本/重捕获，更未获得新支持/连续窗/50ms源/真实可采用或可达资格。原110−假定50=60ms<Tc100、旧另160ms理想窗及旧实际源延迟后0保持；原约5m/30s/5mm/Tc/39或42/NMPC门下真实观测命令plant接触反弹/连续驻留恢复、未见controller/失配非对齐/五场景公平仍待验收。H0/source/adoptable/fullgoal=false，所有旧STOP保持，只离线，不push/reset/clean/删除证据，不SITL/在线/实机/Land/Disarm。
+
+
+## 14.149 因果数值提案/当前P均值：数学正确但覆盖与成本门失败
+
+因果缓存提案固定均值规则已STOP：原193仅188/275严格点（门248），全量认证15.145288ms（门10ms）；独立Fraction/整数确认55真实当前行越界、2区间保守拒绝、30缓存缺失/数值不合格，三类完整小反例保留。新默认空只读接口下，两次原194帧37112条非计时记录同原，旧完整792880行/73988支持证书核验通过；开发/隔离116 GTest、新17及旧25+6 Python、全仓791测试通过。源50ms/新窗口/实际命令接触闭环仍未验收。
+
+本次理论/BUILD先冻，query_slot新增只读numeric_point、Axis新增默认空同步callback；不改变原支持求解顺序或默认结果。harmonic原四系数缓存提案/affine原两d0提案固定逐项binary64均值，原请求接受且source numeric1e−9后逐完整当前P/单位盒Interval严格认证；55真实越界不可通过截残差或换点修复。第100帧旁报255/275、9.451815ms。固定193两门FAIL后锁runner，不调权/顺序/新池/phase替换或推广5500/全源/caltest，非物理不可行证明；188有效点仅局部原语。
+
+原194默认/hook各一次，均6bootstrap/94ready，所有初始化及慢帧保留，parent10.971260819/11.591176285s、均79/194超50ms。100/193 through-flush默认2372.769125/605.743755ms、hook2469.718273/716.473310ms；子核不替代完整源/控制链时钟。同原参考全部200cell完全同一，193仍[0,110ms]，假定50后60ms<Tc100，两次实际源后均0，未测额外交接/采用。没有新窗口改善或实际可达/可采用资格。
+
+旧数学协议首次指向已改src的历史哈希冲突留证，八个旧文件在冻结reader中逐SHA找到原字节，仅重绑路径并另绑当前编译源/依赖；未改旧数学门。完整旧读者另核1950 consumed dense/7200连续导数区间/194帧，0raw invalid。两实际stdout与原37112记录的非计时身份独立通过，沿原冻结mask，不屏蔽物理时间或H。
+
+proposals SHA cf68aa7ae07cb2c367f17a8bb1e25849a1f044d9256709b6ab0fb946ff95e459，三类完整原P小夹具57448B/SHA842a944885933b83977ea9e4ba12cec60add19a5e2fbe58ea5f42b6ba58d1533。运行时原源码/依赖/ELF/所有输入及失败保留，实际后仅加只读检查器/夹具并锁runner；完整证据与命令CONTACT_JOINT_PROPOSAL_WITNESS_VALIDATION/EVIDENCE_INDEX/BUILD。首次getter缺失、运行库加载、两项错误测试期望及旧路径失败均留原日志，无真实重跑翻案。
+
+下一唯一NEXT：先冻上界发现与按需严格下界分离的联合合同，全部当前P/非负/残差/紧致性与真实调用成本不免。原约5m/30s/5mm/Tc100/39或42/NMPC门下观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline尚未完成。H0/source/adoptable/fullgoal=false；全部旧STOP和离线禁令保持。

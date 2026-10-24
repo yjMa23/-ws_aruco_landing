@@ -52,6 +52,14 @@ public:
    * @throws invalid_argument 非法slot；分配/数值异常沿原接口上抛。
    */
   bool prime(std::size_t slot,const std::vector<int> & rows);
+  /**
+   * @brief 复制当前槽已按全部当前行数值复验的系数提案，不改变缓存或求解状态。
+   * @param slot 原0..21查询槽；append/RHS后未完成当前全行复验时返回空。
+   * @return 有限n维副本，仅有原numeric1e−9资格，不证明严格可行/最优或backend合格。
+   * @throws invalid_argument 非法slot；复制分配异常上抛，无控制副作用。
+   * @note 调用者仍须保留本次原请求失败门，并在消费P上另证严格可行；不跨坐标借点。
+   */
+  std::vector<double> numeric_point(std::size_t slot) const;
   /** @brief 稳定box插入后的实际原行，供独立证书重建；append后引用元素可失效。 */
   const native_support_offline::Problem & augmented_problem() const {return augmented_;}
   /** @brief 当前未增广原问题，供核验既有HPIPM全dual。 */

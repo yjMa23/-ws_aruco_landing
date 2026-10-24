@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-24最新：原P见证生命周期审计完成：1088个初始化phase点在原P上全部严格可行，但仅4/275个保留叶到第193帧仍有合格旧点；第100帧RHS收紧已排除45个refined点。3820次检查由独立Fraction/整数算术一致复核，两个完整真实反例保留。20项Python及全仓三包791测试通过；无新LP/source运行。见SYSTEM §14.148及[结果与证据](docs/results/CONTACT_CAUSAL_WITNESS_LIFECYCLE_AUDIT_VALIDATION.md)。唯一下一入口NEXT；旧真实后端STOP、源50ms/可采用窗/实际命令接触闭环未验收状态保持。
+2026-10-24最新：因果缓存提案固定均值规则已STOP：原193仅188/275严格点（门248），全量认证15.145288ms（门10ms）；独立Fraction/整数确认55真实当前行越界、2区间保守拒绝、30缓存缺失/数值不合格，三类完整小反例保留。新默认空只读接口下，两次原194帧37112条非计时记录同原，旧完整792880行/73988支持证书核验通过；开发/隔离116 GTest、新17及旧25+6 Python、全仓791测试通过。源50ms/新窗口/实际命令接触闭环仍未验收。见SYSTEM §14.149及[结果与证据](docs/results/CONTACT_JOINT_PROPOSAL_WITNESS_VALIDATION.md)。唯一下一入口NEXT；不调权/顺序/点池，不重跑固定均值或旧STOP后端，不接5500/caltest，全部离线禁令保持。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

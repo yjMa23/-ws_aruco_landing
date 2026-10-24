@@ -10,6 +10,16 @@ namespace aruco_precision_landing_cpp::persistent_forest_offline
 using Json=native_forest_offline::Json;
 using History=native_forest_offline::History;
 using Sink=std::function<void(Json)>;
+/** @brief 同步只读数值提案视图，全部引用仅在callback内有效；不是严格点或控制资格。 */
+struct ProposalView
+{
+  int axis,leaf;std::size_t samples,revision;double observed;bool coefficients,queries_accepted;
+  const incremental_halfspace_offline::Specification & spec;
+  const native_support_offline::Problem & problem;
+  const std::vector<std::vector<double>> & points;
+  const std::vector<Json> & results;
+};
+using ProposalSink=std::function<void(const ProposalView &)>;
 /**
  * @brief 从同一时刻的3×3支持区间构造单轴C2参考描述，不修改原集合或实际状态。
  * @param lower/upper 行为p/v/a，列为.05/.25/1s锚点，须有限有序。
@@ -42,10 +52,11 @@ public:
    * @param origin 当前秒，不能早于最新观测；sink接收bootstrap/cap/phase完整证据。
    * @param contract_rhs 显式启用已证明cap的同A测量RHS收紧/版本记录；默认保留原行为。
    * @param contract_products 同时启用4个后验乘积面，须有contract_rhs；默认关闭。
+   * @param proposals 默认空；显式同步观测原数值提案/当前P，不参与求解或改变返回界。
    * @throws invalid_argument 非法输入；初始化不完整/分配/数值异常上抛，不输出伪有效源。
    */
   Axis(int axis,const History & history,double origin,Sink sink,bool contract_rhs=false,
-    bool contract_products=false);
+    bool contract_products=false,ProposalSink proposals={});
   /**
    * @brief 原同坐标新观测向全部活叶追加，非法时序/有限值在修改前拒绝。
    * @param value 原秒、m/rad、正epsilon；首观测起不超过原30s域。
@@ -88,7 +99,7 @@ private:
    * @throws 算术/分配/记录异常上抛，由构造或predict整体失败处理，不发布有效半状态。
    */
   void tighten_observations(Leaf & leaf,const std::array<double,2> & products);
-  int axis_;bool healthy_{true},contract_rhs_{false},contract_products_{false};History history_;Sink sink_;
+  int axis_;bool healthy_{true},contract_rhs_{false},contract_products_{false};History history_;Sink sink_;ProposalSink proposal_sink_;
   std::vector<Leaf> leaves_;
   std::array<std::size_t,3> counters_{};
 };

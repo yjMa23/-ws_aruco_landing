@@ -53,6 +53,23 @@ TEST(PersistentAxis,AffineAppendContainsFutureTruth)
   for(int k=0;k<3;++k) {const double t=1.+std::array<double,3>{.05,.25,1.}[k];EXPECT_LE(r["lower"][0][k].get<double>(),1.+.1*t);EXPECT_GE(r["upper"][0][k].get<double>(),1.+.1*t);}
   EXPECT_EQ(r["curve"],p::make_midpoint_reference(r["lower"],r["upper"],1.));EXPECT_EQ(r["H_s"],0);
 }
+TEST(PersistentAxis,ReadOnlyNumericProposalHookPreservesCurrentPrediction)
+{
+  std::size_t observed=0;std::vector<std::vector<double>> points;
+  p::Axis plain(0,affine(),.75,[](p::Json){},true,true);
+  p::Axis hooked(0,affine(),.75,[](p::Json){},true,true,[&](const p::ProposalView & v) {
+    ++observed;EXPECT_FALSE(v.coefficients);EXPECT_TRUE(v.queries_accepted);EXPECT_EQ(v.samples,4u);
+    EXPECT_EQ(v.problem.columns,2);EXPECT_EQ(v.observed,.75);points=v.points;
+  });
+  auto a=plain.predict(.75,true,true),b=hooked.predict(.75,true,true);a.erase("whole_s");b.erase("whole_s");
+  EXPECT_EQ(a,b);EXPECT_EQ(observed,1u);ASSERT_EQ(points.size(),2u);for(const auto & x:points) {EXPECT_EQ(x.size(),2u);}
+}
+TEST(PersistentAxis,ProposalCallbackFailureLocksAxisInvalid)
+{
+  p::Axis a(0,affine(),.75,[](p::Json){},true,true,[](const p::ProposalView &) {throw std::runtime_error("proposal output failed");});
+  EXPECT_THROW(a.predict(.75,true,true),std::runtime_error);const auto r=a.predict(.75,true,true);
+  EXPECT_FALSE(r["complete"].get<bool>());EXPECT_EQ(r["reason"],"INTERNAL_FAILURE");EXPECT_EQ(r["H_s"],0);
+}
 TEST(PersistentAxis,InvalidObservationDoesNotAdvanceAndOldDataExpires)
 {
   p::Axis a(0,affine(),.75,[](p::Json){});EXPECT_THROW(a.append({.75,1.,.01}),std::invalid_argument);

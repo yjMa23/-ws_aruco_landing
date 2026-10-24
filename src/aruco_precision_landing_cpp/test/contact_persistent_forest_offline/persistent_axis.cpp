@@ -69,8 +69,8 @@ std::array<double,2> product_support_bounds(const f::Specification & s,
     out[j]=std::min(1.,(I(s.radius)*I(s.scale[2+j])*I(std::max(std::abs(v[0]),std::abs(v[1])))/I(s.scale[4+j])).hi);
   }return out;
 }
-Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,bool contract_products)
-:axis_(axis),contract_rhs_(contract_rhs),contract_products_(contract_products),history_(h),sink_(std::move(sink))
+Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,bool contract_products,ProposalSink proposals)
+:axis_(axis),contract_rhs_(contract_rhs),contract_products_(contract_products),history_(h),sink_(std::move(sink)),proposal_sink_(std::move(proposals))
 {
   if(contract_products_ && !contract_rhs_) {throw std::invalid_argument("product contraction requires RHS versions");}
   const auto summary=nf::solve_axis(axis,h,origin,[&](const Json & node) {
@@ -199,10 +199,12 @@ bool Axis::exclude_if_empty(Leaf & l)
 bool Axis::contract(Leaf & l)
 {
   if(!l.spec.harmonic || l.contracted_samples==history_.size()) {return true;}
-  std::vector<Json> results;std::array<std::array<double,2>,2> ranges{};bool invalid=false;
+  std::vector<Json> results;std::vector<std::vector<double>> points;std::array<std::array<double,2>,2> ranges{};bool invalid=false;
   for(int j=0;j<2;++j) {for(int k=0;k<2;++k) {
       std::vector<double> q(l.spec.scale.size());q[j+2]=k?1.:-1.;auto r=l.support->support(18+2*j+k,q);count(r);invalid|=failed(r);ranges[j][k]=r.upper;results.push_back(result_json(r,q));
+      if(proposal_sink_) {points.push_back(l.support->numeric_point(18+2*j+k));}
   }}
+  if(proposal_sink_) {proposal_sink_({axis_,l.id,history_.size(),l.rhs_revision,history_.back().time,true,!invalid,l.spec,l.support->augmented_problem(),points,results});}
   if(invalid) {auto e=certificate_record(l,results);e["record"]="support_failure";e["time"]=history_.back().time;sink_(std::move(e));if(exclude_if_empty(l)) {return true;}return false;}
   for(auto & v:ranges) {v={std::max(-1.,-v[0]),std::min(1.,v[1])};}
   if(ranges[0][0]>ranges[0][1] || ranges[1][0]>ranges[1][1]) {return exclude_if_empty(l);}
@@ -232,8 +234,8 @@ Json Axis::predict(double origin,bool proof,bool current_state)
   try {
     for(auto & l:leaves_) {
       if(!l.active) {continue;}
-      if(!contract(l)) {valid=false;++failures;}if(!l.active) {continue;}
-      std::array<std::array<double,3>,3> lo,hi;std::vector<Json> results;bool invalid=false,inverted=false;
+      const bool contracted=contract(l);if(!contracted) {valid=false;++failures;}if(!l.active) {continue;}
+      std::array<std::array<double,3>,3> lo,hi;std::vector<Json> results;std::vector<std::vector<double>> points;bool invalid=false,inverted=false;
       for(int d=0;d<3;++d) {for(int k=0;k<(current_state?1:3);++k) {
           const double tau=current_state?0.:std::array<double,3>{.05,.25,1.}[k];
           const I time=current_state?I(query_time):I(origin)+I(tau);
@@ -241,11 +243,13 @@ Json Axis::predict(double origin,bool proof,bool current_state)
           for(int sign:{-1,1}) {
             auto q=direction.q;for(double & x:q) {x*=sign;}auto r=l.support->support(2*(3*d+k)+(sign==1),q);count(r);invalid|=failed(r);
             limits[sign==1]=(I(r.upper)+I(pad)).hi;
+            if(proposal_sink_ && current_state && !l.spec.harmonic && d==0 && k==0) {points.push_back(l.support->numeric_point(sign==1));}
             if(proof || failed(r)) {auto record=result_json(r,q);record["derivative"]=d;record["tau"]=tau;record["sign"]=sign;record["pad"]=pad;results.push_back(std::move(record));}
           }
           const I offset(d==0?l.spec.offset:0.);lo[d][k]=(offset-I(limits[0])).lo;hi[d][k]=(offset+I(limits[1])).hi;
           inverted|=lo[d][k]>hi[d][k];
       }}
+      if(proposal_sink_ && current_state) {proposal_sink_({axis_,l.id,history_.size(),l.rhs_revision,query_time,false,contracted&&!invalid&&!inverted,l.spec,l.support->augmented_problem(),points,results});}
       if(invalid || inverted) {auto e=certificate_record(l,results);e["record"]="support_failure";e["time"]=origin;sink_(std::move(e));if(exclude_if_empty(l)) {continue;}valid=false;++failures;if(inverted) {return {{"complete",false},{"reason","UNRESOLVED_INVERTED_SUPPORT"},{"H_s",0},{"whole_s",elapsed(start)}};}}
       if(proof) {auto e=certificate_record(l,results);e["record"]=current_state?"current_query_proof":"query_proof";e["time"]=origin;
         if(current_state) {e["query_time"]=query_time;e["lower"]={lo[0][0],lo[1][0],lo[2][0]};e["upper"]={hi[0][0],hi[1][0],hi[2][0]};}
