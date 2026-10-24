@@ -4,8 +4,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <map>
-#include <set>
 #include <stdexcept>
 namespace aruco_precision_landing_cpp::row_cone_offline
 {
@@ -31,12 +29,18 @@ std::vector<int> opposite_rows(const native_support_offline::Problem & p,int row
 }
 Expansion expand_rows(const std::vector<int> & ids,const std::vector<double> & values,const std::vector<std::vector<int>> & opposites)
 {
-  need(!ids.empty()&&ids.size()<=7&&ids.size()==values.size()&&ids.size()==opposites.size()&&std::set<int>(ids.begin(),ids.end()).size()==ids.size());std::map<int,double> weights;
+  need(!ids.empty()&&ids.size()<=7&&ids.size()==values.size()&&ids.size()==opposites.size());
+  for(std::size_t k=0;k<ids.size();++k) {need(std::find(ids.begin(),ids.begin()+k,ids[k])==ids.begin()+k);}
+  // 最多7族行各展开3项；同目标仍按原出现次序从+0累加，最后才排序，保持原map数值。
+  std::array<std::pair<int,double>,21> weights{};std::size_t size=0;
+  auto add=[&](int row,double value) {std::size_t j=0;for(;j<size&&weights[j].first!=row;++j) {}if(j==size) {weights[size++]={row,0.};}weights[j].second+=value;};
   for(std::size_t k=0;k<ids.size();++k) {need(ids[k]>=0&&std::isfinite(values[k]));if(values[k]==0.) {continue;}
-    if(values[k]>0.) {weights[ids[k]]+=values[k];}
-    else {const auto & rows=opposites[k];if(rows.empty()) {return {};}need((rows.size()==1||rows.size()==3)&&std::set<int>(rows.begin(),rows.end()).size()==rows.size());
-      for(int row:rows) {need(row>=0);weights[row]+=-values[k];}}
+    if(values[k]>0.) {add(ids[k],values[k]);}
+    else {const auto & rows=opposites[k];if(rows.empty()) {return {};}need(rows.size()==1||rows.size()==3);
+      for(std::size_t j=0;j<rows.size();++j) {need(std::find(rows.begin(),rows.begin()+j,rows[j])==rows.begin()+j);}
+      for(int row:rows) {need(row>=0);add(row,-values[k]);}}
   }
-  Expansion out;for(const auto & item:weights) {if(!std::isfinite(item.second)) {return {};}out.rows.push_back(item.first);out.weights.push_back(item.second);}out.valid=true;return out;
+  std::sort(weights.begin(),weights.begin()+size,[](const auto & a,const auto & b){return a.first<b.first;});
+  Expansion out;out.rows.reserve(size);out.weights.reserve(size);for(std::size_t j=0;j<size;++j) {const auto & item=weights[j];if(!std::isfinite(item.second)) {return {};}out.rows.push_back(item.first);out.weights.push_back(item.second);}out.valid=true;return out;
 }
 }

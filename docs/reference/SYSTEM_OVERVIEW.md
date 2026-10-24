@@ -2350,3 +2350,20 @@ e6f0497后先冻CONTACT_COMPLETED_ORIGINAL_FAMILY/BUILD，原193完整275/P/单�
 实际前1055源/ELF/库/input/flags/link冻结，后2416保护身份不变，434 C++/CMake无后改；后置仅只读账本/46864B完整目标及来源P、原upper/native与单反向/四行展开迟到fixture/STOP/类型门/测试/文档，全部实际/读者终态。CPJ726记录/861966B/SHA9526e49d…c6c3c及原全部输入/失败/冻结baseline/外置证据保留，不push/reset/clean；见CONTACT_COMPLETED_ORIGINAL_FAMILY_VALIDATION/EVIDENCE_INDEX。
 
 新完整200cell/窗口/观测发布/交接/命令采用未执行null，旧完整110ms，110−假定50=60<Tc100，source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT及离线禁令不变。完整源50ms/长失效重捕获/及时可达可采用/真实命令四态交接Terminal NMPC接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline未验收，不以WAIT/拒绝COMMIT/安全退出代成功。
+
+
+## 14.169 原证明逐位等价执行降低至36.843ms，完整成本仍失败停止
+
+c5e6a33后先冻CONTACT_EQUIVALENT_EXECUTION/BUILD，仅test共享binary64邻点正常内部整数推进/边界原nextafter、最多21槽原行展开按原次序累加/最终排序、最后读取后的拥有对象移动。原P/box/q/rhs/QR/族叶查询次序/12线程/native/strict/版本/时钟/失败门及全部输出保持；不缩误差球，不减少一次外包，不截负或借档案。正常邻点的全部指数边界/随机位型/四种舍入模式/fenv/errno及原FTZ/DAZ门通过；展开与原map逐次累加/输出逐位相同。Backend/solver/生产不改，旧默认日志语义保持。
+
+唯一新执行726记录所有非计时字段、类型、binary64位型与父实际逐位同，数学身份SHA00a713ff…8508；包括原24/1100/550、全部275/spec/171观测/版本/噪声频域物理先验/参考、upper77/native26/lower12/phase10、617负项证明、6570准备/9610展开/7530分解/11329试算和原raw/native/严格点/连续包络/200cell比较。全局1e−9、连续50e−6、同cell4.992744821mm/5mm/.5mm及发现减少门保持。两复制独立Fraction+80位完整报告同SHA9cf7923e…55fe9，同一独立读者算法的隔离复制，不称两种算法。旧父报告只读复核仍SHA4e061a87…53647。
+
+完整core36.843101ms>25 FAIL，父旧44.690140ms到本次下降约17.56%，不是分布或源资格。DOM130.265631/内部167.108732/含fsync退出216.500424/完整父264.254299ms、静态准备5499.726003ms及所有慢owner/初始化/实际输出全留。主分区4.675403+22.852325+.062469+9.252904ms闭合。最慢roll正owner22.636463ms，Frame14.288738/Backend6.562551/provider .801258ms，owner外Frame8.347725ms；各并行墙钟不可相加，owner外Frame与join后未细分，不能称纯复制或编码。仅join后免费仍27.590197ms，全部Frame其他及join后免费保留Backend/provider/owner其余则20.665268ms；只是代数反事实非运行下界/资格，不可删除必要工作。尚差完整11.843101ms。
+
+固定有限组合STOP/CLI锁定，不调实现/次数/顺序/参数/精度/线程/门限重测，不接完整源/cal/test/controller，算法失败非物理不可行证明。下一只NEXT先核不可变P拥有/复制及认证/必要日志实际工作图与生命周期，冻结有足够完整成本空间的有限合同后才实现，不盲搜下一数学或微优化参数。源码可保留已证等价改进，不据单次加速宣称通过。
+
+两树32CTest/311GTest、新最终39Python、旧10读者/11模块及全仓三包791零错误失败跳过通过，无节点。覆盖完整275/坏轴保留10owner、陈旧/非有限/乱序/求解失败/超时/版本/FTZ/新代重捕获缓存与原安全门，比较器不能掩盖计数/状态/权重/负零/类型/完整baseline几何/窗口变化或以candidate冒充参考，真实迟到与缺慢owner仍拒绝。初次全仓测试未加载ROS测试环境、旧回归脚本错缓存前缀及计数脚本未给库路径的诊断保留；修正运行环境/辅助入口后完整过，未改数值算法/门限或重跑实际。
+
+实际前1062源/ELF/库/input/flags冻结，后3608保护身份全同；437个C++/CMake数值实现执行后不变，仅一个测试helper注释纠正且两树测试ELF逐字节同（后置仅CLI STOP/39测试/2656B真实迟到fixture/只读账本/文档）。CPJ861966B/SHAa34e3b2a…cd9f6、报告/原输入/父完整P夹具/所有失败/baseline/外置证据保留，见CONTACT_EQUIVALENT_EXECUTION_VALIDATION/EVIDENCE_INDEX。不push/reset/clean，全部实际/读者终态。
+
+新完整200cell/窗口/观测发布/交接/命令采用未执行null，旧完整110ms，110−假定50=60<Tc100，source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT及仅离线禁令保持。原因果全源50ms/长失效重捕获/及时可达可采用窗/真实命令四态交接Terminal NMPC接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline尚未验收，不以长期WAIT/拒绝COMMIT/安全退出代降落成功。

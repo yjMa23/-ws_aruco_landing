@@ -92,8 +92,8 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
             std::vector<double> candidate(lambda.data(),lambda.data()+lambda.size()),signed_weights;std::vector<int> rows=f.ids;
             if(negative) {++out.completed_trials;
               if(!factor.completion_ready) {for(int row:f.ids) {within(deadline);factor.opposites.push_back(opposite_rows(p,row));}factor.completion_ready=true;++out.completion_preparations;}
-              const auto expanded=expand_rows(f.ids,candidate,factor.opposites);if(!expanded.valid) {++out.completion_rejections;continue;}
-              signed_weights=candidate;rows=expanded.rows;candidate=expanded.weights;
+              auto expanded=expand_rows(f.ids,candidate,factor.opposites);if(!expanded.valid) {++out.completion_rejections;continue;}
+              signed_weights=candidate;rows=std::move(expanded.rows);candidate=std::move(expanded.weights);
             }
             const double value=score(p,q,rows,candidate);
             if(std::isfinite(value)&&value<saved.score) {saved.score=value;saved.family=id;saved.rows=std::move(rows);saved.weights=std::move(candidate);saved.signed_weights=std::move(signed_weights);changed=true;}

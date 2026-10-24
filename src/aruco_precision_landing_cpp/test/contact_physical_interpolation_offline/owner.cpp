@@ -41,12 +41,12 @@ Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point
     Backend backend(axis.models);Frame frame;frame.synchronize(1,axis.origin,axis.origin,axis.origin+.05,axis.models);std::map<std::pair<int,int>,std::vector<Interval>> points;std::array<std::vector<double>,2> highs;std::size_t emitted=0;
     for(int endpoint=0;endpoint<2;++endpoint) {const double tau=endpoint?axis.b:axis.a;const auto & queries=axis.queries[sign==1][endpoint];Json metadata=Json::array();
       for(std::size_t i=0;i<axis.models.size();++i) {const auto & q=queries.at(i);metadata.push_back({{"leaf",i},{"id",axis.models[i].id},{"revision",axis.models[i].revision},{"q",q.q},{"pad",axis.pads[endpoint][i]},{"constant_interval",{q.constant.lo,q.constant.hi}}});}
-      writer.write({{"record","directions"},{"group",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"derivative",0},{"queries",metadata}});
+      writer.write({{"record","directions"},{"group",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"derivative",0},{"queries",std::move(metadata)}});
       const auto r=frame.solve(group,queries,[&](int leaf) {
         auto u=backend.upper(leaf,queries.at(leaf).q,watchdog);++result.upper_calls;result.native_calls+=u.raw.fallback.backend_attempted;
         Json provider;if(transform) {provider=transform(leaf,queries.at(leaf).q,u,watchdog);}
         Json event={{"record","upper"},{"group",group},{"leaf",leaf},{"revision",axis.models[leaf].revision},{"q",queries.at(leaf).q},{"admitted",u.oracle.admitted},{"reason",u.reason},
-          {"weights",u.oracle.weights},{"numeric",u.numeric},{"full_backend_certificate",u.full_backend_certificate},{"raw",raw(u.raw)},{"total_s",u.total_s}};if(transform) {event["provider"]=std::move(provider);}writer.write(event);return u.oracle;
+          {"weights",u.oracle.weights},{"numeric",u.numeric},{"full_backend_certificate",u.full_backend_certificate},{"raw",raw(u.raw)},{"total_s",u.total_s}};if(transform) {event["provider"]=std::move(provider);}writer.write(std::move(event));return std::move(u.oracle);
       },axis.origin,watchdog,[&](int leaf) {
         const auto l=backend.lower(leaf,queries.at(leaf).q,watchdog);++result.lower_calls;result.phases+=l.phase_called;result.native_calls+=l.phase_called;const auto & w=l.witness;
         writer.write({{"record","lower"},{"group",group},{"leaf",leaf},{"revision",axis.models[leaf].revision},{"q",queries.at(leaf).q},{"admitted",l.admitted},{"reason",l.reason},{"phase_called",l.phase_called},
@@ -58,8 +58,8 @@ Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point
       const auto & s=axis.specs.at(r.lower_leaf);const auto & point=points.at({r.lower_group,r.lower_leaf});const auto elapsed=Interval(axis.origin)+Interval(tau)-Interval(s.reference);const auto q=c::analytic(s,elapsed,0);
       Interval value=Interval(sign)*(Interval(s.offset)-n::quadratic_reference(axis.mean,0,Interval(tau)))+c::remainder(s,elapsed)+Interval(2e-10);
       for(std::size_t k=0;k<q.size();++k) {value=value+Interval(sign)*q[k]*point[k];}result.lower=std::max(result.lower,value.lo);
-      Json group_record={{"record","group"},{"id",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"families_added",families},{"visits",events(r.visits)},{"lower_requests",events(r.lower_requests)},
-        {"proofs",proofs},{"upper",r.upper},{"lower",r.lower},{"lower_group",r.lower_group},{"lower_leaf",r.lower_leaf},{"analytic_lower_interval",{value.lo,value.hi}},{"tight",r.tight},
+      Json group_record={{"record","group"},{"id",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"families_added",std::move(families)},{"visits",events(r.visits)},{"lower_requests",events(r.lower_requests)},
+        {"proofs",std::move(proofs)},{"upper",r.upper},{"lower",r.lower},{"lower_group",r.lower_group},{"lower_leaf",r.lower_leaf},{"analytic_lower_interval",{value.lo,value.hi}},{"tight",r.tight},
         {"math_ms",r.math_ms},{"factorizations",r.factorizations},{"trials",r.trials}};
       if(completed) {group_record["completion_preparations"]=r.completion_preparations;group_record["completed_trials"]=r.completed_trials;group_record["completion_rejections"]=r.completion_rejections;}writer.write(std::move(group_record));++group;if(!r.tight) {throw std::runtime_error("ENDPOINT_NOT_TIGHT");}
     }

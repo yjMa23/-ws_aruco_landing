@@ -4,13 +4,30 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
+#include <cstring>
 #include <limits>
 #include <stdexcept>
 
 namespace aruco_precision_landing_cpp::joint_strip_offline
 {
-inline double down(double x) {return std::nextafter(x,-std::numeric_limits<double>::infinity());}
-inline double up(double x) {return std::nextafter(x,std::numeric_limits<double>::infinity());}
+/**
+ * @brief 返回朝指定无穷方向的相邻binary64，正常内部值用整数位推进保持逐位nextafter合同。
+ * @param x 原浮点值；边界、次正规及非有限值回原标准库以保留errno和浮点异常。
+ * @param upward true朝正无穷，false朝负无穷。
+ * @return 与std::nextafter相同的值及边界副作用；不改变舍入模式，不抛异常。
+ */
+inline double neighbor(double x,bool upward)
+{
+  static_assert(sizeof(double)==sizeof(std::uint64_t)&&std::numeric_limits<double>::is_iec559,"binary64 required");
+  std::uint64_t bits;std::memcpy(&bits,&x,sizeof(bits));const auto magnitude=bits&0x7fffffffffffffffULL;
+  // 不在正常内部路径模拟underflow/overflow/NaN行为，边界全部保留原调用。
+  if(magnitude<=0x0010000000000000ULL||magnitude>=0x7fefffffffffffffULL) {return std::nextafter(x,upward?std::numeric_limits<double>::infinity():-std::numeric_limits<double>::infinity());}
+  if((bits>>63)==static_cast<std::uint64_t>(!upward)) {++bits;}else {--bits;}
+  std::memcpy(&x,&bits,sizeof(x));return x;
+}
+inline double down(double x) {return neighbor(x,false);}
+inline double up(double x) {return neighbor(x,true);}
 /** @brief 有限binary64向外区间；基本运算沿用父条带算子的逐步nextafter合同。 */
 struct Interval
 {
