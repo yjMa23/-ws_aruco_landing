@@ -7,9 +7,11 @@
 #include <chrono>
 #include <cfenv>
 #include <cmath>
+#include <cstring>
 #include <limits>
 #include <set>
 #include <stdexcept>
+#include <xmmintrin.h>
 namespace aruco_precision_landing_cpp::persistent_forest_offline
 {
 namespace
@@ -263,7 +265,7 @@ bool Axis::contract(Leaf & l)
 }
 Json Axis::predict(double origin,bool proof,bool current_state)
 {
-  const auto start=Clock::now();const auto before=counters_;
+  const auto start=Clock::now();const auto before=counters_;current_ready_samples_=0;
   if(!std::isfinite(origin) || origin<history_.back().time || origin-history_.front().time>30.+1e-9) {throw std::invalid_argument("invalid persistent origin");}
   if(!initialized_) {return {{"complete",false},{"reason",healthy_?"NOT_INITIALIZED":"INTERNAL_FAILURE"},{"H_s",0}};}
   if(!healthy_ || origin-history_.back().time>1.) {return {{"complete",false},{"reason",healthy_?"STALE":"INTERNAL_FAILURE"},{"H_s",0}};}
@@ -317,13 +319,31 @@ Json Axis::predict(double origin,bool proof,bool current_state)
         {"nominal",{{"valid",true},{"method","current_state_taylor"},{"curve",curve}}},
         {"calls",counters_[0]-before[0]},{"cached",counters_[1]-before[1]},{"backend_calls",counters_[2]-before[2]},
         {"failures",failures},{"H_s",0},{"whole_s",elapsed(start)}};
-      return out;
+      if(valid) {current_ready_samples_=history_.size();}return out;
     }
     // 支持中心仅定义可微参考；物理并集、旧观测面和执行状态保持原样。
     const auto curve=make_midpoint_reference(lower,upper,origin);
     const Json nominal={{"valid",true},{"method","support_midpoint_hermite"},{"curve",curve}};
     Json out={{"complete",valid},{"reason",valid?"BOUNDS":"UNRESOLVED_NUMERICAL"},{"lower",lower},{"upper",upper},{"retained",retained},{"physical_derivative_cap456",derivative_cap},{"nominal",nominal},{"curve",curve},{"calls",counters_[0]-before[0]},{"cached",counters_[1]-before[1]},{"backend_calls",counters_[2]-before[2]},{"failures",failures},{"H_s",0}};
     out["whole_s"]=elapsed(start);return out;
+  }catch(...) {healthy_=false;throw;}
+}
+CurrentSupport Axis::support_current(int leaf,std::size_t samples,std::size_t revision,
+  double observed,double now,const n::Problem & expected,const std::vector<double> & q)
+{
+  if(!initialized_||!healthy_||current_ready_samples_!=history_.size()) {throw std::logic_error("current prediction required");}
+  if(samples!=history_.size()||!std::isfinite(observed)||observed!=history_.back().time||!std::isfinite(now)||now<observed||now-observed>.05) {throw std::invalid_argument("current query identity or clock");}
+  auto it=std::find_if(leaves_.begin(),leaves_.end(),[&](const Leaf & l){return l.id==leaf;});
+  if(it==leaves_.end()||!it->active||it->rhs_revision!=revision) {throw std::invalid_argument("current query leaf/version");}auto & l=*it;
+  const auto & p=l.support->augmented_problem();
+  if(expected.columns!=p.columns||expected.a.size()!=p.a.size()||expected.b.size()!=p.b.size()||
+    std::memcmp(expected.a.data(),p.a.data(),p.a.size()*sizeof(double))!=0||std::memcmp(expected.b.data(),p.b.data(),p.b.size()*sizeof(double))!=0||
+    q.size()!=static_cast<std::size_t>(p.columns)||!std::all_of(q.begin(),q.end(),[](double v){return std::isfinite(v);})) {throw std::invalid_argument("current query P/direction");}
+  try {
+    if(std::fegetround()!=FE_TONEAREST||(_mm_getcsr()&0xe040)!=0) {throw std::runtime_error("current query floating point environment");}
+    CurrentSupport out;out.physical_rows=l.support->problem().b.size();out.initial_rows=out.physical_rows-2*(history_.size()-l.initial_samples);
+    out.raw=l.support->support(0,q);count(out.raw);out.numeric=l.support->numeric_point(0);
+    if(failed(out.raw)) {healthy_=false;}return out;
   }catch(...) {healthy_=false;throw;}
 }
 }

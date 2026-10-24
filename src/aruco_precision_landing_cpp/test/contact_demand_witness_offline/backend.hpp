@@ -14,7 +14,14 @@ struct Upper
 {
   Oracle oracle;query_slot_offline::Result raw;std::vector<double> numeric;
   bool full_backend_certificate{false};std::string reason;double total_s{};
+  std::size_t initial_rows{},physical_rows{};
 };
+/** @brief 已付实际持久事务；raw dual保持原物理索引，稳定box位置显式记录。 */
+struct ExistingUpper
+{
+  query_slot_offline::Result raw;std::vector<double> numeric;std::size_t initial_rows{},physical_rows{};
+};
+using ExistingQuery=std::function<ExistingUpper(int,const std::vector<double> &)>;
 /** @brief 按需全P严格下界；phase仅本请求需要时调用一次，不重试。 */
 struct Lower
 {
@@ -22,12 +29,16 @@ struct Lower
   square_root_joint_support_offline::LowerWitness witness;
   std::vector<Interval> point;std::vector<double> bound_raw;std::string reason;double total_s{};
 };
-/** @brief 只拥有不可变当前P；冷构造/全部事务计费，不是完整因果源。 */
+/** @brief 拥有不可变当前P及严格见证池；默认冷槽或显式实际持久事务，均非完整源。 */
 class Backend
 {
 public:
-  /** @param models 原当前P/版本；副本拥有，非法输入在事务中拒绝，无GT/控制副作用。 */
-  explicit Backend(const std::vector<Model> & models);
+  /**
+   * @param models 原当前P/版本，副本拥有；非法输入在事务中拒绝，无GT/控制副作用。
+   * @param existing 默认空建立原冷槽；显式回调须按同一完整P/版本实际执行一次查询，
+   * 返回原raw/数值提案及稳定box位置，不能注入旧档案点/λ；全部调用成本包含在upper。
+   */
+  explicit Backend(const std::vector<Model> & models,ExistingQuery existing={});
   ~Backend();
   /**
    * @brief 一次原query_slot支持，无phase；原backend失败保持失败并锁存。
@@ -44,6 +55,6 @@ public:
    */
   Lower lower(int leaf,const std::vector<double> & q,Clock::time_point deadline);
 private:
-  struct State;bool valid_{true};std::vector<Model> models_;std::vector<std::unique_ptr<State>> states_;
+  struct State;bool valid_{true};std::vector<Model> models_;std::vector<std::unique_ptr<State>> states_;ExistingQuery existing_;
 };
 }

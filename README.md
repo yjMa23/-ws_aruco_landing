@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-24最新：批量积压观测已完成唯一真实配对：275模型/42900新增行、822组上下文和200cell逐值等价，独立核784432物理行/19728支持证书通过；bulk追加43.351659ms>25ms，理想窗95ms<Tc100ms，固定串行配置STOP。两树133 GTest/新20 Python、相关旧回归与全仓791通过。初始化/全部支持/完整诊断输出等parent8941.777443ms保留；source/采用/可达与实际接触驻留仍false。见SYSTEM §14.152及[结果与证据](docs/results/CONTACT_BATCH_OBSERVATION_VALIDATION.md)。唯一下一入口NEXT；不重复固定串行78样本配对、已完成194或旧STOP，全部原证据/离线禁令保持。
+2026-10-24最新：真实持久原状态的新方向670必要试验完整数学通过，原36722事件/194帧/275当前P同原；121 upper/29 lower、仅1 native支持+12 phase。完整新事务93.932246ms>25ms，固定串行配置STOP；上界5.691154ms/下界10.208181ms，剩余不能全归因于QR或IO。两树179 GTest/新20 Python、旧六模块与全仓791通过。全部初始化/79次through_flush超50ms/13.095989s parent与未使用诊断原字节保留，source/采用/可达与实际接触驻留仍false。见SYSTEM §14.153及[结果与证据](docs/results/CONTACT_PERSISTENT_DIRECTION_QUERY_VALIDATION.md)。唯一下一入口NEXT；不重复固定串行冷/批量/持久必要试验或旧STOP；全部物理合同/离线禁令保持。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

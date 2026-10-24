@@ -20,6 +20,12 @@ struct ProposalView
   const std::vector<Json> & results;
 };
 using ProposalSink=std::function<void(const ProposalView &)>;
+/** @brief 实际持久槽事务及原物理行/稳定box位置；numeric仅为数值提案。 */
+struct CurrentSupport
+{
+  query_slot_offline::Result raw;std::vector<double> numeric;
+  std::size_t initial_rows{},physical_rows{};
+};
 /**
  * @brief 从同一时刻的3×3支持区间构造单轴C2参考描述，不修改原集合或实际状态。
  * @param lower/upper 行为p/v/a，列为.05/.25/1s锚点，须有限有序。
@@ -93,9 +99,22 @@ public:
    * @throws 非法origin抛invalid_argument；内部异常锁存轴无效，不发布半更新。
    */
   Json predict(double origin,bool proof,bool current_state=false);
+  /**
+   * @brief 在已完成当前预测的原活叶上发一次槽0新方向，不冷重建或授予控制资格。
+   * @param leaf 原叶ID；samples/revision/observed须匹配当前样本、RHS版本和原秒时钟。
+   * @param now 同一原秒时钟，须observed≤now≤observed+50ms。
+   * @param expected 完整稳定box增广P，A/b按binary64字节同当前真实状态。
+   * @param q 原归一化坐标有限方向；返回raw保留全部原backend/认证/成本及signed dual。
+   * @return 实际事务、当前数值提案及物理行索引身份；非严格点、非空或最优证明。
+   * @throws logic_error 初始化/当前预测未完成；invalid_argument 版本/时钟/P/q非法。
+   * 内部异常及原backend失败锁存轴无效；失败raw仍返回供独立读者核验，无重试。
+   */
+  CurrentSupport support_current(int leaf,std::size_t samples,std::size_t revision,
+    double observed,double now,const native_support_offline::Problem & expected,const std::vector<double> & q);
   /** @brief 原始已接纳历史的只读引用，供独立因果重放。 */
   const History & history() const {return history_;}
 private:
+  std::size_t current_ready_samples_{0};
   struct Leaf
   {
     int id{0};bool active{true};

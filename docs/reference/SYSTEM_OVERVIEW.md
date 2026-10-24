@@ -2112,3 +2112,22 @@ paced raw22920387B/SHA ff6b118772e21dabee442328163e853f34ee30dbf34e6c90346a06d08
 两树14 CTest/133 GTest、新最终20 Python、旧persistent25/resumable26/proposal17/journal6及额外source_cost22通过，全仓三包791/0错误/0失败/0跳过，无节点。788B真实全局成本/12轴/95ms窗口反例SHA d962b95c…79cf60随源码保留，actual raw SHA8e62361e…58fae。缺API、运行库/旧测试路径、稀疏pool不等于全矩阵行数、3仿射/272谐波上下文计数和旧读者导入作用域等失败均留证；后置只读修正未改物理公式或真实producer，三个读者版本及执行后613编译源/头不变、原append字节身份保留。runner已锁，所有实际进程/读者已终态，无旧worker待poll。
 
 下一唯一NEXT：逐叶可续追平、原当前P/cap/RHS版本及持久支持事务与必要证明输出的联合源协议，保留初始化/更新/重捕获/全部支持/包络/输出真实50ms，随后源/控制链时钟分列、原状态可达且采用后Tc100窗。原约5m/30s/5mm/Tc100/39或42/NMPC/接触合同下完整观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，全部旧STOP/离线禁令保持，证据CONTACT_BATCH_OBSERVATION_VALIDATION/EVIDENCE_INDEX。
+
+
+## 14.153 真实持久原状态的新方向事务：完整670数学通过，整体93.93ms停止
+
+原193新方向已接到真实观测形成的持久求解对象，完整275模型/132组/670义务数学通过，最大global gap1.4657892954961227e−13；121 upper/29 lower、仅1 native支持+12 phase。新方向整体93.932246ms>25ms，固定串行配置STOP；没有新完整连续窗/源50ms或实际可采用可达资格。
+
+27ba4d3后先冻理论/BUILD。Axis新增support_current，初始化/当前预测完成、样本/RHS版本/observed/完整稳定box P字节一致且声明时钟50ms内才实际使用原槽0；append后须重新预测，stale/nonfinite/错版/错误FP拒绝，原backend失败锁存，raw/signed dual/原物理行和box位置保留。原append/append_many字节保持，默认predict数学不变。Backend默认冷路径单元通过；显式existing callback才省掉冷Support，数值提案仍须当前WitnessBank严格复验，不免费借旧点/λ/owner。
+
+唯一新联合实际exit0，原194观测实际初始化原100森林并逐帧原append/contract/current到193；不以批量跳过中间cap/RHS，不独立重跑旧固定默认194。随后同进程执行670必要新查询。生产者仅拿方向/ID/版本/常数/cohort，无档案P/付费点/λ/固定L初值。独立36,722原事件/194帧/275完整当前P及坐标版本逐值同原，Fraction全部非负残差与严格点、29 lower/12 phase整数另核通过；两个最终完整报告同SHA4f24a7c1…3ebcf0。
+
+新math含Backend/Frame准备、全部回调/严格点/组外编码实际输出93.932246ms，kernel86.816411ms；upper5.691154（含query_slot4.501468）、lower10.208181（含phase6.628448），单native支持0.472542ms；kernel剩70.917076及stage在kernel外7.115835，包含QR/刷新/认证/回调输出等，不能全归因于QR或IO。8428薄QR/15777试算/470原候选pivot保留。native次数减少不等于完整成本通过，不做一次测量的统计加速或WCET结论。
+
+完整parent13095.989017ms含付费原前缀12969.736387ms、全部新事务、压缩fsync/退出。原初始化100主动through_flush2698.922383ms、193为1030.201690ms，194帧79次主动处理>50ms全部保留；该前缀不是20Hz真实交付，through_flush不代替观测→完整父接收或命令采用clock。原200cell与原帧逐值同一，没有新5500/完整联合未来窗。原110、假定50后60<Tc100、另160ms数学窗和不同旧源后0均保持；不拿93.93ms子核扣旧窗，缺实际时钟不填0。
+
+原严格CBOR首次拒绝12个NaN，均为原仿射零q/d2=0/无backend的fallback.max_violation未使用诊断，原JSON映null。实际字节保留，后置本地bounded只读扩展仅该精确路径/类型/零方向按旧JSON语义核数学；Inf/其它记录/physical/q/估计/界非有限全部拒绝。旧严格wire门继续FAIL，不由数学通过授wire/source资格。新6异常与真实字节回归通过。
+
+两树18 CTest/179 GTest、新最终20 Python及旧persistent25/batch20/demand23/resumable26/proposal17/journal6均通过；全仓三包791/0错误/0失败/0跳过，无节点。真实9816B首组完整P/证书/严格点、全局成本及诊断字节夹具SHA16d9c311…dadd78；raw24059588B/SHAaef2c691…ba0b80。重复target/缺API/根imported target与严格wire失败日志完整保留，producer只一次；执行后656个C++源/头未改，后置仅只读检查/小fixture、锁runner和文档。全部实际/读者已退出，无旧worker待poll。
+
+下一唯一NEXT：模型所有权隔离、FP/回调/证明传输语义及原cap/RHS/持久支持前沿/必要输出的完整预算事务，先核真正剩余成本与数据流，再实现可续或隔离执行及真实50ms发布。固定串行冷/批量/持久必要试验全部STOP，不换槽/精度/顺序/预算救门或盲接5500/caltest。原约5m/30s/5mm/Tc100/39或42/NMPC/接触合同下完整观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、长失效重捕获及五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，证据CONTACT_PERSISTENT_DIRECTION_QUERY_VALIDATION/EVIDENCE_INDEX，全部旧失败/物理合同/GT边界/离线禁令保持。
