@@ -12,7 +12,7 @@ using namespace row_cone_offline;
 /** @brief 真实当前支持事务，原诊断完整保留；不含非空或控制资格。 */
 struct Upper
 {
-  Oracle oracle;query_slot_offline::Result raw;std::vector<double> numeric;
+  Oracle oracle;query_slot_offline::Result raw;std::vector<double> numeric;  // 原首个numeric诊断，不等于最终严格见证。
   bool full_backend_certificate{false};std::string reason;double total_s{};
   std::size_t initial_rows{},physical_rows{};
 };
@@ -48,9 +48,11 @@ public:
    */
   Upper upper(int leaf,const std::vector<double> & q,Clock::time_point deadline);
   /**
-   * @brief 仅已实际发现的当前q可请求严格点；无点才一次原固定phase，失败锁存。
+   * @brief 仅当前q的已付提案可请求严格点，按原认证下端选优；无池才一次phase，失败锁存。
    * @param leaf/q 必须匹配最近实际upper；deadline包含全P点核验、phase及MIX。
-   * @return 完整严格点外包/来源/原phase记录；错误返回admitted=false和reason。
+   * @return 最佳严格POINT/MIX外包及关联bound_raw/原phase记录；相等保持候选原序。
+   * 原numeric、同次fallback及实际backend提案去重，最多向原21点池offer一次；
+   * 所有候选保持numeric/全P/期限门，错误返回admitted=false和reason。
    * @note 只更新此不可变P的见证池；内部异常转失败，无控制或GT副作用。
    */
   Lower lower(int leaf,const std::vector<double> & q,Clock::time_point deadline);

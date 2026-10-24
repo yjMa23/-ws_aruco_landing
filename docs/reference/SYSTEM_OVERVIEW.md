@@ -2190,3 +2190,15 @@ model186/revision34只读根因：原Backend先选择第一个数值可行的槽
 开发/空复制隔离21CTest/204GTest、新最终20Python通过；旧owner16/CPJ13显式新worker与codec无跳过，direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6及全仓三包791/0跳过通过，无节点。首次GTest宏同一行编译错、漏动态库环境加载失败、父TypeError及句柄警告原记录保留并修正。实际后2597保护文件不变；后置仅只读/反例/合成与汇总修正/CLI STOP/注释文档，数值C++无后改。19324B完整单叶反例SHA9f7dfd2d…3966e，六原始CPJ2201185B及所有输入/旧失败/基准/档案保留。源码盘满时冻结副本迁外置retained_evidence，1022文件/7001519B逐文件SHA保持且原路径有索引，不删除证据；全部实际/读者终态。
 
 H0/source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/求解与物理接触/GT合同及离线禁令保持；原初态完整观测→命令→plant接触反弹/连续驻留恢复、长失效重捕获、五场景/未见controller/失配非对齐/公平baseline仍未验收。事实/全部SHA见CONTACT_CURRENT_COHORT_SUPPORT_VALIDATION/EVIDENCE_INDEX。
+
+## 14.158 当前严格见证选择修正通过；固定边际Taylor窗口上限140ms
+
+96fd383后先冻CONTACT_CURRENT_WITNESS_CHOICE理论/BUILD，两个合成反例先在旧代码复现：首可行点遮蔽更好native严格点，名义最大候选MIX后更差。最小共享Backend修正只保存本次upper原numeric/fallback/实际成功native三提案，lower才去重并按原完整numeric/strict门处理；每请求最多offer一个最强严格点，再按原POINT/MIX认证下端选优，相等原序。Upper.numeric仍原诊断；原P/单位盒/噪声/频域/物理先验、100iter/1e−9、21点容量、失败/超时/错q锁存、current_ready/support_current不变。原完整384行反例Mock仅加14重复box适配已有回调布局，未放松元数据门，归档点不进入真实pair。
+
+唯一新单叶冷pair原186/rev34完整384行/171样本/同spec/q/c，先p−upper无lower，再p+upper/lower，实际1 native、0 phase；原始输入无point/λ/phase/GT，最终严格POINT确为本次native primal。Fraction与不用Fraction的整数读者全原行/box/非负残差/来源/gap通过，完整证书gap1.4399719047361592e−11≤1e−9。内部全部解析/构造/支持/严格核验/残差/编码/必要flush2.178124ms≤5，runner含native创建及fsync5.371189ms，完整launcher含Python创建/导入/输入输出/退出33.203471ms≤50；静态原档案抽取/输入编码准备另270.055724ms全保留。这只通过根因子事务门，不是完整原因果源50ms或旧全cohort25ms。没有新完整窗/观测→采用时钟/命令接触；原六进程FAIL/四缺组不补、该固定新pair CLI也已锁，不重跑。
+
+另先冻CONTACT_MARGINAL_TAYLOR_CEILING_AUDIT，只读重新核原z轴94当前P/六组564完整证书和严格L。原LP边际盒对旧参考中心必须至少含对称半宽[.002944090517431164m,.01225752995713876m/s,.031691532884932413m/s²]；Cartesian当前边际Taylor即使令jerk与其他五轴误差为零，垂向半宽仍至少ρp+hρv+h²ρa/2。用同旧参考/角PAD的80位区间|n_z|下界证明完整200闭cell的预算floor；所有floor≤原已存预算。0.14–0.145s floor5.054588mm、0.155–0.160s floor5.310945mm已超原5mm，后续全cell亦排除，仍可能的最长段只有[0,140ms]，故固定该LP边际Taylor/旧参考表示不能达到160ms门。它不是实际误差球/新窗口/物理不可行证明，不限制保留同叶联合未来相关性的表示，没有缩小真实误差或改物理合同。旧真实理想窗仍110ms，减假定50剩60<Tc100保持；不再继续优化此表示冒充窗口改善。
+
+两树22CTest/213GTest、新最终21Python，旧cohort20/owner16/CPJ13（显式新worker/codec、无跳过）及direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6、全仓三包791/0跳过通过，无节点。新增测试覆盖POINT/MIX选择、未执行backend不借点、非有限/越界、去重/容量/相等、原phase失败与超时锁存、原共享当前版本门、残差/严格点/时钟/来源/失败IPC及上限算术。控制及物理接触门未改，旧回归不冒充新全闭环。首次CMake父作用域缺imported targets、Python通名遮蔽、磁盘满读者退出120/空报告全部保留并修正；RUN95文件逐SHA迁外置保持原路径，后置只读同raw，未重复原语。执行后2204保护身份不变，后置仅只读审计/单元/入口锁定及文档，数值C++未后改。
+
+原始CPJ15648B/SHAdc40df97…469bc；两复制Fraction报告同SHA24f51fe9…69d63，整数同SHA530cffcc…ddd87，200cell上限审计同SHA65208b16…99f8f。所有原始输入/失败/冻结源与ELF/旧baseline/外置retained_evidence保留，不push/reset/clean/删除证据。全部实际/读者终态，下一仅NEXT的联合未来连续支持证书合同，不重启K6/三段或旧六进程配置。原初态完整源/50ms/可达采用/接触反弹/连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍待验收，H0/source/adoptable/fullgoal=false，仅离线禁令不变。证据CONTACT_CURRENT_WITNESS_CHOICE_VALIDATION/EVIDENCE_INDEX。

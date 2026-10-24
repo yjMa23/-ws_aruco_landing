@@ -1,6 +1,8 @@
 # aruco_precision_landing_cpp
 
-2026-10-24最新：原193完整275模型的固定整类当前查询完成32/36组、1294/1650义务；独立Fraction与整数证书核验通过，pitch正p组紧致性失败后STOP。已定位本次已付native严格点被较差数值提案遮蔽，后置诊断不改原FAIL。z单轴66.22ms已超25ms门，父汇总TypeError及缺失实际交付时钟保持；仅修合成父路径，不重跑原输入。旧200cell仍110ms，没有候选完整新窗/源或命令接触成功。两树21CTest/204GTest/新20Python、旧安全回归及全仓791通过，证据全部保留。见SYSTEM §14.157及[结果与证据](../../docs/results/CONTACT_CURRENT_COHORT_SUPPORT_VALIDATION.md)；唯一下一入口NEXT，先修已定位见证选择，完整离线目标仍ACTIVE。
+2026-10-24最新：共享严格见证选择已修正，原单叶新冷pair完整证书gap1.44e−11，内部2.18ms/完整外层33.20ms通过根因子事务门；不等于完整源50ms。只读原z94叶/564证书及200cell进一步证明固定当前边际Taylor/旧参考的乐观窗口上限仅140ms<160，后续须保留联合未来相关性。两树22CTest/213GTest/新21Python、旧源安全回归及全仓791通过；旧FAIL/全部证据保持，新pair锁定不重测。见SYSTEM §14.158及[结果与证据](../../docs/results/CONTACT_CURRENT_WITNESS_CHOICE_VALIDATION.md)；唯一下一入口NEXT，完整离线接触驻留目标仍ACTIVE。
+
+2026-10-24历史：原193完整275模型的固定整类当前查询完成32/36组、1294/1650义务；独立Fraction与整数证书核验通过，pitch正p组紧致性失败后STOP。已定位本次已付native严格点被较差数值提案遮蔽，后置诊断不改原FAIL。z单轴66.22ms已超25ms门，父汇总TypeError及缺失实际交付时钟保持；仅修合成父路径，不重跑原输入。旧200cell仍110ms，没有候选完整新窗/源或命令接触成功。两树21CTest/204GTest/新20Python、旧安全回归及全仓791通过，证据全部保留。见SYSTEM §14.157及[结果与证据](../../docs/results/CONTACT_CURRENT_COHORT_SUPPORT_VALIDATION.md)；唯一下一入口NEXT，先修已定位见证选择，完整离线目标仍ACTIVE。
 
 2026-10-24历史：原193六状态筛选模型/132真实请求的有限原生审计完成；准备1.549169ms，仅占原生47.236370ms的3.2796%，未过预冻20%优先门，停止allocation-only推广，未增加缓存或重跑source。132全原行证书/原严格点经Fraction与独立整数有理算术通过；对固定L的1e−9检查94/132，不能称新紧窗。两树原native7 GTest/新16 Python及全仓791通过，原C++/约束/profile不改。完整源、可采用可达窗与命令接触驻留仍未完成。见SYSTEM §14.156及[结果与证据](../../docs/results/CONTACT_NATIVE_RESOURCE_AUDIT_VALIDATION.md)。唯一下一入口NEXT；全部旧输入/失败/冻结基准/原始流及离线禁令保持。
 
