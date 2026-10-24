@@ -53,10 +53,24 @@ public:
    * @param contract_rhs 显式启用已证明cap的同A测量RHS收紧/版本记录；默认保留原行为。
    * @param contract_products 同时启用4个后验乘积面，须有contract_rhs；默认关闭。
    * @param proposals 默认空；显式同步观测原数值提案/当前P，不参与求解或改变返回界。
+   * @param defer 显式暂停初始化；调用initialize_step直到initialized，期间不得追加或预测。
    * @throws invalid_argument 非法输入；初始化不完整/分配/数值异常上抛，不输出伪有效源。
    */
   Axis(int axis,const History & history,double origin,Sink sink,bool contract_rhs=false,
-    bool contract_products=false,ProposalSink proposals={});
+    bool contract_products=false,ProposalSink proposals={},bool defer=false);
+  /** @brief 初始化回调捕获本对象地址，地址须固定；调用者移动unique_ptr而非Axis对象。 */
+  Axis(const Axis &)=delete;
+  Axis & operator=(const Axis &)=delete;
+  Axis(Axis &&)=delete;
+  Axis & operator=(Axis &&)=delete;
+  /**
+   * @brief 执行一个完整原树节点/最终名义步骤，或一叶初始化contract；不内部抢占LP。
+   * @return 无返回值；initialized后幂等，完成的仍是构造时历史快照而非当前源资格。
+   * @throws 内部求解/输出异常锁存无效并上抛；后续调用拒绝重试失败节点。
+   */
+  void initialize_step();
+  /** @brief 原快照树及全部初始化contract已完成；消费前仍须检查当前版本/时钟。 */
+  bool initialized() const {return initialized_;}
   /**
    * @brief 原同坐标新观测向全部活叶追加，非法时序/有限值在修改前拒绝。
    * @param value 原秒、m/rad、正epsilon；首观测起不超过原30s域。
@@ -102,5 +116,7 @@ private:
   int axis_;bool healthy_{true},contract_rhs_{false},contract_products_{false};History history_;Sink sink_;ProposalSink proposal_sink_;
   std::vector<Leaf> leaves_;
   std::array<std::size_t,3> counters_{};
+  std::unique_ptr<native_forest_offline::Builder> initializer_;
+  std::size_t init_contract_index_{0};bool initialized_{false};double initialization_origin_;
 };
 }

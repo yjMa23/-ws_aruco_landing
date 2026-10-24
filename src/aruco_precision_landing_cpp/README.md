@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-24最新：按需严格下界完整必要筛选通过数学：原275模型/132组/670义务，128次上界、30次下界、11次phase（共44次native），全局最大gap1.417148e−13；两独立算术一致。冷数学74.616491ms>25ms，parent266.008645ms≤450ms，固定冷配置成本FAIL/STOP，不能称源50ms或窗口改善。开发/隔离85 GTest、新23及旧20+18 Python、全仓791测试通过；10344B完整首组/全局成本小夹具保留。见SYSTEM §14.150及[结果与证据](../../docs/results/CONTACT_DEMAND_WITNESS_SUPPORT_VALIDATION.md)。唯一下一入口NEXT；不重跑固定冷670/均值或旧STOP，不接5500/caltest，全部离线禁令保持。
+2026-10-24最新：原快照可续初始化已验收：默认194帧37112非计时记录同原，完整792880行/73988支持证书核验通过；paced194在第156帧完成544节点/275叶/1088 phase/831步，观测→完整接收最大39.718560ms、0超50ms。完成快照已旧2802.595108ms，193每轴仍有78条待追平，故当前预测源/窗口采用资格仍false。两树125 GTest、新26及旧25/6/17 Python、全仓791通过。见SYSTEM §14.151及[结果与证据](../../docs/results/CONTACT_RESUMABLE_INITIALIZATION_VALIDATION.md)。唯一下一入口NEXT；只读旧数据/合成单元，不重复已完成固定194或旧STOP；全部离线禁令保持。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](../../docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 

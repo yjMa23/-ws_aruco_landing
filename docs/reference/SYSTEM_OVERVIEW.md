@@ -2080,3 +2080,20 @@ upper inclusive37.998955ms（含query_slot34.719837及native18.219933），lower
 8 CTest/85 GTest两树（新14、原行族21/现场7/槽15/重优化14/缓存7/native7），新初16/最终23 Python、旧20+18及全仓791通过，无节点。实际后仅增加只读成本/真实小夹具、锁runner及修读者signed-zero/bool phase status漏拒；两漏拒先合成复现，原C++和数学公式没改，v2同raw报告逐字节不变。缺API、GTest作用域链接/缺ELF及读者漏洞复现原日志均保留。完整首组/132组成本夹具10344B/SHA7c714c34…413c73不是单例计时复现。
 
 下一唯一NEXT：原生因果事务复用/增量P/必要证明输出的整体合同，保留init/update/重捕获/所有支持/包络/实际输出与源/控制链真实时钟。原193110ms理想、假定50后60ms不足及另冻160ms数学窗/旧实际源后0保持；本次未获得新窗或实际可达采用资格。原约5m/30s/5mm/Tc100/39或42/NMPC门下观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，所有旧STOP/离线禁令保持；完整证据CONTACT_DEMAND_WITNESS_SUPPORT_VALIDATION/EVIDENCE_INDEX。
+
+
+## 14.151 原初始化可续：125单元/完整原数学与真实20Hz周期通过，当前源仍未追平
+
+原快照可续初始化已验收：默认194帧37112非计时记录同原，完整792880行/73988支持证书核验通过；paced194在第156帧完成544节点/275叶/1088 phase/831步，观测→完整接收最大39.718560ms、0超50ms。完成快照已旧2802.595108ms，193每轴仍有78条待追平，故当前预测源/窗口采用资格仍false。两树125 GTest、新26及旧25/6/17 Python、全仓791通过。
+
+5b1d61b后先冻理论/BUILD。native::Builder拥有原DFS/快照状态，step至多一个原完整节点或最终名义；solve_axis仍同步wrapper。Axis默认同步，显式defer/initialize_step将原逐叶初始化contract也分步，未完成result/append/有效predict拒绝、错误锁存；回调捕获this，故Axis地址固定、不可copy/move（现有调用均stack/unique_ptr）。原完整P/box/噪声/频率/先验/节点顺序/原求解与失败门不改。
+
+默认194一次exit0/6bootstrap/94ready，完整物理字面同原；旧数学另核1950 dense/7200导数区间/194帧、0raw invalid。十个历史路径仅映射完全同旧预期SHA冻结字节，另绑当前编译源/依赖，数学与旧SHA门不改。唯一paced194一次exit0，按CLOCK_MONOTONIC 20Hz发送原观测，输入编码/实际IPC、全部模型步骤/prime/contract/旧事件编码输出/flush及父frame写入/JSON解码都保留计时，初始化/慢样本不删。所有1372初始化事件与同100快照原流逐字面一致，计算时间仅原固定mask可异，物理时间/H/版本/行不屏蔽。
+
+观测→完整接收max39.718560ms、发送开始→完整接收max39.661981ms，194周期均0miss；soft35ms只限制新step开启、不抢占LP，最大step5.780658ms，active初始化2046.962587ms。完整paced parent9701.862889ms包含约9.65s实际等待、原始输出/input fsync及退出，不与子项相加；默认parent9977.108622ms是不同非paced回归条件，不作公平加速。该单次开发实测不是WCET/未见或全源资格。
+
+第156帧完成的是100快照，接收138点而模型93点、年龄2802.595108ms；193接收171点/模型93点，全部新观测在原始IPC和历史中保留但每轴78条未进入模型。帧明确SNAPSHOT_INITIALIZED_NOT_CAUGHT_UP，H0/adoptable=false/source_gate=false；旧初始化点不能当当前P严格点，当前RHS/cap/所有支持/连续包络及必要输出联合50ms源尚未实现。924B真实完成时刻陈旧快照夹具SHA d0503f7d…d4dbc防止仅按初始化及时误授采用。
+
+13 CTest/125 GTest两树（新增9、旧链116），新初12/22/最终26 Python、旧source25/journal6/提案17两树及全仓791通过，无节点。保留缺API、EXPECT_THROW标签、NaN按发布null比较、隐式move、CMakeCache预检和helper导入/门拒绝的日志；准备失败均0源执行，真正默认与paced各一次，真实数据不重跑翻案。共享C++在两次真实运行后未改，后置只读回归/夹具及锁collector。完整证据CONTACT_RESUMABLE_INITIALIZATION_VALIDATION/EVIDENCE_INDEX。
+
+paced raw22920387B/SHA ff6b118772e21dabee442328163e853f34ee30dbf34e6c90346a06d08f588ad9，实际IPC4a9f0731…37a8，两复制源完整报告同SHA29e2a0fa…627476。下一唯一NEXT：批量因果追平/当前P版本与原生事务复用，保持全部物理行/观测及严格见证再认证，联同cap/RHS/支持/包络/必要输出计时，再真实发布交接采用/当前可达和Tc100窗。原193110−假定50=60ms不足、另160ms数学窗及旧实际源后0保持；原约5m/30s/5mm/Tc100/39或42/NMPC合同下观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，全部旧STOP和离线禁令保持。

@@ -69,14 +69,14 @@ std::array<double,2> product_support_bounds(const f::Specification & s,
     out[j]=std::min(1.,(I(s.radius)*I(s.scale[2+j])*I(std::max(std::abs(v[0]),std::abs(v[1])))/I(s.scale[4+j])).hi);
   }return out;
 }
-Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,bool contract_products,ProposalSink proposals)
-:axis_(axis),contract_rhs_(contract_rhs),contract_products_(contract_products),history_(h),sink_(std::move(sink)),proposal_sink_(std::move(proposals))
+Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,bool contract_products,ProposalSink proposals,bool defer)
+:axis_(axis),contract_rhs_(contract_rhs),contract_products_(contract_products),history_(h),sink_(std::move(sink)),proposal_sink_(std::move(proposals)),initialization_origin_(origin)
 {
   if(contract_products_ && !contract_rhs_) {throw std::invalid_argument("product contraction requires RHS versions");}
-  const auto summary=nf::solve_axis(axis,h,origin,[&](const Json & node) {
+  initializer_=std::make_unique<nf::Builder>(axis,history_,origin,[this](const Json & node) {
     auto event=node;event["record"]="bootstrap_node";sink_(std::move(event));
     if(node["kind"]!="RETAINED") {return;}
-    Leaf l;l.id=node["id"];l.spec=spec_from(node["spec"],axis);l.spec.amplitude=node["cap"];l.interval=node["interval"];l.initial_samples=h.size();l.row_caps.assign(h.size(),l.spec.amplitude);
+    Leaf l;l.id=node["id"];l.spec=spec_from(node["spec"],axis_);l.spec.amplitude=node["cap"];l.interval=node["interval"];l.initial_samples=history_.size();l.row_caps.assign(history_.size(),l.spec.amplitude);
     l.extra.columns=l.spec.scale.size();l.extra.a=node["extra_a"].get<std::vector<double>>();l.extra.b=node["extra_b"].get<std::vector<double>>();
     if(contract_products_ && l.spec.harmonic) {
       l.product_bounds=product_support_bounds(l.spec,node["ranges"].get<std::array<std::array<double,2>,2>>());
@@ -84,10 +84,10 @@ Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,
           std::vector<double> q(l.extra.columns);q[j+4]=sign;l.extra.a.insert(l.extra.a.end(),q.begin(),q.end());l.extra.b.push_back(l.product_bounds[j]);
       }}
     }
-    const f::FixedLeaf initial(l.spec,h,l.extra);l.support=std::make_unique<query_slot_offline::Support>(initial.problem());
+    const f::FixedLeaf initial(l.spec,history_,l.extra);l.support=std::make_unique<query_slot_offline::Support>(initial.problem());
     if(contract_products_ && l.spec.harmonic) {
       l.product_start=initial.problem().b.size()-4;
-      sink_({{"record","product_bounds_initialized"},{"axis",axis_},{"leaf",l.id},{"initial_samples",h.size()},
+      sink_({{"record","product_bounds_initialized"},{"axis",axis_},{"leaf",l.id},{"initial_samples",history_.size()},
         {"old_initial_rows",l.product_start},{"initial_rows",l.product_start+4},{"ranges",node["ranges"]},
         {"product_bounds",l.product_bounds},{"extra_a",l.extra.a},{"extra_b",l.extra.b},{"H_s",0}});
     }
@@ -99,18 +99,31 @@ Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,
       if(l.product_start>=0) {for(int & i:rows) {if(i>=l.product_start) {i+=4;}}}
       if(!l.support->prime(slot,rows)) {
         const auto q=support["q"].get<std::vector<double>>();const auto r=l.support->support(slot,q);count(r);
-        if(failed(r)) {auto e=certificate_record(l,{result_json(r,q)});e["record"]="support_failure";e["time"]=origin;sink_(std::move(e));}
+        if(failed(r)) {auto e=certificate_record(l,{result_json(r,q)});e["record"]="support_failure";e["time"]=initialization_origin_;sink_(std::move(e));}
       }
     }
     leaves_.push_back(std::move(l));
   });
-  auto record=summary;record["record"]="bootstrap_axis";sink_(std::move(record));
-  if(!summary["complete"].get<bool>() || summary["phase_failures"].get<int>() || summary["support_backend_failures"].get<int>()) {throw std::runtime_error("bootstrap numerical/incomplete forest");}
-  for(auto & l:leaves_) {contract(l);}
-  sink_({{"record","persistent_axis_initialized"},{"axis",axis_},{"extra_support_counters",counters_}});
+  if(!defer) {while(!initialized_) {initialize_step();}}
+}
+void Axis::initialize_step()
+{
+  if(!healthy_) {throw std::runtime_error("initialization failed");}if(initialized_) {return;}
+  try {
+    if(!initializer_->done()) {
+      initializer_->step();if(initializer_->done()) {
+        const auto & summary=initializer_->result();auto record=summary;record["record"]="bootstrap_axis";sink_(std::move(record));
+        if(!summary["complete"].get<bool>()||summary["phase_failures"].get<int>()||summary["support_backend_failures"].get<int>()) {throw std::runtime_error("bootstrap numerical/incomplete forest");}
+      }return;
+    }
+    // 初始逐叶收缩也分步，避免在树结束时重新形成单个长事务。
+    if(init_contract_index_<leaves_.size()) {contract(leaves_[init_contract_index_]);++init_contract_index_;return;}
+    sink_({{"record","persistent_axis_initialized"},{"axis",axis_},{"extra_support_counters",counters_}});initialized_=true;initializer_.reset();
+  }catch(...) {healthy_=false;throw;}
 }
 void Axis::append(const f::Measurement & x)
 {
+  if(!initialized_) {throw std::logic_error("initialization not complete");}
   if(!healthy_ || !std::isfinite(x.time) || !std::isfinite(x.value) || !std::isfinite(x.epsilon) || x.epsilon<=0. || x.time<=history_.back().time || x.time-history_.front().time>30.+1e-9) {throw std::invalid_argument("invalid persistent observation");}
   try {
     for(auto & l:leaves_) {
@@ -227,6 +240,7 @@ Json Axis::predict(double origin,bool proof,bool current_state)
 {
   const auto start=Clock::now();const auto before=counters_;
   if(!std::isfinite(origin) || origin<history_.back().time || origin-history_.front().time>30.+1e-9) {throw std::invalid_argument("invalid persistent origin");}
+  if(!initialized_) {return {{"complete",false},{"reason",healthy_?"NOT_INITIALIZED":"INTERNAL_FAILURE"},{"H_s",0}};}
   if(!healthy_ || origin-history_.back().time>1.) {return {{"complete",false},{"reason",healthy_?"STALE":"INTERNAL_FAILURE"},{"H_s",0}};}
   std::array<std::array<double,3>,3> lower,upper;for(auto & x:lower) {x.fill(std::numeric_limits<double>::infinity());}for(auto & x:upper) {x.fill(-std::numeric_limits<double>::infinity());}
   std::array<double,3> derivative_cap{};double jerk=0.;const double query_time=history_.back().time;
