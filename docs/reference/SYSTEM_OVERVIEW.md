@@ -2367,3 +2367,18 @@ c5e6a33后先冻CONTACT_EQUIVALENT_EXECUTION/BUILD，仅test共享binary64邻点
 实际前1062源/ELF/库/input/flags冻结，后3608保护身份全同；437个C++/CMake数值实现执行后不变，仅一个测试helper注释纠正且两树测试ELF逐字节同（后置仅CLI STOP/39测试/2656B真实迟到fixture/只读账本/文档）。CPJ861966B/SHAa34e3b2a…cd9f6、报告/原输入/父完整P夹具/所有失败/baseline/外置证据保留，见CONTACT_EQUIVALENT_EXECUTION_VALIDATION/EVIDENCE_INDEX。不push/reset/clean，全部实际/读者终态。
 
 新完整200cell/窗口/观测发布/交接/命令采用未执行null，旧完整110ms，110−假定50=60<Tc100，source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT及仅离线禁令保持。原因果全源50ms/长失效重捕获/及时可达可采用窗/真实命令四态交接Terminal NMPC接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline尚未验收，不以长期WAIT/拒绝COMMIT/安全退出代降落成功。
+
+
+## 14.170 原owner内7530子矩阵全部逐位不同，静态精确复用方向停止
+
+ca28d94后先冻CONTACT_FACTOR_GEOMETRY_AUDIT/BUILD，只读原完整275/P/105486行/单位盒/spec/171观测/版本/噪声频域物理先验/旧参考与已付实际CPJ/数学报告，input仍SHA407112a9…ff0ca。不执行新QR/LP/native/source/controller，不重跑任何已STOP事务。原(族,叶)缓存已跨q复用；本次另查被选行子矩阵逐位身份，键包含维数/族行数/原行序/全部binary64和负零，不近似合并/归一化/换序。
+
+十二owner可能池规模依次3/3/3/3/1128/1222/3/3/1513/1068/1513/1068，共7530，全部矩阵各不相同，恰等于原实际分解数7530。原计数每缓存缺失只增一次，两组间不清缓存，所以实际为全可能池，owner内实际可重复分解上限0；预冻总60%及六重轴各50%必要门false，实际cache命中/节省仍null，因为没有实现缓存。独立reader用列序float.hex/原二进制承载重建全部来源/模型revision/矩阵/重数/直方图及子集上限，两隔离复制同SHAb3bf8577…ddb93，同一独立读者算法复制。仅限当前owner内精确矩阵，跨owner未审计，不推所有算法或物理不可行。
+
+反例z负初始族0原行382，在原模型ID2/3的第2列（0起）为.8373016642567781/.8659202613899452，22,472B夹具含两个完整原P及完整计数/身份/时钟。固定方向STOP/CLI锁定，不实现QR缓存或改键/族/行序/精度/阈值/池重测，不盲接完整源/cal/controller。原绑定4657.992710ms、审计至编码前5028.685946ms、编码fsync49.438725ms、父含导入输出退出5272.068893ms全留，静态分析不是源25/50ms资格。audit.json6483425B/SHAcd3922d1…db9d0，全部原输入/失败/冻结baseline/外置证据保持，见CONTACT_FACTOR_GEOMETRY_AUDIT_VALIDATION/EVIDENCE_INDEX。
+
+两树新最终43Python、旧等价39Python、既有32CTest/311GTest及全仓三包791零错误失败跳过通过，无C++/Backend/solver/旧读者/生产/安全门修改。新覆盖精确2/7维/unitbox/负零/行序/微差、坏P/rhs/族/版本/索引/重复ID、F0/1子集上限、伪造承载/计数/重数/当前来源/删owner、全部父时钟及错误退出/STOP。审计前1061源/输入/原raw/数学报告冻结，后4880保护身份全同，audit和reader数学函数未后改，后置仅STOP/夹具/测试；全部实际/读者终态，不push/reset/clean/删除证据。
+
+下一有限CONTACT_OWNED_OVERLAP_EXECUTION/BUILD已在实施前冻结，尚无代码/新实测：真正const Axis强拥有及aliasing当前模型强引用，原默认副本隔离保持、错对象拒绝、新代清缓存；同12worker的主线程在等待期间付费算独立原完整200cell参考，参考异常也先收齐全部owner前缀。保留原全部P/q/rhs/非负残差/strict/native/QR/查询次序和完整输出/时钟及原门，实施前后新旧回归、隔离构建、全部冻结及唯一必要真实事务仍须完成。只读机会账本将owner外Frame及postjoin全免费而保留完整Frame为21.903750ms，非复制/参考实际收益、运行下界或资格，单独postjoin免费仍27.590197ms；当前原core36.843101ms>25和差额11.843101ms不变，不能靠账本授通过。
+
+新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。原因果源50ms全部初始化/更新/长失效重捕获/查询包络编码实际输出、及时可达可采用窗、实际命令四态交接Terminal NMPC/原plant接触反弹连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline尚未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT及仅离线不变，不以WAIT/拒绝COMMIT/安全退出代降落成功。
