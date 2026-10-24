@@ -2161,3 +2161,16 @@ paced raw22920387B/SHA ff6b118772e21dabee442328163e853f34ee30dbf34e6c90346a06d08
 两树20 CTest/198 GTest、新Python最终13/无skip、旧owner16及direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6、全仓三包791全通过。新表示/坏包/逐位/时钟/异常/失败夹具回归通过，实际后901保护文件未变，后置仅只读审计/22696B夹具、入口STOP和文档。夹具SHAdd9afd9daea56913635e3bc0473974d0a8b6ee914d351eda67ec55ea8d457144；新raw24087908B及完整表示wire/decoded外置retained_evidence保留，RUN为索引、源码/ELF/元数据留frozen_execution；全部旧输入/基准/失败/原始流不删除，全部作业终态。
 
 本次没有可采用预测、新连续窗或实际命令plant接触/反弹/连续驻留结果，source/adoptable/fullgoal=false。原110−假定50=60<Tc100、另160数学窗和不同旧源后0保持，不用缺失本次输出填成功长度。原约5m/30s/5mm/Tc100/39或42/NMPC/接触合同、GT边界和五场景/独立未见controller/失配非对齐/公平baseline目标不变；唯一任务入口NEXT，证据CONTACT_LOSSLESS_OWNER_JOURNAL_VALIDATION/EVIDENCE_INDEX。仅离线，无push/reset/clean/删证据或SITL/Gazebo/实机/Land/Disarm。
+
+
+## 14.156 原生准备审计：占比3.28%，停止allocation-only推广
+
+90a6fe4后先冻理论/BUILD与prepare≥1ms且占native total≥20%的工程优先门，没有先实现缓存。唯一静态原语从原193完整P取全部state_screen六模型0/1/78/96/107/268，每模型原22请求，共132（120 state_screen+12代表current_control），不是完整670或原因果源现场P。运行端无旧点/dual/GT，未改原native/export C++、ROBUST/100/1e−9或原失败门。171样本/版本/原完整稳定box检查后，native隐式unitbox与去显式box的342/370物理行完全等价，其余A/b/噪声/频域/先验不变。
+
+全部132原生调用exit0：prepare1.549169ms、solve38.618197ms、certify7.069004ms、total47.236370ms；准备占3.2796106%<20%，优先门FAIL/STOP。保持本次solve/certify费用而完全消除prepare的条件记账为45.687201ms，不是未来cache/并发/WCET/完整源上界，不将六模型132项外推全source。没有实现或推广allocation-only缓存，不调阈值/数据/profile重测，不接source或正式cal/test。runner测量边界218.151863ms含input复制/native启动解析/全部调用/完整raw/flush/fsync退出，静态输入读取选择编码另271.923489ms；外层launcher/导入未另计不填0，没有用47ms内核冒充完整50ms。
+
+Fraction完整原行与unitbox残差证书132通过；独立整数有理算术另核同132证书/132原固定点在完整增广P上严格可行，无Fraction/强转浮点。原state_screen有409个非dyadic固定点分量，首次dyadic-only草稿在实际前保留并修正，原点/原L不变。raw负dual0，最大完整box补偿1.140841523140769e−9；对固定严格L的1e−9检查94/132、最大gap9.26015663308825e−8，未把固定点当已知精确最优或宣称新紧界/窗。两复制源Fraction报告同SHAbec27134c89d7ba514443ed2e9dfd96a38ed780afd25f66193bd8af7fb95b17b；整数报告同SHA0f2ff0b714eddecf0b59218f28622b6644429aed457c37f1c076ddf831851f19。
+
+开发/隔离原native7 GTest/1 CTest、新最终16 Python及全仓三包791全通过，无共享C++修改/节点。完整box/版本/非有限/负零与类型、残差、严格一般有理点、错误status/错序/Boolean id/失败bound不消费/时间账与真实夹具回归通过。实际后410保护文件未变，后置只读校验/22456B实际优先门反例、入口STOP与文档；夹具SHAe1343f267c5ac842d4ecb6a1e41983481c1c9112faaa7df0c0cd2dd4aa5f63e0。raw1118568B/SHAf660e7a119da491c55aff9dc1079138136fa72baf57ecb0114642f8cf7c71dde，全部输入/原始输出/费用及旧失败/基准/档案保留，外置retained_evidence不作缓存清理；所有作业终态。
+
+本次无新source/连续窗/命令采用/plant接触反弹/连续驻留或恢复；完整目标与五场景/独立未见controller/失配非对齐/公平baseline仍待验收。原CPJ source193最迟95.515614ms/仅6份50ms及时、原110−假定50=60<Tc100、另160数学窗及不同旧源后0不改写。原约5m/30s/5mm/Tc100/39或42/NMPC/接触/GT合同、全部STOP和离线禁令保持，source/adoptable/fullgoal=false；唯一入口NEXT，证据CONTACT_NATIVE_RESOURCE_AUDIT_VALIDATION/EVIDENCE_INDEX。

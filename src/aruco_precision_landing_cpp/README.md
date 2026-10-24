@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-24最新：分区CPJ/RLE全十二流47657条逐位/类型/完整JSON恢复通过，193包2427143B≤3MiB；唯一新表示实际251仍FAIL/STOP，50ms内仅6/12当前结果，最迟95.515614ms，未发过期670或200cell。275原完整P/37541事件及整个251非耗时记录同原；两树198 GTest/新13 Python、旧回归及全仓791通过。源、可采用可达窗与命令接触驻留仍未完成；所有原始流/慢样本/长失效重捕获/22696B失败夹具保留。见SYSTEM §14.155及[结果与证据](../../docs/results/CONTACT_LOSSLESS_OWNER_JOURNAL_VALIDATION.md)。唯一下一入口NEXT；不改codec/队列/owner数/槽/精度/预算救门，全部原物理合同/GT边界与离线禁令保持。
+2026-10-24最新：原193六状态筛选模型/132真实请求的有限原生审计完成；准备1.549169ms，仅占原生47.236370ms的3.2796%，未过预冻20%优先门，停止allocation-only推广，未增加缓存或重跑source。132全原行证书/原严格点经Fraction与独立整数有理算术通过；对固定L的1e−9检查94/132，不能称新紧窗。两树原native7 GTest/新16 Python及全仓791通过，原C++/约束/profile不改。完整源、可采用可达窗与命令接触驻留仍未完成。见SYSTEM §14.156及[结果与证据](../../docs/results/CONTACT_NATIVE_RESOURCE_AUDIT_VALIDATION.md)。唯一下一入口NEXT；全部旧输入/失败/冻结基准/原始流及离线禁令保持。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](../../docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 
