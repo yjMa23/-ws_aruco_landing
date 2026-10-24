@@ -1,6 +1,8 @@
 # 当前离线目标交接（2026-10-24）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.145和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.146和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+
+原行族必要筛选已终态（SYSTEM §14.146）：原行族参数/方向适配通过必要670筛选：275模型/132组全部原P/box非负残差与严格点独立通过，97≤134次发现。参考实现数学37.869832ms成本FAIL保留；另冻的一次精确调用复用逐数学类型/浮点位同一，数学15.546025ms≤25ms、完整outer215.777056ms≤450ms。旧oracle为已付，0新LP/source，不能称源50ms或新可采用窗口。开发/隔离21 GTest/20 Python及全仓三包791测试通过。新raw411862B/SHA4b111ed4…6c52d，同raw两Fraction报告SHA1d1acd8a…ff69ed7。119784试算中13632唯一次数、1556点内积中479唯一次数；7150真实分解/97发现/全部权重残差U/L及点来源逐位保持。原参考raw/源码/ELF、准备footer失败零native与重复计算先复现均保留；原参考真实670不重跑。只通过必要开发门，下一仅NEXT另冻完整5500/真实发现/连续窗协议，未接全源/caltest/命令plant。所有作业终态，H0/source/adoptable/fullgoal=false，见CONTACT_ROW_CONE_SUPPORT_VALIDATION/EVIDENCE_INDEX。
 
 叶内齐次关联保留支持已终态（SYSTEM §14.145）：原275/12/550同16,304,948B输入，0新LP/QR/source，原P/box/q/c/版本/参考/时钟保持。全组严格点/每叶非负残差/公开补偿/最终gap独立通过，raw128039B/SHA5cf42018…cc8e1d，两复制源报告同SHA2023130c…02f608。完整outer216.286448ms≤450，但访问227>110、数学32.394363ms>25，固定数值权重共享发现法STOP，不追加完整5500/窗口/源/caltest或改种子/池/精度/门。只读当前最终池去自身审计219叶超原组U+1e−7；227访问涉及114原行集合，精确rank6/7分开，不等于参数适配已可行或物理不可能。4788B首有限池反例保留；未来runtime不能白拿已见行集合/owner或oracle。最终开发/隔离20 GTest/20 Python、全仓三包791测试通过，无节点；实际前舍入改变和公开残差补偿漏拒均先合成复现再修，失败源/日志留存，原实际只跑一次。下一仅NEXT的参数/方向适配证书理论，原数学关联公式可作已验证原语，不重启已STOP固定发现profile。全部任务终态，源50ms/实际可采用窗/命令plant接触驻留及完整goal仍false。见CONTACT_CORRELATED_UNION_SUPPORT_VALIDATION/EVIDENCE_INDEX。
 

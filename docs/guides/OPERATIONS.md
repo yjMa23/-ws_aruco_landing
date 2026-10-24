@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-原叶内关联支持原275/12/550数学通过，但227>110发现、数学32.394363ms>25ms，固定原始权重共享法STOP（SYSTEM §14.145）；完整216.286448ms过450ms不等于源50ms。见[结果与证据](../results/CONTACT_CORRELATED_UNION_SUPPORT_VALIDATION.md)，只读同raw/有限池审计按[构建说明](CONTACT_CORRELATED_UNION_SUPPORT_BUILD.md)。不新跑该固定法/旧K6/三段/profile或盲目接全源/caltest，不把114原行集合作runtime白名单。20 GTest/20 Python、三包791测试通过，旧源/安全门未改，无节点启动。唯一下一入口NEXT的原行族参数/方向适配证书理论；原始输入/FAIL/基准及离线禁令保持。
+原行族参数/方向适配通过必要670筛选：275模型/132组全部原P/box非负残差与严格点独立通过，97≤134次发现。参考实现数学37.869832ms成本FAIL保留；另冻的一次精确调用复用逐数学类型/浮点位同一，数学15.546025ms≤25ms、完整outer215.777056ms≤450ms。旧oracle为已付，0新LP/source，不能称源50ms或新可采用窗口。开发/隔离21 GTest/20 Python及全仓三包791测试通过。见SYSTEM §14.146、[结果与证据](../results/CONTACT_ROW_CONE_SUPPORT_VALIDATION.md)及两份RowCone BUILD。只读同raw复核用新输出名，旧参考真实670不重跑；下一仅按NEXT另冻完整5500/真实发现/连续窗协议，不能预装已见族/owner或免费化phase/cap/RHS。未启动节点，完整goal=false。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

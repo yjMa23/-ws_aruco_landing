@@ -1,0 +1,74 @@
+// Copyright 2026 user
+// SPDX-License-Identifier: Apache-2.0
+#pragma once
+#include "../contact_native_support_offline/native_support.hpp"
+#include "../contact_joint_strip_offline/interval.hpp"
+#include <Eigen/Dense>
+#include <chrono>
+#include <cstdint>
+#include <functional>
+#include <limits>
+#include <map>
+#include <vector>
+namespace aruco_precision_landing_cpp::row_cone_offline
+{
+using native_support_offline::Problem;
+using joint_strip_offline::Interval;
+using Clock=std::chrono::steady_clock;
+/** @brief 当前不可变原叶，revision允许0；u是归一化系数，不是实际UAV状态。 */
+struct Model {int id{},axis{};std::uint64_t revision{};Problem problem;};
+/** @brief 原目标及精确常数和的外包；leaf为当前模型数组下标。 */
+struct Query {int leaf{};std::uint64_t revision{};std::vector<double> q;Interval constant;};
+/** @brief 已由原发现合同核验的精确点之坐标外包；不声称整个小盒可行。 */
+struct Oracle {bool admitted{false};std::vector<double> weights;std::vector<Interval> point;};
+/** @brief 现场原行族；负source_group表示公开原末两行的解析初始族。 */
+struct Family {int axis{},columns{},rows{},source_group{-1},source_leaf{-1};std::vector<int> ids;};
+/** @brief 原行非负证书，family=-1为零，-2为本组本叶原发现直接证书。 */
+struct Proof {int leaf{},family{-1};std::vector<int> rows;std::vector<double> weights;std::vector<Interval> residual;double upper{};};
+/** @brief 已付发现及新族ID；原点由(source_group,leaf)唯一定位。 */
+struct Visit {int leaf{},family{-1};double before{};std::vector<double> weights;std::vector<Interval> point;};
+/** @brief 完整组原叶证明/严格原点来源与所有真实成本计数，不代表源或控制资格。 */
+struct Result
+{
+  std::vector<Proof> proofs;std::vector<Visit> visits;double lower{},upper{},math_ms{};
+  int lower_group{-1},lower_leaf{-1},factorizations{},trials{},negative_rejections{},numeric_rejections{};
+  int trial_reuses{},point_dot_calls{},point_reuses{},proof_certifications{};
+  bool tight{false};
+};
+/** @brief 当前P上的原行族适配核；失效清空资格，较高generation/严格向前观测才恢复。 */
+class Frame
+{
+public:
+  /**
+   * @brief 复制并全量核验当前原P/版本，清除所有旧族分解和原点。
+   * @param generation 严格递增帧代数。
+   * @param observed 严格向前的原采样秒。
+   * @param now 不回退且0≤now-observed≤.05的调用秒。
+   * @param valid_until 原秒制期限，不早于now。
+   * @param models 1..4096原叶，n2/7、原行≤2048。
+   * @throws runtime_error 非法/舍入环境/时钟错误使frame失效，无控制副作用。
+   */
+  void synchronize(std::uint64_t generation,double observed,double now,double valid_until,const std::vector<Model> & models);
+  /**
+   * @brief 薄QR重算非负λ，完整原残差认证后进行有限现场发现。
+   * @param group 严格顺序组ID（从0开始），点来源不跨组伪装。
+   * @param queries 显式当前cohort，调用者/读者负责完整原成员清单。
+   * @param oracle 只在声明的现场访问时调用；原合格λ与已核严格点，失败不重试。
+   * @param now 同synchronize的调用秒，必须有效且不回退。
+   * @param deadline CPU绝对watchdog；包括全部QR/试算/发现/下界，过期拒绝。
+   * @return 每个原叶的安全上界及来源严格点，全局gap≤1e−9才tight。
+   * @throws runtime_error 原oracle失败/负值/非有限/版本/时钟/资源错误整帧失效。
+   */
+  Result solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline);
+  bool valid() const {return valid_;}
+  const std::vector<Family> & families() const {return families_;}
+private:
+  struct Factor {bool usable{false};Eigen::MatrixXd q,r;};
+  struct Point {int group{},leaf{};std::vector<Interval> coordinates;};
+  int family(int axis,int columns,int rows,const std::vector<int> & ids,int group,int leaf);
+  bool valid_{false};std::uint64_t generation_{};int last_group_{-1};
+  double observed_{-std::numeric_limits<double>::infinity()},last_{-std::numeric_limits<double>::infinity()},valid_until_{};
+  std::vector<Model> models_;std::vector<Family> families_;
+  std::vector<std::map<int,Factor>> factors_;std::vector<std::vector<Point>> points_;
+};
+}

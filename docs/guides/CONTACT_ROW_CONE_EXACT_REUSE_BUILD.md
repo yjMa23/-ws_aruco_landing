@@ -1,0 +1,11 @@
+# RowCone精确调用复用构建合同
+
+2026-10-24，先读CONTACT_ROW_CONE_EXACT_REUSE。旧reference源码/ELF在actual_screen_ready/frozen_source及row_cone_probe、原raw与FAIL保持只读；当前源可替换为等价的局部前缀复用实现，不改score/certify/QR函数、配置或任何发现/物理门。复用CONTACT_ROW_CONE_SUPPORT_BUILD所有依赖与原CMake flags，不下载新依赖。
+
+先实现只读reuse_census.py，原raw输入不执行native/LP/QR，重核119784 trials和7150首次分解，并导出13632唯一次数/点479。实现前冻结本文/理论及原raw/source SHA。kernel的每组局部缓存记录已处理族/点前缀、原float数值赢家与来源，不跨组/Frame复用λ或点内积。新增counter只记录删除的重复调用，不能改原发现/证明输出。
+
+沿用原CMake但新-B为build/contact_row_cone_support_20261024/incremental_development，并在incremental_isolated空复制源目录重建全部C++/Python合成与独立读者。新增测试核相同输入再次refresh不重新试算、负/秩亏候选状态复用、点下界平手来源、原源码与新源码非计时语义同一。新实际输入直接复制旧02df…49921f，不再次运行旧reference或输入发现。固定L仍只给独立读者，全部source/ELF/依赖在新调用前复制核SHA。
+
+独立identity.py只剥离math_ms/elapsed_before_summary_ms、trials/negative_rejections/numeric_rejections及新增trial_reuses/point_reuses/point_dot_calls/proof_certifications；其余全部结构/类型/浮点位必须同原raw，factorizations仍比较，97次发现与每个U/L不能变化。计数逐组核新trials+trial_reuses=旧trials，点479+复用1077=原1556，全部数学/120固定L仍独立通过。
+
+唯一新必要回放目录incremental_actual，保留同670/132输入和原25ms/450ms/134门。数学、无损同一、独立读者或成本任何一个失败就STOP此精确复用实现，不再调容器/编译/分配器/批次等搜索，不接完整源/正式caltest。通过仅授下一开发协议，不等于完整源50ms/真实可采用窗/plant接触驻留。全部原失败/旧输入/基准/CSV保持，精确本地提交不含build/install/log/大归档，不push/删除证据，不启动SITL/在线/实机。

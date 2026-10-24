@@ -1,0 +1,116 @@
+// Copyright 2026 user
+// SPDX-License-Identifier: Apache-2.0
+#include "kernel.hpp"
+#include <algorithm>
+#include <cfenv>
+#include <set>
+#include <stdexcept>
+#include <xmmintrin.h>
+namespace aruco_precision_landing_cpp::row_cone_offline
+{
+namespace
+{
+void need(bool ok) {if(!ok) {throw std::runtime_error("ROW_CONE_INVALID");}}
+void environment() {need(std::fegetround()==FE_TONEAREST&&(_mm_getcsr()&0xe040)==0);}
+void within(Clock::time_point deadline) {if(Clock::now()>=deadline) {throw std::runtime_error("DEADLINE");}}
+void finite(const std::vector<double> & a) {for(double v:a) {need(std::isfinite(v));}}
+double coefficient(const Problem & p,int row,int k)
+{const int m=p.b.size();return row<m?p.a[row*p.columns+k]:((row-m)/2==k?((row-m)%2?-1.:1.):0.);}
+double rhs(const Problem & p,int row) {return row<static_cast<int>(p.b.size())?p.b[row]:1.;}
+double score(const Problem & p,const Query & q,const std::vector<int> & rows,const std::vector<double> & weights)
+{
+  double value=q.constant.midpoint();std::vector<double> r=q.q;
+  for(std::size_t j=0;j<rows.size();++j) {value+=weights[j]*rhs(p,rows[j]);for(int k=0;k<p.columns;++k) {r[k]-=weights[j]*coefficient(p,rows[j],k);}}
+  for(double v:r) {value+=std::abs(v);}return value;
+}
+Proof certify(const Problem & p,const Query & q,int family,const std::vector<int> & rows,const std::vector<double> & weights)
+{
+  Proof out;out.leaf=q.leaf;out.family=family;out.rows=rows;out.weights=weights;Interval sum=q.constant;
+  for(double v:q.q) {out.residual.emplace_back(v);}
+  for(std::size_t j=0;j<rows.size();++j) {need(std::isfinite(weights[j])&&weights[j]>=0.);if(weights[j]==0.) {continue;}
+    sum=sum+Interval(weights[j])*Interval(rhs(p,rows[j]));for(int k=0;k<p.columns;++k) {out.residual[k]=out.residual[k]-Interval(weights[j])*Interval(coefficient(p,rows[j],k));}}
+  for(auto v:out.residual) {sum=sum+Interval(v.magnitude());}out.upper=sum.hi;return out;
+}
+}
+void Frame::synchronize(std::uint64_t generation,double observed,double now,double valid_until,const std::vector<Model> & models)
+{
+  valid_=false;need(generation>generation_);generation_=generation;environment();
+  need(std::isfinite(observed)&&std::isfinite(now)&&std::isfinite(valid_until)&&observed>observed_&&now>=last_&&observed<=now&&now-observed<=.05&&now<=valid_until);
+  observed_=observed;last_=now;valid_until_=valid_until;models_.clear();families_.clear();factors_.clear();points_.clear();last_group_=-1;
+  need(!models.empty()&&models.size()<=4096);std::set<int> ids;
+  for(const auto & m:models) {const auto & p=m.problem;need(m.id>=0&&m.axis>=0&&m.axis<6&&ids.insert(m.id).second&&(p.columns==2||p.columns==7)&&p.b.size()<=2048&&p.a.size()==p.b.size()*p.columns);finite(p.a);finite(p.b);}
+  models_=models;points_.resize(models.size());valid_=true;
+}
+int Frame::family(int axis,int columns,int rows,const std::vector<int> & ids,int group,int leaf)
+{
+  if(ids.empty()||ids.size()>static_cast<std::size_t>(columns)) {return -1;}int count=0;
+  for(std::size_t i=0;i<families_.size();++i) {const auto & f=families_[i];if(f.axis==axis) {++count;}
+    if(f.axis==axis&&f.columns==columns&&f.rows==rows&&f.ids==ids) {return static_cast<int>(i);}}
+  need(count<256);const int id=families_.size();families_.push_back({axis,columns,rows,group,leaf,ids});factors_.emplace_back();return id;
+}
+Result Frame::solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline)
+{
+  const auto start=Clock::now();
+  try {
+    environment();within(deadline);need(valid_&&group==last_group_+1&&std::isfinite(now)&&now>=last_&&now-observed_<=.05&&now<=valid_until_);last_=now;last_group_=group;need(!queries.empty());
+    std::set<int> ids;for(const auto & q:queries) {need(q.leaf>=0&&q.leaf<static_cast<int>(models_.size())&&ids.insert(q.leaf).second);const auto & m=models_[q.leaf];need(q.revision==m.revision&&q.q.size()==static_cast<std::size_t>(m.problem.columns));finite(q.q);}
+    std::vector<Query> sorted=queries;std::sort(sorted.begin(),sorted.end(),[&](const Query & a,const Query & b){return models_[a.leaf].id<models_[b.leaf].id;});
+    const auto & first=models_[sorted.front().leaf];const int n=first.problem.columns,m=first.problem.b.size();
+    for(const auto & q:sorted) {const auto & model=models_[q.leaf];need(model.axis==first.axis&&model.problem.columns==n&&model.problem.b.size()==static_cast<std::size_t>(m));}
+    if(m>=2) {family(first.axis,n,m,{m-2},-1,-1);family(first.axis,n,m,{m-1},-1,-1);}
+    struct CachedQuery
+    {
+      std::size_t families{},points{};int eligible{},family{-1},lower_group{-1},lower_leaf{-1};
+      double score{},lower{-std::numeric_limits<double>::infinity()};std::vector<int> rows;std::vector<double> weights;
+    };
+    Result out;std::vector<bool> visited(sorted.size(),false);std::map<int,Proof> direct;std::vector<CachedQuery> cached(sorted.size());
+    for(std::size_t i=0;i<sorted.size();++i) {const auto & q=sorted[i];const auto & p=models_[q.leaf].problem;
+      out.proofs.push_back(certify(p,q,-1,{},{}));++out.proof_certifications;cached[i].score=score(p,q,{},{});}
+    auto refresh=[&]() {
+        out.lower=-std::numeric_limits<double>::infinity();out.lower_group=-1;out.lower_leaf=-1;
+        for(std::size_t index=0;index<sorted.size();++index) {
+          within(deadline);const auto & q=sorted[index];const auto & p=models_[q.leaf].problem;
+          // 同一组拥有不可变P/q/c，旧族前缀结果逐位相同；保留数值赢家而非当前证明的score。
+          auto & saved=cached[index];out.trial_reuses+=saved.eligible;out.point_reuses+=saved.points;bool changed=false;
+          for(std::size_t id=saved.families;id<families_.size();++id) {const auto & f=families_[id];if(f.axis!=first.axis||f.columns!=n||f.rows!=m) {continue;}
+            ++saved.eligible;
+            within(deadline);auto & cache=factors_[id];auto it=cache.find(q.leaf);
+            if(it==cache.end()) {Factor factor;const int k=f.ids.size();Eigen::MatrixXd matrix(n,k);
+              for(int j=0;j<k;++j) {for(int r=0;r<n;++r) {matrix(r,j)=coefficient(p,f.ids[j],r);}}
+              Eigen::HouseholderQR<Eigen::MatrixXd> qr(matrix);factor.r=qr.matrixQR().topLeftCorner(k,k).template triangularView<Eigen::Upper>();
+              factor.q=qr.householderQ()*Eigen::MatrixXd::Identity(n,k);factor.usable=factor.r.allFinite()&&factor.q.allFinite();
+              for(int j=0;j<k;++j) {factor.usable=factor.usable&&factor.r(j,j)!=0.;}
+              it=cache.emplace(q.leaf,std::move(factor)).first;++out.factorizations;
+            }
+            ++out.trials;const auto & factor=it->second;if(!factor.usable) {++out.numeric_rejections;continue;}
+            Eigen::Map<const Eigen::VectorXd> direction(q.q.data(),n);Eigen::VectorXd lambda=factor.r.triangularView<Eigen::Upper>().solve(factor.q.transpose()*direction);
+            if(!lambda.allFinite()) {++out.numeric_rejections;continue;}if(lambda.minCoeff()<0.) {++out.negative_rejections;continue;}
+            std::vector<double> candidate(lambda.data(),lambda.data()+lambda.size());const double value=score(p,q,f.ids,candidate);
+            if(std::isfinite(value)&&value<saved.score) {saved.score=value;saved.family=id;saved.rows=f.ids;saved.weights=std::move(candidate);changed=true;}
+          }
+          saved.families=families_.size();if(changed) {auto proof=certify(p,q,saved.family,saved.rows,saved.weights);++out.proof_certifications;
+            if(proof.upper<out.proofs[index].upper) {out.proofs[index]=std::move(proof);}}
+          if(direct.count(q.leaf)&&direct.at(q.leaf).upper<out.proofs[index].upper) {out.proofs[index]=direct.at(q.leaf);}
+          for(std::size_t point_id=saved.points;point_id<points_[q.leaf].size();++point_id) {const auto & point=points_[q.leaf][point_id];Interval value=q.constant;for(int k=0;k<n;++k) {value=value+Interval(q.q[k])*point.coordinates[k];}
+            ++out.point_dot_calls;if(value.lo>saved.lower) {saved.lower=value.lo;saved.lower_group=point.group;saved.lower_leaf=point.leaf;}}
+          saved.points=points_[q.leaf].size();
+          // 仍按原叶顺序重建全局最大值；严格大于才更新，保留原平手来源。
+          if(saved.lower>out.lower) {out.lower=saved.lower;out.lower_group=saved.lower_group;out.lower_leaf=saved.lower_leaf;}
+        }
+      };
+    auto visit=[&](std::size_t index) {
+        within(deadline);need(!visited[index]);const auto & q=sorted[index];const auto data=oracle(q.leaf);need(data.admitted&&data.weights.size()==static_cast<std::size_t>(m+2*n)&&data.point.size()==static_cast<std::size_t>(n));finite(data.weights);
+        std::vector<int> rows;std::vector<double> weights;for(int i=0;i<m+2*n;++i) {need(data.weights[i]>=0.);if(data.weights[i]>0.) {rows.push_back(i);weights.push_back(data.weights[i]);}}
+        auto source=certify(models_[q.leaf].problem,q,-2,rows,weights);++out.proof_certifications;const int fid=family(first.axis,n,m,rows,group,q.leaf);
+        out.visits.push_back({q.leaf,fid,out.proofs[index].upper,data.weights,data.point});direct[q.leaf]=std::move(source);points_[q.leaf].push_back({group,q.leaf,data.point});visited[index]=true;
+      };
+    refresh();if(out.lower_leaf<0) {visit(0);refresh();}
+    while(true) {
+      within(deadline);std::size_t top=0;for(std::size_t i=1;i<out.proofs.size();++i) {if(out.proofs[i].upper>out.proofs[top].upper) {top=i;}}
+      out.upper=out.proofs[top].upper;need(out.upper>=out.lower);out.tight=out.upper-out.lower<=1e-9*std::max(1.,std::abs(out.lower));
+      if(out.tight||visited[top]) {break;}visit(top);refresh();
+    }
+    out.math_ms=std::chrono::duration<double,std::milli>(Clock::now()-start).count();if(!out.tight) {valid_=false;}return out;
+  } catch(...) {valid_=false;throw;}
+}
+}
