@@ -9,12 +9,12 @@ old=module('row_chord_demand_math',HERE/'contact_demand_witness_offline/reader.p
 demand=old
 from collections import Counter
 
-def endpoint_audit(data,groups,records):
+def endpoint_audit(data,groups,records,signs=(-1,1,-1,1)):
     models=data['models'];families=[];points={};details=[];pending_u=[];pending_l=[];declared=None;counts=Counter();g=0
     for idx,r in enumerate(records):
-        need(g<4,'record group range');qmap={q['leaf']:q for q in groups[g]};kind=r['record']
+        need(g<len(signs),'record group range');qmap={q['leaf']:q for q in groups[g]};kind=r['record']
         if kind=='directions':
-            need(declared is None and type(r['group']) is int and type(r['axis']) is int and r['group']==g and r['axis']==data['axis'] and r['derivative']==0 and r['sign']==2*(g%2)-1,'direction group')
+            need(declared is None and type(r['group']) is int and type(r['axis']) is int and r['group']==g and r['axis']==data['axis'] and r['derivative']==0 and r['sign']==signs[g],'direction group')
             declared=r['queries'];need(len(declared)==len(models),'all current directions')
             for i,q in enumerate(declared):
                 expected=qmap[i];need(set(q)=={'leaf','id','revision','q','constant_interval','pad'} and same({k:q[k] for k in ('leaf','id','revision','q')},{k:expected[k] for k in ('leaf','id','revision','q')}),'declared endpoint q and version')
@@ -55,7 +55,7 @@ def endpoint_audit(data,groups,records):
         need(lower<=exact and upper==F(r['upper']) and lower<=upper,'global rigorous lower and upper');tight=upper-lower<=F(1e-9)*max(F(1),abs(lower));need(r['tight']==tight,'tightness decision');need(tight,'fixed endpoint tightness gate')
         details.append(dict(group=g,obligations=len(models),tight=tight,gap_exact=str(upper-lower),upper=r['upper'],math_ms=r['math_ms']))
         g+=1;declared=None;pending_u=[];pending_l=[]
-    need(g==4 and not pending_u and not pending_l and declared is None,'four complete endpoint groups')
+    need(g==len(signs) and not pending_u and not pending_l and declared is None,'all complete endpoint groups')
     return dict(complete=True,groups=g,obligations=sum(x['obligations'] for x in details),counts=dict(counts),details=details)
 
 def coefficients(spec,left,right,d):

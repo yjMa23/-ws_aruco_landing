@@ -2215,3 +2215,18 @@ H0/source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/求解与物
 开发/空复制隔离23CTest/221GTest、新最终27Python两树通过；旧witness21/cohort20/owner16/CPJ13显式新worker/codec无跳过及direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6、全仓三包791/0错误/失败/跳过通过，无节点。覆盖解析弦/浮点异常/共享几何/完整合成输出/证书负例/实际失败/时钟倒退非有限bool/退出伪装/非法采用与STOP。独立读者负向舍入漏sign在实际前修正、补齐两树回归后冻结；接口缺失/漏动态库环境127失败及源码盘满空草稿保留。四个闭合原归档155461472B逐SHA/size/mode外置，原路径symlink和内容保持，无删除。执行后3301保护身份不变，后置仅只读诊断/时钟/38844B失败回归/CLI锁定/文档，C++数值未后改。
 
 原始CPJ700463B/SHA0ba708f1…f39b0、输入SHAf3e8096c…ad44e，两复制最终报告同SHAa4625852…57b02；冻结源/ELF/库/原输入/失败/旧baseline/外置retained_evidence全部保留，不push/reset/clean/删证据。全部实际和读者终态。H0/source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/求解与物理接触/GT合同及离线禁令不变。完整原因果源50ms/长失效重捕获/六轴连续可达采用窗/真实命令plant接触反弹/连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline均未验收。见CONTACT_CONTINUOUS_ROW_CHORD_VALIDATION/EVIDENCE_INDEX。
+
+
+## 14.160 六轴物理插值必要几何通过，完整事务64.759ms失败停止
+
+b8a67ca后按预冻CONTACT_PHYSICAL_INTERPOLATION/BUILD完成原275当前完整P/单位盒/spec/171观测/版本、原物理cap/频域/噪声/先验、旧六轴参考和[155,160]ms必要试验。端点用原非负原行/box残差与频率余项；连续插值曲率用原真实固定频率物理曲线|e''|≤Aωmax²+|μa|，全六轴位置重新证。它不声称约束整个LP松弛曲线加R的所有中间点；已付严格LP端点L仅衡量端点外模型/插值数值松弛，不当真实物理轨迹下界。其余v/a和rate沿原baseline只作同参考四球/5mm比较，不是新完整源。
+
+一个进程一次DOM，固定12轴/符号线程各自独占Backend/Frame/HPIPM工作区，原正负方向每端点共用一次生成，同符号a后b。所有线程/失败/慢样本收齐，原CPJ流固定合并仅省重复magic，计时包含全部构造/发现/严格点/证明/包络/旧200cell比较/必要编码合并/实际flush/fsync与退出。唯一实际24组/1100端点/550物理连续义务全部完成，266upper/12lower/93native含10phase；两复制Fraction及80位区间独立核原完整约束/版本/非负残差/严格来源、物理cap/domain、插值和原几何通过。六轴两符号连续数值gap最大2.0680787811422356e−12，实际native负dual0；同参考本cell预算由5.8966040994降至4.9927448214mm，下降0.9038592780mm，通过本cell5mm/.5mm改善门。
+
+完整core64.759312ms>25ms必要门，development=false；全join已50.392507ms，最晚pitch负owner在50.326722ms完成/历时44.749883ms。主墙钟分区5.361477（首线程前）+44.965245（全部并行owner）+.065785（收齐）+14.366805（join后至完整输出）闭合；各owner重叠墙钟不能相加成core或称CPU时间。最慢owner内Frame38.734323/backend26.367980/native15.265748ms，其他全部保留。DOM131.466072、内部196.225384、runner含CPJ/stderr fsync217.204857、完整launcher240.575221ms及静态原档案绑定/准备5107.915196ms均保留，不只计solver、不删慢轴；450ms局部门通过不授原因果源50ms。
+
+固定12线程事务按成本门STOP/入口锁定，不调线程数/方向顺序/曲率/精度/段界/阈值重跑，也未重启旧K6/三段、旧12进程源或其他STOP。旧200cell同参考重新核仍[0,110ms]；新完整200cell/连续窗口/真实观测→发布/交接/命令采用未执行null，110−假定50=60<Tc100不变。没有把必要几何通过当完整接触可行/可达/可采用窗，没有缩实际误差/改UAV状态，成本失败不是物理不可行证明。下一只NEXT的避免重复发现/认证/必要编码计算的完整事务合同，不能盲接source/cal/test/controller。
+
+开发/空复制隔离24CTest/233GTest，新最终20/旧共享读者27Python两树通过；旧witness21/cohort20/CPJ13/owner16显式新worker/codec无跳过及direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6，全仓三包791/0错误/失败/跳过通过，无节点。覆盖物理插值/频域边界/浮点异常/完整P、独立native支持及phase并行工作区与串行同一、失败/超时/版本/缺轴/乱序/完整前缀/CPJ截断/全时钟与慢样本/退出0但成本拒绝/STOP。共享仅Python endpoint_audit显式signs参数，默认四组行为不变，旧原94叶raw报告仍同SHAa4625852…57b02；原C++共享核/生产控制不改。初JSON头缺失/GTest同一行EXPECT_THROW标签冲突/对应NotRun日志保留，最终通过。
+
+两复制最终数值/成本报告同SHA369ffd49…bc272；原CPJ2632695B/SHA7226a74c…68cce、输入14416330B/SHA407112a9…ff0ca和39376B真实迟到fixture保留。执行后4422保护身份不变，后置只读诊断/时钟/fixture/CLI锁定/文档，无C++数值后改；全部实际/独立读者终态，原输入/失败/冻结baseline/旧归档/外置证据不删，不push/reset/clean。H0/source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT合同与离线禁令保持。完整原因果源50ms/长失效重捕获/六轴连续可达采用窗/真实命令plant接触反弹/连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline仍未验收。详见CONTACT_PHYSICAL_INTERPOLATION_VALIDATION/EVIDENCE_INDEX。
