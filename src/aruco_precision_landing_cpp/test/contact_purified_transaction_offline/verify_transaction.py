@@ -43,9 +43,10 @@ def upper(model,query,record):
     need(record['weights']==expected,'actual transformed weights or unchanged fallback')
 
 
-def audit(root,input_path,actual):
-    result=physical.audit(root,input_path,actual,upper_check=upper)
+def audit(root,input_path,actual,record_transform=None):
+    result=physical.audit(root,input_path,actual,upper_check=upper,record_transform=record_transform)
     with (actual/'raw.cpj').open('rb')as f:records=[r for _,_,r in cpj.records(f)]
+    if record_transform:records=[record_transform(r)for r in records]
     if records[0]['record']!='setup':return result
     need(records[0]['live_current_native_purification'] is True,'explicit live transaction')
     parts=physical.streams(records);owners=[]

@@ -1,6 +1,6 @@
 # aruco_precision_landing_cpp
 
-2026-10-25最新：本次实际上界回调从当前native返回生成30/30个紧致正权重稀疏证书，Frame重新认证原P/box残差与真实族来源，全24组/1100端点/550连续完成；native93→40、upper266→173，本cell4.992745mm通过必要门。完整core51.232177ms>预冻25ms（DOM136.360025、含fsync退出217.349589、外264.476660ms），development=false、固定事务STOP/入口锁定，不调参数重跑。两树26CTest/254GTest、新26/旧20+20+27Python、旧11模块及全仓791无跳过通过，默认旧raw报告SHA保持。见SYSTEM §14.162及[结果与证据](../../docs/results/CONTACT_PURIFIED_SUPPORT_TRANSACTION_VALIDATION.md)。全部输入/失败/冻结baseline/外置证据保留；唯一下一入口NEXT的延迟行族求值与剩余完整成本合同，完整连续窗/因果源50ms/真实命令接触驻留恢复及总目标仍未验收。
+2026-10-25最新：延迟族/无损权重必要试验完成，全24组/1100端点/550连续和30次本次native正权重证书均经独立读者核验，必要cell仍4.992745mm；分解/试探及日志缩小，但完整core55.477420ms>25、外264.249771ms，固定候选STOP/入口锁定，不调参数重跑。两树27CTest/264GTest、新23/旧26+20+20+27Python、旧11模块及全仓791无跳过通过；原日志无损往返全值/类型/浮点位模式一致，默认旧报告SHA保持。见SYSTEM §14.163及[结果与证据](../../docs/results/CONTACT_DEFERRED_SUPPORT_TRANSACTION_VALIDATION.md)。唯一下一入口NEXT的首次发现严格全局L合同，不能用未严格可行数值点替代或免费借后来点；所有输入/失败/冻结baseline/外置证据保留，完整新窗/因果源50ms/真实命令接触驻留恢复及总goal仍未验收。
 
 2026-10-24历史：原275模型的六轴物理插值必要试验完成，24组/1100端点/550连续证明经两复制独立读者核验；同参考本cell预算5.896604→4.992745mm，通过原5mm必要几何门。但完整事务64.759ms>25ms、全部线程收齐50.393ms，固定候选按成本STOP，不重跑或搜索并发参数。两树24CTest/233GTest、新20/旧读者27Python、旧11模块及全仓791通过，原始流/迟到夹具/全部证据保留。见SYSTEM §14.160及[结果与证据](../../docs/results/CONTACT_PHYSICAL_INTERPOLATION_VALIDATION.md)；唯一下一入口NEXT，先解决完整数值事务重复计算。新完整窗口、50ms因果源与真实命令接触驻留/恢复仍未验收，完整离线目标ACTIVE。
 

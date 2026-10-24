@@ -49,15 +49,34 @@ struct Guard:Json::json_sax_t
 };
 void checked_output(std::ostream & output)
 {if(!output) {throw std::runtime_error("journal output failure");}}
+Json sparse(const Json & weights)
+{
+  if(!weights.is_array()||weights.size()>2062) {throw std::invalid_argument("sparse weights shape");}
+  Json indices=Json::array(),values=Json::array();
+  for(std::size_t k=0;k<weights.size();++k) {const auto & v=weights[k];
+    // 只省JSON浮点正零；负零/整数零/null/非法值都保留，不能将原异常抹成安全零。
+    if(v.is_number_float()&&v.get<double>()==0.&&!std::signbit(v.get<double>())) {continue;}
+    indices.push_back(k);values.push_back(v);
+  }
+  return {{"encoding","sparse_f64_v1"},{"length",weights.size()},{"indices",indices},{"values",values}};
 }
-Writer::Writer(std::ostream & output,bool framed):output_(output),framed_(framed)
-{if(framed_) {output_.write(kMagic,8);checked_output(output_);}}
+void pack_weights(Json & record)
+{
+  const auto & kind=record.at("record");if(kind=="upper") {record["weights"]=sparse(record.at("weights"));}
+  else if(kind=="group") {for(const auto * name:{"visits","lower_requests"}) {
+      auto & visits=record.at(name);if(!visits.is_array()) {throw std::invalid_argument("sparse visits shape");}
+      for(auto & visit:visits) {visit["weights"]=sparse(visit.at("weights"));}
+  }}
+}
+}
+Writer::Writer(std::ostream & output,bool framed,bool sparse_weights):output_(output),framed_(framed),sparse_weights_(sparse_weights)
+{if(sparse_weights_&&!framed_) {throw std::invalid_argument("sparse weights require framed journal");}if(framed_) {output_.write(kMagic,8);checked_output(output_);}}
 void Writer::write(Json record,bool flush)
 {
   const bool text=trajectory(record);
   if(!framed_) {output_<<record.dump()<<'\n';}
   else {
-    canonicalize(record);std::string json;std::vector<std::uint8_t> cbor;
+    if(sparse_weights_) {pack_weights(record);}canonicalize(record);std::string json;std::vector<std::uint8_t> cbor;
     if(text) {json=record.dump();}else {cbor=Json::to_cbor(record);}
     const std::size_t size=text?json.size():cbor.size();
     if(size==0 || size>kMaxPayload) {throw std::invalid_argument("journal payload size outside1..16MiB");}

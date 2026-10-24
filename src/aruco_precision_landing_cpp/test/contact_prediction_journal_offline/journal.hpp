@@ -20,9 +20,10 @@ class Writer
 public:
   /**
    * @brief 绑定调用者持有的流；framed=true时立即写8字节magic。
+   * @param sparse_weights 默认false；true须framed，对显式upper/group实际权重作无损正零省略。
    * @throws runtime_error 写入失败；不隐藏已输出的原始前缀。
    */
-  Writer(std::ostream & output,bool framed);
+  Writer(std::ostream & output,bool framed,bool sparse_weights=false);
   /**
    * @brief 保留完整记录并写出；默认JSON保持原dump及行尾。
    * @param record 日志副本，不是模型参数；framed域容器深度<=64、payload<=16MiB。
@@ -33,6 +34,7 @@ public:
 private:
   std::ostream & output_;
   bool framed_;
+  bool sparse_weights_;
 };
 /** @brief 读取并校验固定magic；空/截断/坏magic或IO异常抛runtime_error，不补字节。 */
 void read_magic(std::istream & input);

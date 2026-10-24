@@ -49,7 +49,7 @@ int Frame::family(int axis,int columns,int rows,const std::vector<int> & ids,int
   need(count<256);const int id=families_.size();families_.push_back({axis,columns,rows,group,leaf,ids});factors_.emplace_back();return id;
 }
 Result Frame::solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
-  const std::function<std::vector<Interval>(int)> & lower)
+  const std::function<std::vector<Interval>(int)> & lower,bool deferred)
 {
   const auto start=Clock::now();
   try {
@@ -67,12 +67,13 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
     Result out;std::vector<bool> visited(sorted.size(),false),requested(sorted.size(),false);std::map<int,Proof> direct;std::vector<CachedQuery> cached(sorted.size());
     for(std::size_t i=0;i<sorted.size();++i) {const auto & q=sorted[i];const auto & p=models_[q.leaf].problem;
       out.proofs.push_back(certify(p,q,-1,{},{}));++out.proof_certifications;cached[i].score=score(p,q,{},{});}
-    auto refresh=[&]() {
+    auto refresh=[&](int active=-1) {
         out.lower=-std::numeric_limits<double>::infinity();out.lower_group=-1;out.lower_leaf=-1;
         for(std::size_t index=0;index<sorted.size();++index) {
           within(deadline);const auto & q=sorted[index];const auto & p=models_[q.leaf].problem;
           // 同一组拥有不可变P/q/c，旧族前缀结果逐位相同；保留数值赢家而非当前证明的score。
           auto & saved=cached[index];out.trial_reuses+=saved.eligible;out.point_reuses+=saved.points;bool changed=false;
+          if(!deferred||static_cast<int>(index)==active) {
           for(std::size_t id=saved.families;id<families_.size();++id) {const auto & f=families_[id];if(f.axis!=first.axis||f.columns!=n||f.rows!=m) {continue;}
             ++saved.eligible;
             within(deadline);auto & cache=factors_[id];auto it=cache.find(q.leaf);
@@ -91,6 +92,7 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
           }
           saved.families=families_.size();if(changed) {auto proof=certify(p,q,saved.family,saved.rows,saved.weights);++out.proof_certifications;
             if(proof.upper<out.proofs[index].upper) {out.proofs[index]=std::move(proof);}}
+          }
           if(direct.count(q.leaf)&&direct.at(q.leaf).upper<out.proofs[index].upper) {out.proofs[index]=direct.at(q.leaf);}
           for(std::size_t point_id=saved.points;point_id<points_[q.leaf].size();++point_id) {const auto & point=points_[q.leaf][point_id];Interval value=q.constant;for(int k=0;k<n;++k) {value=value+Interval(q.q[k])*point.coordinates[k];}
             ++out.point_dot_calls;if(value.lo>saved.lower) {saved.lower=value.lo;saved.lower_group=point.group;saved.lower_leaf=point.leaf;}}
@@ -111,6 +113,8 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
       within(deadline);std::size_t top=0;for(std::size_t i=1;i<out.proofs.size();++i) {if(out.proofs[i].upper>out.proofs[top].upper) {top=i;}}
       out.upper=out.proofs[top].upper;need(out.upper>=out.lower);out.tight=out.lower_leaf>=0&&out.upper-out.lower<=1e-9*std::max(1.,std::abs(out.lower));
       if(out.tight) {break;}
+      // 未刷新叶仍持有同P/q的安全U；只为可能决定最大值的叶付新族成本，绝不按数值score剪枝。
+      if(deferred&&cached[top].families<families_.size()) {refresh(static_cast<int>(top));continue;}
       if(!visited[top]) {visit(top);}
       else if(lower&&!requested[top]) {
         // 上界不依赖非空点；只有全局gap确实需要该叶时才支付完整严格点证明。

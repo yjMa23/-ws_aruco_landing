@@ -1,8 +1,18 @@
 # 当前离线目标交接（2026-10-25）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.162和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.163和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
-最新本次native就地稀疏现场事务已终态（SYSTEM §14.162）：先冻同P/q/版本原native→固定purify→Frame重核/真实族合同，输入仍原全275/171观测/单位盒/噪声频域物理先验/旧参考；实际没有归档λ/point。唯一24组/1100端点/550连续完整，30/30本次native形成≤7行正权重紧致证书并实际入Frame，40native含10phase、173upper/12lower，原raw/numeric/严格点提案及所有门不改。两复制Fraction+80位报告同SHAc27d2d5d…f8a18e，必要本cell4.992745mm通过，与旧物理cell基本同；非新完整窗或物理可行证明。
+最新延迟族/无损权重事务已终态（SYSTEM §14.163）：理论/BUILD先冻，原275/P/单位盒/171观测/物理噪声频域先验/旧参考及线程/时间不改；原Frame认证U驱动延迟族，原Writer显式无损正零编码，新读者严格展开后走原完整数学门。唯一24/1100/550完整、30次本次native正权重证书全有效紧致，173upper/12lower/40native含10phase，必要cell仍4.992745mm；两复制Fraction+80位报告SHA1a5c0b68…d4694。父822记录重编码全值/类型/浮点位模式一致，只读无新LP/源，不当时限通过。
+
+完整core55.477420ms>25，DOM130.755835/内部186.233255/含fsync退出217.416362/外264.249771ms，准备5140.276631ms、全部慢owner全留。分解14483→13953/试探28427→24801/raw1625301→973590B，native不变、时限未改善，development=false/固定候选STOP/CLI锁定，不调顺序/并发/精度/表示阈值/选基重测。新完整窗/源/发布交接采用未执行null，原110−假定50=60<Tc100，source/adoptable/fullgoal=false。
+
+同raw首提案审计：六非线性owner首lower前已付各组全部18/22/28/23/24/29upper，仅z负首提案严格可行且距最终L约9.8e−15；其他11首提案不严格，不能拿1e−9数值点或后来点免费供L。最终94证明回顾性支配不作在线收益/物理可行。下一只NEXT的首次发现即真实支付原POINT/MIX/phase并认证严格全局L合同，先理论/完整门再有限必要开发，不盲接完整源/cal/controller。
+
+两树27CTest/264GTest、新23/旧26+20+20+27Python、旧11模块及全仓791零跳过通过，默认旧报告SHA保持；Backend/solver/生产控制不改。首次GTest标签/库环境错误及修复日志全留，无真实重跑。实际后2348保护身份不变，后置只读/17104B真实完整P/稀疏首证书迟到fixture/STOP/测试/文档，无C++数值后改，全部实际/读者终态。原raw973590B/SHA740ae90a…a6460、输入SHA407112a9…ff0ca和所有旧输入/失败/冻结baseline/外置证据保留，见CONTACT_DEFERRED_SUPPORT_TRANSACTION_VALIDATION/EVIDENCE_INDEX。完整及时可达采用/因果源50ms/命令接触反弹驻留恢复及五场景/未见controller/失配非对齐/baseline未验收，离线/物理/GT禁令保持。
+
+以下为历史交接，当前下一任务只见NEXT开头。
+
+历史本次native就地稀疏现场事务已终态（SYSTEM §14.162）：先冻同P/q/版本原native→固定purify→Frame重核/真实族合同，输入仍原全275/171观测/单位盒/噪声频域物理先验/旧参考；实际没有归档λ/point。唯一24组/1100端点/550连续完整，30/30本次native形成≤7行正权重紧致证书并实际入Frame，40native含10phase、173upper/12lower，原raw/numeric/严格点提案及所有门不改。两复制Fraction+80位报告同SHAc27d2d5d…f8a18e，必要本cell4.992745mm通过，与旧物理cell基本同；非新完整窗或物理可行证明。
 
 完整core51.232177ms>25，DOM136.360025/内部187.592202/含fsync退出217.349589/外264.476660ms与准备5133.643028ms全留，development=false、固定事务STOP/主入口锁定，不调顺序/并发/选基/阈值/精度重跑。账本5.214693+31.622753+.178636+14.216095ms闭合，最慢pitch正31.302890ms；Frame扣Backend/provider11.830560ms、owner外Frame7.206123ms和join后14.216095ms未细分项目不能叫纯编码或可省时间。只读分解/试探/原eager refresh来源已保存，下一只NEXT的延迟行族求值及剩余必要输出成本合同，不盲接完整源/cal/test/controller。
 

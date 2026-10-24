@@ -77,9 +77,10 @@ def diagnostics(parts,timing,summary):
     return dict(before_first_owner_ms=first,parallel_owners_wall_ms=last-first,after_last_owner_to_join_ms=joined-last,after_join_to_complete_flush_ms=timing['core_inclusive_ms']-joined,per_owner=owners,overlapping_owner_elapsed_values_must_not_be_added_to_core=True,max_residual_l1_upper_by_axis=residuals,actual_backend_negative_duals=negative)
 
 
-def audit(root,input_path,actual,upper_check=None):
+def audit(root,input_path,actual,upper_check=None,record_transform=None):
     data=json.loads(input_path.read_bytes());finite_tree(data);need(same(data,prepared(root)),'original all275 model physical reference whitelist')
     with (actual/'raw.cpj').open('rb')as f:records=[r for _,_,r in cpj.records(f)]
+    if record_transform:records=[record_transform(r)for r in records]
     if any(r['record']=='failure'for r in records):return dict(pass_math=False,complete=False,development_pass=False,source_gate_pass=False,adoptable=False,full_offline_goal_pass=False)
     parts=streams(records);summary=records[-1]
     if not all(clock['complete']for part,clock in parts):
