@@ -7,6 +7,9 @@
 #include <iostream>
 #include <ctime>
 #include <unistd.h>
+#ifdef ARUCO_OWNER_JOURNAL
+#include "../contact_owned_journal_offline/transport.hpp"
+#endif
 namespace o=aruco_precision_landing_cpp::owned_source_offline;
 namespace p=aruco_precision_landing_cpp::persistent_forest_offline;
 namespace d=aruco_precision_landing_cpp::demand_witness_offline;
@@ -14,7 +17,17 @@ using Json=o::Json;
 namespace
 {
 std::int64_t now() {timespec t{};if(clock_gettime(CLOCK_MONOTONIC,&t)!=0) {throw std::runtime_error("clock failed");}return t.tv_sec*1000000000LL+t.tv_nsec;}
+#ifdef ARUCO_OWNER_JOURNAL
+void emit(Json value,bool flush=false)
+{
+  static aruco_precision_landing_cpp::prediction_journal_offline::Writer writer(std::cout,true);
+  // 保留原拥有的记录直至编码成功；拒绝物理非有限时仍保存原JSON发布语义的失败前缀。
+  try {writer.write(aruco_precision_landing_cpp::owned_journal_offline::pack(value),flush);}
+  catch(const std::exception & e) {writer.write({{"record","owner_transport_rejected"},{"reason",e.what()},{"original",value},{"source_gate_pass",false}},true);throw;}
+}
+#else
 void emit(const Json & value,bool flush=false) {std::cout<<value.dump()<<'\n';if(flush) {std::cout.flush();}if(!std::cout.good()) {throw std::runtime_error("output failed");}}
+#endif
 Json intervals(const std::vector<d::Interval> & a) {Json out=Json::array();for(const auto & x:a) {out.push_back({x.lo,x.hi});}return out;}
 Json spec(const aruco_precision_landing_cpp::incremental_halfspace_offline::Specification & s)
 {return {{"first",s.first},{"reference",s.reference},{"offset",s.offset},{"amplitude",s.amplitude},{"frequency",s.frequency},{"radius",s.radius},{"harmonic",s.harmonic},{"product_factor",s.product_factor},{"scale",s.scale}};}

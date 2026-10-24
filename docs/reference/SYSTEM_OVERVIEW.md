@@ -2146,3 +2146,18 @@ paced raw22920387B/SHA ff6b118772e21dabee442328163e853f34ee30dbf34e6c90346a06d08
 两树19 CTest/191 GTest、新最终16 Python、旧方向20/batch20/demand23/resumable26/proposal17/persistent25/journal6及三包791全通过。实际后883个保护文件未变，后置仅只读审计/22756B实际失败夹具、入口STOP和文档；夹具SHA4d31b74b0a9f499d0a1b428df27e74beeb210df83bfc1662acb76081346ab4f3。准备/异常类型修复日志与全部失败保留。源盘不足，实际36443780B无损原流及完整时钟保留外置retained_evidence，经RUN/actual索引，不属于可清理编译缓存；源码/ELF/构建元数据留RUN/frozen_execution。全部实际/读者终态。
 
 本次未产生可采用预测、命令、新连续窗或plant接触/驻留结果；source/adoptable/fullgoal=false。原110−假定50=60<Tc100、另160数学窗和不同旧源后0保持，不能据缺失本次输出填成功长度。全部原约5m/30s/5mm/Tc100/39或42/NMPC/物理接触/GT合同、旧STOP、输入/冻结基准与证据保留，仅离线。唯一任务入口NEXT，完整证据CONTACT_OWNED_SOURCE_VALIDATION/EVIDENCE_INDEX。
+
+
+## 14.155 分区CPJ/RLE：逐位全流通过，实际完整交付仍失败
+
+91eed4f后先冻理论/BUILD、无状态cap RLE、3MiB门和一次新表示251协议。复用CPJCB001，控制包tag1/证明审计tag0，仅压缩有限非负row_caps的相同类型/位连续run；-0/+0不合并，不改任何模型/LP/profile/噪声/物理行。控制非有限拒绝，原证明未使用诊断保持JSON null语义而不授物理资格；失败先留原记录审计再锁存。旧默认JSON worker经宏剥离后字面同91eed4f，原数值代码不改。共享协调器仅加显式packet_reader与完整结果齐后立即发布，未齐仍49ms截止/H0、50/25ms门保持。
+
+零LP只读转换上一十二完整251原流，47657条native逐JSON行及Python字段/类型/float bits完全一致，所有计算/物理时钟都保留，193 cap/RHS/owner包2427143B<=3MiB。完整wire/decoded及转换费用保留；转换时有独立构建负载，不把此耗时当串行性能/源加速。新固定表示实际251只一次，全十三进程exit0、零异常/零丢帧，startup19.674871ms、全parent12663.107953ms含观测等待/全部初始化/更新/尾段/压缩fsync退出。
+
+193在49ms前仅5份父解码完成、50ms前6份，全部最迟95.515614ms；H0实际发布50.427981ms，251状态16次超50ms全部保留。源当前不完整，未启动过期670或原200cell，25ms前沿无本次测量，不能填0或继承旧93.93ms。固定CPJ/RLE配置STOP/入口锁定，不改codec/队列/owner数/槽/组序/精度/预算救门或扩5500/caltest。193谐波predict inclusive36.844885–84.654809ms、已记录cap支持7.209338–25.595586ms，不能把余项全称IO/当前LP。原生调用总2738支持/290 LP，cap事件只记992/124，余1746/166还含无cap变化而未输出事件的系数调用；首版current错误标签保留，corrected明确范围。代码确认native每次重建dim/QP/sol/arg/workspace，未测其独占主因。
+
+两复制源完整读者同SHA1248b0cceb3688652fd64c4e24d8c2412660224a3c6d6da6502b06fb64017997；275实际193全P散列/spec/171样本/版本与六当前支持同原，37541前缀事件同原。另新旧完整251全部47657记录的数值/失败/代际语义相同，只分列pid/闭名单单调clock及纯计算成本；物理秒/current_time/observed_clock/H/资格不掩码，两条真实时钟各保留。200..246长失效、247/248/249不足4观测拒绝局部完成、250 yaw新代实例完整保留，未改实际UAV状态。
+
+两树20 CTest/198 GTest、新Python最终13/无skip、旧owner16及direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6、全仓三包791全通过。新表示/坏包/逐位/时钟/异常/失败夹具回归通过，实际后901保护文件未变，后置仅只读审计/22696B夹具、入口STOP和文档。夹具SHAdd9afd9daea56913635e3bc0473974d0a8b6ee914d351eda67ec55ea8d457144；新raw24087908B及完整表示wire/decoded外置retained_evidence保留，RUN为索引、源码/ELF/元数据留frozen_execution；全部旧输入/基准/失败/原始流不删除，全部作业终态。
+
+本次没有可采用预测、新连续窗或实际命令plant接触/反弹/连续驻留结果，source/adoptable/fullgoal=false。原110−假定50=60<Tc100、另160数学窗和不同旧源后0保持，不用缺失本次输出填成功长度。原约5m/30s/5mm/Tc100/39或42/NMPC/接触合同、GT边界和五场景/独立未见controller/失配非对齐/公平baseline目标不变；唯一任务入口NEXT，证据CONTACT_LOSSLESS_OWNER_JOURNAL_VALIDATION/EVIDENCE_INDEX。仅离线，无push/reset/clean/删证据或SITL/Gazebo/实机/Land/Disarm。

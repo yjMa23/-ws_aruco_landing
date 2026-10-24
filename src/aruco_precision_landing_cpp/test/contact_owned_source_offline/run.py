@@ -73,11 +73,13 @@ def run(args):
         began = time.monotonic_ns()
         try:
             with lzma.open(path, 'xb', preset=1) as raw:
-                for line in proc.stdout:
+                framed = key != 'merge' and getattr(args, 'packet_reader', None) is not None
+                packets = args.packet_reader(proc.stdout) if framed else ((line, line if any(tag in line for tag in CONTROL) else None) for line in proc.stdout)
+                for packet, payload in packets:
                     received = time.monotonic_ns()
-                    raw.write(line)
-                    if any(tag in line for tag in CONTROL):
-                        value = json.loads(line, parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite control')))
+                    raw.write(packet)
+                    if payload is not None:
+                        value = args.control_decoder(payload) if framed else json.loads(payload, parse_constant=lambda _: (_ for _ in ()).throw(ValueError('nonfinite control')))
                         inbox.put((key, value, received, time.monotonic_ns()))
             with path.open('rb') as f:
                 os.fsync(f.fileno())
@@ -139,7 +141,7 @@ def run(args):
     native_threads = {str(k): len(list(Path(f'/proc/{p.pid}/task').iterdir())) for k, p in procs.items()}
     epoch = time.monotonic_ns()+20_000_000
     save(target/'setup.json', dict(start_ns=start, startup_done_ns=startup_done, epoch_ns=epoch, period_ns=PERIOD,
-         publication_reserve_ns=RESERVE, owners=OWNERS, native_threads=native_threads,
+         publication_reserve_ns=RESERVE, owners=OWNERS, native_threads=native_threads, wire_format=getattr(args, 'wire_format', 'JSONL'),
          frames_sha256=hashlib.sha256(args.frames.read_bytes()).hexdigest(),
          directions_sha256=hashlib.sha256(args.directions.read_bytes()).hexdigest(),
          source_gate_pass=False, adoptable=False, full_offline_goal_pass=False))
@@ -162,6 +164,8 @@ def run(args):
         sent.append(dict(id=i, scheduled_ns=scheduled, started_ns=send_start, completed_ns=time.monotonic_ns()))
         cutoff = scheduled+PERIOD-RESERVE
         while time.monotonic_ns() < cutoff:
+            if i == 193 and global_groups is not None and i in merged:
+                break
             if i == 193 and query_start is None and ready(cohorts.get(i, {}), scheduled, time.monotonic_ns()):
                 query_start = time.monotonic_ns()
                 for key in OWNERS:
