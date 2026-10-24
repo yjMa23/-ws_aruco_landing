@@ -5,6 +5,7 @@
 #include "../contact_demand_witness_offline/backend.hpp"
 #include <nlohmann/json.hpp>
 #include <array>
+#include <functional>
 #include <string>
 namespace aruco_precision_landing_cpp::physical_interpolation_offline
 {
@@ -40,11 +41,14 @@ double physical_curvature(const c::Specification & spec,std::array<double,2> fre
  * @throws std::exception 坏规格/版本/时钟/不完整模型/浮点错误，整候选拒绝。
  */
 Axis prepare(const Json & data,const Json & reference,double origin,double a,double b);
+/** @brief 本次实际upper返回后的显式变换；默认空不改变旧路径，返回元数据须完整付费记录。 */
+using UpperTransform=std::function<Json(int,const std::vector<double> &,d::Upper &,d::Clock::time_point)>;
 /**
  * @brief 独占Backend/Frame求同符号a后b两完整组和物理插值，独立CPJ保存所有失败前缀。
  * @param axis 不可变当前完整P；sign仅±1；core/watchdog为共同单调CPU时钟。
+ * @param transform 默认空保持旧行为；显式回调仅处理本次upper，不可借归档点/λ或跳过Frame认证。
  * @return 完整支持或complete=false，包含全部实际调用/原日志/起止；无控制副作用。
  * @note 每线程检查RNE/FTZ/DAZ；不共享可变native工作空间，不重试失败或丢慢样本。
  */
-Result solve(const Axis & axis,int sign,d::Clock::time_point core,d::Clock::time_point watchdog);
+Result solve(const Axis & axis,int sign,d::Clock::time_point core,d::Clock::time_point watchdog,const UpperTransform & transform={});
 }

@@ -9,7 +9,7 @@ old=module('row_chord_demand_math',HERE/'contact_demand_witness_offline/reader.p
 demand=old
 from collections import Counter
 
-def endpoint_audit(data,groups,records,signs=(-1,1,-1,1)):
+def endpoint_audit(data,groups,records,signs=(-1,1,-1,1),upper_check=None):
     models=data['models'];families=[];points={};details=[];pending_u=[];pending_l=[];declared=None;counts=Counter();g=0
     for idx,r in enumerate(records):
         need(g<len(signs),'record group range');qmap={q['leaf']:q for q in groups[g]};kind=r['record']
@@ -25,7 +25,7 @@ def endpoint_audit(data,groups,records,signs=(-1,1,-1,1)):
             i=r['leaf'];need(type(i) is int and i in qmap and type(r['group']) is int and type(r['revision']) is int and r['group']==g and r['revision']==models[i]['revision'] and same(r['q'],qmap[i]['q']),'actual transaction identity');counts[kind]+=1
             if kind=='upper':
                 counts['native']+=r['raw']['backend_attempted'];pending_u.append(r)
-                if r['admitted']:demand.upper(models[i],qmap[i],r)
+                if r['admitted']:(upper_check or demand.upper)(models[i],qmap[i],r)
             else:
                 counts['phase']+=r['phase_called'];counts['native']+=r['phase_called'];pending_l.append(r)
                 need(any(u['leaf']==i for u in pending_u),'lower after real current upper')

@@ -31,7 +31,7 @@ Json events(const std::vector<Visit> & values)
 
 namespace aruco_precision_landing_cpp::physical_interpolation_offline
 {
-Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point watchdog)
+Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point watchdog,const UpperTransform & transform)
 {
   Result result;result.begin_ms=std::chrono::duration<double,std::milli>(Clock::now()-core).count();std::ostringstream output;prediction_journal_offline::Writer writer(output,true);int group=0;
   result.lower=-std::numeric_limits<double>::infinity();result.upper=-std::numeric_limits<double>::infinity();
@@ -43,9 +43,10 @@ Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point
       for(std::size_t i=0;i<axis.models.size();++i) {const auto & q=queries.at(i);metadata.push_back({{"leaf",i},{"id",axis.models[i].id},{"revision",axis.models[i].revision},{"q",q.q},{"pad",axis.pads[endpoint][i]},{"constant_interval",{q.constant.lo,q.constant.hi}}});}
       writer.write({{"record","directions"},{"group",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"derivative",0},{"queries",metadata}});
       const auto r=frame.solve(group,queries,[&](int leaf) {
-        const auto u=backend.upper(leaf,queries.at(leaf).q,watchdog);++result.upper_calls;result.native_calls+=u.raw.fallback.backend_attempted;
-        writer.write({{"record","upper"},{"group",group},{"leaf",leaf},{"revision",axis.models[leaf].revision},{"q",queries.at(leaf).q},{"admitted",u.oracle.admitted},{"reason",u.reason},
-          {"weights",u.oracle.weights},{"numeric",u.numeric},{"full_backend_certificate",u.full_backend_certificate},{"raw",raw(u.raw)},{"total_s",u.total_s}});return u.oracle;
+        auto u=backend.upper(leaf,queries.at(leaf).q,watchdog);++result.upper_calls;result.native_calls+=u.raw.fallback.backend_attempted;
+        Json provider;if(transform) {provider=transform(leaf,queries.at(leaf).q,u,watchdog);}
+        Json event={{"record","upper"},{"group",group},{"leaf",leaf},{"revision",axis.models[leaf].revision},{"q",queries.at(leaf).q},{"admitted",u.oracle.admitted},{"reason",u.reason},
+          {"weights",u.oracle.weights},{"numeric",u.numeric},{"full_backend_certificate",u.full_backend_certificate},{"raw",raw(u.raw)},{"total_s",u.total_s}};if(transform) {event["provider"]=std::move(provider);}writer.write(event);return u.oracle;
       },axis.origin,watchdog,[&](int leaf) {
         const auto l=backend.lower(leaf,queries.at(leaf).q,watchdog);++result.lower_calls;result.phases+=l.phase_called;result.native_calls+=l.phase_called;const auto & w=l.witness;
         writer.write({{"record","lower"},{"group",group},{"leaf",leaf},{"revision",axis.models[leaf].revision},{"q",queries.at(leaf).q},{"admitted",l.admitted},{"reason",l.reason},{"phase_called",l.phase_called},
