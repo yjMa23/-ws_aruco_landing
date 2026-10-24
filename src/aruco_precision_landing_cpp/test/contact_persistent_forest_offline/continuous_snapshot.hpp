@@ -6,6 +6,15 @@
 namespace aruco_precision_landing_cpp::persistent_forest_offline
 {
 /**
+ * @brief 对已证闭cell重用原5mm理想接触预算公式，不证明可达性或实际窗口。
+ * @param angles 同一参考闭cell的yaw/roll/pitch区间，已含原角PAD，单位rad。
+ * @param cell 六轴p/v/a误差；时间为[0,1]秒有序闭区间，区间必须有限。
+ * @return 原四接触点最坏预算上界，单位m；不修改状态/输入或产生控制命令。
+ * @throws std::exception 非法时间/区间/舍入环境或算术错误。
+ */
+double ideal_gap_budget(const std::array<joint_strip_offline::Interval,3> & angles,
+  const native_continuous_offline::Cell & cell);
+/**
  * @brief 用完整六轴同曲线/已证支持构造200闭cell，按严格kind采用原Hermite或当前Taylor外包。
  * @param axes 当前同一origin的6个complete轴；envelope为已构造的原权重表。
  * @param origin 当前coasting时钟秒；proof只增加全cell记录，不改变计算或阈值。

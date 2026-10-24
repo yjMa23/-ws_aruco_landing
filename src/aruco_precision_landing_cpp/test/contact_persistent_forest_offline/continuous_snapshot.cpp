@@ -9,6 +9,7 @@
 #include <limits>
 #include <optional>
 #include <stdexcept>
+#include <xmmintrin.h>
 namespace aruco_precision_landing_cpp::persistent_forest_offline
 {
 namespace
@@ -40,6 +41,15 @@ double ideal_gap(const std::array<I,3> & angle,const native_continuous_offline::
       const I budget=I(linear.magnitude())+arm*joint_strip_offline::square(rotation)/I(2.)+rotation*position+I(2e-10);maximum=std::max(maximum,budget.hi);
   }}return maximum;
 }
+}
+double ideal_gap_budget(const std::array<I,3> & angles,const native_continuous_offline::Cell & cell)
+{
+  if(std::fegetround()!=FE_TONEAREST || (_mm_getcsr()&0xe040)) {throw std::runtime_error("invalid rounding environment");}
+  const auto valid=[](I x) {return std::isfinite(x.lo)&&std::isfinite(x.hi)&&x.lo<=x.hi;};
+  if(!std::isfinite(cell.left) || !std::isfinite(cell.right) || cell.left<0. || cell.right>1. || cell.left>cell.right) {throw std::invalid_argument("invalid cell time");}
+  for(auto x:angles) {if(!valid(x)) {throw std::invalid_argument("invalid angle");}}
+  for(const auto & axis:cell.error) {for(auto x:axis) {if(!valid(x)) {throw std::invalid_argument("invalid error interval");}}}
+  return ideal_gap(angles,cell);
 }
 Json continuous_snapshot(const Json & axes,double origin,
   const native_continuous_offline::Envelope & envelope,bool proof,const Json & held_axes)

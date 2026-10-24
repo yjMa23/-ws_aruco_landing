@@ -1,6 +1,8 @@
 # ws_aruco_landing
 
-2026-10-24最新：共享严格见证选择已修正，原单叶新冷pair完整证书gap1.44e−11，内部2.18ms/完整外层33.20ms通过根因子事务门；不等于完整源50ms。只读原z94叶/564证书及200cell进一步证明固定当前边际Taylor/旧参考的乐观窗口上限仅140ms<160，后续须保留联合未来相关性。两树22CTest/213GTest/新21Python、旧源安全回归及全仓791通过；旧FAIL/全部证据保持，新pair锁定不重测。见SYSTEM §14.158及[结果与证据](docs/results/CONTACT_CURRENT_WITNESS_CHOICE_VALIDATION.md)；唯一下一入口NEXT，完整离线接触驻留目标仍ACTIVE。
+2026-10-24最新：原193完整94个z叶的固定联合未来原行弦证书已完成一次实际试验。376端点/188连续证明经两复制独立读者核验正确，但连续间隙53.80/10.14µm、六轴本cell预算5.0393mm、临界算子50.647ms未过预冻50µm/5mm/25ms门，固定候选STOP；完整外层140.204ms仅局部记录，不是源50ms资格。两树23CTest/221GTest/新27Python、旧11模块及全仓791通过，原始流/失败夹具/全部证据保留，重跑入口锁定。见SYSTEM §14.159及[结果与证据](docs/results/CONTACT_CONTINUOUS_ROW_CHORD_VALIDATION.md)。只读归因证明固定其余五轴旧盒时预算线性下限5.009716mm，Frame事务29.589ms已超25ms；下一只从NEXT制定同时改善其余轴联合包络和全事务成本的合同；新完整窗/实际采用/命令接触驻留及完整离线目标仍未完成。
+
+2026-10-24历史：共享严格见证选择已修正，原单叶新冷pair完整证书gap1.44e−11，内部2.18ms/完整外层33.20ms通过根因子事务门；不等于完整源50ms。只读原z94叶/564证书及200cell进一步证明固定当前边际Taylor/旧参考的乐观窗口上限仅140ms<160，后续须保留联合未来相关性。两树22CTest/213GTest/新21Python、旧源安全回归及全仓791通过；旧FAIL/全部证据保持，新pair锁定不重测。见SYSTEM §14.158及[结果与证据](docs/results/CONTACT_CURRENT_WITNESS_CHOICE_VALIDATION.md)；唯一下一入口NEXT，完整离线接触驻留目标仍ACTIVE。
 
 2026-10-24历史：原193完整275模型的固定整类当前查询完成32/36组、1294/1650义务；独立Fraction与整数证书核验通过，pitch正p组紧致性失败后STOP。已定位本次已付native严格点被较差数值提案遮蔽，后置诊断不改原FAIL。z单轴66.22ms已超25ms门，父汇总TypeError及缺失实际交付时钟保持；仅修合成父路径，不重跑原输入。旧200cell仍110ms，没有候选完整新窗/源或命令接触成功。两树21CTest/204GTest/新20Python、旧安全回归及全仓791通过，证据全部保留。见SYSTEM §14.157及[结果与证据](docs/results/CONTACT_CURRENT_COHORT_SUPPORT_VALIDATION.md)；唯一下一入口NEXT，先修已定位见证选择，完整离线目标仍ACTIVE。
 
