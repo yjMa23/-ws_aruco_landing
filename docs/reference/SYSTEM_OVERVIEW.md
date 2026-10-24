@@ -2230,3 +2230,16 @@ b8a67ca后按预冻CONTACT_PHYSICAL_INTERPOLATION/BUILD完成原275当前完整P
 开发/空复制隔离24CTest/233GTest，新最终20/旧共享读者27Python两树通过；旧witness21/cohort20/CPJ13/owner16显式新worker/codec无跳过及direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6，全仓三包791/0错误/失败/跳过通过，无节点。覆盖物理插值/频域边界/浮点异常/完整P、独立native支持及phase并行工作区与串行同一、失败/超时/版本/缺轴/乱序/完整前缀/CPJ截断/全时钟与慢样本/退出0但成本拒绝/STOP。共享仅Python endpoint_audit显式signs参数，默认四组行为不变，旧原94叶raw报告仍同SHAa4625852…57b02；原C++共享核/生产控制不改。初JSON头缺失/GTest同一行EXPECT_THROW标签冲突/对应NotRun日志保留，最终通过。
 
 两复制最终数值/成本报告同SHA369ffd49…bc272；原CPJ2632695B/SHA7226a74c…68cce、输入14416330B/SHA407112a9…ff0ca和39376B真实迟到fixture保留。执行后4422保护身份不变，后置只读诊断/时钟/fixture/CLI锁定/文档，无C++数值后改；全部实际/独立读者终态，原输入/失败/冻结baseline/旧归档/外置证据不删，不push/reset/clean。H0/source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT合同与离线禁令保持。完整原因果源50ms/长失效重捕获/六轴连续可达采用窗/真实命令plant接触反弹/连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline仍未验收。详见CONTACT_PHYSICAL_INTERPOLATION_VALIDATION/EVIDENCE_INDEX。
+
+
+## 14.161 非负dual消元83项紧致7行证明通过，完整后处理13.611ms失败停止
+
+4919acf后先冻CONTACT_POSITIVE_DUAL_PURIFICATION/BUILD，只读同原物理插值实际24组中全部83个已付native upper返回，原275完整P/单位盒/spec/版本/时钟/q/原dual/界、噪声/频域/先验/参考不变；不重新求解LP或执行旧候选/源。原raw sparse的6/7项候选0/83达到native界1e−9，z15项差距52.785845µm–55.009930mm、roll37项5.586227µrad–9.995338mrad、pitch31项4.486068µrad–2.034491mrad，不能把其大保守界作紧致族。
+
+新单次原行扫描用非负dual的成本下降消元提案，任何负输入/负更新直接拒绝；最小比值离开行置零的舍入误差在最终原残差/单位盒全补偿，不依赖数值逆精确性。唯一实际83/83均得到7项严格正原行乘子，31291次更新/249换基，最大置零舍入剩余1.3552527156068805e−20，无截负。两复制Fraction重建原完整A/b/box/q、原dense证书及新稀疏rhs/残差/U，全部正确；U−U0数值范围[−2.1371179006e−7,−7.3375984108e−14]（各目标原单位m/rad，不作跨轴物理量比较），全部U≤U0+1e−10，超过67/83预冻必要门，最大残差L1数值1.2185416338e−9已全补偿。不是物理非空/轨迹或新窗口证明。
+
+完整主core从DOM后、全P物化前到全部消元/认证/必要记录编码flush为13.610764ms>预冻10；核合计8.787111ms、核外4.823653ms均保留，不用核<10掩盖整项失败。DOM141.243097、内部至flush154.853861、runner含CPJ/stderr fsync及退出217.557759、完整launcher240.920055ms和原档案/原完整证明重核/准备15489.306804ms全部保留。child0仅表示83项形状/紧致通过，development=false。固定独立后处理原语STOP/入口锁定，不改排序/选基/阈值/精度/重试或重跑，不接Frame/完整源/cal/test/controller。原83 native upper费用已在旧现场支付，本次native_calls0不代表现场发现免费或完整源0费用；未来调用者仍须实际付费。
+
+开发/空复制隔离25CTest/244GTest、新最终20/旧物理20/旧弦27Python两树通过，旧witness21/cohort20/CPJ13/owner16显式新worker/codec及direction20/batch20/demand23/resumable26/proposal17/persistent25/journal6无跳过；全仓三包791/0错误/失败/跳过，无节点。覆盖已知二/七维单位盒最优、原行残差、退化/次正规/负输入/非有限/溢出/RNE/FTZ/CPU超时、完整83合成/证书与来源伪造/缺项/全部时钟/真实核内通过整项迟到/STOP。没有共享C++/生产控制修改。旧回归脚本初次次序竞争及路径错误留证并修正按正确新构建路径顺序全验，未将失败计作通过，实际83没有重复。
+
+原CPJ46507B/SHA3b8229b5…876a、输入15162548B/SHAbbc655c7…5ec3d、16180B完整P单例/实际迟到fixture保留；两复制最终报告同SHAa1b8dfbb…3a48d。执行后5556保护身份不变，后置只读诊断/fixture/回归/STOP/文档，无C++数值后改，全部实际与读者终态。旧4.992745mm必要本cell/完整窗110ms保持，新完整200cell/源/可达采用/发布交接命令时钟未执行null，110−假定50=60<Tc100不变。下一只NEXT的新同内存当前P的一次归属/最终非负认证和稀疏族来源完整现场事务合同，不能删必要工作或借档案λ改判。原输入/失败/冻结baseline/外置证据不删，不push/reset/clean；H0/source/adoptable/fullgoal=false。原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/物理接触/GT合同及离线禁令不变，完整原因果源50ms/重捕获/及时可达采用窗/真实命令plant接触反弹/连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline未验收。见CONTACT_POSITIVE_DUAL_PURIFICATION_VALIDATION/EVIDENCE_INDEX。
