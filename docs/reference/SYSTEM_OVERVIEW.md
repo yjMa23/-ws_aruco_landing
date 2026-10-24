@@ -2416,3 +2416,22 @@ d79fd83后按先冻CONTACT_OWNED_OVERLAP_EXECUTION/BUILD实施test内Backend/Fra
 只读原3848039编译score符号0x618e0/0x232确认operator new/memmove/delete，原1100初始化与9610成功负族试算至少10710次进入非空残差分配；仅是分配请求证据，不是耗时承诺。下一CONTACT_SUPPORT_WORKSPACE_EXECUTION/BUILD已实施前冻结，尚未代码/实测：7槽前n残差同序、复用原candidate和Expansion输出、严格赢家独立拥有，原返回接口/QR/全部浮点次序不变，异常无陈旧valid，不启用失败零宏。须新旧回归/两树构建/791/唯一完整原25/450等门及726逐位同，不沿未测热点无限微优化。
 
 新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。原因果全源50ms全部初始化/更新/长失效重捕获/支持包络编码实际输出、及时可达可采用窗/真实四态交接Terminal NMPC及实际命令原plant接触反弹连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT及仅离线保持，不以WAIT/拒绝COMMIT/安全退出代成功。
+
+
+## 14.173 原支持工作区复用逐位同，完整25.347ms仍失败停止
+
+d1f7fc0后按先冻CONTACT_SUPPORT_WORKSPACE_EXECUTION/BUILD实现test内score残差7槽前n承载、每组candidate与21槽Expansion复用、正项只读原族ids、严格赢家复制独立拥有并清旧signed。旧返回接口调用同一展开实现，复用入口先撤销valid，非别名清空，unsupported/overflow为空无效，坏shape/nonfinite/别名抛错无旧资格。原动态Eigen QR/算式次序/族叶顺序/P/q/rhs/box/strict/native/版本/失败锁存/12owner及原参考重叠不变，未启用失败零宏，生产控制和solver不改。
+
+唯一原input SHA407112a9…ff0ca、275/P/105486行/spec/171观测/物理噪声频域先验/旧参考保持，24/1100/550全过，726非计时字段/类型/binary64全同SHA00a713ff…8508；617负项证明/6570准备/9610试算/0拒绝、upper77/native26/lower12/phase10、7530分解/11329试算/native原负dual0及原1e−9/连续50e−6/同cell4.992744821mm/5mm/.5mm保持。两复制Fraction+80位完整报告同SHA8c2f6001…49702，是同一独立读者算法的隔离复制。
+
+完整core25.346905ms>25 FAIL，距门.346905ms，不因接近门限放宽或重跑。相对原默认26.455644ms只报告本次减少1.108739ms约4.19%，不是平均/分布/WCET。DOM128.916761/内部154.263666/含fsync退出216.640771/父264.283568ms、静态绑定编码fsync5363.408333ms及所有初始化/慢owner/参考/实际输出全留。主钟4.660507+19.514870+.113955+1.057573ms闭合，原完整200cell参考4.756050ms重叠付费；最后完成pitch负起7.098720/终24.175377ms、持续17.076657/Frame14.558243/Backend6.024259/native2.649736/Frame其余8.533984/外Frame2.518414ms。z正持续17.586022ms更长但结束22.362701ms更早，不能取最长持续冒充关键路径，不能并行相加或把未分解差值称QR/IO热点。
+
+原score已编译确有new/memmove/delete，新score函数无operator new/delete，原1100初始化+9610成功负族试算至少10710次非空残差分配被消去；21槽跨成功失败复用保持原存储地址。该明确工作消除仍未满足完整门，固定组合STOP/CLI锁定，不调容量/容器/Eigen/顺序/线程/安排/精度/门重测，不接完整源/cal/controller，算法失败非物理不可行证明。
+
+两树34CTest/332GTest，新最终47Python、13旧读者/11旧源安全门及全仓三包791零错误失败跳过通过。新增8GTest含5000组2/7维独立有序map逐位、旧返回接口同、21槽/重复行/±0/unsupported/overflow/坏shape/非有限/别名失效与恢复、两叶正负切换/三组/新代改P及旧证明独立拥有；旧eager/deferred/initial/completed/strict/版本时钟/陈旧乱序/FTZ/solver失败/超时/拥有生命周期/坏参考十二前缀与双失败保持。初轮Python三旧对照漏环境未启动的日志保留，补齐BUILD/环境后42，再加真实失败fixture两树47通过，算法/门不改且实际未重跑。
+
+执行前1089源/ELF/库/input/flags/link含本机库身份冻结，后9970保护身份同；446个C++/CMake实际后全部逐字节同，后置仅STOP/2764B真实迟到夹具/测试/只读账本/文档。raw861966B/SHA0fe9cec1…539ac3、全部原输入/失败/冻结baseline/外置证据保留，全部作业终态，见CONTACT_SUPPORT_WORKSPACE_EXECUTION_VALIDATION/EVIDENCE_INDEX，不push/reset/clean/删证据。
+
+停止这条微优化路线。下一CONTACT_CAUSAL_WORK_REQUIREMENT_AUDIT/BUILD已实施前冻结，尚无代码/执行，只读原完整251/47657流/逐worker真实钟与冻结代码依赖，闭合2738支持/290LP、cap992/124、余1746/166未分解范围和49/50ms/全部初始化重捕获/必要编码实际输出。原CPJ源193最后95.515614ms>50、新670/200cell未请求，不能把本次25.346905与另一执行拼成实测完整源、把14MB夹具DOM当原因果P更新时间或凭差值继续猜热点；先有明确可消除义务再另冻有限源内方案。
+
+新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，局部cell非连续可采用可达窗，source/adoptable/fullgoal=false。原因果全源50ms全部初始化/更新/长失效重捕获/全部支持包络必要编码实际输出、及时可达采用、真实命令四态交接Terminal NMPC/原plant接触反弹连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT/仅离线不变，不以WAIT/拒绝COMMIT/安全退出代成功。

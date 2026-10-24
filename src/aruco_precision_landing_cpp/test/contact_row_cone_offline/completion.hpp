@@ -24,4 +24,15 @@ std::vector<int> opposite_rows(const native_support_offline::Problem & problem,i
  */
 Expansion expand_rows(const std::vector<int> & ids,const std::vector<double> & signed_weights,
   const std::vector<std::vector<int>> & opposites);
+/**
+ * @brief 同一原行展开算法，复用调用者输出容量；每次进入先撤销旧valid资格。
+ * @param ids 同返回接口；不得与out.rows为同一对象。
+ * @param signed_weights 同返回接口；不得与out.weights为同一对象。
+ * @param opposites 同返回接口的当前P精确反向表示。
+ * @param out 独立拥有输出；正常入口清空，unsupported/overflow为空且无效。
+ * @throws invalid_argument 坏输入或别名；别名只撤销valid并保留输入，其他异常输出为空。
+ * @return 无返回值；成功out.valid=true，容器容量可保留，无控制副作用。
+ */
+void expand_rows(const std::vector<int> & ids,const std::vector<double> & signed_weights,
+  const std::vector<std::vector<int>> & opposites,Expansion & out);
 }

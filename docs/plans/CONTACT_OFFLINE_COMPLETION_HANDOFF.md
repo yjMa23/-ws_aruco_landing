@@ -1,8 +1,18 @@
 # 当前离线目标交接（2026-10-25）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.172和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c/e6f0497/c5e6a33/ca28d94/d79fd83/3848039；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.173和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c/e6f0497/c5e6a33/ca28d94/d79fd83/3848039/d1f7fc0；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
-最新零邻点候选已终态（SYSTEM §14.172）：唯一完整core27.268933ms>25失败并STOP/CLI锁定，DOM127.844480/内部155.113413/含fsync退出216.406001/父264.214595ms，静态5197.114291ms及全部慢owner/输出留证。原726非计时字段/类型/binary64、24/1100/550、617负项证明/upper77/native26/lower12/phase10、7530分解/11329试算、全P/box/原门/同cell4.992745mm保持；两复制Fraction+80位完整报告同SHA1062081c…91a3。没有原语实际命中/单项耗时，不把源级39948次零评估当机器调用或时间收益；不调条件/掩码/平台/门重测，不接完整源/cal/controller，失败非物理不可行证明。
+最新原支持工作区复用已终态（SYSTEM §14.173）：先冻理论/BUILD，7槽前n残差同序、candidate/21槽Expansion复用、旧返回接口同算法、异常进入即失效清空/别名拒绝、严格赢家独立拥有，原动态QR/数学/源P/时钟/12owner/参考不改且不启用零宏。唯一24/1100/550和726非计时类型/binary64同，617负项证明/upper77/native26/lower12/phase10、7530分解/11329试算、原1e−9/50e−6/同cell4.992745mm保持，两复制Fraction+80位报告同SHA8c2f6001…49702。
+
+完整core25.346905ms>25仍FAIL，DOM128.916761/内部154.263666/含fsync退出216.640771/父264.283568ms，静态5363.408333ms全留。原已编译score残差分配确已消除，但非耗时资格；固定组合STOP/CLI锁定，不调容量/容器/Eigen/顺序/线程/安排/精度/门重测。主分区4.660507+19.514870+.113955+1.057573ms闭合，最后完成pitch负而最长持续z正结束更早，不能混淆关键路径或并行相加。独立原完整200cell参考4.756050ms及全部慢owner/实际输出付费。
+
+两树34CTest/332GTest、新最终47Python、13旧读者/11旧源安全门及全仓791零错误失败跳过通过；初轮Python三个旧对照因缺环境未启动的日志保留，补齐BUILD/环境后42再加夹具47过，未改算法/门或重跑实际。1089执行前冻结/9970实际后保护身份同，446个C++/CMake实际后全部同，后置仅STOP/2764B真实失败夹具/测试/只读账本/文档。raw861966B/SHA0fe9cec1…539ac3及原所有输入/失败/冻结baseline/外置证据保持，所有作业终态，见CONTACT_SUPPORT_WORKSPACE_EXECUTION_VALIDATION/EVIDENCE_INDEX，不push/reset/clean/删证据。
+
+下一唯一入口NEXT：直接实施先冻CONTACT_CAUSAL_WORK_REQUIREMENT_AUDIT/BUILD，只读原完整251/47657流和冻结代码依赖，核原2738/290、49/50ms/所有初始化重捕获/必要编码实际输出与未知成本，尚未实现/执行。停止这条微优化路线；原CPJ源193最后95.515614ms>50、新670/200cell未请求，不能将本次25.346905与另一执行拼为实测完整源，不凭Frame/predict差值或字节猜热点。审计确有可消除义务才另冻有限源内方案，不盲接完整源/cal/controller。新完整窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false；及时可达采用、真实命令接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/baseline仍未验收，原物理/GT/仅离线与全部旧STOP保持。
+
+以下为历史交接，唯一当前任务见NEXT开头。
+
+历史零邻点候选已终态（SYSTEM §14.172）：唯一完整core27.268933ms>25失败并STOP/CLI锁定，DOM127.844480/内部155.113413/含fsync退出216.406001/父264.214595ms，静态5197.114291ms及全部慢owner/输出留证。原726非计时字段/类型/binary64、24/1100/550、617负项证明/upper77/native26/lower12/phase10、7530分解/11329试算、全P/box/原门/同cell4.992745mm保持；两复制Fraction+80位完整报告同SHA1062081c…91a3。没有原语实际命中/单项耗时，不把源级39948次零评估当机器调用或时间收益；不调条件/掩码/平台/门重测，不接完整源/cal/controller，失败非物理不可行证明。
 
 失败后只加实验编译域隔离，候选数值体不变；两树probe同冻结实测ELF，开发unit同，隔离unit含其源路径，按同源/实际测试核验。默认neighbor生成汇编和新目录原owned probe整个ELF均同3848039，失败原语未推广。两树34CTest/327GTest、新47Python、13旧读者/11旧源安全门及全仓791零错误失败跳过，另默认FPU三测试/原核心四程序通过。1079执行前冻结/7304实际后保护身份同；443个C++/CMake实际后仅interval.hpp/CMake的作用域隔离及说明不同、其余441同，2856B真实迟到夹具保留。辅助隔离unit整体SHA误比诊断保留，未改门/实测。raw861966B/SHAa42469ef…9cdb7f及全部原始失败/冻结baseline/外置证据保持，作业全终态，见CONTACT_ZERO_NEIGHBOR_EXECUTION_VALIDATION/EVIDENCE_INDEX。
 

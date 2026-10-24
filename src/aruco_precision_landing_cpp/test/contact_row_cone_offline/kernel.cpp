@@ -3,6 +3,7 @@
 #include "kernel.hpp"
 #include "completion.hpp"
 #include <algorithm>
+#include <array>
 #include <cfenv>
 #include <set>
 #include <stdexcept>
@@ -20,9 +21,10 @@ double coefficient(const Problem & p,int row,int k)
 double rhs(const Problem & p,int row) {return row<static_cast<int>(p.b.size())?p.b[row]:1.;}
 double score(const Problem & p,const Query & q,const std::vector<int> & rows,const std::vector<double> & weights)
 {
-  double value=q.constant.midpoint();std::vector<double> r=q.q;
+  // solve已核验n为2/7且q同维，只用前n槽并保持逐列/绝对值的原累加次序。
+  double value=q.constant.midpoint();std::array<double,7> r;std::copy(q.q.begin(),q.q.end(),r.begin());
   for(std::size_t j=0;j<rows.size();++j) {value+=weights[j]*rhs(p,rows[j]);for(int k=0;k<p.columns;++k) {r[k]-=weights[j]*coefficient(p,rows[j],k);}}
-  for(double v:r) {value+=std::abs(v);}return value;
+  for(int k=0;k<p.columns;++k) {value+=std::abs(r[k]);}return value;
 }
 Proof certify(const Problem & p,const Query & q,int family,const std::vector<int> & rows,const std::vector<double> & weights)
 {
@@ -62,6 +64,7 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
     std::vector<Query> sorted=queries;std::sort(sorted.begin(),sorted.end(),[&](const Query & a,const Query & b){return models[a.leaf].id<models[b.leaf].id;});
     const auto & first=models[sorted.front().leaf];const int n=first.problem.columns,m=first.problem.b.size();
     for(const auto & q:sorted) {const auto & model=models[q.leaf];need(model.axis==first.axis&&model.problem.columns==n&&model.problem.b.size()==static_cast<std::size_t>(m));}
+    std::vector<double> candidate;candidate.reserve(n);Expansion expanded;expanded.rows.reserve(21);expanded.weights.reserve(21);
     if(m>=2) {family(first.axis,n,m,{m-2},-1,-1);family(first.axis,n,m,{m-1},-1,-1);}
     struct CachedQuery
     {
@@ -92,14 +95,15 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
             Eigen::Map<const Eigen::VectorXd> direction(q.q.data(),n);Eigen::VectorXd lambda=factor.r.triangularView<Eigen::Upper>().solve(factor.q.transpose()*direction);
             if(!lambda.allFinite()) {++out.numeric_rejections;continue;}const bool negative=lambda.minCoeff()<0.;
             if(negative&&!complete_signed) {++out.negative_rejections;continue;}
-            std::vector<double> candidate(lambda.data(),lambda.data()+lambda.size()),signed_weights;std::vector<int> rows=f.ids;
+            candidate.assign(lambda.data(),lambda.data()+lambda.size());const auto * rows=&f.ids;const auto * weights=&candidate;
             if(negative) {++out.completed_trials;
               if(!factor.completion_ready) {for(int row:f.ids) {within(deadline);factor.opposites.push_back(opposite_rows(p,row));}factor.completion_ready=true;++out.completion_preparations;}
-              auto expanded=expand_rows(f.ids,candidate,factor.opposites);if(!expanded.valid) {++out.completion_rejections;continue;}
-              signed_weights=candidate;rows=std::move(expanded.rows);candidate=std::move(expanded.weights);
+              expand_rows(f.ids,candidate,factor.opposites,expanded);if(!expanded.valid) {++out.completion_rejections;continue;}
+              rows=&expanded.rows;weights=&expanded.weights;
             }
-            const double value=score(p,q,rows,candidate);
-            if(std::isfinite(value)&&value<saved.score) {saved.score=value;saved.family=id;saved.rows=std::move(rows);saved.weights=std::move(candidate);saved.signed_weights=std::move(signed_weights);changed=true;}
+            const double value=score(p,q,*rows,*weights);
+            // scratch只活到下一试算；严格赢家必须复制拥有，不能把后续覆盖传入缓存或证明。
+            if(std::isfinite(value)&&value<saved.score) {saved.score=value;saved.family=id;saved.rows=*rows;saved.weights=*weights;if(negative) {saved.signed_weights=candidate;}else {saved.signed_weights.clear();}changed=true;}
           }
           saved.families=families_.size();if(changed) {auto proof=certify(p,q,saved.family,saved.rows,saved.weights);++out.proof_certifications;
             proof.signed_weights=saved.signed_weights;

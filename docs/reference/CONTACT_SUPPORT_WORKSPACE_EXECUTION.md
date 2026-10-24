@@ -24,3 +24,7 @@
 任一逐位/数学/物理/调用减少/完整成本失败即STOP本组合，不调容量/容器/Eigen类型/顺序/线程/安排/精度/门限重测，不再沿未测热点做无限微优化；保存具体输入/完整反例和实际分区，算法失败非物理不可行证明。当前最好完整核心26.455644ms仍未过25，新分配消除是否足够未知，只能一次全工作量实测判定；不拿分配数/微基准、删初始化/慢帧/输出授通过，不接完整源/cal/controller。
 
 必要开发通过后才另冻完整六轴200cell新窗及延迟可用长度。原因果源50ms全部初始化/更新/长失效重捕获/支持包络编码实际输出、实际交接采用/可达性、原约5m/30s/5mm/Tc100/39或42/solver/接触/GT合同和真实命令plant接触反弹连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍独立验收。旧110−假定50=60<Tc100，新完整窗/发布交接采用未执行null，source/adoptable/fullgoal=false，仅离线不SITL/Gazebo/在线/实机/Land/Disarm，不push/reset/clean/删证据，不以WAIT/拒绝COMMIT/安全退出代成功。
+
+## 当前验收状态
+
+原有限组合已实现并完成唯一完整执行，726非计时字段/类型/binary64及原数学/几何同一，但core25.346905ms>25失败并STOP/CLI锁定，不调容量/容器/Eigen/顺序/线程/安排/精度/门重测。两树34CTest/332GTest、最终47Python、13旧读者/11旧源安全门及全仓791全过；编译score确认原残差堆分配已去除，仍不能授成本资格。完整原始失败/2764B夹具及输入/冻结baseline保留，见[验证](../results/CONTACT_SUPPORT_WORKSPACE_EXECUTION_VALIDATION.md)。停止这条微优化路线，下一只先冻[原因果工作需求审计](CONTACT_CAUSAL_WORK_REQUIREMENT_AUDIT.md)，尚未实现/执行，不接完整源/cal/controller。
