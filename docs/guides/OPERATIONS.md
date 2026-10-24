@@ -1,6 +1,6 @@
 # 安装、运行与实验操作指南
 
-原行族参数/方向适配通过必要670筛选：275模型/132组全部原P/box非负残差与严格点独立通过，97≤134次发现。参考实现数学37.869832ms成本FAIL保留；另冻的一次精确调用复用逐数学类型/浮点位同一，数学15.546025ms≤25ms、完整outer215.777056ms≤450ms。旧oracle为已付，0新LP/source，不能称源50ms或新可采用窗口。开发/隔离21 GTest/20 Python及全仓三包791测试通过。见SYSTEM §14.146、[结果与证据](../results/CONTACT_ROW_CONE_SUPPORT_VALIDATION.md)及两份RowCone BUILD。只读同raw复核用新输出名，旧参考真实670不重跑；下一仅按NEXT另冻完整5500/真实发现/连续窗协议，不能预装已见族/owner或免费化phase/cap/RHS。未启动节点，完整goal=false。
+原行族已付oracle670必要筛选仍通过；真实现场发现固定配置已STOP：第12组model186/revision34原行348 raw乘子−2.434551566989025e−11，严格拒绝。完整outer316.586960ms>50ms；前11组461项/80次接纳发现独立通过，81支持+62phase=143真实LP，phase事务合53.759986ms。相同原P/q旧正证书gap5.963462e−17，失败非物理不可行证明。见SYSTEM §14.147、[结果与证据](../results/CONTACT_ROW_CONE_LIVE_DISCOVERY_VALIDATION.md)及[只读复核](CONTACT_ROW_CONE_LIVE_DISCOVERY_REPLAY.md)。原实际runner已锁，不重跑该backend/profile/670或追加5500/源/caltest。28 GTest/20+18 Python、三包791通过，唯一下一入口NEXT的当前P版本/严格见证生命周期与联合发现理论；所有离线禁令保持。
 
 以下为历史证据；连续原始支持候选已按117/120紧致性门停止（SYSTEM §14.132）。相关工具只读取冻结文件，不注册预测源或发送控制命令；未获得新的在线或下降资格。
 

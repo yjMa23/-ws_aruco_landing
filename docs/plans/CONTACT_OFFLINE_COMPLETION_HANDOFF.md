@@ -1,6 +1,8 @@
 # 当前离线目标交接（2026-10-24）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.146和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.147和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+
+真实现场发现已终态（SYSTEM §14.147）：原行族已付oracle670必要筛选仍通过；真实现场发现固定配置已STOP：第12组model186/revision34原行348 raw乘子−2.434551566989025e−11，严格拒绝。完整outer316.586960ms>50ms；前11组461项/80次接纳发现独立通过，81支持+62phase=143真实LP，phase事务合53.759986ms。相同原P/q旧正证书gap5.963462e−17，失败非物理不可行证明。原raw1220783B/SHA8f3be209…59c268；16052B小夹具保留完整原P/失败/旧正证书，两复制源只读前缀/成本报告同SHAf1107c05…f0711。已完成组数学127.426961ms本身超25ms；原完整reader/native/driver均1，无native summary。28 GTest、原20+live18 Python及全仓三包791通过；STOP后仅加readonly审计/夹具/测试并锁runner，原C++/共享原语未变。下一只按NEXT审计因果P版本与严格见证生命周期并先冻联合理论，不调本LP配置，不追加5500/连续窗/全源/caltest翻案。所有作业终态，H0/source/adoptable/fullgoal=false，见CONTACT_ROW_CONE_LIVE_DISCOVERY_VALIDATION/EVIDENCE_INDEX。
 
 原行族必要筛选已终态（SYSTEM §14.146）：原行族参数/方向适配通过必要670筛选：275模型/132组全部原P/box非负残差与严格点独立通过，97≤134次发现。参考实现数学37.869832ms成本FAIL保留；另冻的一次精确调用复用逐数学类型/浮点位同一，数学15.546025ms≤25ms、完整outer215.777056ms≤450ms。旧oracle为已付，0新LP/source，不能称源50ms或新可采用窗口。开发/隔离21 GTest/20 Python及全仓三包791测试通过。新raw411862B/SHA4b111ed4…6c52d，同raw两Fraction报告SHA1d1acd8a…ff69ed7。119784试算中13632唯一次数、1556点内积中479唯一次数；7150真实分解/97发现/全部权重残差U/L及点来源逐位保持。原参考raw/源码/ELF、准备footer失败零native与重复计算先复现均保留；原参考真实670不重跑。只通过必要开发门，下一仅NEXT另冻完整5500/真实发现/连续窗协议，未接全源/caltest/命令plant。所有作业终态，H0/source/adoptable/fullgoal=false，见CONTACT_ROW_CONE_SUPPORT_VALIDATION/EVIDENCE_INDEX。
 

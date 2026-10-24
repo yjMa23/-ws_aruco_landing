@@ -1,6 +1,6 @@
 # ws_aruco_landing
 
-2026-10-24最新：原行族参数/方向适配通过必要670筛选：275模型/132组全部原P/box非负残差与严格点独立通过，97≤134次发现。参考实现数学37.869832ms成本FAIL保留；另冻的一次精确调用复用逐数学类型/浮点位同一，数学15.546025ms≤25ms、完整outer215.777056ms≤450ms。旧oracle为已付，0新LP/source，不能称源50ms或新可采用窗口。开发/隔离21 GTest/20 Python及全仓三包791测试通过。见SYSTEM §14.146及[结果与证据](docs/results/CONTACT_ROW_CONE_SUPPORT_VALIDATION.md)，唯一下一入口NEXT。原输入/FAIL/基准及离线禁令保持，完整goal未完成。
+2026-10-24最新：原行族已付oracle670必要筛选仍通过；真实现场发现固定配置已STOP：第12组model186/revision34原行348 raw乘子−2.434551566989025e−11，严格拒绝。完整outer316.586960ms>50ms；前11组461项/80次接纳发现独立通过，81支持+62phase=143真实LP，phase事务合53.759986ms。相同原P/q旧正证书gap5.963462e−17，失败非物理不可行证明。见SYSTEM §14.147及[结果与证据](docs/results/CONTACT_ROW_CONE_LIVE_DISCOVERY_VALIDATION.md)。开发/隔离28 GTest、20+18 Python及三包791测试通过；唯一下一入口NEXT，源50ms/新可采用窗/实际命令plant接触驻留和完整goal仍false，所有输入/FAIL/基准保留。
 
 历史证据（2026-10-23）：固定连续原始支持候选因独立紧致性117/120停止，三个真实回退反例保留；完整源50ms和观测命令驱动接触驻留仍未通过。当前任务只从NEXT开头进入，事实见SYSTEM §14.132及[验证与停止原因](docs/results/CONTACT_CAUSAL_JOINT_SUPPORT_VALIDATION.md)。以下为历史证据。
 
