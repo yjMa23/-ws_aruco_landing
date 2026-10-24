@@ -21,4 +21,4 @@ ZERO_NEIGHBOR_BUILD="$CACHE/development" python3 -m unittest discover -s src/aru
 
 前置全过后原prepared重绑全275/spec/物理域/参考，保留绑定编码fsync全部成本；冻结源/ELF/库/input/flags/本机libm身份和旧保护身份后唯一新必要实际。两复制独立原全行Fraction+80位及原726非计时逐位同，完整25/450等任何失败STOP不调条件/掩码/安排/线程/精度/门重测，不接完整源/cal/controller。保存小真实失败/原P来源夹具、初始化/慢样本/全部旧证据，同步SYSTEM/NEXT/HANDOFF/两README/OPERATIONS/VALIDATION/EVIDENCE_INDEX，精确本地提交，不push。
 
-当前本合同只冻结，未实施/实测，调用计数非耗时收益。全源50ms、新可达采用窗与真实命令接触驻留恢复及完整目标尚未通过。
+本合同已唯一实测，完整27.268933ms>25且未见完整改善，固定CLI STOP；见[验证](../results/CONTACT_ZERO_NEIGHBOR_EXECUTION_VALIDATION.md)。仅本实验根CMake显式定义CONTACT_ZERO_NEIGHBOR_EXPERIMENT，默认无此宏；作用域隔离后实验probe ELF两树仍同原实测，默认原owned程序ELF同3848039，未回放真实输入。调用计数非耗时收益。全源50ms、新可达采用窗与真实命令接触驻留恢复及完整目标尚未通过。

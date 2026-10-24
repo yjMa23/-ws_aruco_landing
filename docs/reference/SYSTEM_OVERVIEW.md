@@ -2399,3 +2399,20 @@ d79fd83后按先冻CONTACT_OWNED_OVERLAP_EXECUTION/BUILD实施test内Backend/Fra
 只读最终证明至少39948源级零邻点评估（非编译后libm调用/耗时）；本机glibc2.35零nextafter的SSE分支构造最小次正规并置denormal/underflow/precision，不写errno。下一CONTACT_ZERO_NEIGHBOR_EXECUTION/BUILD在实施前冻结，尚无代码/实测，只能在三状态已置、三异常已屏蔽且原浮点环境合格时考虑等价整数返回，其余仍标准库，须完整CSR/errno/x87/bit及隔离子进程SIGFPE与旧安全回归后唯一完整实测。不能按源级计数/微基准宣称25/50ms通过。
 
 新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。原因果全源50ms全部初始化/更新/长失效重捕获/支持包络编码实际输出、及时可达可采用窗/真实四态交接Terminal NMPC及命令plant接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT/仅离线保持，不以WAIT/拒绝COMMIT/安全退出代成功，算法失败非物理不可行证明。
+
+
+## 14.172 零邻点候选逐位同但完整27.269ms失败，实验隔离未推广
+
+3848039后先冻CONTACT_ZERO_NEIGHBOR_EXECUTION/BUILD，再实现本机固定x86_64/glibc2.35的零nextafter等价路径：仅DE/underflow/precision三状态已置、对应异常已屏蔽且RNE/FTZDAZ合格时返回同一最小次正规位型；其余仍原std。真实libm与候选比较±0/两方向/64状态/四舍入/FTZDAZ/errno/完整CSR及同初始x87状态均过，隔离子进程取消三例屏蔽，双方均SIGFPE，不能消去重复未屏蔽异常。
+
+唯一原275/P/105486行/box/spec/171观测/版本/噪声频域物理先验/旧参考/input SHA407112a9…ff0ca保持，24/1100/550全过，726非计时字段/类型/binary64同SHA00a713ff…8508；617负项证明/upper77/native26/lower12/phase10、7530分解/11329试算/native原负dual0及原1e−9/连续50e−6/同cell4.992744821mm/5mm/.5mm保持。两复制独立Fraction+80位完整报告同SHA1062081c…91a3，是同一读者算法的隔离复制。
+
+完整core27.268933ms>25 FAIL，未显示相对原26.455644ms的完整改善，不据一次差异推平均性能或原语分支成本。DOM127.844480/内部155.113413/含fsync退出216.406001/父264.214595ms、静态绑定5197.114291ms及所有慢owner/原参考/必要编码输出保留。主分区4.679648+21.403781+.119769+1.065735ms闭合，最慢pitch负19.338529ms/Frame16.608077/Backend5.855001/native2.613129/owner外Frame2.730452ms。没有测量编译后原语命中/调用/单项时间，39948源级零评估不是时间收益；固定候选STOP/CLI锁定，不调条件/掩码/平台/门重测，不接完整源/cal/controller，失败非物理不可行证明。
+
+失败后只增加实验编译域宏，候选条件体/掩码/数值完全不变。仅本实验根CMake显式启用，两树实验probe ELF同冻结实测、开发unit同；隔离unit含不同绝对源路径，按同源/实际测试核验，不与开发unit直接混比整体SHA。默认无宏，neighbor汇编同3848039，另新目录原owned probe整个ELF也同3848039、四原核心程序通过且未回放真实输入，故失败原语没有推广到默认路径。辅助unit身份误比诊断保留，未改验收门或实测。
+
+两树34CTest/327GTest、新最终47Python、13旧读者/11旧源安全门及全仓三包791零错误失败跳过通过，另默认FPU三测试通过。1079源/ELF/库/input/flags含libm执行前冻结、7304实际后保护身份同；443个C++/CMake后仅interval.hpp/CMake作用域隔离及说明改动，其余441同。STOP/2856B真实迟到fixture/完整十二owner/默认未推广证据和raw861966B/SHAa42469ef…9cdb7f全部保留，作业全终态，详见CONTACT_ZERO_NEIGHBOR_EXECUTION_VALIDATION/EVIDENCE_INDEX，不push/reset/clean/删证据。
+
+只读原3848039编译score符号0x618e0/0x232确认operator new/memmove/delete，原1100初始化与9610成功负族试算至少10710次进入非空残差分配；仅是分配请求证据，不是耗时承诺。下一CONTACT_SUPPORT_WORKSPACE_EXECUTION/BUILD已实施前冻结，尚未代码/实测：7槽前n残差同序、复用原candidate和Expansion输出、严格赢家独立拥有，原返回接口/QR/全部浮点次序不变，异常无陈旧valid，不启用失败零宏。须新旧回归/两树构建/791/唯一完整原25/450等门及726逐位同，不沿未测热点无限微优化。
+
+新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。原因果全源50ms全部初始化/更新/长失效重捕获/支持包络编码实际输出、及时可达可采用窗/真实四态交接Terminal NMPC及实际命令原plant接触反弹连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT及仅离线保持，不以WAIT/拒绝COMMIT/安全退出代成功。

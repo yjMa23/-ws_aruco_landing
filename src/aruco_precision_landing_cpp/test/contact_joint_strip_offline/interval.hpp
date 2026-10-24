@@ -8,12 +8,15 @@
 #include <cstring>
 #include <limits>
 #include <stdexcept>
+#if defined(__x86_64__)
+#include <xmmintrin.h>
+#endif
 
 namespace aruco_precision_landing_cpp::joint_strip_offline
 {
 /**
- * @brief 返回朝指定无穷方向的相邻binary64，正常内部值用整数位推进保持逐位nextafter合同。
- * @param x 原浮点值；边界、次正规及非有限值回原标准库以保留errno和浮点异常。
+ * @brief 返回朝指定无穷方向的相邻binary64，保持位型、errno及完整浮点异常合同。
+ * @param x 原浮点值；normal内部用整数推进，边界/非有限走标准库；显式实验构建另测固定平台已置且屏蔽异常的零等价路径。
  * @param upward true朝正无穷，false朝负无穷。
  * @return 与std::nextafter相同的值及边界副作用；不改变舍入模式，不抛异常。
  */
@@ -21,8 +24,13 @@ inline double neighbor(double x,bool upward)
 {
   static_assert(sizeof(double)==sizeof(std::uint64_t)&&std::numeric_limits<double>::is_iec559,"binary64 required");
   std::uint64_t bits;std::memcpy(&bits,&x,sizeof(bits));const auto magnitude=bits&0x7fffffffffffffffULL;
-  // 不在正常内部路径模拟underflow/overflow/NaN行为，边界全部保留原调用。
-  if(magnitude<=0x0010000000000000ULL||magnitude>=0x7fefffffffffffffULL) {return std::nextafter(x,upward?std::numeric_limits<double>::infinity():-std::numeric_limits<double>::infinity());}
+  if(magnitude<=0x0010000000000000ULL||magnitude>=0x7fefffffffffffffULL) {
+#if defined(CONTACT_ZERO_NEIGHBOR_EXPERIMENT) && defined(__x86_64__) && defined(__GLIBC__) && __GLIBC__==2 && __GLIBC_MINOR__==35
+    if(magnitude==0) {const auto csr=_mm_getcsr();
+      // libm零路径会重复置DE/UF/precision；三者已置且已屏蔽才可省指令，不能消去应触发的陷阱。
+      if((csr&0x1932)==0x1932&&(csr&0xe040)==0) {bits=upward?1ULL:0x8000000000000001ULL;std::memcpy(&x,&bits,sizeof(x));return x;}}
+#endif
+    return std::nextafter(x,upward?std::numeric_limits<double>::infinity():-std::numeric_limits<double>::infinity());}
   if((bits>>63)==static_cast<std::uint64_t>(!upward)) {++bits;}else {--bits;}
   std::memcpy(&x,&bits,sizeof(x));return x;
 }

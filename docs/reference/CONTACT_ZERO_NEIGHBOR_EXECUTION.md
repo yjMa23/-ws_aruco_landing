@@ -21,3 +21,7 @@
 当前完整26.455644ms仍差1.455644ms，postjoin1.070502ms即使免费仍25.385142ms；不能只省输出。零调用数和旧libm有异常置位工作只说明明确可消除的重复义务，实际节省未知，只能由一次完整含准备/全部查询/strict/主线程参考/包络/编码实际flush、父导入/DOM/fsync/退出的事务证伪，不能以微基准/只报kernel/删初始化或慢样本宣称25/50ms通过。
 
 通过也仅必要开发，后续完整六轴200cell新窗、原因果源初始化/更新/长失效重捕获/全部支持包络编码实际输出观测→发布50ms、真实交接/命令采用/可达性、原约5m/30s/5mm/Tc100/39或42/solver/接触/GT合同、实际命令plant接触反弹连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍须独立验收。新完整窗/发布交接采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false；仅离线，不SITL/Gazebo/在线/实机/Land/Disarm，不push/reset/clean/删证据，不以WAIT/拒绝COMMIT/安全退出代成功。
+
+## 当前验收状态
+
+唯一完整27.268933ms>25失败并停止，不调条件/掩码/平台/门重测。候选数值函数不变，仅实验根CMake显式启用编译域宏，默认路径恢复原neighbor及原owned程序的生成代码；所有原输入/冻结ELF/失败与小回归保留。详见[验证与证据](../results/CONTACT_ZERO_NEIGHBOR_EXECUTION_VALIDATION.md)。
