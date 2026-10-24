@@ -2131,3 +2131,18 @@ paced raw22920387B/SHA ff6b118772e21dabee442328163e853f34ee30dbf34e6c90346a06d08
 两树18 CTest/179 GTest、新最终20 Python及旧persistent25/batch20/demand23/resumable26/proposal17/journal6均通过；全仓三包791/0错误/0失败/0跳过，无节点。真实9816B首组完整P/证书/严格点、全局成本及诊断字节夹具SHA16d9c311…dadd78；raw24059588B/SHAaef2c691…ba0b80。重复target/缺API/根imported target与严格wire失败日志完整保留，producer只一次；执行后656个C++源/头未改，后置仅只读检查/小fixture、锁runner和文档。全部实际/读者已退出，无旧worker待poll。
 
 下一唯一NEXT：模型所有权隔离、FP/回调/证明传输语义及原cap/RHS/持久支持前沿/必要输出的完整预算事务，先核真正剩余成本与数据流，再实现可续或隔离执行及真实50ms发布。固定串行冷/批量/持久必要试验全部STOP，不换槽/精度/顺序/预算救门或盲接5500/caltest。原约5m/30s/5mm/Tc100/39或42/NMPC/接触合同下完整观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、长失效重捕获及五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，证据CONTACT_PERSISTENT_DIRECTION_QUERY_VALIDATION/EVIDENCE_INDEX，全部旧失败/物理合同/GT边界/离线禁令保持。
+
+
+## 14.154 模型所有权隔离：原约束保持，十二进程实际交付仍失败
+
+925f5da后先冻理论/BUILD/序号分区/代际与时钟合同，Axis仅新增显式Ownership和局部封装，默认完整轴不变，原append/append_many保持。每个owner独立完整Builder、独立原生线程/FP/槽/回调，按完整叶遍历序号均分；局部complete=false，须同轴/时刻/样本/代际/全覆盖才能按p/v/a min/max及J max重建原Taylor参考。空分区不代表全类为空，排空仍须原严格非负证书；错版/缺失重复/非有限/FP/失败拒绝。
+
+唯一实际原已见251按20Hz发送，十二worker+合并器原生线程均1，全部exit0，零异常/零丢帧。各owner全部初始化、历史排队、200..246长失效及247..250 yaw新代重捕获保留；247/248/249不足四个观测不形成完成局部源。193当前P的275份binary64全矩阵散列/spec/171样本/版本及六次支持逐一同原；37541事件的重复全部Builder与所属叶cap/RHS/支持/100证明逐字面同原。两复制源只读报告同SHAad0d18edcf42083f2ecb22dc38c409c2fc32748f32beb008f67b412f83fbd1cb。
+
+实际193 scheduled+49ms工作截止前仅x/y/yaw三份到齐，三个仿射父完整解码1.116419–1.400401ms，九个谐波50.174402–135.081387ms全部超50ms。193当前结果过期，未请求670/未运行原200cell；前沿25ms无本次测量，不能填0/继承旧耗时或称新数学失败。固定十二owner已STOP，runner锁定，未调owner数/槽/顺序/精度/预算救门，未扩5500/caltest。全parent12734.039679ms含启动18.911253ms、所有初始化/观测等待/更新/尾部输出压缩fsync退出；251个H0发布17次超50ms全部保留，heartbeat不授源或控制资格。
+
+193谐波worker接收→computed43.754957–120.185286ms，其中predict inclusive41.285273–117.710409ms，computed→父整行4.734017–21.617355ms；各极值不能相加。只读字节审计248个cap+248个RHS共5300422B，row_pool2159443B/supports1672463B/row_caps888593B。原predict包含数学/记录构造/编码/阻塞，不将字节量当CPU占比或将差额全称IO/QR。未额外运行性能/source实验。
+
+两树19 CTest/191 GTest、新最终16 Python、旧方向20/batch20/demand23/resumable26/proposal17/persistent25/journal6及三包791全通过。实际后883个保护文件未变，后置仅只读审计/22756B实际失败夹具、入口STOP和文档；夹具SHA4d31b74b0a9f499d0a1b428df27e74beeb210df83bfc1662acb76081346ab4f3。准备/异常类型修复日志与全部失败保留。源盘不足，实际36443780B无损原流及完整时钟保留外置retained_evidence，经RUN/actual索引，不属于可清理编译缓存；源码/ELF/构建元数据留RUN/frozen_execution。全部实际/读者终态。
+
+本次未产生可采用预测、命令、新连续窗或plant接触/驻留结果；source/adoptable/fullgoal=false。原110−假定50=60<Tc100、另160数学窗和不同旧源后0保持，不能据缺失本次输出填成功长度。全部原约5m/30s/5mm/Tc100/39或42/NMPC/物理接触/GT合同、旧STOP、输入/冻结基准与证据保留，仅离线。唯一任务入口NEXT，完整证据CONTACT_OWNED_SOURCE_VALIDATION/EVIDENCE_INDEX。

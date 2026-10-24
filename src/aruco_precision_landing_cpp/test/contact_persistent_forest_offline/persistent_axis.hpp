@@ -26,6 +26,8 @@ struct CurrentSupport
   query_slot_offline::Result raw;std::vector<double> numeric;
   std::size_t initial_rows{},physical_rows{};
 };
+/** @brief 默认-1/1/0为完整原轴；显式按初始叶序号均分，generation标记当前实例代际。 */
+struct Ownership {int index{-1},count{1};std::uint64_t generation{0};};
 /**
  * @brief 从同一时刻的3×3支持区间构造单轴C2参考描述，不修改原集合或实际状态。
  * @param lower/upper 行为p/v/a，列为.05/.25/1s锚点，须有限有序。
@@ -60,10 +62,11 @@ public:
    * @param contract_products 同时启用4个后验乘积面，须有contract_rhs；默认关闭。
    * @param proposals 默认空；显式同步观测原数值提案/当前P，不参与求解或改变返回界。
    * @param defer 显式暂停初始化；调用initialize_step直到initialized，期间不得追加或预测。
+   * @param ownership 默认完整轴；显式owner仍运行完整Builder，只建立所属叶的持久状态。
    * @throws invalid_argument 非法输入；初始化不完整/分配/数值异常上抛，不输出伪有效源。
    */
   Axis(int axis,const History & history,double origin,Sink sink,bool contract_rhs=false,
-    bool contract_products=false,ProposalSink proposals={},bool defer=false);
+    bool contract_products=false,ProposalSink proposals={},bool defer=false,Ownership ownership={});
   /** @brief 初始化回调捕获本对象地址，地址须固定；调用者移动unique_ptr而非Axis对象。 */
   Axis(const Axis &)=delete;
   Axis & operator=(const Axis &)=delete;
@@ -95,6 +98,7 @@ public:
    * @brief 当前0..1s三锚/三导数并集及其中心的分段C2参考；失败不可消费。
    * @param origin 当前秒，不早于最后观测；proof仅增加当次证书记录，不改变计算。
    * @param current_state 显式使用最后观测处六次支持和物理三阶Taylor余项；默认旧三锚。
+   * 显式owner仅支持current_state=true，返回complete=false/owner_complete，须完整合并后消费。
    * @return complete与原因、上下界/严格参考kind/导数物理cap/计数/实际成本，H始终0。
    * @throws 非法origin抛invalid_argument；内部异常锁存轴无效，不发布半更新。
    */
@@ -115,6 +119,8 @@ public:
   const History & history() const {return history_;}
 private:
   std::size_t current_ready_samples_{0};
+  Json predict_bounds(double origin,bool proof,bool current_state);
+  Ownership ownership_;std::vector<int> population_;
   struct Leaf
   {
     int id{0};bool active{true};
@@ -128,6 +134,7 @@ private:
     std::size_t rhs_revision{0};
     int product_start{-1};
     std::array<double,2> product_bounds{1.,1.};
+    Json exclusion;
   };
   Json certificate_record(Leaf & leaf,const std::vector<Json> & results);
   void count(const query_slot_offline::Result & result);

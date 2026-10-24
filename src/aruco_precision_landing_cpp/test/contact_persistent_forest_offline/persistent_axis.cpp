@@ -71,13 +71,15 @@ std::array<double,2> product_support_bounds(const f::Specification & s,
     out[j]=std::min(1.,(I(s.radius)*I(s.scale[2+j])*I(std::max(std::abs(v[0]),std::abs(v[1])))/I(s.scale[4+j])).hi);
   }return out;
 }
-Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,bool contract_products,ProposalSink proposals,bool defer)
-:axis_(axis),contract_rhs_(contract_rhs),contract_products_(contract_products),history_(h),sink_(std::move(sink)),proposal_sink_(std::move(proposals)),initialization_origin_(origin)
+Axis::Axis(int axis,const History & h,double origin,Sink sink,bool contract_rhs,bool contract_products,ProposalSink proposals,bool defer,Ownership ownership)
+:ownership_(ownership),axis_(axis),contract_rhs_(contract_rhs),contract_products_(contract_products),history_(h),sink_(std::move(sink)),proposal_sink_(std::move(proposals)),initialization_origin_(origin)
 {
+  if(ownership_.count<1||ownership_.count>4096||ownership_.index<-1||ownership_.index>=ownership_.count||(ownership_.index==-1&&ownership_.count!=1)) {throw std::invalid_argument("invalid model ownership");}
   if(contract_products_ && !contract_rhs_) {throw std::invalid_argument("product contraction requires RHS versions");}
   initializer_=std::make_unique<nf::Builder>(axis,history_,origin,[this](const Json & node) {
     auto event=node;event["record"]="bootstrap_node";sink_(std::move(event));
     if(node["kind"]!="RETAINED") {return;}
+    if(ownership_.index>=0) {population_.push_back(node["id"]);if((population_.size()-1)%ownership_.count!=static_cast<std::size_t>(ownership_.index)) {return;}}
     Leaf l;l.id=node["id"];l.spec=spec_from(node["spec"],axis_);l.spec.amplitude=node["cap"];l.interval=node["interval"];l.initial_samples=history_.size();l.row_caps.assign(history_.size(),l.spec.amplitude);
     l.extra.columns=l.spec.scale.size();l.extra.a=node["extra_a"].get<std::vector<double>>();l.extra.b=node["extra_b"].get<std::vector<double>>();
     if(contract_products_ && l.spec.harmonic) {
@@ -234,7 +236,14 @@ bool Axis::exclude_if_empty(Leaf & l)
   Json event=certificate_record(l,consumed);event["supports"]=Json::array();event["record"]="phase_event";event["time"]=history_.back().time;
   event["phase"]={{"valid",r.valid},{"status",r.status},{"primal",r.primal},{"dual",r.dual},{"numeric_lower",r.valid?Json(r.certified_bound):Json(nullptr)},{"prepare_s",r.prepare_s},{"solve_s",r.solve_s},{"certify_s",r.certify_s},{"total_s",r.total_s},{"retry",retry},{"certificate",certificate}};
   if(!original.valid) {event["phase"]["original_failure"]={{"status",original.status},{"primal",original.primal},{"dual",original.dual},{"prepare_s",original.prepare_s},{"solve_s",original.solve_s},{"certify_s",original.certify_s},{"total_s",original.total_s}};}
-  const bool empty=!certificate.is_null();event["pruned"]=empty;sink_(std::move(event));if(empty) {l.active=false;}return empty;
+  const bool empty=!certificate.is_null();event["pruned"]=empty;
+  if(empty&&ownership_.index>=0) {
+    n::Problem selected;selected.columns=p.columns;const auto & augmented=l.support->augmented_problem();
+    for(int i:certificate["rows"].get<std::vector<int>>()) {selected.a.insert(selected.a.end(),augmented.a.begin()+i*p.columns,augmented.a.begin()+(i+1)*p.columns);selected.b.push_back(augmented.b[i]);}
+    l.exclusion={{"id",l.id},{"samples",history_.size()},{"revision",l.rhs_revision},{"rows",certificate["rows"]},{"weights",certificate["weights"]},{"bound",certificate["bound"]},
+      {"problem",{{"columns",selected.columns},{"a",selected.a},{"b",selected.b}}}};
+  }
+  sink_(std::move(event));if(empty) {l.active=false;}return empty;
 }
 bool Axis::contract(Leaf & l)
 {
@@ -264,6 +273,17 @@ bool Axis::contract(Leaf & l)
   l.contracted_samples=history_.size();return true;
 }
 Json Axis::predict(double origin,bool proof,bool current_state)
+{
+  if(ownership_.index>=0&&!current_state) {throw std::invalid_argument("owner requires current-state query");}
+  const auto before=counters_;auto value=predict_bounds(origin,proof,current_state);if(ownership_.index<0) {return value;}
+  Json assigned=Json::array(),excluded=Json::array();for(std::size_t k=0;k<population_.size();++k) {if(k%ownership_.count==static_cast<std::size_t>(ownership_.index)) {assigned.push_back(population_[k]);}}
+  for(const auto & l:leaves_) {if(!l.active) {excluded.push_back(l.exclusion);}}
+  const bool empty=value.at("reason")=="EMPTY_CONDITIONAL_CLASS";value["owner_complete"]=value.at("complete").get<bool>()||empty;value["complete"]=false;
+  if(empty) {value["retained"]=Json::array();value["calls"]=counters_[0]-before[0];value["cached"]=counters_[1]-before[1];value["backend_calls"]=counters_[2]-before[2];value["failures"]=0;}
+  value["owner_empty"]=empty;value["owner_index"]=ownership_.index;value["owner_count"]=ownership_.count;value["generation"]=ownership_.generation;value["population"]=population_;value["assigned"]=assigned;value["excluded"]=excluded;
+  value["axis"]=axis_;value["origin"]=origin;value["observed"]=history_.back().time;value["samples"]=history_.size();value["kind"]="owner_current";return value;
+}
+Json Axis::predict_bounds(double origin,bool proof,bool current_state)
 {
   const auto start=Clock::now();const auto before=counters_;current_ready_samples_=0;
   if(!std::isfinite(origin) || origin<history_.back().time || origin-history_.front().time>30.+1e-9) {throw std::invalid_argument("invalid persistent origin");}
