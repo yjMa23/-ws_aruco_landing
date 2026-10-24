@@ -78,6 +78,14 @@ public:
    */
   void append(const incremental_halfspace_offline::Measurement & value);
   /**
+   * @brief 同一固定坐标/cap下按原顺序追加整批观测，每活叶仅一次底层多行append。
+   * @param values 原m/rad/s有限样本，正误差、严格晚于现有历史且原30s内；空批不刷新。
+   * @return 实际活叶append次数，空批0；不表示当前严格点/非空或控制资格。
+   * @throws logic_error 初始化未完成；invalid_argument 整批时序/数值/预算非法且不修改。
+   * 内部构造/分配/提交异常锁存整轴无效，不发布半更新；旧缓存仍须复验全部新增行。
+   */
+  std::size_t append_many(const std::vector<incremental_halfspace_offline::Measurement> & values);
+  /**
    * @brief 当前0..1s三锚/三导数并集及其中心的分段C2参考；失败不可消费。
    * @param origin 当前秒，不早于最后观测；proof仅增加当次证书记录，不改变计算。
    * @param current_state 显式使用最后观测处六次支持和物理三阶Taylor余项；默认旧三锚。

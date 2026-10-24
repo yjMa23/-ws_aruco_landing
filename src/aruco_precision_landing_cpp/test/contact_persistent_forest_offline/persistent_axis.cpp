@@ -135,6 +135,31 @@ void Axis::append(const f::Measurement & x)
     history_.push_back(x);
   }catch(...) {healthy_=false;throw;}
 }
+std::size_t Axis::append_many(const std::vector<f::Measurement> & values)
+{
+  if(!initialized_) {throw std::logic_error("initialization not complete");}
+  if(!healthy_) {throw std::invalid_argument("invalid persistent observation state");}
+  double previous=history_.back().time;
+  for(const auto & x:values) {
+    if(!std::isfinite(x.time)||!std::isfinite(x.value)||!std::isfinite(x.epsilon)||x.epsilon<=0.||x.time<=previous||x.time-history_.front().time>30.+1e-9) {throw std::invalid_argument("invalid persistent observation batch");}previous=x.time;
+  }
+  if(values.empty()) {return 0;}
+  for(const auto & l:leaves_) {if(l.active&&values.size()>(2048-l.support->problem().b.size())/2) {throw std::invalid_argument("observation batch row budget");}}
+  try {
+    auto history=history_;history.insert(history.end(),values.begin(),values.end());std::size_t calls=0;
+    for(auto & l:leaves_) {
+      if(!l.active) {continue;}n::Problem p;p.columns=l.spec.scale.size();p.a.reserve(2*values.size()*p.columns);p.b.reserve(2*values.size());
+      for(const auto & x:values) {
+        const auto d=f::basis_direction(l.spec,I(x.time)-I(l.spec.reference),0);const I value=I(x.value)-I(l.spec.offset),error=I(x.epsilon)+I(d.pad);
+        p.a.insert(p.a.end(),d.q.begin(),d.q.end());for(double v:d.q) {p.a.push_back(-v);}p.b.push_back((value+error).hi);p.b.push_back((-value+error).hi);
+      }
+      auto caps=l.row_caps;caps.insert(caps.end(),values.size(),l.spec.amplitude);
+      // 只改变矩阵扩容次数；稳定box索引、旧暖基及新增行复验义务保持原多行接口语义。
+      l.support->append(p);l.row_caps.swap(caps);++calls;
+    }
+    history_.swap(history);return calls;
+  }catch(...) {healthy_=false;throw;}
+}
 void Axis::count(const query_slot_offline::Result & r)
 {++counters_[0];counters_[1]+=r.cached;counters_[2]+=r.fallback.backend_attempted;}
 Json Axis::certificate_record(Leaf & l,const std::vector<Json> & results)

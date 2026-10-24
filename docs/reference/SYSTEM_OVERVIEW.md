@@ -2097,3 +2097,18 @@ upper inclusive37.998955ms（含query_slot34.719837及native18.219933），lower
 13 CTest/125 GTest两树（新增9、旧链116），新初12/22/最终26 Python、旧source25/journal6/提案17两树及全仓791通过，无节点。保留缺API、EXPECT_THROW标签、NaN按发布null比较、隐式move、CMakeCache预检和helper导入/门拒绝的日志；准备失败均0源执行，真正默认与paced各一次，真实数据不重跑翻案。共享C++在两次真实运行后未改，后置只读回归/夹具及锁collector。完整证据CONTACT_RESUMABLE_INITIALIZATION_VALIDATION/EVIDENCE_INDEX。
 
 paced raw22920387B/SHA ff6b118772e21dabee442328163e853f34ee30dbf34e6c90346a06d08f588ad9，实际IPC4a9f0731…37a8，两复制源完整报告同SHA29e2a0fa…627476。下一唯一NEXT：批量因果追平/当前P版本与原生事务复用，保持全部物理行/观测及严格见证再认证，联同cap/RHS/支持/包络/必要输出计时，再真实发布交接采用/当前可达和Tc100窗。原193110−假定50=60ms不足、另160ms数学窗及旧实际源后0保持；原约5m/30s/5mm/Tc100/39或42/NMPC合同下观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，全部旧STOP和离线禁令保持。
+
+
+## 14.152 批量积压观测：完整数学等价，固定串行成本及窗口停止
+
+原100快照后78条积压观测的唯一真实配对已完成，275模型/42900新增物理行不省略；逐点与批量822组上下文/全部事件/六轴预测/200cell逐值同一。aggregate bulk append43.351659ms>25ms，原逐点149.054635ms；同一理想窗口均仅[0,95ms]<Tc100ms，假定50后45ms不足。固定串行配置FAIL/STOP，不推广、不改批量数/顺序/精度/预算重跑；没有新源50ms或可采用/可达窗资格。
+
+6fbaa60后先冻理论/BUILD，Axis只新增append_many，原append逐字节保持。复用既有Support/Session多行append、稳定box与真实warm状态，先整批校验时序/有限值/正误差/30s/2048行预算，空批不刷新；内部异常锁存整轴无效。全部新增行仍须检查，旧点不自动获得当前P严格资格，原求解/失败门及物理先验不改。
+
+每轴真实独立构造两份原93样本快照并做current100，然后分别逐点/批量追加全部78样本，最终1009.65当前预测及包络。两条路径均不在积压样本之间contract，所以其P不能冒充原逐帧收缩的193 P。bulk真实275叶级append，原相同275叶×78=21450；原194输入、275原state100和1372初始化事件严格绑定。数学读者两树报告完全同一：784432物理行检查/19728支持证书/2374 dense消费/7200导数区间/2完整连续快照，0 raw invalid；cap/RHS/派生产品/稳定box、非负λ与Fraction全残差及原80位余项均核验。
+
+完整parent8941.777443ms含两份真实初始化及current100（2609.157840/2688.117753ms）、追加、最终全部支持及全P诊断输出（1728.123600/1685.506871ms）、连续包络（3.756478/3.810919ms）、读入/编码输出/压缩fsync/退出；初始化和慢事务全部保留，子项不重复相加。本次不是实时发布/交接/命令采用流程，也不是独占CPU/WCET或统计加速证明，不能把诊断全P成本当未来最小必要输出源的固有成本。原110ms、假定50后60ms不足、另160ms数学窗及不同旧源后0均保留，没有以新P改写旧失败或宣称物理不可能。
+
+两树14 CTest/133 GTest、新最终20 Python、旧persistent25/resumable26/proposal17/journal6及额外source_cost22通过，全仓三包791/0错误/0失败/0跳过，无节点。788B真实全局成本/12轴/95ms窗口反例SHA d962b95c…79cf60随源码保留，actual raw SHA8e62361e…58fae。缺API、运行库/旧测试路径、稀疏pool不等于全矩阵行数、3仿射/272谐波上下文计数和旧读者导入作用域等失败均留证；后置只读修正未改物理公式或真实producer，三个读者版本及执行后613编译源/头不变、原append字节身份保留。runner已锁，所有实际进程/读者已终态，无旧worker待poll。
+
+下一唯一NEXT：逐叶可续追平、原当前P/cap/RHS版本及持久支持事务与必要证明输出的联合源协议，保留初始化/更新/重捕获/全部支持/包络/输出真实50ms，随后源/控制链时钟分列、原状态可达且采用后Tc100窗。原约5m/30s/5mm/Tc100/39或42/NMPC/接触合同下完整观测→四态/owner/NMPC→实际命令plant接触反弹/连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍待验收。H0/source/adoptable/fullgoal=false，全部旧STOP/离线禁令保持，证据CONTACT_BATCH_OBSERVATION_VALIDATION/EVIDENCE_INDEX。
