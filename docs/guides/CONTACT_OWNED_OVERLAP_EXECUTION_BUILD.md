@@ -21,4 +21,4 @@ OWNED_OVERLAP_BUILD="$CACHE/development" python3 -m unittest discover -s src/aru
 
 前置过后用原prepared绑定所有275/spec/物理域/参考并保留准备编码fsync成本，冻结源/ELF/库/input/flags及原保护身份。唯一新现场事务真正付原native/strict/所有分解/包络/完整参考及输出；两复制独立Fraction+80位重核、原逐位726比较，完整25/450等任一失败即STOP，不调共享/重叠安排/线程/顺序/精度/门限重测或接完整源/cal/controller。保存小失败回归和全外置证据，所有初始化/慢样本不得删；同步SYSTEM/NEXT/HANDOFF/两README/OPERATIONS/VALIDATION/EVIDENCE_INDEX，精确本地提交，不push。
 
-目前本合同只冻结、尚未实施或实测，不能报执行/新窗/源50ms/接触目标通过。全部后续完整目标与原物理/GT/仅离线边界见理论。
+本合同已完成唯一必要执行和两树33CTest/324GTest、最终42Python及全仓791；原726非计时位型保持，但完整26.455644ms>25失败，固定CLI已STOP，不调共享/重叠重测，见[验证](../results/CONTACT_OWNED_OVERLAP_EXECUTION_VALIDATION.md)。不能报新窗/源50ms/接触目标通过。全部后续完整目标与原物理/GT/仅离线边界见理论。

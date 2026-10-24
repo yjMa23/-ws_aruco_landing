@@ -33,14 +33,16 @@ Proof certify(const Problem & p,const Query & q,int family,const std::vector<int
   for(auto v:out.residual) {sum=sum+Interval(v.magnitude());}out.upper=sum.hi;return out;
 }
 }
-void Frame::synchronize(std::uint64_t generation,double observed,double now,double valid_until,const std::vector<Model> & models)
+void Frame::synchronize(std::uint64_t generation,double observed,double now,double valid_until,const std::vector<Model> & models,
+  std::shared_ptr<const std::vector<Model>> owned_models)
 {
   valid_=false;need(generation>generation_);generation_=generation;environment();
   need(std::isfinite(observed)&&std::isfinite(now)&&std::isfinite(valid_until)&&observed>observed_&&now>=last_&&observed<=now&&now-observed<=.05&&now<=valid_until);
-  observed_=observed;last_=now;valid_until_=valid_until;models_.clear();families_.clear();factors_.clear();points_.clear();last_group_=-1;
+  need(!owned_models||(owned_models.get()==&models&&owned_models.use_count()>0));
+  observed_=observed;last_=now;valid_until_=valid_until;models_.clear();owned_models_.reset();families_.clear();factors_.clear();points_.clear();last_group_=-1;
   need(!models.empty()&&models.size()<=4096);std::set<int> ids;
   for(const auto & m:models) {const auto & p=m.problem;need(m.id>=0&&m.axis>=0&&m.axis<6&&ids.insert(m.id).second&&(p.columns==2||p.columns==7)&&p.b.size()<=2048&&p.a.size()==p.b.size()*p.columns);finite(p.a);finite(p.b);}
-  models_=models;points_.resize(models.size());valid_=true;
+  if(owned_models) {owned_models_=std::move(owned_models);}else {models_=models;}points_.resize(models.size());valid_=true;
 }
 int Frame::family(int axis,int columns,int rows,const std::vector<int> & ids,int group,int leaf)
 {
@@ -55,10 +57,11 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
   const auto start=Clock::now();
   try {
     environment();within(deadline);need(valid_&&group==last_group_+1&&std::isfinite(now)&&now>=last_&&now-observed_<=.05&&now<=valid_until_);last_=now;last_group_=group;need(!queries.empty());need(!initial_lower||lower);
-    std::set<int> ids;for(const auto & q:queries) {need(q.leaf>=0&&q.leaf<static_cast<int>(models_.size())&&ids.insert(q.leaf).second);const auto & m=models_[q.leaf];need(q.revision==m.revision&&q.q.size()==static_cast<std::size_t>(m.problem.columns));finite(q.q);}
-    std::vector<Query> sorted=queries;std::sort(sorted.begin(),sorted.end(),[&](const Query & a,const Query & b){return models_[a.leaf].id<models_[b.leaf].id;});
-    const auto & first=models_[sorted.front().leaf];const int n=first.problem.columns,m=first.problem.b.size();
-    for(const auto & q:sorted) {const auto & model=models_[q.leaf];need(model.axis==first.axis&&model.problem.columns==n&&model.problem.b.size()==static_cast<std::size_t>(m));}
+    const auto & models=owned_models_?*owned_models_:models_;
+    std::set<int> ids;for(const auto & q:queries) {need(q.leaf>=0&&q.leaf<static_cast<int>(models.size())&&ids.insert(q.leaf).second);const auto & m=models[q.leaf];need(q.revision==m.revision&&q.q.size()==static_cast<std::size_t>(m.problem.columns));finite(q.q);}
+    std::vector<Query> sorted=queries;std::sort(sorted.begin(),sorted.end(),[&](const Query & a,const Query & b){return models[a.leaf].id<models[b.leaf].id;});
+    const auto & first=models[sorted.front().leaf];const int n=first.problem.columns,m=first.problem.b.size();
+    for(const auto & q:sorted) {const auto & model=models[q.leaf];need(model.axis==first.axis&&model.problem.columns==n&&model.problem.b.size()==static_cast<std::size_t>(m));}
     if(m>=2) {family(first.axis,n,m,{m-2},-1,-1);family(first.axis,n,m,{m-1},-1,-1);}
     struct CachedQuery
     {
@@ -66,12 +69,12 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
       double score{},lower{-std::numeric_limits<double>::infinity()};std::vector<int> rows;std::vector<double> weights,signed_weights;
     };
     Result out;std::vector<bool> visited(sorted.size(),false),requested(sorted.size(),false);std::map<int,Proof> direct;std::vector<CachedQuery> cached(sorted.size());
-    for(std::size_t i=0;i<sorted.size();++i) {const auto & q=sorted[i];const auto & p=models_[q.leaf].problem;
+    for(std::size_t i=0;i<sorted.size();++i) {const auto & q=sorted[i];const auto & p=models[q.leaf].problem;
       out.proofs.push_back(certify(p,q,-1,{},{}));++out.proof_certifications;cached[i].score=score(p,q,{},{});}
     auto refresh=[&](int active=-1) {
         out.lower=-std::numeric_limits<double>::infinity();out.lower_group=-1;out.lower_leaf=-1;
         for(std::size_t index=0;index<sorted.size();++index) {
-          within(deadline);const auto & q=sorted[index];const auto & p=models_[q.leaf].problem;
+          within(deadline);const auto & q=sorted[index];const auto & p=models[q.leaf].problem;
           // 同一组拥有不可变P/q/c，旧族前缀结果逐位相同；保留数值赢家而非当前证明的score。
           auto & saved=cached[index];out.trial_reuses+=saved.eligible;out.point_reuses+=saved.points;bool changed=false;
           if(!deferred||static_cast<int>(index)==active) {
@@ -118,7 +121,7 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
     auto visit=[&](std::size_t index) {
         within(deadline);need(!visited[index]);const auto & q=sorted[index];const auto data=oracle(q.leaf);need(data.admitted&&data.weights.size()==static_cast<std::size_t>(m+2*n)&&(data.point.size()==static_cast<std::size_t>(n)||(lower&&data.point.empty())));finite(data.weights);
         std::vector<int> rows;std::vector<double> weights;for(int i=0;i<m+2*n;++i) {need(data.weights[i]>=0.);if(data.weights[i]>0.) {rows.push_back(i);weights.push_back(data.weights[i]);}}
-        auto source=certify(models_[q.leaf].problem,q,-2,rows,weights);++out.proof_certifications;const int fid=family(first.axis,n,m,rows,group,q.leaf);
+        auto source=certify(models[q.leaf].problem,q,-2,rows,weights);++out.proof_certifications;const int fid=family(first.axis,n,m,rows,group,q.leaf);
         out.visits.push_back({q.leaf,fid,out.proofs[index].upper,data.weights,data.point});direct[q.leaf]=std::move(source);
         if(!data.point.empty()) {points_[q.leaf].push_back({group,q.leaf,data.point});}visited[index]=true;
         // 尚无严格L时立即支付同叶原认证；不能先把numeric或后来点当下界供全局剪枝。

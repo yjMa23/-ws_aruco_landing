@@ -9,6 +9,7 @@
 #include <functional>
 #include <limits>
 #include <map>
+#include <memory>
 #include <vector>
 namespace aruco_precision_landing_cpp::row_cone_offline
 {
@@ -41,15 +42,18 @@ class Frame
 {
 public:
   /**
-   * @brief 复制并全量核验当前原P/版本，清除所有旧族分解和原点。
+   * @brief 拥有并全量核验当前原P/版本，默认复制，成功绑定清除所有旧族分解和原点。
    * @param generation 严格递增帧代数。
    * @param observed 严格向前的原采样秒。
    * @param now 不回退且0≤now-observed≤.05的调用秒。
    * @param valid_until 原秒制期限，不早于now。
    * @param models 1..4096原叶，n2/7、原行≤2048。
+   * @param owned_models 默认空仍复制；显式不可变拥有强引用必须get()==&models，
+   * 成功绑定后持有生命周期，成功新代绑定清旧引用/全部缓存；不允许可变别名修改。
    * @throws runtime_error 非法/舍入环境/时钟错误使frame失效，无控制副作用。
    */
-  void synchronize(std::uint64_t generation,double observed,double now,double valid_until,const std::vector<Model> & models);
+  void synchronize(std::uint64_t generation,double observed,double now,double valid_until,const std::vector<Model> & models,
+    std::shared_ptr<const std::vector<Model>> owned_models={});
   /**
    * @brief 薄QR重算非负λ，完整原残差认证后进行有限现场发现。
    * @param group 严格顺序组ID（从0开始），点来源不跨组伪装。
@@ -75,7 +79,7 @@ private:
   int family(int axis,int columns,int rows,const std::vector<int> & ids,int group,int leaf);
   bool valid_{false};std::uint64_t generation_{};int last_group_{-1};
   double observed_{-std::numeric_limits<double>::infinity()},last_{-std::numeric_limits<double>::infinity()},valid_until_{};
-  std::vector<Model> models_;std::vector<Family> families_;
+  std::vector<Model> models_;std::shared_ptr<const std::vector<Model>> owned_models_;std::vector<Family> families_;
   std::vector<std::map<int,Factor>> factors_;std::vector<std::vector<Point>> points_;
 };
 }

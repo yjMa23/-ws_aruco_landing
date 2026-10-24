@@ -31,14 +31,16 @@ Json events(const std::vector<Visit> & values)
 
 namespace aruco_precision_landing_cpp::physical_interpolation_offline
 {
-Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point watchdog,const UpperTransform & transform,SupportExecution execution)
+Result solve(const Axis & axis,int sign,Clock::time_point core,Clock::time_point watchdog,const UpperTransform & transform,SupportExecution execution,
+  std::shared_ptr<const std::vector<Model>> owned_models)
 {
   Result result;result.begin_ms=std::chrono::duration<double,std::milli>(Clock::now()-core).count();std::ostringstream output;const bool initial=execution==SupportExecution::InitialStrictLower,completed=execution==SupportExecution::CompletedFamily,deferred=execution==SupportExecution::DeferredSparse||initial||completed;prediction_journal_offline::Writer writer(output,true,deferred);int group=0;
   result.lower=-std::numeric_limits<double>::infinity();result.upper=-std::numeric_limits<double>::infinity();
   try {
     if(sign!=-1&&sign!=1) {throw std::invalid_argument("signed owner required");}
+    if(owned_models&&(owned_models.get()!=&axis.models||owned_models.use_count()==0)) {throw std::invalid_argument("OWNED_CURRENT_AXIS_IDENTITY");}
     writer.write({{"record","owner_begin"},{"axis",axis.axis},{"sign",sign},{"models",axis.models.size()},{"begin_ms",result.begin_ms}});
-    Backend backend(axis.models);Frame frame;frame.synchronize(1,axis.origin,axis.origin,axis.origin+.05,axis.models);std::map<std::pair<int,int>,std::vector<Interval>> points;std::array<std::vector<double>,2> highs;std::size_t emitted=0;
+    Backend backend(axis.models,{},owned_models);Frame frame;frame.synchronize(1,axis.origin,axis.origin,axis.origin+.05,axis.models,owned_models);std::map<std::pair<int,int>,std::vector<Interval>> points;std::array<std::vector<double>,2> highs;std::size_t emitted=0;
     for(int endpoint=0;endpoint<2;++endpoint) {const double tau=endpoint?axis.b:axis.a;const auto & queries=axis.queries[sign==1][endpoint];Json metadata=Json::array();
       for(std::size_t i=0;i<axis.models.size();++i) {const auto & q=queries.at(i);metadata.push_back({{"leaf",i},{"id",axis.models[i].id},{"revision",axis.models[i].revision},{"q",q.q},{"pad",axis.pads[endpoint][i]},{"constant_interval",{q.constant.lo,q.constant.hi}}});}
       writer.write({{"record","directions"},{"group",group},{"axis",axis.axis},{"tau",tau},{"sign",sign},{"derivative",0},{"queries",std::move(metadata)}});

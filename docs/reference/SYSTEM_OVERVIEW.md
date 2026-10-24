@@ -2382,3 +2382,20 @@ ca28d94后先冻CONTACT_FACTOR_GEOMETRY_AUDIT/BUILD，只读原完整275/P/10548
 下一有限CONTACT_OWNED_OVERLAP_EXECUTION/BUILD已在实施前冻结，尚无代码/新实测：真正const Axis强拥有及aliasing当前模型强引用，原默认副本隔离保持、错对象拒绝、新代清缓存；同12worker的主线程在等待期间付费算独立原完整200cell参考，参考异常也先收齐全部owner前缀。保留原全部P/q/rhs/非负残差/strict/native/QR/查询次序和完整输出/时钟及原门，实施前后新旧回归、隔离构建、全部冻结及唯一必要真实事务仍须完成。只读机会账本将owner外Frame及postjoin全免费而保留完整Frame为21.903750ms，非复制/参考实际收益、运行下界或资格，单独postjoin免费仍27.590197ms；当前原core36.843101ms>25和差额11.843101ms不变，不能靠账本授通过。
 
 新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。原因果源50ms全部初始化/更新/长失效重捕获/查询包络编码实际输出、及时可达可采用窗、实际命令四态交接Terminal NMPC/原plant接触反弹连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline尚未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT及仅离线不变，不以WAIT/拒绝COMMIT/安全退出代降落成功。
+
+
+## 14.171 拥有模型与独立参考重叠逐位同，完整26.456ms仍失败停止
+
+d79fd83后按先冻CONTACT_OWNED_OVERLAP_EXECUTION/BUILD实施test内Backend/Frame/physical的默认空owned_models：默认仍副本隔离，显式不可变强引用须当前对象地址同且有控制块，错对象/空控制块裸别名拒绝。新probe将原Axis move进真正const拥有对象，正负owner共享P但不共享State/native/族/分解/点，所有原全量验证/代际清缓存/版本/时钟/失败门保持。主线程在原12owner工作时计算独立原200cell参考，参考异常也先收齐全部失败前缀。无QR缓存/数值次序/精度/solver/生产控制改动。
+
+唯一原275/P/105486行/box/spec/171观测/版本/噪声频域物理先验/旧参考/输入SHA407112a9…ff0ca保持，24/1100/550全过，726非计时字段/类型/binary64全同SHA00a713ff…8508；617负项证明、upper77/native26/lower12/phase10、7530分解/11329试算、native原负dual0及原1e−9/连续50e−6/同cell4.992744821mm/5mm/.5mm均过。两复制独立Fraction+80位完整报告同SHAaa30f5cc…76d71，同一独立读者算法复制，不称两种算法。
+
+完整core26.455644ms>25 FAIL，父旧36.843101→本次单次降约28.19%，非分布或源资格。DOM127.655034/内部154.110678/含fsync退出216.943107/完整父264.421855ms、静态绑定5248.502645ms、全部初始化/慢owner/实际输出全留。主分区5.017820+20.190143+.177179+1.070502ms闭合，原完整参考实际4.831875ms在主线程重叠内付费；最慢pitch负18.834850ms/Frame16.313045/Backend5.645479/owner外Frame2.521805ms。并行墙钟不可相加，原core/父定义不变。仅postjoin免费仍25.385142ms>25，完整还差1.455644ms，不能删输出或挑快样本。
+
+固定组合STOP/CLI锁定，不调共享/安排/线程/顺序/精度/门限重测，不接完整源/cal/test/controller。两树33CTest/324GTest、新最终42Python、12旧读者/11旧源安全门及全仓三包791零错误失败跳过通过。新增13GTest含默认副本、整个const拥有对象生命周期/释放、同值异对象/无控制块拒绝、2/7维证书/严格点、新代换P清缓存/旧引用、错版锁存/非有限/陈旧乱序/期限/FTZ/原solver失败不重试/physical无查询拒绝；Python含完整275/坏轴十owner/坏参考十二前缀/owner和未采用参考双失败、默认与owned合成逐位同、完整时钟/真实迟到/STOP。
+
+首轮测试两个同一源行异常断言标签编译冲突留证，拆行后全过，数值实现/门限不变且唯一实际未重跑。实际前1072源/ELF/库/input/flags冻结，后6056保护身份同，440个C++/CMake实际后无改；后置仅STOP/2740B真实迟到fixture/42测试/只读源级零操作及本机libm身份反汇编/文档。raw861966B/SHA12a1f95f…07f02、原完整P夹具/全部输入/失败/baseline/外置证据保持，不push/reset/clean；全部实际/读者终态，见CONTACT_OWNED_OVERLAP_EXECUTION_VALIDATION/EVIDENCE_INDEX。
+
+只读最终证明至少39948源级零邻点评估（非编译后libm调用/耗时）；本机glibc2.35零nextafter的SSE分支构造最小次正规并置denormal/underflow/precision，不写errno。下一CONTACT_ZERO_NEIGHBOR_EXECUTION/BUILD在实施前冻结，尚无代码/实测，只能在三状态已置、三异常已屏蔽且原浮点环境合格时考虑等价整数返回，其余仍标准库，须完整CSR/errno/x87/bit及隔离子进程SIGFPE与旧安全回归后唯一完整实测。不能按源级计数/微基准宣称25/50ms通过。
+
+新完整200cell窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。原因果全源50ms全部初始化/更新/长失效重捕获/支持包络编码实际输出、及时可达可采用窗/真实四态交接Terminal NMPC及命令plant接触反弹连续驻留恢复/五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT/仅离线保持，不以WAIT/拒绝COMMIT/安全退出代成功，算法失败非物理不可行证明。

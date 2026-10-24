@@ -16,14 +16,16 @@ struct Backend::State
   std::vector<double> q;std::vector<std::vector<double>> proposals;
   State(const Problem & p,bool cold):support(cold?std::make_unique<query_slot_offline::Support>(p):nullptr),bank(p) {}
 };
-Backend::Backend(const std::vector<Model> & models,ExistingQuery existing):models_(models),states_(models.size()),existing_(std::move(existing)) {}
+Backend::Backend(const std::vector<Model> & models,ExistingQuery existing,std::shared_ptr<const std::vector<Model>> owned_models)
+:models_(owned_models?std::vector<Model>{}:models),owned_models_(std::move(owned_models)),states_(models.size()),existing_(std::move(existing))
+{if(owned_models_&&(owned_models_.get()!=&models||owned_models_.use_count()==0)) {throw std::invalid_argument("OWNED_CURRENT_MODEL_IDENTITY");}}
 Backend::~Backend()=default;
 Upper Backend::upper(int leaf,const std::vector<double> & q,Clock::time_point deadline)
 {
   const auto start=Clock::now();Upper out;
   try {
-    need(valid_,"BACKEND_INVALID");within(deadline);need(leaf>=0&&leaf<static_cast<int>(models_.size()),"LEAF");
-    const auto & p=models_[leaf].problem;if(!states_[leaf]) {states_[leaf]=std::make_unique<State>(p,!existing_);}auto & s=*states_[leaf];
+    need(valid_,"BACKEND_INVALID");within(deadline);need(leaf>=0&&leaf<static_cast<int>(states_.size()),"LEAF");
+    const auto & p=(owned_models_?*owned_models_:models_)[leaf].problem;if(!states_[leaf]) {states_[leaf]=std::make_unique<State>(p,!existing_);}auto & s=*states_[leaf];
     if(existing_) {auto live=existing_(leaf,q);out.raw=std::move(live.raw);out.numeric=std::move(live.numeric);out.initial_rows=live.initial_rows;out.physical_rows=live.physical_rows;
       need(out.initial_rows<=out.physical_rows&&out.physical_rows+2*p.columns==p.b.size(),"EXISTING_ROW_IDENTITY");}
     else {out.raw=s.support->support(0,q);out.numeric=s.support->numeric_point(0);out.initial_rows=out.physical_rows=p.b.size();}
@@ -50,7 +52,7 @@ Lower Backend::lower(int leaf,const std::vector<double> & q,Clock::time_point de
   const auto start=Clock::now();Lower out;
   try {
     need(valid_,"BACKEND_INVALID");within(deadline);need(leaf>=0&&leaf<static_cast<int>(states_.size())&&states_[leaf]&&states_[leaf]->q==q,"CURRENT_DISCOVERY_REQUIRED");
-    auto & s=*states_[leaf];const auto & p=models_[leaf].problem;
+    auto & s=*states_[leaf];const auto & p=(owned_models_?*owned_models_:models_)[leaf].problem;
     std::vector<const std::vector<double> *> candidates;const std::vector<double> * selected=nullptr;double best=0.;
     for(const auto & raw:s.proposals) {
       within(deadline);if(!square_root_joint_support_offline::numeric_point(p,raw) ||

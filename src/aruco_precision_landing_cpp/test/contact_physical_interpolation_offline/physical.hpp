@@ -6,6 +6,7 @@
 #include <nlohmann/json.hpp>
 #include <array>
 #include <functional>
+#include <memory>
 #include <string>
 namespace aruco_precision_landing_cpp::physical_interpolation_offline
 {
@@ -50,8 +51,11 @@ enum class SupportExecution {Eager,DeferredSparse,InitialStrictLower,CompletedFa
  * @param axis 不可变当前完整P；sign仅±1；core/watchdog为共同单调CPU时钟。
  * @param transform 默认空保持旧行为；显式回调仅处理本次upper，不可借归档点/λ或跳过Frame认证。
  * @param execution 默认Eager；DeferredSparse延迟族/无损日志，InitialStrictLower另在首次发现付严格L，CompletedFamily显式启用原行非负展开，全部成本入原时钟。
+ * @param owned_models 默认空保持原副本隔离；显式强引用必须指向axis.models且拥有不可变Axis，
+ * Backend/Frame各持强引用但不复制P；错对象拒绝，线程工作区/完整验证/版本/失败门保持。
  * @return 完整支持或complete=false，包含全部实际调用/原日志/起止；无控制副作用。
  * @note 每线程检查RNE/FTZ/DAZ；不共享可变native工作空间，不重试失败或丢慢样本。
  */
-Result solve(const Axis & axis,int sign,d::Clock::time_point core,d::Clock::time_point watchdog,const UpperTransform & transform={},SupportExecution execution=SupportExecution::Eager);
+Result solve(const Axis & axis,int sign,d::Clock::time_point core,d::Clock::time_point watchdog,const UpperTransform & transform={},SupportExecution execution=SupportExecution::Eager,
+  std::shared_ptr<const std::vector<d::Model>> owned_models={});
 }

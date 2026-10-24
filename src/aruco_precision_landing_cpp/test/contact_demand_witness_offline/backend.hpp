@@ -34,11 +34,13 @@ class Backend
 {
 public:
   /**
-   * @param models 原当前P/版本，副本拥有；非法输入在事务中拒绝，无GT/控制副作用。
+   * @param models 原当前P/版本，默认副本拥有；非法输入在事务中拒绝，无GT/控制副作用。
    * @param existing 默认空建立原冷槽；显式回调须按同一完整P/版本实际执行一次查询，
    * 返回原raw/数值提案及稳定box位置，不能注入旧档案点/λ；全部调用成本包含在upper。
+   * @param owned_models 默认空仍复制；显式强引用必须指向同一models并持有不可变拥有对象，
+   * 可跨符号共享P但不共享State/native工作区；错地址抛invalid_argument，无控制副作用。
    */
-  explicit Backend(const std::vector<Model> & models,ExistingQuery existing={});
+  explicit Backend(const std::vector<Model> & models,ExistingQuery existing={},std::shared_ptr<const std::vector<Model>> owned_models={});
   ~Backend();
   /**
    * @brief 一次原query_slot支持，无phase；原backend失败保持失败并锁存。
@@ -57,6 +59,7 @@ public:
    */
   Lower lower(int leaf,const std::vector<double> & q,Clock::time_point deadline);
 private:
-  struct State;bool valid_{true};std::vector<Model> models_;std::vector<std::unique_ptr<State>> states_;ExistingQuery existing_;
+  struct State;bool valid_{true};std::vector<Model> models_;std::shared_ptr<const std::vector<Model>> owned_models_;
+  std::vector<std::unique_ptr<State>> states_;ExistingQuery existing_;
 };
 }
