@@ -2572,3 +2572,18 @@ prepare只读原193 assigned/population/原leafid/时钟，全部275恰分原12�
 两个初始空build各38CTest/379GTest（14新）、实际前17新Python；各570旧证书/源安全+42旧联合需求+26旧前置=638旧Python，原三包791零错误失败跳过。首次缺依赖前缀/JSON insert重载编译错误/将冷ready误当全P健康的用例假设失败均保留并修正。实际前将Backend/P释放纳入轴/owner/core；先核两构建终态再复制修正/新mtime重编/全CTest/Python，不用旧对象。实际后新增25404B当前/未来pitch完整P/q/非负证明/严格点/160ms与成本FAIL夹具SHA5fbacd4d…37dfa，两交付复制各23Python通过；C++运行token/数学读者实际后不改，只有CLI STOP/实际回归和secant Doxygen区间说明的精确字面替换。1403旧保护身份、1145实际冻结源码与原ELF/库/loader/input/map保持，全部日志/外置复制与初次重复copytree拒绝记录见CONTACT_GLOBAL_POSITION_PUBLICATION_VALIDATION/EVIDENCE_INDEX；全部作业终态，精确本地提交，不push/reset/clean/删证据。
 
 唯一下一入口NEXT：CONTACT_CERTIFICATE_COVERAGE_PREFLIGHT/BUILD已代码前冻结，尚无审计代码/报告。先有限只读核当前严格L的合法覆盖、唯一最后已发布位置族的系数及原幅值/product收缩中性、物理函数全span支配的完整业务机会，缺oracle/时序或cap前P则unknown，不借末态winner/L预付producer、不换族/参数救门。只有全部机会门成立才另冻真正新算法，不单独推广某一块微优化。完整原因果源50ms含初始化/更新/长失效重捕获/新P-RHS-cap/连续包络实际输出、及时可达可采用窗、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍待验收，原5m/30s/5mm/Tc100/39或42/solver/接触/GT/仅离线及全部旧STOP保持；算法失败非物理不可行证明，WAIT/拒绝COMMIT/退出不能代降落成功。
+
+
+## 14.183 有限只读证书审计：272叶单位置族收缩弱化STOP，物理函数裁剪相等但覆盖业务仍UNKNOWN
+
+f2a00c4后先核branch/status/log，历史检查点已提交不重复；按事前冻结CONTACT_CERTIFICATE_COVERAGE_PREFLIGHT/BUILD新增test内纯Python独立读者，不改共享C++/默认源/solver。原input407112a9…ff0ca/owner7f68ab15…127021/raw42fe84cf…58df7、275P/105486物理行/box/spec/171观测/噪声频域先验/参考1009.65不变。先复核旧两报告8ddbc0a8…39ed9全部1100+1088证书、严格L/24间隙/200cell/原窗与全部时钟和STOP；新审计Popen禁止/native0，不重跑旧事务。
+
+每叶固定最后τ.16正位置proof的原族，独立Fraction精确投影、80位交叉核、所有负项原1或3行完整展开/full rhs及box残差；四系数1088证书有效，但全部272叶至少一个β提案变宽，80叶A_new也变宽，unknown0。ID2/axis2/rev38/family19原幅值.5255883269633344m变.527984994858149m，β从[.3368493569680745,.17813698267669395]变[.725000000000002,.725000000000002]；两个方向退真实unitbox。三个轴最大幅值退化ID2/97/186，最大β ID155。全部为同一当前P上的下一收缩比较，非原cap前P，β不增是对任何parent均中性的充分门；失败不声称所有未知parent均退化。45416B实际完整P/旧新证明反例SHA4a492150…94b1c，固定单族路线STOP，不换族/参数救门。
+
+原已付点/族按真实事件顺序登记并对当前q重算严格L，不用未来最终L/winner；重轴2/4/5端点试算4855/4547/7163，至少734/615/559个被拒证书及逐叶refresh时刻未记录，合法先覆盖和≥85%联合工作减少仍UNKNOWN/null，不用计数补造权重/时钟或LP补账。所有原数学证明和275模型保留。原H=.16的四个p/v二次上界做全span精确支配、相等保最小ID及终止见证链；三重轴构建/链核验833/753/791加各160cell极值，合993/913/951，均≤原12032/11392/11392的25%。前32cell只省函数评估，原a并集和后168cell联合Taylor/J不变；全部200cell精确相等（SHA744fbeb4…6e7e4），原四球/脚点5mm连续run仍[0,.16]，同baseline[0,.11]增50ms、假定50ms后110ms。只是数学工作机会，不能单独证明CPU/owner或完整源50ms通过。
+
+两完整源码复制修复后报告各4439783B/SHA7c1e485e44aa9e73bb8b70fe10fef7ab3f020bf15b2bc960473d9c9c689ab03a；首次两报告也逐字节同。读者含import/输入/原全证书/全部新增数学/编码fsync32.865596220/32.634295280s，非源钟/完整进程退出父钟。首次common.py导入同名冲突保留原失败后改coverage_math；新增混合float/Fraction微差用例先复现差多项式舍入、终止见证拒绝，再在difference先转Fraction根因处修复，真实原系数本已Fraction故四报告同。全部原失败/源码副本/输入/基线/外置证据保持。
+
+两交付复制各26新Python及13旧证书363+11旧源安全207+23/26/42相邻=661旧Python通过，无跳过；原三包等效隔离生产树build/test/test-result791零错误失败跳过。代码前1419文件到数学结束全SHA同，两修复复制1157冻结文件到审计结束全同，随后只加真实夹具/4回归，文档改动显式记录；纯Python没有宣称新C++ producer构建。全部作业终态，完整日志、复现与清单见CONTACT_CERTIFICATE_COVERAGE_PREFLIGHT_VALIDATION/EVIDENCE_INDEX，精确本地提交，不push/reset/clean/删除证据。
+
+完整机会门不成立，原全轴core85.295005/owner62.462777ms及旧STOP保持，不接完整源/cal/controller。唯一下一入口NEXT，已在代码前冻结CONTACT_CAUSAL_CERTIFICATE_LIFECYCLE_PREFLIGHT/BUILD，当前尚无该审计代码或结果：原22槽逆/顶点缓存已存在，但其返回要求primal feasible且dual_ok；同A/q/box下旧非负证书对追加面/收紧rhs是否能按真实过去身份保留须另核，不能由缓存名称猜速度，不能把归档λ预付新producer或把系数一块机会当联合门。完整原因果50ms含初始化/更新/长失效重捕获/新P-RHS-cap/连续包络及实际输出、真实观测/发布/交接/采用钟、原命令驱动状态可达性、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/公平baseline仍待验收。原5m/30s/5mm/Tc100/39或42/solver/物理接触/GT/仅离线边界保持，coasting身份不能代实际plant状态，WAIT/拒绝COMMIT/安全退出不能代降落成功；source/adoptable/fullgoal=false，候选失败非物理不可行证明。
