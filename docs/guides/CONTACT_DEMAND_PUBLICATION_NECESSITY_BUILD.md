@@ -32,3 +32,27 @@ DEMAND_PUBLICATION_BUILD="$COPY/build" python3 -m unittest discover -s "$COPY/so
 预期35CTest/352GTest及15新Python通过。两完整源分别复制；不要把旧build或共享native可变工作区当隔离。旧24模块的命令/所需全部worker环境见RUN/check_old.py及四份old*_pass.json，源目录与build目录对应。原全仓验收必须在bash里source /opt/ros/humble/setup.bash和原sensor workspace setup后使用RUN/package_bash/package_incremental_commands.json中的等效生产树命令，不能在zsh直接source bash脚本；预期791零错误失败跳过。
 
 身份映射仅离线读取元数据，CLI参数--root仓库根、--input原完整input SHA407112a9…ff0ca、--output尚不存在的映射路径；prepare.py重核原独立报告SHA1248b0cc…17997及12流散列。不含LP/GT/旧基/λ/点/cap输出；原275恰分12owner，映射SHA7f68ab15…127021。无发现数学导出demand_proposal_probe严格synthetic=true，只用于单元夹具；不得拿解析oracle导出冒充第193帧现场支持/非空或源资格。
+
+## 完整事务落点（执行器代码前补充）
+
+沿同test模块新增transaction.hpp/.cpp（原owner现场事务）、envelope.hpp/.cpp（本次证明生成完整200cell及物理交集）、transaction_probe.cpp（12原owner、完整比较/输出）、verify_publication.py（独立Fraction+80位物理/几何/证明/钟）及对应合成单元/异常/篡改测试。业务顺序及解析零组号规则见理论新增实现细节。新RUN为build/contact_demand_publication_transaction_20261025，外置/var/tmp/aruco_demand_publication_transaction_20261025/retained_evidence/run_index；前置原语RUN全部保持。新增文件不改变已验收Frame/旧源/solver，必要事务成功才另冻因果集成。
+
+## 固定运行终态与当前复现入口
+
+上述35CTest/352GTest/15Python为1ce5e63前置原语的历史数量。当前模块完整构建预期36CTest/365GTest，新增失败回归后42Python；仍使用相同C++17/Eigen3.4/GTest1.11/nlohmann3.10.5、GCC11.4/CMake3.22及原pinned HPIPM/BLASFEO，无新依赖。按上文COPY/PREFIX命令在两空目录复制完整contact*_offline并构建，旧24模块/原791命令见新RUN/check_old_final.py和package_bash/；不能复用mtime不一致的旧对象。
+
+固定193已唯一运行并STOP：两个紧致性失败，已执行失败前缀core58.507653ms/最长owner54.175026ms超门，完整200cell/新窗未运行；完整native门null。run_publication.py CLI锁定，不能再次调用producer、调门或接源/cal/controller。实际前完整命令/依赖/ELF/input/原owner map/时间协议在freeze_actual.py、final_build_commands.json与CACHE/retained_evidence/frozen_execution，主程序要求三个路径（input、owner map、新owner日志目录），所有记录flush并原样合并计费；parent协议另施加原CPU/壁钟/单输出目录绑定。
+
+只读复核不运行LP，可在仓库根用以下命令生成新报告（OUT必须不存在）：
+
+```bash
+ROOT="$(git rev-parse --show-toplevel)"
+CACHE=/var/tmp/aruco_demand_publication_transaction_20261025
+OUT="$(mktemp -u /var/tmp/aruco-publication-reader.XXXXXX.json)"
+PYTHONDONTWRITEBYTECODE=1 python3 "$ROOT/src/aruco_precision_landing_cpp/test/contact_demand_publication_offline/verify_publication.py" \
+  --input "$CACHE/retained_evidence/frozen_execution/input.json" \
+  --mapping "$CACHE/retained_evidence/frozen_execution/owner_map.json" \
+  --actual "$CACHE/retained_evidence/actual" --output "$OUT"
+```
+
+预期complete/pass_math/development_pass=false，已执行58native/33phase、844系数/3566有效证明、core仅失败前缀58.507653ms，完整新窗/协议所需native/采用钟null。两个隔离读者报告的原SHA568a9e7f…9488f7可复核；当前CLI入口锁定只影响producer，读者仍可重放。原input407112a9…ff0ca、owner map7f68ab15…127021及全部失败保持，完整事实与证据见CONTACT_DEMAND_PUBLICATION_TRANSACTION_VALIDATION/EVIDENCE_INDEX。唯一下一任务NEXT。

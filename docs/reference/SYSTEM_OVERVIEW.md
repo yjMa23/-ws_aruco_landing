@@ -2529,3 +2529,16 @@ prepare只读原193 assigned/population/原leafid/时钟，全部275恰分原12�
 两独立复制各35CTest/352GTest（20新）、15新Python、13旧证书363+11旧源/时钟安全207项无失败跳过；Fraction读者两份为同一独立算法。原默认旧ELF与两新ELF以2/7维各3叶/6组合成对照，全部非计时字段/计数/binary64位型同；全仓三包791通过。首次GTest同一行异常宏标签冲突与zsh加载bash环境失败日志保留，修正测试排版/显式bash原设置后通过，未删失败或调数学/成本门。源码/两ELF/原库/输入/全部日志及原保护身份见CONTACT_DEMAND_PUBLICATION_PRIMITIVE_VALIDATION/EVIDENCE_INDEX，精确本地提交不push/reset/clean/删证据。
 
 该前置模块通过不等于完整必要事务通过。当前/未来联合组、本次200cell Taylor/整个[0,.16]物理p/v/a弦交集、1088系数提案和完整编码输出执行器及独立读者尚未完成；固定193实际事务未运行。新完整run/增长/core/parent/最大owner/native总数及真实发布/交接/采用钟null。原160ms且增50ms/core25ms/parent450ms/owner10.290698ms/native60/CPU1s父3s/失败STOP门不变；全部必要门过后才另冻真实原因果集成。完整50ms源含初始化/更新/长失效恢复/全支持包络输出、可达可采用窗、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/公平baseline均未验收。source/adoptable/fullgoal=false，旧110−假定50=60<Tc100，原约5m/30s/5mm/Tc100/39或42/solver/接触/GT/仅离线及所有旧STOP保持；唯一下一入口NEXT，不以WAIT/安全退出代成功，算法失败非物理不可行证明。
+
+
+## 14.180 联合需求完整必要事务在两局部紧致性及失败前缀成本门停止
+
+1ce5e63后按先冻CONTACT_DEMAND_PUBLICATION_NECESSITY/BUILD实现原12模型owner的当前/未来p/v/a联合发现、原严格点/phase/非负原行族、1088无发现系数提案及本次200cell物理函数外包/比较执行器。全原input407112a9…ff0ca/275P/105486行/spec/171观测/噪声频域先验/共同参考与映射7f68ab15…127021保持，不借旧λ/基/点/GT作producer输入、不启用已停feasible_transfer。逐owner独立新CPJ逐记录flush，主流读回合并，所有输出成本付费并保存异常/终止前缀；主magic也在core起点后编码。
+
+源/ELF/全部实际库/装载器/input/映射/flags/两读者事前冻结后只运行一次固定193，CPU1s/父3s未触发，native退出1为ENDPOINT_NOT_TIGHT。12owner全终态，10完整/2失败。原axis2 owner0当前负速度组间隙9.570632781077948e−9m/s，原axis4 owner2当前正roll位置组2.575667712098606e−9rad，原非负支持证书及严格当前P下界都有效，但未过原1e−9·max(1,|L|)。全部已记录3566证书/full rhs/box残差/版本与严格点/物理字段由两个同算法隔离读者核过；223604B报告SHA568a9e7fcb29ccb05acd0a36cf7c4957e0d29efb8885439c6b9a1a432e9488f7逐字节同。113非零组中111紧致/2不紧致，另12解析零；摘要groups108仅10完整owner。288upper/82lower，25upper native+33phase=58实际native，系数844/1088。完整协议所需调用/完整新窗未知，不能用58宣称native60门过或与旧warm290比速度。
+
+档案decode/验证137.377248ms，native内部195.884901ms，已执行到失败输出的core58.507653ms>25；join55.651952ms，最长axis5 owner2完整业务54.175026ms>10.290698。runner247.210119ms、完整父含进口/身份验证/启动/全部fsync/退出315.730592ms≤450。只是一条固定已见失败轨迹，不是完整协议费用、统计加速或WCET。缺244系数/578端点证明、完整200cell及baseline比较未执行，run/增长/真实延迟可用长度均null；发布/交接/采用钟null，source/adoptable/fullgoal=false。主流2459375B/SHA18a8967cb0b1d208d4b667f211b55a245f4c51db8305c67727a7a56b844b546f、12原流2457507B及全部原输入失败基线保持。候选STOP、CLI拒绝再跑，不放宽门/调.16/网格/族/秩/精度/预算/线程，不接源/cal/controller。
+
+两新空build各36CTest/365GTest，主程序magic计时边界精确重编及拒绝参数测试后实际前36新Python各通过；实际后STOP/24556B两真实完整P/q/非负证书/严格有理点/失败账本夹具回归，各42新Python通过。两树旧13证书363+11源/安全207=570及原三包791零错误失败跳过。首次JSON重载编译、零半径合成规格原门拒绝、Python路径污染及mtime旧对象失败全部保留；以两个全新空目录重建，不拿混合版本过门。实际后C++/ELF/原P未改，仅加CLI STOP、只读失败回归和文档；原保护身份/全部日志与证据见CONTACT_DEMAND_PUBLICATION_TRANSACTION_VALIDATION/EVIDENCE_INDEX，精确本地提交不push/reset/clean/删证据。
+
+下一CONTACT_GLOBAL_PHYSICAL_PUBLICATION_PREFLIGHT/BUILD已代码前冻结，尚无代码/报告：先查局部失败的同轴全局必要性，被严格全局L支配不删模型；必要时核实际原行基的精确全行见证，不搜基/投影/截负。再只读核固定物理弦函数的逐cell限制、端点积分导数/物理a、完整200cell和真实业务/成本机会，并查原实际UAV状态身份及必要可达时限；缺失unknown，不能拿160ms静态外包代可采用窗。只读audit不调用LP/producer/controller，不重跑旧候选。完整50ms原因果源含初始化/更新/长失效恢复/新P/RHS/全部支持包络/实际输出，及时可达可采用窗，四态交接Terminal NMPC实际命令到原plant接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/公平baseline仍待验收。原约5m/30s/5mm/Tc100/39或42/solver/接触/GT/仅离线及全部STOP保持，不以WAIT/安全退出代成功；算法失败非物理不可行证明，唯一下一入口NEXT。
