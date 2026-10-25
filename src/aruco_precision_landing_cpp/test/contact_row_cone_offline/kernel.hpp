@@ -16,6 +16,7 @@ namespace aruco_precision_landing_cpp::row_cone_offline
 using native_support_offline::Problem;
 using joint_strip_offline::Interval;
 using Clock=std::chrono::steady_clock;
+struct Expansion;
 /** @brief 当前不可变原叶，revision允许0；u是归一化系数，不是实际UAV状态。 */
 struct Model {int id{},axis{};std::uint64_t revision{};Problem problem;};
 /** @brief 原目标及精确常数和的外包；leaf为当前模型数组下标。 */
@@ -71,12 +72,25 @@ public:
    */
   Result solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
     const std::function<std::vector<Interval>(int)> & lower={},bool deferred=false,bool initial_lower=false,bool complete_signed=false);
+  /**
+   * @brief 仅用当前已发现族和单位盒提供非负支持上界，不调用oracle或下界，不判tight/非空。
+   * @param queries 同轴、同维、同原行数的当前叶/版本/有限方向；按原id返回拥有证明。
+   * @param now 同synchronize，过期或回退使帧失效；不消费solve的顺序组号。
+   * @param deadline 包含所有QR/完整负项展开/原行残差认证的绝对期限。
+   * @return 每叶安全提案及真实试算计数；lower为负无穷，tight恒false，无点/发现记录。
+   * @throws runtime_error 坏形状/版本/浮点/时钟/期限或非有限上界，锁存失效。
+   * @note 可新增当前族/叶的QR缓存，绝不新增族、严格点或恢复失效帧；无控制副作用。
+   */
+  Result proposal(const std::vector<Query> & queries,double now,Clock::time_point deadline);
   bool valid() const {return valid_;}
   const std::vector<Family> & families() const {return families_;}
 private:
   struct Factor {bool usable{false},completion_ready{false};Eigen::MatrixXd q,r;std::vector<std::vector<int>> opposites;};
   struct Point {int group{},leaf{};std::vector<Interval> coordinates;};
   int family(int axis,int columns,int rows,const std::vector<int> & ids,int group,int leaf);
+  bool trial(int id,const Model & model,const Query & query,bool complete_signed,Clock::time_point deadline,
+    Result & out,std::vector<double> & candidate,Expansion & expanded,const std::vector<int> * & rows,
+    const std::vector<double> * & weights,bool & negative);
   bool valid_{false};std::uint64_t generation_{};int last_group_{-1};
   double observed_{-std::numeric_limits<double>::infinity()},last_{-std::numeric_limits<double>::infinity()},valid_until_{};
   std::vector<Model> models_;std::shared_ptr<const std::vector<Model>> owned_models_;std::vector<Family> families_;

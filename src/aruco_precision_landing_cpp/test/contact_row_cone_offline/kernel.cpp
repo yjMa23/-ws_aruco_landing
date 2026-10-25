@@ -53,6 +53,30 @@ int Frame::family(int axis,int columns,int rows,const std::vector<int> & ids,int
     if(f.axis==axis&&f.columns==columns&&f.rows==rows&&f.ids==ids) {return static_cast<int>(i);}}
   need(count<256);const int id=families_.size();families_.push_back({axis,columns,rows,group,leaf,ids});factors_.emplace_back();return id;
 }
+bool Frame::trial(int id,const Model & model,const Query & q,bool complete_signed,Clock::time_point deadline,
+  Result & out,std::vector<double> & candidate,Expansion & expanded,const std::vector<int> * & rows,
+  const std::vector<double> * & weights,bool & negative)
+{
+  within(deadline);const auto & f=families_[id];const auto & p=model.problem;const int n=p.columns;auto & cache=factors_[id];auto it=cache.find(q.leaf);
+  if(it==cache.end()) {Factor factor;const int k=f.ids.size();Eigen::MatrixXd matrix(n,k);
+    for(int j=0;j<k;++j) {for(int r=0;r<n;++r) {matrix(r,j)=coefficient(p,f.ids[j],r);}}
+    Eigen::HouseholderQR<Eigen::MatrixXd> qr(matrix);factor.r=qr.matrixQR().topLeftCorner(k,k).template triangularView<Eigen::Upper>();
+    factor.q=qr.householderQ()*Eigen::MatrixXd::Identity(n,k);factor.usable=factor.r.allFinite()&&factor.q.allFinite();
+    for(int j=0;j<k;++j) {factor.usable=factor.usable&&factor.r(j,j)!=0.;}
+    it=cache.emplace(q.leaf,std::move(factor)).first;++out.factorizations;
+  }
+  ++out.trials;auto & factor=it->second;if(!factor.usable) {++out.numeric_rejections;return false;}
+  Eigen::Map<const Eigen::VectorXd> direction(q.q.data(),n);Eigen::VectorXd lambda=factor.r.triangularView<Eigen::Upper>().solve(factor.q.transpose()*direction);
+  if(!lambda.allFinite()) {++out.numeric_rejections;return false;}negative=lambda.minCoeff()<0.;
+  if(negative&&!complete_signed) {++out.negative_rejections;return false;}
+  candidate.assign(lambda.data(),lambda.data()+lambda.size());rows=&f.ids;weights=&candidate;
+  if(negative) {++out.completed_trials;
+    if(!factor.completion_ready) {for(int row:f.ids) {within(deadline);factor.opposites.push_back(opposite_rows(p,row));}factor.completion_ready=true;++out.completion_preparations;}
+    expand_rows(f.ids,candidate,factor.opposites,expanded);if(!expanded.valid) {++out.completion_rejections;return false;}
+    rows=&expanded.rows;weights=&expanded.weights;
+  }
+  return true;
+}
 Result Frame::solve(int group,const std::vector<Query> & queries,const std::function<Oracle(int)> & oracle,double now,Clock::time_point deadline,
   const std::function<std::vector<Interval>(int)> & lower,bool deferred,bool initial_lower,bool complete_signed)
 {
@@ -83,24 +107,8 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
           if(!deferred||static_cast<int>(index)==active) {
           for(std::size_t id=saved.families;id<families_.size();++id) {const auto & f=families_[id];if(f.axis!=first.axis||f.columns!=n||f.rows!=m) {continue;}
             ++saved.eligible;
-            within(deadline);auto & cache=factors_[id];auto it=cache.find(q.leaf);
-            if(it==cache.end()) {Factor factor;const int k=f.ids.size();Eigen::MatrixXd matrix(n,k);
-              for(int j=0;j<k;++j) {for(int r=0;r<n;++r) {matrix(r,j)=coefficient(p,f.ids[j],r);}}
-              Eigen::HouseholderQR<Eigen::MatrixXd> qr(matrix);factor.r=qr.matrixQR().topLeftCorner(k,k).template triangularView<Eigen::Upper>();
-              factor.q=qr.householderQ()*Eigen::MatrixXd::Identity(n,k);factor.usable=factor.r.allFinite()&&factor.q.allFinite();
-              for(int j=0;j<k;++j) {factor.usable=factor.usable&&factor.r(j,j)!=0.;}
-              it=cache.emplace(q.leaf,std::move(factor)).first;++out.factorizations;
-            }
-            ++out.trials;auto & factor=it->second;if(!factor.usable) {++out.numeric_rejections;continue;}
-            Eigen::Map<const Eigen::VectorXd> direction(q.q.data(),n);Eigen::VectorXd lambda=factor.r.triangularView<Eigen::Upper>().solve(factor.q.transpose()*direction);
-            if(!lambda.allFinite()) {++out.numeric_rejections;continue;}const bool negative=lambda.minCoeff()<0.;
-            if(negative&&!complete_signed) {++out.negative_rejections;continue;}
-            candidate.assign(lambda.data(),lambda.data()+lambda.size());const auto * rows=&f.ids;const auto * weights=&candidate;
-            if(negative) {++out.completed_trials;
-              if(!factor.completion_ready) {for(int row:f.ids) {within(deadline);factor.opposites.push_back(opposite_rows(p,row));}factor.completion_ready=true;++out.completion_preparations;}
-              expand_rows(f.ids,candidate,factor.opposites,expanded);if(!expanded.valid) {++out.completion_rejections;continue;}
-              rows=&expanded.rows;weights=&expanded.weights;
-            }
+            const std::vector<int> * rows=nullptr;const std::vector<double> * weights=nullptr;bool negative=false;
+            if(!trial(id,models[q.leaf],q,complete_signed,deadline,out,candidate,expanded,rows,weights,negative)) {continue;}
             const double value=score(p,q,*rows,*weights);
             // scratch只活到下一试算；严格赢家必须复制拥有，不能把后续覆盖传入缓存或证明。
             if(std::isfinite(value)&&value<saved.score) {saved.score=value;saved.family=id;saved.rows=*rows;saved.weights=*weights;if(negative) {saved.signed_weights=candidate;}else {saved.signed_weights.clear();}changed=true;}
@@ -147,4 +155,32 @@ Result Frame::solve(int group,const std::vector<Query> & queries,const std::func
     out.math_ms=std::chrono::duration<double,std::milli>(Clock::now()-start).count();if(!out.tight) {valid_=false;}return out;
   } catch(...) {valid_=false;throw;}
 }
+Result Frame::proposal(const std::vector<Query> & queries,double now,Clock::time_point deadline)
+{
+  const auto start=Clock::now();
+  try {
+    environment();within(deadline);need(valid_&&std::isfinite(now)&&now>=last_&&now-observed_<=.05&&now<=valid_until_);last_=now;
+    need(!queries.empty());const auto & models=owned_models_?*owned_models_:models_;std::set<int> ids;
+    for(const auto & q:queries) {need(q.leaf>=0&&q.leaf<static_cast<int>(models.size())&&ids.insert(q.leaf).second);
+      const auto & m=models[q.leaf];need(q.revision==m.revision&&q.q.size()==static_cast<std::size_t>(m.problem.columns));finite(q.q);
+      need(std::isfinite(q.constant.lo)&&std::isfinite(q.constant.hi)&&q.constant.lo<=q.constant.hi);}
+    auto sorted=queries;std::sort(sorted.begin(),sorted.end(),[&](const Query & a,const Query & b){return models[a.leaf].id<models[b.leaf].id;});
+    const auto & first=models[sorted.front().leaf];
+    for(const auto & q:sorted) {const auto & m=models[q.leaf];need(m.axis==first.axis&&m.problem.columns==first.problem.columns&&m.problem.b.size()==first.problem.b.size());}
+    Result out;out.lower=-std::numeric_limits<double>::infinity();out.upper=-std::numeric_limits<double>::infinity();
+    std::vector<double> candidate;candidate.reserve(first.problem.columns);Expansion expanded;expanded.rows.reserve(21);expanded.weights.reserve(21);
+    for(const auto & q:sorted) {within(deadline);const auto & m=models[q.leaf];auto best=certify(m.problem,q,-1,{},{});++out.proof_certifications;
+      for(std::size_t id=0;id<families_.size();++id) {const auto & f=families_[id];if(f.axis!=m.axis||f.columns!=m.problem.columns||f.rows!=static_cast<int>(m.problem.b.size())) {continue;}
+        const std::vector<int> * rows=nullptr;const std::vector<double> * weights=nullptr;bool negative=false;
+        if(!trial(id,m,q,true,deadline,out,candidate,expanded,rows,weights,negative)) {continue;}
+        // 每个已有族均重核原行证书后比较，不能用未认证score冒充最紧有效提案。
+        auto proof=certify(m.problem,q,id,*rows,*weights);++out.proof_certifications;
+        if(negative) {proof.signed_weights=candidate;}if(proof.upper<best.upper) {best=std::move(proof);}
+      }
+      need(std::isfinite(best.upper));out.upper=std::max(out.upper,best.upper);out.proofs.push_back(std::move(best));
+    }
+    within(deadline);out.math_ms=std::chrono::duration<double,std::milli>(Clock::now()-start).count();return out;
+  }catch(...) {valid_=false;throw;}
+}
+
 }
