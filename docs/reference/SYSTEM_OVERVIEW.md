@@ -2490,3 +2490,18 @@ aa3d758后先冻CONTACT_CAUSAL_COST_DIAGNOSTIC/BUILD，只在原源外置副本�
 事前1102冻结文件/600仓库CPP及14472旧保护身份留存。GTest同一行两个throw宏编译错误、首次缺lib路径、全仓未source导致ament导入失败均保留，修正测试/原环境后通过。初冻copyfile漏执行位，execve在任何模型/查询前失败，0B空流和原失败副本保留；copy2同SHA建立runtime_ready、核X_OK后才唯一真实成对。读者后置增加CPU截断完整前缀处理而不改原proof/门/数据；C++/ELF实际后同，后置仅读者失败语义/STOP/夹具测试/只读账本/文档，见CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK_VALIDATION/EVIDENCE_INDEX，所有作业终态，精确本地提交不push/reset/clean/删证据。
 
 下一CONTACT_SUPPORT_WIDENING_AUDIT/BUILD已代码前冻结，尚未实施：只读36实际差异，精确拆分及稀疏满秩基的全行KKT核对，保留未知/截断null，不调用LP或给该候选换warm补救。新完整连续窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。完整源50ms所有初始化/更新/长失效恢复/支持包络必要输出、及时可达可采用窗、实际四态交接Terminal NMPC命令原plant接触反弹连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/solver/接触/GT与仅离线保持，不以WAIT/安全退出代成功，算法失败非物理不可行证明。
+
+
+## 14.177 36个变宽证书精确闭合，右端项主导，最终基不能从请求停机标签推断
+
+2bbb0d8后按先冻CONTACT_SUPPORT_WIDENING_AUDIT/BUILD实施仅Python只读审计，原275P/105486行/spec/171样本/参考/物理噪声频域先验/input SHA407112a9…ff0ca、原两个CPJ和数学报告c50c80d5…58ba6b身份不变。默认2472完整记录后截断与候选2738全留，缺失266及baseline完整native/core继续null；不调用LP/producer/GT或重跑原语。通用Fraction消元复用旧文件但未执行Bernstein模型。
+
+两个同算法隔离报告205366B/SHA5656c93c9156d2383c5980a3f7bb10537fea996e0071daf38dcf3c50f6ac3fd8逐字节同；全部36消费证书与分量差精确闭合，36旧稀疏证书均变为新完整后端dual。rhs贡献92.88143265%～99.90246038%，残差差2.340264466e−12～5.784889080e−10、padding差−7.688479595e−14～3.609370140e−11；同证书代数反事实中，即使候选residual/padding均免费，36/36仍超原质量门。raw native负乘子0，不将负截断、舍入优化或有效大外界称成功。
+
+36旧证书基均精确满秩/λ≥0，Fraction解B x=b/Bᵀλ=q及独立80位LU、全原行与unitbox核过；27点严格可行/满足KKT，9不严格可行。query827的证书基系数顶点最大违反3043.8238795093584，明确不是实际UAV状态、不是最终数值primal。原请求Stop::kNumericOptimum和新请求initial3/Stop::kNumerical属于整个请求；Session保留历次最小有效证书，因此不能将保存证书行当最终pivot。中间轨迹/最终基未记录，保持unknown，不由标签猜数值根因。27项可证该原P支持最优值，9项缺此证明；全部非负上界仍有效，不能推物理不可行。
+
+新增19Python覆盖2/7维精确KKT、全行/box、真微负λ不截断、精确秩缺与缺行unknown、错rhs/版本/q、缺原36/记录、null伪0/时钟/资格误推及真实首45/最大849/证书基反例827；48788B三原P夹具保留。两树19新+23旧读者、全仓三包791零错误失败跳过，C++未改。初单元证书来源假设错误的失败原留，只修测试；空间满使首次夹具写入及4依赖项失败原留，将旧checkpoint review的42MB原样外置并保留原路径链接，1573内容/权限/链接逐项同，没有丢证据。
+
+首次只读两报告仅有内部时钟，后另固定父包装器并禁止child Popen，补完整费用的两份报告仍全同；全部是只读复核、非跑源/挑性能。内部含import/输入/数学/必要输出fsync3.368991527/3.392804700s，父含退出3.400879917/3.424845971s，不是源/控制或可消除成本。审计数学代码自初次执行后未变；原测试SHA快照在测试变更后据已知字面逆变换严格匹配重建payload并明确后置物化，不伪称当时已存。600仓库CPP/15962旧保护身份及所有旧失败/基线/输入/流/证据保持，见CONTACT_SUPPORT_WIDENING_AUDIT_VALIDATION/EVIDENCE_INDEX，全部作业终态，本地精确提交不push/reset/clean/删证据。
+
+该有限审计完成，旧候选649.204558ms/36质量失败/CPU截断与STOP保持，不借审计过门开放源/控制。后续仅NEXT：先完成面向全时间窗的函数型非负证书理论/构建与完整工作量门，尚无新合同/代码/实际结论。完整源50ms/全部初始化重捕获/连续包络实际输出、及时可达可采用新窗、真实四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复、五场景/独立未见controller/失配非对齐/公平baseline仍未验收，新源发布交接采用钟null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false，原约5m/30s/5mm/Tc100/39或42/solver/接触/GT与仅离线边界不变，不以WAIT/安全退出代降落成功。
