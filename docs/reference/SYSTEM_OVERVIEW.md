@@ -2630,3 +2630,16 @@ b8fc2eb后先核status/branch/HEAD，旧检查点已提交而跳过重复；按�
 两1355文件完整源码复制的6177012B报告逐字节同，SHA f425cca8689198ae125782f277f4ad696b5eae380ca1317dd2d48307e9ead566；包装器至报告fsync含import/原输入/全部证书/P更新为37.291019093/37.390532244s，非源/进程退出父钟。Popen禁止、native0、producer0；仅追加真实夹具/测试后各12新Python、722旧Python及原三包791零失败错误跳过。105275B gzip完整真实fixture保留原86未变更缓存与158四native/16pivot/344行收紧，原解压366090B另存。复制路径/导入/测试早于夹具完成/EXDEV/回归包装器语法错误留原日志收据，原数学输入与门未换。
 
 本次无新窗口或源/控制运行，原160ms理想窗/假定50ms后110ms及core85.295005/owner62.462777ms STOP保持。全部复现与保护见CONTACT_CURRENT_CONTRACTION_SUPPORT_AUDIT_VALIDATION/EVIDENCE_INDEX，唯一当前入口NEXT；完整50ms原因果源、初始化重捕获、真实发布交接采用钟/命令驱动状态可达性、Terminal NMPC实际命令接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/公平baseline仍未验收。原5m/30s/5mm/Tc100/39或42/solver/物理接触/GT仅传感器仿真及评价边界不变，source/adoptable/fullgoal=false。仅离线，不push/reset/clean/删除证据；算法失败不是物理不可行证明。
+
+
+## 14.187 同次四系数所属行集的1100位置证明合法，但完整窗口0ms，直接发布STOP
+
+0e5f298后先核status/branch/HEAD，旧检查点不重复提交；理论CONTACT_OWNED_ROWSET_ENDPOINT/BUILD先冻，新增test独立C++17数学核与Fraction/80位读者，仅复用原Interval/completion.cpp，不改Frame/Axis/QuerySlot/solver，不链接HPIPM或控制器。原275P/105486保留行/171观测/参考/1100实际q及常数/版本不变，272 harmonic叶只用本次真实四个返回行集及contract后完整b，线性仍保留原18当前支持。每集薄QR、负项完整精确反向展开、数值score选赢家后外向认证；未把稀疏行当末基/严格点或截负。
+
+唯一固定193数学执行275叶/1100证明全部完成，actual881417B/SHA5e06948a…9a1f6d，native0、无producer。含完整P读取到最后叶flush165.158926ms，父至实际输出fsync216.949802ms，非源50ms/纯核函数或完整源资格。两独立报告2011851B/SHA3bb3d7e6849bb3a34fe157e0fdc6cea672c37bfcc226c7e663c243d313089435逐字节同；全部非负full rhs/box残差合法，但仅线性轴12/24组紧致，重轴全部12组失败，最大间隙升沉92.977110mm、roll10.465653mrad、pitch23.093402mrad，需新发现的叶查询110/93/136次。档案严格L仅比较，不作免费运行输入。
+
+同原参考/5mm脚点/物理门完整200cell连续run退化0ms，最小理想脚点预算65.394634mm，假定50ms后仍0ms；原110ms baseline/160ms已付全局物理窗保持。故直接所属行集发布按冻结停止门STOP，不补LP/扩族/调序救门、不接完整源/cal/controller。三重轴真实trial1504/1424/1424、certification752/712/712加原contract必要认证下界537/732/442，乐观义务2793/2868/2578相对原T+C减少88.90/88.25/92.11%，未含完整contract/phase/初始化更新重捕获输出，不能据此称完整性能通过或补偿0ms窗口。失败是该候选缺位置约束关系，不是物理不可行证明。
+
+1364文件源码复制，两空最终build各1CTest/9GTest、实际前4Python；首次读者要求正系数原行[344,49]也排序的错误在原模型0/ordinal3复现，保留旧读者/日志/真实P后仅修正顺序分支，C++/ELF/input/actual均不变、不重跑数学执行。读者含import/原输入/1100证明/200cell/报告fsync9.917298949/9.578622576s非源费用。交付各8Python、734旧Python、原三包791全过；20203B真实gzip夹具含原85升沉大间隙和原0读者顺序，解压73447B，全部原证据/失败保留。复现与保护见CONTACT_OWNED_ROWSET_ENDPOINT_VALIDATION/EVIDENCE_INDEX。
+
+用户已答复新完整源按原求解器配置/数值门和完整50ms验收、全部native如实报告；旧静态native60及其成本STOP保持。唯一当前入口NEXT，后续同P多q原生准备复用尚未实现或验证，不把该新范围当本失败候选资格。完整源含初始化更新重捕获/必要实际输出、真实发布交接采用钟/命令驱动状态可达性、Terminal NMPC实际命令原plant接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/公平baseline仍待验收。原5m/30s/5mm/Tc100/39或42/物理接触/GT仅传感器仿真评价及仅离线合同不变，source/adoptable/fullgoal=false，无push/reset/clean/证据删除。

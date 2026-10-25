@@ -1,0 +1,143 @@
+{
+  "kind": "owned_current_rowset_endpoint_single_actual_math_STOP",
+  "head_before": "0e5f298cf9df80b533ea6bd6e0651385e33213f1",
+  "run": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025",
+  "source_cache": "/var/tmp/aruco_owned_rowset_endpoint_20261025",
+  "theory_before_code": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/theory_before_code.json",
+    "bytes": 356,
+    "sha256": "d40c2311615566f1969f29524714943980b9c3ceced941cd77eaa0fbd6d38eab"
+  },
+  "tests_before_implementation": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/tests_before_implementation.json",
+    "bytes": 221,
+    "sha256": "37ec26a46c4eb47e1a0fec2a6d450812c09db956e89f6844f970d9a53578f515"
+  },
+  "frozen_source": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/frozen_source_before_actual.json",
+    "bytes": 177808,
+    "sha256": "54171a39ca41cbac63f6bfb6b99260e10a68b43d7917610334c71daac14043bf"
+  },
+  "frozen_before_actual": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/frozen_before_actual.json",
+    "bytes": 4867,
+    "sha256": "6d4896744013e36a22761e99c3f30e8ffc68020cdabc826fcb0e3f304406e417"
+  },
+  "input": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/input.json",
+    "bytes": 14576442,
+    "sha256": "95dc484a67736d9bc6eab33d0487b546aca71d7b81b9d2e328a991fd17d5073a"
+  },
+  "actual": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/actual.jsonl",
+    "bytes": 881417,
+    "sha256": "5e06948a17b724bba948298cc588ca0bcc5a00b087aa43f97d813a9fd19a1f6d"
+  },
+  "execution_started": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/execution_started.json",
+    "bytes": 453,
+    "sha256": "9b86647e2790386e5a7ebdddefb7ceba81993daebe78445886cd740bc15d55a9"
+  },
+  "execution_completed": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/execution_completion.json",
+    "bytes": 273,
+    "sha256": "d1106d984b83d9b3f885d55f6bdbc3bfd7cfb8b62bac60346b471435f4435228"
+  },
+  "libraries": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/actual_libraries.json",
+    "bytes": 840,
+    "sha256": "bbf3e77af7cb81ebcc08c32505f3eeaac253f1a1377ea2055371cb001fe68cc8"
+  },
+  "reader_only_repair": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/reader_only_repair.json",
+    "bytes": 671,
+    "sha256": "a71fe0497aa4bb033a84427d26ee21b21a078459c07f924ce0b7aa77443e4811"
+  },
+  "first_reader_failure": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/first_reader_failure_case.json",
+    "bytes": 30267,
+    "sha256": "a24d3ae999a8e68246f0e699c52fa4f707f064106d57ae1df8905467a6c596e6"
+  },
+  "reports": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/development_report.json",
+      "bytes": 2011851,
+      "sha256": "3bb3d7e6849bb3a34fe157e0fdc6cea672c37bfcc226c7e663c243d313089435"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/isolated_report.json",
+      "bytes": 2011851,
+      "sha256": "3bb3d7e6849bb3a34fe157e0fdc6cea672c37bfcc226c7e663c243d313089435"
+    }
+  ],
+  "reader_clocks": [
+    {
+      "through_report_fsync_ns": 9917298949,
+      "includes_original_inputs_all1100_proofs_and200cells_and_report": true,
+      "LP_calls": 0,
+      "not_source_time": true
+    },
+    {
+      "through_report_fsync_ns": 9578622576,
+      "includes_original_inputs_all1100_proofs_and200cells_and_report": true,
+      "LP_calls": 0,
+      "not_source_time": true
+    }
+  ],
+  "fixture": {
+    "path": "/home/j/ws_aruco_landing/src/aruco_precision_landing_cpp/test/contact_owned_rowset_endpoint_offline/actual_rowset_stop.json.gz",
+    "bytes": 20203,
+    "sha256": "9bbb480c17c5b74fab5ebd743a4c49fe1c3d1c723b8795a8a3c6293d16fffd7f"
+  },
+  "fixture_receipt": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/fixture_receipt.json",
+    "bytes": 238,
+    "sha256": "0b070dea6b25a750de447681578a2d446f2913b36d9342a3e2f09c008a329707"
+  },
+  "frozen_delivery_check": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/frozen_source_delivery_check.json",
+    "bytes": 646,
+    "sha256": "98d59d6ba31be08dae4869ecb62914da45d1901950a0cf7a797d886811695b83"
+  },
+  "delivery_source_manifest": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/delivery_source_manifest.json",
+    "bytes": 2152,
+    "sha256": "eae7160db8ed507bfd9cd6ebad6ff984e9e079e97f490ec0b5b85f0cdc5a6c2e"
+  },
+  "new_tests_per_copy": {
+    "CTest": 1,
+    "GTest": 9,
+    "Python": 8
+  },
+  "old_Python_per_copy": 734,
+  "all_package_tests": 791,
+  "package_completion": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/package_bash/package_completion.json",
+    "bytes": 403,
+    "sha256": "b03ed3b5ea7ce411885e519c70b6bafa93117e033814211c321b6453956b0f85"
+  },
+  "user_scope_clarification": {
+    "path": "/home/j/ws_aruco_landing/build/contact_owned_rowset_endpoint_20261025/user_source_scope_clarification.json",
+    "bytes": 405,
+    "sha256": "30de6fad4688fbed07bf5e8b3898cef5099081b9ec94c618972c4d845bf7d000"
+  },
+  "all1100_actual_certificates_valid": true,
+  "necessary_tight_groups": 12,
+  "full_run_s": 0.0,
+  "baseline_run_s": 0.11,
+  "original_paid_global_physical_run_s": 0.16,
+  "hypothetical_after50ms_s": 0.0,
+  "optimistic85_necessary_gate": true,
+  "complete_causal_cost_known": false,
+  "new_native_calls": 0,
+  "new_source_invocations": 0,
+  "actual_CPP_executions": 1,
+  "status": "STOP_DIRECT_ROWSET_PUBLICATION",
+  "all_old_static_cost_STOP_preserved": true,
+  "source_gate_pass": false,
+  "adoptable": false,
+  "full_offline_goal_pass": false,
+  "publication_ms": null,
+  "handover_ms": null,
+  "adoption_ms": null
+}
