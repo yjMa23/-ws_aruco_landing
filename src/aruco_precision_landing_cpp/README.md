@@ -1,6 +1,8 @@
 # aruco_precision_landing_cpp
 
-2026-10-25最新：联合需求发布固定193事务已唯一执行并STOP。两个局部支持间隙未过原1e−9门；3566已记录证书有效，但仅844/1088系数，完整新200cell/窗口未执行。已执行失败前缀core58.507653ms/最长owner54.175026ms超25/10.290698，父315.730592ms；实际58native含33phase，完整协议native门仍null。两树36CTest/365GTest、最终42Python、各570旧回归及全仓791通过，24556B真实原P反例和所有原始流/失败/基线保留，CLI锁定不重跑。见SYSTEM §14.180及[验证与证据](../../docs/results/CONTACT_DEMAND_PUBLICATION_TRANSACTION_VALIDATION.md)。唯一当前任务NEXT：先做全局必要性/物理函数发布有限只读前置门；完整源50ms、可达可采用窗和实际命令接触驻留恢复仍未验收。
+2026-10-25最新：全局必要性/物理函数只读前置门完成。原275P/105486行不变，两个局部失败均被其它原owner严格L支配，24全局位置支持过原1e−9；本次完整200cell理想窗从110增至160ms，假定50ms后110ms。两报告463537B/同SHA4f07e46b…724685，原局部STOP及全部失败/输入/基线保留。两树各26新Python、42旧联合需求和570旧证书/源安全回归、原三包791通过；25324B真实P反例保留，无新LP/producer/controller。原193传感器里程计身份已核，但来自预设coasting，命令驱动原任务状态/可达性仍unknown；源/交接/采用钟null，source/adoptable/fullgoal=false。见SYSTEM §14.181及[验证与证据](../../docs/results/CONTACT_GLOBAL_PHYSICAL_PUBLICATION_PREFLIGHT_VALIDATION.md)。唯一当前任务见NEXT：执行已先冻全轴位置发布完整必要事务；完整因果50ms与真实命令接触驻留恢复仍待验收。以下日期段均为历史索引，不是其它当前入口。
+
+2026-10-25历史：联合需求发布固定193事务已唯一执行并STOP。两个局部支持间隙未过原1e−9门；3566已记录证书有效，但仅844/1088系数，完整新200cell/窗口未执行。已执行失败前缀core58.507653ms/最长owner54.175026ms超25/10.290698，父315.730592ms；实际58native含33phase，完整协议native门仍null。两树36CTest/365GTest、最终42Python、各570旧回归及全仓791通过，24556B真实原P反例和所有原始流/失败/基线保留，CLI锁定不重跑。见SYSTEM §14.180及[验证与证据](../../docs/results/CONTACT_DEMAND_PUBLICATION_TRANSACTION_VALIDATION.md)。唯一当前任务NEXT：先做全局必要性/物理函数发布有限只读前置门；完整源50ms、可达可采用窗和实际命令接触驻留恢复仍未验收。
 
 2026-10-25历史：联合需求发布的Frame::proposal无发现入口与原193 owner身份前置验收完成。原QR/完整负项展开/full rhs/box残差认证复用，族不足真实box回退；不调用LP/下界、不授tight/非空、不恢复失效，旧solve默认保持。275模型按原12分区元数据绑定，全部原流/输入散列核过。两树各35CTest/352GTest、15新Python、570旧证书/源安全回归及全仓791通过，旧默认合成对照全部非计时位型同。固定193完整窗口/成本事务尚未实现或运行；唯一当前任务见NEXT，源50ms、可达可采用窗与实际命令接触驻留恢复均未验收。见SYSTEM §14.179与[验证及证据](../../docs/results/CONTACT_DEMAND_PUBLICATION_PRIMITIVE_VALIDATION.md)。
 

@@ -8,4 +8,4 @@ RUN=build/contact_global_physical_publication_preflight_20261025→/var/tmp/aruc
 
 先写2/7维原行/box/残差/版本/严格点与支配反例、物理函数驻点/cell边界/线性退化、secant导数保守性、全200cell/时钟/未知不填0、真实两失败/数据身份/不可误判当前候选/禁child Popen测试。两独立复制运行同一独立算法并比较确定性报告；相关旧读者回归及原791；新小失败夹具保留。数学门run160且增50；所有原成本/健康/物理门保持，反事实或工作量下降不是实际性能通过。源码/输入/读者前置SHA、读只包装器完整耗时与全部失败保留，禁止只计核函数。
 
-不重跑刚失败候选、不搜旧K6/族/阶次/分段/精度/线程/门、不接完整源/cal/controller。同步SYSTEM/NEXT/HANDOFF/两README/OPERATIONS/VALIDATION/EVIDENCE_INDEX后精确本地提交不push。当前只完成理论和BUILD，尚无此前置门代码/报告；完整离线目标ACTIVE。
+不重跑刚失败候选、不搜旧K6/族/阶次/分段/精度/线程/门、不接完整源/cal/controller。同步SYSTEM/NEXT/HANDOFF/两README/OPERATIONS/VALIDATION/EVIDENCE_INDEX后精确本地提交不push。本前置门已实现并终态：数学机会通过，两份完整独立报告同SHA4f07e46b…724685；两树26新/42旧联合需求/570旧回归及原791通过。细节见CONTACT_GLOBAL_PHYSICAL_PUBLICATION_PREFLIGHT_VALIDATION/EVIDENCE_INDEX；下一唯一入口NEXT及新CONTACT_GLOBAL_POSITION_PUBLICATION/BUILD，完整离线目标ACTIVE。
