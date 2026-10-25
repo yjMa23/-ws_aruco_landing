@@ -12,7 +12,7 @@
 
 按原事件顺序，key=(episode,axis,axis_generation,leaf)加不可变(first/reference/offset/frequency/radius/harmonic/product_factor/scale)，幅值与rhs_revision单列。每个事件保留frame/观测钟/样本数/row_caps/initial_rows/initial_samples及原编号。比较只用严格早于目标frame193的最后一个真实cap_event或product_support_event中的四个同方向±e2/±e3证书；不挑历史最优，不读193返回再倒灌，不以缺失的96个未记录系数调用补造最新缓存。固定策略是“最后已发布改变收缩的证书”，并明确它不同于“保存每个实际调用返回”的未来源；不能把审计策略冒充原源已实现缓存。
 
-稀疏候选与已采用完整backend必须按原used_backend选择；backend负乘子只按原证书规则处理，不能把不合格backend当成功。用原独立读者核原证书及其消费行原A/b，再与当前完整P逐行逐位核同A。原稳定增广顺序是[initial physical rows,2n box,appended physical rows]；当前canonical是[all physical rows,2n box]。原行i<initial不变；initial≤i<initial+2n映到m+i−initial；其它i映到i−2n。必须检查原完整P行、单位盒、模型/坐标/generation、原消费行和新rhs，不只按索引相同或timestamp相同假绑定。任意A/坐标不同、负权、非有限、未来事件、重复/乱序、缺行或错版本立即拒绝该证书并保存首例。
+稀疏候选与已采用完整backend必须按原used_backend选择；backend负乘子只按原证书规则处理，不能把不合格backend当成功。用原独立读者核原证书及其消费行原A/b，再与当前完整P逐行逐位核同A。原稳定增广顺序是[initial physical rows,2n box,appended physical rows]，本次冻结当前P本身也保留此顺序，原稀疏证书行i必须原样映到i，不能假设box已移到末尾。原backend.dual使用未增广行编号：i<initial映到i，其它映到i+2n；这与原稀疏行编号分开处理。既有独立original(model)还在此冻结P末尾添加一份数学unitbox供残差认证，不影响中间真实box和原编号。必须检查原完整P行、单位盒、模型/坐标/generation、原消费行和新rhs，不只按索引相同或timestamp相同假绑定。任意A/坐标不同、负权、非有限、未来事件、重复/乱序、缺行或错版本立即拒绝该证书并保存首例。
 
 有完整当前P时用原λ重算全部λᵀb和精确box残差，不做投影、重解QR/LP、扫描另族或截负。独立Fraction与80位核U及外向binary64；不将历史residual或旧bound直接沿用。当前P行数增加/收紧须逐项核身份和单调关系；如果前版本完整P在原归档不足，单调全P命题标UNKNOWN，但当前全P证书若能独立重核仍可标“当前有效”，两者分开。不能从当前有效倒推原完整健康或完整原因果实现。
 
