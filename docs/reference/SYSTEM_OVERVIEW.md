@@ -2617,3 +2617,16 @@ a25eda8后继续按代码前冻结CONTACT_CAUSAL_CERTIFICATE_LIFECYCLE_PREFLIGHT
 首次GTest同一行双异常宏label编译失败/未运行CTest，随后公开Interval被修改逆序与NaN时域的2个漏检先复现，再在新接口入口补完整字段检查；Python单端点列表被zip截断先留用例/旧源后加长度门。原日志/失败/旧源副本保留；旧回归包装器把skipped_revision用例名当跳过的误判保留，实际18全过，按末行OK复核并只补未运行目录。2591代码前保护中仅显式文档变动，旧共享C++/默认读者/CSV/原输入/失败/冻结baseline/外置证据不改；全部复现与清单见CONTACT_CAUSAL_QUERY_REFERENCE_PREFLIGHT_VALIDATION/EVIDENCE_INDEX，精确本地提交，不push/reset/clean/删除证据。
 
 唯一下一入口NEXT：先冻联合减少真实当前收缩与全局位置发现的完整原因果算法，待核同一次实际四系数返回的所属叶当前行集作为位置候选；不把返回证书当末基/严格点，不从档案预付P/λ/基/点，不漏逐pivot/native/phase或cap/RHS费用，尚无该新完整合同/代码或性能事实。完整源50ms含初始化更新重捕获/真实输出、真实观测发布交接采用钟/命令驱动状态可达性、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍待验收。原5m/30s/5mm/Tc100/39或42/solver/接触/GT及仅离线边界保持，source/adoptable/fullgoal=false；WAIT/拒绝COMMIT/安全退出不能代成功，算法失败非物理不可行证明。
+
+
+## 14.186 全部当前四系数事务及完整收缩前后P闭合，联合减少机会仍UNKNOWN
+
+b8fc2eb后先核status/branch/HEAD，旧检查点已提交而跳过重复；按代码前冻结CONTACT_CURRENT_CONTRACTION_SUPPORT_AUDIT/BUILD，仅新增test内只读审计，不改共享源/solver，不重跑已STOP候选。找到原79,628,730B完整proposals流cf68aa7a…95e459，全544/550上下文及固定193的272/1088返回闭合。275目标/105486保留行与原input407112a9…ff0ca同，12owner完整251帧/47657记录核同，992公共返回只按事前封闭计算时长字段mask核位型，96次标真实另流而非补造原事件，不拼时钟。
+
+同次source/target完整P的A/稳定中间box相同、全部b单调不增；从原真实initial_rows/initial_samples锚与171观测，重建全部观测RHS/父product min/幅值及版本，位型同原更新。1088稀疏及125完整非负native dual由Fraction+80位核full rhs与L1单位盒残差，前后P均有效，无负权截断。只证明本次完整收缩，不把历史消费行单调UNKNOWN改写为全历史事实；返回行集不是末基/严格可行点。
+
+原业务574 cached/125 native/1012 pivots，按原循环必要认证下界B=cached+pivots+valid native=1711，未计初始/末态候选、factor/scan、输出和其它业务。重轴2/4/5的B为537/732/442，原post-P trial为14255/13803/19267、proof certification为10910/10607/13407；15%×(T+C)=3774.75/3661.5/4901.1。下界未超必要预算只给UNKNOWN，不能证明≥85%减少或未来源时限。旧静态post-P全部成本STOP不变，完整源native域与旧native60静态门的关系已询问用户、尚未答复；没有改门或执行依赖该范围的完整候选。
+
+两1355文件完整源码复制的6177012B报告逐字节同，SHA f425cca8689198ae125782f277f4ad696b5eae380ca1317dd2d48307e9ead566；包装器至报告fsync含import/原输入/全部证书/P更新为37.291019093/37.390532244s，非源/进程退出父钟。Popen禁止、native0、producer0；仅追加真实夹具/测试后各12新Python、722旧Python及原三包791零失败错误跳过。105275B gzip完整真实fixture保留原86未变更缓存与158四native/16pivot/344行收紧，原解压366090B另存。复制路径/导入/测试早于夹具完成/EXDEV/回归包装器语法错误留原日志收据，原数学输入与门未换。
+
+本次无新窗口或源/控制运行，原160ms理想窗/假定50ms后110ms及core85.295005/owner62.462777ms STOP保持。全部复现与保护见CONTACT_CURRENT_CONTRACTION_SUPPORT_AUDIT_VALIDATION/EVIDENCE_INDEX，唯一当前入口NEXT；完整50ms原因果源、初始化重捕获、真实发布交接采用钟/命令驱动状态可达性、Terminal NMPC实际命令接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/公平baseline仍未验收。原5m/30s/5mm/Tc100/39或42/solver/物理接触/GT仅传感器仿真及评价边界不变，source/adoptable/fullgoal=false。仅离线，不push/reset/clean/删除证据；算法失败不是物理不可行证明。

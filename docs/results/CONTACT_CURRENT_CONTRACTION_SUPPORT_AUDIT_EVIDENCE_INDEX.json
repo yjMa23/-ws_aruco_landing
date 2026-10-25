@@ -1,0 +1,114 @@
+{
+  "kind": "current_complete_contraction_support_audit_readonly",
+  "head_before": "b8fc2eb6128f8dfa20f2b493d01284b58aa7bf36",
+  "run": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025",
+  "physical_run": "/var/tmp/aruco_current_contraction_support_audit_20261025/retained_evidence/run_index",
+  "source_cache": "/var/tmp/aruco_current_contraction_support_audit_20261025",
+  "theory_before_code": {
+    "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/theory_before_code.json",
+    "bytes": 386,
+    "sha256": "5d76799c6607fc2fe3348e5e51952bf4aa496b6c732a0ab491a52c18d361dc34"
+  },
+  "counter_units_before_execution": {
+    "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/counter_units_clarified_before_execution.json",
+    "bytes": 322,
+    "sha256": "9e95e01da0ef533d3e02a3b78a84fb3a8199c2c085457ff67b405163e4d23a4c"
+  },
+  "source_before_actual": {
+    "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/source_before_actual.json",
+    "bytes": 176012,
+    "sha256": "0f77502a71b21a692ac46a79da13e301bd2312d7b9c2a2e8cb1e57c57f8f928b"
+  },
+  "reports": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/development_report.json",
+      "bytes": 6177012,
+      "sha256": "f425cca8689198ae125782f277f4ad696b5eae380ca1317dd2d48307e9ead566"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/isolated_report.json",
+      "bytes": 6177012,
+      "sha256": "f425cca8689198ae125782f277f4ad696b5eae380ca1317dd2d48307e9ead566"
+    }
+  ],
+  "clocks": [
+    {
+      "through_report_fsync_ns": 37291019093,
+      "includes_import_inputs_all1088_certificates_pre_post_P_RHS_and_output": true,
+      "not_source_timing": true,
+      "native_solver_calls": 0
+    },
+    {
+      "through_report_fsync_ns": 37390532244,
+      "includes_import_inputs_all1088_certificates_pre_post_P_RHS_and_output": true,
+      "not_source_timing": true,
+      "native_solver_calls": 0
+    }
+  ],
+  "fixture": {
+    "path": "src/aruco_precision_landing_cpp/test/contact_current_contraction_support_audit_offline/current_contraction_fixture.json.gz",
+    "bytes": 105275,
+    "sha256": "f75f7be58a2365f49d29cd6435fbf940c428d2f3fb8bd4e005955140a47ef0ae",
+    "ids": [
+      86,
+      158
+    ],
+    "no_new_LP_or_source": true,
+    "raw_bytes": 366090,
+    "raw_sha256": "d817330b39edabbda7033e3b75a6c29b65008987fb37fe100f53f7104a28163e",
+    "raw_retained": "/home/j/Documents/Codex/2026-10-23/home-j-ws-aruco-landing-terminal/work/current_contraction_support_audit_20261025/retained_uncompressed_current_contraction_fixture.json"
+  },
+  "inputs": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_joint_proposal_capture_20261024/proposals.jsonl",
+      "bytes": 79628730,
+      "sha256": "cf68aa7ae07cb2c367f17a8bb1e25849a1f044d9256709b6ab0fb946ff95e459"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_lossless_owner_journal_20261024/actual/frames.json",
+      "bytes": 72878,
+      "sha256": "b983eb64065b9e9a3ac7a701de0b2e24e117f43204328fde16d8c244bbd5dbe4"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/docs/results/CONTACT_GLOBAL_POSITION_PUBLICATION_EVIDENCE_INDEX.json",
+      "bytes": 58165,
+      "sha256": "b1f6ab1a0352615ff30f93e0ab97f78836b9709c3eb16faa32f377728b8afa6a"
+    }
+  ],
+  "original_full_owner_streams_and_target_proofs": "Original index identities and all 12 full streams are enforced by audit_contraction.py; no changed original evidence",
+  "all1088_certificates_and272_complete_P_RHS_updates": true,
+  "common_owner_returns": 992,
+  "real_other_trace_only_returns": 96,
+  "old_coefficient_native": 125,
+  "old_coefficient_pivots": 1012,
+  "old_coefficient_cached": 574,
+  "retained_trace_opportunity": "UNKNOWN",
+  "new_LP_calls": 0,
+  "new_source_invocations": 0,
+  "new_python_per_copy": 12,
+  "old_python_per_copy": 722,
+  "package_completion": {
+    "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/package_bash/package_completion.json",
+    "bytes": 403,
+    "sha256": "fab9e41f8d17820f9cc363b1336f80d6c7ff7d41080c8f6ca91633e03399dda8"
+  },
+  "package_result": {
+    "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/package_bash/package_test_result.log",
+    "bytes": 52,
+    "sha256": "1b3fc2c696bce98feb3a8f0e35f39cf455d83be2451cdb9e784ccc41d6ebb432"
+  },
+  "all_package_tests": 791,
+  "preparation_failures": {
+    "path": "/home/j/ws_aruco_landing/build/contact_current_contraction_support_audit_20261025/preparation_failures.json",
+    "bytes": 485,
+    "sha256": "4872bcf0223be5ce3ad608779801cf7161b10fdd0fd6f71df0e2f4de4609f90c"
+  },
+  "full_source_native60_scope_pending_user_clarification": true,
+  "source_gate_pass": false,
+  "adoptable": false,
+  "full_offline_goal_pass": false,
+  "publication_ms": null,
+  "handover_ms": null,
+  "adoption_ms": null,
+  "old_window_160ms_hypothetical_after50ms_110ms_and_cost_STOP_preserved": true
+}
