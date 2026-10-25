@@ -2600,3 +2600,20 @@ a25eda8后继续按代码前冻结CONTACT_CAUSAL_CERTIFICATE_LIFECYCLE_PREFLIGHT
 两最终独立源码复制报告各12125528B/SHA5f022e8b5f836b8f814ce9578dea863ed8ba0e55814aaeca963478ffc3d6d28d逐字节同，Popen禁/native0，含import/输入/生命周期/当前证书/编码fsync36.203631749/36.335348772s，非源或含进程退出父钟。首次两报告12123297B/6b1f3eec…faa82，补24actual身份核后除新增身份表外所有数学/生命周期内容相同；原报告/源码和代码前错误合同/初次测试失败均保留。实际后数学源码不变，只加实际夹具/4回归。两交付复制各18新Python及363+207+23/26/42/26=687旧Python、原三包等效隔离生产树重新build/test/test-result791零错误失败跳过，所有作业终态；2582初始保护文件中仅显式文档更新，旧共享C++/默认读者/输入/CSV/失败/冻结baseline不改。全部复现/日志/外置证据见CONTACT_CAUSAL_CERTIFICATE_LIFECYCLE_PREFLIGHT_VALIDATION/EVIDENCE_INDEX，精确本地提交，不push/reset/clean/删除证据。
 
 本模块没有新窗口/源/控制运行；原同输入参考200cell数学run160ms、假定50ms后110ms及完整core85.295005/owner62.462777ms失败不变。旧1650 current支持和二次参考、1100不同方向端点/严格L、初始化/新P-RHS-cap/全部包络输出并未免费，原85%联合工作仍UNKNOWN，不能把物理函数裁剪和本次合法λ拼成通过源50ms的实测。唯一下一入口NEXT：先完成不预付旧current/参考的完整原因果查询与共同参考理论/BUILD，当前尚无新算法合同或代码，不延续已STOP复用变体。完整原因果50ms/初始化重捕获、真实发布/交接/采用钟和命令驱动状态可达性、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复及五场景/未见controller/失配非对齐/公平baseline仍未验收。原5m/30s/5mm/Tc100/39或42/solver/接触/GT及仅离线边界保持，不以预测中心/近甲板人工状态或长期WAIT/安全退出代成功，source/adoptable/fullgoal=false，算法失败非物理不可行证明。
+
+
+## 14.185 端点共同参考可严格搬移证明，但未延长160ms窗口、不能减少联合族工作
+
+01f13ab后先核status/branch/HEAD，旧检查点已提交而跳过重复；按代码前冻结CONTACT_CAUSAL_QUERY_REFERENCE_PREFLIGHT/BUILD新增test内标量C++参考核和独立Fraction/80位读者，不改共享C++/默认源/Axis/QuerySlot/solver，不重跑已STOP LP/producer。原input407112a9…ff0ca/map7f68ab15…127021、275P/105486保留行/内部稳定box/额外数学unitbox/171观测/spec/噪声频域先验不变，24actual对原索引b1f6ab1a…b8afa6a逐长度/SHA核，先重核原8ddbc0a8…39ed9全部1100端点/1088系数/24严格间隙/200cell/窗口/完整费用及STOP。
+
+从原两个端点误差区间加旧参考、外向得未减名义参考的原源坐标位置区间；该“绝对”不是世界系deck或实际UAV状态，沿原输入语义。固定binary64中点/割线生成a=0仿射名义参考，C++六轴--math-only标量probe与Python系数逐位同，probe始终source/adoptable/fullgoal=false。原q/行/λ不变、精确公共常数差搬移1100原行/full rhs/box残差证书及严格L，24精确gap不变，重新外向编码后过绝对1e−9和原relative门；不截负或用精确中点替实际发布系数。名义参考不是严格可行点或实际UAV状态。
+
+公平baseline由原current绝对p/v/a和J形成同一τ三次误差多项式，逐原200cell核端点/导数实根（80位区间sqrt），避免两个时间区间重复相加；原参考直接baseline包含于旧Taylor外包且仍110ms。候选保持原A/J，M=Aω²+|a_new|，前32cell逐叶物理弦/secant、后168cell联合Taylor，全部275模型、四球/脚点5mm/任务/Tc不改；裁剪与全叶200cell逐区间相等，重轴构建+评估仍993/913/951过25%门。原参考baseline/物理完整run110/160ms，新共同参考95/160ms，假定扣50ms后均110ms；新同参考数学增65ms过必要门，但没有把已有160ms窗口进一步延长，更没有实际采用/可达或接触证明。
+
+共同参考只平移公共常数，不改变端点/系数q或行矩阵/族投影。旧实际重轴端点+系数试算14255/13803/19267沿固定枚举义务保留，归功于参考减少0，不能满足≥85%联合机会；这些不是新实际trial/CPU，浮点变化对未来发现路径不作收益或计数保证。旧1650 current支持未必是新标量参考的输入，但原contract/cap/product/P-RHS、100pivot逐次认证、初始化/重捕获/必要输出未消失；不能删除整个predict调用或伪置current_ready_samples以授旧接口资格。因此reference-only完整性能路线在实现前已停止推广，有限读者不接新源/cal/controller，原core85.295005/owner62.462777ms成本失败保持，不能把标量核/函数裁剪与另一事务拼成50ms源计时。
+
+两组完整源码复制1173冻结文件逐SHA同，初始空最终build各1CTest/11GTest，实际前10Python；两报告各1973688B/SHA63f1b79b5845814a491bdc8ef3e253d8e35478698e47bfb13edc04ed0c9dfd1e逐字节同。包装器含import/输入/六轴标量C++probe/原全证明/新增数学/报告fsync31.839193983/31.943681452s，非源或含进程退出父钟；审计Popen禁止/LP0，标量子进程不是native solver。实际后冻结数学源码/ELF不变；工作区header仅精确补充Doxygen非法区间异常说明、运行token不变，另加15544B完整heave P/搬移证明/95与160ms边界夹具SHAdbb8739a…da88ab及测试。两交付复制各17Python、363+207+23/26/42/26/18=705旧Python及原三包重新build/test/test-result791零错误失败跳过，全作业终态。
+
+首次GTest同一行双异常宏label编译失败/未运行CTest，随后公开Interval被修改逆序与NaN时域的2个漏检先复现，再在新接口入口补完整字段检查；Python单端点列表被zip截断先留用例/旧源后加长度门。原日志/失败/旧源副本保留；旧回归包装器把skipped_revision用例名当跳过的误判保留，实际18全过，按末行OK复核并只补未运行目录。2591代码前保护中仅显式文档变动，旧共享C++/默认读者/CSV/原输入/失败/冻结baseline/外置证据不改；全部复现与清单见CONTACT_CAUSAL_QUERY_REFERENCE_PREFLIGHT_VALIDATION/EVIDENCE_INDEX，精确本地提交，不push/reset/clean/删除证据。
+
+唯一下一入口NEXT：先冻联合减少真实当前收缩与全局位置发现的完整原因果算法，待核同一次实际四系数返回的所属叶当前行集作为位置候选；不把返回证书当末基/严格点，不从档案预付P/λ/基/点，不漏逐pivot/native/phase或cap/RHS费用，尚无该新完整合同/代码或性能事实。完整源50ms含初始化更新重捕获/真实输出、真实观测发布交接采用钟/命令驱动状态可达性、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍待验收。原5m/30s/5mm/Tc100/39或42/solver/接触/GT及仅离线边界保持，source/adoptable/fullgoal=false；WAIT/拒绝COMMIT/安全退出不能代成功，算法失败非物理不可行证明。
