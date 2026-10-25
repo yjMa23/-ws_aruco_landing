@@ -2,7 +2,25 @@
 
 本文档是当前实现与验证边界的唯一事实源。未来工作见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)，控制与几何推导见[控制理论](LANDING_CONTROL_THEORY.md)。
 
-当前离线最新状态见§14.145及对应证据索引，唯一下一任务见NEXT开头。原叶内关联支持数学通过，但固定共享发现法访问与数学成本失败已STOP；源50ms、实际可采用窗口和命令plant接触驻留恢复未验收，完整Goal ACTIVE。
+当前运行安排已于2026-10-25按用户暂停后的指令改为有界离线闭环任务，唯一执行入口见NEXT开头。已验证事实：固定输入完整数学窗110→160 ms，但该方案完整core85.295005 ms成本门失败（§14.182）；同次所属叶行集的新候选窗口0 ms并STOP（§14.187）。旧完整因果源诊断仍超50 ms，真实采用/可达性与完整观测闭环未验收。已有名义precontact闭环和静态接触/连续驻留的条件性证据分别保留原适用范围（§14.56–14.65），不能称完整Goal通过。旧静态native60门不限制已获授权的新完整源计数；原数值门和完整50 ms要求保持。source/adoptable/fullgoal仍false。
+
+## 本轮Goal重定向与模块回归（2026-10-25）
+
+用户暂停旧Goal后，本轮已将NEXT、HANDOFF、根/包README及OPERATIONS统一到有界联合验收入口；未修改控制算法、模型、物理阈值或原失败证据。起点为`8b4c224`。本轮完整算法候选使用量 **0/2**，联合来源/窗口/实际采用验收 **NOT_RUN**；入口纠偏不赋予完整Goal资格。
+
+首次查看旧`build/aruco_precision_landing_cpp/runtime_control_ownership_state_machine_test`只列4例，未将旧缓存当作当前源码验收。随后使用仓库现有独立CMake入口从当前源码新建小范围ROS-free构建：
+
+```bash
+cmake -S src/aruco_precision_landing_cpp/test/runtime_control_ownership \
+  -B build/offline_goal_reorientation_20261025_8b4c224/ownership \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build build/offline_goal_reorientation_20261025_8b4c224/ownership -j2
+ctest --test-dir build/offline_goal_reorientation_20261025_8b4c224/ownership --output-on-failure
+```
+
+GCC11.4/GTest1.11下构建成功，1/1 CTest包装通过，XML明确记录**70 GTest、0失败/错误/禁用/跳过**（17+33+20）。报告：`build/offline_goal_reorientation_20261025_8b4c224/ownership/runtime_control_ownership_state_machine_test.xml`，SHA256=`f3544df435977a911b66644209c489ca3afae461a2f8194e040607f7ef66944b`。这是交接、首命令连续性、陈旧输入与恢复的软件合同回归；没有启动ROS节点/仿真或执行新完整来源/控制任务，不等于50 ms时效、实际着陆或完整离线通过。未重新执行已STOP的历史数值实验。
+
+本轮保留暂停后出现的`contact_working_set_native_offline`及配套未提交文档和原`stream_predictions.csv`，没有将其计入本轮候选通过。检查时/home与根分区仅有约410/324MB空闲，采用小范围独立构建，未清理或覆盖历史档案。此容量观察不属于算法失败或永久资源限制。
 
 ## 1. 系统目标
 
