@@ -1,8 +1,20 @@
 # 当前离线目标交接（2026-10-25）
 
-唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.174和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c/e6f0497/c5e6a33/ca28d94/d79fd83/3848039/d1f7fc0/0939051；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
+唯一当前入口：NEXT_DEVELOPMENT_PLAN开头；事实以SYSTEM §14.124–14.175和对应VALIDATION/EVIDENCE_INDEX为准。检查点已精确提交2608a82/0aad33c/3cbb98e/c042457/174a906/2157883/82c25c3/d111b28/270d7ff/ce817a4/c4193f1/943c8a1/90fbb91/9031135/0cf2204/9a03766/a8319c7/4416d51/6cac4ec/daa1533/3c4f881/ec3d5f8/1c0a555/644f14e/56cf2ef/5b1d61b/6fbaa60/27ba4d3/925f5da/91eed4f/90a6fe4/aae4a77/96fd383/5de1c62/b8a67ca/4919acf/f182f50/d6ae1b3/6f11c96/302eef8/6c8670d/17d676c/e6f0497/c5e6a33/ca28d94/d79fd83/3848039/d1f7fc0/0939051/aa3d758；后续已验收里程碑允许精确本地提交，不push/不删除证据。当前全部真实source/decode/reader均退出，无待轮询旧worker。
 
-最新原因果工作只读审计已终态（SYSTEM §14.174）：原47657记录/275当前P/3012分区帧与全部1929初始化步骤闭合，两份报告3270218B/SHA463e747e…1a7e。原193最后roll owner2/count3为95.515614ms>50，49/50ms前5/12和6/12；全部286 computed迟到/295父decode迟到和16次H0超50保留，新670/200cell未执行null，不能拼接另一支持cell25.346905ms当实测完整源。
+最新有限原因果成本诊断已终态（SYSTEM §14.175）：原源外置副本仅整数计时计数，无仓库共享C++/默认源/solver改动。唯一真实251/13进程exit0/零异常丢帧，原47657记录/275P/171样本/版本及全部251数值事件float bits同一，两复制报告10174498B/同SHAc0ee58da…de83f。当前1650查询/165native、系数1088/125native精确分清，原未记录96系数含1native，余166=165当前+1系数，不再猜分项。
+
+本次插桩关键roll owner1完整92.502072ms=.299702排队+79.967218工作+12.235152输出父解码。当前30.074866/系数22.717904ms，native prepare1.484732/solve26.022680/certify5.101032ms包含在support中；result_json1.261006/certificate8.277032/callback9.665162ms，emit5.832545已含callback，不能重复加。全部日志及后续传输免费仍worker60.764018ms，只是反事实账本非新运行或下界；停止日志/表示/准备分配微优化，转支持求解路径，不把不同旧95.515614ms与本次推统计加速。
+
+3012分区帧/1929初始化step/200..246失效及247..250新代全部保留，362 computed/367父decode超50、22次慢H0，startup19.381513/parent12666.145856/launcher12750.085812ms及原流24205564B完整付费。新frontier/merge/完整200cell未执行null，不计0，不授源/窗口/控制资格。
+
+两树21CTest/206GTest、最终24Python、旧9模块及全仓791零错误失败跳过。归档缺18CMake/2原fixture/481Python均从实际前固定Git91eed4f恢复、不替换原数值源；C++测试float宏类型修正和缺资料日志保留。首次launcher import失败尚无actual/worker/观测，增加禁止进程的导入单测/重冻runtime_repair后才一次真实251。初冻1224/13714保护身份、609修复文件及450仓库CPP/全部插桩CPP实际后同，1788B真实反例/STOP入口和全部原输入/失败/baseline/外置证据保持，所有作业终态，见CONTACT_CAUSAL_COST_DIAGNOSTIC_VALIDATION/EVIDENCE_INDEX。
+
+下一唯一入口NEXT：直接实施先冻CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK/BUILD，尚未代码/实测。原Session已有warm；只在旧槽路径不可用时，既有warm经当前完整P原prepare可行才选已有primal接口，否则旧回退，默认false不改旧行为，原100pivot/HPIPM100iter/1e−9/非负证书/失败门不变。先旧新单元/两树/791，再原最终275P/2738真实方向同冷槽成对原语门，质量1e−9/native50%/完整25ms父450ms全过后才另冻因果集成；该系数用最终current P，不冒称cap前旧RHS或与旧warm290比源速度。失败STOP不调参/重跑。完整源50ms/共同参考连续新窗与真实延迟采用/可达性/实际命令接触驻留恢复及五场景/未见controller/失配非对齐/baseline仍未验收，原物理/GT/仅离线与旧STOP保持，source/adoptable/fullgoal=false，不push/reset/clean/删证据。
+
+以下为历史交接，唯一当前任务见NEXT开头。
+
+历史原因果工作只读审计已终态（SYSTEM §14.174）：原47657记录/275当前P/3012分区帧与全部1929初始化步骤闭合，两份报告3270218B/SHA463e747e…1a7e。原193最后roll owner2/count3为95.515614ms>50，49/50ms前5/12和6/12；全部286 computed迟到/295父decode迟到和16次H0超50保留，新670/200cell未执行null，不能拼接另一支持cell25.346905ms当实测完整源。
 
 精确原调用义务1650当前+1088系数=2738，其中96系数无cap变化而未记录cap事件；总290native，余166不能整体称当前LP。关键roll owner2的29harmonic叶cap全覆盖，可推174当前/34native但时间仍null。冻结代码明确certificate_record先构造/更新emitted_rows、同步sink后才提交cap/RHS，延后构造不得读新版本；augmented_problem是const引用，不能假设完整P复制收益。现有数据不隔离出足够可消除成本，停止性能推广。
 

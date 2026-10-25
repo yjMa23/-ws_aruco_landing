@@ -2454,3 +2454,24 @@ d1f7fc0后按先冻CONTACT_SUPPORT_WORKSPACE_EXECUTION/BUILD实现test内score�
 下一CONTACT_CAUSAL_COST_DIAGNOSTIC/BUILD已实施前冻结，尚未代码/执行：原冻结源外置副本只加一次有界分段诊断，分当前/系数原r.total_s/native及result_json/certificate_record/同步callback/emit的wall/thread CPU，嵌套不相加，原12分区/周期/数学/物理/失败/完整251不改，父不发frontier/merge；原默认源仍STOP，不拿插桩速度授25/50ms或窗口资格，不调粒度/线程/门重跑。只有同次明确分段再冻一项有限源内方案，否则停止日志/表示优化，不能无限猜热点。
 
 完整源50ms所有初始化/更新/长失效重捕获/支持包络必要编码实际输出、及时可达采用新窗、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复、五场景/未见controller/失配非对齐/公平baseline仍未验收。新窗口/发布交接采用未执行null，旧110−假定50=60<Tc100，必要cell非完整可达可采用窗，source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT/仅离线及全部旧STOP不变，不以WAIT/安全退出代成功，算法失败非物理不可行证明。
+
+
+## 14.175 有限原因果分段保持原数值，支持求解主导，停止日志微优化
+
+aa3d758后先冻CONTACT_CAUSAL_COST_DIAGNOSTIC/BUILD，只在原源外置副本插入RAII wall/thread CPU整数ns和两原支持调用点计数/已有r.total_s整数累计；predict与初始化分列，binary64→ns位运算下取整每项累计误差小于调用数ns，不新增FP算术，源码数学插入可逐字节移除还原。仓库共享C++/默认源/solver不改，12分区/单线程/原周期/物理噪声频域先验/原求解profile保持，父不发frontier/merge/控制。
+
+唯一真实251/13进程exit0、零异常丢帧，原47657记录/275P/spec/171样本/版本、全部251数值事件/失败/代际逐类型/float bits同原，只排原封闭计算时钟/pid及新增诊断。两同算法复制报告10174498B/逐字节同SHAc0ee58da83fd1e4d23d422fe98a3f80d777d729e29235122469cce79f08de83f。193当前1650/165native、系数1088/125native，总2738/290；cap事件992/124，未记录96系数中1native，因此此前余166为165当前+1系数，现在有实际调用点证据，不回填另一运行成本。
+
+本次最后完成roll owner1/count3，完整92.502072ms=.299702排队+79.967218 receive→computed+12.235152 computed→父完整解码。原predict77.344261ms，当前支持30.074866/系数22.717904ms；native prepare1.484732/solve26.022680/certify5.101032ms包含在支持总时长中。result_json1.261006/certificate_record8.277032/callback体9.665162ms，event_emit5.832545ms已包含在callback，不能重复相加；worker尚未分解7.971248ms不称单一热点。snapshot在computed后、该包emit前，后续费用由真实父钟覆盖、未测子项保留null。
+
+支持总52.792770ms本身>50；仅已测JSON/证书/callback免费则完整仍73.298872ms，连其与后续传输都免费，worker仍60.764018ms>50。保持其它观测不变的反事实账本不是新运行/下界/资格；准备仅1.484732ms更不足解释缺口。故停止日志/表示/准备分配微优化，回到支持计算义务，不再加诊断/调codec或线程找热点。原旧95.515614ms和本次92.502072ms属不同执行，不推统计加速/分布/WCET，不拿插桩成绩授25/50ms源资格。
+
+所有3012分区帧/1929初始化step/完整重复Builder/200..246长失效/247..250新yaw代际保留；362 computed/367父decode超50、22次慢H0全留，startup19.381513/parent12666.145856/launcher12750.085812ms和24205564B原始压缩流/实际编码flush/fsync退出付费。新查询/merge/完整200cell未请求，钟null不记0；没有新窗口/交接/命令采用或接触结果。
+
+两树21CTest/206GTest、最终24Python、旧9模块及全仓三包791零错误失败跳过通过。新增8GTest覆盖四舍入/FE flags/CSR/errno、整数转ns/异常/phase恢复/嵌套/溢出/无native/未知输出，Fraction独立核13192位型全指数边界/符号/随机；SHA/唯一锚点/插入可逆/保护原输出/禁止Popen的运行导入及1788B真实反例防止漏样本或假资格。既有2/7维/原源/codec/非有限/错序错代/solver失败/超时/重捕获安全门保持；单元用既有合成native，读者自身零LP。
+
+归档运行源码仅存入口CMake，首次配置失败原留；按实际前Git91eed4f恢复18上游CMake与2旧矩阵/来源后完整旧测试通过，float宏混double测试编译错误改显式double数组。首次launcher在缺CPJ parser的import处退出，actual/worker/观测尚未开始；从同一Git补481缺Python，导入禁止进程单测通过、重冻runtime_repair后唯一真实251。全部116已有源/构建/fixture文件逐字节同两树通过版本，无数学/粒度/门变化或原源重跑。初冻1224文件/13714保护身份和609修复文件保留，实际后原数据/CPP/ELF/输入/证据同；450仓库C++/CMake及插桩CPP实际后全同，后置仅STOP/fixture/测试/只读分析/文档，所有作业终态，见CONTACT_CAUSAL_COST_DIAGNOSTIC_VALIDATION/EVIDENCE_INDEX，不push/reset/clean/删证据。
+
+下一CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK/BUILD已编码前冻结，尚未实施/实测：Session已有warm并非新池，只在原槽缓存/原primal候选不可用时，对既有warm_rows用原prepare在当前完整P数值复验，合格再交已有primal接口，默认false/原预算/证书/失败门保持。先单元/旧源安全/两树/791，再固定原最终275P/2738方向同冷槽成对必要门（1e−9质量/native50%/完整25ms父450ms），不得把最终current P上的系数方向当实际cap前旧RHS、与旧warm290比源速度，失败不调参重跑；过后才另冻原因果集成/新P物理重建及共同参考窗口资格。
+
+完整源50ms全部初始化/更新/长失效重捕获/支持包络必要编码输出、及时可达可采用新窗、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复、五场景/未见controller/失配非对齐/公平baseline仍待验收。旧110−假定50=60<Tc100，必要cell非完整可达采用窗，source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/solver/接触/GT/仅离线和旧STOP不变，不以WAIT/安全退出代降落成功，算法失败非物理不可行证明。

@@ -25,3 +25,9 @@ certificate_record先更新emitted_rows并构造原版本行池，sink同步完�
 任一数学/计数/身份/覆盖/时钟错误STOP，保留完整输入/差异/所有慢样本，不改计数粒度/owner数/线程/周期/精度/阈值或重跑找热点。诊断结束也不把原停止源恢复为合格。只据同一次明确分段和真实依赖冻结一项足够且有限的源内改动；若没有足够可消除工作，停止日志/表示优化方向，回到真实支持计算义务，不能无限诊断或微调。任何性能候选仍须事前理论/BUILD、旧源/安全门/两树/791、唯一原25/50ms及连续新窗/真实延迟可用长度全部验收；开发通过后另冻独立资格，已见仅回归。
 
 原约5m/30s/5mm/Tc100/39或42/100iter/1e−9/接触/GT合同不变。旧110−假定50=60<Tc100，当前必要cell不是完整可达可采用窗；源/采用/完整goal=false。真实四态交接/NMPC/实际命令原plant接触反弹连续驻留恢复、五场景/未见controller/失配非对齐/公平baseline仍待验收；仅离线、不SITL/Gazebo/实机/Land/Disarm，不push/reset/clean/删证据，不以WAIT/安全退出代降落成功。
+
+实施前测量细节：累计r.total_s及native子项时，按原binary64位型做整数运算精确下取整为ns，单调用量化误差小于1ns，累计误差界为该项调用数ns；不在被测数学路径新增浮点加法或改FP旗标。predict_bounds入口仅设恢复型phase标记，两个原调用点的预测/初始化计数分列；原Builder/prime的未覆盖内部LP时间仍未知，初始化全部原step与receive→computed保留，不能按predict计数代表初始化。owner_frame的诊断快照位于原computed之后、该控制包自身编码前；event emit与其他emit分列，callback含event emit不可相加，该包自身快照之后费用由父完整payload/解码及实际输出钟覆盖，不填免费0。
+
+## 当前验收状态
+
+唯一真实模型诊断已完成：原251/47657记录/275P全部数值与事件同一，当前1650/165native、系数1088/125native，两复制报告同SHAc0ee58da…de83f。关键分区同次support52.792770ms，全部已测日志与后续传输免费仍60.764018ms，停止日志/表示/准备分配优化；运行入口STOP，不重跑或调粒度。实际前归档依赖和pre-worker导入失败均保留，全部模型只运行一次，见[验证与证据](../results/CONTACT_CAUSAL_COST_DIAGNOSTIC_VALIDATION.md)。下一已先冻CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK，尚未代码/实测，不授源/窗口/闭环资格。
