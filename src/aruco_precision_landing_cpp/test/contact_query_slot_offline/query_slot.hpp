@@ -11,6 +11,7 @@ struct Result
   cached_basis_offline::Bound certificate;
   double upper{0.},check_s{0.},certify_s{0.},retighten_s{0.},total_s{0.};
   bool cached{false},used_fallback{false},backend_basis_prepared{false};
+  bool transfer_checked{false},transferred{false};double transfer_check_s{0.};
   std::size_t new_rows_checked{0};
   reoptimized_support_offline::Result fallback;
 };
@@ -41,10 +42,11 @@ public:
    * @brief 重用槽基，方向变化用可行顶点原始重优化，新面失效用原对偶重优化。
    * @param slot 0..21；前18个为未来导数/锚/符号，后4个为c/d系数方向；q仍须每次传入。
    * @param q n维有限方向；所有物理单位/参数坐标由调用者固定。
+   * @param feasible_transfer 默认false；原槽不可用时仅复验同一会话既有末基，合格交原始接口。
    * @return 稀疏证书或完整后端证书、缓存诊断和实际成本，非实际状态/可达性证明。
    * @throws invalid_argument 非法slot/q；认证或分配异常上抛，不生成无效有效值。
    */
-  Result support(std::size_t slot,const std::vector<double> & q);
+  Result support(std::size_t slot,const std::vector<double> & q,bool feasible_transfer=false);
   /**
    * @brief 从同一已构造问题的实际基行初始化槽，重新检查全部当前面。
    * @param slot 0..21；rows为n个稳定增广行索引，不传递旧数值最优或控制状态。

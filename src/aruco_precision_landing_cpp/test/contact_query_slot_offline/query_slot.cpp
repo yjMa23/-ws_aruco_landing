@@ -84,7 +84,7 @@ std::vector<double> Support::numeric_point(std::size_t slot) const
   if(!b.valid || b.checked!=augmented_.b.size() || b.primal.size()!=augmented_.columns || !b.primal.allFinite()) {return {};}
   return {b.primal.data(),b.primal.data()+b.primal.size()};
 }
-Result Support::support(std::size_t slot,const std::vector<double> & q)
+Result Support::support(std::size_t slot,const std::vector<double> & q,bool feasible_transfer)
 {
   if(slot>=slots_.size() || q.size()!=static_cast<std::size_t>(augmented_.columns) ||
     !std::all_of(q.begin(),q.end(),[](double v) {return std::isfinite(v);}))
@@ -119,8 +119,17 @@ Result Support::support(std::size_t slot,const std::vector<double> & q)
   // 新面可能切掉旧顶点；该方向的原基仍比另一槽的全局末基更适合作重优化候选。
   if(primal_candidate) {out.fallback=solver_.support_primal_candidate(q,b.rows);}
   else {
-    if(b.valid) {solver_.use_basis_candidate(b.rows);}
-    out.fallback=solver_.support(q);
+    Basis transferred;
+    if(feasible_transfer) {
+      const auto check=Clock::now();out.transfer_checked=true;
+      out.transferred=prepare(transferred,solver_.warm_rows());out.transfer_check_s=seconds(check);
+    }
+    // 数值全行可行只选择已有原始路径；返回仍按当前原行与box外向认证。
+    if(out.transferred) {out.fallback=solver_.support_primal_candidate(q,transferred.rows);}
+    else {
+      if(b.valid) {solver_.use_basis_candidate(b.rows);}
+      out.fallback=solver_.support(q);
+    }
   }
   out.certificate=out.fallback.certificate;out.upper=out.fallback.final_bound;
   if(out.fallback.backend_attempted && out.fallback.backend.valid) {

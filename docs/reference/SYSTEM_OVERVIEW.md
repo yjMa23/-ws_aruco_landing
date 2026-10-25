@@ -2475,3 +2475,18 @@ aa3d758后先冻CONTACT_CAUSAL_COST_DIAGNOSTIC/BUILD，只在原源外置副本�
 下一CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK/BUILD已编码前冻结，尚未实施/实测：Session已有warm并非新池，只在原槽缓存/原primal候选不可用时，对既有warm_rows用原prepare在当前完整P数值复验，合格再交已有primal接口，默认false/原预算/证书/失败门保持。先单元/旧源安全/两树/791，再固定原最终275P/2738方向同冷槽成对必要门（1e−9质量/native50%/完整25ms父450ms），不得把最终current P上的系数方向当实际cap前旧RHS、与旧warm290比源速度，失败不调参重跑；过后才另冻原因果集成/新P物理重建及共同参考窗口资格。
 
 完整源50ms全部初始化/更新/长失效重捕获/支持包络必要编码输出、及时可达可采用新窗、四态交接Terminal NMPC实际命令原plant接触反弹连续驻留恢复、五场景/未见controller/失配非对齐/公平baseline仍待验收。旧110−假定50=60<Tc100，必要cell非完整可达采用窗，source/adoptable/fullgoal=false；原约5m/30s/5mm/Tc100/39或42/solver/接触/GT/仅离线和旧STOP不变，不以WAIT/安全退出代降落成功，算法失败非物理不可行证明。
+
+
+## 14.176 当前P可行基回退仍失败：质量变宽、冷基线超时与完整成本全保留
+
+88a49de后按先冻CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK/BUILD实现test-only QuerySlot显式默认false参数。仅自身缓存/原primal路径不可用时，对同一Session既有warm_rows用原prepare完整当前P复验，有限/满秩/原numeric1e−9可行才交已有primal接口，否则原回退；没有新池/扫其它槽，不改原约束/单位盒/100pivot/ROBUST HPIPM100iter/四1e−9/失败锁存/FP/生产或控制资格。
+
+原193完整275P/105486行/spec/171样本/噪声频域先验/参考1009.65重新绑定同SHA407112a9…ff0ca。固定每模型冷槽系数4向+当前6向要求2738，系数也用最终current P，明确非原因果cap前旧RHS、不与旧warm290比加速。默认模式原CPU1s终止exit−9，2472完整query后truncated payload/原5046272B流保留；完整native/core未知null、前缀1073次native，父1019.296717ms。候选2738完成/513native/2738检查2097转移，完整core649.204558ms>25、父668.643237>450；父含导入/配对输出/退出1699.814932ms。没有续跑基线/删慢样本/调预算或重测。
+
+两份同算法隔离独立Fraction+80位报告各3342790B/同SHAc50c80d57574888d6a91d6ea22e3f9ea14d7fa5998a698a490b52449f958ba6b，全部5210完整记录当前原行非负消费乘子/full rhs/box外向残差/原方向/版本/预算有效，但完整成对pass_math=false/complete_pair=false。共同2472前缀36个新U超原相对1e−9质量门；首query45/model5差2.4953567573371416e−8，最大query849/model85差2.0405907382760324e−7。有效外界仍非紧致性成功，native50%完整门null，不以截负巨大界、前缀、数值停机或调用减少授成功。固定候选STOP/CLI锁定，不调warm/槽/行/秩/精度/预算/线程/门或重跑、不接源/cal/controller。
+
+两树35CTest/340GTest、14新Python、各13旧证书模块363/11旧源模块207项、全仓三包791零错误失败跳过。2/7维自身优先/跨方向可行转移/append与RHS全行重验/非法输入原子性/对象隔离/defaultfalse差分及旧源stale/nonfinite/错序错代/solver失败/超时/恢复门保持。16384B真实完整P/query45/两个实际证书与停止摘要夹具防止过拟合门/null当0/截断漏记/模块通过冒充源通过。
+
+事前1102冻结文件/600仓库CPP及14472旧保护身份留存。GTest同一行两个throw宏编译错误、首次缺lib路径、全仓未source导致ament导入失败均保留，修正测试/原环境后通过。初冻copyfile漏执行位，execve在任何模型/查询前失败，0B空流和原失败副本保留；copy2同SHA建立runtime_ready、核X_OK后才唯一真实成对。读者后置增加CPU截断完整前缀处理而不改原proof/门/数据；C++/ELF实际后同，后置仅读者失败语义/STOP/夹具测试/只读账本/文档，见CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK_VALIDATION/EVIDENCE_INDEX，所有作业终态，精确本地提交不push/reset/clean/删证据。
+
+下一CONTACT_SUPPORT_WIDENING_AUDIT/BUILD已代码前冻结，尚未实施：只读36实际差异，精确拆分及稀疏满秩基的全行KKT核对，保留未知/截断null，不调用LP或给该候选换warm补救。新完整连续窗/观测发布/交接/命令采用未执行null，旧110−假定50=60<Tc100，source/adoptable/fullgoal=false。完整源50ms所有初始化/更新/长失效恢复/支持包络必要输出、及时可达可采用窗、实际四态交接Terminal NMPC命令原plant接触反弹连续驻留恢复及五场景/独立未见controller/失配非对齐/公平baseline仍未验收，原约5m/30s/5mm/Tc100/39或42/solver/接触/GT与仅离线保持，不以WAIT/安全退出代成功，算法失败非物理不可行证明。

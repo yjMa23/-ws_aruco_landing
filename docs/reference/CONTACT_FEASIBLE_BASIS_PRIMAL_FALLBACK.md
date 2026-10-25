@@ -21,3 +21,5 @@ query_slot::Support已为22槽各保存基，内部Session本来就有全局warm
 该门通过也仅允许另冻一项真正原因果集成协议：原实际观测/Builder/逐帧append/所有cap前后RHS版本/初始化及长失效重捕获必须全部付费；新增基只来自该实际对象的历史查询，全部源/必要新查询/连续包络/编码实际输出观测→发布50ms与完整链另计。若新求解得到不同的有效cap/RHS，须按原物理推导逐步独立重建新P，不能拿旧275散列冒充新源验证或事后放宽门；正式未见协议须开发通过后再冻结，已见只回归。完整连续窗必须与baseline在同输入/共同事前固定参考/时间/5mm/Tc100物理门下比较，包含真实发布/交接/命令采用延迟与当前状态可达性；未执行保持null，不能以primitive门替代新窗改善。
 
 原约5m/30s/5mm/Tc100/39或42/solver/接触/GT合同保持。旧110−假定50=60<Tc100，原source/adoptable/fullgoal=false；实际命令四态交接/NMPC/原plant接触反弹连续驻留恢复、五场景/未见controller/失配非对齐/公平baseline仍未验收，不以WAIT/安全退出代成功。仅离线、不SITL/Gazebo/实机/Land/Disarm，不push/reset/clean/删证据。
+
+执行后状态（2026-10-25）：必要事务已经完成并STOP；候选649.204558ms>25、共同前缀36个U超原质量门，冷基线原CPU1s终止/缺尾null，不重跑。全部完整输出证书有效不代表完整成对通过；见CONTACT_FEASIBLE_BASIS_PRIMAL_FALLBACK_VALIDATION/EVIDENCE_INDEX。原算法/源/窗口及完整目标未获资格，下一仅做先冻有限只读变宽审计。
