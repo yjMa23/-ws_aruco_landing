@@ -1,5 +1,11 @@
 # 移动船舶无人机自主降落系统总览
 
+## 当前事实：新 STATIC Goal 资源预检受阻（2026-10-28）
+
+用户已采用新的观测闭环与同版本严格时序 Goal，最小接线、因果传感器适配和 test-only 零计算时延诊断已获授权；旧 BLOCKED_ALGORITHM_DECISION 不阻止这些工作，性能候选仍已用1/2、剩余1。首次只读预检核同 feature/predictive-landing-window / bab6dbb95546d6cec0108e232dea0f9b84f342a8，保留全部既有 dirty、原型、CSV及失败。当前 /home 仅约66.5 MiB、根分区约28.7 MiB，无其他可用持久数据分区，结论 **BLOCKED_STORAGE**。未启动新构建、STATIC任务或严格时序运行，8小时预算与0/3功能尝试尚未起计。详细实测容量、规划估算与未运行字段见[资源预检](../results/OBSERVATION_DRIVEN_STATIC_STORAGE_PREFLIGHT.md)。
+
+本次仅更新执行入口和预检记录，没有新增算法/轨迹/控制资格。offline_static_diagnostic_complete=false、offline_static_functional_pass=null、strict_timing_run_complete=false、static_realtime_gate_pass=null，capture/first_contact/continuous_dwell均null/NOT_RUN；full_offline_goal_pass=false。下面2026-10-26及更早的停止记录保留历史作用域，不覆盖本次授权；剩余工作见NEXT顶部。
+
 本文档是当前实现与验证边界的唯一事实源。未来工作见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)，控制与几何推导见[控制理论](LANDING_CONTROL_THEORY.md)。
 
 当前运行安排已于2026-10-25按用户暂停后的指令改为有界离线闭环任务，唯一执行入口见NEXT开头。已验证事实：固定输入完整数学窗110→160 ms，但该方案完整core85.295005 ms成本门失败（§14.182）；同次所属叶行集的新候选窗口0 ms并STOP（§14.187）。旧完整因果源诊断仍超50 ms，真实采用/可达性与完整观测闭环未验收。已有名义precontact闭环和静态接触/连续驻留的条件性证据分别保留原适用范围（§14.56–14.65），不能称完整Goal通过。旧静态native60门不限制已获授权的新完整源计数；原数值门和完整50 ms要求保持。source/adoptable/fullgoal仍false。
