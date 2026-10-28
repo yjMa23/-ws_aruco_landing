@@ -1,5 +1,15 @@
 # 观测驱动 STATIC Goal：资源预检
 
+## 更新：授权清理后可继续（2026-10-28）
+
+用户已明确授权删除下载目录的 Anaconda、ChatGPT、飞书、WPS 四个安装包及桌面 Windows Isaac Sim 5.1.0 目录。已删除并核对目标全部不存在，实测释放17,971,318,784字节（16.74GiB）；之前可再生成缓存清理约1.23GiB。没有删除或移动旧实验/项目证据。收据保存在 `build/storage_cleanup_20261028/approved_deletion_receipt.json` 和 `cache_receipt.json`。
+
+复查按现有无损流式日志布局采用12GiB经验规划，并强制持久输出8GiB、验证暂存2GiB、可用余量2GiB的提前停止门；不把该估算当严格最坏压缩保证。原50GiB建议来自重复展开请求JSON的布局，保留下文作为首次阻塞历史，不再作为当前硬门。参考既有3005帧完整wire348,974,852字节、decoded606,234,636字节，以及四次actual-period任务2GB规划；本轮另留完整来源/失败/构建余量。
+
+本次写入/fsync/readback预检PASS，全部新输出和TMPDIR固定在 `/home/j/ws_aruco_landing/build/contact_observed_static_20261028`。预检可用18,892,931,072字节（17.60GiB）；根分区仅25,387,008字节，不能承载新构建/临时文件。8小时开始 `2026-10-28T15:47:15.145692+00:00`，截止 `2026-10-28T23:47:15.145692+00:00`；身份及预算在该目录 `preflight.json`。预检时功能0/3、严格0/1，未授功能/时序资格。后续实际次数与停止状态见[本轮诊断](OBSERVATION_DRIVEN_STATIC_DIAGNOSTIC.md)。接线与验证见[执行合同](../plans/OBSERVATION_DRIVEN_STATIC_EXECUTION.md)。
+
+## 首次阻塞历史
+
 日期：2026-10-28（Asia/Shanghai）。结论：**BLOCKED_STORAGE**。这是本 Goal 首次资源阻塞记录，Goal 尚未完成；未调用暂停或完成。未启动计算，工作预算未开始，功能任务0/3、严格任务0/1。
 
 ## 当前身份与授权

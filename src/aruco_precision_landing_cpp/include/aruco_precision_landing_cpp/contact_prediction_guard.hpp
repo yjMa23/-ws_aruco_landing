@@ -5,6 +5,7 @@
 
 #include <array>
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include "aruco_precision_landing_cpp/contact_uncertainty_tightening.hpp"
 #include "aruco_precision_landing_cpp/deck_motion_estimator.hpp"
@@ -18,15 +19,16 @@ enum class ContactPredictionClock {kUnknown, kSynthetic, kRos};
 enum class ContactPredictionFrame {kUnknown, kLocalNed, kFrozenUavBodyOriginNed};
 /** @brief 已有证据的覆盖语义；marginal origin不是联合trajectory/contact资格。 */
 enum class ContactPredictionScope
-{kNotCalibrated, kKnownSyntheticDeterministic, kEmpiricalMarginalOrigin, kSimulationJointContinuous};
+{kNotCalibrated, kKnownSyntheticDeterministic, kEmpiricalMarginalOrigin, kSimulationJointContinuous, kOfflineBoundedContinuous};
 /** @brief 明确区分离线开发和runtime；目前全部runtime joint/execution资格为空。 */
 enum class ContactPredictionPurpose
-{kOfflineKnownSynthetic, kRuntime, kOfflineSimulationJoint, kOfflineObservedNominal};
-/** @brief 两个仿真消费用途共用原source验证；名义用途不使用统计预测误差集合。 */
+{kOfflineKnownSynthetic, kRuntime, kOfflineSimulationJoint, kOfflineObservedNominal, kOfflineObservedBounded};
+/** @brief 显式仿真消费用途；bounded由独立动态凭证验证，nominal仅用于原统计名义对照。 */
 constexpr bool contact_prediction_uses_simulation_source(ContactPredictionPurpose purpose)
 {
   return purpose == ContactPredictionPurpose::kOfflineSimulationJoint ||
-         purpose == ContactPredictionPurpose::kOfflineObservedNominal;
+         purpose == ContactPredictionPurpose::kOfflineObservedNominal ||
+         purpose == ContactPredictionPurpose::kOfflineObservedBounded;
 }
 /** @brief 仿真统计集合的声明域；exact image-time odometry不代表真实状态资格。 */
 enum class ContactPredictionDomain {kUnknown, kCanonicalSimulationExactOdometry};
@@ -103,6 +105,15 @@ struct ContactPredictionPacket
   bool tail_or_ood{false};
 };
 
+/**
+ * @brief 可信离线loader提供的当次完整来源凭证验证器，不能由packet布尔值替代。
+ * @param packet 待消费的immutable候选；reason可返回具体身份/集合证明失配。
+ * @return 仅已独立验证的当前receipt与全部packet字段一致为true；异常也清缓存拒绝。
+ * @note 仅kOfflineObservedBounded可传入；不授runtime或真实控制采用资格。
+ */
+using ContactOfflinePredictionValidator =
+  std::function<bool(const ContactPredictionPacket &, std::string * reason)>;
+
 /** @brief 单次区间请求；execution仅使用UAV/控制/physics/运动界，其deck字段由packet替换。 */
 struct ContactPredictionUse
 {
@@ -168,12 +179,14 @@ public:
   static constexpr double kSimulationJointMinimumPositionRadiusM = 0.05199825531284588;
   /**
    * @brief 创建明确epoch/domain/purpose；新仿真域只登记已独立验证的唯一derived proof。
-   * @param expected_derived_proof_sha256 已验证loader显式传入的proof身份；旧域必须为空。
+   * @param expected_derived_proof_sha256 统计loader显式传入的proof身份；其他域必须为空。
+   * @param offline_validator bounded用途必须提供的真实动态凭证核验；其他用途必须为空。
    * @throws std::invalid_argument epoch/clock/purpose/proof非法；不读取文件或产生控制副作用。
    */
   ContactPredictionGuard(
     std::uint64_t epoch, ContactPredictionClock clock, ContactPredictionPurpose purpose,
-    std::string expected_derived_proof_sha256 = {});
+    std::string expected_derived_proof_sha256 = {},
+    ContactOfflinePredictionValidator offline_validator = {});
   /**
    * @brief 逐字段核对同源nominal节点；新仿真域用与prepare相同的NED→deck方向。
    * @return 仅数值身份相同为true，旧known域保持forward-exact；不证明scope或COMMIT资格。
@@ -214,6 +227,7 @@ private:
   ContactPredictionClock clock_{ContactPredictionClock::kUnknown};
   ContactPredictionPurpose purpose_;
   std::string expected_derived_proof_sha256_;
+  ContactOfflinePredictionValidator offline_validator_;
   double last_now_s_{0.0};
   bool clock_fault_{false};
   std::optional<ContactPredictionPacket> packet_;

@@ -1,0 +1,47 @@
+"""Generate the live task without compiling or running a full mission."""
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+
+
+class ObservedHarnessTest(unittest.TestCase):
+    def test_final_adapter_preserves_protected_parent_and_physical_chain(self):
+        emitter = HERE / 'emit_observed_harness.py'
+        self.assertTrue(emitter.is_file(), 'observed task adapter is missing')
+        original = HERE.parent / 'contact_common_mission_offline/contact_common_mission_test.cpp'
+        before = original.read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            subprocess.run([sys.executable, str(emitter), directory,
+                            str(ROOT / 'build/contact_normal_slew_mpc_20261016/frozen_inputs.json')], check=True)
+            generated = Path(directory) / 'observed_static_test.cpp'
+            code = generated.read_text()
+            self.assertEqual(original.read_bytes(), before)
+            manifest = json.loads((Path(directory) / 'observed_harness_generation.json').read_text())
+            self.assertEqual(manifest['generated_sha256'], hashlib.sha256(generated.read_bytes()).hexdigest())
+            self.assertIn('contact_trace.step(x,cache,old,time,dt,adopted', code)
+            self.assertNotIn('SOURCE_PROOF_NOT_REGISTERED', code)
+            self.assertIn('proof_loader.verify(frame)', code)
+            self.assertIn('warmup.observe(frame.at("observation"))', code)
+            self.assertNotIn('advance(end,"SOURCE_WARMUP_HOLD")', code)
+            self.assertIn('live_source.step(cycle,body->position_ned_m,body->velocity_ned_mps,journal)', code)
+            entry = code[code.index('TEST(ObservedStaticMission, CausalDiagnostic)'):]
+            self.assertNotIn('window_test::input', entry)
+            self.assertIn('common_mission(0,3,{},0,ContactPredictionPurpose::kOfflineObservedBounded)', entry)
+            self.assertIn('proof_loader.validator()', code)
+            solver = (Path(directory) / 'terminal_nmpc_solver.cpp').read_text()
+            self.assertIn('return !std::isfinite(elapsed_s) || elapsed_s < 0.0;', solver)
+            self.assertIn('attempt.elapsed_s = std::chrono::duration<double>(stop - start).count()', solver)
+            self.assertIn(' || elapsed_s > kDevelopmentDeadlineS',
+                          (HERE.parent.parent / 'src/terminal_nmpc_solver.cpp').read_text())
+
+
+if __name__ == '__main__':
+    unittest.main()

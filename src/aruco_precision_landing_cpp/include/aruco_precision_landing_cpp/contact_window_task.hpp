@@ -76,11 +76,13 @@ class ContactWindowTask
 public:
   /**
    * @brief 验证显式offline策略并创建同purpose/proof独占binder；默认known域不变。
+   * @param offline_validator 仅bounded离线用途的真实当次receipt验证；旧调用保持空。
    * @throws 非法策略/epoch/purpose/proof或backend缺失抛异常，无控制副作用。
    */
   ContactWindowTask(std::uint64_t epoch, ContactWindowPolicy policy,
     ContactPredictionPurpose purpose = ContactPredictionPurpose::kOfflineKnownSynthetic,
-    std::string expected_derived_proof_sha256 = {});
+    std::string expected_derived_proof_sha256 = {},
+    ContactOfflinePredictionValidator offline_validator = {});
   /**
    * @brief 共同当前输入搜索最多20个T；默认1s门，显式延迟采用原50ms门。
    * @param owner 首次调用绑定的唯一串行本地owner，须存活到任务结束；更换实例中止并撤销两者。

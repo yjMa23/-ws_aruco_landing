@@ -39,10 +39,11 @@ ContactWindowPolicy checked(ContactWindowPolicy p)
 }
 }
 ContactWindowTask::ContactWindowTask(std::uint64_t epoch, ContactWindowPolicy policy,
-  ContactPredictionPurpose purpose, std::string expected_derived_proof_sha256)
+  ContactPredictionPurpose purpose, std::string expected_derived_proof_sha256,
+  ContactOfflinePredictionValidator offline_validator)
 : policy_(checked(std::move(policy))), purpose_(purpose),
   expected_derived_proof_sha256_(std::move(expected_derived_proof_sha256)),
-  binder_(epoch, purpose_, expected_derived_proof_sha256_), epoch_(epoch) {}
+  binder_(epoch, purpose_, expected_derived_proof_sha256_, std::move(offline_validator)), epoch_(epoch) {}
 
 bool ContactWindowTask::advance(const RuntimeClock & c, bool new_tick)
 {

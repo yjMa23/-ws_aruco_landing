@@ -1,0 +1,10 @@
+add_executable(observed_static_receipt_guard_test
+  "${CMAKE_CURRENT_LIST_DIR}/receipt_guard_test.cpp")
+target_link_libraries(observed_static_receipt_guard_test PRIVATE contact_window_math GTest::gtest_main)
+set_target_properties(observed_static_receipt_guard_test PROPERTIES BUILD_RPATH "${NORMAL_RPATH}")
+add_test(NAME observed_static_receipt_guard_test COMMAND observed_static_receipt_guard_test)
+
+add_executable(observed_static_receipt_adapter_probe
+  "${CMAKE_CURRENT_LIST_DIR}/receipt_adapter_probe.cpp")
+target_link_libraries(observed_static_receipt_adapter_probe PRIVATE contact_window_math)
+set_target_properties(observed_static_receipt_adapter_probe PROPERTIES BUILD_RPATH "${NORMAL_RPATH}")

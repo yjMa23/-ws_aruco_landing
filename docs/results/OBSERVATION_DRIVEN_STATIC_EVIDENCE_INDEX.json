@@ -1,0 +1,237 @@
+{
+  "schema": "observed-static-stage-evidence-v1",
+  "repository": "/home/j/ws_aruco_landing",
+  "branch": "feature/predictive-landing-window",
+  "runtime_base_head": "ce1d512e8cb445138dc5d71bdd0a41f421558a82",
+  "diagnostic_runtime_binary_sha256": "bf52d2a406010c92182dd270e674e2f6344d317090cfbf326130c5cc91e5e8c1",
+  "functional_attempts_used": 2,
+  "functional_attempt_limit": 3,
+  "strict_attempts_used": 0,
+  "stop_status": "BLOCKED_NUMERICAL_SOURCE",
+  "offline_static_diagnostic_complete": true,
+  "offline_static_functional_pass": false,
+  "strict_timing_run_complete": false,
+  "static_realtime_gate_pass": null,
+  "static_realtime_gate_status": "NOT_RUN",
+  "capture_pass": false,
+  "first_contact_window_pass": false,
+  "continuous_dwell_pass": false,
+  "physical_stage_status": "NOT_REACHED",
+  "diagnostic_command_applied_count": 114,
+  "qualified_command_adopted_count": 0,
+  "first_blocker": "GLOBAL_ENDPOINT_NOT_TIGHT",
+  "full_offline_goal_pass": false,
+  "source": {
+    "count": 115,
+    "mean_ms": 3594.3771313652173,
+    "p95_ms": 27187.6358484,
+    "p99_ms": 28137.60031068,
+    "max_ms": 58922.389462,
+    "miss_50ms": 15
+  },
+  "nmpc": {
+    "status": "NOT_REACHED",
+    "count": 0,
+    "mean_ms": null,
+    "p95_ms": null,
+    "p99_ms": null,
+    "max_ms": null,
+    "miss_50ms": 0,
+    "request_file_count": 0,
+    "result_file_count": 0,
+    "related_event_count": 0
+  },
+  "whole": {
+    "count": 115,
+    "mean_ms": 3646.0794268521727,
+    "p95_ms": 27247.620555999998,
+    "p99_ms": 28196.76588542,
+    "max_ms": 58979.940947999996,
+    "miss_50ms": 115
+  },
+  "model_duration_s": 5.7,
+  "model_frames": 115,
+  "actual_plant_steps": 5700,
+  "independent_maximum_state_error": 5.655198531684391e-16,
+  "source_verified_ticks": [
+    100,
+    113
+  ],
+  "failed_source_tick": 114,
+  "source_failure_qualification_granted": false,
+  "original_global_tightness_threshold": 1e-09,
+  "failed_certified_gap": 1.2588249941134638e-09,
+  "original_algorithm_candidates_used": 1,
+  "original_algorithm_candidate_limit": 2,
+  "strict_implementation_status": "NOT_ENABLED_REQUIRES_FUNCTIONAL_PASS",
+  "timing_quantile_definition": "numpy.quantile linear; independent failure reader also retains distinct nearest-rank values",
+  "reporting_erratum": "Original diagnostic run_summary conservatively wrote static_realtime_gate_pass=false despite strict NOT_RUN. Raw evidence is unchanged. Delivery reader/index use null/NOT_RUN; runner future diagnostic summaries corrected with red/green six-test fixture regression. No strict task occurred.",
+  "verification": {
+    "isolated_build_and_ctest": "9/9 suites PASS in bounded_final_small_tests.log",
+    "final_precontact_reader": "11/11 unit tests PASS; actual115 frames/5700 steps independently replayed",
+    "reporting_fix": "red failure retained, then6/6 runner fixtures PASS",
+    "review": "One P2 unrun-strict summary issue corrected; no remaining confirmed high/medium finding within reviewed paths. Unreached terminal/contact/strict behavior not validated."
+  },
+  "artifacts": [
+    {
+      "path": "build/contact_observed_static_20261028/preflight.json",
+      "bytes": 699,
+      "sha256": "87b20ebb284953843545f7ce090a1e0b672c417afb4259048c0a3883413f6f8e"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/configure_argv.json",
+      "bytes": 1717,
+      "sha256": "fdec49f0d7623b70086c44418ac393214f533dbc50d98cd4464978521849164f"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/attempts.jsonl",
+      "bytes": 408,
+      "sha256": "c89343de83f6453cd2c2cbd3f6b249cc18c9d3cc02a05cee92a7b60a5e151b09"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2_artifact_identity.json",
+      "bytes": 9639,
+      "sha256": "880570c0277b9e240525a5e433cee43ed16448d3382509bcfc98e1928b37e025"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/frozen_diagnostic_2.zip",
+      "bytes": 1834536,
+      "sha256": "3d0f14a74142443bbee5414df3410a512ef4cd98549e4ca258712b504fcecbeb"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/bounded_final_small_tests.log",
+      "bytes": 1623,
+      "sha256": "effb717fca04b915a341c9145a8f0676b3aacc87ba7641b974e79f05a051c120"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/bounded_final_small_tests_result.json",
+      "bytes": 2215,
+      "sha256": "4a3827272c99ac79c4d4b7e5cdfe637aea1d0c61b6feb27be2ca10822a0d663c"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/realtime_status_red.log",
+      "bytes": 746,
+      "sha256": "1e17a65d6d8b12bfe074dcdee72b82b0de10eb7421e49f7f34e275649f3075ef"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/realtime_status_green.log",
+      "bytes": 603,
+      "sha256": "1abbdcb61eaca46121d53f8521830cde6658600f4b9b6320160d0bbdbc62fa88"
+    },
+    {
+      "path": "build/storage_cleanup_20261028/approved_deletion_receipt.json",
+      "bytes": 798,
+      "sha256": "d4e53aab56fa032edbc6ae9dd6b3b076fd29f91e53e2d0b30c1f3196c4315e1f"
+    },
+    {
+      "path": "build/storage_cleanup_20261028/cache_receipt.json",
+      "bytes": 1926,
+      "sha256": "aa75ce8cdca1a70ca53c6641ed54dca0e8e8ffbf94cd7fbeaf3106ff9a3bec88"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/command.json",
+      "bytes": 2493,
+      "sha256": "b054d165c050d025cab1ca0ab8e94849a77e1287d2392a13cd59845564367feb"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/run_summary.json",
+      "bytes": 1393,
+      "sha256": "4c8c4edeba18b9dab6fdf90639517d0cec862eb025ff07247e32dec51d333101"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/runner_result.json",
+      "bytes": 545,
+      "sha256": "acac5c522459b775f1dc5322b5cac0e458d8fb907d680ffdc9d3ceccae54ea95"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/actual.log",
+      "bytes": 884,
+      "sha256": "6e12ce5a19c730df15b0ed6aaa4b75921e5860946b4b11ff4bbee1038eddf961"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/source_frames.jsonl",
+      "bytes": 330282,
+      "sha256": "d058b81e34320fdd9379bb5ce015e33c5914348ffa8bced92e4ddb4a596b0827"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/source_timing.jsonl",
+      "bytes": 12126,
+      "sha256": "67b368e91b304abfe86d41a2f201a04cf28b8cf58fc52ffe589fb9384321863b"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/proof_results.jsonl",
+      "bytes": 2863,
+      "sha256": "b5fb90b874b1189a65b202ea0595c7ee65a67e070479b721de56f50621746e17"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/method_3_scene_0_contact_input.json",
+      "bytes": 1152,
+      "sha256": "a41a2c920969096a17f173aa6a494a711f198b3b336b5e4d15447d54ade56578"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/method_3_scene_0_contact_summary.json",
+      "bytes": 1031,
+      "sha256": "7532b3ebf9e233756176f2f18688f34a96c05f9e9a9b22eac5bc3999855f8317"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/method_3_scene_0_contact_steps.jsonl",
+      "bytes": 25798875,
+      "sha256": "2f39795672383e0197b3237f60bd84213f53bb3300bdf765cd225185b106d981"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/method_3_scene_0_events.jsonl",
+      "bytes": 227612,
+      "sha256": "c16217dca3bbb326dac3e97b9719b81aee2cf5af63b78c02437bf50cbe089398"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/method_3_scene_0_contact_cycle_timing.csv",
+      "bytes": 9670,
+      "sha256": "5a1b3c24b3325216938e8b30f5c29744430fb874d6820e7fd3f8b1bea88e4d36"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/independent_precontact_final.json",
+      "bytes": 1534,
+      "sha256": "c2259716560caf3e21824ae98a7e057fa0d817a1c52dc15eaee1e4a9189a1776"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/source_failure_independent.json",
+      "bytes": 33581,
+      "sha256": "9b8c4db27b3b7bbd379342a2d1fb7a0081b3c7066ac0d5f84eef2082ed2f1d26"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_2/reader_tests_final.log",
+      "bytes": 110,
+      "sha256": "ce895947b8ffcb2e77addf8382970fd1c07ecab9486fbbfca209319a47c37f4f"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_1/command.json",
+      "bytes": 1819,
+      "sha256": "2acd0fa8f5dab812ec1ca01ac2192b8372a1896ff1e14c41808867c3b8c7fe08"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_1/run_summary.json",
+      "bytes": 1236,
+      "sha256": "4e9d662eb741fe4b6c2313efe8c78fd15734510dfd47ba478501ae04aa7082b0"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_1/independent_prefix_evaluation.json",
+      "bytes": 1384,
+      "sha256": "4ca6acb15da08689b505f84773375d00620d7c07c47b7bebf41f0823285262f4"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_1/source/frame_100/receipt_server_probe.json",
+      "bytes": 649371,
+      "sha256": "818d12300d39af1817f53b24ca50f2e19ba7b74ed3467f06a8facb9c7ef9fb4e"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_1/actual_saved_receipt_adapter.json",
+      "bytes": 711,
+      "sha256": "0d402975b52c9ee17432301ad3cb1d44dc04e41eb75420a922078b3254b8c91c"
+    },
+    {
+      "path": "build/contact_observed_static_20261028/diagnostic_1/saved_adapter_schema_failure.json",
+      "bytes": 321,
+      "sha256": "cb94f7ba7aea7ff13b4c77f669661501837f5ab81ef7cf5b2a3708142892643e"
+    }
+  ]
+}

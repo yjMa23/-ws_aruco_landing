@@ -21,10 +21,12 @@ Axis prepare(const Json & data,const Json & reference,double origin,double a,dou
 {
   mode();need(std::isfinite(origin)&&std::isfinite(a)&&std::isfinite(b)&&a>=0.&&a<b&&b<=1.&&data.at("observed")==origin);
   Axis out;out.axis=data.at("axis");need(out.axis>=0&&out.axis<6);out.origin=origin;out.a=a;out.b=b;out.mean=reference.at("curve").at("mean_pva").get<std::array<double,3>>();
+  const Json expected=data.value("expected_samples",Json(171));need(expected.is_number_integer());
+  const auto samples=expected.get<std::int64_t>();need(samples>=4&&samples<=601);out.samples=static_cast<std::size_t>(samples);
   need(reference.at("current_time")==origin&&reference.at("curve").at("kind")=="current_state_taylor");
   const auto & models=data.at("models");need(!models.empty()&&models.size()<=4096);
   for(const auto & m:models) {
-    need(m.at("axis")==out.axis&&m.at("observed")==origin&&m.at("samples")==171);const auto & j=m.at("spec"),&p=m.at("problem");c::Specification s;
+    need(m.at("axis")==out.axis&&m.at("observed")==origin&&m.at("samples")==out.samples);const auto & j=m.at("spec"),&p=m.at("problem");c::Specification s;
     s.channel=out.axis;s.harmonic=j.at("harmonic");s.first=j.at("first");s.reference=j.at("reference");s.offset=j.at("offset");s.amplitude=j.at("amplitude");s.frequency=j.at("frequency");s.radius=j.at("radius");s.product_factor=j.at("product_factor");s.scale=j.at("scale").get<std::vector<double>>();
     need(std::isfinite(s.first)&&std::isfinite(s.reference)&&std::isfinite(s.offset)&&std::isfinite(s.frequency)&&std::isfinite(s.radius)&&s.radius>=0.&&s.reference<=origin&&s.first<=origin);
     need((s.harmonic?s.scale.size()==7:s.scale.size()==2)&&p.at("columns")==s.scale.size()&&std::all_of(s.scale.begin(),s.scale.end(),[](double v){return std::isfinite(v)&&v>0.;}));

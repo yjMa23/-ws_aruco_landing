@@ -76,8 +76,9 @@ ContactPredictionUseResult failed(ContactPredictionStatus status, const std::str
 
 ContactPredictionGuard::ContactPredictionGuard(
   std::uint64_t epoch, ContactPredictionClock clock, ContactPredictionPurpose purpose,
-  std::string expected_derived_proof_sha256)
-: purpose_(purpose), expected_derived_proof_sha256_(std::move(expected_derived_proof_sha256))
+  std::string expected_derived_proof_sha256, ContactOfflinePredictionValidator offline_validator)
+: purpose_(purpose), expected_derived_proof_sha256_(std::move(expected_derived_proof_sha256)),
+  offline_validator_(std::move(offline_validator))
 {
   if (purpose != ContactPredictionPurpose::kOfflineKnownSynthetic &&
     purpose != ContactPredictionPurpose::kRuntime &&
@@ -85,11 +86,18 @@ ContactPredictionGuard::ContactPredictionGuard(
   {
     throw std::invalid_argument("invalid contact prediction purpose");
   }
-  if ((contact_prediction_uses_simulation_source(purpose) &&
+  const bool bounded = purpose == ContactPredictionPurpose::kOfflineObservedBounded;
+  if ((bounded && (clock != ContactPredictionClock::kSynthetic ||
+    !expected_derived_proof_sha256_.empty() || !offline_validator_)) ||
+    (!bounded && static_cast<bool>(offline_validator_)))
+  {
+    throw std::invalid_argument("bounded offline source requires its own dynamic receipt validator");
+  }
+  if (!bounded && ((contact_prediction_uses_simulation_source(purpose) &&
     (clock != ContactPredictionClock::kSynthetic ||
     !registered_simulation_derived_proof(expected_derived_proof_sha256_))) ||
     (!contact_prediction_uses_simulation_source(purpose) &&
-    !expected_derived_proof_sha256_.empty()))
+    !expected_derived_proof_sha256_.empty())))
   {
     throw std::invalid_argument("unregistered simulation derived proof or purpose/clock mismatch");
   }
@@ -191,7 +199,28 @@ ContactPredictionStatus ContactPredictionGuard::ingest(
   if (purpose_ == ContactPredictionPurpose::kRuntime) {
     return reject(ContactPredictionStatus::kScopeNotQualified, "runtime joint/execution qualification is empty", reason);
   }
-  if (contact_prediction_uses_simulation_source(purpose_)) {
+  if (purpose_ == ContactPredictionPurpose::kOfflineObservedBounded) {
+    if (p.simulation_domain != ContactPredictionDomain::kCanonicalSimulationExactOdometry ||
+      p.position_frame != ContactPredictionFrame::kLocalNed ||
+      !p.simulation_qualification_sha256.empty() || !p.simulation_derived_proof_sha256.empty())
+    {
+      return reject(ContactPredictionStatus::kScopeNotQualified,
+        "bounded offline source cannot reuse statistical proof or another input domain", reason);
+    }
+    std::string receipt_reason;
+    try {
+      if (!offline_validator_(p, &receipt_reason)) {
+        return reject(ContactPredictionStatus::kScopeNotQualified,
+          receipt_reason.empty() ? "current bounded source receipt rejected" : receipt_reason, reason);
+      }
+    } catch (const std::exception & error) {
+      return reject(ContactPredictionStatus::kScopeNotQualified,
+        std::string("bounded source receipt verification failed: ") + error.what(), reason);
+    } catch (...) {
+      return reject(ContactPredictionStatus::kScopeNotQualified,
+        "bounded source receipt verification raised an unknown exception", reason);
+    }
+  } else if (contact_prediction_uses_simulation_source(purpose_)) {
     const bool singer = expected_derived_proof_sha256_ == kSingerJointDerivedProofSha256;
     const bool selected = expected_derived_proof_sha256_ == kSelectedProcessNoiseDerivedProofSha256;
     if ((singer || selected) && purpose_ != ContactPredictionPurpose::kOfflineSimulationJoint) {
@@ -239,8 +268,10 @@ ContactPredictionStatus ContactPredictionGuard::ingest(
       return reject(ContactPredictionStatus::kNotCalibrated, "required channel H=0/NOT_CALIBRATED", reason);
     }
     const bool simulation = contact_prediction_uses_simulation_source(purpose_);
-    if (q.scope != (simulation ? ContactPredictionScope::kSimulationJointContinuous :
-      ContactPredictionScope::kKnownSyntheticDeterministic) || (simulation && q.trusted_horizon_s > 1.0)) {
+    const auto expected_scope = purpose_ == ContactPredictionPurpose::kOfflineObservedBounded ?
+      ContactPredictionScope::kOfflineBoundedContinuous : simulation ?
+      ContactPredictionScope::kSimulationJointContinuous : ContactPredictionScope::kKnownSyntheticDeterministic;
+    if (q.scope != expected_scope || (simulation && q.trusted_horizon_s > 1.0)) {
       return reject(ContactPredictionStatus::kScopeNotQualified, simulation ?
         "required channel is not simulation joint continuous or H exceeds proof" :
         "marginal/unknown scope is not deterministic joint set", reason);

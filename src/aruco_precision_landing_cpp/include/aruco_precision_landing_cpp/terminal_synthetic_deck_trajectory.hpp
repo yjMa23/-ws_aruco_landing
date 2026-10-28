@@ -64,6 +64,9 @@ struct SyntheticDeckTrajectory
 class TerminalSyntheticDeckTrajectory
 {
 public:
+  /** @brief 真实动态凭证验证的显式离线观测节点，资格仍由guard独立核验。 */
+  static constexpr const char * kObservedBoundedPredictionContract =
+    "OFFLINE_OBSERVED_BOUNDED_ESTIMATED_NODES";
   static constexpr const char * kSimulationJointPredictionContract =
     "OFFLINE_SIMULATION_JOINT_DERIVED_ESTIMATED_NODES:bdc45f9d80fe44b5e58535c9caeeaf497b9c97cd941c02d4c63b1ce511cde67b";
   static constexpr const char * kControllerDevelopmentPredictionContract =

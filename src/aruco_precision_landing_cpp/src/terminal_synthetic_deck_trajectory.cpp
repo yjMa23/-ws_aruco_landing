@@ -212,7 +212,8 @@ bool TerminalSyntheticDeckTrajectory::validate(
     (trajectory.prediction_contract == kSimulationJointPredictionContract ||
     trajectory.prediction_contract == kControllerDevelopmentPredictionContract ||
     trajectory.prediction_contract == kSingerJointPredictionContract ||
-    trajectory.prediction_contract == kSelectedProcessNoisePredictionContract);
+    trajectory.prediction_contract == kSelectedProcessNoisePredictionContract ||
+    trajectory.prediction_contract == kObservedBoundedPredictionContract);
   if (!trajectory.known_synthetic && !estimated) {
     set_reason(reason, "known_synthetic must be true");
     return false;

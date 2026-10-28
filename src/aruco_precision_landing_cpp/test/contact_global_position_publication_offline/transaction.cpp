@@ -37,32 +37,32 @@ Json proofs(const Result & r)
 Json counters(const Result & r)
 {return {{"factorizations",r.factorizations},{"trials",r.trials},{"proof_certifications",r.proof_certifications},{"completion_preparations",r.completion_preparations},{"completed_trials",r.completed_trials},{"completion_rejections",r.completion_rejections}};}
 }
-Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path)
+Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path,const Admission & before_write)
 {
   Owner out;out.index=index;out.begin_ns=elapsed(core);std::ostringstream stream;std::ofstream retained;
   if(!path.empty()) {need(!std::filesystem::exists(path),"JOURNAL_ALREADY_EXISTS");retained.open(path,std::ios::binary);need(retained.good(),"JOURNAL_OPEN_FAILED");}
-  j::Writer writer(path.empty()?static_cast<std::ostream &>(stream):static_cast<std::ostream &>(retained),true,true);const auto write=[&](Json value){writer.write(std::move(value),true);};
+  j::Writer writer(path.empty()?static_cast<std::ostream &>(stream):static_cast<std::ostream &>(retained),true,true);const auto write=[&](Json value){if(before_write) {before_write();}writer.write(std::move(value),true);};
   try {out.axis=assignment.at("axis");out.local=assignment.at("owner");out.count=assignment.at("count");need(out.begin_ns>=0&&Clock::now()<deadline&&index>=0&&out.axis>=0&&out.axis<6&&out.local>=0&&out.local<out.count,"OWNER_CLOCK_OR_ID");
     const double origin=input.at("origin");const auto & original=input.at("axes").at(out.axis);need(original.at("axis")==out.axis&&original.at("observed")==origin,"ORIGINAL_AXIS_CLOCK");
     const auto ids=assignment.at("model_ids").get<std::vector<int>>(),leafids=assignment.at("original_leaf_ids").get<std::vector<int>>();need(!ids.empty()&&ids.size()==leafids.size(),"OWNER_MEMBERS");
-    Json selected={{"axis",out.axis},{"observed",origin},{"models",Json::array()}};std::map<int,const Json *> pool;for(const auto & m:original.at("models")) {need(pool.emplace(m.at("id"),&m).second,"DUPLICATE_ORIGINAL_ID");}std::set<int> unique;
+    Json selected={{"axis",out.axis},{"observed",origin},{"expected_samples",original.value("expected_samples",Json(171))},{"models",Json::array()}};std::map<int,const Json *> pool;for(const auto & m:original.at("models")) {need(pool.emplace(m.at("id"),&m).second,"DUPLICATE_ORIGINAL_ID");}std::set<int> unique;
     for(std::size_t k=0;k<ids.size();++k) {need(unique.insert(ids[k]).second&&pool.count(ids[k]),"ORIGINAL_MEMBER_ID");const auto & m=*pool.at(ids[k]);need(m.at("key").at(3)==leafids[k],"ORIGINAL_LEAF_ID");selected["models"].push_back(m);out.frequencies.push_back(m.at("spec").at("harmonic").get<bool>()?m.at("interval").get<std::array<double,2>>():std::array<double,2>{0.,0.});}
     write({{"record","owner_begin"},{"index",index},{"axis",out.axis},{"owner",out.local},{"count",out.count},{"ids",ids},{"begin_ns",out.begin_ns}});
     out.prepared=std::make_shared<const p::Axis>(p::prepare(selected,input.at("reference_axes").at(out.axis),origin,0.,.16));const std::shared_ptr<const std::vector<Model>> held(out.prepared,&out.prepared->models);
     out.backend=std::make_unique<Backend>(out.prepared->models,ExistingQuery{},held);need(Clock::now()<deadline,"PREPARE_DEADLINE");out.ready=true;
     write({{"record","owner_ready"},{"index",index},{"axis",out.axis},{"ids",ids},{"source_gate_pass",false},{"adoptable",false}});
-  }catch(const std::exception & e) {out.ready=false;write({{"record","owner_failure"},{"index",index},{"axis",out.axis},{"reason",e.what()},{"source_gate_pass",false},{"adoptable",false}});}
+  }catch(const std::exception & e) {out.ready=false;writer.write({{"record","owner_failure"},{"index",index},{"axis",out.axis},{"reason",e.what()},{"source_gate_pass",false},{"adoptable",false}},true);}
   if(retained.is_open()) {retained.close();need(!retained.fail(),"JOURNAL_CLOSE_FAILED");}out.ready_ns=elapsed(core);out.journal=stream.str();return out;
 }
-AxisResult transact(const Json & input,int axis,const std::vector<Owner *> & owners,Clock::time_point core,Clock::time_point deadline,const std::string & path)
+AxisResult transact(const Json & input,int axis,const std::vector<Owner *> & owners,Clock::time_point core,Clock::time_point deadline,const std::string & path,const Admission & before_write)
 {
   AxisResult out;out.axis=axis;out.begin_ns=elapsed(core);std::ostringstream stream;std::ofstream retained;
   if(!path.empty()) {need(!std::filesystem::exists(path),"JOURNAL_ALREADY_EXISTS");retained.open(path,std::ios::binary);need(retained.good(),"JOURNAL_OPEN_FAILED");}
-  j::Writer writer(path.empty()?static_cast<std::ostream &>(stream):static_cast<std::ostream &>(retained),true,true);const auto write=[&](Json value){writer.write(std::move(value),true);};int ordinal=0;
+  j::Writer writer(path.empty()?static_cast<std::ostream &>(stream):static_cast<std::ostream &>(retained),true,true);const auto write=[&](Json value){if(before_write) {before_write();}writer.write(std::move(value),true);};int ordinal=0;
   try {need(axis>=0&&axis<6&&out.begin_ns>=0&&Clock::now()<deadline&&!owners.empty(),"AXIS_ID_OR_CLOCK");const double origin=input.at("origin");const auto mean=input.at("reference_axes").at(axis).at("curve").at("mean_pva").get<std::array<double,3>>();
     struct Route {Owner * owner;int local;};std::map<int,Route> by_id;std::set<int> owner_ids,locals;
     for(auto * o:owners) {need(o&&o->ready&&!o->consumed&&o->prepared&&o->backend&&o->axis==axis&&owner_ids.insert(o->index).second&&locals.insert(o->local).second,"READY_UNIQUE_ORIGINAL_OWNER");o->consumed=true;const auto & prepared=*o->prepared;
-      need(o->count==static_cast<int>(owners.size())&&prepared.axis==axis&&prepared.origin==origin&&prepared.mean==mean,"SAME_OWNER_REFERENCE");
+      need(o->count==static_cast<int>(owners.size())&&prepared.axis==axis&&prepared.origin==origin&&prepared.mean==mean&&input.at("axes").at(axis).value("expected_samples",Json(171))==prepared.samples,"SAME_OWNER_REFERENCE");
       for(std::size_t leaf=0;leaf<prepared.models.size();++leaf) {need(by_id.emplace(prepared.models[leaf].id,Route{o,static_cast<int>(leaf)}).second,"DUPLICATE_ROUTE");}}
     for(std::size_t k=0;k<owners.size();++k) {need(locals.count(k),"ALL_ORIGINAL_OWNER_ORDINALS");}
     std::set<int> expected;for(const auto & m:input.at("axes").at(axis).at("models")) {need(expected.insert(m.at("id").get<int>()).second,"DUPLICATE_AXIS_INPUT");}need(expected.size()==by_id.size(),"ALL_AXIS_MODELS");
@@ -71,7 +71,7 @@ AxisResult transact(const Json & input,int axis,const std::vector<Owner *> & own
     write({{"record","axis_begin"},{"axis",axis},{"begin_ns",out.begin_ns},{"mapping",mapping},{"complete_original_members",true}});out.leaves.resize(models->size());
     for(std::size_t leaf=0;leaf<models->size();++leaf) {const auto & route=routes[leaf];const auto & prepared=*route.owner->prepared;const auto & s=prepared.specs.at(route.local);const auto & m=models->at(leaf);auto & result=out.leaves[leaf];result.id=m.id;result.axis=axis;result.revision=m.revision;result.curvature=prepared.curvature.at(route.local);
       I cap;const auto & original=*std::find_if(input.at("axes").at(axis).at("models").begin(),input.at("axes").at(axis).at("models").end(),[&](const Json & value){return value.at("id")==m.id;});const auto & problem=original.at("problem"),&spec=original.at("spec");
-      need(original.at("axis")==axis&&original.at("observed")==origin&&original.at("samples")==171&&original.at("revision")==m.revision&&problem.at("columns")==m.problem.columns&&problem.at("a")==Json(m.problem.a)&&problem.at("b")==Json(m.problem.b),"SAME_FULL_BACKEND_P_VERSION");
+      need(original.at("axis")==axis&&original.at("observed")==origin&&original.at("samples")==prepared.samples&&original.at("revision")==m.revision&&problem.at("columns")==m.problem.columns&&problem.at("a")==Json(m.problem.a)&&problem.at("b")==Json(m.problem.b),"SAME_FULL_BACKEND_P_VERSION");
       need(spec.at("harmonic")==s.harmonic&&spec.at("first")==s.first&&spec.at("reference")==s.reference&&spec.at("offset")==s.offset&&spec.at("amplitude")==s.amplitude&&spec.at("frequency")==s.frequency&&spec.at("radius")==s.radius&&spec.at("product_factor")==s.product_factor&&spec.at("scale")==Json(s.scale),"SAME_PHYSICAL_SPEC");
       if(s.harmonic) {const auto frequency=route.owner->frequencies.at(route.local);need(original.at("interval")==Json(frequency),"SAME_FREQUENCY_DOMAIN");const I w(std::max(std::abs(frequency[0]),std::abs(frequency[1])));cap=I(s.amplitude)*w*w;result.jerk=(cap*w).hi;}result.acceleration=-I(mean[2])+I(-cap.hi,cap.hi);
     }
@@ -95,7 +95,7 @@ AxisResult transact(const Json & input,int axis,const std::vector<Owner *> & own
     Json leaves=Json::array();for(const auto & l:out.leaves) {leaves.push_back({{"id",l.id},{"axis",l.axis},{"revision",l.revision},{"upper",l.upper},{"curvature",l.curvature},{"jerk",l.jerk},{"acceleration",{l.acceleration.lo,l.acceleration.hi}}});}
     write({{"record","axis_end"},{"axis",axis},{"groups",out.groups},{"coefficients",out.coefficients},{"leaves",leaves},{"source_gate_pass",false},{"adoptable",false}});need(Clock::now()<deadline,"AXIS_DEADLINE");out.complete=true;
   }catch(const std::exception & e) {out.complete=false;Json counts=Json::array();for(auto * o:owners) {if(o) {counts.push_back({{"index",o->index},{"upper_calls",o->upper_calls},{"lower_calls",o->lower_calls},{"native_calls",o->native_calls},{"phases",o->phases}});}}
-    write({{"record","axis_failure"},{"axis",axis},{"ordinal",ordinal},{"reason",e.what()},{"counts",counts},{"source_gate_pass",false},{"adoptable",false}});}
+    writer.write({{"record","axis_failure"},{"axis",axis},{"ordinal",ordinal},{"reason",e.what()},{"counts",counts},{"source_gate_pass",false},{"adoptable",false}},true);}
   // 原owner完整生命周期属于本轴费用，不能把Backend/P释放留到主core计时之后。
   for(auto * o:owners) {if(o&&o->axis==axis) {o->backend.reset();o->prepared.reset();std::vector<std::array<double,2>>{}.swap(o->frequencies);}}
   if(retained.is_open()) {retained.close();need(!retained.fail(),"JOURNAL_CLOSE_FAILED");}out.finish_ns=elapsed(core);out.journal=stream.str();return out;

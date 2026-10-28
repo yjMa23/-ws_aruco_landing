@@ -1,6 +1,14 @@
 # 移动船舶无人机自主降落系统总览
 
-## 当前事实：新 STATIC Goal 资源预检受阻（2026-10-28）
+## 当前事实：观测 STATIC 第2次止于原源精度门（2026-10-29）
+
+授权清理16.74GiB后资源预检通过，本轮所有新证据/临时文件位于/home。已完成两次实际诊断；第1次tick100止于SOURCE_PROOF_NOT_REGISTERED，接口根因修复后第2次实际施加114条native接近命令、重算5700物理步，到model_time=1005.7。14帧完整源验真通过，tick114的roll正端点上下界间隙1.2588249941134638e-9，超过原1e-9门，触发GLOBAL_ENDPOINT_NOT_TIGHT。独立核当前275P与89个端点证书有效，未发现确定性接线错误；继续需改数值机制/配置/重试或放宽门，按Goal停止条件记 **BLOCKED_NUMERICAL_SOURCE**，不启动第3次或算法搜索。详见[本轮诊断](../results/OBSERVATION_DRIVEN_STATIC_DIAGNOSTIC.md)。
+
+同次source115帧mean/P95/P99/max=3594.377/27187.636/28137.600/58922.389ms，超50ms15次；whole115帧全部超50ms。终端NMPC实际请求0、时延N/A；捕获/物理首触/连续驻留均NOT_REACHED。offline_static_diagnostic_complete=true，offline_static_functional_pass=false，strict_timing_run_complete=false，strict gate未运行；source_gate/qualified/full_offline_goal_pass均false。独立实际控制/previous/plant前缀重算通过，最大状态差5.655198531684391e-16，只证明已发生前缀。
+
+必要9/9小测试套件通过；生产期限和HPIPM/物理门保持，诊断计算暂停model_time、所有wall保留。功能任务已用2/3、strict0/1；旧性能候选已用1/2、剩余1不变。8小时截止2026-10-28T23:47:15Z不是继续无根因试验的授权。NEXT只保留真正剩余工作，下方旧记录保留历史作用域。
+
+### 首次资源阻塞历史
 
 用户已采用新的观测闭环与同版本严格时序 Goal，最小接线、因果传感器适配和 test-only 零计算时延诊断已获授权；旧 BLOCKED_ALGORITHM_DECISION 不阻止这些工作，性能候选仍已用1/2、剩余1。首次只读预检核同 feature/predictive-landing-window / bab6dbb95546d6cec0108e232dea0f9b84f342a8，保留全部既有 dirty、原型、CSV及失败。当前 /home 仅约66.5 MiB、根分区约28.7 MiB，无其他可用持久数据分区，结论 **BLOCKED_STORAGE**。未启动新构建、STATIC任务或严格时序运行，8小时预算与0/3功能尝试尚未起计。详细实测容量、规划估算与未运行字段见[资源预检](../results/OBSERVATION_DRIVEN_STATIC_STORAGE_PREFLIGHT.md)。
 

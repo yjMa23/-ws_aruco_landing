@@ -20,12 +20,13 @@ struct ContactOpportunityInput
  * @param now_s 当前同域物理时刻s，必须等于request/initial时刻。
  * @param purpose 明确消费域；当前runtime仍由原guard拒绝，不能转标仿真经验校准。
  * @param expected_derived_proof_sha256 已验证loader绑定的新仿真proof；旧域默认空。
+ * @param offline_validator bounded用途的独立当前receipt验证器；旧域必须为空。
  * @return 非法入口无端点；Accepted可为空，非空仍须实际binder/coverage/owner/deadline验证。
  * @note 单周期延迟不在此入口域；无控制、history或plant副作用。
  */
 inline ContactOpportunityInput generate_contact_opportunities(
   const ContactWindowInput & input, double now_s, ContactPredictionPurpose purpose,
-  std::string expected_derived_proof_sha256 = {})
+  std::string expected_derived_proof_sha256 = {}, ContactOfflinePredictionValidator offline_validator = {})
 {
   ContactOpportunityInput out;const auto & f=input.forecast;const auto & r=f.request;
   const auto & p=f.packet;const auto & a=f.initial;
@@ -40,11 +41,14 @@ inline ContactOpportunityInput generate_contact_opportunities(
     (purpose!=ContactPredictionPurpose::kOfflineKnownSynthetic && purpose!=ContactPredictionPurpose::kRuntime &&
     !contact_prediction_uses_simulation_source(purpose)))
   {out.reason="unknown prediction clock or purpose";return out;}
-  if ((contact_prediction_uses_simulation_source(purpose) &&
+  const bool bounded=purpose==ContactPredictionPurpose::kOfflineObservedBounded;
+  if ((bounded && (!expected_derived_proof_sha256.empty() || !offline_validator)) ||
+    (!bounded && offline_validator) ||
+    (contact_prediction_uses_simulation_source(purpose) && !bounded &&
     !ContactPredictionGuard::registered_simulation_derived_proof(expected_derived_proof_sha256)) ||
     (!contact_prediction_uses_simulation_source(purpose) && !expected_derived_proof_sha256.empty()))
   {out.status=ContactPredictionStatus::kScopeNotQualified;out.reason="unregistered derived proof or purpose";return out;}
-  ContactPredictionGuard guard(r.expected_epoch,p.clock,purpose,std::move(expected_derived_proof_sha256));
+  ContactPredictionGuard guard(r.expected_epoch,p.clock,purpose,std::move(expected_derived_proof_sha256),std::move(offline_validator));
   out.status=guard.ingest(p,now_s,&out.reason);
   if(out.status!=ContactPredictionStatus::kAccepted){return out;}
   double horizon=p.points.back().mean.relative_time_s;

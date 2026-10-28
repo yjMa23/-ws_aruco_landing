@@ -88,11 +88,13 @@ class ContactTerminalCandidate
 public:
   /**
    * @brief 建立明确offline epoch/purpose；新仿真域须显式绑定已验证derived proof。
+   * @param offline_validator 仅bounded离线用途的真实当次receipt验证；旧调用保持空。
    * @throws std::invalid_argument epoch/purpose/proof非法；backend缺失抛异常，无控制副作用。
    */
   explicit ContactTerminalCandidate(std::uint64_t epoch,
     ContactPredictionPurpose purpose = ContactPredictionPurpose::kOfflineKnownSynthetic,
-    std::string expected_derived_proof_sha256 = {});
+    std::string expected_derived_proof_sha256 = {},
+    ContactOfflinePredictionValidator offline_validator = {});
   /**
    * @brief 以冻结thrust/capture条件计算必要可达球；单位m/s/N，非充分可行条件。
    * @param initial 当前COM/初始p/v球与physical；terminal为原guard准备的deck/time集合。

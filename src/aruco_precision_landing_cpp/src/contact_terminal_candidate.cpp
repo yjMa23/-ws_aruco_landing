@@ -318,9 +318,11 @@ ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
 }
 
 ContactTerminalCandidate::ContactTerminalCandidate(std::uint64_t epoch,
-  ContactPredictionPurpose purpose, std::string expected_derived_proof_sha256)
+  ContactPredictionPurpose purpose, std::string expected_derived_proof_sha256,
+  ContactOfflinePredictionValidator offline_validator)
 : purpose_(offline_purpose(purpose)), expected_derived_proof_sha256_(std::move(expected_derived_proof_sha256)),
-  guard_(epoch, ContactPredictionClock::kSynthetic, purpose_, expected_derived_proof_sha256_) {}
+  guard_(epoch, ContactPredictionClock::kSynthetic, purpose_, expected_derived_proof_sha256_,
+    std::move(offline_validator)) {}
 void ContactTerminalCandidate::clear() {witness_.reset(); solver_.reset();}
 void ContactTerminalCandidate::reset(std::uint64_t epoch)
 {
@@ -342,9 +344,11 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
     const auto in = source; const auto & req = in.request; const auto & seed = in.initial;
     const auto & packet = in.packet; const int n = TerminalNmpcSolver::active_horizon_steps(req);
     std::string reason;
+    const std::string estimated_contract = purpose_ == ContactPredictionPurpose::kOfflineObservedBounded ?
+      TerminalSyntheticDeckTrajectory::kObservedBoundedPredictionContract :
+      std::string("OFFLINE_SIMULATION_JOINT_DERIVED_ESTIMATED_NODES:") + expected_derived_proof_sha256_;
     if ((contact_prediction_uses_simulation_source(purpose_) &&
-      (req.trajectory.known_synthetic || req.trajectory.prediction_contract !=
-      std::string("OFFLINE_SIMULATION_JOINT_DERIVED_ESTIMATED_NODES:") + expected_derived_proof_sha256_)) ||
+      (req.trajectory.known_synthetic || req.trajectory.prediction_contract != estimated_contract)) ||
       (purpose_ == ContactPredictionPurpose::kOfflineKnownSynthetic &&
       (!req.trajectory.known_synthetic || req.trajectory.prediction_contract != "EXACT_SYNTHETIC_NODES")))
     {return reject(ContactTerminalStatus::kInvalidInput, "trajectory contract differs from offline prediction purpose");}

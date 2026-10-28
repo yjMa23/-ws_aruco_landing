@@ -4,13 +4,13 @@
 
 用户已采用新 Goal；本节覆盖下方旧执行顺序。最小接线、因果仿真传感器适配、专用 test-only 零计算时延调度和确定性实现缺陷修复均已授权，不等待第二性能算法候选。已用1/2、剩余1的旧性能候选台账与全部失败保持；不得将诊断扩展成算法搜索。
 
-当前 **BLOCKED_STORAGE**：需要可写持久目录或用户自行释放空间；保守规划建议50 GiB空闲，现有/home约66.5 MiB、/约28.7 MiB。容量估算非严格最坏上界，恢复前仍须据实际记录方式复核并登记输出/临时路径及运行空间预算。见[预检证据](../results/OBSERVATION_DRIVEN_STATIC_STORAGE_PREFLIGHT.md)。不得删除或移动旧证据。8小时工作预算尚未开始；完整功能任务已用0/3，严格任务0/1。
+当前 **BLOCKED_NUMERICAL_SOURCE**：第2次已封口，原完整源tick114触发GLOBAL_ENDPOINT_NOT_TIGHT；实际结果只记SYSTEM和[本轮诊断](../results/OBSERVATION_DRIVEN_STATIC_DIAGNOSTIC.md)。功能任务已用2/3、strict0/1，8小时截止2026-10-28T23:47:15Z。停止启动计算，不为用完次数而重跑。旧证据、门限、初态/种子/30s预算及旧性能候选已用1/2、剩余1保持。
 
-1. 存储通过后登记开始时间；在本目录补齐必要双时钟/输入域/传感器适配合同与固定运行命令，复用terminal_nmpc_offline、一般窗口、ownership、连续plant和独立接触评价。首工作段实际启动原约5m、30s STATIC；不先重跑193或批量全仓回归。
-2. 观测必须随本次实际命令驱动plant生成；核对虚拟原点、UAV非零速度及exact-odometry支持域。GT只入传感器仿真/独立评价。诊断计算期间仅暂停模型时间，保留传感器延迟/丢包/年龄；真实计算墙钟完整留存，zero_compute_delay_assumption=true，diagnostic_command_applied不等于qualified adoption。
-3. 最多首次加两轮有根因修复，独立验证同次有效窗口/决策/交接/NMPC/实际采用、5mm捕获、阶段适用39/42、物理首触窗与连续100ms驻留；缺全程包含/连续证明保持UNRESOLVED。不得改种子/初态/预算/数值物理门；遇原Goal停止条件即停止。
-4. 功能通过后冻结同版本、同场景/初态/种子，实际严格时序运行一次；plant按原时钟演化并拒绝迟到结果。分开报告完整source50ms、原T_ctrl及P95/P99/max门、整链延迟/采用/接触/首败；不以delay_replay替代。严格FAIL保留，不自动优化性能。
-5. 按改动完成必要测试和一次交付隔离构建，提交仅本次已验证文件；成功必须同时满足offline_static_functional_pass=true与strict_timing_run_complete=true。full_offline_goal_pass恒为false；五动态/未见controller/失配/公平baseline/正式校准/硬件均仍在本Goal之外。
+1. 只有发现并小范围复现一个实际最早阻塞点的确定性实现缺陷，或另行准入一个具体数值机制后才恢复。当前未找到接线缺陷；更换求解配置/证书生成/重试策略须按原准入处理，不能当本Goal接口修复。授权范围与固定入口见[执行合同](OBSERVATION_DRIVEN_STATIC_EXECUTION.md)。
+2. 恢复前核剩余工作预算/资源与attempts.jsonl；超过原8小时预算须按停止条件处理，不重置台账。修复通过必要小范围验证后，最多保留最后1次完整功能任务，仍从原约5m开始、用本次命令驱动观测。
+3. 同次完整轨迹必须实际经过有效窗口、决策、handoff、NMPC和合法命令，分别通过5mm捕获、阶段39/42、物理首触窗及连续100ms。已有native前缀或局部±2e-9证书不能替代；缺全程包含/连续证明保持UNRESOLVED。
+4. 功能通过后才实现/启用同入口strict模式，冻结同版本并实际运行一次；保留原时钟推进、迟到拒绝和全部source/NMPC/整链成本，不以delay_replay替代。strict FAIL保留，不自动开展性能优化。当前strict入口仍明确拒绝提前运行。
+5. 本阶段成功必须同时满足offline_static_functional_pass=true与strict_timing_run_complete=true；full_offline_goal_pass保持false。五动态/未见controller/失配/公平baseline/正式校准/硬件仍在本Goal之外。
 
 下方旧“有界候选”条目仅约束另行准入的性能算法研究，不阻止本节已授权的接线与诊断。
 

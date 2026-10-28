@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
 #include "../contact_demand_publication_offline/envelope.hpp"
+#include <functional>
 namespace aruco_precision_landing_cpp::global_position_publication_offline
 {
 namespace old=demand_publication_offline;
@@ -11,6 +12,7 @@ using I=joint_strip_offline::Interval;
 using Json=nlohmann::json;
 using Clock=d::Clock;
 using Mean=old::Mean;
+using Admission=std::function<void()>;
 struct AxisResult;
 /** @brief 原分区的冷准备、拥有P/Backend及全部实际计数；不含归档缓存或源资格。 */
 struct Owner
@@ -21,8 +23,8 @@ private:
   std::shared_ptr<const p::Axis> prepared;std::unique_ptr<d::Backend> backend;
   std::vector<std::array<double,2>> frequencies;
   bool consumed{false};
-  friend Owner prepare(const Json &,const Json &,int,Clock::time_point,Clock::time_point,const std::string &);
-  friend AxisResult transact(const Json &,int,const std::vector<Owner *> &,Clock::time_point,Clock::time_point,const std::string &);
+  friend Owner prepare(const Json &,const Json &,int,Clock::time_point,Clock::time_point,const std::string &,const Admission &);
+  friend AxisResult transact(const Json &,int,const std::vector<Owner *> &,Clock::time_point,Clock::time_point,const std::string &,const Admission &);
 };
 /** @brief 本次端点非负上界及原物理导数外界，NED米/弧度，非实际UAV状态。 */
 struct Leaf
@@ -40,18 +42,20 @@ struct AxisResult
  * @brief 只从本次白名单P/spec按原成员冷构造强拥有Axis/Backend，准备全付费。
  * @param input 原观测/二次参考/P；assignment原分区身份；index为主映射下标。
  * @param core/deadline 同一单调时钟起点/绝对期限；path空则内存，非空必须为新CPJ路径。
+ * @param before_write 可选资源接纳门，每完整普通记录前调用；失败封口使用调用方预留，不再触门。
  * @return ready或锁存失败及完整前缀；不借旧点/λ、无GT或控制副作用。
  * @throws runtime_error 已有目标或写失败；内部输入/数学错误记入失败前缀，不重试。
  */
-Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path={});
+Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path={},const Admission & before_write={});
 /**
  * @brief 汇齐原完整axis，以全轴Frame四组p需求和1088中本轴无发现系数提案发布。
  * @param owners 原分区对象，函数独占本轴Backend；其它轴不共享可变状态。
  * @param input/axis 原完整输入/轴0..5；core/deadline/path同prepare。
+ * @param before_write 可选资源接纳门，语义同prepare；默认不改变原路径。
  * @return 完整或锁存失败；global leaf到owner/local leaf明确映射，全P复制和全部输出付费。
  * @throws runtime_error 已有文件或写失败；不恢复失败Frame/Backend，不授源或控制资格。
  */
-AxisResult transact(const Json & input,int axis,const std::vector<Owner *> & owners,Clock::time_point core,Clock::time_point deadline,const std::string & path={});
+AxisResult transact(const Json & input,int axis,const std::vector<Owner *> & owners,Clock::time_point core,Clock::time_point deadline,const std::string & path={},const Admission & before_write={});
 /**
  * @brief 物理误差凹弦在原cell的解析最大外界，θ=t/.16，保留端点及驻点。
  * @param a/b 两端同符号支持上界；M≥0为|f''|界；period⊂[0,.16]为相对秒。

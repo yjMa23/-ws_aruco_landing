@@ -16,7 +16,7 @@ using Json=nlohmann::json;
 /** @brief 不可变同轴完整P/规格/物理曲率与两端点正负方向；构造成本属于主core。 */
 struct Axis
 {
-  int axis{};double origin{},a{},b{};std::array<double,3> mean{};
+  int axis{};std::size_t samples{};double origin{},a{},b{};std::array<double,3> mean{};
   std::vector<d::Model> models;std::vector<c::Specification> specs;std::vector<double> curvature;
   std::array<std::vector<double>,2> pads;
   std::array<std::array<std::vector<d::Query>,2>,2> queries;
@@ -35,8 +35,9 @@ struct Result
  */
 double physical_curvature(const c::Specification & spec,std::array<double,2> frequency,double acceleration);
 /**
- * @brief 绑定原同轴P/spec/版本/171观测及旧参考，正负方向共用原basis的一次计算。
- * @param data 含axis/models/observed的原输入；reference为原同轴二次参考。
+ * @brief 绑定同轴P/spec/版本/观测数及参考，正负方向共用原basis的一次计算。
+ * @param data 含axis/models/observed；expected_samples缺省保持原171，显式值须与每叶当前历史相同。
+ * @param reference 同轴二次参考；本接口不认证调用方的传感器来源。
  * @param origin/a/b 同原观测与未来有序秒，范围[0,1]。
  * @return 完整不可变输入；不消费旧point/λ/GT，不修改实际UAV。
  * @throws std::exception 坏规格/版本/时钟/不完整模型/浮点错误，整候选拒绝。
