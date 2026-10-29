@@ -529,6 +529,52 @@ class SourceVerifier:
                 need(F(p["lower"][d][k]) <= lo <= hi <= F(p["upper"][d][k]), "ORIGINAL_CURRENT_TAYLOR_OUTER")
         self.predictions[axis] = p
 
+    def publication_records(self, models, records):
+        """Adapt physical Source duals only after the full current models are bound."""
+        models = sorted(models, key=lambda m: m["id"])
+        adapted = list(records)
+        for index, record in enumerate(records):
+            if record["record"] != "upper" or not ({"initial_rows", "physical_rows"} & record.keys()):
+                continue
+            need({"initial_rows", "physical_rows"} <= record.keys(), "COMPLETE_NATIVE_ROW_METADATA")
+            leaf = record["leaf"]
+            need(type(leaf) is int and 0 <= leaf < len(models), "CURRENT_NATIVE_LEAF")
+            model = models[leaf]
+            problem = model["problem"]
+            n, total = problem["columns"], len(problem["b"])
+            initial, physical = record["initial_rows"], record["physical_rows"]
+            need(type(initial) is int and type(physical) is int and 0 <= initial <= physical,
+                 "INTEGER_NATIVE_ROW_METADATA")
+            if initial == physical == total:
+                continue
+            key = tuple(model["key"][1:])
+            need(key in self.contexts, "VERIFIED_NATIVE_SOURCE_CONTEXT")
+            context = self.contexts[key]
+            need(context["active"] and initial == context["m0"] and physical + 2*n == total and
+                 physical == context["m0"] + 2*(model["samples"]-context["init"]),
+                 "CAUSAL_NATIVE_PHYSICAL_ROW_IDENTITY")
+            for offset in range(2*n):
+                row = initial + offset
+                need(problem["a"][row*n:(row+1)*n] ==
+                     [float((1 if offset % 2 == 0 else -1) if k == offset//2 else 0) for k in range(n)]
+                     and problem["b"][row] == 1., "ORIGINAL_NATIVE_STABLE_BOX")
+            if not record["raw"]["backend_attempted"]:
+                continue
+            backend = record["raw"]["backend"]
+            need(len(backend["dual"]) == physical, "PHYSICAL_NATIVE_DUAL_SHAPE")
+            dual = [max(F(0), number(v)) for v in backend["dual"]]
+            ids = list(range(initial)) + list(range(initial+2*n, total))
+            rhs = sum((w*number(problem["b"][i]) for i, w in zip(ids, dual)), F(0))
+            residual = [number(q)-sum((w*number(problem["a"][i*n+k]) for i, w in zip(ids, dual)), F(0))
+                        for k, q in enumerate(record["q"])]
+            need(number(backend["bound"]) >= rhs + sum(map(abs, residual), F(0)),
+                 "ORIGINAL_PHYSICAL_NATIVE_BOUND")
+            # Only the legacy reader view gains zero stable-box multipliers; raw evidence stays immutable.
+            adapted[index] = copy.deepcopy(record)
+            adapted[index]["raw"]["backend"]["dual"] = (
+                backend["dual"][:initial] + [0.]*(2*n) + backend["dual"][initial:])
+        return adapted
+
     def publication(self, directory, result):
         data = json.loads((directory / "input.json").read_text())
         need(data["origin"] == result["origin"] and data["observation_sequence"] == self.tick and
@@ -571,6 +617,7 @@ class SourceVerifier:
             path = directory / f"axis_{axis}.cpj"
             part, error = position_math.old.load(path)
             need(error is None, "COMPLETE_CURRENT_AXIS_JOURNAL")
+            part = self.publication_records(data["axes"][axis]["models"], part)
             report = position_math.axis_audit(data, mapping, axis, part)
             need(report["complete"] and report["verified_groups"] == 4, "STRICT_CURRENT_GLOBAL_NUMERICAL_GATE")
             leaves.extend(report["leaves"])

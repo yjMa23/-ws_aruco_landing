@@ -230,8 +230,17 @@ Json Source::step(int tick,const Eigen::Vector3d & body,const Eigen::Vector3d & 
         const auto & models=input.at("axes").at(axis).at("models");const int count=std::min<int>(partitions[axis],models.size());std::vector<g::Owner> owners;owners.reserve(count);
         for(int local=0;local<count;++local) {
           Json assignment={{"axis",axis},{"owner",local},{"count",count},{"model_ids",Json::array()},{"original_leaf_ids",Json::array()}};
-          for(std::size_t k=local;k<models.size();k+=count) {assignment["model_ids"].push_back(models[k].at("id"));assignment["original_leaf_ids"].push_back(models[k].at("key").at(3));}
-          const auto path=s.directory/("owner_"+std::to_string(owner_index)+".cpj");s.admit();owners.push_back(g::prepare(input,assignment,owner_index++,start,s.deadline,path.string(),[&s]{s.admit();}));
+          std::vector<const Json *> members;
+          for(std::size_t k=local;k<models.size();k+=count) {assignment["model_ids"].push_back(models[k].at("id"));assignment["original_leaf_ids"].push_back(models[k].at("key").at(3));members.push_back(&models[k]);}
+          // 同步owner查询必须接回本次实际持久槽；冷重建会丢掉已经计算的basis和数值提案。
+          const auto existing=[&s,axis,origin,members](int leaf,const std::vector<double> & q) {
+            s.admit();const auto & model=*members.at(leaf);const auto & problem=model.at("problem");
+            need(model.at("axis")==axis&&model.at("observed")==origin&&model.at("key").at(2)==s.generation[axis],"SOURCE_EXISTING_QUERY_IDENTITY");
+            const native_support_offline::Problem expected{problem.at("columns"),problem.at("a").get<std::vector<double>>(),problem.at("b").get<std::vector<double>>()};
+            auto actual=s.axes[axis]->support_current(model.at("key").at(3).get<int>(),model.at("samples").get<std::size_t>(),model.at("revision").get<std::size_t>(),model.at("observed").get<double>(),origin,expected,q);
+            return g::d::ExistingUpper{std::move(actual.raw),std::move(actual.numeric),actual.initial_rows,actual.physical_rows};
+          };
+          const auto path=s.directory/("owner_"+std::to_string(owner_index)+".cpj");s.admit();owners.push_back(g::prepare(input,assignment,owner_index++,start,s.deadline,path.string(),[&s]{s.admit();},existing));
           if(!owners.back().ready) {throw std::runtime_error(failure_reason(path,"SOURCE_OWNER_PREPARE_FAILED"));}
         }
         std::vector<g::Owner *> pointers;for(auto & owner:owners) {pointers.push_back(&owner);}const auto path=s.directory/("axis_"+std::to_string(axis)+".cpj");

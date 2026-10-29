@@ -129,6 +129,75 @@ class SourceReceiptMathTest(unittest.TestCase):
         with self.assertRaisesRegex(reader.ProofRejected, "CHANGED_CONSUMED_RHS"):
             verifier.current_problem(event)
 
+    def live_publication_upper(self):
+        verifier = reader.SourceVerifier()
+        verifier.contexts[0, 0, 0] = dict(active=True, init=3, m0=6)
+        box = [1., 0., -1., 0., 0., 1., 0., -1.]
+        model = dict(id=0, axis=0, key=[0, 0, 0, 0], revision=2, samples=4,
+                     problem=dict(columns=2, a=[0.] * 12 + box + [.5, .25, -.5, -.25],
+                                  b=[1.] * 10 + [.75, .75]))
+        dual = [0.] * 6 + [.5, 0.]
+        weights = [0.] * 16
+        weights[10] = .5
+        record = dict(record="upper", leaf=0, q=[1., 0.], admitted=True,
+                      reason="CURRENT_NONNEGATIVE_UPPER", full_backend_certificate=True,
+                      initial_rows=6, physical_rows=8, weights=weights, numeric=[.1, 0.],
+                      raw=dict(backend_attempted=True, sparse_bound=2., rows=[], weights=[],
+                               backend=dict(valid=True, status=0, iterations=3, dual=dual,
+                                            bound=1.25, primal=[.1, 0.])),
+                      provider=dict(kind="CURRENT_NATIVE_PURIFICATION", model_id=0, revision=2,
+                                    attempted=True, selected=False, total_s=.001, native_bound=1.25,
+                                    valid=False, tight=False, reason="NO_CERTIFICATE", steps=0,
+                                    pivots=0, zero_steps=0, kernel_s=0., erased_weight_max=0., upper=None))
+        return verifier, model, record
+
+    def test_live_native_dual_is_mapped_using_verified_initial_rows_without_changing_raw(self):
+        verifier, model, record = self.live_publication_upper()
+        original = copy.deepcopy(record)
+        normalized = verifier.publication_records([model], [record])[0]
+        self.assertEqual(record, original)
+        self.assertIsNot(normalized, record)
+        self.assertEqual(normalized["raw"]["backend"]["dual"], [0.] * 10 + [.5, 0.])
+        expected_raw = copy.deepcopy(original["raw"])
+        expected_raw["backend"]["dual"] = [0.] * 10 + [.5, 0.]
+        self.assertEqual(normalized["raw"], expected_raw)
+        reader.position_math.old.provider.upper(model, dict(q=[1., 0.], constant_exact="0"), normalized)
+
+    def test_live_native_metadata_dual_shape_and_bound_are_independently_checked(self):
+        for mutation in ("physical", "initial", "partial", "dual", "bound", "box", "history"):
+            with self.subTest(mutation=mutation):
+                verifier, model, record = self.live_publication_upper()
+                if mutation == "physical":
+                    record["physical_rows"] = 7
+                elif mutation == "initial":
+                    record["initial_rows"] = 4
+                elif mutation == "partial":
+                    del record["initial_rows"]
+                elif mutation == "dual":
+                    record["raw"]["backend"]["dual"].pop()
+                elif mutation == "bound":
+                    record["raw"]["backend"]["bound"] = 1.249
+                elif mutation == "box":
+                    model["problem"]["b"][6] = .99
+                else:
+                    verifier.contexts[0, 0, 0]["init"] = 2
+                with self.assertRaises(reader.ProofRejected):
+                    verifier.publication_records([model], [record])
+
+    def test_legacy_and_explicit_cold_native_records_keep_their_original_row_order(self):
+        verifier, model, record = self.live_publication_upper()
+        for explicit in (False, True):
+            cold = copy.deepcopy(record)
+            if explicit:
+                cold["initial_rows"] = cold["physical_rows"] = len(model["problem"]["b"])
+            else:
+                del cold["initial_rows"], cold["physical_rows"]
+            cold["raw"]["backend"]["dual"] = [0.] * 10 + [.5, 0.]
+            original = copy.deepcopy(cold)
+            self.assertIs(verifier.publication_records([model], [cold])[0], cold)
+            self.assertEqual(cold, original)
+            reader.position_math.old.provider.upper(model, dict(q=[1., 0.], constant_exact="0"), cold)
+
     def test_node_means_use_the_original_level_rotation_and_neighboring_cells(self):
         cells = self.cells()
         cells[0]["balls"][0] = .1

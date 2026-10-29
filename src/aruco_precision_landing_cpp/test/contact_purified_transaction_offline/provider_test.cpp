@@ -33,6 +33,24 @@ TEST(PurifiedTransaction,SelectedCertificateKeepsRawAndNumericProposal)
 {
   auto u=actual_role();const auto dual=u.raw.fallback.backend.dual,numeric=u.numeric;const auto info=p::transform(model(),{.9,.9},u,deadline());ASSERT_TRUE(info.at("attempted"));ASSERT_TRUE(info.at("selected"));EXPECT_TRUE(u.full_backend_certificate);EXPECT_EQ(u.raw.fallback.backend.dual,dual);EXPECT_EQ(u.numeric,numeric);EXPECT_EQ(u.reason,"CURRENT_NONNEGATIVE_UPPER");EXPECT_LE(std::count_if(u.oracle.weights.begin(),u.oracle.weights.end(),[](double w){return w>0.;}),2);EXPECT_EQ(info.at("revision"),7);
 }
+TEST(PurifiedTransaction,PhysicalNativeDualUsesStableBoxOrderAndKeepsRaw)
+{
+  auto m=model();auto u=actual_role();u.initial_rows=2;u.physical_rows=6;
+  m.problem.a.insert(m.problem.a.begin()+4,{1.,0.,-1.,0.,0.,1.,0.,-1.});
+  m.problem.b.insert(m.problem.b.begin()+2,4,1.);
+  u.oracle.weights={.9,.01,0.,0.,0.,0.,.9,.01,.11,.1,0.,0.,0.,0.};
+  const auto raw=u.raw.fallback.backend.dual,old=u.oracle.weights;
+  const auto info=p::transform(m,{.9,.9},u,deadline());ASSERT_TRUE(info.at("selected"))<<info;
+  EXPECT_EQ(u.raw.fallback.backend.dual,raw);EXPECT_EQ(u.oracle.weights.size(),14U);
+  EXPECT_LT(info.at("upper").get<double>(),.181);EXPECT_NE(u.oracle.weights,old);
+  for(int row=2;row<6;++row) {EXPECT_EQ(u.oracle.weights[row],0.);}
+}
+TEST(PurifiedTransaction,InvalidPhysicalDualMetadataKeepsOriginalCertificate)
+{
+  auto m=model();auto u=actual_role();m.problem.a.insert(m.problem.a.begin()+4,{1.,0.,-1.,0.,0.,1.,0.,-1.});m.problem.b.insert(m.problem.b.begin()+2,4,1.);
+  u.initial_rows=7;u.physical_rows=6;const auto raw=u.raw.fallback.backend.dual,weights=u.oracle.weights;
+  const auto info=p::transform(m,{.9,.9},u,deadline());EXPECT_FALSE(info.at("selected"));EXPECT_EQ(info.at("reason"),"INPUT_SHAPE_FINITE");EXPECT_EQ(u.raw.fallback.backend.dual,raw);EXPECT_EQ(u.oracle.weights,weights);
+}
 TEST(PurifiedTransaction,NoCurrentNativeSelectionMeansNoPurifierCall)
 {
   auto u=actual_role();u.full_backend_certificate=false;const auto weights=u.oracle.weights;const auto info=p::transform(model(),{.9,.9},u,deadline());EXPECT_FALSE(info.at("attempted"));EXPECT_FALSE(info.at("selected"));EXPECT_TRUE(info.at("kernel_s").is_null());EXPECT_EQ(u.oracle.weights,weights);

@@ -37,7 +37,7 @@ Json proofs(const Result & r)
 Json counters(const Result & r)
 {return {{"factorizations",r.factorizations},{"trials",r.trials},{"proof_certifications",r.proof_certifications},{"completion_preparations",r.completion_preparations},{"completed_trials",r.completed_trials},{"completion_rejections",r.completion_rejections}};}
 }
-Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path,const Admission & before_write)
+Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path,const Admission & before_write,ExistingQuery existing)
 {
   Owner out;out.index=index;out.begin_ns=elapsed(core);std::ostringstream stream;std::ofstream retained;
   if(!path.empty()) {need(!std::filesystem::exists(path),"JOURNAL_ALREADY_EXISTS");retained.open(path,std::ios::binary);need(retained.good(),"JOURNAL_OPEN_FAILED");}
@@ -49,7 +49,7 @@ Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_p
     for(std::size_t k=0;k<ids.size();++k) {need(unique.insert(ids[k]).second&&pool.count(ids[k]),"ORIGINAL_MEMBER_ID");const auto & m=*pool.at(ids[k]);need(m.at("key").at(3)==leafids[k],"ORIGINAL_LEAF_ID");selected["models"].push_back(m);out.frequencies.push_back(m.at("spec").at("harmonic").get<bool>()?m.at("interval").get<std::array<double,2>>():std::array<double,2>{0.,0.});}
     write({{"record","owner_begin"},{"index",index},{"axis",out.axis},{"owner",out.local},{"count",out.count},{"ids",ids},{"begin_ns",out.begin_ns}});
     out.prepared=std::make_shared<const p::Axis>(p::prepare(selected,input.at("reference_axes").at(out.axis),origin,0.,.16));const std::shared_ptr<const std::vector<Model>> held(out.prepared,&out.prepared->models);
-    out.backend=std::make_unique<Backend>(out.prepared->models,ExistingQuery{},held);need(Clock::now()<deadline,"PREPARE_DEADLINE");out.ready=true;
+    out.backend=std::make_unique<Backend>(out.prepared->models,std::move(existing),held);need(Clock::now()<deadline,"PREPARE_DEADLINE");out.ready=true;
     write({{"record","owner_ready"},{"index",index},{"axis",out.axis},{"ids",ids},{"source_gate_pass",false},{"adoptable",false}});
   }catch(const std::exception & e) {out.ready=false;writer.write({{"record","owner_failure"},{"index",index},{"axis",out.axis},{"reason",e.what()},{"source_gate_pass",false},{"adoptable",false}},true);}
   if(retained.is_open()) {retained.close();need(!retained.fail(),"JOURNAL_CLOSE_FAILED");}out.ready_ns=elapsed(core);out.journal=stream.str();return out;
@@ -80,7 +80,7 @@ AxisResult transact(const Json & input,int axis,const std::vector<Owner *> & own
         metadata.push_back({{"leaf",leaf},{"id",m.id},{"revision",m.revision},{"q",q.q},{"pad",prepared.pads[endpoint].at(route.local)},{"constant_interval",{q.constant.lo,q.constant.hi}}});}
       write({{"record","directions"},{"axis",axis},{"ordinal",ordinal},{"group",ordinal},{"tau",tau},{"derivative",0},{"sign",sign},{"analytic_zero",false},{"queries",metadata}});
       const auto result=frame.solve(ordinal,queries,[&](int leaf) {auto & route=routes.at(leaf);auto & o=*route.owner;const auto & q=queries.at(leaf).q;auto u=o.backend->upper(route.local,q,deadline);++o.upper_calls;o.native_calls+=u.raw.fallback.backend_attempted;const auto transform=provider::transform(models->at(leaf),q,u,deadline);
-        write({{"record","upper"},{"axis",axis},{"group",ordinal},{"leaf",leaf},{"owner_index",o.index},{"local_leaf",route.local},{"revision",models->at(leaf).revision},{"q",q},{"admitted",u.oracle.admitted},{"reason",u.reason},{"weights",u.oracle.weights},{"numeric",u.numeric},{"full_backend_certificate",u.full_backend_certificate},{"raw",raw(u.raw)},{"provider",transform},{"total_s",u.total_s}});return std::move(u.oracle);
+        write({{"record","upper"},{"axis",axis},{"group",ordinal},{"leaf",leaf},{"owner_index",o.index},{"local_leaf",route.local},{"revision",models->at(leaf).revision},{"q",q},{"admitted",u.oracle.admitted},{"reason",u.reason},{"weights",u.oracle.weights},{"numeric",u.numeric},{"full_backend_certificate",u.full_backend_certificate},{"initial_rows",u.initial_rows},{"physical_rows",u.physical_rows},{"raw",raw(u.raw)},{"provider",transform},{"total_s",u.total_s}});return std::move(u.oracle);
       },origin,deadline,[&](int leaf) {auto & route=routes.at(leaf);auto & o=*route.owner;const auto & q=queries.at(leaf).q;const auto l=o.backend->lower(route.local,q,deadline);++o.lower_calls;o.phases+=l.phase_called;o.native_calls+=l.phase_called;const auto & w=l.witness;
         write({{"record","lower"},{"axis",axis},{"group",ordinal},{"leaf",leaf},{"owner_index",o.index},{"local_leaf",route.local},{"revision",models->at(leaf).revision},{"q",q},{"admitted",l.admitted},{"reason",l.reason},{"phase_called",l.phase_called},{"phase",l.phase_called?native(l.phase):Json(nullptr)},{"bound_raw",l.bound_raw},{"point_interval",intervals(l.point)},{"total_s",l.total_s},{"witness",{{"valid",w.valid},{"numeric_gate",w.numeric_gate},{"kind",w.kind},{"point",w.point},{"center",w.center},{"tau",w.tau},{"value",{w.value.lo,w.value.hi}}}}});return l.point;
       },true,true,true);

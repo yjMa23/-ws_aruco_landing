@@ -1,10 +1,12 @@
 // Copyright 2026 user
 // SPDX-License-Identifier: Apache-2.0
 #include "test_input.hpp"
+#include "../contact_prediction_journal_offline/journal.hpp"
 #include <gtest/gtest.h>
 #include <filesystem>
 #include <fstream>
 #include <future>
+#include <sstream>
 namespace g=aruco_precision_landing_cpp::global_position_publication_offline;
 using namespace test_input;
 TEST(GlobalTransaction,AllOriginalMembersOneGlobalFramePaysFourPositionGroups)
@@ -56,4 +58,31 @@ TEST(GlobalTransaction,LiveJournalCannotOverwritePreviousEvidence)
 {
   const auto core=g::Clock::now();const auto folder=std::filesystem::temp_directory_path()/("aruco_global_unit_"+std::to_string(core.time_since_epoch().count()));std::filesystem::create_directory(folder);const auto path=folder/"owner.cpj";const auto r=g::prepare(source(),owner(),0,core,core,path.string());EXPECT_FALSE(r.ready);const auto size=std::filesystem::file_size(path);EXPECT_GT(size,8U);
   EXPECT_ANY_THROW(g::prepare(source(),owner(),0,core,deadline(),path.string()));EXPECT_EQ(std::filesystem::file_size(path),size);
+}
+TEST(GlobalTransaction,ExistingCurrentTransactionsKeepOwnerLocalOrderAndPhysicalRows)
+{
+  auto input=source();
+  input["axes"][0]["models"][1]["problem"]["b"]={1./512.,1./512.,1./512.,1./512.};
+  std::vector<std::unique_ptr<aruco_precision_landing_cpp::query_slot_offline::Support>> supports;
+  for(int leaf=0;leaf<2;++leaf) {auto & p=input["axes"][0]["models"][leaf]["problem"];g::d::Problem physical{p.at("columns"),p.at("a").get<std::vector<double>>(),p.at("b").get<std::vector<double>>()};
+    supports.push_back(std::make_unique<aruco_precision_landing_cpp::query_slot_offline::Support>(physical));const auto & full=supports.back()->augmented_problem();p={{"columns",full.columns},{"a",full.a},{"b",full.b}};}
+  auto assignment=owner(0,0,1);assignment["model_ids"]={1,0};assignment["original_leaf_ids"]={10,9};int calls=0;
+  const auto core=g::Clock::now();auto a=g::prepare(input,assignment,0,core,deadline(),{}, {},[&](int local,const std::vector<double> & q) {
+    ++calls;auto & support=*supports.at(1-local);auto raw=support.support(0,q);return g::d::ExistingUpper{raw,support.numeric_point(0),4,4};});
+  ASSERT_TRUE(a.ready);const auto r=g::transact(input,0,{&a},core,deadline());ASSERT_TRUE(r.complete)<<r.journal;EXPECT_EQ(calls,a.upper_calls);EXPECT_GT(calls,0);
+  namespace j=aruco_precision_landing_cpp::prediction_journal_offline;std::istringstream stream(r.journal);j::read_magic(stream);std::string record;int uppers=0;
+  while(j::read_record(stream,record)) {const auto value=g::Json::parse(record);if(value.at("record")=="upper") {EXPECT_EQ(value.at("initial_rows"),4);EXPECT_EQ(value.at("physical_rows"),4);++uppers;}}
+  EXPECT_EQ(uppers,calls);
+}
+TEST(GlobalTransaction,ExistingPhysicalRowMismatchRetainsFailureWithoutColdFallback)
+{
+  const auto input=source(false,1);const auto core=g::Clock::now();int calls=0;
+  auto a=g::prepare(input,owner(0,0,1),0,core,deadline(),{}, {},[&](int,const std::vector<double> &) {++calls;g::d::ExistingUpper out;out.physical_rows=1;return out;});
+  ASSERT_TRUE(a.ready);const auto r=g::transact(input,0,{&a},core,deadline());EXPECT_FALSE(r.complete);EXPECT_EQ(calls,1);EXPECT_EQ(a.native_calls,0);EXPECT_NE(r.journal.find("EXISTING_ROW_IDENTITY"),std::string::npos);
+}
+TEST(GlobalTransaction,ChangedVersionIsRejectedBeforeExistingCurrentQuery)
+{
+  auto input=source(false,1);const auto core=g::Clock::now();int calls=0;
+  auto a=g::prepare(input,owner(0,0,1),0,core,deadline(),{}, {},[&](int,const std::vector<double> &) {++calls;return g::d::ExistingUpper{};});ASSERT_TRUE(a.ready);
+  input["axes"][0]["models"][0]["revision"]=10;EXPECT_FALSE(g::transact(input,0,{&a},core,deadline()).complete);EXPECT_EQ(calls,0);
 }

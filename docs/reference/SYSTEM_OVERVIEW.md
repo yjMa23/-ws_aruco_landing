@@ -1,12 +1,12 @@
 # 移动船舶无人机自主降落系统总览
 
-## 当前事实：观测 STATIC 第2次止于原源精度门（2026-10-29）
+## 当前事实：STATIC源持久查询接线修复、局部独立复验通过（2026-10-29）
 
-授权清理16.74GiB后资源预检通过，本轮所有新证据/临时文件位于/home。已完成两次实际诊断；第1次tick100止于SOURCE_PROOF_NOT_REGISTERED，接口根因修复后第2次实际施加114条native接近命令、重算5700物理步，到model_time=1005.7。14帧完整源验真通过，tick114的roll正端点上下界间隙1.2588249941134638e-9，超过原1e-9门，触发GLOBAL_ENDPOINT_NOT_TIGHT。独立核当前275P与89个端点证书有效，未发现确定性接线错误；继续需改数值机制/配置/重试或放宽门，按Goal停止条件记 **BLOCKED_NUMERICAL_SOURCE**，不启动第3次或算法搜索。详见[本轮诊断](../results/OBSERVATION_DRIVEN_STATIC_DIAGNOSTIC.md)。
+原两次实际任务均保留FAIL，第2次在5.7s/114条native命令后止于tick114 GLOBAL_ENDPOINT_NOT_TIGHT。追加两小时定位后，已确认Source遗漏已有Axis::support_current持久查询接口；当前P被交给默认冷Backend，未使用本次已计算的basis/数值提案。最小接口接线与物理dual稳定box映射已修复，HPIPM配置、迭代、数学内核和原门限均未改。此前“继续必须更改算法”判断过早，现已由同一89P原冷默认仍失败/持久入口通过的反例纠正。详见[修复报告](../results/OBSERVED_STATIC_PERSISTENT_QUERY_FIX.md)。
 
-同次source115帧mean/P95/P99/max=3594.377/27187.636/28137.600/58922.389ms，超50ms15次；whole115帧全部超50ms。终端NMPC实际请求0、时延N/A；捕获/物理首触/连续驻留均NOT_REACHED。offline_static_diagnostic_complete=true，offline_static_functional_pass=false，strict_timing_run_complete=false，strict gate未运行；source_gate/qualified/full_offline_goal_pass均false。独立实际控制/previous/plant前缀重算通过，最大状态差5.655198531684391e-16，只证明已发生前缀。
+局部axis4原U不变，新严格L令gap=3.547032459416677e-14<1e-9，四组及356系数通过。六轴Source重放115帧、15ready，全部原实际传感器观测精确一致；原CLI独立重验115帧/15次发布/3000连续cell通过。受影响24+8 C++与48 Python测试通过，隔离树构建及独立审查通过。所有新证据为LOCAL_REPLAY，没有新NMPC、plant或完整任务；原两次墙钟、失败及冻结证据不覆盖。
 
-必要9/9小测试套件通过；生产期限和HPIPM/物理门保持，诊断计算暂停model_time、所有wall保留。功能任务已用2/3、strict0/1；旧性能候选已用1/2、剩余1不变。8小时截止2026-10-28T23:47:15Z不是继续无根因试验的授权。NEXT只保留真正剩余工作，下方旧记录保留历史作用域。
+local_precision_blocker_fixed/local_source_replay_pass/independent_source_math_replay_pass=true；offline_static_functional_pass=false、strict_timing_run_complete=false，捕获/首触/连续驻留未新执行，source_gate/qualified/runtime/full_offline_goal_pass均false。完整任务已用2/3、strict0/1、性能候选1/2不变。本次局部预算至北京时间10月30日00:32:59；完整Goal仍须有效预算下的新实际反馈任务与通过后的actual-strict。以下资源阻塞及旧算法记录保留历史作用域。
 
 ### 首次资源阻塞历史
 

@@ -46,3 +46,13 @@ NED补回的二进制舍入不能省略：用精确有理数计算`delta_p=strip
 runner可先运行`verify_source.py --serve <run_root/tmp/short.sock>`，并设置`CONTACT_OBSERVED_STATIC_RECEIPT_SOCKET`；原CLI即转发给该Unix socket。长驻进程仅保留已逐项数学核验的内存状态，没有磁盘pickle、外部ready布尔或旧SHA资格。首次请求从tick0重放，之后只追加新的连续记录；已封口source文件的inode/长度/修改身份改变、已核harness前缀改变、旧tick重放或任何验证失败均锁止该进程。重启必须重新从原始证据重放。
 
 只读`source_frames.jsonl`中已经flush/fsync的0..N完整行，绑定允许的body输入与原始观测；不读取未封口控制尾、未来`proof_results`或事后物理评价。完整plant轨迹资格仍由另一个独立评价流程负责。SIGTERM只请求停止，当前请求先完成成功或失败凭证封口，再退出；正常退出仅移除本进程IPC socket，保留全部证明日志与凭证。
+
+## 当前持久事务接线与原物理 dual 映射
+
+2026-10-29局部复现确认同一当前P的既有`Axis::support_current`可通过原紧致门，而重新冷构造的事务在该端点失败。此处修复Source遗漏的既有持久事务接口，不把已经记录的点当预付输入；`support_current`仍实际调用原query_slot，可能执行原重优化/HPIPM。HPIPM配置、模型/误差集合、Frame发现顺序及全部原数值门保持。
+
+`global_position_publication::prepare`末尾增加可选`demand_witness::ExistingQuery`，回调下标为本owner按assignment顺序准备的局部模型下标。默认空保持原冷路径；显式回调只能查询Source本次拥有的对应Axis、原leaf、samples/revision/observed和完整当前P，所有检查、实际查询、严格点及输出成本均计入当次source。不能把归档raw、点或旧版本缓存注入回调，当前Axis的原失败锁存保持。
+
+原Model完整P在物理初始行`m0`处包含`2n`个稳定box，后续物理行位于其后；实际持久native dual长度为`physical_rows = Model.rows-2n`。独立保留原signed dual和`initial_rows=m0`/`physical_rows`元数据。只在purifier输入副本中将物理索引`i<m0`映到`i`，其余映到`i+2n`，插入的稳定box权重为零；原raw不改写。冷路径dual长度已等于Model.rows，继续原数值路径。未知形状或`m0>physical_rows`不生成新purified证书；独立读者还须核当前上下文m0/init和实际稳定box行，不能沿用旧193的固定追加156行假设。
+
+测试先验证物理dual映射失败，再实现映射；覆盖默认冷路径、显式当前回调、错误物理行元数据/当前版本拒绝以及raw不变。仅通过这些局部测试不授来源、实时或完整功能资格；实际闭环仍须从本次新轨迹独立验收。

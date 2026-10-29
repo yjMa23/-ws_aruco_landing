@@ -14,7 +14,7 @@ using Clock=d::Clock;
 using Mean=old::Mean;
 using Admission=std::function<void()>;
 struct AxisResult;
-/** @brief 原分区的冷准备、拥有P/Backend及全部实际计数；不含归档缓存或源资格。 */
+/** @brief 原分区准备、拥有P/Backend及全部实际计数；不含归档缓存或源资格。 */
 struct Owner
 {
   int index{},axis{-1},local{},count{};bool ready{false};std::int64_t begin_ns{},ready_ns{};
@@ -23,7 +23,7 @@ private:
   std::shared_ptr<const p::Axis> prepared;std::unique_ptr<d::Backend> backend;
   std::vector<std::array<double,2>> frequencies;
   bool consumed{false};
-  friend Owner prepare(const Json &,const Json &,int,Clock::time_point,Clock::time_point,const std::string &,const Admission &);
+  friend Owner prepare(const Json &,const Json &,int,Clock::time_point,Clock::time_point,const std::string &,const Admission &,d::ExistingQuery);
   friend AxisResult transact(const Json &,int,const std::vector<Owner *> &,Clock::time_point,Clock::time_point,const std::string &,const Admission &);
 };
 /** @brief 本次端点非负上界及原物理导数外界，NED米/弧度，非实际UAV状态。 */
@@ -39,14 +39,16 @@ struct AxisResult
   std::vector<Leaf> leaves;std::string journal;
 };
 /**
- * @brief 只从本次白名单P/spec按原成员冷构造强拥有Axis/Backend，准备全付费。
+ * @brief 从本次白名单P/spec按原成员构造强拥有Axis/Backend，默认冷准备，全付费。
  * @param input 原观测/二次参考/P；assignment原分区身份；index为主映射下标。
  * @param core/deadline 同一单调时钟起点/绝对期限；path空则内存，非空必须为新CPJ路径。
  * @param before_write 可选资源接纳门，每完整普通记录前调用；失败封口使用调用方预留，不再触门。
+ * @param existing 默认空保持冷Support；显式回调按assignment成员顺序的局部下标查询
+ * 本次同P/版本的实际持久事务，返回原raw/数值提案与稳定box元数据，不得注入归档值。
  * @return ready或锁存失败及完整前缀；不借旧点/λ、无GT或控制副作用。
  * @throws runtime_error 已有目标或写失败；内部输入/数学错误记入失败前缀，不重试。
  */
-Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path={},const Admission & before_write={});
+Owner prepare(const Json & input,const Json & assignment,int index,Clock::time_point core,Clock::time_point deadline,const std::string & path={},const Admission & before_write={},d::ExistingQuery existing={});
 /**
  * @brief 汇齐原完整axis，以全轴Frame四组p需求和1088中本轴无发现系数提案发布。
  * @param owners 原分区对象，函数独占本轴Backend；其它轴不共享可变状态。
