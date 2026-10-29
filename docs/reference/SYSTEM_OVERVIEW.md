@@ -1,12 +1,14 @@
 # 移动船舶无人机自主降落系统总览
 
-## 当前事实：STATIC源持久查询接线修复、局部独立复验通过（2026-10-29）
+## 当前事实：最后STATIC功能任务失败，3/3用满并停止（2026-10-30）
 
-原两次实际任务均保留FAIL，第2次在5.7s/114条native命令后止于tick114 GLOBAL_ENDPOINT_NOT_TIGHT。追加两小时定位后，已确认Source遗漏已有Axis::support_current持久查询接口；当前P被交给默认冷Backend，未使用本次已计算的basis/数值提案。最小接口接线与物理dual稳定box映射已修复，HPIPM配置、迭代、数学内核和原门限均未改。此前“继续必须更改算法”判断过早，现已由同一89P原冷默认仍失败/持久入口通过的反例纠正。详见[修复报告](../results/OBSERVED_STATIC_PERSISTENT_QUERY_FIX.md)。
+用户明确追加最多6小时（UTC2026-10-29T15:59:50.712287至21:59:50.712287），新资源/写入预检通过；显式续期入口保留原preflight并累计原台账，9项runner边界测试通过。固定Source/控制/数学/配置后实际运行第3次，真实墙钟590.339495911s，自然退出1，worker正常封口，无强制终止、资源或预算停止。
 
-局部axis4原U不变，新严格L令gap=3.547032459416677e-14<1e-9，四组及356系数通过。六轴Source重放115帧、15ready，全部原实际传感器观测精确一致；原CLI独立重验115帧/15次发布/3000连续cell通过。受影响24+8 C++与48 Python测试通过，隔离树构建及独立审查通过。所有新证据为LOCAL_REPLAY，没有新NMPC、plant或完整任务；原两次墙钟、失败及冻结证据不覆盖。
+原持久查询接口遗漏已修复，原HPIPM配置、迭代、模型/误差集合及数值/物理门不变。局部原同P红/绿与独立数学验证通过；本次新实际反馈轨迹又通过原tick114阻塞，20次Source完整证明通过tick100–119，随后tick131（模型6.55s）再次失败GLOBAL_ENDPOINT_NOT_TIGHT。该pitch/group3的精确gap=3.509256024658569e−9>1e−9，独立核89个原P上界证书及最强严格下界点合法，275P与当前记录一致。这是合法但不够紧的bracket，不是不可能性证明，不能宣称所有后续查询已修复；详见[最后功能任务报告](../results/OBSERVED_STATIC_FINAL_FUNCTIONAL_ATTEMPT.md)。
 
-local_precision_blocker_fixed/local_source_replay_pass/independent_source_math_replay_pass=true；offline_static_functional_pass=false、strict_timing_run_complete=false，捕获/首触/连续驻留未新执行，source_gate/qualified/runtime/full_offline_goal_pass均false。完整任务已用2/3、strict0/1、性能候选1/2不变。本次局部预算至北京时间10月30日00:32:59；完整Goal仍须有效预算下的新实际反馈任务与通过后的actual-strict。以下资源阻塞及旧算法记录保留历史作用域。
+本次132次观测请求、131条native接近实际命令、6550步连续plant；plan/NMPC/terminal请求及命令均0，捕获/首触/连续驻留未到达。offline_static_diagnostic_complete=true、offline_static_functional_pass=false、strict_timing_run_complete=false；实时NOT_RUN/null，source_gate/qualified/runtime/full_offline_goal_pass保持false，qualified命令0。所有费用以本次实际日志记录，不能拼接局部重放费用或授予实时资格。
+
+当前完整任务累计3/3，按最后一次失败即停的原条件停止，没有第4次；strict0/1、性能候选1/2不变。尚余墙钟不重置任务额度。strict尚未实现/运行，当前前缀评价器亦不能授予完整连续100ms证明。全部原失败、dirty、原型、CSV和旧证据保留；已验证的局部修复见[持久接口修复报告](../results/OBSERVED_STATIC_PERSISTENT_QUERY_FIX.md)，未完成工作仅列NEXT。以下资源与算法记录保持历史作用域。
 
 ### 首次资源阻塞历史
 

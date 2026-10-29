@@ -1,6 +1,6 @@
 """Run one new STATIC trajectory and preserve failure without granting qualification."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import fcntl
 import hashlib
 import json
@@ -53,6 +53,8 @@ def main():
                         default=DEFAULT_ROOT / 'build/runtime/contact_observed_static_test')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--run-root', type=Path, default=DEFAULT_ROOT)
+    parser.add_argument('--preflight', type=Path,
+                        help='explicit six-hour acceptance extension receipt; default: run-root/preflight.json')
     arguments = parser.parse_args()
     if arguments.mode == 'strict':
         parser.exit(2, 'STRICT_REQUIRES_FUNCTIONAL_PASS: strict timing has not been enabled.\n')
@@ -64,9 +66,29 @@ def main():
         parser.error('--output must be inside --run-root')
     if output.exists():
         parser.error('evidence directory already exists')
-    deadline = datetime.fromisoformat(json.loads((root / 'preflight.json').read_text())['deadline_utc'])
-    if deadline.tzinfo is None or datetime.now(timezone.utc) >= deadline:
+    now = datetime.now(timezone.utc)
+    try:
+        selected = arguments.preflight.resolve(strict=True) if arguments.preflight else root / 'preflight.json'
+        receipt_bytes = selected.read_bytes()
+        receipt = json.loads(receipt_bytes)
+        if not isinstance(receipt, dict):
+            raise ValueError('receipt must be an object')
+        deadline = datetime.fromisoformat(receipt['deadline_utc'])
+        if arguments.preflight:
+            start = datetime.fromisoformat(receipt['start_utc'])
+            if (not selected.is_relative_to(root) or Path(receipt['run_root']).resolve() != root or
+                    receipt['status'] != 'PASS' or
+                    receipt['scope'] != 'USER_APPROVED_SIX_HOUR_REMAINING_ACCEPTANCE' or
+                    start.tzinfo is None or deadline.tzinfo is None or start > now or
+                    deadline - start != timedelta(hours=6)):
+                raise ValueError('extension root, PASS status, scope or six-hour clock mismatch')
+    except (OSError, ValueError, TypeError, KeyError) as error:
+        parser.exit(2, 'INVALID_PREFLIGHT: ' + str(error) + '\n')
+    if deadline.tzinfo is None or now >= deadline:
         parser.exit(2, 'BLOCKED_BUDGET: registered work deadline has expired.\n')
+    authorization_preflight = dict(path=str(selected), sha256=hashlib.sha256(receipt_bytes).hexdigest(),
+        status=receipt.get('status'), scope=receipt.get('scope'), start_utc=receipt.get('start_utc'),
+        deadline_utc=deadline.isoformat())
     lock = (root / 'attempts.lock').open('a')
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -85,7 +107,8 @@ def main():
     output.mkdir(parents=True, exist_ok=False)
     with ledger_path.open('a') as ledger_output:
         ledger_output.write(json.dumps(dict(event='registered', mode='diagnostic', attempt=count + 1,
-            output=str(output), registered_utc=datetime.now(timezone.utc).isoformat())) + '\n')
+            output=str(output), registered_utc=datetime.now(timezone.utc).isoformat(),
+            authorization_preflight=authorization_preflight)) + '\n')
         ledger_output.flush()
         os.fsync(ledger_output.fileno())
     temporary = root / 'tmp'
@@ -104,6 +127,7 @@ def main():
     proof_command = [sys.executable, '-B', str(HERE / 'verify_source.py'), '--serve', str(proof_socket)]
     started = time.monotonic()
     manifest = dict(argv=command, cwd=str(output), binary_sha256=digest(binary), mode=arguments.mode,
+                    authorization_preflight=authorization_preflight,
                     zero_compute_delay_assumption=True, resource_preflight=preflight,
                     initial_com_ned_m=[.04, -.025, -5.], model_time_budget_s=30.,
                     observation_seed=1100000001, sample_period_s=.05,

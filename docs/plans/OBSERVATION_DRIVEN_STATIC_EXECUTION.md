@@ -64,3 +64,13 @@ ContactWindowTask/ContactTerminalCandidate只增加末尾缺省空的validator�
 原Source捕获当前完整P后，调用默认冷Backend，未连接已经完成predict的Axis::support_current；这丢失本次实际持久query_slot的basis/数值提案。局部重放以同一89个当前P逐字节核同，旧冷路径精确失败，而既有持久接口经原重优化、phase/MIX和全P严格见证后四组全部通过。因此只为Source显式接入这个已有接口；原prepare的默认冷行为保留，不变更HPIPM、模型、集合或紧度门。
 
 Source按assignment原成员顺序保存当前input模型的只读引用；回调仅在同轴同步transact生命周期内使用，逐个原leaf/samples/revision/observed、代际和完整P核同，再调用Axis::support_current。原Backend自行处理本次raw/numeric及稳定box位置，provider仅对signed dual副本做物理行→增广P行映射。原始raw与完整元数据必须记入CPJ，独立读者须依据已核bootstrap的m0/init验证映射，不能信任producer声明或使用旧固定样本差。物理输入/观测因果与所有原资格字段保持；Source重放只验证接线，不能称命令驱动新完整任务通过。
+
+## 六小时剩余验收续期的显式选择合同（2026-10-29）
+
+用户明确同意从新资源预检PASS开始追加6小时完成剩余验收。原`preflight.json`及两小时局部修复凭证均保留；runner只新增可选`--preflight PATH`选择本次续期凭证，省略时仍使用同一`--run-root/preflight.json`及原默认期限合同。显式凭证必须位于解析后的同一run-root内，`run_root`必须核同该根目录，`status`必须为`PASS`，`scope`必须为`USER_APPROVED_SIX_HOUR_REMAINING_ACCEPTANCE`；`start_utc`和`deadline_utc`均带时区，开始时间不得晚于当前时间，截止时间必须为开始后6小时且当前未过期。无效凭证在创建输出目录、登记次数或启动任何子进程前拒绝。
+
+本次凭证为`build/contact_observed_static_20261028/full_acceptance_20261029/preflight.json`，开始为2026-10-29T15:59:50.712287+00:00，截止为2026-10-29T21:59:50.712287+00:00（北京时间2026-10-30 05:59:50.712287）；不从runner启动时重新计时。
+
+同一run-root下原`attempts.jsonl`继续累计，当前完整功能任务已用2/3，本次若启动即为最后第3次；续期不新增次数、不重置strict0/1或性能候选1/2。启动manifest和对应registered行保存实际读取的凭证路径、SHA、scope与期限；原资源门和运行中截止停止门保持。选择六小时凭证不授予功能或物理通过，strict仍须独立满足原功能通过前置条件。
+
+最小实现仅改`run_static.py`、`test_runner.py`与本合同：先用小型fixture验证显式续期可越过已过期的原凭证并登记第3次，再验证跨根目录、非PASS、错误scope、无时区/非法/过期时间、非六小时时长和第4次均在启动前拒绝；红例确认入口缺失后实现并运行全部runner边界测试。小测试不运行完整降落任务，不改原功能/物理判定，也不计真实完整任务。
