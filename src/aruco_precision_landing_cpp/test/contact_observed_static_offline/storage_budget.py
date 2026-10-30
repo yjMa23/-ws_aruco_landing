@@ -44,7 +44,7 @@ def _tree_bytes(path, excluded=None):
 
 
 class StorageBudget:
-    def __init__(self, run_root, scratch_root=None, *, persistent_cap_bytes=8 * GIB,
+    def __init__(self, run_root, scratch_root=None, *, persistent_cap_bytes=12 * GIB,
                  scratch_cap_bytes=2 * GIB, free_floor_bytes=2 * GIB,
                  seal_bytes=MAX_RECORD_BYTES):
         self.run_root = Path(run_root).resolve(strict=True)

@@ -88,6 +88,20 @@ class StorageBudgetTest(unittest.TestCase):
                 storage.StorageBudget(self.root).check()
         self.assertEqual(error.exception.detail["reason"], "free_floor")
 
+    def test_default_twelve_gib_boundary_includes_failure_seal(self):
+        with patch.object(storage.os, "statvfs", return_value=SimpleNamespace(
+                f_bavail=20 * storage.GIB, f_frsize=1)):
+            guard = storage.StorageBudget(self.root)
+            self.assertEqual(guard.persistent_cap_bytes, 12 * storage.GIB)
+            payload = 12 * storage.GIB - storage.MAX_RECORD_BYTES
+            result = guard.check(next_bytes=payload)
+            self.assertEqual(result["persistent_cap_bytes"], 12 * storage.GIB)
+            self.assertEqual(result["scratch_cap_bytes"], 2 * storage.GIB)
+            self.assertEqual(result["free_floor_bytes"], 2 * storage.GIB)
+            with self.assertRaises(storage.StorageBlocked) as error:
+                guard.check(next_bytes=payload + 1)
+        self.assertEqual(error.exception.detail["reason"], "persistent_cap")
+
     def test_unreadable_tree_cannot_be_reported_as_empty(self):
         with patch.object(storage.os, "scandir", side_effect=PermissionError("cannot inspect")):
             with self.assertRaises(storage.StorageBlocked) as error:
@@ -112,10 +126,22 @@ class StorageBudgetTest(unittest.TestCase):
 
     def test_cli_rejection_is_json_with_nonzero_exit(self):
         command = [sys.executable, "-B", str(Path(storage.__file__)),
-                   "--run-root", str(self.root), "--next-bytes", str(8 * 1024 ** 3)]
+                   "--run-root", str(self.root), "--next-bytes", str(12 * storage.GIB)]
         result = subprocess.run(command, capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2, result.stderr)
-        self.assertEqual(json.loads(result.stdout)["first_blocker"], "BLOCKED_STORAGE")
+        detail = json.loads(result.stdout)
+        self.assertEqual(detail["first_blocker"], "BLOCKED_STORAGE")
+        self.assertEqual(detail["persistent_cap_bytes"], 12 * storage.GIB)
+
+    def test_cli_default_is_twelve_gib_with_original_scratch_and_floor(self):
+        command = [sys.executable, "-B", str(Path(storage.__file__)),
+                   "--run-root", str(self.root), "--next-bytes", "0"]
+        result = subprocess.run(command, capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        detail = json.loads(result.stdout)
+        self.assertEqual(detail["persistent_cap_bytes"], 12 * storage.GIB)
+        self.assertEqual(detail["scratch_cap_bytes"], 2 * storage.GIB)
+        self.assertEqual(detail["free_floor_bytes"], 2 * storage.GIB)
 
 
 if __name__ == "__main__":

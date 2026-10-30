@@ -1,7 +1,10 @@
 # 新连续证明的无损保存
 
-本说明先于实现登记，只改变新证明的编码，不改变任何区间、数学门或旧文件。
-原run-root的8GiB持久上限和2GiB scratch上限保持；所有旧FAIL原样保留。
+新证明使用无损编码，不改变任何区间、数学门或旧文件。本轮显式授权将原
+run-root的聚合持久上限调整为12GiB；scratch上限和真实空闲空间底线仍各为2GiB。
+旧预检、进程和证明中的8GiB记录保留原始历史含义，不回写成12GiB；所有旧FAIL
+原样保留。新预检与授权见本轮renewal下
+`acceptance_renewal_20261031_065801/{preflight.json,storage_authorization.json}`。
 
 `proof_io.read_json(path, **kwargs)`按显式`.gz`后缀读取gzip或普通JSON。
 `write_json(path, value)`只创建新文件，使用同一规范JSON编码、gzip6/mtime0，

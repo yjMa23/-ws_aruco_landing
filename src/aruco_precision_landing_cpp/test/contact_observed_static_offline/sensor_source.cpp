@@ -153,7 +153,7 @@ struct Source::Impl
         std::ifstream input(stop);Json value;input>>value;throw std::runtime_error(value.value("first_blocker","BLOCKED_BUDGET"));
       }
       need(Clock::now()<deadline,"SOURCE_COMPUTE_BUDGET");
-      const auto pending=next+record_bytes;need(baseline+bytes(directory)+pending+record_bytes<=8*GiB&&scratch<=2*GiB&&fs::space(root).available>=2*GiB+pending+record_bytes,"BLOCKED_STORAGE");
+      const auto pending=next+record_bytes;need(baseline+bytes(directory)+pending+record_bytes<=12*GiB&&scratch<=2*GiB&&fs::space(root).available>=2*GiB+pending+record_bytes,"BLOCKED_STORAGE");
     }catch(const std::exception & e) {admission_failure=e.what();throw;}
   }
   void emit(Json value)

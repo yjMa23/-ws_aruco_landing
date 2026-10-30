@@ -1,8 +1,8 @@
 # 移动船舶无人机自主降落系统总览
 
-## 当前事实：Source与旧完整轨迹前置通过，第四次受资源阻塞（2026-10-31）
+## 当前事实：前置数学通过，资源更新后正在最终准入（2026-10-31）
 
-原登记6小时从UTC13:49:51至19:49:51，Source最窄数值/前缀阶段已在前2小时内完成。原3次完整FAIL及账本3/4保持，没有第4次或实际strict运行。HPIPM、1e-9、误差集合、种子/初态、丢帧与30秒模型预算均保持；当前资源续期问题未答复，不自动延长截止或提高容量。
+用户已明确批准12GiB持久证据cap及新资源预检起最多6小时。新预检UTC2026-10-30 22:58:01.501745通过，截止UTC2026-10-31 04:58:01.501745（北京时间今天12:58:01）；2GiB scratch与2GiB磁盘余量保持。原Source阶段及旧完整fixture均已结束，不重跑；原3次完整FAIL及账本3/4保持，第4次/actual-strict尚未登记。HPIPM、1e-9、误差集合、种子/初态、丢帧、30秒模型预算和全部验收门保持。
 
 提交7459e5f修复共享重优化冗余面误入：仅跳过与保留基行完全同A且b不更强的阻挡候选，全部原P及更强面原路径保持。实际8行反例先RED后GREEN，52项受影响GTest通过。同一Source实例0—131绿色回放保留132观测逐位一致、5775个P语义；21次发布的完整独立数学重建通过，114/131最坏gap分别3.52815e-14/3.39642e-14，原FAIL不覆盖。见[Source局部修复](../results/OBSERVED_STATIC_SOURCE_PREFIX_REPAIR.md)。
 
@@ -12,7 +12,7 @@
 
 用户澄清的100ms仅用于首次新窗口，固定Tc后的原最后50ms尾段保留。最终审查实测旧strict新cache前移26.974us，已修复为真实采用点状态未证时明确拒绝；reader对accepted精确核adoption.time、actual.time、gate_wall_time相等。当前调度通常无法合法采用，须在实际strict结果中如实报告，不把局部合成同刻正例称为实测。见[回溯修复](../results/OBSERVED_STATIC_STRICT_WALL_ADOPTION_REPAIR.md)。完成与实时PASS分离，所有旧RED与中间测试失败均保留。
 
-当前最早阻塞是执行资源。17:51:40Z新检查：原run_root持久4601029508B，按5GiB后续预留、32MiB inflight与16MiB封口，原8GiB cap缺约1.33GiB；实际分区仍有约14.42GB可用。剩余登记预算约118min，而历史311帧参考的在线/独立两遍Source约178.43min，新轨迹连续生成及重算本次实测约73.94min，尚未计NMPC、strict与封口；这是历史估计，不是严格下界或完成承诺。合并的“仅持久cap12GiB、新预检起最多6h、保留3/4及所有门”问题待用户答复，取代此前单独容量问题；答复前原8GiB/2GiB scratch/2GiB余量与UTC19:49:51截止保持。只读资源记录在本轮renewal/post_math_fourth_resource_check.json，不删除旧证据。
+原8GiB/旧预算资源阻塞由本次明确授权更新。新12GiB预检实际满足5GiB后续、32MiB inflight与16MiB封口预留；write/fsync/readback通过，实际分区约14.41GB可用。生产改动仅Python和C++两处持久容量常量8→12，2GiB约束及数学保持；容量12项、Source8项真实GREEN通过，主ELF f833a23仅重建通过。最终冻结已实际采样4543个运行依赖，摘要5995fe71；正式审核与只读准入尚待封口。所有新授权/构建/测试/冻结在原renewal的acceptance_renewal_20261031_065801子目录，账本仍原run_root/attempts.jsonl，不换根目录计次。历史311帧参考两遍Source约178.43min、本次旧轨迹连续证明约73.94min；新6小时仍是停止预算，不是完成承诺，不删除旧证据。
 
 第3次原任务仍是tick131数值FAIL、131native/0NMPC/未捕获，局部修复不改判。offline_static_functional_pass=false、strict_timing_run_complete=false，实际capture/first_contact/continuous_dwell仍未取得新任务资格，实时NOT_RUN，source_gate/qualified/full_offline_goal_pass保持false。下一步是明确执行资源后做必要容量边界回归、最终冻结与真实准入，随后唯一第4次功能；只有功能PASS后才执行同版本actual-strict。性能候选1/2及全部历史证据、原dirty保持。
 
