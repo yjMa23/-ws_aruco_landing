@@ -1,14 +1,14 @@
 # 预测不确定性感知 6DoF 动态着陆窗口与接触点终端 NMPC 长期研究计划
 
-## 当前优先入口：最后STATIC任务停止后的剩余条件（2026-10-30）
+## 当前优先入口：第131帧根因修复与完整验收前置（2026-10-30）
 
-当前授权内已无可启动的完整功能任务（累计3/3）；按最后一次失败即停的合同保持停止，不自动重置次数、改seed/初态/模型时间/HPIPM配置或原数值/物理门。具体已执行结果只记SYSTEM及[最后任务报告](../results/OBSERVED_STATIC_FINAL_FUNCTIONAL_ATTEMPT.md)，不以尚余墙钟启动第4次。strict0/1、性能候选1/2不重置。
+累计任务上限已获明确授权改为4，原账本当前3/4，尚余唯一第4次；不得再以旧“禁止第4次”阻止合法恢复。新6小时预算已截止，当前不启动计算。先登记有效新预算后，沿下列必要工作继续；具体本轮事实只记SYSTEM及[定位报告](../results/OBSERVED_STATIC_BASIS_FAILURE_DIAGNOSIS.md)。
 
-1. 后续若用户另行改变停止合同，仍须有对应tick131实际最早精度失败的具体根因及局部同P红/绿验证；若改变支持/收缩算法、模型或误差集合，先按原候选准入要求登记机制与完整收益，不能把改名或重复试跑视为新机制。当前没有自动执行的新数值方案。
-2. 在新的有效授权/次数与资源预算下，才可再从原约5m/30s、原seed/noise/dropout执行本次命令驱动的完整反馈路径；局部Source重放或新前缀不得代替完整window/四态/handoff/NMPC/实际命令轨迹。
-3. 完整轨迹需分别独立验5mm捕获、适用path39/terminal42、固定首次接触窗及连续100ms。接触后原normal controller仅支持严格静止水平预测，当前observed均值不能被人工清零以适配；现完整物理读者与Source lookup接线、全程假设包含和连续驻留证明均须补齐，缺证明保持UNRESOLVED。
-4. 功能通过后才启用同一冻结控制/Source/数值/物理版本的actual-strict调度。现诊断target暂停物理时间且回填零age，不能充当strict；需真实墙钟期间持续plant、安全保留原命令，并按真实返回/消费时间跑原新鲜度、迟到、剩余100ms和previous-control门。新增调度器必须记录实际代码/ELF身份，不称为现有相同二进制；delay_replay不代替actual-strict。
-5. 本阶段成功仍要求functional=true且strict_run_complete=true，full_offline_goal_pass保持false。失败报告和封口证据均不等于Goal完成。
+1. 新凭证下落实runner累计4次/拒绝第5次及全部前置边界，旧凭证仍保留旧上限，不改账本。将已复现的同A且b不更强冗余面保护落入共享重优化实现；先原8行RED，再最窄保护GREEN，保留更强/近似同A原路径及全部原数值门。当前只有不含b保护的临时宽版探针，不能把它称最终修复。
+2. 用同一Source对象和第3次实际保存输入顺序0—131完成GREEN，核114/131、全部观测一致，运行绿色前缀完整独立数学与受影响测试。禁止用单个最优基、局部gap或旧prefix替代。
+3. 按[理论](../reference/OBSERVED_STATIC_FUNCTIONAL_ACCEPTANCE_DESIGN.md)与[实施计划](OBSERVED_STATIC_FUNCTIONAL_ACCEPTANCE_IMPLEMENTATION.md)补齐完整评价、原scalar续控的observed适用性、全程连续tube/事件/尾球包含与原能量复合。方案未实现，不静态化预测、不缩集合或物理门，不以局部±2e-9冒充全程。
+4. 实现同一冻结二进制的diagnostic/actual-strict调度：计算期间真实推进原plant、真实采样、原缓存/迟到/新鲜度/100ms消费窗及previous门；不能把测得耗时后补积分称actual-strict。
+5. 全部前置独立通过且资源/预算有效后，无需再确认，可直接使用唯一第4次；功能失败、预算到期或必须改原要求则停止，不启动第5次。功能通过后同版本真实strict一次，完成与实时门分报。旧性能候选1/2保持，新支持/收缩或模型策略先给具体方案影响及原准入，不能盲目重试。
 
 下方旧“有界候选”条目仅约束另行准入的性能算法研究，不阻止本节已授权的接线与诊断。
 

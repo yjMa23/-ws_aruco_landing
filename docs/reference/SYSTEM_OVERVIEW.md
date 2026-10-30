@@ -1,14 +1,14 @@
 # 移动船舶无人机自主降落系统总览
 
-## 当前事实：最后STATIC功能任务失败，3/3用满并停止（2026-10-30）
+## 当前事实：第131帧局部根因已复现，新预算到期，完整任务仍3/4（2026-10-30）
 
-用户明确追加最多6小时（UTC2026-10-29T15:59:50.712287至21:59:50.712287），新资源/写入预检通过；显式续期入口保留原preflight并累计原台账，9项runner边界测试通过。固定Source/控制/数学/配置后实际运行第3次，真实墙钟590.339495911s，自然退出1，worker正常封口，无强制终止、资源或预算停止。
+用户已明确把累计上限从3改4并覆盖禁止第4次的旧限制；原3次及全部FAIL账本保留。新预检PASS，UTC02:02:26起最多6小时，局部数值前2小时；北京时间总截止16:02:26。当前恢复时钟已超过期限，本轮未启动第4次，尚余一次额度；停止原因是新预算到期及前置未完成，不是旧3/3上限。
 
-原持久查询接口遗漏已修复，原HPIPM配置、迭代、模型/误差集合及数值/物理门不变。局部原同P红/绿与独立数学验证通过；本次新实际反馈轨迹又通过原tick114阻塞，20次Source完整证明通过tick100–119，随后tick131（模型6.55s）再次失败GLOBAL_ENDPOINT_NOT_TIGHT。该pitch/group3的精确gap=3.509256024658569e−9>1e−9，独立核89个原P上界证书及最强严格下界点合法，275P与当前记录一致。这是合法但不够紧的bracket，不是不可能性证明，不能宣称所有后续查询已修复；详见[最后功能任务报告](../results/OBSERVED_STATIC_FINAL_FUNCTIONAL_ATTEMPT.md)。
+同一Source实例已按第3次保存的实际body/观测顺序重放0—131，132帧逐位一致，20ready100—119、首fail131及全部非时间查询证据精确复现。逐pivot确证：原始路径误把与保留基行完全同A且更松b的面当成阻挡面，零方向导数的浮点噪声造成零比率选择，下一基rank6。Cache候选size0是原启发式不可行候选，prepare未被调用，不是已证明的求逆精度缺陷。
 
-本次132次观测请求、131条native接近实际命令、6550步连续plant；plan/NMPC/terminal请求及命令均0，捕获/首触/连续驻留未到达。offline_static_diagnostic_complete=true、offline_static_functional_pass=false、strict_timing_run_complete=false；实时NOT_RUN/null，source_gate/qualified/runtime/full_offline_goal_pass保持false，qualified命令0。所有费用以本次实际日志记录，不能拼接局部重放费用或授予实时资格。
+宽版临时同A保护的8行反例/完整P单例及15项GTest通过，原库反例失败；共享kernel未修改，更窄b保护版未实施。没有Source绿色回放、绿色前缀独立数学或完整功能新结果。完整评价、observed续控、全程连续证明及actual-strict仅有理论方案，未实现；不能以局部临时GREEN授予功能资格。详见[本轮定位与停止报告](../results/OBSERVED_STATIC_BASIS_FAILURE_DIAGNOSIS.md)。
 
-当前完整任务累计3/3，按最后一次失败即停的原条件停止，没有第4次；strict0/1、性能候选1/2不变。尚余墙钟不重置任务额度。strict尚未实现/运行，当前前缀评价器亦不能授予完整连续100ms证明。全部原失败、dirty、原型、CSV和旧证据保留；已验证的局部修复见[持久接口修复报告](../results/OBSERVED_STATIC_PERSISTENT_QUERY_FIX.md)，未完成工作仅列NEXT。以下资源与算法记录保持历史作用域。
+原第3次仍为6.55s/tick131精度FAIL，131native、0NMPC，捕获/首触/驻留未达；functional=false、strict_run_complete=false、实时NOT_RUN，source/qualified/runtime/full_offline_goal_pass均false。原持久查询接线修复与局部证据保持；候选已用1/2不变。容量错误不顺延真实墙钟期限，全部证据和原dirty保留。
 
 ### 首次资源阻塞历史
 
