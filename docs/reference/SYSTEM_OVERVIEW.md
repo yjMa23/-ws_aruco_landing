@@ -1,20 +1,22 @@
 # 移动船舶无人机自主降落系统总览
 
-## 当前事实：前置数学通过，资源更新后正在最终准入（2026-10-31）
+## 当前事实：第四次在148帧数值失败，独立评价已封口（2026-10-31）
 
-用户已明确批准12GiB持久证据cap及新资源预检起最多6小时。新预检UTC2026-10-30 22:58:01.501745通过，截止UTC2026-10-31 04:58:01.501745（北京时间今天12:58:01）；2GiB scratch与2GiB磁盘余量保持。原Source阶段及旧完整fixture均已结束，不重跑；原3次完整FAIL及账本3/4保持，第4次/actual-strict尚未登记。HPIPM、1e-9、误差集合、种子/初态、丢帧、30秒模型预算和全部验收门保持。
+用户已明确批准12GiB持久证据cap及新资源预检起最多6小时。新预检UTC2026-10-30 22:58:01.501745通过，截止UTC2026-10-31 04:58:01.501745（北京时间今天12:58:01）；2GiB scratch与2GiB磁盘余量保持。原Source阶段及旧完整fixture均已结束，不重跑；原3次完整FAIL保持；UTC23:05:21.701142已在原账本登记唯一第4次，现4/4，actual-strict仍未运行。HPIPM、1e-9、误差集合、种子/初态、丢帧、30秒模型预算和全部验收门保持。
 
 提交7459e5f修复共享重优化冗余面误入：仅跳过与保留基行完全同A且b不更强的阻挡候选，全部原P及更强面原路径保持。实际8行反例先RED后GREEN，52项受影响GTest通过。同一Source实例0—131绿色回放保留132观测逐位一致、5775个P语义；21次发布的完整独立数学重建通过，114/131最坏gap分别3.52815e-14/3.39642e-14，原FAIL不覆盖。见[Source局部修复](../results/OBSERVED_STATIC_SOURCE_PREFIX_REPAIR.md)。
 
-提交20823f5交付六轴连续预测续控、同样本实际IMU换点、完整独立评价、真实steady-clock物理线程与准入证据门。复用未受影响normal/body/receipt46项同ELF局部GTest，新strict8项通过；连续内核72项通过，最终受影响strict reader34项与admission23项通过，原source-bound45项中未受影响runner/proof-I/O结果复用。独立审查38个源成员及生成物，没有剩余代码finding；最终全版本准入凭据仍未发布。最新主ELF dd365b7仅构建通过，未执行完整任务。
+提交20823f5交付六轴连续预测续控、同样本实际IMU换点、完整独立评价、真实steady-clock物理线程与准入证据门。复用未受影响normal/body/receipt46项同ELF局部GTest，新strict8项通过；连续内核72项通过，最终受影响strict reader34项与admission23项通过，原source-bound45项中未受影响runner/proof-I/O结果复用。独立审查38个源成员及生成物，没有剩余代码finding；这些提交时的主ELF dd365b7仅构建通过；本次12GiB更新后的最终冻结与实际运行见下文。
 
 旧完整轨迹002已在17:51:06Z自然exit0：1000至1015.55、311个原实际holds的5447段完整生成、保存候选独立重算及原末101宏步初值包含/连续能量驻留复合全部通过，总4436.257s。最大端点分量宽1.113989208058489e-14；所需tail状态半径约3.35718e-11，保留原2e-9球与1e-10时钟半径。305920822B无损gzip的存储SHA、内部proof身份、packet及全部时间覆盖均已核。原box方案FAIL和新方案001的未触侧域缺口FAIL完整保留。此结论严格限固定实际命令、冻结点初值与原13D模型，不包含整个Source误差集合上的反馈重执行，不能代替本轮observed功能。见[完整旧fixture结果](../results/OBSERVED_STATIC_CONTINUOUS_DEFECT_FULL_FIXTURE.md)。
 
 用户澄清的100ms仅用于首次新窗口，固定Tc后的原最后50ms尾段保留。最终审查实测旧strict新cache前移26.974us，已修复为真实采用点状态未证时明确拒绝；reader对accepted精确核adoption.time、actual.time、gate_wall_time相等。当前调度通常无法合法采用，须在实际strict结果中如实报告，不把局部合成同刻正例称为实测。见[回溯修复](../results/OBSERVED_STATIC_STRICT_WALL_ADOPTION_REPAIR.md)。完成与实时PASS分离，所有旧RED与中间测试失败均保留。
 
-原8GiB/旧预算资源阻塞由本次明确授权更新。新12GiB预检实际满足5GiB后续、32MiB inflight与16MiB封口预留；write/fsync/readback通过，实际分区约14.41GB可用。生产改动仅Python和C++两处持久容量常量8→12，2GiB约束及数学保持；容量12项、Source8项真实GREEN通过，主ELF f833a23仅重建通过。最终冻结已实际采样4543个运行依赖，摘要5995fe71；正式审核与只读准入尚待封口。所有新授权/构建/测试/冻结在原renewal的acceptance_renewal_20261031_065801子目录，账本仍原run_root/attempts.jsonl，不换根目录计次。历史311帧参考两遍Source约178.43min、本次旧轨迹连续证明约73.94min；新6小时仍是停止预算，不是完成承诺，不删除旧证据。
+原8GiB/旧预算资源阻塞由本次明确授权更新。新12GiB预检实际满足5GiB后续、32MiB inflight与16MiB封口预留；write/fsync/readback通过，实际分区约14.41GB可用。生产改动仅Python和C++两处持久容量常量8→12，2GiB约束及数学保持；容量12项、Source8项真实GREEN通过，主ELF f833a23构建通过并用于本次实际任务。最终冻结已实际采样4543个运行依赖，摘要5995fe71；正式41成员审核及原只读准入已PASS；manifest SHA5824ca45绑定新预检、原3行账本与冻结版本。所有新授权/构建/测试/冻结在原renewal的acceptance_renewal_20261031_065801子目录，账本仍原run_root/attempts.jsonl，不换根目录计次。历史311帧参考两遍Source约178.43min、本次旧轨迹连续证明约73.94min；新6小时仍是停止预算，不是完成承诺，不删除旧证据。
 
-第3次原任务仍是tick131数值FAIL、131native/0NMPC/未捕获，局部修复不改判。offline_static_functional_pass=false、strict_timing_run_complete=false，实际capture/first_contact/continuous_dwell仍未取得新任务资格，实时NOT_RUN，source_gate/qualified/full_offline_goal_pass保持false。下一步是明确执行资源后做必要容量边界回归、最终冻结与真实准入，随后唯一第4次功能；只有功能PASS后才执行同版本actual-strict。性能候选1/2及全部历史证据、原dirty保持。
+第3次原任务仍是tick131数值FAIL、131native/0NMPC/未捕获，局部修复不改判。唯一第4次在新case中实际越过114和131并取得各自独立VERIFIED回执，但在tick148/model1007.4首次GLOBAL_ENDPOINT_NOT_TIGHT自然停止：149次Source请求、37次ready、148条native诊断命令，0计划/0终端命令/0 NMPC请求，捕获/首次接触/驻留均NOT_REACHED。raw GTest exit0、proof worker exit0与版本不变只证明完整失败前缀按约退出，不能赋功能资格。axis5/group1/τ0/model187的U−L=1.1801160907862207e-9超过原1e-9；旧131为不同group/model，不据同名失败认定同一实现根因。独立reader已于UTC23:41:28自然exit0封口，实算1084.977s，source/upstream FAIL，捕获/首触/驻留均false；physical阶段PASS仅为前缀物理检查，首次接触门仍false。1111原始成员共803783897B绑定case身份cbe85f44，完整功能false、诊断complete=true、strict NOT_RUN；运行总入口exit1正确反映功能失败，代码全程保持冻结；见[第4次实际失败](../results/OBSERVED_STATIC_FOURTH_FUNCTIONAL_FAILURE.md)。
+
+原账本现4/4，全部旧FAIL保留；第4次功能已失败，actual-strict未获准入，不启动第5次或自动追加局部修复/数学重跑。source_gate/qualified/full_offline_goal_pass保持false，阶段Goal未完成。后续如另获授权，最窄起点是148的现存状态/查询顺序与失败原始CPJ，须先独立复现并证明根因，不能放宽数值门。性能候选1/2、全部历史证据与原dirty保持。
 
 ### 首次资源阻塞历史
 

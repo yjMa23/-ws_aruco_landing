@@ -2,7 +2,7 @@
 
 ## 当前入口更新（2026-10-31）
 
-用户已批准12GiB持久容量及新预检起6h，当前截止北京时间今天12:58:01，2GiB scratch/磁盘余量和所有验收门保持。Source0—131与旧完整轨迹5447段独立数学通过；两处容量常量修改的边界及Source局部测试通过，当前正在最终版本准入。原3次FAIL及账本3/4保留，第4次/actual-strict尚未启动；前置齐后直接执行唯一第4次，功能PASS再同版本strict，禁止第5次。执行以 [NEXT](docs/plans/NEXT_DEVELOPMENT_PLAN.md) 顶部为准，旧局部结果不授完整任务资格。
+第4次已实际执行，原账本现4/4，全部旧FAIL保留。新case的114/131独立通过，但148帧在原1e-9门下GLOBAL_ENDPOINT_NOT_TIGHT自然停止，未进入终端控制/接触；功能失败，actual-strict未准入。独立评价已自然封口，确认功能false、诊断complete=true；本轮按失败停止，不第5次、不自动修复重试。12GiB/6h授权未改变其它验收门，阶段Goal未完成。执行以 [NEXT](docs/plans/NEXT_DEVELOPMENT_PLAN.md) 顶部为准。
 
 ## 当前执行入口（2026-10-25 用户暂停后重定向）
 
