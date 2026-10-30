@@ -49,6 +49,23 @@ inline Json identity(const ContactPredictionPacket & p)
   }
   return out;
 }
+/** @brief 精确绑定原连续六轴模型与同次完整证明；201个rounded节点不能替代此身份。 */
+inline Json continuous_identity(const Json & receipt)
+{
+  Json out;
+  for(const char * key:{"epoch","sequence","origin_s","observation_time_s","world_mean_pva",
+      "proof_prefix_sha256","artifact_sha256"}) {out[key]=receipt.at(key);}
+  return out;
+}
+}
+
+/** @brief 绑定真实释放/接收时刻，保留观测、origin、全部集合及原age上限；非法时钟原子拒绝。 */
+inline void apply_delivery(ContactPredictionPacket & packet,const Json & delivery)
+{
+  const double publish=delivery.at("publish_time_s"),receive=delivery.at("receive_time_s");
+  receipt_detail::need(std::isfinite(publish)&&std::isfinite(receive)&&
+    publish>=packet.origin_time_s&&receive>=publish,"SOURCE_DELIVERY_CLOCK_INVALID");
+  packet.publish_time_s=publish;packet.receive_time_s=receive;
 }
 
 /**
@@ -99,6 +116,7 @@ inline ContactPredictionPacket packet_from_receipt(const Json & receipt)
     point.error={error[0],error[1],error[2],error[3]};point.required_channels=15;p.points.push_back(point);
   }
   p.prediction_valid=true;
+  if(receipt.contains("runtime_delivery")) {apply_delivery(p,receipt.at("runtime_delivery"));}
   return p;
 }
 
@@ -117,7 +135,8 @@ public:
   /** @brief 调用可信reader验证本次完整前缀，只有其成功且字段绑定一致才返回verified=true。 */
   Json verify(const Json & frame)
   {
-    state_->identity.reset();const auto directory=std::filesystem::absolute(frame.at("journal_directory").get<std::string>());
+    state_->identity.reset();state_->continuous.reset();
+    const auto directory=std::filesystem::absolute(frame.at("journal_directory").get<std::string>());
     const auto output=directory/"receipt.json";const auto log=directory/"receipt_verifier.log";
     Json result={{"verified",false},{"reason","SOURCE_RECEIPT_REJECTED"},{"receipt_path",output.string()}};
     try {
@@ -136,6 +155,7 @@ public:
       receipt_detail::need(result.at("epoch")==state_->epoch&&result.at("sequence")==frame.at("tick")&&
         result.at("origin_s")==frame.at("origin"),"SOURCE_RECEIPT_FRAME_MISMATCH");
       const auto packet=packet_from_receipt(result);
+      state_->continuous=receipt_detail::continuous_identity(result);
       state_->identity=receipt_detail::identity(packet);
       result["verified"]=true;
     } catch(const std::exception & error) {
@@ -143,6 +163,16 @@ public:
       result["verified"]=false;result["reason"]=detail.empty()?error.what():detail+": "+error.what();
     }
     return result;
+  }
+  /** @brief 将当前已验来源按实际wall映射时刻释放；不改磁盘数学凭证或重标观测年龄。 */
+  Json release(Json receipt,double publish,double receive)
+  {
+    const auto previous=packet_from_receipt(receipt);
+    receipt_detail::need(state_->identity&&receipt_detail::identity(previous)==*state_->identity,
+      "SOURCE_RELEASE_NOT_CURRENT");
+    receipt["runtime_delivery"]={{"publish_time_s",publish},{"receive_time_s",receive}};
+    const auto released=packet_from_receipt(receipt);
+    state_->identity=receipt_detail::identity(released);return receipt;
   }
   /** @brief 只接受当前已验证immutable packet的全部字段，旧/改写packet不能借用receipt。 */
   ContactOfflinePredictionValidator validator() const
@@ -154,8 +184,17 @@ public:
       return valid;
     };
   }
+  /** @brief 只接受当前完整reader原样释放的连续mean及证明身份；旧模型和任何系数改写均拒绝。 */
+  std::function<bool(const Json &)> continuous_validator() const
+  {
+    const auto state=state_;
+    return [state](const Json & receipt) {
+      try {return state->continuous&&receipt_detail::continuous_identity(receipt)==*state->continuous;}
+      catch(const std::exception &) {return false;}
+    };
+  }
 private:
-  struct State {std::uint64_t epoch{};std::optional<Json> identity;};
+  struct State {std::uint64_t epoch{};std::optional<Json> identity,continuous;};
   std::shared_ptr<State> state_;
 };
 
@@ -173,8 +212,9 @@ inline ContactWindowInput forecast(const Json & frame,const Json & receipt,const
     "SOURCE_FORECAST_RECEIPT_MISMATCH");
   ContactWindowInput out;auto & f=out.forecast;f.packet=packet;auto & r=f.request;
   r.x0=state;r.previous_control=previous;r.parameters=parameters;r.expected_epoch=packet.epoch;
-  r.request_sequence=packet.sequence;r.request_time_s=packet.origin_time_s;
+  r.request_sequence=packet.sequence;r.request_time_s=packet.receive_time_s;
   auto & t=r.trajectory;t.epoch=packet.epoch;t.epoch_origin_s=t.source_time_s=t.evaluation_time_s=packet.origin_time_s;
+  t.evaluation_time_s=packet.receive_time_s;
   t.provenance=packet.artifact_id;t.known_synthetic=false;
   t.prediction_contract=TerminalSyntheticDeckTrajectory::kObservedBoundedPredictionContract;
   for(std::size_t k=0;k<packet.points.size();++k) {
@@ -190,7 +230,7 @@ inline ContactWindowInput forecast(const Json & frame,const Json & receipt,const
   }
   auto & initial=f.initial;initial.clock=packet.clock;initial.epoch=packet.epoch;
   initial.expected_generation=generation;initial.source_sequence=packet.sequence;
-  initial.now_s=initial.execution_anchor_time_s=initial.interval_begin_s=initial.interval_end_s=packet.origin_time_s;
+  initial.now_s=initial.execution_anchor_time_s=initial.interval_begin_s=initial.interval_end_s=packet.receive_time_s;
   initial.execution.state=state;initial.execution.previous_control=initial.execution.control=previous;
   initial.execution.parameters=parameters;initial.execution.uav_motion={5.,20.,3.,4.};
   initial.execution.uav={.0001,.0001,.0001,.0001};

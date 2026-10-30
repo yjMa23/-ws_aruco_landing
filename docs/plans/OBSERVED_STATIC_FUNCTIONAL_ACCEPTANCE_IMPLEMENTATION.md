@@ -2,7 +2,7 @@
 
 **目标：** 在第四次完整任务前补齐独立读者、原 scalar 续控对 observed forecast 的适用性，以及全程连续包含与固定末 101 步能量定理的复合；保持旧失败和全部物理/误差/时间门。
 
-**理论：** [完整功能独立评价设计](../reference/OBSERVED_STATIC_FUNCTIONAL_ACCEPTANCE_DESIGN.md)。本计划截至 2026-10-30 尚未实现；不是任何 gate 的 PASS，也不是启动完整任务的凭据。
+**理论：** [完整功能独立评价设计](../reference/OBSERVED_STATIC_FUNCTIONAL_ACCEPTANCE_DESIGN.md)。截至 2026-10-30，任务二已有实现与局部独立正反例，详见 [适用域验证](../results/OBSERVED_STATIC_NORMAL_SLEW_APPLICABILITY.md)；其余任务由各自证据登记。本计划不是任何完整 gate 的 PASS，也不是启动完整任务的凭据。
 
 **架构：** 直接复用原独立物理公式、约束评价、governor 和能量式。新代码落在现有 `test/contact_observed_static_offline/`，旧母 reader、原静态控制入口、旧证书和旧归档保持。新数学部分须先通过以下局部正反例及独立数学审核，再接本次实际完整轨迹。
 
@@ -33,11 +33,15 @@
 
 接口：observed 请求显式接收整个已验证 forecast/连续 mean 及其身份、当前 measured/IMU、实际 previous、当前 time/Tc/hold 和 POSITION 确认；返回原始 scalar 推力+零 rate 或明确拒绝，完整 evidence 保存逐足投影矩阵、全部16候选、目标/足索引、KKT、真实 governor 计划和有序尾部来源。
 
-- [ ] 先以理论中的一般 `H_j,K_j` 构造独立解析矩阵，测试水平静止严格退化、匀速平移、固定倾斜、非零角速度和足索引切换；对非零输入断言导数中的 `-n^T v_d` 与 `n_dot^T y` 实际存在。
-- [ ] 原增量 Hessian、box/slew 和 OSQP 配置保持；原16目标不增删，不因失败换时间。新增逐足行的索引写入 evidence，独立80位 Decimal KKT/可行性/对偶/互补核验，不硬套旧3N行号。
-- [ ] 核原 Source 连续 mean 是否有独立可用的求值接口；有限节点不能默认为连续。如果需导出原连续模型，其公式/参数必须逐值绑定原 Source，不另造 reference。
-- [ ] 实现逐cell全足 gap/derivative/footprint interval 以及最早根隔离。测试跨cell根、擦触、同时根、root在原窗两端及两端外、sample正但cell内负反例；保存全部拒绝。
-- [ ] 测原previous/rate可达性、ACK、年龄/coverage、缺尾部/错来源/预测更新后的尾部身份。触后仍原预载和零 rate，不接 Fn/contacted；对实际T包络独立核原能量式的支持域，不能以 controller 自报成功代替。
+连续适配构造要求原packet validator及loader的 `continuous_validator():std::function<bool(const Json&)>` 两个闭包；后者精确绑定reference七字段，缺失/false及mean一ulp改动均拒绝。原201点数值转录比较不承担这一身份职责；strict delivery字段保持真实原值。
+
+- [x] 以一般 `H_j,K_j` 构造独立解析矩阵；静态退化、非零平移/倾斜/角运动和完整导数用独立80位求导验证。
+- [x] 原增量 Hessian、box/slew 和 OSQP 配置保持；原16目标完整登记。四足同系数的精确最小常数行消元有C++/独立参考两侧断言；保留四常数/索引，独立80位 KKT/可行性/对偶/互补核验。
+- [x] 直接绑定原 `world_mean_pva` 六轴二次模型、全部201点、四误差球及七字段闭包。真实旧 frame119 原非零运动输入通过只读绑定/矩阵探针，不授予新任务资格。
+- [x] 逐cell有向 gap/derivative/footprint 包含、最早根严格前缀/closing parent/根隔离已实现；静态/移动正例、跨cell和端点正但内部首触、无触/过快首触等反例已验证。该证据仅证明原 Source **连续均值**下的名义续控，不证明原观测集合或真实全程驻留。
+- [x] 原previous/rate可达性、ACK、年龄/coverage、ordered尾部和fresh来源通过局部正反例；PRELOAD只用原公式与零rate，不接 Fn/contacted。独立读者交叉绑定ACK最小gap足、矩阵/顶层/连续hold、首项hold/target和追加预载。
+
+任务二的实际接触轨迹能量支持域由任务四核验；本项局部controller证据不替代该全程复合。所有具体局部源码、返回码与失败均保存，见上述适用域验证索引。
 
 验收：新普通 C++ GTest 和独立 Python 数学回归全部通过；复用既有等效隔离构建树完成一次构建，严格使用原冻结配置与必要源码入口，原静态入口及原fixture输出身份不变。此阶段只运行局部 fixture，不运行完整任务。
 
@@ -52,6 +56,23 @@
 - [ ] 首触对原真STATIC四足做 interval root isolation。没有严格早期无根和 closing/事件初态包含时拒绝；多足/边界保留所有分支。验证 root时间误差不能被重置为记录值。
 - [ ] 在固定原postcontact RHS模式内构造 Picard tube 自包含及高阶严格余项；跨 gap/Fn/footprint 模式边界须分支或原RHS全包络。用可独立解析的零力、弹簧/阻尼局部子问题和故意低估余项反例验证。
 - [ ] 连续连接全部段到固定end，保存未截断的每段初末tube/余项/模式/时长。若区间膨胀，先记录失败；QR/Lohner或其他收紧必须有额外公式和独立测试，不能静默升级/搜索。
+
+逐足事件约束具体实现：修前完整旧fixture和诊断封存在
+`renewal_20261030_134951/continuous_local_001`。按设计新增的单侧不变量实现时，
+先测“事件盒含正gap但已触足整tube严格下降”的原分支正例及错误closing反例；
+再测其他足下降根隔离、事件时间漂移和同时根分支。算术112bit、固定模式8阶、
+最大触后步1e-4s、事件宽1e-11s、宽1e-3停止和30000段上限均保持；唯一新增
+登记规则是以事件单侧约束决定原分支，以及在相同Taylor延拓上隔离逐足gap根。
+先保存新源码/规则SHA，再运行一次同一完整旧fixture；记录全部状态宽、模式和
+首个无法证明的guard。此测试只是实现回归，不能为第四次任务或旧case授资格。
+
+第二次结果及定量失败保存在 `continuous_local_002`。下一最窄修复按设计中的
+ZERO力代数同一性：整tube原未截断力非正时合并有/无接触为同一零力光滑
+RHS；可能上升穿越gap零点则撤销单侧历史，后续下降仍独立隔离根。先运行
+解析跨界正例与错误历史反例；另接入逐运算输出与原Fraction定义完全相同的
+112bit整数算术（理论/随机/真实Taylor等价证据由主任务保存），只替换I工厂，
+reader身份记录该算术源码SHA。全部连续/尾段回归后仅重跑一次同一原fixture，
+不改变任何网格、阶数、停止条件、物理或误差集合。
 
 验收：解析正例被严格包含；缺模式、丢段、缩半径、改初态/控制/事件时间和余项低估反例全部拒绝。原有限步数值路径落在tube只是必要检查，不能作为证明本身。接触完整fixture用于证明实现回归，不冒充本次未生成的完整 observed 轨迹。
 

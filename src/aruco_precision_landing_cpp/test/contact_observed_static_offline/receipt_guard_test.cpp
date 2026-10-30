@@ -1,6 +1,7 @@
 // Copyright 2026 user
 // SPDX-License-Identifier: Apache-2.0
 #include "../contact_prediction_guard_test.cpp"
+#include "window_adapter.hpp"
 
 namespace aruco_precision_landing_cpp
 {
@@ -60,6 +61,27 @@ TEST(ObservedStaticReceipt,StatisticalProofAndKnownScopeCannotBeRelabeled)
   ++p.sequence;p.simulation_derived_proof_sha256.clear();
   for(auto & c:p.channels) {c.scope=Scope::kKnownSyntheticDeterministic;}
   EXPECT_EQ(g.ingest(p,1000.),Status::kScopeNotQualified);
+}
+
+TEST(ObservedStaticReceipt,ActualDeliveryPreservesSourceClockAndOriginalAgeGate)
+{
+  auto p=bounded_packet();p.maximum_observation_age_s=p.maximum_transport_age_s=0.;
+  const auto before=observed_static_offline::receipt_detail::identity(p);
+  observed_static_offline::apply_delivery(p,{{"publish_time_s",1000.010},{"receive_time_s",1000.012}});
+  auto after=observed_static_offline::receipt_detail::identity(p);
+  EXPECT_DOUBLE_EQ(p.observation_time_s,1000.);EXPECT_DOUBLE_EQ(p.origin_time_s,1000.);
+  EXPECT_DOUBLE_EQ(p.publish_time_s,1000.010);EXPECT_DOUBLE_EQ(p.receive_time_s,1000.012);
+  after["publish"]=before["publish"];after["receive"]=before["receive"];EXPECT_EQ(after,before);
+  ContactPredictionGuard g(7,Clock::kSynthetic,Purpose::kOfflineObservedBounded,{},
+    [](const auto &,std::string *){return true;});
+  EXPECT_EQ(g.ingest(p,1000.012),Status::kStale);
+  const auto unchanged=observed_static_offline::receipt_detail::identity(p);
+  for(const auto & times:std::vector<observed_static_offline::Json>{
+      {{"publish_time_s",999.999},{"receive_time_s",1000.}},
+      {{"publish_time_s",1000.012},{"receive_time_s",1000.011}}}) {
+    EXPECT_THROW(observed_static_offline::apply_delivery(p,times),std::runtime_error);
+    EXPECT_EQ(observed_static_offline::receipt_detail::identity(p),unchanged);
+  }
 }
 }
 }

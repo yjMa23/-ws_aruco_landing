@@ -6,6 +6,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 find_package(GTest REQUIRED)
 find_package(Eigen3 REQUIRED)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
+find_package(Threads REQUIRED)
 enable_testing()
 
 add_subdirectory("${CMAKE_CURRENT_LIST_DIR}/../contact_normal_slew_mpc_offline" normal)
@@ -21,7 +22,7 @@ execute_process(COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/emit_
 if(NOT EMIT_RESULT EQUAL 0)
   message(FATAL_ERROR "Observed STATIC final harness adaptation failed")
 endif()
-# 独立诊断链接图只替换两个墙钟拒绝实现；原target继续保留严格墙钟与原backend配置。
+# 同一离线ELF仅显式diagnostic豁免计算deadline；strict沿用原比较/阈值和backend配置。
 get_target_property(OBSERVED_TERMINAL_SOURCES contact_terminal_math SOURCES)
 list(FILTER OBSERVED_TERMINAL_SOURCES EXCLUDE REGEX "/terminal_nmpc_solver\\.cpp$")
 add_library(observed_static_terminal_math STATIC ${OBSERVED_TERMINAL_SOURCES}
@@ -36,9 +37,11 @@ endforeach()
 add_library(observed_static_window_math STATIC "${CMAKE_CURRENT_BINARY_DIR}/generated/contact_window_task.cpp"
   "${PACKAGE_ROOT}/src/runtime_control_ownership_state_machine.cpp" "${PACKAGE_ROOT}/src/contact_delay_prefix.cpp")
 target_link_libraries(observed_static_window_math PUBLIC observed_static_terminal_math)
+target_include_directories(observed_static_terminal_math PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
+target_include_directories(observed_static_window_math PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
 add_executable(contact_observed_static_test "${CMAKE_CURRENT_BINARY_DIR}/generated/observed_static_test.cpp"
   "${PACKAGE_ROOT}/src/target_state_estimator.cpp"
-  "${CMAKE_CURRENT_LIST_DIR}/../contact_normal_slew_mpc_offline/normal_slew_mpc.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/observed_normal_slew.cpp"
   "${PACKAGE_ROOT}/test/contact_postcapture_offline/contact_postcapture_evaluator.cpp"
   "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_continuous_plant.cpp"
   "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_nmpc_snapshot.cpp")
@@ -57,8 +60,32 @@ add_executable(observed_static_warmup_test warmup_estimator_test.cpp "${PACKAGE_
 target_include_directories(observed_static_warmup_test PRIVATE "${CMAKE_CURRENT_LIST_DIR}")
 target_link_libraries(observed_static_warmup_test PRIVATE frozen_baseline_vertical GTest::gtest_main)
 add_test(NAME observed_static_warmup_test COMMAND observed_static_warmup_test)
-foreach(TEST_NAME runner harness storage_budget evaluate_static verify_source)
+add_executable(observed_normal_slew_test observed_normal_slew_test.cpp observed_normal_slew.cpp)
+target_include_directories(observed_normal_slew_test PRIVATE "${CMAKE_CURRENT_LIST_DIR}" ${NORMAL_INCLUDES})
+target_compile_definitions(observed_normal_slew_test PRIVATE ${NORMAL_DEFINITIONS})
+target_link_libraries(observed_normal_slew_test PRIVATE frozen_baseline_vertical contact_window_math GTest::gtest_main)
+set_target_properties(observed_normal_slew_test PROPERTIES BUILD_RPATH "${NORMAL_RPATH}")
+add_test(NAME observed_normal_slew_test COMMAND observed_normal_slew_test)
+add_executable(observed_body_measurement_test body_measurement_test.cpp)
+target_link_libraries(observed_body_measurement_test PRIVATE frozen_baseline_math contact_terminal_math GTest::gtest_main)
+set_target_properties(observed_body_measurement_test PROPERTIES BUILD_RPATH "${NORMAL_RPATH}")
+add_test(NAME observed_body_measurement_test COMMAND observed_body_measurement_test)
+add_executable(observed_strict_plant_test strict_plant_test.cpp
+  "${PACKAGE_ROOT}/test/contact_postcapture_offline/contact_postcapture_evaluator.cpp"
+  "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_continuous_plant.cpp")
+target_include_directories(observed_strict_plant_test PRIVATE ${NORMAL_INCLUDES})
+target_compile_definitions(observed_strict_plant_test PRIVATE ${NORMAL_DEFINITIONS})
+target_link_libraries(observed_strict_plant_test PRIVATE contact_terminal_math Threads::Threads GTest::gtest_main)
+set_target_properties(observed_strict_plant_test PROPERTIES BUILD_RPATH "${NORMAL_RPATH}")
+add_test(NAME observed_strict_plant_test COMMAND observed_strict_plant_test)
+file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/strict_local_tests")
+set_tests_properties(observed_strict_plant_test PROPERTIES ENVIRONMENT
+  "CONTACT_OBSERVED_STATIC_STRICT_TEST_ROOT=${CMAKE_CURRENT_BINARY_DIR}/strict_local_tests")
+foreach(TEST_NAME runner harness storage_budget evaluate_static verify_source
+    continuous_trajectory_reference verify_full_dwell evaluate_full_static observed_normal_slew_reference
+    dyadic_interval validated_matrix validated_defect_reference acceptance_admission evaluate_strict proof_io)
   add_test(NAME observed_static_${TEST_NAME}_py COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_LIST_DIR}/test_${TEST_NAME}.py")
 endforeach()
+target_link_libraries(contact_observed_static_test PRIVATE Threads::Threads)
 # 全任务由run_static.py独占运行并计次，不能混入CTest小范围回归。

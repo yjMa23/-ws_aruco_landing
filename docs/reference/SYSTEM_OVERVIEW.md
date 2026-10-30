@@ -1,14 +1,20 @@
 # 移动船舶无人机自主降落系统总览
 
-## 当前事实：第131帧局部根因已复现，新预算到期，完整任务仍3/4（2026-10-30）
+## 当前事实：Source前缀修复通过，全程连续证明仍为前置阻塞（2026-10-30）
 
-用户已明确把累计上限从3改4并覆盖禁止第4次的旧限制；原3次及全部FAIL账本保留。新预检PASS，UTC02:02:26起最多6小时，局部数值前2小时；北京时间总截止16:02:26。当前恢复时钟已超过期限，本轮未启动第4次，尚余一次额度；停止原因是新预算到期及前置未完成，不是旧3/3上限。
+用户重新登记的6小时从UTC13:49:51起，总截止19:49:51，最窄数值/Source前缀截止15:49:51；数值阶段已在期限内完成。原3次完整FAIL及原账本3/4保持，尚余唯一第4次；没有新完整任务或实际strict运行。旧期限与禁止第4次的限制已由明确新授权覆盖；HPIPM、1e-9、误差集合、种子/初态、丢帧与30秒模型预算保持。
 
-同一Source实例已按第3次保存的实际body/观测顺序重放0—131，132帧逐位一致，20ready100—119、首fail131及全部非时间查询证据精确复现。逐pivot确证：原始路径误把与保留基行完全同A且更松b的面当成阻挡面，零方向导数的浮点噪声造成零比率选择，下一基rank6。Cache候选size0是原启发式不可行候选，prepare未被调用，不是已证明的求逆精度缺陷。
+提交7459e5f修复已确证的共享重优化冗余面误入：仅跳过与保留基行完全同A且b不更强的阻挡候选，仍保留全部原P、原门和更强面原路径。原实际8行反例先RED后GREEN，52项受影响GTest通过。同一Source实例复用第3次输入与查询状态完成0—131，132观测逐位一致、5775个P语义不变；21次出版经完整独立数学重建通过。114/131最坏gap分别3.52815e-14/3.39642e-14，原FAIL证据不覆盖。见[Source局部修复](../results/OBSERVED_STATIC_SOURCE_PREFIX_REPAIR.md)。
 
-宽版临时同A保护的8行反例/完整P单例及15项GTest通过，原库反例失败；共享kernel未修改，更窄b保护版未实施。没有Source绿色回放、绿色前缀独立数学或完整功能新结果。完整评价、observed续控、全程连续证明及actual-strict仅有理论方案，未实现；不能以局部临时GREEN授予功能资格。详见[本轮定位与停止报告](../results/OBSERVED_STATIC_BASIS_FAILURE_DIAGNOSIS.md)。
+新增observed六轴连续预测续控、同样本实际IMU换点、完整功能独立读者和实际steady-clock物理线程接线已实现。最新集成ELF仅完成构建，尚未运行完整任务；未受影响的normal/body/receipt共46项局部GTest按相同组件ELF复用，strict8项在下述修复后新ELF通过。Source受影响52项保持通过。版本依赖冻结、原始成员完整性、跨截止封口、初始producer、同刻失败omega阶段、证明端点表示与外置证明身份等已确认实现缺口均有局部RED/GREEN。以上不授予功能或strict资格。
 
-原第3次仍为6.55s/tick131精度FAIL，131native、0NMPC，捕获/首触/驻留未达；functional=false、strict_run_complete=false、实时NOT_RUN，source/qualified/runtime/full_offline_goal_pass均false。原持久查询接线修复与局部证据保持；候选已用1/2不变。容量错误不顺延真实墙钟期限，全部证据和原dirty保留。
+最早必需前置是完整原轨迹连续包含。旧完整fixture的独立13D数值重放通过，但旧矩形有向证明在首触后56.6ms达到omega_x宽1.052075e-3，超过原1e-3停止门。[单一线性缺陷/QR方案](../plans/OBSERVED_STATIC_VALIDATED_DEFECT_PROPOSAL.md)的第一次完整证明001在首触后0.6ms报ADDITIONAL_GAP_EVENT_NOT_ISOLATED，FAIL已保留；其宽度仅约1e-19，实际是未接全分支端点正gap与整tube严格closing所证明的未触侧域，见[首个完整证明失败](../results/OBSERVED_STATIC_CONTINUOUS_DEFECT_FIRST_FIXTURE.md)。最窄侧域修复72项测试及独立审查通过，002同夹具复验已覆盖首触后249.5ms，完整生成、保存候选重算与原尾101步能量复合仍待完成；不能据部分轨迹授予功能资格。
+
+最终独立审核另用3ms真实局部probe确认strict采用回溯：新cache首个物理小步比真实gate墙钟早26.974us。已最窄修复为真实采用点状态未证时明确拒绝；独立读者accepted要求adoption.time、actual.time与gate_wall_time精确相等，不放宽lag或伪造同刻状态。8项strict C++、34项reader与23项admission在新身份通过，旧RED与名称同步遗漏的中间测试FAIL均保留。该限制意味着当前调度通常没有合法采用，须在实际strict结果中如实报告。runner/admission/proof-I/O此前source-bound45项通过且18个源/配置成员前后SHA一致；其后admission名称修改由新的23项覆盖，未受影响runner/proof-I/O不重复。最新主ELF dd365b7仅重建通过、未运行。见[局部回溯修复](../results/OBSERVED_STATIC_STRICT_WALL_ADOPTION_REPAIR.md)。
+
+用户已明确澄清：100ms用于首次消费的新窗口，保留固定Tc后最后50ms尾段。C++实际原子首次门与独立读者已同步；32项strict模拟测试通过，完成与实时门仍分离。新完整证明直接无损压缩并绑定真实文件大小/SHA、内部proof身份和case，开始完整读取、末尾再次核存储身份，不能缺sidecar仍准入。8GiB原聚合存储上限、2GiB scratch与19:49:51Z截止未改变；不删除旧证据。16:52Z保留全部证据后，按原5GiB后续预留的预检因聚合上限失败，至少缺1.04GiB且002尚待落盘；当前局部证明的1GiB预留仍通过。只提高持久上限至12GiB的具体问题已提交用户，答复前不修改上限或登记第4次。
+
+第3次原任务仍是tick131数值FAIL、131native/0NMPC/未捕获；本次局部成功不改判。offline_static_functional_pass=false、strict_timing_run_complete=false、实时NOT_RUN，source/qualified/full_offline_goal_pass保持false。第四次仅在完整连续证明、全部准入和受影响测试通过后启动；同版本实际strict仍须功能PASS在先。性能候选1/2及全部历史证据与原dirty保留。
 
 ### 首次资源阻塞历史
 

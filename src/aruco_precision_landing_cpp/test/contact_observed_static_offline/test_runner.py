@@ -1,12 +1,17 @@
 """Runner boundary checks use a small executable, never a landing task."""
 from datetime import datetime, timedelta, timezone
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import io
 import json
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import Mock, patch
+
+import run_static
 
 
 HERE = Path(__file__).resolve().parent
@@ -114,6 +119,38 @@ class StaticRunnerTest(unittest.TestCase):
             self.assertFalse((root / 'fourth').exists())
             self.assertEqual((root / 'attempts.jsonl').read_text(), prefix)
 
+    def test_renewal_keeps_fourth_locked_until_complete_prerequisites(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            selected = self.extension(root, scope='USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL',
+                                      full_functional_attempts_used=3, full_functional_attempts_limit=4)
+            prefix = ''.join(json.dumps(dict(event='registered', mode='diagnostic', attempt=number)) + '\n'
+                             for number in (1, 2, 3))
+            (root / 'attempts.jsonl').write_text(prefix)
+            result = self.run_runner(root, '--mode', 'diagnostic', '--binary', '/usr/bin/true',
+                                     '--output', str(root / 'fourth'), '--run-root', str(root),
+                                     '--preflight', str(selected))
+            self.assertIn('FOURTH_PREREQUISITES_REQUIRED', result.stdout + result.stderr)
+            self.assertFalse((root / 'fourth').exists())
+            self.assertEqual((root / 'attempts.jsonl').read_text(), prefix)
+
+    def test_renewal_cannot_grant_fifth_or_recount_gapped_ledger(self):
+        for numbers, reason in [((1, 2, 3, 4), 'FUNCTIONAL_ATTEMPT_LIMIT'),
+                                ((1, 2, 4), 'INVALID_ATTEMPT_LEDGER')]:
+            with self.subTest(numbers=numbers), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                selected = self.extension(root, scope='USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL',
+                                          full_functional_attempts_used=3, full_functional_attempts_limit=4)
+                prefix = ''.join(json.dumps(dict(event='registered', mode='diagnostic', attempt=number)) + '\n'
+                                 for number in numbers)
+                (root / 'attempts.jsonl').write_text(prefix)
+                result = self.run_runner(root, '--mode', 'diagnostic', '--binary', '/usr/bin/true',
+                                         '--output', str(root / 'rejected'), '--run-root', str(root),
+                                         '--preflight', str(selected))
+                self.assertIn(reason, result.stdout + result.stderr)
+                self.assertFalse((root / 'rejected').exists())
+                self.assertEqual((root / 'attempts.jsonl').read_text(), prefix)
+
     def test_strict_cannot_start_before_functional_evidence(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -151,6 +188,18 @@ class StaticRunnerTest(unittest.TestCase):
             self.assertEqual(report['exit_code'], 7)
             self.assertEqual(report['proof_worker_exit_code'], 0)
             self.assertFalse(report['proof_worker_terminated'])
+            process = json.loads((output / 'process_result.json').read_text())
+            self.assertEqual(process['exit_code'], 7)
+            self.assertEqual(process['binary_sha256'], hashlib.sha256(binary.read_bytes()).hexdigest())
+            self.assertEqual(process['log_sha256'], hashlib.sha256((output/'actual.log').read_bytes()).hexdigest())
+            self.assertEqual(process['proof_worker_exit_code'], 0)
+            self.assertFalse(process['proof_worker_terminated'])
+            self.assertIn('started_utc', process)
+            self.assertIn('finished_utc', process)
+            evaluation = json.loads((output / 'functional_evaluation_process.json').read_text())
+            self.assertEqual(evaluation['schema'], 'observed_static_evaluation_process_v1')
+            self.assertEqual(evaluation['argv'][2], str(HERE/'evaluate_full_static.py'))
+            self.assertFalse(report['phase_goal_complete'])
             command = json.loads((output / 'command.json').read_text())
             self.assertFalse(Path(command['environment']['CONTACT_OBSERVED_STATIC_RECEIPT_SOCKET']).exists())
             before = (output / 'run_summary.json').read_bytes()
@@ -217,6 +266,158 @@ class StaticRunnerTest(unittest.TestCase):
             self.assertFalse(report['offline_static_diagnostic_complete'])
             self.assertEqual(report['evidence_status'], 'UNSEALED_PROCESS_EXIT')
             self.assertEqual(report['first_blocker'], 'PROCESS_EXITED_WITHOUT_RESULT')
+
+    def test_deadline_and_storage_supervision_seals_reader_without_reclassifying_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            child = Mock(pid=123)
+            child.poll.side_effect = [None, 0]
+            child.wait.return_value = 0
+            budget = Mock()
+            with patch.object(run_static.time, 'sleep'):
+                result = run_static.supervise_child(child, budget,
+                    datetime.now(timezone.utc)-timedelta(seconds=1), root/'stop.json')
+            self.assertEqual(result['exit_code'], 0)
+            self.assertFalse(result['process_terminated'])
+            self.assertEqual(result['stop_reason'], 'BLOCKED_BUDGET')
+            self.assertEqual(json.loads((root/'stop.json').read_text())['first_blocker'], 'BLOCKED_BUDGET')
+            budget.check.assert_called_once()
+
+    def test_reader_seal_grace_forces_explicit_truncation_at_ninety_seconds(self):
+        with tempfile.TemporaryDirectory() as directory:
+            child = Mock(pid=123)
+            child.poll.return_value = None
+            child.wait.return_value = -15
+            with patch.object(run_static.time, 'monotonic', side_effect=[0., 91.]), \
+                    patch.object(run_static.os, 'killpg') as stop, patch.object(run_static.time, 'sleep'):
+                result = run_static.supervise_child(child, Mock(),
+                    datetime.now(timezone.utc)-timedelta(seconds=1), Path(directory)/'stop.json')
+            self.assertTrue(result['process_terminated'])
+            self.assertEqual(result['exit_code'], -15)
+            stop.assert_called_once_with(123, run_static.signal.SIGTERM)
+
+    def test_already_exited_child_still_cannot_seal_after_registered_deadline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            child=Mock(); child.poll.return_value=0; child.wait.return_value=0
+            stop=Path(directory)/'stop.json'
+            result=run_static.supervise_child(child,Mock(),datetime.now(timezone.utc)-timedelta(seconds=1),stop)
+            self.assertEqual(result['exit_code'],0)
+            self.assertEqual(result['stop_reason'],'BLOCKED_BUDGET')
+            self.assertFalse(result['process_terminated'])
+            self.assertEqual(json.loads(stop.read_text())['first_blocker'],'BLOCKED_BUDGET')
+
+    def test_new_scope_with_boolean_prerequisites_keeps_original_ledger_and_output_absent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            selected = self.extension(root, scope='USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL',
+                                      full_functional_attempts_used=3, full_functional_attempts_limit=4)
+            prefix = ''.join(json.dumps(dict(event='registered', mode='diagnostic', attempt=number))+'\n'
+                             for number in (1,2,3))
+            (root/'attempts.jsonl').write_text(prefix)
+            fake = root/'all_pass.json'; fake.write_text(json.dumps(dict(pass_=True)))
+            result = self.run_runner(root, '--mode','diagnostic','--binary','/usr/bin/true',
+                '--output',str(root/'fourth'),'--run-root',str(root),'--preflight',str(selected),
+                '--prerequisites',str(fake))
+            self.assertIn('INVALID_FOURTH_PREREQUISITES', result.stderr)
+            self.assertFalse((root/'fourth').exists())
+            self.assertEqual((root/'attempts.jsonl').read_text(),prefix)
+
+    def mocked_admitted_run(self, root, mode, exit_code=0, output_name=None):
+        """只替换昂贵证据/子进程；真实main负责预算、登记和命令模式。"""
+        import acceptance_admission
+        selected = self.extension(root, scope='USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL',
+                                  full_functional_attempts_used=3, full_functional_attempts_limit=4)
+        output = root/(output_name or ('fourth' if mode == 'diagnostic' else 'strict'))
+        frozen = dict(path=str(root/'gate.json'),sha256='a'*64,version_digest='b'*64,
+                      binary_sha256=hashlib.sha256(Path('/usr/bin/true').read_bytes()).hexdigest())
+        functional = dict(functional_case_identity='c'*64,functional_binary_sha256=frozen['binary_sha256'],
+            functional_acceptance_path=str(root/'fourth/functional_acceptance.json'),
+            functional_acceptance_sha256='d'*64)
+        worker = Mock(); worker.poll.return_value=None; worker.wait.return_value=0
+        child = Mock(); child.poll.return_value=exit_code; child.wait.return_value=exit_code
+        launches = []
+        def launch(argv, **kwargs):
+            launches.append((argv, kwargs))
+            if '--serve' in argv:
+                Path(argv[-1]).touch()
+                return worker
+            (output/'runner_result.json').write_text(json.dumps(dict(first_blocker='ORIGINAL_SOURCE_FAILURE')))
+            return child
+        evaluation_process = dict(exit_code=0,process_terminated=False,stop_reason=None,reader_version_unchanged=True)
+        evaluation = dict(strict_timing_run_complete=True,static_realtime_gate_pass=False)
+        argv = ['run_static.py','--mode',mode,'--binary','/usr/bin/true','--run-root',str(root),
+                '--output',str(output),'--preflight',str(selected),'--prerequisites',str(root/'gate.json')]
+        if mode == 'strict': argv += ['--functional-case',str(root/'fourth')]
+        errors = io.StringIO()
+        with patch.object(sys,'argv',argv), patch.object(acceptance_admission,'verify_prerequisites',return_value=frozen), \
+                patch.object(acceptance_admission,'verify_functional_case',return_value=functional), \
+                patch.object(acceptance_admission,'verify_strict_report',return_value=evaluation), \
+                patch.object(run_static,'version_unchanged',return_value=True), \
+                patch.object(run_static,'evaluate_case',return_value=(evaluation_process,evaluation)), \
+                patch.object(run_static.subprocess,'Popen',side_effect=launch), \
+                patch('storage_budget.StorageBudget') as budget, \
+                redirect_stdout(io.StringIO()), redirect_stderr(errors):
+            budget.return_value.check.return_value=dict(status='PASS')
+            try: result = run_static.main()
+            finally: self.mock_stderr = errors.getvalue()
+        return result, output, launches
+
+    def test_mocked_fourth_registers_once_and_fifth_never_launches(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            prefix = ''.join(json.dumps(dict(event='registered',mode='diagnostic',attempt=i))+'\n' for i in (1,2,3))
+            (root/'attempts.jsonl').write_text(prefix)
+            result, output, launches = self.mocked_admitted_run(root,'diagnostic',exit_code=7)
+            self.assertEqual(result,7)
+            self.assertEqual(len(launches),2)
+            self.assertIn('--gtest_filter=ObservedStaticMission.CausalDiagnostic',launches[1][0])
+            rows = [json.loads(line) for line in (root/'attempts.jsonl').read_text().splitlines()]
+            self.assertEqual([row['attempt'] for row in rows],[1,2,3,4])
+            self.assertTrue((root/'attempts.jsonl').read_text().startswith(prefix))
+            with self.assertRaises(SystemExit) as rejected:
+                self.mocked_admitted_run(root,'diagnostic',output_name='fifth')
+            self.assertEqual(rejected.exception.code,2)
+            self.assertIn('FUNCTIONAL_ATTEMPT_LIMIT',self.mock_stderr)
+            self.assertEqual(len((root/'attempts.jsonl').read_text().splitlines()),4)
+
+    def test_mocked_strict_uses_real_strict_entry_and_never_consumes_functional_attempt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'attempts.jsonl').write_text(''.join(json.dumps(dict(event='registered',mode='diagnostic',attempt=i))+'\n'
+                                                    for i in (1,2,3,4)))
+            result, output, launches = self.mocked_admitted_run(root,'strict',exit_code=1)
+            self.assertEqual(result,1)
+            self.assertIn('--gtest_filter=ObservedStaticMission.Strict',launches[1][0])
+            self.assertEqual(launches[1][1]['env']['CONTACT_OBSERVED_STATIC_MODE'],'strict')
+            command = json.loads((output/'command.json').read_text())
+            self.assertFalse(command['zero_compute_delay_assumption'])
+            self.assertEqual(command['functional_binary_sha256'],command['binary_sha256'])
+            report = json.loads((output/'run_summary.json').read_text())
+            self.assertTrue(report['strict_timing_run_complete'])
+            self.assertFalse(report['static_realtime_gate_pass'])
+            self.assertTrue(report['phase_goal_complete'])
+            self.assertFalse(report['full_offline_goal_pass'])
+            self.assertEqual(report['first_blocker'],'ORIGINAL_SOURCE_FAILURE')
+            rows = [json.loads(line) for line in (root/'attempts.jsonl').read_text().splitlines()]
+            self.assertEqual(len([row for row in rows if row['mode']=='diagnostic']),4)
+            self.assertEqual(rows[-1]['mode'],'strict')
+            with self.assertRaises(SystemExit): self.mocked_admitted_run(root,'strict',output_name='strict_again')
+            self.assertIn('STRICT_ATTEMPT_LIMIT',self.mock_stderr)
+            self.assertEqual(len((root/'attempts.jsonl').read_text().splitlines()),5)
+
+    def test_frozen_binary_or_manifest_change_is_not_accepted_at_process_seal(self):
+        import acceptance_admission
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binary=root/'binary'; binary.write_bytes(b'original')
+            gate=root/'gate.json'; gate.write_text(json.dumps(dict(version_members=[acceptance_admission.member(binary)])))
+            identity=dict(path=str(gate),sha256=acceptance_admission.sha256(gate))
+            original=acceptance_admission.sha256(binary)
+            self.assertTrue(run_static.version_unchanged(binary,original,identity))
+            binary.write_bytes(b'changed')
+            self.assertFalse(run_static.version_unchanged(binary,original,identity))
+            binary.write_bytes(b'original'); gate.write_text('{}')
+            self.assertFalse(run_static.version_unchanged(binary,original,identity))
 
 
 if __name__ == '__main__':
