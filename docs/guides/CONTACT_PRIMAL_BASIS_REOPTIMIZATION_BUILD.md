@@ -10,8 +10,10 @@
 
 ## 2026-10-30 冗余同法向反例回归
 
-候选实现限定为共享 `reoptimized_support.cpp` 的原始比率候选选择及其 GTest（尚未落地）；先按理论中的逐位同 A、当前 b 不更强条件排除严格冗余的基候选，不改 Session 接口或其它求解器。实际第131帧入口和逐步诊断保留在当前 observed STATIC 运行根的 `source_numerical_recovery_20261030/kernel`；8条7维真实行可独立复现该错误，不借用最终最优基。先将新增 GTest 链接原库，保存 `NUMERICAL` 与意外后端调用的 RED，再改共享实现。所有新输出和 TMPDIR 位于同一 `/home` 文件系统，原失败和旧库不覆盖。
+实现限定为共享 `reoptimized_support.cpp` 的原始比率候选选择及其 GTest；按理论中的逐位同 A、当前 b 不更强条件排除严格冗余的基候选，不改 Session 接口或其它求解器。实际第131帧入口和逐步诊断保留在当前 observed STATIC 运行根的 `source_numerical_recovery_20261030/kernel`；8条7维真实行可独立复现该错误，不借用最终最优基。先将新增 GTest 链接原库，保存 `NUMERICAL` 与意外后端调用的 RED，再改共享实现。所有新输出和 TMPDIR 位于同一 `/home` 文件系统，原失败和旧库不覆盖。共享最窄版已在本次新授权中执行上述红绿顺序，产物置于同根的 `renewal_20261030_134951`。
 
 在已配置的查询槽构建树执行 `cmake --build <新隔离构建目录> --target reoptimized_support_test query_slot_test cached_basis_test native_support_test -j2`，然后 `ctest --test-dir <新隔离构建目录> --output-on-failure`。构建前提、编译标志和固定 HPIPM_PREFIX 沿上文。须保存构建/测试命令、源码、ELF与依赖库身份。单例再从实际初始行数214重建当前完整 P，追加其余40物理行，传入当时已有的 warm 行和原 q，核对原 RED 的 stop/pivots/primal/后端界逐值一致，并验证修复后原100步内结束及完整 P 证书。
 
 局部单元通过不提供 Source 或任务资格；随后由同一原 Source-only 驱动有序重放0—131帧，保留完整持久状态，检查114与131反例和已保存前缀的独立数学。此次重放不推进 plant、不启动新的完整功能任务。完整功能与真实 strict 的前置条件、任务次数和资格仍由当前总任务合同分别验收。
+
+本次沿用等价隔离构建树，实际构建五个target，另含 `observed_static_source_test`。fixture测试必须在对应原source目录运行；首次错误cwd产生的两项缺fixture失败保留，正确cwd后的原15+7+7项及Source8项全部通过，重优化15项另行通过，共52项。新反例还把重复面b向更强方向移动一ulp，核对它继续走原NUMERICAL/后端路径，防止保护误吞更强约束。完整独立Source读者一次完成132观测和21次发布；该读者不能被局部receipt或仅末帧比较替代。

@@ -1,0 +1,107 @@
+{
+  "schema": "observed-static-source-prefix-repair-evidence-v1",
+  "scope": "LOCAL_ONLY",
+  "full_functional_attempts_used": 3,
+  "full_functional_attempts_limit": 4,
+  "source_prefix_math_pass": true,
+  "offline_static_functional_pass": false,
+  "strict_timing_run_complete": false,
+  "full_offline_goal_pass": false,
+  "members": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/preflight.json",
+      "bytes": 1678,
+      "sha256": "92e7a32ba838a69cf335f90ca7fd8746578ebcfa77d266142ed4d571a226fac0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/regression_red.log",
+      "bytes": 1290,
+      "sha256": "2522f77d5f1826e54f333803549a8fa90cbf4616826ef604d4c69c5eaa4137f9"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/regression_red_command.json",
+      "bytes": 408,
+      "sha256": "4055e42ba8e116cc9c2241c14e3b432fca48fe2e557518efc5594c312b6f92b7"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/reoptimized_support_test.log",
+      "bytes": 2546,
+      "sha256": "6faf8d289b32532c515184f217ee2a0e377b4b2007c144386a1b2a6b156ae8ba"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/reoptimized_support_test.xml",
+      "bytes": 2874,
+      "sha256": "567a413d03d3051c58c0ae1170bedb1676344ebea1d8d1d946295bdab594ba9e"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/affected_green_tests.json",
+      "bytes": 3098,
+      "sha256": "9a6fadf528952bfeb0cf01e15fb06eef34cee59da966e45ebc529e6d3f7e76cb"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/kernel_green_build.log",
+      "bytes": 3183,
+      "sha256": "235f3805fd45881aaa1d0117ca12ac1d32f1e3a3f4a78002e7af9668fe86c472"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/query_slot_test_proper_cwd.xml",
+      "bytes": 2788,
+      "sha256": "622f263a3743bd8d12cca91e16d1237f92038e24b1575481d7432fa853d81443"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/cached_basis_test_proper_cwd.xml",
+      "bytes": 1377,
+      "sha256": "bad7604d7e65f9544a2d271a6f6768d75780e447c6dcb705600dc87a7cd728fe"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/native_support_test_proper_cwd.xml",
+      "bytes": 1443,
+      "sha256": "b1751a104b897204092bb90533860762c0075760cf2592a485dbf7498c9e5cef"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/observed_static_source_test_proper_cwd.xml",
+      "bytes": 2160,
+      "sha256": "cce90c422e417b433e351ad597c59e8c7b4f2c5be0b1cff60f20673ca6536120"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/RESULT.md",
+      "bytes": 3252,
+      "sha256": "da5c8e17f50f68e9f14da79a7ff483fe92d0b1abbd49b14afb92081e45a6bdfc"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/green_final_checks.json",
+      "bytes": 1919,
+      "sha256": "9e2ce678a75e1cd5a657e53e2b70ab82899f819d1d22a152686afac442a407de"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/green_original_counterexamples.json",
+      "bytes": 1374,
+      "sha256": "e3e901cddbf6c33767c1c1b24f581d2210a9bf93d7d2bb69854c00f5230b5ae3"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/green_input_comparison.json",
+      "bytes": 26116,
+      "sha256": "80eb006bea7810e8b58662c0b8de8f76e62287d826e3c09f943ecb474bf9d43f"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/kernel_readonly_review.json",
+      "bytes": 4000,
+      "sha256": "dee9510cbd7318e749e4744abb9a8968dc300a6e394d02a8623a18e6cd13a060"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/evidence_manifest.json",
+      "bytes": 122665,
+      "sha256": "41da4fab3dda5393288950a700af01177869bc832c4f0429d4575456aa147bf0"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/full_green_reader_command.json",
+      "bytes": 1671,
+      "sha256": "cb92dfbf84247b076e04e9306dfcf795f19ecc31fec24b0667f77f130d4d88e5"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/source_numerical_recovery_20261030/renewal_20261030_134951/replay/source_ordered_131_green_001/full_green_reader_result.json",
+      "bytes": 1535,
+      "sha256": "ebaa8a12386597b523c125fc8406f6088a1b75e3ba30cc033a4bab1e5b531ff1"
+    }
+  ]
+}

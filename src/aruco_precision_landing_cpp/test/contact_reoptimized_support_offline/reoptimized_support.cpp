@@ -175,7 +175,14 @@ template<typename Numeric> Result Session::support_impl(const std::vector<double
           if(slopes[i]<=0. || std::find(rows.begin(),rows.end(),i)!=rows.end()) {continue;}
           const Numeric ratio=std::max(Numeric(0.),-violation[i])/slopes[i];
           if(std::isfinite(ratio) && (ratio<theta || (ratio==theta && (enter<0 || i<enter))))
-          {theta=ratio;enter=i;}
+          {
+            // 更松的同法向面由保留基面蕴含；其理论零斜率不能被舍入噪声选入。
+            const bool redundant=std::any_of(rows.begin(),rows.end(),[&](int row) {
+              return row!=rows[leave] && numeric_b[i]>=numeric_b[row] &&
+                (numeric_a.row(i).array()==numeric_a.row(row).array()).all();
+            });
+            if(redundant) {continue;}theta=ratio;enter=i;
+          }
       }}
       out.pivot_s+=seconds(pivot);
       if(enter<0) {out.stop=Stop::kNumerical;break;}
