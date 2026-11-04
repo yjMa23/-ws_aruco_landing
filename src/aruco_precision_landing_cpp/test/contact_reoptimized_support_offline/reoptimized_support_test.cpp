@@ -183,3 +183,35 @@ TEST(ReoptimizedSupport, PrimalPivotSkipsDuplicateNormalWithRoundedPositiveSlope
   const auto s=stronger.support_primal_candidate({0.005261769449905766,20.129999999999768,0.2780440328879061,-0.13741703789948495,0.005571998733181404,-0.007287794768272767,0.0},{0,1,2,3,4,5,6});
   EXPECT_EQ(s.stop,a::Stop::kNumerical);EXPECT_TRUE(s.backend_attempted);
 }
+
+TEST(ReoptimizedSupport, PrimalPivotSkipsExactlyImpliedMidpointNormal)
+{
+  // 第148帧第3次换基的7条实际基行与候选；末行由第5、6行平均严格蕴含。
+  n::Problem p{7,{
+    0.005261769449905766,21.449999999999932,0.2450873609735062,-0.10013566582834935,0.006978632770809751,-0.006845213402189703,0.,
+    0.,0.,0.,-0.7250000000000015,0.,-1.,-0.19380664672431697,
+    0.005261769449905766,12.899999999999864,0.15742743935450598,-0.03740345277293388,0.005250645129204571,-0.0026442890204076896,0.,
+    0.005261769449905766,21.,0.24098868905882942,-0.0961802770750333,0.006940383048729558,-0.0065895344664523665,0.,
+    0.005261769449905766,1.0500000000000682,0.013287577506369276,-0.000252319115605476,0.00047817065745916413,-1.8166609871990425e-05,0.,
+    0.,0.,-0.7250000000000015,0.,-1.,0.,-0.7250000000000015,
+    0.,0.,0.7250000000000015,0.,-1.,0.,0.7250000000000015,
+    0.,0.,0.,0.,-1.,0.,0.
+  },{-0.0014523919202101985,0.19380664672431705,-0.0017637829085836363,
+    -0.0014533387349653915,-0.0017634657497289563,0.7250000000000015,
+    0.7250000000000015,0.7250000000000021}};
+  const std::vector<double> q{0.005261769449905766,22.199999999999932,
+    0.25177370462466003,-0.10687451458233654,0.007027846062854311,-0.007277833649306556,0.};
+  const std::vector<int> basis{0,1,2,3,4,5,6};
+  a::Session solver(p,{});const auto r=solver.support_primal_candidate(q,basis);
+  EXPECT_EQ(r.initial,3);EXPECT_EQ(r.stop,a::Stop::kNumericOptimum);
+  EXPECT_FALSE(r.backend_attempted);EXPECT_LE(r.max_violation,1e-9);
+  EXPECT_TRUE(std::isfinite(r.final_bound));
+
+  // 更强的平均面与只有一ulp差别的法向都不得被“近似冗余”过滤。
+  auto stronger=p;stronger.b.back()=std::nextafter(p.b[5],-std::numeric_limits<double>::infinity());
+  a::Session strong(stronger,{});const auto s=strong.support_primal_candidate(q,basis);
+  EXPECT_EQ(s.stop,a::Stop::kNumerical);EXPECT_TRUE(s.backend_attempted);
+  auto nearby=p;nearby.a[7*7+4]=std::nextafter(-1.,-std::numeric_limits<double>::infinity());
+  a::Session near(nearby,{});const auto t=near.support_primal_candidate(q,basis);
+  EXPECT_EQ(t.stop,a::Stop::kNumerical);EXPECT_TRUE(t.backend_attempted);
+}

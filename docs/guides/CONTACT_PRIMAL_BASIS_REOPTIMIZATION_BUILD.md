@@ -17,3 +17,22 @@
 局部单元通过不提供 Source 或任务资格；随后由同一原 Source-only 驱动有序重放0—131帧，保留完整持久状态，检查114与131反例和已保存前缀的独立数学。此次重放不推进 plant、不启动新的完整功能任务。完整功能与真实 strict 的前置条件、任务次数和资格仍由当前总任务合同分别验收。
 
 本次沿用等价隔离构建树，实际构建五个target，另含 `observed_static_source_test`。fixture测试必须在对应原source目录运行；首次错误cwd产生的两项缺fixture失败保留，正确cwd后的原15+7+7项及Source8项全部通过，重优化15项另行通过，共52项。新反例还把重复面b向更强方向移动一ulp，核对它继续走原NUMERICAL/后端路径，防止保护误吞更强约束。完整独立Source读者一次完成132观测和21次发布；该读者不能被局部receipt或仅末帧比较替代。
+
+## 2026-11-04 第148帧精确中点保护
+
+复现入口与身份、输出位于原run root的 `source_repair_20261104`。独立构建副本只添加目标query诊断；0—148全部149观测一致、37次ready、148原失败已复现。真实8行GTest在原库上先失败，原更强RHS/近似法向的拒绝行为同时记录。实现前的数学条件见对应理论末节；不新增依赖、参数、精度策略或矩阵表示。
+
+从仓库根目录建立新的空构建目录（以下目录已存在时另取新名，不覆盖证据）：
+
+```bash
+MPC_REPAIR_BUILD="$PWD/build/contact_observed_static_20261028/source_repair_20261104/isolated"
+MPC_REPAIR_PREFIX="$PWD/build/terminal_nmpc_readiness_20260918/deps/acados"
+cmake -S src/aruco_precision_landing_cpp/test/contact_query_slot_offline \
+  -B "$MPC_REPAIR_BUILD" -DCMAKE_BUILD_TYPE=Release -DHPIPM_PREFIX="$MPC_REPAIR_PREFIX"
+cmake --build "$MPC_REPAIR_BUILD" -j2
+LD_LIBRARY_PATH="$MPC_REPAIR_PREFIX/lib" ctest --test-dir "$MPC_REPAIR_BUILD" --output-on-failure
+```
+
+该隔离构建不使用旧对象文件；C++17/GCC11.4、CMake3.22、Eigen3.4/GTest1.11/nlohmann3.10.5和固定HPIPM/BLASFEO沿原环境。执行原fixture测试时使用它们原source目录作为cwd。验收先要求原16项重优化（含新真实反例及其更强/近似边界）、query-slot及关联缓存/后端测试通过，再有序重放原0—148前缀并运行现有独立Source数学读者；重点核对114/131仍通过且148全部组tight。实际命令、退出码和证明结果另存，未运行不得记通过。完整任务仍遵守原4/4账本，不由局部回放增加或清零计数。
+
+本轮实际结果与计数见[修复报告](../results/OBSERVED_STATIC_MIDPOINT_REPAIR.md)。完整离线程序在同证据根`integrated`新建，原构建缓存只用于读取固定依赖路径（ACADOS_PREFIX、HPIPM_PREFIX、CMAKE_PREFIX_PATH、PX4_SOURCE、NORMAL_SLEW_FROZEN_INPUT、Python3_EXECUTABLE、TERMINAL_LANDING_DIR），运行产物另置`integrated/runtime`。可复现的逐参数命令保存在`integrated_build_retry_commands.json`；首次遗漏PX4_SOURCE导致的配置失败另存，不覆盖。完整ELF仅构建，CTest显式选择source/normal/body/strict四个局部测试，避免触发完整任务计次。独立读者命令及回执保存在`full_green_reader_command.json`和`full_green_reader_result.json`。

@@ -177,10 +177,23 @@ template<typename Numeric> Result Session::support_impl(const std::vector<double
           if(std::isfinite(ratio) && (ratio<theta || (ratio==theta && (enter<0 || i<enter))))
           {
             // 更松的同法向面由保留基面蕴含；其理论零斜率不能被舍入噪声选入。
-            const bool redundant=std::any_of(rows.begin(),rows.end(),[&](int row) {
+            bool redundant=std::any_of(rows.begin(),rows.end(),[&](int row) {
               return row!=rows[leave] && numeric_b[i]>=numeric_b[row] &&
                 (numeric_a.row(i).array()==numeric_a.row(row).array()).all();
             });
+            // 两个保留基面的对称中点也可能冗余；只用同值/相反数证明精确平均，避免舍入等同。
+            for(int first=0;first<n && !redundant;++first) {
+              if(first==leave || b_[i]<b_[rows[first]]) {continue;}
+              for(int second=first+1;second<n && !redundant;++second) {
+                if(second==leave || b_[i]<b_[rows[second]]) {continue;}
+                bool midpoint=true;
+                for(int j=0;j<n;++j) {
+                  const double x=a_(rows[first],j),y=a_(rows[second],j),z=a_(i,j);
+                  if(!((z==x && z==y) || (z==0. && x==-y))) {midpoint=false;break;}
+                }
+                redundant=midpoint;
+              }
+            }
             if(redundant) {continue;}theta=ratio;enter=i;
           }
       }}
