@@ -1,4 +1,4 @@
-"""第4次及唯一strict入口的只读证据门；不生成准入凭据或修改账本。"""
+"""明确获准的第4/5次及唯一strict入口的只读证据门；不生成准入凭据或修改账本。"""
 from fractions import Fraction
 from datetime import datetime
 import hashlib
@@ -19,6 +19,7 @@ import proof_io
 
 HERE = Path(__file__).resolve().parent
 ORIGINAL_LEDGER_SHA256 = '03e563817d841ae92c0a7c8cede9151d787db6a92205df72d999df5f613065a7'
+FOUR_ATTEMPT_LEDGER_SHA256 = '0c24f3522a3416ea62369d09992674a8520e90cb5c50ea26642903b3e695a5e6'
 ORIGINAL_CONTINUOUS_PACKET_SHA256 = '57b84a49a1c07789048e77dca837eed8098fb3bda6d44229cdd521d3035ccc7e'
 CONTROLLER_CORRUPTIONS = {'matrix', 'four_foot_constants', 'minimum_foot', 'source_model',
     'interval', 'missing_monotone_parent', 'wrong_actual_command', 'wrong_target', 'wrong_window',
@@ -221,16 +222,19 @@ def check_xml(path, minimum=1, strict=False):
     return len(cases)
 
 
-def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha256):
+def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha256, attempt=4):
     """全部成员先验身份与结构通过后才返回冻结身份；失败保持runner未登记。"""
     try:
         root, binary, path = Path(root).resolve(), Path(binary).resolve(), Path(path).resolve(strict=True)
         need(path.is_relative_to(root), 'PREREQUISITES_OUTSIDE_RUN_ROOT')
         value = read_json(path)
-        need(value['schema'] == 'observed_static_fourth_prerequisites_v1' and
+        need(attempt in (4,5), 'UNAUTHORIZED_PREREQUISITE_ATTEMPT')
+        expected_schema = 'observed_static_fourth_prerequisites_v1' if attempt == 4 else 'observed_static_fifth_prerequisites_v1'
+        expected_ledger = ORIGINAL_LEDGER_SHA256 if attempt == 4 else FOUR_ATTEMPT_LEDGER_SHA256
+        need(value['schema'] == expected_schema and
              Path(value['run_root']).resolve() == root, 'WRONG_PREREQUISITES_SCHEMA_OR_ROOT')
         need(value['authorization_preflight_sha256'] == preflight_sha256 and
-             value['original_ledger_sha256'] == ledger_prefix_sha256 == ORIGINAL_LEDGER_SHA256,
+             value['original_ledger_sha256'] == ledger_prefix_sha256 == expected_ledger,
              'ORIGINAL_LEDGER_OR_AUTHORIZATION_CHANGED')
         need(check_member(value['binary']) == binary, 'FROZEN_BINARY_MISMATCH')
         versions = value['version_members']
@@ -253,18 +257,26 @@ def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha
                  report['binary_sha256'] == binary_sha and report['version_digest'] == version_digest,
                  'PREREQUISITE_VERSION_OR_SCHEMA_MISMATCH: '+name)
         source, receipt, index = (reports[name] for name in ['source_checks','source_receipt','source_manifest'])
+        # 两次授权绑定各自已独立重建的完整前缀；第五次不能借用旧131帧回执。
+        counts = (dict(observations=132,publications=21,continuous_cells=4200,full_current_problems=5775)
+                  if attempt == 4 else
+                  dict(observations=149,publications=38,continuous_cells=7600,full_current_problems=10450))
+        flags = (['all132_observation_body_inputs_exact_bits_types','all5775_semantic_physical_models_exact_bits_types']
+                 if attempt == 4 else
+                 ['all149_observation_body_inputs_exact_bits_types','all10450_current_problems_independently_rebuilt'])
         need(source['status'] == 'PASS_LOCAL_NUMERICAL_AND_FULL_CAUSAL_PREFIX_MATH' and
-             source['requests'] == 132 and source['ready_frames'] == 21 and source['reader_exit_code'] == 0 and
-             all(source[key] is True for key in ['all132_observation_body_inputs_exact_bits_types',
-                 'all5775_semantic_physical_models_exact_bits_types','source_files_immutable_during_reader']),
+             source['requests'] == counts['observations'] and source['ready_frames'] == counts['publications'] and
+             source['reader_exit_code'] == 0 and
+             all(source[key] is True for key in flags+['source_files_immutable_during_reader']),
              'SOURCE_FULL_PREFIX_NOT_INDEPENDENTLY_VERIFIED')
-        for tick in [114,131]:
+        for tick in ([114,131] if attempt == 4 else [114,131,148]):
             need(source['tick'+str(tick)+'_original_gap'] > 1e-9 and
                  0 <= source['tick'+str(tick)+'_green_gap'] <= 1e-9, 'ORIGINAL_SOURCE_GAP_THRESHOLD_CHANGED')
-        need(receipt['schema'] == 'observed_static_source_receipt_v1' and receipt['sequence'] == 131 and
+        need(receipt['schema'] == 'observed_static_source_receipt_v1' and
+             receipt['sequence'] == counts['observations']-1 and
              all(receipt[key] is True for key in ['verified','validated','deterministic_source_verified']),
              'SOURCE_RECEIPT_SCHEMA_OR_FINAL_SEQUENCE')
-        for key, count in dict(observations=132,publications=21,continuous_cells=4200,full_current_problems=5775).items():
+        for key, count in counts.items():
             need(source['reader_counts'][key] == receipt['counts'][key] == count, 'INCOMPLETE_SOURCE_READER_COUNTS')
         fingerprint = dict(receipt); recorded = fingerprint.pop('artifact_sha256')
         need(canonical_digest(fingerprint) == recorded == source['receipt_artifact_sha256'] and
@@ -489,16 +501,16 @@ def verify_strict_report(case, binary_sha256, report):
         raise Rejected('INVALID_STRICT_ACCEPTANCE: '+str(error)) from error
 
 
-def verify_functional_case(case, root, binary, prerequisites, registrations):
-    """strict仅引用同一账本刚通过的第4次、同ELF和同冻结版本功能证据。"""
+def verify_functional_case(case, root, binary, prerequisites, registrations, attempt=4):
+    """strict仅引用同一账本刚通过的获准次数、同ELF和同冻结版本功能证据。"""
     try:
         root, case = Path(root).resolve(), Path(case).resolve(strict=True)
-        need(case.is_relative_to(root) and len(registrations) == 4 and
-             Path(registrations[-1]['output']).resolve() == case and registrations[-1]['attempt'] == 4 and
-             registrations[-1]['prerequisites'] == prerequisites, 'FUNCTIONAL_CASE_NOT_REGISTERED_FOURTH')
+        need(attempt in (4,5) and case.is_relative_to(root) and len(registrations) == attempt and
+             Path(registrations[-1]['output']).resolve() == case and registrations[-1]['attempt'] == attempt and
+             registrations[-1]['prerequisites'] == prerequisites, 'FUNCTIONAL_CASE_NOT_REGISTERED_AUTHORIZED_ATTEMPT')
         report = verify_functional_report(case, sha256(binary))
         command = read_json(case/'command.json')
-        need(command['prerequisites'] == prerequisites and command['attempt'] == 4, 'FUNCTIONAL_VERSION_FREEZE_CHANGED')
+        need(command['prerequisites'] == prerequisites and command['attempt'] == attempt, 'FUNCTIONAL_VERSION_FREEZE_CHANGED')
         return dict(functional_case_identity=report['case_identity'], functional_binary_sha256=command['binary_sha256'],
                     functional_acceptance_path=str(case/'functional_acceptance.json'),
                     functional_acceptance_sha256=sha256(case/'functional_acceptance.json'))

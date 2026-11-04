@@ -322,12 +322,13 @@ class StaticRunnerTest(unittest.TestCase):
             self.assertFalse((root/'fourth').exists())
             self.assertEqual((root/'attempts.jsonl').read_text(),prefix)
 
-    def mocked_admitted_run(self, root, mode, exit_code=0, output_name=None):
+    def mocked_admitted_run(self, root, mode, exit_code=0, output_name=None, attempt=4):
         """只替换昂贵证据/子进程；真实main负责预算、登记和命令模式。"""
         import acceptance_admission
-        selected = self.extension(root, scope='USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL',
-                                  full_functional_attempts_used=3, full_functional_attempts_limit=4)
-        output = root/(output_name or ('fourth' if mode == 'diagnostic' else 'strict'))
+        scope='USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL' if attempt==4 else 'USER_APPROVED_FIFTH_ATTEMPT_MIDPOINT_REPAIR'
+        selected = self.extension(root, scope=scope,
+                                  full_functional_attempts_used=attempt-1, full_functional_attempts_limit=attempt)
+        output = root/(output_name or (str(attempt) if mode == 'diagnostic' else 'strict'))
         frozen = dict(path=str(root/'gate.json'),sha256='a'*64,version_digest='b'*64,
                       binary_sha256=hashlib.sha256(Path('/usr/bin/true').read_bytes()).hexdigest())
         functional = dict(functional_case_identity='c'*64,functional_binary_sha256=frozen['binary_sha256'],
@@ -349,8 +350,8 @@ class StaticRunnerTest(unittest.TestCase):
                 '--output',str(output),'--preflight',str(selected),'--prerequisites',str(root/'gate.json')]
         if mode == 'strict': argv += ['--functional-case',str(root/'fourth')]
         errors = io.StringIO()
-        with patch.object(sys,'argv',argv), patch.object(acceptance_admission,'verify_prerequisites',return_value=frozen), \
-                patch.object(acceptance_admission,'verify_functional_case',return_value=functional), \
+        with patch.object(sys,'argv',argv), patch.object(acceptance_admission,'verify_prerequisites',return_value=frozen) as gate, \
+                patch.object(acceptance_admission,'verify_functional_case',return_value=functional) as functional_gate, \
                 patch.object(acceptance_admission,'verify_strict_report',return_value=evaluation), \
                 patch.object(run_static,'version_unchanged',return_value=True), \
                 patch.object(run_static,'evaluate_case',return_value=(evaluation_process,evaluation)), \
@@ -360,6 +361,8 @@ class StaticRunnerTest(unittest.TestCase):
             budget.return_value.check.return_value=dict(status='PASS')
             try: result = run_static.main()
             finally: self.mock_stderr = errors.getvalue()
+        self.gate_call=gate.call_args
+        self.functional_call=functional_gate.call_args
         return result, output, launches
 
     def test_mocked_fourth_registers_once_and_fifth_never_launches(self):
@@ -418,6 +421,68 @@ class StaticRunnerTest(unittest.TestCase):
             self.assertFalse(run_static.version_unchanged(binary,original,identity))
             binary.write_bytes(b'original'); gate.write_text('{}')
             self.assertFalse(run_static.version_unchanged(binary,original,identity))
+
+
+
+    def test_fifth_authorization_registers_once_and_rejects_sixth(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            prefix=''.join(json.dumps(dict(event='registered',mode='diagnostic',attempt=i))+'\n'
+                           for i in range(1,5))
+            (root/'attempts.jsonl').write_text(prefix)
+            result,output,launches=self.mocked_admitted_run(root,'diagnostic',exit_code=7,attempt=5)
+            self.assertEqual(result,7)
+            self.assertEqual(len(launches),2)
+            self.assertEqual(json.loads((output/'command.json').read_text())['attempt'],5)
+            self.assertEqual(self.gate_call.kwargs,dict(attempt=5))
+            self.assertEqual(self.gate_call.args[-1],hashlib.sha256(prefix.encode()).hexdigest())
+            self.assertTrue((root/'attempts.jsonl').read_text().startswith(prefix))
+            with self.assertRaises(SystemExit):
+                self.mocked_admitted_run(root,'diagnostic',output_name='sixth',attempt=5)
+            self.assertIn('FUNCTIONAL_ATTEMPT_LIMIT',self.mock_stderr)
+            self.assertEqual(len((root/'attempts.jsonl').read_text().splitlines()),5)
+
+    def test_fifth_scope_rejects_wrong_count_expiry_or_missing_evidence(self):
+        for used,limit,numbers,expired,reason in [
+                (3,5,range(1,5),False,'INVALID_PREFLIGHT'),
+                (4,6,range(1,5),False,'INVALID_PREFLIGHT'),
+                (4,5,range(1,4),False,'INVALID_ATTEMPT_LEDGER'),
+                (4,5,range(1,5),True,'BLOCKED_BUDGET'),
+                (4,5,range(1,5),False,'FIFTH_PREREQUISITES_REQUIRED')]:
+            with self.subTest(reason=reason),tempfile.TemporaryDirectory() as directory:
+                root=Path(directory)
+                selected=self.extension(root,scope='USER_APPROVED_FIFTH_ATTEMPT_MIDPOINT_REPAIR',
+                    full_functional_attempts_used=used,full_functional_attempts_limit=limit)
+                if expired:
+                    receipt=json.loads(selected.read_text());start=datetime.now(timezone.utc)-timedelta(hours=7)
+                    receipt.update(start_utc=start.isoformat(),deadline_utc=(start+timedelta(hours=6)).isoformat())
+                    selected.write_text(json.dumps(receipt))
+                prefix=''.join(json.dumps(dict(event='registered',mode='diagnostic',attempt=i))+'\n' for i in numbers)
+                (root/'attempts.jsonl').write_text(prefix)
+                result=self.run_runner(root,'--mode','diagnostic','--binary','/usr/bin/true',
+                    '--output',str(root/'fifth'),'--run-root',str(root),'--preflight',str(selected))
+                self.assertIn(reason,result.stderr)
+                self.assertEqual((root/'attempts.jsonl').read_text(),prefix)
+                self.assertFalse((root/'fifth').exists())
+
+    def test_fifth_strict_requires_registered_fifth_and_remains_unique(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            (root/'attempts.jsonl').write_text(''.join(json.dumps(
+                dict(event='registered',mode='diagnostic',attempt=i))+'\n' for i in range(1,5)))
+            with self.assertRaises(SystemExit):
+                self.mocked_admitted_run(root,'strict',attempt=5)
+            self.assertIn('STRICT_REQUIRES_FUNCTIONAL_PASS',self.mock_stderr)
+            with (root/'attempts.jsonl').open('a') as out:
+                out.write(json.dumps(dict(event='registered',mode='diagnostic',attempt=5))+'\n')
+            result,output,launches=self.mocked_admitted_run(root,'strict',exit_code=1,attempt=5)
+            self.assertEqual(result,1)
+            self.assertEqual(self.functional_call.kwargs,dict(attempt=5))
+            self.assertIn('--gtest_filter=ObservedStaticMission.Strict',launches[1][0])
+            self.assertFalse(json.loads((output/'command.json').read_text())['zero_compute_delay_assumption'])
+            with self.assertRaises(SystemExit):
+                self.mocked_admitted_run(root,'strict',output_name='strict_again',attempt=5)
+            self.assertIn('STRICT_ATTEMPT_LIMIT',self.mock_stderr)
 
 
 if __name__ == '__main__':

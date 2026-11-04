@@ -115,9 +115,9 @@ class AdmissionTest(unittest.TestCase):
         self.path.write_text(json.dumps(self.manifest))
         return self.path
 
-    def verify(self):
-        return admission.verify_prerequisites(self.path, self.root, self.binary, 'b'*64,
-                                             admission.ORIGINAL_LEDGER_SHA256)
+    def verify(self, attempt=4):
+        ledger = admission.ORIGINAL_LEDGER_SHA256 if attempt == 4 else '0c24f3522a3416ea62369d09992674a8520e90cb5c50ea26642903b3e695a5e6'
+        return admission.verify_prerequisites(self.path, self.root, self.binary, 'b'*64, ledger, attempt=attempt)
 
     def update_report(self, name, change):
         ref = self.manifest['evidence'][name]
@@ -289,12 +289,12 @@ class AdmissionTest(unittest.TestCase):
         self.path.write_text('{"value":NaN}')
         with self.assertRaises(admission.Rejected): self.verify()
 
-    def functional_case(self):
-        self.fixture()
-        frozen = self.verify()
+    def functional_case(self, attempt=4):
+        self.fifth_fixture() if attempt == 5 else self.fixture()
+        frozen = self.verify(attempt=attempt)
         case = self.root/'case'; case.mkdir(exist_ok=True)
         for path in case.iterdir(): path.unlink()
-        command = dict(mode='diagnostic', cwd=str(case), attempt=4,
+        command = dict(mode='diagnostic', cwd=str(case), attempt=attempt,
                        deadline_utc=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat(),
                        binary_sha256=admission.sha256(self.binary), prerequisites=frozen)
         (case/'command.json').write_text(json.dumps(command))
@@ -335,7 +335,7 @@ class AdmissionTest(unittest.TestCase):
                   '--case',str(case),'--output',str(case/'functional_acceptance.json')],
             reader_sha256=report['reader_sha256'],output_sha256=admission.sha256(case/'functional_acceptance.json'),
             log_sha256=admission.sha256(case/'functional_evaluation.log'))))
-        registrations = [dict(attempt=i) for i in (1,2,3)] + [dict(attempt=4,output=str(case),prerequisites=frozen)]
+        registrations = [dict(attempt=i) for i in range(1,attempt)] + [dict(attempt=attempt,output=str(case),prerequisites=frozen)]
         return case, frozen, registrations
 
     def unit_sidecar(self,case,report,proof=None):
@@ -480,6 +480,64 @@ class AdmissionTest(unittest.TestCase):
                 static_realtime_gate_pass=True))
 
 
+    def fifth_fixture(self):
+        self.fixture()
+        self.manifest.update(schema='observed_static_fifth_prerequisites_v1',
+            original_ledger_sha256='0c24f3522a3416ea62369d09992674a8520e90cb5c50ea26642903b3e695a5e6')
+        receipt=admission.read_json(self.root/'source_receipt.json')
+        receipt.pop('artifact_sha256')
+        receipt.update(sequence=148,counts=dict(observations=149,publications=38,
+                       continuous_cells=7600,full_current_problems=10450))
+        receipt['artifact_sha256']=admission.canonical_digest(receipt)
+        ref=self.save('source_receipt.json',receipt)
+        self.manifest['evidence']['source_receipt']=ref
+        source=admission.read_json(self.root/'source_checks.json')
+        source.update(requests=149,ready_frames=38,reader_counts=receipt['counts'],
+            all149_observation_body_inputs_exact_bits_types=True,
+            all10450_current_problems_independently_rebuilt=True,
+            tick148_original_gap=1.1801160907862207e-9,tick148_green_gap=2.6480987541654954e-14,
+            receipt_artifact_sha256=receipt['artifact_sha256'],receipt_sha256=ref['sha256'])
+        self.manifest['evidence']['source_checks']=self.save('source_checks.json',source)
+        index=admission.read_json(self.root/'source_manifest.json')
+        index['files'][-1]=dict(path='source_receipt.json',bytes=ref['bytes'],sha256=ref['sha256'])
+        self.manifest['evidence']['source_manifest']=self.save('source_manifest.json',index)
+        self.path.write_text(json.dumps(self.manifest))
+
+    def test_fifth_requires_full_149_prefix_and_fixed_four_entry_ledger(self):
+        self.fifth_fixture()
+        self.verify(attempt=5)
+        for change in [dict(requests=132),dict(ready_frames=21),dict(tick148_original_gap=1e-10),
+                       dict(tick148_green_gap=1.1e-9),
+                       dict(all10450_current_problems_independently_rebuilt=False)]:
+            with self.subTest(change=change):
+                self.fifth_fixture()
+                self.update_report('source_checks',lambda row:row.update(change))
+                with self.assertRaises(admission.Rejected): self.verify(attempt=5)
+        self.fifth_fixture()
+        with self.assertRaises(admission.Rejected):
+            admission.verify_prerequisites(self.path,self.root,self.binary,'b'*64,
+                admission.ORIGINAL_LEDGER_SHA256,attempt=5)
+
+    def test_fourth_evidence_cannot_admit_fifth_or_sixth(self):
+        self.fixture()
+        with self.assertRaises(admission.Rejected): self.verify(attempt=5)
+        self.fifth_fixture()
+        with self.assertRaises(admission.Rejected): self.verify(attempt=4)
+        with self.assertRaises(admission.Rejected): self.verify(attempt=6)
+
+    def test_fifth_functional_case_is_bound_to_fifth_registration_and_version(self):
+        case,frozen,ledger=self.functional_case(attempt=5)
+        admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=5)
+        for rows,identity in [(ledger[:-1],frozen),(ledger+[dict(attempt=6)],frozen),
+                              (ledger,dict(frozen,version_digest='0'*64))]:
+            with self.subTest(rows=len(rows),identity=identity):
+                with self.assertRaises(admission.Rejected):
+                    admission.verify_functional_case(case,self.root,self.binary,identity,rows,attempt=5)
+        with self.assertRaises(admission.Rejected):
+            admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=4)
+
+
+
 class RuntimeFreezeTest(unittest.TestCase):
     def test_runtime_freeze_includes_stdlib_math_and_numerical_dynamic_dependencies(self):
         self.assertIsNotNone(admission)
@@ -501,6 +559,7 @@ class RuntimeFreezeTest(unittest.TestCase):
         self.assertTrue(any(path.name=='_casadi.so' for path in paths),'actual CasADi extension is missing')
         self.assertTrue(any(path.name=='libcasadi.so.3.7' for path in paths),'loaded CasADi core DSO is missing')
         self.assertTrue(any(path.name=='matplotlibrc' for path in paths),'actual Matplotlib read input is missing')
+
 
 
 if __name__ == '__main__': unittest.main()

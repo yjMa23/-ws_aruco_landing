@@ -14,6 +14,8 @@ import time
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_ROOT = HERE.parents[3] / 'build/contact_observed_static_20261028'
+RENEWAL_LIMITS = {'USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL': 4,
+                  'USER_APPROVED_FIFTH_ATTEMPT_MIDPOINT_REPAIR': 5}
 
 
 def digest(path):
@@ -150,8 +152,8 @@ def main():
     parser.add_argument('--run-root', type=Path, default=DEFAULT_ROOT)
     parser.add_argument('--preflight', type=Path,
                         help='explicit six-hour acceptance extension receipt; default: run-root/preflight.json')
-    parser.add_argument('--prerequisites', type=Path, help='sealed same-version fourth-attempt evidence manifest')
-    parser.add_argument('--functional-case', type=Path, help='the just-passed registered fourth case required for strict')
+    parser.add_argument('--prerequisites', type=Path, help='sealed same-version evidence for the explicitly authorized attempt')
+    parser.add_argument('--functional-case', type=Path, help='the just-passed registered authorized case required for strict')
     arguments = parser.parse_args()
     if arguments.mode == 'strict' and not arguments.functional_case:
         parser.exit(2, 'STRICT_REQUIRES_FUNCTIONAL_PASS: --functional-case is required.\n')
@@ -176,15 +178,15 @@ def main():
             start = datetime.fromisoformat(receipt['start_utc'])
             if (not selected.is_relative_to(root) or Path(receipt['run_root']).resolve() != root or
                     receipt['status'] != 'PASS' or
-                    receipt['scope'] not in ('USER_APPROVED_SIX_HOUR_REMAINING_ACCEPTANCE',
-                                             'USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL') or
+                    receipt['scope'] not in ('USER_APPROVED_SIX_HOUR_REMAINING_ACCEPTANCE', *RENEWAL_LIMITS) or
                     start.tzinfo is None or deadline.tzinfo is None or start > now or
                     deadline - start != timedelta(hours=6)):
                 raise ValueError('extension root, PASS status, scope or six-hour clock mismatch')
-            if receipt['scope'] == 'USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL' and (
-                    receipt['full_functional_attempts_used'] != 3 or
-                    receipt['full_functional_attempts_limit'] != 4):
-                raise ValueError('renewal must preserve original 3/4 registration')
+            renewal_limit = RENEWAL_LIMITS.get(receipt['scope'])
+            if renewal_limit is not None and (
+                    receipt['full_functional_attempts_used'] != renewal_limit - 1 or
+                    receipt['full_functional_attempts_limit'] != renewal_limit):
+                raise ValueError('renewal must preserve its explicitly authorized registration limit')
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.exit(2, 'INVALID_PREFLIGHT: ' + str(error) + '\n')
     if deadline.tzinfo is None or now >= deadline:
@@ -207,31 +209,32 @@ def main():
         count = len(registrations)
         if [row.get('attempt') for row in registrations] != list(range(1, count + 1)):
             parser.exit(2, 'INVALID_ATTEMPT_LEDGER: original registrations must remain contiguous.\n')
-        renewed = arguments.preflight and receipt.get('scope') == 'USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL'
-        limit = 4 if renewed else 3
+        renewed = arguments.preflight and receipt.get('scope') in RENEWAL_LIMITS
+        limit = RENEWAL_LIMITS[receipt['scope']] if renewed else 3
+        label = 'FIFTH' if limit == 5 else 'FOURTH'
         if arguments.mode == 'diagnostic' and count >= limit:
             parser.exit(2, 'FUNCTIONAL_ATTEMPT_LIMIT: full diagnostic registration limit reached.\n')
-        if renewed and arguments.mode == 'diagnostic' and count != 3:
-            parser.exit(2, 'INVALID_ATTEMPT_LEDGER: renewal requires the original three registrations.\n')
+        if renewed and arguments.mode == 'diagnostic' and count != limit - 1:
+            parser.exit(2, 'INVALID_ATTEMPT_LEDGER: renewal requires its complete original registrations.\n')
         prerequisites = None
         functional_identity = {}
-        if arguments.mode == 'strict' and (not renewed or count != 4):
-            parser.exit(2, 'STRICT_REQUIRES_FUNCTIONAL_PASS: renewal and registered fourth case are required.\n')
+        if arguments.mode == 'strict' and (not renewed or count != limit):
+            parser.exit(2, 'STRICT_REQUIRES_FUNCTIONAL_PASS: renewal and its registered authorized case are required.\n')
         if renewed:
             if not arguments.prerequisites:
-                parser.exit(2, 'FOURTH_PREREQUISITES_REQUIRED: complete same-version mathematical and local evidence is required.\n')
+                parser.exit(2, label+'_PREREQUISITES_REQUIRED: complete same-version mathematical and local evidence is required.\n')
             try:
-                prefix_sha = hashlib.sha256(b''.join(ledger_bytes.splitlines(keepends=True)[:3])).hexdigest()
+                prefix_sha = hashlib.sha256(b''.join(ledger_bytes.splitlines(keepends=True)[:limit-1])).hexdigest()
                 prerequisites = verify_prerequisites(arguments.prerequisites, root, binary,
-                    authorization_preflight['sha256'], prefix_sha)
+                    authorization_preflight['sha256'], prefix_sha, attempt=limit)
                 if arguments.mode == 'strict':
                     if any(row.get('event') == 'registered' and row.get('mode') == 'strict' for row in ledger):
                         parser.exit(2, 'STRICT_ATTEMPT_LIMIT: the unique strict attempt is already registered.\n')
                     functional_identity = verify_functional_case(arguments.functional_case, root, binary,
-                                                                 prerequisites, registrations)
+                                                                 prerequisites, registrations, attempt=limit)
             except Rejected as error:
                 parser.exit(2, ('STRICT_REQUIRES_FUNCTIONAL_PASS: ' if arguments.mode == 'strict' else
-                                'INVALID_FOURTH_PREREQUISITES: ') + str(error) + '\n')
+                                'INVALID_'+label+'_PREREQUISITES: ') + str(error) + '\n')
         budget = StorageBudget(root)
         try:
             preflight = budget.check(inflight_bytes=32 * 1024 * 1024)
