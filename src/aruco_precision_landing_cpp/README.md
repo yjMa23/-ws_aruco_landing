@@ -1,6 +1,10 @@
 # aruco_precision_landing_cpp
 
-## 当前入口更新（2026-10-31）
+## 当前入口更新（2026-11-06）
+
+第262帧见证残差局部修复已通过固定完整P和独立Fraction核验，原1e-9门保持；实际Source前缀0—262同序重放已通过263观测/96发布，完整独立数学核验也已通过26400个当前P、246580份支持证书及19200个连续cell。相关回归及三包791项测试通过；原第5次功能FAIL及旧证据保持，第6次完整STATIC与actual-strict均未启动，尚不能确认完整降落。本轮授权为新预检起3小时、总证据12GiB，截止北京时间2026-11-06 21:01:18。详见[局部修复与证据](../../docs/results/OBSERVED_STATIC_WITNESS_REPAIR.md)。下方均为历史记录，后续范围以NEXT顶部为准。
+
+## 上一轮入口记录（2026-10-31）
 
 第4次已实际执行，原账本现4/4，全部旧FAIL保留。新case的114/131独立通过，但148帧在原1e-9门下GLOBAL_ENDPOINT_NOT_TIGHT自然停止，未进入终端控制/接触；功能失败，actual-strict未准入。独立评价已自然封口，确认功能false、诊断complete=true；本轮按失败停止，不第5次、不自动修复重试。12GiB/6h授权未改变其它验收门，阶段Goal未完成。执行以 [NEXT](../../docs/plans/NEXT_DEVELOPMENT_PLAN.md) 顶部为准。
 

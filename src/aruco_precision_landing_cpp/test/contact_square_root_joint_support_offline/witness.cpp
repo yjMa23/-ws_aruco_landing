@@ -15,12 +15,29 @@ void within(Clock::time_point deadline) {if(Clock::now()>=deadline) {throw std::
 bool finite(const std::vector<double> & x) {return std::all_of(x.begin(),x.end(),[](double v) {return std::isfinite(v);});}
 I dot(const std::vector<double> & a,const std::vector<double> & b)
 {I out(0.);for(std::size_t j=0;j<a.size();++j) {out=out+I(a[j])*I(b[j]);}return out;}
+/**
+ * @brief 对同一原行残差取两种向外外包的交集，避免近边界中心放大逐项舍入保守量。
+ * @param p/r 原系数多面体及行号。@param x 已检查的有限原系数点。
+ * @return 原区间与从-b开始的FMA区间交集；FMA非有限时保留原区间。
+ * @throws runtime_error 原区间非有限或交集为空；不修改点、门限或舍入模式。
+ */
+I row_residual(const Problem & p,std::size_t r,const std::vector<double> & x)
+{
+  I original(0.);for(int j=0;j<p.columns;++j) {original=original+I(p.a[r*p.columns+j])*I(x[j]);}
+  original=original-I(p.b[r]);I fused(-p.b[r]);
+  for(int j=0;j<p.columns;++j) {
+    const double a=p.a[r*p.columns+j];
+    const double lo=joint_strip_offline::down(std::fma(a,x[j],fused.lo)),hi=joint_strip_offline::up(std::fma(a,x[j],fused.hi));
+    if(!std::isfinite(lo)||!std::isfinite(hi)) {return original;}
+    fused=I(lo,hi);
+  }
+  return I(std::max(original.lo,fused.lo),std::min(original.hi,fused.hi));
+}
 std::vector<I> residuals(const Problem & p,const std::vector<double> & x,Clock::time_point deadline)
 {
   std::vector<I> out;out.reserve(p.b.size()+2*p.columns);
   for(std::size_t r=0;r<p.b.size();++r) {
-    if(r%32==0) {within(deadline);}I value(0.);for(int j=0;j<p.columns;++j) {value=value+I(p.a[r*p.columns+j])*I(x[j]);}
-    out.push_back(value-I(p.b[r]));
+    if(r%32==0) {within(deadline);}out.push_back(row_residual(p,r,x));
   }
   for(double value:x) {out.push_back(I(value)-I(1.));out.push_back(-I(value)-I(1.));}return out;
 }
