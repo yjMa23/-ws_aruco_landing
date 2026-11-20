@@ -360,3 +360,22 @@ TEST(ContactReachability, IndependentCasesAndEveryRadiusChannelMonotonic)
 }
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
+
+namespace aruco_precision_landing_cpp
+{
+namespace
+{
+TEST(ContactTerminalCandidate, ObservedGridMetadataDoesNotAuthorizeKnownSyntheticOrHistoryFlags)
+{
+  for (int mutation = 0; mutation < 3; ++mutation) {
+    auto in = input(TerminalOfflineScenarioId::kStatic); ContactTerminalCandidate planner(in.request.expected_epoch);
+    in.request.observed_clock_grid = ContactObservedClockGrid{1000., 0, 2};
+    in.request.initial_node_index = 2;
+    if (mutation == 1) {in.use_delayed_validated_history = true;}
+    if (mutation == 2) {in.use_cold_gap_reservation = true;}
+    const auto r = planner.evaluate(in); EXPECT_EQ(r.status, ContactTerminalStatus::kInvalidInput);
+    EXPECT_FALSE(planner.diagnostics()); no_payload(planner, in);
+  }
+}
+}  // namespace
+}  // namespace aruco_precision_landing_cpp

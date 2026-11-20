@@ -1,11 +1,27 @@
 # 项目文档
 
+## 当前实际结果与执行范围（2026-11-09）
+
+第9次完整功能FAIL及账本9条保留。认证预测消费者现保留原证书时刻、全部节点及原H，首次实际终端采用后固定第二次fresh确认证书；新增实际用证书审计及入口精确时钟配对。组件回归和534项Python检查通过，新消费者ELF已构建，Source库未变。新0—410帧生产器自然0，但独立读者因存储检查异常被中止，数学前缀尚未通过；两次独立读者均被存储监督中止，尚无新数学PASS；原失败保留，正在纠正未来视频预算的分区归属并准备同一全新Session从零分步完整重验。完整降落、同版50ms资格及最终真实状态视频均未完成。详见[SYSTEM当前事实](reference/SYSTEM_OVERVIEW.md)及[NEXT剩余工作](plans/NEXT_DEVELOPMENT_PLAN.md)。
+
+以下完整保留先前文档及历史快照；其中旧的“当前”、运行中、预算、次数或暂停状态只适用记录当时，不覆盖本节。
+
+
 本文档集只保留当前事实、理论、操作、论文结果和未完成计划。已完成开发过程由 Git 历史追溯，不在活跃文档中重复维护。
+
+当前：新391观测Source前缀已完整独立数学封口，root实际观察outer0；fresh预检及assembly已过，唯一Full9已登记第9次且正在真实运行，完整功能、strict及本次视频尚未验收。112GiB授权主监督/Source-reader与harness额外96GiB检查分别保留，当前未见触限。事实见SYSTEM，剩余任务只见NEXT。
 
 ## 阅读入口
 
 - [当前实现与安全边界](reference/SYSTEM_OVERVIEW.md)
+- [严格参考恢复与一次POINT候选合同](reference/WITNESS_REFERENCE_RECOVERY.md)
+- [物理预测外包理论及严格证书](reference/PHYSICAL_FORECAST_REFINEMENT.md)
+- [物理预测外包构建合同（完整验收待完成）](guides/PHYSICAL_FORECAST_REFINEMENT_BUILD.md)
+- [STATIC proposed接近许可与采用合同](reference/LIVE_PROPOSED_APPROACH_PERMISSION.md)
+- [已认证当前状态速度交集](reference/CERTIFIED_VELOCITY_INTERSECTION.md)
+- [第7次STATIC保留结果与359原始失败](results/STORAGE_EXPANDED_STATIC_RUN.md)
 - [移动甲板降落控制理论](reference/LANDING_CONTROL_THEORY.md)
+- [移动平台与移动船舶自主降落综述（2026-11-18，原文存档）](reference/MOVING_PLATFORM_SHIPBOARD_LANDING_REVIEW_20261118.md)
 - [坐标系与时间契约](reference/COORDINATE_FRAMES.md)
 - [Marine vessel 刚体运动学](reference/MARINE_VESSEL_KINEMATICS.md)
 - [VRX WAM-V 集成契约](reference/VRX_WAMV_INTEGRATION.md)

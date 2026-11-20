@@ -13,6 +13,7 @@
 #include <vector>
 
 #include "aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp"
+#include "aruco_precision_landing_cpp/contact_observed_clock_grid.hpp"
 
 namespace aruco_precision_landing_cpp
 {
@@ -66,8 +67,9 @@ struct TerminalSolveRequest
   std::uint64_t request_sequence{0};
   double request_time_s{0.0};
   std::optional<double> fixed_terminal_time_s;  // Null preserves the original rolling N20 problem.
-  // shortcut: 仅offline单周期起点0/1；非对齐或多周期延迟须先独立验证网格与source age。
   int initial_node_index{0};  // 0保持原请求与全21节点合同。
+  // 仅显式observed bounded消费原完整21节点后缀；凭证仍由candidate guard独立核验。
+  std::optional<ContactObservedClockGrid> observed_clock_grid;
 };
 
 /** @brief 离线单次重放策略；只改变初始化/生命周期，不改变 OCP 或 backend options。 */

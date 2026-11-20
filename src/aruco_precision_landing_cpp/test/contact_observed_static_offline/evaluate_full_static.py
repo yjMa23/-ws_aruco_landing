@@ -25,6 +25,9 @@ import validated_defect_reference as defect
 import evaluate_static as prefix
 import verify_full_dwell as dwell
 import proof_io
+import proposed_approach_audit
+import early_handover_audit
+import source_usage_audit
 
 HERE = Path(__file__).resolve().parent
 TESTS = HERE.parent
@@ -95,7 +98,7 @@ def request_result_pairs(case):
 
 def case_identity(case, required=True):
     case = Path(case).resolve()
-    base = ['command.json', 'runner_result.json', 'actual.log', 'actual.gtest.xml',
+    base = ['command.json', 'runner_result.json', 'actual.log', 'actual.gtest.xml', 'native_parameters.json',
             'source_frames.jsonl', 'source_timing.jsonl', 'proof_results.jsonl'] + [NAME+s for s in (
             '_contact_input.json', '_contact_summary.json', '_contact_steps.jsonl', '_events.jsonl',
             '_summary.json', '_contact_cycle_timing.csv', '_dwell_points.csv', '_native.csv', '_steps.jsonl')]
@@ -135,7 +138,7 @@ def require_same_identity(identity, *reports):
 
 
 def combine(identity, stages):
-    required = ['source', 'nmpc', 'capture', 'physical', 'continuous', 'upstream']
+    required = ['source', 'nmpc', 'capture', 'physical', 'continuous', 'upstream', 'proposed_approach', 'source_usage']
     passed = all(name in stages and stages[name].get('status') == 'PASS' and
                  stages[name].get('case_identity') == identity for name in required) and not any(
                      value.get('status') == 'FAIL' for value in stages.values())
@@ -150,20 +153,29 @@ def combine(identity, stages):
                 scope='SAME_CASE_FIXED_ACTUAL_COMMAND_MODEL_FUNCTIONAL_ACCEPTANCE_ONLY')
 
 
-def bind_feedback(event, receipt, first=False, capture=None):
+def bind_feedback(event, receipt, first=False, capture=None, source_use=None):
     need(event['confirmed'] and receipt['sequence']+1 == event['source_sequence'] and
          receipt['origin_s'] == event['source_origin'], 'POSTCAPTURE_SOURCE_IDENTITY_MISMATCH')
     point = event['source_point']
     need(type(point) is int and 0 <= point < len(receipt['forecast']), 'INVALID_POSTCAPTURE_SOURCE_POINT')
+    if source_use is not None:
+        need(source_use['phase'] == 'POSTCAPTURE' and source_use['initial_dense_index'] == point and
+             source_use['packet_sequence'] == event['source_sequence'] and source_use['time'] == event['time'],
+             'POSTCAPTURE_ACTUAL_SOURCE_USE_MISMATCH')
     forecast = receipt['forecast'][point]
     need(forecast['tau'] == point/200. and 0 <= forecast['tau'] <= receipt['trusted_horizon_s'], 'POSTCAPTURE_COVERAGE_OR_HORIZON')
     stamp = receipt['origin_s']+forecast['tau']
     close(stamp, event['source_time'], 1e-10); close(stamp, event['time'], 1e-10)
+    if source_use is not None:
+        need(event['source_time'] == stamp and source_usage_audit.time_covered(
+            receipt['origin_s'],forecast['tau'],event['time'],receipt['trusted_horizon_s']),
+            'POSTCAPTURE_ORIGINAL_CLOCK_COVERAGE')
     for key, target in [('deck_p', 'p'), ('deck_v', 'v'), ('deck_q', 'q_wxyz')]: close(event[key], forecast[target], 0.)
     rotation = ref.rotation(np.asarray(forecast['q_wxyz']))
     close(event['deck_omega'], rotation.T@forecast['omega_ned'], 2e-12)
     if first:
-        need(point == 4 and receipt['origin_s'] == capture, 'FIRST_ACK_MUST_USE_ORIGINAL_POINT_FOUR_SUFFIX')
+        if source_use is None:
+            need(point == 4 and receipt['origin_s'] == capture, 'FIRST_ACK_MUST_USE_ORIGINAL_POINT_FOUR_SUFFIX')
         close(event['time']-capture, .020, 1e-10)
     return dict(original_origin=receipt['origin_s'], original_observed=receipt['observation_time_s'],
                 point=point, source_sequence=event['source_sequence'], deck_v=forecast['v'],
@@ -440,11 +452,19 @@ def audit_solver_mathematics(request, result):
                 optimizer_invoked=False)
 
 
-def receipt_packet_identity(receipt):
+def receipt_packet_identity(receipt, certified=False, source_use=None):
     origin, epoch, tick = receipt['origin_s'], receipt['epoch'], receipt['sequence']
     motion = receipt['deck_motion']
+    publish = receive = origin
+    if source_use is not None:
+        need(certified and source_use['packet_sequence'] == tick+1 and source_use['origin_time'] == origin,
+             'SOURCE_PACKET_DELIVERY_IDENTITY_MISMATCH')
+        publish,receive = source_use['publish_time'],source_use['receive_time']
+        need(origin <= publish <= receive, 'SOURCE_PACKET_DELIVERY_CLOCK')
     return dict(clock=1, frame=1, epoch=epoch, sequence=tick+1, observation=receipt['observation_time_s'],
-                origin=origin, publish=origin, receive=origin, observation_age=0., transport_age=0.,
+                origin=origin, publish=publish, receive=receive,
+                observation_age=origin+receipt['trusted_horizon_s']-receipt['observation_time_s'] if certified else 0.,
+                transport_age=receipt['trusted_horizon_s'] if certified else 0.,
                 artifact_id=f'OFFLINE_OBSERVED_BOUNDED_CURRENT_P:{epoch}:{tick}',
                 artifact_sha256=receipt['artifact_sha256'], domain=1, qualification='', derived_proof='',
                 valid=True, tail=False, motion=[motion[k] for k in ['speed_mps', 'acceleration_mps2',
@@ -454,7 +474,7 @@ def receipt_packet_identity(receipt):
                 frozen=[[0., 0., 0.], 0., 0., 0, 0, False])
 
 
-def causal_controls(case, data, summary, events, publications):
+def causal_controls(case, data, summary, events, publications, source_usage=None):
     """逐事件核实际previous/governor/owner/Source绑定及新的observed数学读者。"""
     cache = np.asarray(data['initial_control']); previous = np.asarray(data['initial_previous'])
     stages, adopted = actual_command_stages(data, events)
@@ -462,10 +482,58 @@ def causal_controls(case, data, summary, events, publications):
     measurements = {}; normal_reports = []; normal_math = None; feedback_count = 0
     target = None; selected_foot = None; last_normal = None; tail_source = None; preload_latched = False
     counts = collections.Counter()
+    postcapture_intervals = {}
+    cache_hold = None
+    cache_hold_applied = cache_hold_finished = False
+    recovery = recovery_request = recovery_feedback = recovery_plan = None
+    recovery_started = False; recovery_used = set(); recovery_native = {}; actual_cache_time = data['initial_cache_time']
+    certified = data.get('forecast_continuity_policy') == 'certified_forecast_continuity_v1'
+    need(not certified or source_usage is not None, 'ACTUAL_SOURCE_USAGE_AUDIT_REQUIRED')
+    if any(event['kind'] == 'RECOVERY_CONTROL' for event in events):
+        with (Path(case)/(NAME+'_native.csv')).open(newline='') as stream:
+            for row in csv.DictReader(stream):
+                stamp = float(row['time'])
+                need(math.isfinite(stamp) and stamp not in recovery_native, 'DUPLICATE_RECOVERY_NATIVE_TIME')
+                recovery_native[stamp] = row
     for event in events:
         continuous.check_deadline()
         kind = event['kind']
         if kind == 'PLAN': plan = event
+        elif kind == 'RECOVERY_REQUEST':
+            need(recovery is None, 'ORPHAN_RECOVERY_ACTOR')
+            need(plan is not None and (recovery_plan is None or plan['time'] > recovery_plan['time']),
+                 'DUPLICATE_SAME_PHASE_RECOVERY_REQUEST')
+            close(event['cache_time'], actual_cache_time, 0.)
+            recovery_request, recovery_plan = event, plan
+            recovery_feedback = None; recovery_started = False
+        elif kind == 'POSITION_FEEDBACK':
+            need(recovery_request is not None and recovery_feedback is None, 'DUPLICATE_SAME_PHASE_POSITION_FEEDBACK')
+            recovery_feedback = event
+        elif kind == 'RECOVERY_CONTROL':
+            need(recovery is None and event['time'] not in recovery_used, 'DUPLICATE_RECOVERY_ACTOR')
+            need(recovery_plan is not None and recovery_plan['state'] in (2, 3) and recovery_plan.get('owner') == 6 and
+                 recovery_plan['new_command'] is None and recovery_request is not None and
+                 recovery_feedback is not None and recovery_feedback['confirmed'] and
+                 event['feedback_confirmed'], 'MISSING_CONFIRMED_RECOVERY_TRANSITION')
+            close(recovery_request['time'], recovery_plan['time']+.002, 1e-10)
+            close(recovery_feedback['time'], recovery_plan['time']+.010, 1e-10)
+            need(recovery_feedback['time'] < event['time'], 'RECOVERY_CONTROL_BEFORE_POSITION_FEEDBACK')
+            row = recovery_native.get(event['time'])
+            need(row is not None, 'RECOVERY_CONTROL_WITHOUT_THIS_NATIVE_ROW')
+            if not recovery_started:
+                close(event['time'], recovery_plan['time']+.020, 1e-10)
+            need(int(row['reset']) == int(not recovery_started) and
+                 event['hold_s'] == float(row['dt']) == (.05 if recovery_started else .03), 'RECOVERY_NATIVE_RESET_OR_DT')
+            requested = np.asarray(event['native_requested'], float)
+            close(requested, [float(row[key]) for key in ['T', 'wx', 'wy', 'wz']], 0.)
+            need(requested.shape == (4,) and np.isfinite(requested).all() and requested[0] > 0. and
+                 np.isfinite(cache).all() and np.all(cache >= [0., -1.5, -1.5, -1.5]) and
+                 np.all(cache <= [30., 1.5, 1.5, 1.5]), 'INVALID_RECOVERY_GOVERNOR_INPUT')
+            close(event['previous'], cache, 0.)
+            # The actual harness uses bounded_actual_position_control, including
+            # the original inward nextafter for a floating-point slew boundary.
+            close(actual.governed(cache, requested, event['hold_s']), event['governed'], 0.)
+            recovery = event
         elif kind == 'POSITION_ACTUATOR_CONTROL':
             need(event['confirmed'], 'POSITION_CONTROL_NOT_CONFIRMED')
             close(event['previous'], cache, 0.)
@@ -486,10 +554,15 @@ def causal_controls(case, data, summary, events, publications):
             need(receipt is not None, 'FEEDBACK_FROM_UNVERIFIED_OR_UNPUBLISHED_SOURCE')
             available = [sequence for sequence, value in publications.items() if value['origin_s'] <= event['time']+1e-10]
             need(available and event['source_sequence'] == max(available), 'STALE_FORECAST_SUBSTITUTED_FOR_CURRENT_SOURCE')
-            binding = bind_feedback(event, receipt, first=feedback_count == 0, capture=summary['capture_Tc'])
+            source_use = None
+            if certified:
+                cycle = int(round((event['time']-data['time_origin'])/.05))
+                source_use = source_usage_audit.used_source_for_cycle(source_usage,cycle,'POSTCAPTURE')
+            binding = bind_feedback(event, receipt, first=feedback_count == 0,
+                                    capture=summary['capture_Tc'],source_use=source_use)
             close(event['previous'], cache, 0.)
             normal = pending_normal; pending_normal = None
-            need(normal['source_identity']['packet'] == receipt_packet_identity(receipt) and
+            need(normal['source_identity']['packet'] == receipt_packet_identity(receipt,certified,source_use) and
                  normal['source_identity']['world_mean_pva'] == receipt['world_mean_pva'] and
                  normal['source_identity']['proof_prefix_sha256'] == receipt['proof_prefix_sha256'],
                  'OBSERVED_NORMAL_CONTINUOUS_SOURCE_IDENTITY_MISMATCH')
@@ -500,22 +573,34 @@ def causal_controls(case, data, summary, events, publications):
             need(normal['capture'] == summary['capture_Tc'] and normal['time'] == event['time'] and
                  normal['hold'] == event['hold_s'] and normal['physical'] == data['physical'], 'OBSERVED_NORMAL_REQUEST_BINDING')
             close(normal['state'], event['measured'][:10], 0.); close(normal['omega'], event['measured'][10:], 0.)
-            close(normal['previous'], cache, 0.); close(normal['requested'], event['requested'], 0.)
-            close(normal['governed'], event['governed'], 0.)
+            close(normal['previous'], cache, 0.)
+            requested, governed = normal.get('requested'), normal.get('governed')
+            controls = (requested, governed, event['requested'], event['governed'])
+            if normal['mode'] == 'FAIL' or any(value is None for value in controls):
+                reason = normal.get('reason')
+                need(normal['mode'] == 'FAIL' and isinstance(reason, str) and bool(reason) and
+                     all(value is None for value in controls) and summary['stop'] == 'POSTCAPTURE_FEEDBACK_REJECTED' and
+                     not any(e['kind'] == 'ADOPT' and e['time'] >= event['time'] for e in events),
+                     'POSTCAPTURE_FAILED_CONTROL_EVIDENCE_MISMATCH')
+                raise Rejected('POSTCAPTURE_CONTINUATION_REJECTED: '+reason)
+            close(requested, event['requested'], 0.); close(governed, event['governed'], 0.)
             if normal_math is None: normal_math = load('observed_full_normal_independent', HERE/'observed_normal_slew_reference.py')
             audit = normal_math.audit_evidence(normal)
             need(audit['pass_'], 'OBSERVED_NORMAL_INDEPENDENT_MATHEMATICS_REJECTED')
+            normal_math.audit_model_exit_chain(normal, last_normal)
             if target is None:
                 target, selected_foot = normal['target'], normal['selected_foot']
                 need(len(normal['window']) == 16, 'ORIGINAL_SIXTEEN_TARGETS_REQUIRED')
                 for n, value in enumerate(normal['window'], 3): need(value['N'] == n and value['target'] == summary['capture_Tc']+.05*n, 'ORIGINAL_TARGET_GRID_CHANGED')
             need(normal['target'] == target and normal['selected_foot'] == selected_foot, 'OBSERVED_TARGET_OR_FOOT_CHANGED')
             need(normal['raw_plan'] and normal['requested'] == [normal['raw_plan'][0], 0., 0., 0.], 'OBSERVED_RAW_PLAN_FIRST_CONTROL_MISMATCH')
-            if normal['mode'] == 'PRELOAD':
-                rotation = ref.rotation(np.asarray(event['deck_q'])); body = ref.rotation(np.asarray(event['measured'][6:10]))
-                alignment = rotation[:, 2]@body[:, 2]; need(alignment < -.5, 'UNSAFE_ACTUAL_PRELOAD_DIRECTION')
-                expected = (data['physical'][0]*data['physical'][1]*rotation[2, 2]+.1)/alignment
-                close(normal['requested'], [expected, 0, 0, 0], 2e-10); preload_latched = True
+            if normal['mode'] in ('PRELOAD', 'MEASURED_NORMAL_DAMPING'):
+                if normal['mode'] == 'PRELOAD':
+                    rotation = ref.rotation(np.asarray(event['deck_q'])); body = ref.rotation(np.asarray(event['measured'][6:10]))
+                    alignment = rotation[:, 2]@body[:, 2]; need(alignment < -.5, 'UNSAFE_ACTUAL_PRELOAD_DIRECTION')
+                    expected = (data['physical'][0]*data['physical'][1]*rotation[2, 2]+.1)/alignment
+                    close(normal['requested'], [expected, 0, 0, 0], 2e-10)
+                preload_latched = True
             else:
                 need(not preload_latched, 'PRELOAD_LATCH_RESET')
                 if normal['mode'] == 'SOLVE':
@@ -527,10 +612,46 @@ def causal_controls(case, data, summary, events, publications):
                 else: raise Rejected('UNKNOWN_OBSERVED_NORMAL_MODE')
             last_normal = normal; normal_reports.append(dict(time=event['time'], binding=binding, audit=audit))
             measurements[event['time']] = np.asarray(event['measured']); feedback = event; feedback_count += 1
+        elif kind == 'FINAL_PRELOAD_CACHE_HOLD':
+            need(certified and data.get('postcapture_cache_tail_policy')==source_usage_audit.CACHE_TAIL_POLICY,
+                 'UNDECLARED_FINAL_CACHE_HOLD')
+            bound=source_usage_audit.cache_hold_for_cycle(source_usage,event['cycle'])
+            need(event==bound and cache_hold is None and ack is not None and pending_normal is None and
+                 last_normal is not None and last_normal['mode']=='PRELOAD' and preload_latched,
+                 'FINAL_CACHE_HOLD_WITHOUT_BOUND_PRELOAD')
+            need(feedback is not None and feedback['time']==last_normal['time']==event['cache_time'] and
+                 last_normal['source_identity']==event['source_identity'] and event['adoption_sequence'] in postcapture_intervals,
+                 'FINAL_CACHE_HOLD_PRIOR_REQUEST')
+            close(actual_cache_time,event['cache_time'],0.);close(event['cache'],cache,0.)
+            need(normal_math.audit_final_cache_hold(event['audit'],last_normal)['pass_'],
+                 'FINAL_CACHE_HOLD_INDEPENDENT_MATHEMATICS_REJECTED')
+            measurements[event['time']]=np.asarray(event['state']+event['omega'])
+            cache_hold=event
+        elif kind == 'FINAL_PRELOAD_CACHE_HOLD_FINISH':
+            need(cache_hold_applied and not cache_hold_finished and event['time']==cache_hold['end'],
+                 'FINAL_CACHE_HOLD_UNPAIRED_FINISH')
+            close(event['cache'],cache,0.);close(event['cache_time'],actual_cache_time,0.)
+            cache_hold_finished=True
+        elif kind == 'ACTUAL_HOLD_BEGIN' and (event['adoption'] in postcapture_intervals or cache_hold is not None):
+            if cache_hold is None:
+                begin, end = postcapture_intervals[event['adoption']]
+                need(begin-1e-10 <= event['time'] and max(event['end'],stages[event['stage']]['b']) <= end+1e-10,
+                     'POSTCAPTURE_HOLD_OUTSIDE_ADOPTED_FEEDBACK')
+            else:
+                need(not cache_hold_applied and event['adoption']==cache_hold['adoption_sequence'] and
+                     event['time']==cache_hold['time'] and event['end']==stages[event['stage']]['b']==cache_hold['end'],
+                     'FINAL_CACHE_HOLD_ACTUAL_INTERVAL')
+                cache_hold_applied=True
         elif kind == 'ADOPT':
+            need(cache_hold is None,'NEW_ADOPTION_AFTER_FINAL_CACHE_HOLD')
             close(event['previous'], cache, 0.)
             producer = event['producer']
-            if producer == 'TERMINAL':
+            need(recovery is None or producer == 'RECOVERY_GOVERNOR', 'UNCONSUMED_RECOVERY_ACTOR')
+            if producer == 'RECOVERY_GOVERNOR':
+                need(recovery is not None and recovery['time'] == event['time'], 'RECOVERY_ADOPTION_WITHOUT_THIS_REQUEST')
+                close(event['u'], recovery['governed'], 0.)
+                recovery_used.add(event['time']); recovery = None; recovery_started = True
+            elif producer == 'TERMINAL':
                 need(plan is not None and plan['time'] == event['time'] and plan['new_command'] is not None, 'TERMINAL_ADOPTION_WITHOUT_THIS_PLAN')
                 close(event['u'], plan['new_command'], 0.)
             elif producer == 'NATIVE_POSITION':
@@ -539,15 +660,19 @@ def causal_controls(case, data, summary, events, publications):
             elif producer == 'POSTCAPTURE_NORMAL_FEEDBACK':
                 need(feedback is not None and feedback['time'] == event['time'], 'POSTCAPTURE_ADOPTION_WITHOUT_REQUEST')
                 close(event['u'], feedback['governed'], 0.)
+                postcapture_intervals[event['sequence']] = feedback['time'], feedback['time']+feedback['hold_s']
             else: raise Rejected('UNDECLARED_ACTUAL_CONTROL_PRODUCER: '+producer)
             previous, cache = cache.copy(), np.asarray(event['u']); counts[producer] += 1
+            actual_cache_time = event['time']
+    need(recovery is None and len(recovery_used) == counts['RECOVERY_GOVERNOR'], 'UNPAIRED_RECOVERY_CONTROL_EVIDENCE')
     need(pending_normal is None and feedback_count == counts['POSTCAPTURE_NORMAL_FEEDBACK'], 'UNPAIRED_OBSERVED_CONTROL_EVIDENCE')
+    need(cache_hold_finished == (cache_hold is not None),'UNFINISHED_FINAL_CACHE_HOLD')
     if summary['capture_Tc'] >= 0:
         need(ack is not None and feedback_count == summary['continuation_commands'] > 0 and counts['TERMINAL'] > 0,
              'INCOMPLETE_CAPTURE_ACK_OR_CONTROL_CHAIN')
         need(summary['end_time'] == summary['capture_Tc']+1., 'FIXED_ORIGINAL_END_NOT_REACHED')
     return stages, measurements, dict(status='PASS', actual_adoptions=dict(counts), observed_normal=normal_reports,
-        original_static_controller_reader_modified=False), adopted
+        final_preload_cache_holds=int(cache_hold_finished),original_static_controller_reader_modified=False), adopted
 
 
 _rollout_math = None
@@ -563,6 +688,8 @@ def audit_rollout(request, candidate, receipt):
                             rollout.point.rotate(value['q_wxyz']).T@value['omega_ned'], np.zeros(6)])
     origin = receipt['origin_s']; now = request['request_time_s']; n = request['active_steps']
     times = [request['epoch_origin_s']+t for t in request['node_times_s']]
+    if 'observed_clock_grid' in request:
+        times[0] = now
     indices = []
     for stamp in [now, request['fixed_terminal_time_s']]:
         matches = [k for k, value in enumerate(receipt['forecast']) if abs(origin+value['tau']-stamp) <= 1e-10]
@@ -637,7 +764,31 @@ def audit_solver_exports(case, events, exported):
     return dict(declared_solver_calls=declared, search_rounds=len(plans))
 
 
-def verify_nmpc(case, data, summary, events, publications, states):
+def bind_nmpc_source(request, tick, data, publications, source_use=None):
+    """Bind the exported request to its independently audited, unchanged Source certificate."""
+    if source_use is None:
+        need('observed_clock_grid' not in request and request.get('initial_node_index',0) in (0,1),
+             'NMPC_UNAUDITED_SOURCE_SUFFIX')
+        source_tick = tick
+    else:
+        source_tick = source_use['source_tick']
+        grid = source_use['source_grid']
+        need(source_use['current_tick'] == tick and source_use['phase'] in ('WINDOW','COMMIT') and
+             source_use['packet_sequence'] == source_tick+1 and request.get('observed_clock_grid') == grid and
+             grid == dict(base_time_s=data['time_origin'],source_tick=source_tick,current_tick=tick) and
+             request.get('initial_node_index',0) == source_use['initial_coarse_index'] == tick-source_tick and
+             request['request_time_s'] == data['time_origin']+.05*tick,
+             'NMPC_ACTUAL_SOURCE_USE_OR_GRID_MISMATCH')
+    receipt = publications.get(source_tick+1)
+    need(receipt is not None and receipt['sequence'] == source_tick and receipt['epoch'] == data['epoch'],
+         'NMPC_SOURCE_PUBLICATION_NOT_IN_THIS_CASE')
+    need(request['source_time_s'] == request['epoch_origin_s'] == request.get('evaluation_time_s') == receipt['origin_s'] and
+         request['provenance'] == f'OFFLINE_OBSERVED_BOUNDED_CURRENT_P:{data["epoch"]}:{source_tick}',
+         'NMPC_SOURCE_ORIGIN_OR_PROVENANCE')
+    return receipt
+
+
+def verify_nmpc(case, data, summary, events, publications, states, source_uses=None):
     pairs, outer = request_result_pairs(case)
     plans = {event['cycle']:event for event in events if event['kind'] == 'PLAN'}
     terminal = [event for event in events if event['kind'] == 'ADOPT' and event['producer'] == 'TERMINAL']
@@ -650,13 +801,12 @@ def verify_nmpc(case, data, summary, events, publications, states):
         continuous.check_deadline()
         request, result = read(request_path)['request'], read(result_path)
         tick = int(request_path.name.split('_tick_')[1].split('_')[0])
-        receipt = publications.get(tick+1)
-        need(receipt is not None, 'NMPC_SOURCE_PUBLICATION_NOT_IN_THIS_CASE')
+        source_use = None if source_uses is None else source_uses.get(tick)
+        need(source_uses is None or source_use is not None, 'NMPC_MISSING_ACTUAL_SOURCE_USE')
+        receipt = bind_nmpc_source(request,tick,data,publications,source_use)
         need(request['known_synthetic'] is False and request['variant'] == 0 and
              request['prediction_contract'] == 'OFFLINE_OBSERVED_BOUNDED_ESTIMATED_NODES' and
              request['epoch'] == request['expected_epoch'] == data['epoch'], 'NMPC_OBSERVED_CONTRACT_OR_EPOCH')
-        need(request['source_time_s'] == request['epoch_origin_s'] == receipt['origin_s'] and
-             request['provenance'] == f'OFFLINE_OBSERVED_BOUNDED_CURRENT_P:{data["epoch"]}:{tick}', 'NMPC_SOURCE_ORIGIN_OR_PROVENANCE')
         close(request['physical33'], data['physical'], 0.)
         close(request['x0'], at_state(states, request['request_time_s'])[:10])
         original_nodes = request.get('input_deck_nodes', request['deck_nodes'])
@@ -669,16 +819,29 @@ def verify_nmpc(case, data, summary, events, publications, states):
             close(node[10:13], ref.rotation(np.asarray(forecast['q_wxyz'])).T@forecast['omega_ned'], 2e-12)
             close(node[13:], [0.]*6, 0.)
         n, offset = request['active_steps'], request.get('initial_node_index', 0)
-        need(offset in [0, 1] and len(request['deck_nodes']) == len(request['node_times_s']) == n+1,
+        need(type(offset) is int and 0 <= offset < 20 and offset+n <= 20 and
+             (source_use is not None or offset in (0,1)) and
+             len(request['deck_nodes']) == len(request['node_times_s']) == n+1,
              'NMPC_ACTIVE_NODES_OR_OFFSET')
         need(request['deck_nodes'] == original_nodes[offset:offset+n+1] and
              request['node_times_s'] == original_times[offset:offset+n+1] and
              request['epoch_origin_s']+request['node_times_s'][-1] == request['fixed_terminal_time_s'],
              'NMPC_FIXED_TARGET_OR_NODE_SUFFIX_CHANGED')
-        close(request['request_time_s'], receipt['origin_s']+.05*offset, 1e-10)
+        if source_use is None:
+            need(request['epoch_origin_s']+request['node_times_s'][-1] == request['fixed_terminal_time_s'],
+                 'NMPC_FIXED_TARGET_OR_NODE_SUFFIX_CHANGED')
+            close(request['request_time_s'], receipt['origin_s']+.05*offset, 1e-10)
+        else:
+            need(source_use['required_interval']['begin'] <= request['request_time_s'] <=
+                 request['fixed_terminal_time_s'] <= source_use['required_interval']['end'] and
+                 source_usage_audit.time_covered(receipt['origin_s'],request['node_times_s'][-1],
+                     request['fixed_terminal_time_s'],receipt['trusted_horizon_s']),
+                 'NMPC_OUTSIDE_AUDITED_SOURCE_INTERVAL')
         plan = plans.get(tick)
         need(plan is not None and request['fixed_terminal_time_s'] in plan['offered_times'], 'NMPC_REQUEST_OUTSIDE_ACTUAL_ORDERED_OPPORTUNITIES')
         audit = audit_solver_mathematics(request, result)
+        if data.get('terminal_handover_policy')=='observed_terminal_thrust_release_v1' and (result['solver_called'] or result['candidate'] is not None):
+            audit['terminal_thrust_release']=audit_terminal_thrust_release(request,result)
         if '_accepted_request.json' in request_path.name:
             need(tick not in accepted and result['candidate'] is not None, 'MISSING_OR_DUPLICATE_ACCEPTED_WITNESS')
             close(plan['new_command'], result['candidate']['u'][0], 0.)
@@ -718,6 +881,23 @@ def verify_nmpc(case, data, summary, events, publications, states):
                 actual_search_export_accounting=export_accounting,
                 original_path_constraints=39, original_terminal_constraints=42,
                 solver=prefix.statistics(solver_cost), backend=prefix.statistics(backend_cost))
+
+
+def audit_cache_hold_rejection_trace(case, rejection, summary, runner, mission, origin):
+    """Bind the contiguous raw step prefix to the rejected hold and terminal summaries."""
+    now,reason=rejection['time'],rejection['reason']
+    need(runner['model_time']==now and runner['stop']==runner['first_blocker']==mission['stop']==reason,
+         'FINAL_CACHE_REJECTION_SUMMARY_IDENTITY')
+    count=0;last=None;stamp=origin
+    for last in records(Path(case)/(NAME+'_contact_steps.jsonl')):
+        continuous.check_deadline()
+        a,b=last['a'],last['b']
+        need(last['ok'] is True and not last['failure'] and abs(a-stamp)<=1e-10 and
+             0<b-a<=.001+1e-12 and b<=now,'FINAL_CACHE_REJECTION_PHYSICAL_TRACE')
+        stamp=b;count+=1
+    need(last is not None and count==summary['actual_steps'] and last['b']==now and
+         last['hold_stage']==rejection['hold_stage'] and last['adoption']==rejection['adoption_sequence'],
+         'FINAL_CACHE_REJECTION_PHYSICAL_END')
 
 
 def verify_upstream(case, command, run_summary, summary):
@@ -776,6 +956,103 @@ def check_original_contract(data, command):
          'ORIGINAL_TASK_OR_OBSERVATION_CONTRACT_CHANGED')
 
 
+
+# Independent pinned defaults; the exported C++ values are IEEE-754 float32.
+NATIVE_DEFAULTS = dict(MC_PITCHRATE_MAX=220., MC_PITCH_P=4., MC_ROLLRATE_MAX=220.,
+    MC_ROLL_P=4., MC_YAWRATE_MAX=200., MC_YAW_P=2.8, MC_YAW_WEIGHT=.4,
+    MPC_ACC_DECOUPLE=1., MPC_THR_HOVER=.5, MPC_THR_MAX=1., MPC_THR_MIN=.12,
+    MPC_THR_XY_MARG=.3, MPC_TILTMAX_AIR=45., MPC_XY_P=.95, MPC_XY_VEL_D_ACC=.2,
+    MPC_XY_VEL_I_ACC=.4, MPC_XY_VEL_MAX=12., MPC_XY_VEL_P_ACC=1.8, MPC_Z_P=1.,
+    MPC_Z_VEL_D_ACC=0., MPC_Z_VEL_I_ACC=2., MPC_Z_VEL_MAX_DN=1.5,
+    MPC_Z_VEL_MAX_UP=3., MPC_Z_VEL_P_ACC=4.)
+
+
+def check_native_parameters(case):
+    """Bind the same-case compiled export to all original pinned native defaults."""
+    path = Path(case)/'native_parameters.json'; saved = read(path)
+    need(set(saved) == {'schema', 'parameters', 'thrust_scale_n'} and
+         saved['schema'] == 'COMPILED_PINNED_PX4_NATIVE_DEFAULTS_V1' and
+         type(saved['thrust_scale_n']) in (int, float) and saved['thrust_scale_n'] == 29.43,
+         'ORIGINAL_COMPILED_NATIVE_PARAMETER_SCHEMA_OR_SCALE')
+    values = saved['parameters']
+    need(isinstance(values, dict) and set(values) == set(NATIVE_DEFAULTS), 'ORIGINAL_NATIVE_PARAMETER_SET')
+    for name, original in NATIVE_DEFAULTS.items():
+        item = values[name]
+        need(isinstance(item, dict) and set(item) == {'default'} and
+             type(item['default']) in (int, float) and math.isfinite(item['default']) and
+             item['default'] == float(np.float32(original)), 'ORIGINAL_NATIVE_PARAMETER_VALUE: '+name)
+    return values, dict(schema=saved['schema'], member='native_parameters.json', bytes=path.stat().st_size,
+                        sha256=sha(path), parameters=len(values), thrust_scale_n=29.43,
+                        compiled_float32_defaults_match_original_pinned_contract=True)
+
+
+def entry_policy_data(data, summary):
+    """Bind the new policy to the saved summary; absence cannot select legacy audit."""
+    version = 'observed_entry_information_v1'
+    need(summary.get('entry_information_policy') == version, 'ENTRY_INFORMATION_POLICY_REQUIRED')
+    need('entry_information_policy' not in data or data['entry_information_policy'] == version,
+         'ENTRY_INFORMATION_POLICY_IDENTITY_MISMATCH')
+    return dict(data, entry_information_policy=version)
+
+
+def continuity_policy_data(data, summary):
+    """Require the saved consumer policy; missing metadata cannot select a legacy reader."""
+    version = 'certified_forecast_continuity_v1'
+    need(summary.get('forecast_continuity_policy') == version, 'FORECAST_CONTINUITY_POLICY_REQUIRED')
+    need('forecast_continuity_policy' not in data or data['forecast_continuity_policy'] == version,
+         'FORECAST_CONTINUITY_POLICY_IDENTITY_MISMATCH')
+    return dict(data,forecast_continuity_policy=version)
+
+
+def terminal_handover_policy_data(data, summary):
+    """Only the saved mission metadata selects the additional release policy; original gates remain."""
+    version=summary.get('terminal_handover_policy')
+    need(version in (None,'observed_terminal_thrust_release_v1'),'UNKNOWN_TERMINAL_HANDOVER_POLICY')
+    need('terminal_handover_policy' not in data or data['terminal_handover_policy']==version,
+         'TERMINAL_HANDOVER_POLICY_IDENTITY_MISMATCH')
+    return dict(data,terminal_handover_policy=version)
+
+
+def cache_tail_policy_data(data, summary):
+    """Bind the optional hold policy to the hashed mission summary."""
+    version=summary.get('postcapture_cache_tail_policy')
+    need(version in (None,source_usage_audit.CACHE_TAIL_POLICY),'UNKNOWN_POSTCAPTURE_CACHE_TAIL_POLICY')
+    need('postcapture_cache_tail_policy' not in data or data['postcapture_cache_tail_policy']==version,
+         'POSTCAPTURE_CACHE_TAIL_POLICY_IDENTITY_MISMATCH')
+    return dict(data,postcapture_cache_tail_policy=version)
+
+
+def audit_terminal_thrust_release(request, result):
+    """Recheck the added last-hold row in every real solve; original NMPC residual gates apply separately."""
+    n=request['active_steps'];weight=request['physical33'][0]*request['physical33'][1]
+    lower=max(0.,1.-min(30.,weight)/30.)
+    need(result['attempts'],'TERMINAL_THRUST_RELEASE_WITHOUT_SOLVE')
+    for attempt in result['attempts']:
+        rows=attempt.get('constraint_lower_bounds',{}).get('path')
+        need(rows is not None and len(rows)==n and len(rows[-1])==39 and
+             math.isfinite(rows[-1][21]) and rows[-1][21]>=lower,'TERMINAL_THRUST_RELEASE_ROW_MISSING')
+    if result.get('candidate') is not None:
+        need(result['candidate']['u'][-1][0]<=min(30.,weight)+30e-8+1e-12,'TERMINAL_THRUST_RELEASE_CANDIDATE_REJECTED')
+    return dict(last_normalized_lower=lower,nominal_thrust_upper_n=min(30.,weight),
+                original_normalized_inequality_gate=1e-8)
+
+
+def verify_proposed_approach(case, data, events, publications, source_status, frames=None, source_usage=None):
+    """Additional causal stage; never substitutes for Source or any original physical gate."""
+    need(source_status == 'PASS', 'PROPOSED_REQUIRES_COMPLETE_SOURCE_MATHEMATICS')
+    parameters, contract = check_native_parameters(case)
+    report = proposed_approach_audit.audit_approach_events(case, data, events, publications, parameters, source_usage)
+    need(report.get('status') == 'PASS_PROPOSED_CAUSAL_AUDIT_ONLY', 'PROPOSED_SEQUENCE_AUDIT_NOT_PASSED')
+    handover = None
+    if data.get('entry_information_policy') == 'observed_entry_information_v1':
+        need(frames is not None, 'HANDOVER_REQUIRES_SAME_CASE_SOURCE_FRAMES')
+        handover = early_handover_audit.audit_early_handover(data, events, frames, publications,source_usage)
+        need(handover.get('status') == 'PASS_EARLY_HANDOVER_CAUSAL_COMPONENT_ONLY' and
+             handover.get('full_functional_pass') is False, 'HANDOVER_CAUSAL_AUDIT_NOT_PASSED')
+    return dict(report, status='PASS', native_parameter_contract=contract, entry_handover=handover,
+                scope='ADDITIONAL_SAME_CASE_PROPOSED_PERMISSION_AND_CAUSALITY_ONLY')
+
+
 def evaluate(case, trajectory_packet=None, trajectory_proof=None, tail_packet=None):
     """原case完整后评价；各数学分支实际执行，缺失或未到达不会被零计数覆盖。"""
     case = Path(case).resolve(); stages = {}; identity = None; started = time.monotonic()
@@ -785,6 +1062,7 @@ def evaluate(case, trajectory_packet=None, trajectory_proof=None, tail_packet=No
         process_path = case/'process_result.json' if (case/'process_result.json').is_file() else case/'run_summary.json'
         run_summary = read(process_path)
         data, summary = read(case/(NAME+'_contact_input.json')), read(case/(NAME+'_contact_summary.json'))
+        mission_summary = read(case/(NAME+'_summary.json'))
         runner = read(case/'runner_result.json'); events = list(records(case/(NAME+'_events.jsonl')))
         frames = list(records(case/'source_frames.jsonl'))
         check_original_contract(data, command)
@@ -795,15 +1073,51 @@ def evaluate(case, trajectory_packet=None, trajectory_proof=None, tail_packet=No
         except (Rejected, AssertionError, OSError, KeyError, ValueError) as error:
             stages['source'] = dict(status='FAIL', reason=str(error), frames=len(frames))
         continuous.check_deadline()
+        source_usage = None;policy_data = data
+        try:
+            policy_data = continuity_policy_data(data,mission_summary)
+            policy_data = cache_tail_policy_data(policy_data,mission_summary)
+            need(stages['source']['status'] == 'PASS', 'SOURCE_USAGE_REQUIRES_COMPLETE_SOURCE_MATHEMATICS')
+            audited_usage = source_usage_audit.audit_source_usage(policy_data,summary,events,frames,publications)
+            if 'cache_hold_rejection' in audited_usage:
+                audit_cache_hold_rejection_trace(case,audited_usage['cache_hold_rejection'],summary,runner,mission_summary,data['time_origin'])
+            source_usage = audited_usage
+            stages['source_usage'] = dict(source_usage,status='PASS' if source_usage['status']=='PASS' else 'PENDING_PHYSICS')
+        except (Rejected,source_usage_audit.Rejected,AssertionError,OSError,KeyError,ValueError,IndexError,TypeError) as error:
+            stages['source_usage'] = dict(status='FAIL',reason=str(error))
+        trajectory_options = {}
+        try:
+            policy_data = entry_policy_data(policy_data, mission_summary)
+            policy_data = terminal_handover_policy_data(policy_data,mission_summary)
+            if policy_data['terminal_handover_policy'] == 'observed_terminal_thrust_release_v1':
+                # 保留实测首触分界并细分覆盖首轮力松弛。8 ms 后仅在四足零力时换基。
+                trajectory_options['contact_refinement'] = dict(
+                    end_offsets_s=['3/500', '1/125', '2/125', '11/500'], maximum_step_s='1/40000',
+                    zero_force_midpoint_start_offset_s='1/125', affine_recontact_after_capture_s='2/5')
+            stages['proposed_approach'] = verify_proposed_approach(case, policy_data, events, publications,
+                stages['source']['status'], frames, source_usage)
+        except (Rejected, proposed_approach_audit.Rejected, AssertionError, OSError, KeyError, ValueError, IndexError, TypeError) as error:
+            stages['proposed_approach'] = dict(status='FAIL', reason=str(error))
         try: stages['upstream'] = verify_upstream(case, command, run_summary, summary)
         except (Rejected, OSError, KeyError, ValueError, ET.ParseError) as error:
             stages['upstream'] = dict(status='FAIL', reason=str(error), original_stop=summary.get('stop'), original_exit_code=run_summary.get('exit_code'))
         try:
-            hold_stages, measurements, controls_report, adopted = causal_controls(case, data, summary, events, publications)
+            hold_stages, measurements, controls_report, adopted = causal_controls(case,policy_data,summary,events,publications,source_usage)
             stages['physical'], states, controls = replay_physics(case, data, summary, hold_stages, measurements)
             stages['physical']['actual_controls'] = controls_report
             stages['physical']['sensor_binding'] = check_sensor_frames(frames, data, states, adopted)
-            stages['nmpc'] = verify_nmpc(case, data, summary, events, publications, states)
+            window_uses = {}
+            if source_usage is not None:
+                try:
+                    source_usage = source_usage_audit.audit_source_usage(policy_data,summary,events,frames,publications,states)
+                    need(source_usage['status']=='PASS','POSTCAPTURE_SOURCE_USAGE_NOT_BOUND_TO_ACTUAL_PHYSICS')
+                    stages['source_usage'] = dict(source_usage)
+                    window_uses = {u['current_tick']:source_usage_audit.used_source_for_cycle(
+                        source_usage,u['current_tick'],('WINDOW','COMMIT')) for u in source_usage['uses']
+                        if u['phase'] in ('WINDOW','COMMIT')}
+                except (Rejected,source_usage_audit.Rejected,AssertionError,KeyError,ValueError,IndexError,TypeError) as error:
+                    stages['source_usage'] = dict(status='FAIL',reason=str(error))
+            stages['nmpc'] = verify_nmpc(case,policy_data,summary,events,publications,states,window_uses)
             tc = summary['capture_Tc']
             if tc < 0:
                 stages['capture'] = dict(status='NOT_REACHED', reason='NO_CAPTURE_OR_ACTUAL_TERMINAL_CONTROL')
@@ -823,20 +1137,25 @@ def evaluate(case, trajectory_packet=None, trajectory_proof=None, tail_packet=No
                     actual_four_foot_gaps=result['rho'][:, 2].tolist(), original_capture_gap_ball_cap_m=.005)
                 packet = continuous.packet_from_case(case, identity)
                 if trajectory_packet is not None: need(trajectory_packet == packet, 'EXTERNAL_CONTINUOUS_PACKET_NOT_THE_ACTUAL_CASE')
-                proof = defect.trajectory(packet) if trajectory_proof is None else trajectory_proof
+                if trajectory_proof is not None:
+                    need(isinstance(trajectory_proof, dict) and
+                         trajectory_proof.get('contact_refinement') == trajectory_options.get('contact_refinement'),
+                         'EXTERNAL_CONTINUOUS_PROOF_REFINEMENT_MISMATCH')
+                proof = defect.trajectory(packet, **trajectory_options) if trajectory_proof is None else trajectory_proof
                 tail = dwell.tail_from_case(case, identity)
                 if tail_packet is not None: need(tail_packet == tail, 'EXTERNAL_TAIL_NOT_FIXED_LAST_101_ACTUAL_STEPS')
                 composition = dwell.verify(packet, proof, tail)
                 stages['continuous'] = dict(composition, status='PASS' if composition['continuous_dwell_pass'] else 'FAIL')
                 first_window = False
-                if proof.get('full_model_trajectory_enclosure_proven') and len(proof.get('events', [])) == 1:
+                if composition.get('full_model_trajectory_enclosure_proven') is True and len(proof.get('events', [])) == 1:
                     event = continuous.I.read(proof['events'][0]['time'])
                     clock = F(tail['time_radius'])
                     first_window = event.lo-clock >= F(tc+.020) and event.hi+clock <= F(tc+1.-.100)
                 stages['physical']['first_contact_window_pass'] = bool(first_window)
                 stages['physical']['status'] = 'PASS' if first_window and stages['physical']['sampled_physical_contract_accepted'] else 'FAIL'
                 stages['physical']['original_physical_window'] = [tc+.020, tc+1.-.100]
-                stages['continuous']['trajectory_proof'] = proof
+                if trajectory_proof is None or composition.get('full_model_trajectory_enclosure_proven') is True:
+                    stages['continuous']['trajectory_proof'] = proof
         except (Rejected, AssertionError, OSError, KeyError, ValueError, IndexError, TypeError) as error:
             stages.setdefault('physical', dict(status='FAIL', reason=str(error)))
             stages.setdefault('nmpc', dict(status='UNRESOLVED', reason=str(error)))

@@ -31,6 +31,8 @@ struct StrictExecutionBall
   TerminalNominalState state;
   Eigen::Vector3d omega;
   ContactRigidBodyErrorBounds radius;
+  /** @brief 可选精确计划锚点；null保留原TERM行为，有值时须在原子采用边界核对。 */
+  std::optional<double> exact_anchor_time;
 };
 /** @brief 实际采用事务结果；拒绝不改cache，actual仍包含真实推进后的状态。 */
 struct StrictCommitResult
@@ -118,6 +120,7 @@ public:
    * @brief 原候选的原子实际采用门；先真实推进，核旧身份、deadline、剩余hold及原box/slew。
    * @param requested 求解入口真正使用的snapshot；deadline/end为绝对结果截止/保持末端。
    * @param terminal TERMINAL必须提供原执行四球；当前实际状态/omega越界即拒绝。
+   * 若含exact_anchor_time，还须在每次锁内核验与最终gate_wall精确匹配当前物理/墙钟时刻。
    * @return accepted只表示采用门通过；最终墙钟点缺少实际状态证明时明确拒绝，
    * 不重投影、不改cache/old/adoption、不将该拒绝记为Trace物理失败。
    */
@@ -128,6 +131,11 @@ public:
     std::lock_guard<std::mutex> lock(mutex_);
     const auto reject=[&](const char * reason) {
         mark_wall();return StrictCommitResult{false,reason,current_,current_.wall_time};
+      };
+    const auto anchor_stale=[&](double wall) {
+        if(!terminal || !terminal->exact_anchor_time) {return false;}
+        const double anchor=*terminal->exact_anchor_time;
+        return !std::isfinite(anchor) || requested.time!=anchor || current_.time!=anchor || wall!=anchor;
       };
     const auto limits=[&](double wall) -> const char * {
         if(!std::isfinite(deadline) || !std::isfinite(end) || !std::isfinite(requested.time) ||
@@ -147,11 +155,14 @@ public:
       if(requested.adopted!=current_.adopted || requested.cache_time!=current_.cache_time ||
         requested.producer!=current_.producer || !same(requested.cache,current_.cache) ||
         !same(requested.old,current_.old)) {return reject("STRICT_COMMIT_PREVIOUS_IDENTITY");}
+      // 点时刻计划不能凭仍在空间球内就跨时采用；检查与追赶积分同在实际采用锁下。
+      if(anchor_stale(wall_now())) {return reject("STRICT_COMMIT_PLAN_ANCHOR_STALE");}
       if(const char * reason=limits(wall_now())) {return reject(reason);}
       if((producer=="TERMINAL" && !terminal) || (terminal && !inside(*terminal)))
       {return reject("STRICT_COMMIT_EXECUTION_BALL");}
     }
     const double gate_wall=wall_now();
+    if(anchor_stale(gate_wall)) {return reject("STRICT_COMMIT_PLAN_ANCHOR_STALE");}
     if(const char * reason=limits(gate_wall)) {return reject(reason);}
     // 追赶积分及验证仍消耗真实时间。尚未证明墙钟采用点的状态时，不能把新cache
     // 回填到较早的物理cursor；保留旧命令并如实封存资格不足，而不是伪造零lag。

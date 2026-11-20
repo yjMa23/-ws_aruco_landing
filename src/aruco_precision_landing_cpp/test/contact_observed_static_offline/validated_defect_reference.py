@@ -2,6 +2,7 @@
 from fractions import Fraction as F
 import argparse
 import base64
+from bisect import bisect_right
 import gzip
 import hashlib
 import io
@@ -17,6 +18,8 @@ CENTER_SPLITS = 8
 ROOT_ITERATIONS = 128
 PICARD_ITERATIONS = 18
 PROOF_PAYLOAD_CAP = 512*2**20
+PACKED_ROW_FIELDS = ('defect_evidence', 'center_event', 'input_coordinate_frame',
+                     'shared_event_time_frame', 'root_affine_endpoint_signs')
 STATE_SCALE = [F(1, 1000)]*3+[F(1, 10)]*3+[F(1, 1000)]*4+[F(1)]*3
 READER_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
 
@@ -322,7 +325,7 @@ def prepare_contact_step(frame, control, physical, contact, motion, duration, ac
         scaled_jacobian=jacobian, j0=j0, inactive_side_domains=inactive_domains)
 
 
-def finish_contact_step(frame, prepared, suggestions=None):
+def finish_contact_step(frame, prepared, suggestions=None, *, zero_force_midpoint=False, fixed_force_midpoint=False):
     """保存的点矩阵只作建议；全部逆残差、指数和坐标包含重新有向核验。"""
     import validated_matrix as matrices
     h, j0 = prepared['duration'], prepared['j0']
@@ -338,6 +341,15 @@ def finish_contact_step(frame, prepared, suggestions=None):
         endpoint_a = matmul(endpoint_exponent['forward'], frame['basis'])
         proposed_frame = None if suggestions is None else suggestions['change_frame']['frame']
         proposed_inverse = None if suggestions is None else suggestions['change_frame']['certificate']['inverse']['candidate']
+        modes = prepared['active_modes']
+        keep_fixed = fixed_force_midpoint and all(mode in ('ZERO', 'NONE', 'POSITIVE') for mode in modes)
+        keep_zero = zero_force_midpoint and all(mode in ('ZERO', 'NONE') for mode in modes)
+        if len(modes) == 4 and (keep_fixed or keep_zero):
+            # 端点流中点保留已验证的关联，仍逐段验证逆矩阵和坐标包含。
+            expected_frame = [[midpoint(value) for value in row] for row in endpoint_a]
+            need(proposed_frame is None or matrices.encoded(proposed_frame) == matrices.encoded(expected_frame),
+                 'FIXED_FORCE_FRAME_MISMATCH' if keep_fixed else 'ZERO_FORCE_FRAME_MISMATCH')
+            proposed_frame = expected_frame
         changed = matrices.reframe(endpoint_a, coordinates['endpoint'], I,
                                    frame=proposed_frame, inverse_candidate=proposed_inverse)
     except matrices.MatrixRejected as error:
@@ -352,10 +364,12 @@ def finish_contact_step(frame, prepared, suggestions=None):
         actual_event_isolation_replaced=False)
 
 
-def contact_defect_step(frame, control, physical, contact, motion, duration, active_feet=(), suggestions=None):
+def contact_defect_step(frame, control, physical, contact, motion, duration, active_feet=(), suggestions=None,
+                        *, zero_force_midpoint=False, fixed_force_midpoint=False):
     """原物理Picard先包含真实解，线性缺陷坐标再保留其有符号状态关联。"""
     prepared = prepare_contact_step(frame, control, physical, contact, motion, duration, active_feet)
-    return finish_contact_step(frame, prepared, suggestions)
+    return finish_contact_step(frame, prepared, suggestions, zero_force_midpoint=zero_force_midpoint,
+                               fixed_force_midpoint=fixed_force_midpoint)
 
 
 def verify_contact_defect_step(frame, control, physical, contact, motion, duration, candidate, active_feet=()):
@@ -368,7 +382,8 @@ def verify_contact_defect_step(frame, control, physical, contact, motion, durati
     return True
 
 
-def contact_defect_segment(frame, control, physical, contact, motion, begin, duration, active_feet=(), saved=None):
+def contact_defect_segment(frame, control, physical, contact, motion, begin, duration, active_feet=(), saved=None,
+                           *, zero_force_midpoint=False, fixed_force_midpoint=False):
     """Fn中心分界只切验证段；所有实际状态关联跨子段/控制hold连续保留。"""
     cursor, stop = F(begin), F(begin)+F(duration); rows = []; splits = 0
     while cursor < stop:
@@ -383,17 +398,20 @@ def contact_defect_segment(frame, control, physical, contact, motion, begin, dur
             left, right = root['time'].lo, root['time'].hi
             if left > 0:
                 prefix = contact_defect_step(frame, control, physical, contact, motion, left, active_feet,
-                    suggestions=saved(cursor, cursor+left) if saved else None)
+                    suggestions=saved(cursor, cursor+left) if saved else None, zero_force_midpoint=zero_force_midpoint,
+                    fixed_force_midpoint=fixed_force_midpoint)
                 parts.append((left, prefix, None, active_feet)); frame = prefix['frame']
                 active_feet = core.retained_active_feet(prefix['physical_tube'], physical, contact, motion, active_feet)
             bridge_h = min(h-left, max(right-left, INTERNAL_ROOT_TARGET))
             need(bridge_h > 0, 'CENTER_ROOT_ZERO_DURATION_BRIDGE')
             bridge_begin = cursor+left
             bridge = contact_defect_step(frame, control, physical, contact, motion, bridge_h, active_feet,
-                suggestions=saved(bridge_begin, bridge_begin+bridge_h) if saved else None)
+                suggestions=saved(bridge_begin, bridge_begin+bridge_h) if saved else None,
+                zero_force_midpoint=zero_force_midpoint, fixed_force_midpoint=fixed_force_midpoint)
             parts.append((bridge_h, bridge, root, active_feet))
         else:
-            step = finish_contact_step(frame, prepared, saved(cursor, cursor+h) if saved else None)
+            step = finish_contact_step(frame, prepared, saved(cursor, cursor+h) if saved else None,
+                                       zero_force_midpoint=zero_force_midpoint, fixed_force_midpoint=fixed_force_midpoint)
             parts.append((h, step, None, active_feet))
         for length, proved, event, active_before in parts:
             active_after = core.retained_active_feet(proved['physical_tube'], physical, contact, motion, active_before)
@@ -414,18 +432,45 @@ def packed_evidence(value):
                 payload=base64.b64encode(compressed).decode('ascii'))
 
 
-def unpacked_evidence(value):
-    import validated_matrix as matrices
-    need(value['codec'] == 'GZIP6_CANONICAL_JSON_V1' and 0 < value['uncompressed_bytes'] <= 2**20,
+def _uncompressed_evidence(value):
+    import proof_integer_codec as integer
+    codec, size, payload = value['codec'], value['uncompressed_bytes'], value['payload']
+    legacy = codec == 'GZIP6_CANONICAL_JSON_V1'
+    need((legacy or codec == integer.CODEC) and type(size) is int and 0 < size <= 2**20 and
+         isinstance(payload, (str, bytes)) and len(payload) <= 4*((integer.MAX_COMPRESSED_BYTES+2)//3),
          'DEFECT_RECORD_CODEC_OR_RESOURCE_LIMIT')
     try:
-        compressed = base64.b64decode(value['payload'], validate=True)
-        with gzip.GzipFile(fileobj=io.BytesIO(compressed), mode='rb') as stream: raw = stream.read(2**20+1)
-        need(len(raw) == value['uncompressed_bytes'] and hashlib.sha256(raw).hexdigest() == value['uncompressed_sha256'],
+        compressed = base64.b64decode(payload, validate=True)
+    except (ValueError, TypeError) as error:
+        raise core.Rejected('DEFECT_RECORD_INVALID') from error
+    need(0 < len(compressed) <= integer.MAX_COMPRESSED_BYTES, 'DEFECT_RECORD_CODEC_OR_RESOURCE_LIMIT')
+    try:
+        if legacy:
+            with gzip.GzipFile(fileobj=io.BytesIO(compressed), mode='rb') as stream:
+                raw = stream.read(2**20+1)
+        else:
+            raw = integer.decompress(compressed)
+        need(len(raw) == size and hashlib.sha256(raw).hexdigest() == value['uncompressed_sha256'],
              'DEFECT_RECORD_LOSSLESS_IDENTITY')
-        return matrices.decoded(json.loads(raw), I)
+        return raw
     except (OSError, EOFError, ValueError, TypeError) as error:
         raise core.Rejected('DEFECT_RECORD_INVALID') from error
+
+
+def unpacked_evidence(value):
+    import validated_matrix as matrices
+    raw = _uncompressed_evidence(value)
+    try:
+        return matrices.decoded(json.loads(raw), I)
+    except (ValueError, TypeError) as error:
+        raise core.Rejected('DEFECT_RECORD_INVALID') from error
+
+
+def compact_evidence(value):
+    """保留原始数学证书的字节身份，只改变其存储表示。"""
+    import proof_integer_codec as integer
+    compressed = integer.compress(_uncompressed_evidence(value))
+    return dict(value, codec=integer.CODEC, payload=base64.b64encode(compressed).decode('ascii'))
 
 
 def point_enclosure(record, lo, hi):
@@ -450,16 +495,19 @@ def point_enclosure(record, lo, hi):
 def account_payloads(total, rows):
     """固定计算资源封口；越界不把新段误记为已保存的连续证明前缀。"""
     for row in rows:
-        total += sum(len(row[key]['payload']) for key in
-            ('defect_evidence', 'center_event', 'input_coordinate_frame') if row.get(key))
+        total += sum(len(row[key]['payload']) for key in PACKED_ROW_FIELDS if row.get(key))
     need(total <= PROOF_PAYLOAD_CAP, 'BLOCKED_PROOF_RESOURCE_CAP')
     return total
 
 
-def hybrid_contact_segment(frame, control, physical, contact, motion, begin, duration, active_feet=(), saved=None):
+def hybrid_contact_segment(frame, control, physical, contact, motion, begin, duration, active_feet=(), saved=None,
+                           *, tighten_recontact_bracket=False, zero_force_midpoint=False, affine_recontact=False,
+                           fixed_force_midpoint=False):
     try:
         rows, final, active = contact_defect_segment(frame, control, physical, contact, motion,
-                                                    begin, duration, active_feet, saved)
+                                                    begin, duration, active_feet, saved,
+                                                    zero_force_midpoint=zero_force_midpoint,
+                                                    fixed_force_midpoint=fixed_force_midpoint)
         records = []; seed = frame
         for row in rows:
             step = row['proof']
@@ -473,17 +521,22 @@ def hybrid_contact_segment(frame, control, physical, contact, motion, begin, dur
         return records, final, F(begin)+F(duration), None, active
     except core.Rejected as error:
         if str(error) != 'NONLIPSCHITZ_GAP_ACTIVATION': raise
+    if affine_recontact:
+        import affine_contact_reference as affine
+        return affine.mode_bridge(frame, control, physical, contact, motion, begin, duration, active_feet,
+                                  tighten_recontact_bracket=tighten_recontact_bracket,
+                                  fixed_force_midpoint=fixed_force_midpoint)
     # 仅原已隔离真实gap事件允许重装物理box；普通子段/控制hold一直保留frame。
     x = physical_box(frame)
     rows, endpoint, stop, event = core.contact_segment(x, control, physical, contact, motion,
-        begin, duration, active_feet, root_target=INTERNAL_ROOT_TARGET)
+        begin, duration, active_feet, root_target=INTERNAL_ROOT_TARGET, tighten_recontact_bracket=tighten_recontact_bracket)
     need(event is not None and rows[-1]['kind'] == 'CONTACT_MODE_EVENT_BRIDGE', 'ADDITIONAL_GAP_EVENT_NOT_ISOLATED')
     rows[-1]['coordinate_reset_only_for_isolated_physical_gap_event'] = True
     rows[-1]['input_coordinate_frame'] = packed_evidence(frame)
     return rows, enclose_physical_box(endpoint), stop, event, rows[-1]['active_feet_after']
 
 
-def trajectory(packet, candidate=None):
+def trajectory(packet, candidate=None, *, contact_refinement=None):
     """原全命令覆盖：解析自由段、逐足事件桥、持续缺陷坐标、完整无损矩阵证据。"""
     import validated_matrix as matrices
     result = dict(schema='observed_static_full_trajectory_proof_v1', method='VALIDATED_LINEAR_DEFECT_QR',
@@ -501,6 +554,9 @@ def trajectory(packet, candidate=None):
     proven_cursor, proven_x, payload_bytes = cursor, [], 0
     saved = None
     if candidate is not None:
+        need(contact_refinement is None, 'CONFLICTING_CONTACT_REFINEMENT')
+        account_payloads(0, candidate['segments'])
+        contact_refinement = candidate.get('contact_refinement')
         saved_records = {}
         for row in candidate['segments']:
             if row['kind'] == 'CONTACT_VALIDATED_DEFECT':
@@ -514,6 +570,46 @@ def trajectory(packet, candidate=None):
             return unpacked_evidence(saved_records[key])['proof']
     try:
         core.check_deadline(); core.validate_packet(packet)
+        refinement_ends = []
+        midpoint_offset = midpoint_start = affine_start = None
+        affine_bridges = 0
+        if contact_refinement is not None:
+            refinement_keys = {'end_offsets_s', 'maximum_step_s'}
+            midpoint_key = 'zero_force_midpoint_start_offset_s'
+            affine_key = 'affine_recontact_after_capture_s'
+            midpoint_keys = refinement_keys | {midpoint_key}
+            need(type(contact_refinement) is dict and set(contact_refinement) in
+                 (refinement_keys, midpoint_keys, midpoint_keys | {affine_key}),
+                 'INVALID_CONTACT_REFINEMENT')
+            offsets = contact_refinement['end_offsets_s']
+            need(type(offsets) is list and 0 < len(offsets) <= core.MAX_STEPS, 'INVALID_CONTACT_REFINEMENT')
+            values = [*offsets, contact_refinement['maximum_step_s']]
+            need(all(type(value) is str and all(part.isascii() and part.isdecimal() for part in value.split('/', 1))
+                     for value in values), 'INVALID_CONTACT_REFINEMENT')
+            try:
+                *refined_offsets, refined_step = map(F, values)
+            except (ValueError, ZeroDivisionError):
+                raise core.Rejected('INVALID_CONTACT_REFINEMENT') from None
+            need(0 < refined_step < core.MAX_STEP and refined_offsets[0] > 0 and
+                 all(left < right for left, right in zip(refined_offsets, refined_offsets[1:])) and
+                 values == list(map(str, [*refined_offsets, refined_step])), 'INVALID_CONTACT_REFINEMENT')
+            if midpoint_key in contact_refinement:
+                need(contact_refinement[midpoint_key] in offsets, 'INVALID_CONTACT_REFINEMENT')
+                midpoint_offset = F(contact_refinement[midpoint_key])
+            if affine_key in contact_refinement:
+                need(contact_refinement[affine_key] == '2/5' and type(packet['capture']) in (int, float),
+                     'INVALID_CONTACT_REFINEMENT')
+                capture = F(packet['capture'])
+                need(F(packet['origin']) <= capture < F(packet['end']), 'INVALID_AFFINE_RECONTACT_CAPTURE_CLOCK')
+                # 对齐原实际命令的 binary64 时钟，从匹配的保持边界启用。
+                affine_start = F(float(capture + F(contact_refinement[affine_key])))
+                import affine_contact_reference as affine
+                import proof_integer_codec as integer
+                result['affine_contact_reader_sha256'] = hashlib.sha256(Path(affine.__file__).read_bytes()).hexdigest()
+                result['proof_codec_reader_sha256'] = hashlib.sha256(Path(integer.__file__).read_bytes()).hexdigest()
+                result['settings']['defect_record_codec'] = integer.CODEC
+            result['contact_refinement'] = contact_refinement
+            result['settings']['post_refinement_recontact_search'] = 'STRICT_QUARTER_POINTS'
         x = list(map(I, packet['initial'])); x[6:10] = core.normalize(x[6:10])
         proven_x = x
         result['normalized_initial_enclosure'] = core.encoded(x)
@@ -522,8 +618,12 @@ def trajectory(packet, candidate=None):
         if contacted: frame = enclose_physical_box(x)
         for index, hold in enumerate(packet['holds']):
             stop, control = F(hold['end']), hold['control']
+            affine_recontact = affine_start is not None and F(hold['begin']) >= affine_start
+            fixed_force_midpoint = 2 <= affine_bridges < 4
+            macro_end = cursor
             while cursor < stop:
                 core.check_deadline(); need(len(result['segments']) < core.MAX_STEPS, 'REGISTERED_SEGMENT_LIMIT')
+                mode_event = None
                 if not contacted:
                     h = min(stop-cursor, F(1, 20))
                     rows, x, event = core.free_segment(x, control, packet['physical'], packet['contact'],
@@ -532,27 +632,54 @@ def trajectory(packet, candidate=None):
                     else:
                         cursor = F(event['right_exact']); result['events'].append(event)
                         contacted = True; active = event['activated_feet']; frame = enclose_physical_box(x)
+                        if contact_refinement is not None:
+                            # 以独立重算的首触桥右端起算，细分不改变物理时钟或已施加命令。
+                            refinement_ends = [cursor + offset for offset in refined_offsets]
+                            need(refinement_ends[-1] <= F(packet['end']), 'FIRST_CONTACT_REFINEMENT_NOT_COVERED')
+                            if midpoint_offset is not None:
+                                midpoint_start = cursor + midpoint_offset
                 else:
                     x = physical_box(frame)
                     rhs, modes = core.contact_rhs(x, control, packet['physical'], packet['contact'], packet['motion'])
                     constant = all(v.lo == v.hi for v in x) and all(v.lo == v.hi == 0 for v in rhs) and 'MIXED' not in modes
                     if constant:
-                        rows, x, cursor, event = core.contact_segment(x, control, packet['physical'], packet['contact'],
+                        rows, x, cursor, mode_event = core.contact_segment(x, control, packet['physical'], packet['contact'],
                             packet['motion'], cursor, stop-cursor, active, root_target=INTERNAL_ROOT_TARGET)
                         frame = enclose_physical_box(x); active = rows[-1]['active_feet_after']
                     else:
-                        rows, frame, cursor, event, active = hybrid_contact_segment(frame, control,
+                        step = min(stop-cursor, core.MAX_STEP)
+                        boundary = bisect_right(refinement_ends, cursor)
+                        if boundary < len(refinement_ends):
+                            step = min(step, refined_step, refinement_ends[boundary]-cursor)
+                        if affine_recontact:
+                            # 事件桥结束在根右端，保留原验证步剩余量及保持边界。
+                            if cursor >= macro_end:
+                                macro_end = cursor + step
+                            step = min(step, macro_end-cursor)
+                        rows, frame, cursor, mode_event, active = hybrid_contact_segment(frame, control,
                             packet['physical'], packet['contact'], packet['motion'], cursor,
-                            min(stop-cursor, core.MAX_STEP), active, saved)
+                            step, active, saved,
+                            tighten_recontact_bracket=bool(refinement_ends) and boundary == len(refinement_ends),
+                            zero_force_midpoint=midpoint_start is not None and cursor >= midpoint_start,
+                            affine_recontact=affine_recontact, fixed_force_midpoint=fixed_force_midpoint)
                         x = physical_box(frame)
-                    if event is not None: result['mode_events'].append(event)
-                for row in rows: row['hold_index'] = index
+                for row in rows:
+                    row['hold_index'] = index
+                    if affine_start is not None:
+                        for key in PACKED_ROW_FIELDS:
+                            if row.get(key) is not None:
+                                row[key] = compact_evidence(row[key])
                 payload_bytes = account_payloads(payload_bytes, rows)
                 result['segments'].extend(rows)
+                if mode_event is not None:
+                    result['mode_events'].append(mode_event)
+                    affine_bridges += int('shared_event_time_frame' in rows[-1])
+                    fixed_force_midpoint |= affine_bridges == 2
                 proven_cursor, proven_x = cursor, x
                 need(len(result['segments']) <= core.MAX_STEPS, 'REGISTERED_SEGMENT_LIMIT')
                 need(all(v.hi-v.lo <= core.MAX_WIDTH for v in x), 'REGISTERED_WIDTH_LIMIT')
         need(cursor == F(packet['end']), 'FULL_INTERVAL_NOT_COVERED')
+        need(contact_refinement is None or refinement_ends, 'FIRST_CONTACT_REFINEMENT_NOT_COVERED')
         result.update(full_model_trajectory_enclosure_proven=True,
             reason='CONTINUOUS_FIXED_ACTUAL_COMMAND_POINT_INITIAL_MODEL_TRAJECTORY_INCLUDED')
     except (core.Rejected, KeyError, TypeError, ValueError) as error: result['reason'] = str(error)
@@ -568,7 +695,7 @@ def trajectory(packet, candidate=None):
 
 def verify_trajectory(packet, candidate):
     exact = trajectory(packet, candidate=candidate)
-    need(exact == candidate, 'DEFECT_TRAJECTORY_RECOMPUTATION_MISMATCH')
+    core.require_same_proof(candidate, exact, 'DEFECT_TRAJECTORY_RECOMPUTATION_MISMATCH')
     return exact['full_model_trajectory_enclosure_proven']
 
 

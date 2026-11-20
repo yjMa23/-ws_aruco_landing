@@ -139,10 +139,11 @@ ContactReachabilityResult ContactTerminalCandidate::screen(
 }
 
 ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
-  const ContactUncertaintyInput & a, const ContactUncertaintyInput & b, int steps)
+  const ContactUncertaintyInput & a, const ContactUncertaintyInput & b, int steps,double terminal_thrust_upper_n)
 {
   ContactVerticalReachabilityResult r;
-  if (!numeric_domain() || steps < 1 || steps > 20 ||
+  if (!numeric_domain() || steps < 1 || steps > 20 || !std::isfinite(terminal_thrust_upper_n) ||
+    terminal_thrust_upper_n < 0 || terminal_thrust_upper_n > 30 ||
     !TerminalNominalModel::validate_state(a.state) || !TerminalNominalModel::validate_parameters(a.parameters) ||
     !parameters_same(a.parameters, b.parameters) || !TerminalNominalModel::validate_deck_node(b.deck) ||
     !TerminalNominalModel::validate_control(a.previous_control) || !nonnegative(a.previous_thrust_error_n) ||
@@ -231,8 +232,9 @@ ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
     const long double change = (stage + 1) * (3.0L + 4e-8L);
     const long double minimum = std::max(0.0L,
       static_cast<long double>(a.previous_control.collective_thrust_n) - a.previous_thrust_error_n - change);
-    const long double maximum = std::min(30.0L,
-      static_cast<long double>(a.previous_control.collective_thrust_n) + a.previous_thrust_error_n + change);
+    const long double maximum = std::min({30.0L,
+      static_cast<long double>(a.previous_control.collective_thrust_n) + a.previous_thrust_error_n + change,
+      static_cast<long double>(terminal_thrust_upper_n) + 60e-8L + (steps - 1 - stage) * (3.0L + 4e-8L)});
     stage_low[stage] = high - maximum / p.mass_kg;
     stage_high[stage] = high - minimum * std::nextafter(std::cos(angle_upper[stage]), -INFINITY) / p.mass_kg;
     velocity_base += dt * stage_low[stage];
@@ -259,8 +261,12 @@ ContactVerticalReachabilityResult ContactTerminalCandidate::screen_vertical(
   for (int k = 0; k < steps; ++k) {
     const long double previous = a.previous_control.collective_thrust_n + thrust_epsilon;
     thrust_low[k] = std::max(0.0L, previous - a.previous_thrust_error_n - (k + 1) * slew);
-    thrust_high[k] = std::min(30.0L + 2 * thrust_epsilon,
-      previous + a.previous_thrust_error_n + (k + 1) * slew);
+    thrust_high[k] = std::min({30.0L + 2 * thrust_epsilon,
+      previous + a.previous_thrust_error_n + (k + 1) * slew,
+      static_cast<long double>(terminal_thrust_upper_n) + 2 * thrust_epsilon + (steps - 1 - k) * slew});
+    if (thrust_low[k] > thrust_high[k]) {
+      r = {};r.reason = "terminal thrust and held-control slew intersection empty";return r;
+    }
     cosine[k] = std::nextafter(std::cos(angle_upper[k]), -INFINITY);
   }
   long double coupled_reachable = stage_reachable;
@@ -343,6 +349,10 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
   try {
     const auto in = source; const auto & req = in.request; const auto & seed = in.initial;
     const auto & packet = in.packet; const int n = TerminalNmpcSolver::active_horizon_steps(req);
+    // 策略切换不继承另一策略的warm/donor lower；默认false保持原请求行为。
+    if (terminal_thrust_release_ != in.require_terminal_thrust_release) {donor.reset();solver_.reset();}
+    terminal_thrust_release_ = in.require_terminal_thrust_release;
+    double terminal_thrust_upper=30.;
     std::string reason;
     const std::string estimated_contract = purpose_ == ContactPredictionPurpose::kOfflineObservedBounded ?
       TerminalSyntheticDeckTrajectory::kObservedBoundedPredictionContract :
@@ -352,12 +362,23 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       (purpose_ == ContactPredictionPurpose::kOfflineKnownSynthetic &&
       (!req.trajectory.known_synthetic || req.trajectory.prediction_contract != "EXACT_SYNTHETIC_NODES")))
     {return reject(ContactTerminalStatus::kInvalidInput, "trajectory contract differs from offline prediction purpose");}
+    if (req.observed_clock_grid && purpose_ != ContactPredictionPurpose::kOfflineObservedBounded) {
+      return reject(ContactTerminalStatus::kInvalidInput, "observed clock grid requires independently admitted bounded source");
+    }
     if (in.use_delayed_validated_history &&
       (req.initial_node_index != 1 || !in.reserve_constraint_margins)) {
       return reject(ContactTerminalStatus::kInvalidInput, "delayed validated history requires offset1 and explicit reservation");
     }
     if (in.extrapolate_reservation_increments && !in.reserve_constraint_margins) {
       return reject(ContactTerminalStatus::kInvalidInput, "increment extrapolation requires explicit margin reservation");
+    }
+    if (in.require_terminal_thrust_release) {
+      const double weight=req.parameters.mass_kg*req.parameters.gravity_mps2;
+      if (!in.reserve_constraint_margins || purpose_ != ContactPredictionPurpose::kOfflineObservedBounded ||
+        !std::isfinite(weight) || weight <= 0.) {
+        return reject(ContactTerminalStatus::kInvalidInput,"terminal thrust release requires valid bounded-observed reservation");
+      }
+      terminal_thrust_upper=std::min(30.,weight);
     }
     if (in.use_fixed_step_validated_refinement && !in.reserve_constraint_margins) {
       return reject(ContactTerminalStatus::kInvalidInput, "fixed-step validated refinement requires explicit margin reservation");
@@ -367,7 +388,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       return reject(ContactTerminalStatus::kInvalidInput, "cold gap reservation requires explicit Center or held-prediction offset0 reservation");
     }
 #ifndef CONTACT_CANDIDATE_RESERVATION
-    if (in.extrapolate_reservation_increments || in.use_delayed_validated_history || in.use_fixed_step_validated_refinement || in.use_cold_gap_reservation) {
+    if (in.extrapolate_reservation_increments || in.use_delayed_validated_history || in.use_fixed_step_validated_refinement || in.use_cold_gap_reservation || in.require_terminal_thrust_release) {
       return reject(ContactTerminalStatus::kInvalidInput, "increment extrapolation or delayed history requires reservation build");
     }
 #endif
@@ -395,12 +416,39 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       }
       source_ = packet;
     }
+    if (req.observed_clock_grid) {
+      const auto & grid = *req.observed_clock_grid;
+      const std::size_t first = static_cast<std::size_t>(req.initial_node_index) * 10;
+      const std::size_t last = static_cast<std::size_t>(req.initial_node_index + n) * 10;
+      if (packet.sequence != grid.source_tick + 1 || packet.points.size() != 201 ||
+        !contact_observed_grid_start(grid, packet.origin_time_s, seed.now_s, req.initial_node_index) ||
+        seed.point_index != first || in.points.size() != last - first + 1)
+      {return reject(ContactTerminalStatus::kInvalidInput, "observed source/grid/suffix identity invalid");}
+      for (std::size_t j = 0; j < packet.points.size(); ++j) {
+        if (packet.points[j].mean.relative_time_s != static_cast<double>(j) / 200.0) {
+          return reject(ContactTerminalStatus::kInvalidInput, "observed source dense grid changed");
+        }
+      }
+      for (std::size_t k = 0; k < in.points.size(); ++k) {
+        const auto & point = in.points[k]; const auto index = first + k;
+        // Tc保留Window最初锁定的标量；其来源另由私有witness/Window及独立reader绑定。
+        const bool time_valid = k + 1 == in.points.size() ? contact_observed_time_covered(
+          packet.origin_time_s, packet.points[index].mean.relative_time_s, point.time_s) :
+          contact_observed_grid_point(grid, packet.origin_time_s, index, point.time_s);
+        if (point.point_index != index || !time_valid) {
+          return reject(ContactTerminalStatus::kInvalidInput, "observed execution point is not covered by original dense index");
+        }
+      }
+    }
     std::vector<double> times;
     for (int k = 0; k <= n; ++k) {
       const int source_node = k + req.initial_node_index;
-      const double t = req.trajectory.epoch_origin_s + req.trajectory.node_times_s[source_node]; times.push_back(t);
+      const double canonical = req.trajectory.epoch_origin_s + req.trajectory.node_times_s[source_node];
       const auto & node = req.trajectory.nodes[source_node];
-      const auto point = std::find_if(in.points.begin(), in.points.end(), [t](const auto & p) {return p.time_s == t;});
+      const auto point = req.observed_clock_grid ? std::find_if(in.points.begin(), in.points.end(),
+        [source_node](const auto & p) {return p.point_index == static_cast<std::size_t>(source_node) * 10;}) :
+        std::find_if(in.points.begin(), in.points.end(), [canonical](const auto & p) {return p.time_s == canonical;});
+      const double t = point == in.points.end() ? canonical : point->time_s; times.push_back(t);
       if ((k == 0 && t != seed.now_s) || (k == n && t != *req.fixed_terminal_time_s) ||
         point == in.points.end() || point->point_index >= packet.points.size() ||
         !node.desired_contact_position_deck_m.isZero(0) || !node.desired_contact_velocity_deck_mps.isZero(0))
@@ -408,7 +456,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
         return reject(ContactTerminalStatus::kInvalidInput, "coarse time/reference not present in dense source");
       }
       const auto & mean = packet.points[point->point_index].mean;
-      if (packet.origin_time_s + mean.relative_time_s != t ||
+      if (packet.origin_time_s + mean.relative_time_s != canonical ||
         !ContactPredictionGuard::mean_matches_deck_node(packet.points[point->point_index], node, purpose_))
       {
         return reject(ContactTerminalStatus::kInvalidInput, "coarse prediction mean differs from canonical source");
@@ -427,7 +475,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
         result.reachability = screen(seed.execution, *prepared.contact_input, t - seed.now_s);
         if (!result.reachability.valid) {return reject(ContactTerminalStatus::kInvalidInput, result.reachability.reason);}
         if (!result.reachability.not_excluded) {return reject(ContactTerminalStatus::kUnreachable, "necessary capture reachability excluded");}
-        result.vertical_reachability = screen_vertical(seed.execution, *prepared.contact_input, n);
+        result.vertical_reachability = screen_vertical(seed.execution, *prepared.contact_input, n,terminal_thrust_upper);
         if (!result.vertical_reachability.valid) {return reject(ContactTerminalStatus::kInvalidInput, result.vertical_reachability.reason);}
         if (!result.vertical_reachability.not_excluded) {
           return reject(ContactTerminalStatus::kUnreachable, result.vertical_reachability.reason);
@@ -435,7 +483,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       }
     }
     // 默认50ms仍每请求cold；显式策略只由原warm_eligible许可，失败迭代不保留。
-    if (req.initial_node_index == 1 && !in.use_delayed_validated_history) {solver_.reset();}
+    if (req.initial_node_index >= 1 && !in.use_delayed_validated_history) {solver_.reset();}
 #ifdef CONTACT_CANDIDATE_RESERVATION
     TerminalConstraintLowerBounds lower;
     if (in.use_cold_gap_reservation) {
@@ -533,7 +581,11 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
     // 同步评价期间直接积累诊断，最终只为私有witness复制一次，避免逐次深复制SQP矩阵。
     auto & solve = diagnostics_.emplace();
 #ifdef CONTACT_CANDIDATE_RESERVATION
-    if (in.use_cold_gap_reservation) {
+    // seed及相邻转写完成后再收紧原推力上界裕量，避免被赋值覆盖。
+    if (in.require_terminal_thrust_release) {
+      lower.path[n-1][21]=std::max(lower.path[n-1][21],std::max(0.,1.-terminal_thrust_upper/30.));
+    }
+    if (in.use_cold_gap_reservation || in.require_terminal_thrust_release) {
       const auto nonzero = [](double value) {return value != 0.0;};
       const bool seeded = std::any_of(lower.terminal.begin(), lower.terminal.end(), nonzero) ||
         std::any_of(lower.path.begin(), lower.path.end(), [&](const auto & row) {

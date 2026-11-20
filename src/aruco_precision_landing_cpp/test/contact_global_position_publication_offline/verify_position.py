@@ -71,8 +71,9 @@ def axis_audit(data,mapping,axis,records):
     result['leaves']=end['leaves'];return result
 
 
-def check_snapshot(data,leaves,snapshot):
-    need(len(snapshot['cells'])==200 and snapshot['H_s']==0 and snapshot['not_reachable_window']is True,'FULL200_NO_QUALIFICATION');models=[m for a in data['axes']for m in a['models']];by_id={l['id']:l for l in leaves};need(set(by_id)=={m['id']for m in models}and len(leaves)==len(models),'ALL_ORIGINAL_ENDPOINTS');endpoints={m['id']:[[-by_id[m['id']]['upper'][e][0],by_id[m['id']]['upper'][e][1]]for e in range(2)]for m in models};means=[a['curve']['mean_pva']for a in data['reference_axes']];expected=physical.errors(models,endpoints,means);geometry=old.geometry;curves=[a['curve']for a in data['reference_axes']];rates=[max(abs(F(means[j][1])),abs(F(means[j][1])+F(means[j][2])))for j in (4,5)];need(all(F(got)>=value and F(got)-value<F(1e-8)for got,value in zip(snapshot['rate'],rates)),'SAME_NOMINAL_RATES');good=0
+def check_snapshot(data,leaves,snapshot,expected_errors=None):
+    """Check all original gates; optional expected must be independently certified by caller, never copied from snapshot."""
+    need(len(snapshot['cells'])==200 and snapshot['H_s']==0 and snapshot['not_reachable_window']is True,'FULL200_NO_QUALIFICATION');models=[m for a in data['axes']for m in a['models']];by_id={l['id']:l for l in leaves};need(set(by_id)=={m['id']for m in models}and len(leaves)==len(models),'ALL_ORIGINAL_ENDPOINTS');endpoints={m['id']:[[-by_id[m['id']]['upper'][e][0],by_id[m['id']]['upper'][e][1]]for e in range(2)]for m in models};means=[a['curve']['mean_pva']for a in data['reference_axes']];expected=physical.errors(models,endpoints,means) if expected_errors is None else expected_errors;geometry=old.geometry;curves=[a['curve']for a in data['reference_axes']];rates=[max(abs(F(means[j][1])),abs(F(means[j][1])+F(means[j][2])))for j in (4,5)];need(all(F(got)>=value and F(got)-value<F(1e-8)for got,value in zip(snapshot['rate'],rates)),'SAME_NOMINAL_RATES');good=0
     for k,cell in enumerate(snapshot['cells']):
         need(cell['start']==k/200. and cell['end']==(k+1)/200.,'ORIGINAL_GRID');error=[]
         for axis in range(6):

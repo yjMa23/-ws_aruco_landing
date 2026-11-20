@@ -11,6 +11,7 @@
 #include <array>
 #include <chrono>
 #include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <cmath>
 #include <limits>
@@ -1642,3 +1643,90 @@ TEST(TerminalNmpcSolverTest, RealBackendSuccessWithCallbackFaultRejectsAndClears
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
 #endif  // defined(TERMINAL_CURVATURE_GUARD) && TERMINAL_CURVATURE_GUARD
+
+namespace aruco_precision_landing_cpp
+{
+namespace
+{
+TerminalSolveRequest observed_suffix_request(std::uint64_t source, std::uint64_t current)
+{
+  const auto c = TerminalNmpcClosedLoop::reference_scenario(TerminalOfflineScenarioId::kStatic);
+  auto r = request_from_config(c, c.initial_state, c.initial_previous_control, 0);
+  r.trajectory.known_synthetic = false;
+  r.trajectory.prediction_contract = TerminalSyntheticDeckTrajectory::kObservedBoundedPredictionContract;
+  r.trajectory.epoch_origin_s = r.trajectory.source_time_s = r.trajectory.evaluation_time_s = 1000. + .05 * source;
+  for (std::size_t k = 0; k < 21; ++k) {r.trajectory.node_times_s[k] = static_cast<double>(k) / 20.;}
+  r.observed_clock_grid = ContactObservedClockGrid{1000., source, current};
+  r.initial_node_index = static_cast<int>(current - source); r.request_time_s = 1000. + .05 * current;
+  r.fixed_terminal_time_s = r.trajectory.source_time_s + 1.; return r;
+}
+TEST(TerminalNmpcSolverTest, CertifiedObservedSuffixKeepsWholeOriginalGridAndSourceClock)
+{
+  for (std::uint64_t m = 0; m < 20; ++m) {
+    auto r = observed_suffix_request(100, 100 + m); const auto original = r.trajectory;
+    std::string why; EXPECT_EQ(TerminalNmpcSolver::active_horizon_steps(r), 20 - static_cast<int>(m));
+    ASSERT_TRUE(TerminalNmpcSolver::validate_request(r, &why)) << why;
+    EXPECT_EQ(r.trajectory.node_times_s, original.node_times_s); EXPECT_EQ(r.trajectory.nodes.size(), 21u);
+    EXPECT_EQ(r.trajectory.source_time_s, 1005.); EXPECT_EQ(r.trajectory.evaluation_time_s, 1005.);
+  }
+  auto fresh = observed_suffix_request(100, 100); fresh.fixed_terminal_time_s.reset();
+  EXPECT_TRUE(TerminalNmpcSolver::validate_request(fresh));
+  auto delayed = observed_suffix_request(100, 101); delayed.fixed_terminal_time_s.reset();
+  EXPECT_FALSE(TerminalNmpcSolver::validate_request(delayed));
+}
+TEST(TerminalNmpcSolverTest, ObservedSuffixMetadataCannotAuthorizeOtherContractsOrGuessCurrentTime)
+{
+  for (int mutation = 0; mutation < 7; ++mutation) {
+    auto r = observed_suffix_request(100, 102);
+    if (mutation == 0) {r.observed_clock_grid.reset();}
+    if (mutation == 1) {r.trajectory.known_synthetic = true; r.trajectory.prediction_contract = "EXACT_SYNTHETIC_NODES";}
+    if (mutation == 2) {r.observed_clock_grid->source_tick = 99;}
+    if (mutation == 3) {r.observed_clock_grid->current_tick = 601;}
+    if (mutation == 4) {r.request_time_s = std::nextafter(r.request_time_s, INFINITY);}
+    if (mutation == 5) {r.observed_clock_grid->base_time_s = NAN;}
+    if (mutation == 6) {r.trajectory.node_times_s[3] = std::nextafter(.15, INFINITY);}
+    EXPECT_FALSE(TerminalNmpcSolver::validate_request(r)) << mutation;
+  }
+  auto exhausted = observed_suffix_request(100, 120);
+  EXPECT_EQ(TerminalNmpcSolver::active_horizon_steps(exhausted), 0);
+}
+TEST(TerminalNmpcSolverTest, ObservedTimeAliasCoveredButFourGlobalEndAliasesCannotExtendH)
+{
+  auto r = observed_suffix_request(101, 102); std::string why;
+  EXPECT_NE(r.request_time_s, r.trajectory.source_time_s + .05);
+  ASSERT_TRUE(TerminalNmpcSolver::validate_request(r, &why)) << why;
+  for (auto source : {463u, 468u, 473u, 478u}) {
+    auto end = observed_suffix_request(source, source + 1);
+    end.fixed_terminal_time_s = 1000. + .05 * (source + 20);
+    EXPECT_GT(*end.fixed_terminal_time_s - end.trajectory.source_time_s, 1.);
+    EXPECT_FALSE(TerminalNmpcSolver::validate_request(end));
+  }
+}
+TEST(TerminalNmpcSolverTest, ObservedClockEnvelopeIsNotAnArbitraryNearTimeRule)
+{
+  const ContactObservedClockGrid grid{1000., 101, 102}; const double origin = 1005.05;
+  EXPECT_TRUE(contact_observed_grid_start(grid, origin, 1005.1, 1));
+  EXPECT_FALSE(contact_observed_grid_start(grid, origin, std::nextafter(1005.1, INFINITY), 1));
+  EXPECT_TRUE(contact_observed_grid_point(grid, origin, 10, origin + .05));
+  EXPECT_FALSE(contact_observed_grid_point(grid, origin, 10, origin + .050001));
+  const int mode = std::fegetround(); ASSERT_EQ(std::fesetround(FE_UPWARD), 0);
+  EXPECT_FALSE(contact_observed_time_covered(origin, .05, 1005.1));
+  ASSERT_EQ(std::fesetround(mode), 0);
+}
+TEST(TerminalNmpcSolverTest, ObservedClockMetadataJsonIsExplicitAndNullPreservesOriginalBytes)
+{
+  auto r = observed_suffix_request(100, 100); r.fixed_terminal_time_s.reset();
+  terminal_nmpc_replay::Snapshot snapshot; snapshot.request = r; snapshot.initialization_available = false;
+  const std::filesystem::path path = "observed_clock_grid_with.json";
+  const std::filesystem::path plain = "observed_clock_grid_without.json";
+  terminal_nmpc_replay::write_snapshot_json(path, snapshot);
+  std::ifstream with_file(path); std::string with((std::istreambuf_iterator<char>(with_file)), {}); with_file.close();
+  snapshot.request.observed_clock_grid.reset(); terminal_nmpc_replay::write_snapshot_json(plain, snapshot);
+  std::ifstream without_file(plain); const std::string without((std::istreambuf_iterator<char>(without_file)), {});
+  without_file.close(); std::filesystem::remove(path); std::filesystem::remove(plain);
+  const std::string field = ",\"observed_clock_grid\":{\"base_time_s\":1000,\"source_tick\":100,\"current_tick\":100}";
+  const auto offset = with.find(field); ASSERT_NE(offset, std::string::npos);
+  with.erase(offset, field.size()); EXPECT_EQ(with, without);
+}
+}  // namespace
+}  // namespace aruco_precision_landing_cpp

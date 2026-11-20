@@ -324,6 +324,17 @@ def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()).hexdigest()
 
 
+def require_same_proof(candidate, exact, reason):
+    """验证候选的规范字节身份，避免数值相等掩盖字段类型或符号变化。"""
+    need(candidate == exact, reason)
+    encoder = json.JSONEncoder(sort_keys=True, separators=(',', ':'), allow_nan=False)
+    fingerprint = hashlib.sha256()
+    # 逐块读取，避免大证明额外分配一份完整的 JSON 字节串。
+    for piece in encoder.iterencode({key: value for key, value in candidate.items() if key != 'proof_sha256'}):
+        fingerprint.update(piece.encode())
+    need(fingerprint.hexdigest() == exact['proof_sha256'], reason)
+
+
 def encoded(values): return [v.exact() for v in values]
 def decoded(values): return [I.read(v) for v in values]
 
@@ -466,8 +477,12 @@ def retained_active_feet(tube, p, c, motion, active_feet):
             (gaps[j][2].hi > 0 and (-I(c[0])*gaps[j][2]-I(c[1])*speeds[j][2]).hi <= 0)]
 
 
-def contact_segment(x, control, p, c, motion, begin, duration, active_feet=(), root_target=EVENT_WIDTH):
-    """先验证旧光滑延拓，逐足隔离下一下降激活事件并传播完整时间误差。"""
+def contact_segment(x, control, p, c, motion, begin, duration, active_feet=(), root_target=EVENT_WIDTH,
+                    *, tighten_recontact_bracket=False, root_bracket=None):
+    """先验证旧光滑延拓，再隔离下一下降事件并传播完整时间误差。
+
+    单足回调从同一旧延拓证明严格异号，返回精确相对端点与含查询次数的证书。
+    """
     check_deadline(); begin, h = fraction(begin), fraction(duration); active_feet = list(active_feet)
     need(0 < root_target <= EVENT_WIDTH, 'ROOT_TARGET_CANNOT_WIDEN_ORIGINAL_ACCEPTANCE')
     active_feet = retained_active_feet(x, p, c, motion, active_feet)
@@ -506,7 +521,20 @@ def contact_segment(x, control, p, c, motion, begin, duration, active_feet=(), r
     need(any(end_gaps[j][2].hi <= 0 for j in crossing), 'POSTCONTACT_FOOT_ROOT_NOT_BRACKETED')
     left, right = F(0), h
     iterations = 0; newton_isolation = None
-    while right-left > root_target:
+    use_root_bracket = root_bracket is not None and len(crossing) == 1
+    if use_root_bracket:
+        check_deadline()
+        bracket = root_bracket(step, modes, crossing, left, right)
+        need(isinstance(bracket, tuple) and len(bracket) == 3, 'CONTACT_ROOT_BRACKET_INVALID')
+        lo, hi, newton_isolation = bracket
+        need(type(lo) is F and type(hi) is F and left <= lo < hi <= right and isinstance(newton_isolation, dict),
+             'CONTACT_ROOT_BRACKET_INVALID')
+        query_count = newton_isolation.get('query_count')
+        need(type(query_count) is int and 0 < query_count < 128, 'REGISTERED_ROOT_ITERATION_LIMIT')
+        span = I(begin+lo, begin+hi)
+        need(span.hi-span.lo <= EVENT_WIDTH, 'INHERITED_ROOT_EXCEEDS_ORIGINAL_ACCEPTANCE_WIDTH')
+        left, right = lo, hi
+    while not use_root_bracket and right-left > root_target:
         check_deadline()
         iterations += 1; need(iterations < 128, 'REGISTERED_ROOT_ITERATION_LIMIT')
         mid = (left+right)/2
@@ -516,6 +544,18 @@ def contact_segment(x, control, p, c, motion, begin, duration, active_feet=(), r
         else:
             def values(time):
                 return [geometry(taylor_value(step, time), p, motion)[2][j][2] for j in crossing]
+            if tighten_recontact_bracket and iterations+2 < 128:
+                # 未定中点不能移动端点。按固定顺序另找严格异号端点，保留整个继承根集合。
+                previous = left, right
+                for probe in ((left+mid)/2, (mid+right)/2):
+                    if not left < probe < right:
+                        continue
+                    check_deadline(); iterations += 1
+                    probe_gaps = values(I(probe))
+                    if all(gap.lo > 0 for gap in probe_gaps): left = probe
+                    elif any(gap.hi <= 0 for gap in probe_gaps): right = probe
+                if (left, right) != previous:
+                    continue
             newton_isolation = inherited_root_newton(values, [speeds[j][2] for j in crossing],
                 [k for k, j in enumerate(crossing) if end_gaps[j][2].hi <= 0], left, right, root_target, iterations)
             break
@@ -638,7 +678,7 @@ def verify_trajectory(packet, candidate):
         import validated_defect_reference as defect
         return defect.verify_trajectory(packet, candidate)
     exact = trajectory(packet)
-    need(exact == candidate, 'CONTINUOUS_PROOF_RECOMPUTATION_MISMATCH')
+    require_same_proof(candidate, exact, 'CONTINUOUS_PROOF_RECOMPUTATION_MISMATCH')
     return exact['full_model_trajectory_enclosure_proven']
 
 

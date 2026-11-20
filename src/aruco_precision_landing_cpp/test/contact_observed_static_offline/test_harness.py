@@ -31,7 +31,7 @@ class ObservedHarnessTest(unittest.TestCase):
             self.assertIn('proof_loader.verify(frame)', code)
             self.assertIn('warmup.observe(frame.at("observation"))', code)
             self.assertNotIn('advance(end,"SOURCE_WARMUP_HOLD")', code)
-            self.assertIn('live_source.step(cycle,body->position_ned_m,body->velocity_ned_mps,journal)', code)
+            self.assertIn('live_source.step(cycle,body->position_ned_m,body->velocity_ned_mps,journal,physical_refinement_requested)', code)
             entry = code[code.index('TEST(ObservedStaticMission, CausalDiagnostic)'):]
             self.assertNotIn('window_test::input', entry)
             self.assertIn('common_mission(0,3,{},0,ContactPredictionPurpose::kOfflineObservedBounded)', entry)
@@ -42,7 +42,7 @@ class ObservedHarnessTest(unittest.TestCase):
             self.assertIn('strict_plant->commit', code)
             self.assertIn('by=="TERMINAL"&&terminal_count==0', code)
             self.assertIn('std::min(result_deadline,window_deadline)', code)
-            self.assertLess(code.index('strict_plant->start()'), code.index('Source live_source'))
+            self.assertLess(code.index('strict_plant->start()'), code.index('Source live_source(600.)'))
             self.assertLess(code.index('const double source_request_wall_time='),
                             code.index('const auto source_started='))
             self.assertIn('source_proof=proof_loader.release(source_proof,released,released)', code)
@@ -55,6 +55,15 @@ class ObservedHarnessTest(unittest.TestCase):
             self.assertIn('mode)=="strict"', code)
             self.assertIn(' || elapsed_s > kDevelopmentDeadlineS',
                           (HERE.parent.parent / 'src/terminal_nmpc_solver.cpp').read_text())
+            command = code[code.index('const auto postcapture_command='):code.index('for (int cycle = 0; cycle < 600')]
+            hold = command[command.index('if(required_end-packet.origin_time_s>continuous.horizon())'):]
+            hold = hold[:hold.index('source_use(*active_source_receipt,packet')]
+            self.assertIn('if(strict_plant || postcapture_used_cache_hold || stopped', hold)
+            self.assertLess(hold.index('if(!audit.at("valid").get<bool>())'),
+                            hold.index('"kind","FINAL_PRELOAD_CACHE_HOLD"'))
+            self.assertNotIn('adopt(', hold)
+            self.assertIn('if(!postcapture_used_cache_hold){++continuation_commands;}', code)
+            self.assertEqual(code.count('"kind","FINAL_PRELOAD_CACHE_HOLD_FINISH"'), 1)
 
 
 if __name__ == '__main__':

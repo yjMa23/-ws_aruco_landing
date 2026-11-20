@@ -15,6 +15,11 @@ import time
 
 import mpmath as mp
 import numpy as np
+import source_archive
+import physical_forecast_reference as physical_math
+from physical_forecast_codec import unpack_physical_record
+
+from certified_velocity_reference import intersect_errors
 
 HERE = Path(__file__).resolve().parents[1]
 _path = sys.path.copy()
@@ -76,9 +81,10 @@ def polynomial(mean, derivative, period):
     return min(values), max(values)
 
 
-def coverage_motion(cells, means, origin):
+def coverage_motion(cells, means, origin, orientation_bounds=None):
     """Validate four-ball domination and derive whole-interval motion bounds."""
     need(len(cells) == 200 and len(means) == 6, "COMPLETE_200_CELL_COVERAGE_REQUIRED")
+    need(orientation_bounds is None or len(orientation_bounds) == 200, "COMPLETE_VERIFIED_ORIENTATION_BOUNDS")
     origin = number(origin)
     need(F(1000) <= origin < 1030, "NO_POSITIVE_TASK_COVERAGE")
     rates = [max(map(abs, polynomial(means[j], 1, (0, 1)))) for j in (4, 5)]
@@ -107,7 +113,8 @@ def coverage_motion(cells, means, origin):
         need(all(v >= 0 for v in balls) and balls[2] <= F(math.pi), "INVALID_FOUR_BALLS")
         for d in (0, 1):
             need(balls[d] ** 2 >= sum((radii[j][d] ** 2 for j in range(3)), F(0)), "SHRUNK_TRANSLATION_BALL")
-        need(balls[2] >= sum((radii[j][0] for j in range(3, 6)), F(0)), "SHRUNK_ORIENTATION_BALL")
+        orientation = sum((radii[j][0] for j in range(3, 6)), F(0)) if orientation_bounds is None else number(orientation_bounds[k])
+        need(orientation >= 0 and balls[2] >= orientation, "SHRUNK_ORIENTATION_BALL")
         required = sum((radii[j][1] for j in range(3, 6)), F(0)) + (rates[0] + rates[1]) * radii[3][0] + rates[1] * radii[4][0] + F(2e-10)
         need(balls[3] >= required, "SHRUNK_ANGULAR_VELOCITY_BALL")
         if origin + right > 1030:
@@ -132,6 +139,8 @@ def coverage_motion(cells, means, origin):
 
 
 def fingerprint(path):
+    if source_archive.view(path) is not None:
+        return source_archive.input_fingerprint(path)
     path = Path(path)
     digest = hashlib.sha256()
     with path.open("rb") as data:
@@ -141,9 +150,21 @@ def fingerprint(path):
 
 
 def records(path):
-    with Path(path).open("rb") as data:
+    with source_archive.open_binary(path) as data:
         for _, _, value in journal.records(data):
-            yield value
+            yield unpack_physical_record(value)
+
+
+def load_publication_journal(path):
+    """Change only storage opening; retain the original owner/axis decoder and sparse expansion."""
+    values, failure = [], None
+    try:
+        with source_archive.open_binary(path) as data:
+            for _, _, value in position_math.old.completed.previous.cpj.records(data):
+                values.append(position_math.old.completed.previous.expand(value))
+    except (ValueError, EOFError) as error:
+        failure = str(error)
+    return values, failure
 
 
 def world_intervals(cells, strip, world, anchor, origin):
@@ -200,6 +221,19 @@ def forecast_nodes(means, cells):
                         a=[float(v[2]) for v in values[:3]], q_wxyz=q, omega_ned=list(map(float, omega)),
                         alpha_ned=list(map(float, alpha)), balls=[max(c["balls"][j] for c in adjacent) for j in range(4)]))
     return out
+
+
+def current_velocity_errors(data,leaves,predictions):
+    """Use independently verified current supports and p-endpoint leaves, never snapshot fields."""
+    need(set(predictions)==set(range(6)) and
+         data['reference_axes']==[predictions[j] for j in range(6)],'CERTIFIED_CURRENT_REFERENCE_BINDING')
+    models=[m for axis in data['axes'] for m in axis['models']]
+    by_id={leaf['id']:leaf for leaf in leaves}
+    need(len(by_id)==len(leaves)==len(models) and set(by_id)=={m['id'] for m in models},'ALL_ORIGINAL_ENDPOINTS')
+    endpoints={m['id']:[[-by_id[m['id']]['upper'][e][0],by_id[m['id']]['upper'][e][1]] for e in range(2)] for m in models}
+    means=[predictions[j]['curve']['mean_pva'] for j in range(6)]
+    old_errors=position_math.physical.errors(models,endpoints,means)
+    return intersect_errors(old_errors,[predictions[j] for j in range(6)],data['origin'])
 
 
 class BootstrapProof:
@@ -326,6 +360,7 @@ class SourceVerifier:
         self.current = {}
         self.queries = {}
         self.predictions = {}
+        self.physical_verifier = self.physical_end = None
         self.prefix_digest = hashlib.sha256()
         random = np.random.RandomState(1100000001).randint(0, 2 ** 32, size=1 + 601 * 6, dtype=np.uint32)
         self.phase = int(random[0] % 31)
@@ -575,8 +610,70 @@ class SourceVerifier:
                 backend["dual"][:initial] + [0.]*(2*n) + backend["dual"][initial:])
         return adapted
 
+    def physical_event(self, event, result, directory):
+        """Accumulate strict physical uppers; publication still requires the old full-P audit."""
+        need(result.get("physical_refinement_requested") is True and result["ready"] is True and
+             result["failed"] is False, "NO_UNREQUESTED_OR_FAILED_PHYSICAL_REFINEMENT")
+        kind = event["record"]
+        need(self.physical_end is None, "NO_RECORD_AFTER_PHYSICAL_REFINEMENT_END")
+        if kind == "physical_refinement_begin":
+            need(self.physical_verifier is None, "UNIQUE_PHYSICAL_REFINEMENT_BEGIN")
+            with source_archive.open_binary(directory / "input.json") as stream:
+                data = json.loads(stream.read().decode())
+            histories = [[dict(time=t, value=v, epsilon=e) for t, v, e in
+                          zip(h["times"], h["values"], h["errors"])] for h in self.histories]
+            self.physical_verifier = physical_math.PhysicalPointVerifier(data, histories, event)
+        else:
+            need(self.physical_verifier is not None, "PHYSICAL_BEGIN_BEFORE_BIN_OR_END")
+            if kind == "physical_bin":
+                self.physical_verifier.add(event)
+            else:
+                need(kind == "physical_refinement_end" and event["schema"] == "physical_forecast_v1" and
+                     number(event["origin"]) == number(result["origin"]) and
+                     type(event["observation_sequence"]) is int and event["observation_sequence"] == self.tick,
+                     "PHYSICAL_REFINEMENT_END_IDENTITY")
+                self.physical_end = event
+
+    def physical_publication(self, data, result):
+        """Bind the streamed proof to its unique result and generate actual consumer q once."""
+        need(self.physical_verifier is not None and self.physical_end is not None and
+             physical_math._same_typed(self.physical_verifier.data, data), "COMPLETE_PHYSICAL_REFINEMENT_PROOF")
+        block = result["physical_refinement"]
+        end = {key: value for key, value in self.physical_end.items()
+               if key not in ("record", "tick", "episode", "frame_id", "axis_generation")}
+        need(physical_math._same_typed(end, block), "PHYSICAL_RESULT_AND_END_BINDING")
+        points, strip, summary = self.physical_verifier.finish()
+        need(physical_math._same_typed(block["point_bounds"], points) and
+             physical_math._same_typed(block["strip_mean_pva"], strip) and
+             physical_math._same_typed(block["summary"], summary), "DERIVED_PHYSICAL_POINTS_MEAN_AND_SUMMARY")
+        world = block["world_mean_pva"]
+        intervals = physical_math.verify_world_cells(points, strip,
+            [self.predictions[j]["physical_jerk_cap"] for j in range(6)], data["origin"], world,
+            self.anchor, block["world_publication"]["cells"], block["coordinate_rounding"])
+        world_data = copy.deepcopy(data)
+        for axis, mean in zip(world_data["reference_axes"], world):
+            axis["curve"] = dict(kind="current_state_taylor", reference=data["origin"], mean_pva=mean)
+        snapshot = position_math.physical.snapshot(world_data, intervals)
+        # These are the actual values later sealed in the receipt and consumed by C++.
+        # The orientation proof must check these very qhat, without regenerating them.
+        nodes = forecast_nodes(world, snapshot["cells"])
+        from physical_orientation_reference import refine_orientation
+        cells, orientation_bounds, diagnostics = refine_orientation(snapshot["cells"], world, nodes)
+        snapshot["cells"] = cells
+        for k, node in enumerate(nodes):
+            adjacent = cells[max(0, k-1):min(200, k+1)]
+            node["balls"] = [max(c["balls"][j] for c in adjacent) for j in range(4)]
+        motion = coverage_motion(cells, world, data["origin"], orientation_bounds)
+        _, residual = world_intervals([], strip, world, self.anchor, data["origin"])
+        detail = dict(schema="physical_forecast_v1", verified=True, summary=summary,
+                      orientation=diagnostics, original_full_P_and_four_groups_verified=True)
+        self.counts.update(physical_bins=summary["bins"], physical_upper_certificates=summary["queries"],
+                           physical_continuous_cells=200, actual_orientation_nodes=201)
+        return world, snapshot, nodes, motion, residual, detail
+
     def publication(self, directory, result):
-        data = json.loads((directory / "input.json").read_text())
+        with source_archive.open_binary(directory / "input.json") as stream:
+            data = json.loads(stream.read().decode())
         need(data["origin"] == result["origin"] and data["observation_sequence"] == self.tick and
              data["anchor"] == self.anchor and data["source_registered"] is False and
              len(data["axes"]) == len(data["reference_axes"]) == 6 and len(self.predictions) == 6,
@@ -603,7 +700,7 @@ class SourceVerifier:
         self.inputs.append(fingerprint(directory / "input.json"))
         for index, assignment in enumerate(mapping["owners"]):
             path = directory / f"owner_{index}.cpj"
-            part, error = position_math.old.load(path)
+            part, error = load_publication_journal(path)
             need(error is None and len(part) == 2 and part[0]["record"] == "owner_begin" and
                  part[1]["record"] == "owner_ready", "COMPLETE_CURRENT_OWNER_PREPARATION")
             begin, ready = part
@@ -615,7 +712,7 @@ class SourceVerifier:
         leaves, reports = [], []
         for axis in range(6):
             path = directory / f"axis_{axis}.cpj"
-            part, error = position_math.old.load(path)
+            part, error = load_publication_journal(path)
             need(error is None, "COMPLETE_CURRENT_AXIS_JOURNAL")
             part = self.publication_records(data["axes"][axis]["models"], part)
             report = position_math.axis_audit(data, mapping, axis, part)
@@ -623,7 +720,8 @@ class SourceVerifier:
             leaves.extend(report["leaves"])
             reports.append(report)
             self.inputs.append(fingerprint(path))
-        position_math.check_snapshot(data, leaves, result["publication"])
+        expected_errors = current_velocity_errors(data, leaves, self.predictions)
+        position_math.check_snapshot(data, leaves, result["publication"], expected_errors=expected_errors)
         strip = [p["curve"]["mean_pva"] for p in data["reference_axes"]]
         need(result["strip_mean_pva"] == strip and result["current_mean_frame"] == "NED", "CURRENT_WORLD_REFERENCE_IDENTITY")
         world = result["current_mean_pva"]
@@ -637,11 +735,19 @@ class SourceVerifier:
                            global_coefficients=sum(r["coefficients"] for r in reports),
                            global_endpoint_certificates=4*len(models), continuous_cells=200)
         self.counts["publications"] += 1
+        refinement = None
+        if result.get("physical_refinement_requested", False):
+            world, snapshot, nodes, motion, residual, refinement = self.physical_publication(data, result)
+        else:
+            need(self.physical_verifier is None and self.physical_end is None and "physical_refinement" not in result,
+                 "NO_UNREQUESTED_PHYSICAL_REFINEMENT_RESULT")
+            nodes = forecast_nodes(world, snapshot["cells"])
         return dict(schema="observed_static_source_receipt_v1", validated=True, deterministic_source_verified=True,
                     verified=True, reason="VERIFIED_DYNAMIC_SOURCE", purpose="test_only_observed_static_exact_odometry",
                     epoch=self.runtime_epoch, source_episode_index=0, sequence=self.tick,
                     observation_time_s=self.last_visible, origin_s=data["origin"], axis_generation=self.generations.copy(),
-                    world_mean_pva=world, cells=snapshot["cells"], forecast=forecast_nodes(world, snapshot["cells"]),
+                    world_mean_pva=world, cells=snapshot["cells"], forecast=nodes,
+                    physical_refinement=refinement,
                     coordinate_rounding_exact=residual, **motion,
                     original_ideal_inside_cells=result["publication"]["ideal_inside_cells"],
                     original_longest_ideal_run_s=result["publication"]["longest_ideal_run_s"],
@@ -659,10 +765,12 @@ class SourceVerifier:
         if self.runtime_epoch is None:
             self.runtime_epoch = epoch
         if self.tick == -1:
+            self.inputs.extend(source_archive.archive_metadata(directory / "source.cpj"))
             self.inputs.append(fingerprint(physical_input))
         result = json.loads((directory / "result.json").read_text())
         self.verified = None
         self.current, self.queries, self.predictions = {}, {}, {}
+        self.physical_verifier = self.physical_end = None
         self.inputs.append(fingerprint(directory / "result.json"))
         identity = fingerprint(directory / "source.cpj")
         self.inputs.append(identity)
@@ -681,14 +789,24 @@ class SourceVerifier:
                     need(event["ready"] == result["ready"] and event["failed"] == result["failed"] and
                          event["reason"] == result["reason"] and event["source_registered"] is False and event["H_s"] == 0,
                          "COMPLETE_SOURCE_END_BINDING")
+                    need(type(event.get("physical_refinement_requested", False)) is bool and
+                         type(result.get("physical_refinement_requested", False)) is bool and
+                         event.get("physical_refinement_requested", False) == result.get("physical_refinement_requested", False),
+                         "PHYSICAL_REFINEMENT_REQUEST_BINDING")
                     ended = True
                 else:
                     need(event["episode"] == 0 and event["frame_id"] == self.tick, "SAME_EPISODE_SOURCE_EVENT")
-                    self.event(event, result["origin"])
+                    if kind in ("physical_refinement_begin", "physical_bin", "physical_refinement_end"):
+                        self.physical_event(event, result, directory)
+                    else:
+                        need(self.physical_verifier is None, "ORIGINAL_SOURCE_BEFORE_PHYSICAL_REFINEMENT")
+                        self.event(event, result["origin"])
             need(ended and result["failed"] is False, "COMPLETE_NONFAILED_SOURCE_FRAME")
             need(all(not c["pending_rhs"] for c in self.contexts.values()), "NO_PENDING_UNPROVEN_RHS")
             if not result["ready"]:
                 need(not self.predictions and not self.current, "NO_PARTIAL_PUBLICATION_AS_WARMUP")
+                need(self.physical_verifier is None and "physical_refinement" not in result,
+                     "NO_PARTIAL_PHYSICAL_REFINEMENT_AS_WARMUP")
                 return None
             receipt = self.publication(directory, result)
             receipt["verifier"] = fingerprint(Path(__file__))
@@ -709,11 +827,12 @@ def identify(receipt):
     return receipt
 
 
-def seal_receipt(path, receipt, run_root):
-    from storage_budget import StorageBudget, MAX_RECORD_BYTES
+def seal_receipt(path, receipt, run_root=None, evidence_root=None):
+    from storage_budget import budget_for_case, MAX_RECORD_BYTES
     encoded = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode()
     need(len(encoded) <= MAX_RECORD_BYTES, "RECEIPT_EXCEEDS_RESERVED_RECORD")
-    StorageBudget(run_root).check(next_bytes=len(encoded), inflight_bytes=MAX_RECORD_BYTES)
+    budget_for_case(path.parent.parent.parent, run_root=run_root, evidence_root=evidence_root).check(
+        next_bytes=len(encoded), inflight_bytes=MAX_RECORD_BYTES)
     with path.open("xb") as output:
         output.write(encoded)
         output.flush()
@@ -725,7 +844,8 @@ def seal_receipt(path, receipt, run_root):
         os.close(descriptor)
 class ReceiptSession:
     """A process-local proof state; failures latch, restarts replay original evidence."""
-    def __init__(self):
+    def __init__(self, run_root=None, evidence_root=None):
+        self.run_root, self.evidence_root = run_root, evidence_root
         self.verifier = None
         self.attempt = None
         self.failed = None
@@ -745,6 +865,9 @@ class ReceiptSession:
                 self.verifier, self.attempt = SourceVerifier(epoch), attempt
             need(self.attempt == attempt and (epoch is None or epoch == self.verifier.runtime_epoch or self.verifier.tick == -1), "UNCHANGED_PROOF_SESSION_IDENTITY")
             verifier = self.verifier
+            archive_started = time.monotonic()
+            archive_inputs = source_archive.prepare_runtime_prefix(attempt, tick, self.run_root, self.evidence_root)
+            archive_elapsed = time.monotonic() - archive_started
             need(type(tick) is int and tick > verifier.tick and frame.name == f"frame_{tick}", "NO_REPLAYED_OR_STALE_FRAME_REQUEST")
             for path, old in self.immutable.items():
                 stat = Path(path).stat()
@@ -764,14 +887,20 @@ class ReceiptSession:
             self.harness_prefix = digest.hexdigest()
             receipt["actual_harness_prefix"] = dict(path=str(attempt / "source_frames.jsonl"),
                 bytes=prefix_bytes, sha256=self.harness_prefix, records=tick+1)
-            for identity in verifier.inputs:
+            if archive_inputs:
+                existing = {identity["path"] for identity in receipt["inputs"]}
+                receipt["inputs"].extend(identity for identity in archive_inputs if identity["path"] not in existing)
+                receipt["source_archive_profile"] = source_archive.RUNTIME_PROFILE
+                receipt["source_archive_wallclock_s"] = archive_elapsed
+            for identity in receipt["inputs"]:
                 path = identity["path"]
                 if path not in self.immutable:
                     stat = Path(path).stat()
                     self.immutable[path] = stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns
             receipt["verifier_dependencies"] = [fingerprint(path) for path in sorted({
                 Path(module.__file__).resolve() for module in list(sys.modules.values()) if getattr(module, "__file__", None)
-                and HERE in Path(module.__file__).resolve().parents and Path(module.__file__).is_file()})]
+                and HERE in Path(module.__file__).resolve().parents and Path(module.__file__).is_file()}
+                | {Path(source_archive.__file__).resolve()})]
         except (ProofRejected, OSError, ValueError, KeyError, TypeError, AssertionError) as error:
             self.failed = str(error)
             receipt = dict(schema="observed_static_source_receipt_v1", validated=False, verified=False,
@@ -780,7 +909,7 @@ class ReceiptSession:
                 qualified_adoption=False, runtime_qualified=False, full_offline_goal_pass=False)
         receipt["verification_wallclock_s"] = time.monotonic() - started
         identify(receipt)
-        seal_receipt(output, receipt, attempt.parent)
+        seal_receipt(output, receipt, self.run_root, self.evidence_root)
         return {k: v for k, v in receipt.items() if k in ("verified", "validated", "deterministic_source_verified",
                 "first_blocker", "reason", "sequence", "counts", "verification_wallclock_s", "artifact_sha256")}
 
@@ -795,9 +924,9 @@ def read_request(connection):
     return json.loads(data)
 
 
-def serve(path):
+def serve(path, run_root=None, evidence_root=None):
     need(not path.exists(), "PROOF_SOCKET_ALREADY_EXISTS")
-    session, stopping = ReceiptSession(), [False]
+    session, stopping = ReceiptSession(run_root, evidence_root), [False]
     previous = signal.signal(signal.SIGTERM, lambda *_: stopping.__setitem__(0, True))
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as server:
@@ -835,10 +964,12 @@ def main():
     parser.add_argument("--frame-directory", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--runtime-epoch", type=int)
+    parser.add_argument("--run-root", type=Path)
+    parser.add_argument("--evidence-root", type=Path)
     args = parser.parse_args()
     if args.serve:
         need(args.frame_directory is None and args.output is None, "SERVER_OR_FRAME_MODE")
-        return serve(args.serve)
+        return serve(args.serve, args.run_root, args.evidence_root)
     need(args.frame_directory is not None and args.output is not None, "FRAME_AND_OUTPUT_REQUIRED")
     request = dict(frame_directory=str(args.frame_directory.resolve()), output=str(args.output.resolve()), runtime_epoch=args.runtime_epoch)
     address = os.environ.get("CONTACT_OBSERVED_STATIC_RECEIPT_SOCKET")
@@ -848,7 +979,7 @@ def main():
             connection.sendall((json.dumps(request) + "\n").encode())
             report = read_request(connection)
     else:
-        report = ReceiptSession().request(request)
+        report = ReceiptSession(args.run_root, args.evidence_root).request(request)
     print(json.dumps(report), flush=True)
     return 0 if report.get("deterministic_source_verified") is True else 2
 

@@ -20,6 +20,16 @@ def model():
     return physical, [4000, 35, .5, .005, .04], dict(mode=0, origin=[0, 0, 0])
 
 
+def recontact_case(single_foot):
+    p, c, motion = model()
+    p[8:11] = [0, 0, 0]
+    p[19] += 1e-6; p[25] += 1e-6
+    if single_foot:
+        p[28] -= 20e-6
+    x = list(map(proof.I, [0, 0, -.22700075, 0, 0, .005, 1, 0, 0, 0, 0, 0, 0]))
+    return x, [14.615, 0, 0, 0], p, c, motion, F(1025), F(1, 1000), [0, 2]
+
+
 class ArithmeticTest(unittest.TestCase):
     def test_fixed_binary_operations_round_outward(self):
         a, b = proof.I(F(1, 3)), proof.I(F(-2, 7), F(4, 9))
@@ -167,6 +177,10 @@ class ContinuousKernelTest(unittest.TestCase):
         report = proof.trajectory(packet)
         self.assertTrue(report['full_model_trajectory_enclosure_proven'])
         self.assertTrue(proof.verify_trajectory(packet, report))
+        report['segments'][0]['hold_index'] = 0.0
+        with self.assertRaisesRegex(proof.Rejected, 'CONTINUOUS_PROOF_RECOMPUTATION_MISMATCH'):
+            proof.verify_trajectory(packet, report)
+        report['segments'][0]['hold_index'] = 0
         report['segments'].pop()
         with self.assertRaises(proof.Rejected): proof.verify_trajectory(packet, report)
 
@@ -226,6 +240,62 @@ class ContinuousKernelTest(unittest.TestCase):
         self.assertLessEqual(proof.I.read(event['time']).hi-proof.I.read(event['time']).lo, proof.EVENT_WIDTH)
         self.assertTrue(set(event['feet']).issubset({1, 3}))
         self.assertTrue(rows[0]['no_earlier_mode_event_proven'])
+
+    def test_single_foot_bracket_callback_reuses_original_bridge(self):
+        args = recontact_case(single_foot=True)
+        _, _, p, _, motion, begin, duration, _ = args
+        legacy_rows, legacy_end, legacy_stop, legacy_event = proof.contact_segment(*args)
+        left, right = F(201283, 1342177280), F(20128301, 134217728000)
+        certificate = dict(method='TEST_STRICT_TAYLOR_SIGNS', query_count=127)
+        calls = []
+
+        def bracket(step, modes, crossing, lo, hi):
+            calls.append((lo, hi))
+            self.assertEqual(crossing, [1])
+            self.assertEqual(modes, ['POSITIVE', 'NONE', 'POSITIVE', 'NONE'])
+            left_gaps = proof.geometry(proof.taylor_value(step, proof.I(left)), p, motion)[2]
+            right_gaps = proof.geometry(proof.taylor_value(step, proof.I(right)), p, motion)[2]
+            self.assertGreater(left_gaps[1][2].lo, 0)
+            self.assertLessEqual(right_gaps[1][2].hi, 0)
+            return left, right, certificate
+
+        rows, end, stop, event = proof.contact_segment(*args, tighten_recontact_bracket=True, root_bracket=bracket)
+        self.assertEqual(calls, [(F(0), duration)])
+        self.assertEqual(stop, begin+right)
+        self.assertEqual(stop, legacy_stop)
+        self.assertEqual(event, dict(legacy_event, newton_isolation=certificate))
+        self.assertEqual(rows, legacy_rows[:-1]+[dict(legacy_rows[-1], event=event)])
+        self.assertEqual(proof.encoded(end), proof.encoded(legacy_end))
+
+    def test_root_bracket_is_ignored_for_multiple_crossings(self):
+        args = recontact_case(single_foot=False)
+        legacy_rows, legacy_end, legacy_stop, legacy_event = proof.contact_segment(*args)
+        self.assertEqual(legacy_event['feet'], [1, 3])
+
+        def bracket(*args):
+            self.fail('A multi-foot event must use the original bracket')
+
+        rows, end, stop, event = proof.contact_segment(*args, root_bracket=bracket)
+        self.assertEqual((rows, proof.encoded(end), stop, event),
+                         (legacy_rows, proof.encoded(legacy_end), legacy_stop, legacy_event))
+
+    def test_single_foot_callback_rejects_invalid_brackets_and_query_counts(self):
+        args = recontact_case(single_foot=True)
+        left, right = F(201283, 1342177280), F(20128301, 134217728000)
+        cases = [
+            (float(left), right, {'query_count': 1}, 'CONTACT_ROOT_BRACKET_INVALID'),
+            (right, left, {'query_count': 1}, 'CONTACT_ROOT_BRACKET_INVALID'),
+            (left, left, {'query_count': 1}, 'CONTACT_ROOT_BRACKET_INVALID'),
+            (-right, -left, {'query_count': 1}, 'CONTACT_ROOT_BRACKET_INVALID'),
+            (args[6]+left, args[6]+right, {'query_count': 1}, 'CONTACT_ROOT_BRACKET_INVALID'),
+            (left, left+proof.EVENT_WIDTH, {'query_count': 1}, 'INHERITED_ROOT_EXCEEDS_ORIGINAL_ACCEPTANCE_WIDTH'),
+        ]
+        cases.extend((left, right, {'query_count': count}, 'REGISTERED_ROOT_ITERATION_LIMIT')
+                     for count in (0, -1, 128, True, 1.0, None))
+        for lo, hi, certificate, reason in cases:
+            with self.subTest(lo=lo, hi=hi, certificate=certificate):
+                with self.assertRaisesRegex(proof.Rejected, reason):
+                    proof.contact_segment(*args, root_bracket=lambda *_: (lo, hi, certificate))
 
 
 if __name__ == '__main__': unittest.main()

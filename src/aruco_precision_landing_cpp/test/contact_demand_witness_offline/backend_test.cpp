@@ -59,29 +59,37 @@ TEST(DemandBackend,CurrentNativeStrictPointIsNotHiddenByFirstFeasibleProposal)
   Backend b(box_models(),[](int,const std::vector<double> & q) {return proposals(q,{.1,0.},{-.2,0.},{.9,0.});});
   const auto u=b.upper(0,{1.,0.},deadline());ASSERT_TRUE(u.oracle.admitted);EXPECT_EQ(u.numeric,std::vector<double>({.1,0.}));
   const auto l=b.lower(0,{1.,0.},deadline());ASSERT_TRUE(l.admitted)<<l.reason;EXPECT_FALSE(l.phase_called);
-  EXPECT_EQ(l.witness.point,std::vector<double>({.9,0.}));EXPECT_GE(l.witness.value.lo,.9-1e-14);
+  Backend without_native(box_models(),[](int,const std::vector<double> & q) {return proposals(q,{.1,0.},{-.2,0.},{.9,0.},false);});
+  ASSERT_TRUE(without_native.upper(0,{1.,0.},deadline()).oracle.admitted);const auto weaker=without_native.lower(0,{1.,0.},deadline());ASSERT_TRUE(weaker.admitted);
+  EXPECT_EQ(l.witness.kind,"POINT");EXPECT_GT(l.witness.value.lo,weaker.witness.value.hi);EXPECT_GE(l.witness.value.lo,.9-1e-14);
 }
 TEST(DemandBackend,CertifiedMixWinsOverNominallyLargerButWorseMix)
 {
   int calls=0;Backend b(box_models(true),[&](int,const std::vector<double> & q) {
     if(++calls==1) {return proposals(q,{-1e-12,0.},{},{},false,true);}
-    return proposals(q,{9e-10,1.},{1e-12,.9},{},false,true);
+    return proposals(q,{9e-10,1.},{1e-12,1.-1e-10},{},false,true);
   });
   ASSERT_TRUE(b.upper(0,{1.,0.},deadline()).oracle.admitted);ASSERT_TRUE(b.lower(0,{1.,0.},deadline()).admitted);
   ASSERT_TRUE(b.upper(0,{0.,1.},deadline()).oracle.admitted);const auto l=b.lower(0,{0.,1.},deadline());ASSERT_TRUE(l.admitted)<<l.reason;
-  EXPECT_FALSE(l.phase_called);EXPECT_EQ(l.bound_raw,std::vector<double>({1e-12,.9}));EXPECT_EQ(l.witness.kind,"MIX");EXPECT_GT(l.witness.value.lo,.4);
+  EXPECT_TRUE(l.phase_called);EXPECT_EQ(l.bound_raw,std::vector<double>({1e-12,1.-1e-10}));EXPECT_EQ(l.witness.kind,"MIX");EXPECT_GT(l.witness.value.lo,.99);
 }
 TEST(DemandBackend,UnexecutedNativePrimalCannotEnterWitnessPool)
 {
-  Backend b(box_models(),[](int,const std::vector<double> & q) {return proposals(q,{.1,0.},{},{.9,0.},false);});
-  ASSERT_TRUE(b.upper(0,{1.,0.},deadline()).oracle.admitted);const auto l=b.lower(0,{1.,0.},deadline());ASSERT_TRUE(l.admitted);
-  EXPECT_EQ(l.bound_raw,std::vector<double>({.1,0.}));EXPECT_LT(l.witness.value.hi,.11);EXPECT_FALSE(l.phase_called);
+  std::vector<std::vector<double>> accepted;
+  for(double ignored:{.9,-.9,std::numeric_limits<double>::infinity()}) {int calls=0;Backend b(box_models(),[&](int,const std::vector<double> & q) {++calls;return proposals(q,{.1,0.},{},{ignored,0.},false);});
+    const auto u=b.upper(0,{1.,0.},deadline());ASSERT_TRUE(u.oracle.admitted);EXPECT_EQ(u.numeric,std::vector<double>({.1,0.}));
+    const auto l=b.lower(0,{1.,0.},deadline());ASSERT_TRUE(l.admitted);EXPECT_FALSE(l.phase_called);EXPECT_EQ(calls,1);accepted.push_back(l.witness.point);}
+  ASSERT_EQ(accepted.size(),3U);EXPECT_EQ(accepted[0],accepted[1]);EXPECT_EQ(accepted[0],accepted[2]);
 }
 TEST(DemandBackend,ExtraInvalidPointsCannotBypassOriginalNumericGate)
 {
-  Backend b(box_models(),[](int,const std::vector<double> & q) {return proposals(q,{.1,0.},{INFINITY,0.},{1.1,0.});});
-  ASSERT_TRUE(b.upper(0,{1.,0.},deadline()).oracle.admitted);const auto l=b.lower(0,{1.,0.},deadline());ASSERT_TRUE(l.admitted);
-  EXPECT_EQ(l.bound_raw,std::vector<double>({.1,0.}));EXPECT_FALSE(l.phase_called);
+  std::vector<std::vector<double>> accepted;
+  for(bool extra:{false,true}) {int calls=0;Backend b(box_models(),[&](int,const std::vector<double> & q) {++calls;
+      return extra?proposals(q,{.1,0.},{INFINITY,0.},{1.1,0.}):proposals(q,{.1,0.},{},{},false);});
+    ASSERT_TRUE(b.upper(0,{1.,0.},deadline()).oracle.admitted);const auto l=b.lower(0,{1.,0.},deadline());ASSERT_TRUE(l.admitted);
+    EXPECT_FALSE(l.phase_called);EXPECT_EQ(calls,1);EXPECT_TRUE(aruco_precision_landing_cpp::square_root_joint_support_offline::strict_point(box_models()[0].problem,l.witness.point,deadline()));
+    accepted.push_back(l.witness.point);}
+  ASSERT_EQ(accepted.size(),2U);EXPECT_EQ(accepted[0],accepted[1]);
 }
 TEST(DemandBackend,AtMostOnePointPerLowerKeepsOriginalCapacity)
 {

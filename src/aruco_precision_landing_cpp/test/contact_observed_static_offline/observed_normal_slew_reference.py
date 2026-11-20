@@ -3,6 +3,7 @@ import argparse
 import json
 import math
 import copy
+from fractions import Fraction as F
 from pathlib import Path
 import mpmath
 
@@ -39,8 +40,8 @@ def transpose(a):
     return list(map(list,zip(*a)))
 
 
-def rotation(q):
-    w,x,y,z=map(scalar,q);n=w*w+x*x+y*y+z*z
+def rotation(q,context=mp):
+    w,x,y,z=map(context.mpf,q);n=w*w+x*x+y*y+z*z
     assert n>0
     return [[1-2*(y*y+z*z)/n,2*(x*y-z*w)/n,2*(x*z+y*w)/n],
             [2*(x*y+z*w)/n,1-2*(x*x+z*z)/n,2*(y*z-x*w)/n],
@@ -236,9 +237,193 @@ def audit_continuous(e,a,holds,requested):
     return len(a['intervals'])
 
 
+def audit_window(e,w):
+    """逐项核旧KKT与显式完整QP恢复；恢复记录必须保留同项原始拒绝。"""
+    full=w.get('candidate_method')=='FULL_QP_RECOVERY'
+    assert w.get('candidate_method') in [None,'FULL_QP_RECOVERY']
+    n=w['N'];assert 3<=n<=18 and w['target']==e['capture']+.05*n
+    assert w['holds']==[.03]+[.05]*(n-1);check_schedule(e,w['holds'],w['target'])
+    matrices=intervals=0
+    if full:
+        old=w['initial_candidate'];assert old['N']==n and not old['valid']
+        assert 'candidate_method' not in old and 'initial_candidate' not in old
+        assert w.get('problem')==old.get('problem')
+        matrices,intervals=audit_window(e,old)
+    if 'problem' not in w:
+        assert not w['valid'];return matrices,intervals
+    assert w['holds']==w['problem']['holds']
+    P,q,A,l,u=problem(e,w['problem']);matrices+=1
+    prefix=[];old=e['previous'].copy()
+    while not full and old[0]>w['problem']['preload'] and len(prefix)<n-3:
+        h=w['holds'][len(prefix)];demand=max(float.fromhex('0x1.0p-1022'),old[0]-3.*h/.05)
+        old=govern(old,demand,h);prefix.append(old[0])
+    assert prefix==w.get('prefix',[])
+    if full and 'x' not in w:
+        assert not w['valid']
+        if w['reason']=='FULL_QP_NOT_SOLVED':
+            attempt=w['qp'];reason=attempt['reason']
+            assert reason in ['QP_SETUP_FAILED','QP_NOT_SOLVED','QP_NUMERICAL_AUDIT_FAILED']
+            if reason!='QP_SETUP_FAILED':
+                assert attempt['iterations']>=0 and math.isfinite(attempt['solve_s']) and attempt['solve_s']>=0
+                assert (attempt['status']==1)==(reason=='QP_NUMERICAL_AUDIT_FAILED')
+        else:assert w['reason']=='QP_NONFINITE'
+    if 'x' in w:
+        x=mp.matrix(w['x']);rows=[3*n-1,3*n,3*n+1]
+        B=mp.matrix([list(A[i,:]) for i in rows]);target=mp.matrix([l[i] for i in rows])
+        for j,v in enumerate(w['prefix']):
+            B=mp.matrix(B.tolist()+[[scalar(1)/30 if k==j else scalar(0) for k in range(n)]])
+            target=mp.matrix(list(target)+[scalar(v)/30])
+        if full:
+            qp=w['qp'];assert qp['status']==1 and qp['x']==w['x'];y=mp.matrix(qp['y']);ax=A*x
+            assert max(0,max(l[i]-ax[i] for i in range(len(l))),max(ax[i]-u[i] for i in range(len(l))))<=scalar(1e-8)
+            assert max(map(abs,P*x+q+A.T*y))<=scalar(1e-8)
+            for i in range(len(l)):
+                if l[i]!=u[i]:assert abs(y[i]*(ax[i]-(u[i] if y[i]>=0 else l[i])))<=scalar(1e-8)
+        else:
+            multipliers=mp.matrix(w['multipliers'])
+            assert max(map(abs,P*x+q+B.T*multipliers))<=scalar(2e-8)
+            assert max(map(abs,B*x-target))<=scalar(2e-8)
+        actual=[];prior=e['previous'].copy();actuator_rejected=False
+        for request,h in zip(w['x'],w['holds']):
+            if not math.isfinite(request) or request<=0:actuator_rejected=True;break
+            prior=govern(prior,request,h);actual.append(prior[0])
+        if w['reason']=='ACTUATOR_REJECTED':assert actuator_rejected
+        if len(actual)==n:
+            assert actual==w['governed_plan'];real=mp.matrix(actual);ax=A*real
+            residual=max(map(abs,B*real-target));middle=min(ax[i]-l[i] for i in range(2*n,3*n-1))
+            close(w['terminal_residual'],residual,2e-10);close(w['minimum_gap_margin'],middle,2e-10)
+            if full:
+                violation=max(0,max(l[i]-ax[i] for i in range(len(l))),max(ax[i]-u[i] for i in range(len(l))))
+                close(w['governed_primal_violation'],violation,2e-10)
+                if w['reason']=='GOVERNED_FULL_QP_REJECTED':assert not w['valid'] and violation>scalar(1e-8)
+                else:assert violation<=scalar(1e-8)
+            if w['reason']=='NO_SUFFICIENT_ENDPOINT_WITNESS':assert residual>scalar(1e-8) or middle<0
+            elif w['reason']!='GOVERNED_FULL_QP_REJECTED':
+                assert w['continuous']['valid'] is w['valid']
+                if not w['valid']:assert w['continuous']['reason']==w['reason']
+    if w['valid']:
+        assert 'x' in w;intervals+=audit_continuous(e,w['continuous'],w['holds'],w['x'])
+    return matrices,intervals
+
+
+def audit_model_exit(e):
+    """模型退出只授原预载请求，独立重建原packet格点必要包络。"""
+    a=e['model_exit'];assert a['schema']=='observed_measured_freeflight_exit_v1' and a['accepted'] is True
+    assert a['reason']=='MEASURED_MODEL_EXIT_CONTACT_NOT_EXCLUDED' and a['time']==e['time']
+    assert e['previous'][1:]==[0.,0.,0.] and e['capture']+.020-1e-10<=e['time']<=e['capture']+.900
+    assert len(e['state'])==len(a['expected_state'])==10 and len(e['omega'])==3
+    model_error=max(max(abs(x-y) for x,y in zip(e['state'],a['expected_state'])),max(map(abs,e['omega'])))
+    assert e['preload_origin_time']==e['time'] and e['model_error']==model_error and model_error>1e-9
+    packet=e['source_identity']['packet'];j=a['source_point']
+    assert j==round((e['time']-packet['origin'])*200) and 0<=j<=200
+    point=packet['points'][j];assert point[0]==j/200.
+    I=iv.mpf;dt=abs(I(e['time'])-I(packet['origin'])-I(point[0]));dl,du=bounds(dt)
+    assert du<=scalar(a['source_time_difference_upper'])<=scalar(1e-10)
+    body=rotation(e['state'][6:10],context=iv);deck=rotation(point[4],context=iv)
+    dv=[I(v)-I(w) for v,w in zip(e['state'][3:6],a['expected_state'][3:6])]
+    outward=sum(deck[k][2]*dv[k] for k in range(3));lo,hi=bounds(outward)
+    assert scalar(a['outward_velocity_residual'][0])<=lo<=hi<=scalar(a['outward_velocity_residual'][1])
+    omega=max(map(abs,e['omega']));assert omega==a['omega_max']
+    assert omega>1e-9 or scalar(a['outward_velocity_residual'][0])>scalar(1e-9)
+    radius_p=I(point[7][0])+I(packet['motion'][0])*I(a['source_time_difference_upper'])
+    angle=I(point[7][2])+I(packet['motion'][2])*I(a['source_time_difference_upper'])
+    theta=min(scalar(2),bounds(angle)[1]);compatible=False
+    assert len(a['feet'])==4
+    for foot,stored in enumerate(a['feet']):
+        arm=[I(e['physical'][17+3*foot+k])-I(e['physical'][8+k]) for k in range(3)]
+        lever=[I(e['state'][k])+sum(body[k][v]*arm[v] for v in range(3))-I(point[1][k]) for k in range(3)]
+        length=sum(abs(v) for v in lever);gap=sum(deck[k][2]*lever[k] for k in range(3));radius=radius_p+I(theta)*length
+        gl,gu=bounds(gap);rl,ru=bounds(radius)
+        assert scalar(stored['gap'][0])<=gl<=gu<=scalar(stored['gap'][1])
+        assert bounds(length)[1]<=scalar(stored['lever_l1_upper'])
+        assert ru<=scalar(stored['radius_upper'])
+        # 独立必要筛查也须未排除；不借任意扩大的记录包络制造通过。
+        compatible=compatible or gl<=ru
+    assert compatible
+
+
+def audit_model_exit_chain(e,previous):
+    """跨实际请求重建预计状态；调用方另须将两侧绑定到真实ADOPT/物理步。"""
+    scopes=('MEASURED_MODEL_EXIT_PRELOAD_REQUEST_ONLY','MEASURED_MODEL_EXIT_POST_REQUEST_ONLY')
+    scope=e['continuation_witness_scope']
+    if scope not in scopes:
+        assert 'model_exit' not in e and 'preload_origin_time' not in e
+        assert previous is None or previous['continuation_witness_scope'] not in scopes
+        if e['mode']=='PRELOAD' and (previous is None or previous['mode']!='PRELOAD') and e['time']<e['target']-1e-10:
+            identity=e['source_identity'];origin=identity['packet']['origin'];mean=identity['world_mean_pva']
+            gap=min(projection(e['state'],e['physical'],mean,origin,e['time'],e['holds'],scalar(0),f)[0] for f in range(4))
+            assert gap<=scalar(2e-12)
+        return
+    assert previous is not None and e['mode'] in ('PRELOAD','MEASURED_NORMAL_DAMPING')
+    assert previous['governed']==e['previous'] and previous['governed'][1:]==[0.,0.,0.]
+    assert abs(scalar(previous['time'])+scalar(previous['hold'])-scalar(e['time']))<=scalar(1e-10)
+    if 'model_exit' in e:
+        assert previous['mode'] in ['SOLVE','TAIL'] and previous['continuation_witness_scope']=='NOMINAL_CONTINUOUS_SOURCE_MEAN_ONLY'
+        expected=e['model_exit']['expected_state'];x=previous['state'];r=rotation(x[6:10]);h=scalar(previous['hold'])
+        assert expected[6:10]==x[6:10]
+        for k in range(3):
+            acceleration=(scalar(previous['physical'][1]) if k==2 else 0)-scalar(previous['governed'][0])/scalar(previous['physical'][0])*r[k][2]
+            close(expected[k],scalar(x[k])+scalar(x[k+3])*h+acceleration*h*h/2,2e-12)
+            close(expected[k+3],scalar(x[k+3])+acceleration*h,2e-12)
+    else:
+        assert previous['continuation_witness_scope']==scope
+        assert e['preload_origin_time']==previous['preload_origin_time']
+        if scope=='MEASURED_MODEL_EXIT_POST_REQUEST_ONLY':
+            assert e['damping_end_s']==previous['damping_end_s']
+
+
+def nominal_foot_points(state,physical,identity,time,*,penetration_band):
+    """按原请求时钟核四足的名义甲板坐标和几何门。"""
+    x,p=list(map(scalar,state)),list(map(scalar,physical));body=rotation(x[6:10])
+    origin=identity['packet']['origin']
+    values,(deck,_)=mean_state(identity['world_mean_pva'],scalar(time)-scalar(origin))
+    assert sum(deck[j][2]*body[j][2] for j in range(3))<scalar(-.5)
+    points=[]
+    for foot in range(4):
+        arm=[p[17+3*foot+k]-p[8+k] for k in range(3)]
+        lever=[x[j]+sum(body[j][k]*arm[k] for k in range(3))-values[j][0] for j in range(3)]
+        point=[sum(deck[j][k]*lever[j] for j in range(3)) for k in range(3)]
+        assert abs(point[0])<=p[29] and abs(point[1])<=p[30] and point[2]>=-scalar(penetration_band), 'UNSAFE_MEASURED_FOOTPRINT_OR_GAP'
+        points.append(point)
+    return points
+
+
+def audit_normal_damping(e):
+    """80位重建允许测量请求；不是接触或完整P可行证书。"""
+    x,p=list(map(scalar,e['state'])),list(map(scalar,e['physical']))
+    r=mp.matrix(rotation(x[6:10]));values,(d,nd)=mean_state(e['source_identity']['world_mean_pva'],
+        scalar(e['time'])-scalar(e['source_identity']['packet']['origin']))
+    d,nd=mp.matrix(d),mp.matrix(nd);n=d[:,2]
+    arm=mp.matrix(p[11:14])-mp.matrix(p[8:11]);w=mp.matrix(e['omega'])
+    cross=mp.matrix([w[1]*arm[2]-w[2]*arm[1],w[2]*arm[0]-w[0]*arm[2],w[0]*arm[1]-w[1]*arm[0]])
+    lever=mp.matrix(x[:3])+r*arm-mp.matrix([values[j][0] for j in range(3)])
+    velocity=mp.matrix(x[3:6])+r*cross-mp.matrix([values[j][1] for j in range(3)])
+    alignment=(n.T*r[:,2])[0];assert alignment<scalar(-.5)
+    gap=(n.T*lever)[0];speed=(n.T*velocity)[0]+(nd[:,2].T*lever)[0]
+    upper=(p[0]*p[1]*d[2,2]+scalar(.1))/alignment
+    raw=p[0]*(p[1]*d[2,2]+64*gap+16*speed+scalar(.1)/p[0])/alignment
+    stored=e['normal_damping'];assert stored['frequency_radps']==8.
+    for key,value in [('center_gap',gap),('center_speed',speed),('preload_upper',upper),('raw_feedback',raw)]:
+        close(stored[key],value,2e-11)
+    request=min(max(stored['raw_feedback'],0.),stored['preload_upper'])
+    assert request>0. and e['raw_plan']==[request] and e['requested']==[request,0.,0.,0.]
+    assert 'continuous' not in e and 'problem' not in e and 'tail_source_identity' not in e
+
+
 def audit_evidence(e):
     assert e['runtime_qualified'] is False and e['uncertainty_set_modified'] is False
-    assert e['reason']=='' and e['continuation_witness_scope']=='NOMINAL_CONTINUOUS_SOURCE_MEAN_ONLY'
+    assert e['reason']==''
+    scope=e['continuation_witness_scope']
+    damped=scope=='MEASURED_MODEL_EXIT_POST_REQUEST_ONLY'
+    measured=damped or scope=='MEASURED_MODEL_EXIT_PRELOAD_REQUEST_ONLY'
+    assert measured or scope=='NOMINAL_CONTINUOUS_SOURCE_MEAN_ONLY'
+    if not measured:assert 'model_exit' not in e and 'preload_origin_time' not in e
+    if measured:
+        assert (e['mode']=='PRELOAD' or damped and e['mode']=='MEASURED_NORMAL_DAMPING')
+        assert e['capture']+.020-1e-10<=e['preload_origin_time']<=e['capture']+.900
+        assert e['preload_origin_time']<=e['time'] and e['time']+e['hold']<=e['capture']+1.+1e-10
+        if damped:assert e['damping_end_s']==e['preload_origin_time']+4./8.
+        if 'model_exit' in e:audit_model_exit(e)
     identity=e['source_identity'];mean=identity['world_mean_pva'];packet=identity['packet']
     reference=identity['continuous_reference']
     assert reference['world_mean_pva']==mean and reference['proof_prefix_sha256']==identity['proof_prefix_sha256']
@@ -251,51 +436,35 @@ def audit_evidence(e):
         values,(d,_,omega,alpha)=mean_state(mean,scalar(point[0]),second=True)
         for j in range(3):close(point[1+j],[v[j] for v in values[:3]])
         close(rotation(point[4]),d);close(point[5],omega);close(point[6],alpha)
-    assert e['mode'] in ['SOLVE','TAIL','PRELOAD'] and 0<=e['selected_foot']<4
+    assert e['mode'] in ['SOLVE','TAIL','PRELOAD','MEASURED_NORMAL_DAMPING'] and 0<=e['selected_foot']<4
+    if measured:nominal_foot_points(e['state'],e['physical'],identity,e['time'],penetration_band=.002)
     assert len(e['holds'])==len(e['raw_plan']) and e['holds'][0]==e['hold']
-    if e['mode']!='PRELOAD':check_schedule(e,e['holds'],e['target'])
+    if e['mode'] in ['SOLVE','TAIL']:check_schedule(e,e['holds'],e['target'])
     else:
         assert len(e['holds'])==1
-        close(e['raw_plan'][0],preload_at(e,0))
+        if e['mode']=='MEASURED_NORMAL_DAMPING':
+            assert damped and e['time']<e['damping_end_s']-1e-10
+            audit_normal_damping(e)
+        else:
+            if damped:assert e['time']>=e['damping_end_s']-1e-10
+            close(e['raw_plan'][0],preload_at(e,0))
     matrices=intervals=0;valid=[]
     assert len(e['window']) in [0,16]
     if e['window']:
         gaps=[projection(e['state'],e['physical'],mean,packet['origin'],e['time'],e['holds'],scalar(0),f)[0] for f in range(4)]
         assert e['selected_foot']==min(range(4),key=gaps.__getitem__)
+    recovering=any(w.get('candidate_method')=='FULL_QP_RECOVERY' for w in e['window'])
+    if recovering:assert all(w.get('candidate_method')=='FULL_QP_RECOVERY' and not w['initial_candidate']['valid'] for w in e['window'])
     for i,w in enumerate(e['window'],3):
-        assert w['N']==i and w['target']==e['capture']+.05*i
-        assert w['holds']==[.03]+[.05]*(i-1)
-        check_schedule(e,w['holds'],w['target'])
-        if 'problem' not in w:continue
-        assert w['holds']==w['problem']['holds']
-        P,q,A,l,u=problem(e,w['problem']);matrices+=1;n=len(w['holds'])
-        prefix=[];old=e['previous'].copy()
-        while old[0]>w['problem']['preload'] and len(prefix)<n-3:
-            h=w['holds'][len(prefix)];demand=max(float.fromhex('0x1.0p-1022'),old[0]-3.*h/.05)
-            old=govern(old,demand,h);prefix.append(old[0])
-        assert prefix==w.get('prefix',[])
-        if 'x' in w:
-            x=mp.matrix(w['x']);rows=[3*n-1,3*n,3*n+1]
-            B=mp.matrix([list(A[i,:]) for i in rows]);target=mp.matrix([l[i] for i in rows])
-            for j,v in enumerate(w['prefix']):
-                B=mp.matrix(B.tolist()+[[scalar(1)/30 if k==j else scalar(0) for k in range(n)]])
-                target=mp.matrix(list(target)+[scalar(v)/30])
-            multipliers=mp.matrix(w['multipliers'])
-            assert max(map(abs,P*x+q+B.T*multipliers))<=scalar(2e-8)
-            assert max(map(abs,B*x-target))<=scalar(2e-8)
-            actual=[];prior=e['previous'].copy();actuator_rejected=False
-            for request,h in zip(w['x'],w['holds']):
-                if not math.isfinite(request) or request<=0:actuator_rejected=True;break
-                prior=govern(prior,request,h);actual.append(prior[0])
-            if w['reason']=='ACTUATOR_REJECTED':assert actuator_rejected
-            if len(actual)==n:
-                assert actual==w['governed_plan'];real=mp.matrix(actual);ax=A*real
-                residual=max(map(abs,B*real-target));middle=min(ax[i]-l[i] for i in range(2*n,3*n-1))
-                close(w['terminal_residual'],residual,2e-10);close(w['minimum_gap_margin'],middle,2e-10)
-                if w['reason']=='NO_SUFFICIENT_ENDPOINT_WITNESS':assert residual>scalar(1e-8) or middle<0
-        if w['valid']:
-            intervals+=audit_continuous(e,w['continuous'],w['holds'],w['x']);valid.append(w['target'])
+        assert w['N']==i
+        count,segments=audit_window(e,w);matrices+=count;intervals+=segments
+        if w['valid']:valid.append(w['target'])
     if e['window']:assert valid and e['target']==min(valid)
+    if 'reused_window_qp' in e:
+        assert e['reused_window_qp'] is True and recovering and e['mode']=='SOLVE'
+        selected=next(w for w in e['window'] if w['valid'])
+        assert all(e[k]==selected[k] for k in ['holds','problem','continuous'])
+        assert all(e[k]==value for k,value in selected['qp'].items())
     if e['mode']=='SOLVE':
         assert e['holds']==e['problem']['holds']
         P,q,A,l,u=problem(e,e['problem']);matrices+=1;x=mp.matrix(e['x']);y=mp.matrix(e['y']);ax=A*x
@@ -304,13 +473,51 @@ def audit_evidence(e):
         for i in range(len(l)):
             if l[i]!=u[i]:assert abs(y[i]*(ax[i]-(u[i] if y[i]>=0 else l[i])))<=scalar(1e-8)
         assert e['raw_plan']==e['x']
-    if e['mode']!='PRELOAD':
+    if e['mode'] in ['SOLVE','TAIL']:
         intervals+=audit_continuous(e,e['continuous'],e['holds'],e['raw_plan'])
     assert e['requested'][0]==e['raw_plan'][0]
     actual=govern(e['previous'],e['requested'][0],e['hold']);assert e['requested'][1:]==[0.,0.,0.] and actual==e['governed']
     return dict(pass_=True,source_nodes=201,matrices=matrices,intervals=intervals,
                 continuous_nominal_witnesses=len(valid),source_mathematics_independently_verified=False,
                 full_functional_pass=False,runtime_qualified=False)
+
+
+def audit_final_cache_hold(a,previous):
+    """80位/精确时间核有限缓存许可；真实ADOPT/owner/Source当前性与13D由外层另绑定。"""
+    assert a['schema']=='observed_final_preload_cache_hold_v1' and a['valid'] is True
+    assert a['new_adoption'] is False and a['source_future_claim'] is False
+    assert a['scope']=='ALREADY_ADOPTED_PRELOAD_CACHE_ONLY_NOT_FUTURE_SOURCE_OR_CONTACT_CERTIFICATE'
+    assert previous['mode']=='PRELOAD' and previous['reason']==''
+    assert previous['continuation_witness_scope']=='MEASURED_MODEL_EXIT_POST_REQUEST_ONLY'
+    audit_evidence(previous)
+    time,capture,end,hold,created=(a[k] for k in ['time','capture','end','hold','cache_time'])
+    assert all(type(v) in (int,float) and math.isfinite(v) for v in [time,capture,end,hold,created])
+    assert hold==.05 and end==capture+1. and abs(time-(capture+.95))<=1e-10
+    assert abs(end-time-.05)<=1e-10 and previous['capture']==capture
+    assert created==previous['time']==a['prior_request_time'] and previous['hold']==.05
+    assert abs(time-(previous['time']+previous['hold']))<=1e-10
+    assert a['prior_mode']=='PRELOAD' and a['preload_origin_time']==previous['preload_origin_time']
+    assert a['damping_end_s']==previous['damping_end_s'] and time>=a['damping_end_s']
+    age=F(end)-F(created)
+    assert 0<=age<=F(.1) and a['maximum_cache_age_s']==.1
+    assert F(a['cache_age_at_end_s'])==age
+    cache=a['cache'];assert cache==previous['governed'] and cache[1:]==[0.,0.,0.] and 0<cache[0]<=30.
+    assert govern(cache,cache[0],hold)==cache
+    identity=a['source_identity'];assert identity==previous['source_identity']
+    packet=identity['packet'];origin=packet['origin']
+    horizon=min(packet['points'][-1][0],*[channel[1] for channel in packet['channels']])
+    assert 0<horizon<=1. and a['source_origin']==origin and a['source_horizon']==horizon
+    assert a['source_end']==origin+horizon and 0<=F(time)-F(origin)<=F(horizon)
+    assert 0<=F(capture+.9)-F(origin)<=F(horizon) and F(end)-F(origin)>F(horizon)
+    state=a['state'];omega=a['omega'];physical=previous['physical']
+    assert len(state)==10 and len(omega)==3 and len(physical)==33
+    assert all(type(v) in (int,float) and math.isfinite(v) for v in state+omega+physical)
+    assert abs(mp.sqrt(sum(scalar(v)**2 for v in state[6:10]))-1)<=scalar(1e-8)
+    assert len(a['feet'])==4
+    for stored,point in zip(a['feet'],nominal_foot_points(state,physical,identity,time,penetration_band=.001)):
+        close(stored,point,2e-12)
+    return dict(pass_=True,cache_hold_permission_only=True,source_future_claim=False,
+        new_adoption=False,full_functional_pass=False,continuous_dwell_certificate=False)
 
 
 def audit_corruptions(original):
@@ -320,6 +527,14 @@ def audit_corruptions(original):
                   'missing_monotone_parent','wrong_actual_command','wrong_target','wrong_window','wrong_primal',
                   'locked_foot','problem_foot','top_holds','continuous_holds','first_hold','appended_preload']
     if original['window']:faults.append('candidate_holds')
+    recovery=next((i for i,w in enumerate(original['window']) if w.get('candidate_method')=='FULL_QP_RECOVERY' and w['valid']),None)
+    if recovery is not None:
+        faults+=['recovery_dual','recovery_raw','recovery_governed','recovery_original_problem','recovery_original_rejection','recovery_method']
+    unsolved=next((i for i,w in enumerate(original['window']) if w['reason']=='FULL_QP_NOT_SOLVED'),None)
+    if unsolved is not None:faults.append('recovery_missing_solve')
+    missing_root=next((i for i,w in enumerate(original['window']) if not w['valid'] and 'continuous' in w),None)
+    if missing_root is not None:faults.append('candidate_missing_continuous')
+    if original.get('reused_window_qp'):faults.append('recovery_solve_identity')
     for fault in faults:
         e=copy.deepcopy(original);n=len(e['problem']['holds'])
         if fault=='matrix':e['problem']['A'][2*n][0]+=.001
@@ -340,9 +555,18 @@ def audit_corruptions(original):
         elif fault=='continuous_holds':e['continuous']['holds'][0]+=.001
         elif fault=='first_hold':e['hold']+=.001
         elif fault=='candidate_holds':e['window'][0]['holds'][0]+=.001
+        elif fault=='recovery_dual':e['window'][recovery]['qp']['y'][0]+=.001
+        elif fault=='recovery_raw':e['window'][recovery]['qp']['x'][0]+=.001
+        elif fault=='recovery_governed':e['window'][recovery]['governed_plan'][0]+=.001
+        elif fault=='recovery_original_problem':e['window'][recovery]['initial_candidate']['problem']['q'][0]+=.001
+        elif fault=='recovery_original_rejection':e['window'][recovery]['initial_candidate']['valid']=True
+        elif fault=='recovery_method':e['window'][recovery]['candidate_method']='UNKNOWN'
+        elif fault=='recovery_missing_solve':e['window'][unsolved].pop('qp')
+        elif fault=='candidate_missing_continuous':e['window'][missing_root].pop('continuous')
+        elif fault=='recovery_solve_identity':e['solve_s']+=.001
         else:e['continuous']['requested_plan'][-1]+=.01
         try:audit_evidence(e)
-        except AssertionError:rejected.append(fault)
+        except (AssertionError,KeyError):rejected.append(fault)
         else:raise AssertionError('failed to reject '+fault)
     return rejected
 

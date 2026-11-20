@@ -283,6 +283,53 @@ TEST(ObservedNormalSlew, ChangedActualCacheAndMeasuredHistoryCannotBorrowAPlan)
   EXPECT_FALSE(controller.request(changed,Eigen::Vector3d::Zero(),source,model,previous,
     frozen_normal_ack::time+.03,frozen_normal_ack::capture,.05,true));
   EXPECT_EQ(controller.evidence().at("reason"),"NOMINAL_HISTORY_MISMATCH");
+  const Eigen::Vector3d measured_omega{.001,0.,0.};
+  changed.position_com_ned_m.z()-=.02;
+  EXPECT_FALSE(controller.request(changed,measured_omega,source,model,previous,
+    frozen_normal_ack::time+.03,frozen_normal_ack::capture,.05,true));
+  EXPECT_EQ(controller.evidence().at("model_exit").at("reason"),"SOURCE_EXCLUDES_CONTACT_GEOMETRY");
+
+  // A measured model exit can only request the original preload with same-grid Source support.
+  changed.orientation_body_frd_to_ned=Eigen::Quaterniond::Identity();
+  changed.position_com_ned_m.z()=model.r_bg_body_m.z()-model.support_points_body_m[0].z()-.0005;
+  const auto shifted_receipt=fixture_receipt(PolynomialMean{},frozen_normal_ack::capture+.001);
+  const auto shifted_packet=observed_static_offline::packet_from_receipt(shifted_receipt);
+  const ContinuousForecast shifted(shifted_receipt,shifted_packet,[](const auto &,std::string *){return true;},
+    continuous_fixture(shifted_receipt));
+  EXPECT_FALSE(controller.request(changed,measured_omega,shifted,model,previous,
+    frozen_normal_ack::time+.03,frozen_normal_ack::capture,.05,true));
+  EXPECT_EQ(controller.evidence().at("model_exit").at("reason"),"MODEL_EXIT_SOURCE_TIME_ALIAS");
+  const auto damping=controller.request(changed,measured_omega,source,model,previous,
+    frozen_normal_ack::time+.03,frozen_normal_ack::capture,.05,true);
+  ASSERT_TRUE(damping)<<controller.evidence().at("reason");
+  EXPECT_EQ(controller.evidence().at("mode"),"MEASURED_NORMAL_DAMPING");
+  EXPECT_EQ(controller.evidence().at("model_exit").at("accepted"),true);
+  EXPECT_LE(damping->collective_thrust_n,model.mass_kg*model.gravity_mps2-.1);
+  const auto cache=controller.evidence().at("governed").get<std::array<double,4>>();
+  const auto final_hold=controller.final_preload_cache_hold(changed,measured_omega,source,model,
+    {cache[0],{cache[1],cache[2],cache[3]}},frozen_normal_ack::time+.03,
+    frozen_normal_ack::capture+.95,frozen_normal_ack::capture,.05,true);
+  EXPECT_EQ(final_hold.at("valid"),false);
+  EXPECT_EQ(final_hold.at("reason"),"NO_SETTLED_PRELOAD_HISTORY");
+}
+
+TEST(ObservedNormalSlew, NoContinuousWitnessLeavesAllSixteenTargetsRejected)
+{
+  const auto receipt=fixture_receipt(PolynomialMean{},frozen_normal_ack::capture);
+  const auto packet=observed_static_offline::packet_from_receipt(receipt);
+  const ContinuousForecast source(receipt,packet,[](const auto &,std::string *){return true;},continuous_fixture(receipt));
+  auto state=ack_state();state.position_com_ned_m.z()-=10.;
+  Controller controller;
+  EXPECT_FALSE(controller.request(state,Eigen::Vector3d::Zero(),source,
+    TerminalNominalModel::synthetic_development_parameters(),ack_previous(),frozen_normal_ack::time,
+    frozen_normal_ack::capture,.03,true));
+  const auto & evidence=controller.evidence();
+  EXPECT_EQ(evidence.at("reason"),"NO_EXPLICIT_REACHABLE_WINDOW");
+  ASSERT_EQ(evidence.at("window").size(),16U);
+  for(const auto & target:evidence.at("window")){
+    EXPECT_FALSE(target.at("valid"));
+    EXPECT_FALSE(target.at("initial_candidate").at("valid"));
+  }
 }
 
 TEST(ObservedNormalSlew, RuntimeDeliveryIsPreservedAndPositiveDelayCannotBorrowAgeZero)
@@ -330,4 +377,78 @@ TEST(ObservedNormalSlew, MissingTouchAndExcessiveImpactSpeedRemainRejected)
   const auto fast=audit_plan(state,model,previous,source,{hover},{.05},1000.02,1000.);
   EXPECT_FALSE(fast.valid);EXPECT_EQ(fast.reason,"CONTINUOUS_FIRST_CONTACT_REJECTED");
 }
+}
+
+namespace aruco_precision_landing_cpp::observed_normal_slew
+{
+TEST(ObservedNormalSlew, CertifiedConsumerKeepsOriginalProofAndLegacyZeroAgeDefault)
+{
+  using namespace observed_static_offline;
+  const auto receipt=fixture_receipt(PolynomialMean{},1005.);
+  const auto legacy=packet_from_receipt(receipt);
+  const auto packet=packet_from_receipt(receipt,ConsumerProfile::kCertifiedHorizon);
+  EXPECT_DOUBLE_EQ(legacy.maximum_transport_age_s,0.);
+  EXPECT_DOUBLE_EQ(packet.maximum_transport_age_s,1.);
+  EXPECT_DOUBLE_EQ(packet.maximum_observation_age_s,1.);
+  auto unchanged=packet;unchanged.maximum_transport_age_s=unchanged.maximum_observation_age_s=0.;
+  EXPECT_EQ(receipt_detail::identity(unchanged),receipt_detail::identity(legacy));
+  const auto identity=receipt_detail::identity(packet);
+  ContactOfflinePredictionValidator validator=[identity](const auto & p,std::string *){
+    return receipt_detail::identity(p)==identity;};
+  EXPECT_THROW(ContinuousForecast(receipt,packet,validator,continuous_fixture(receipt)),std::invalid_argument);
+  const ContinuousForecast continuous(receipt,packet,validator,continuous_fixture(receipt),ConsumerProfile::kCertifiedHorizon);
+  EXPECT_TRUE(continuous.current());EXPECT_NO_THROW(continuous.at(1005.9));
+  EXPECT_THROW(continuous.at(std::nextafter(1006.,INFINITY)),std::invalid_argument);
+  auto forged=packet;forged.receive_time_s+=.05;
+  EXPECT_THROW(ContinuousForecast(receipt,forged,validator,continuous_fixture(receipt),ConsumerProfile::kCertifiedHorizon),std::invalid_argument);
+  ReceiptLoader loader(1);EXPECT_THROW(loader.authorize_continuity(receipt),std::runtime_error);
+  EXPECT_THROW(loader.pin(receipt),std::runtime_error);
+}
+
+TEST(ObservedNormalSlew, CertifiedForecastRetainsFullOldGridAndUsesActualCurrentAnchor)
+{
+  using namespace observed_static_offline;
+  auto receipt=fixture_receipt(PolynomialMean{},1005.05);receipt["sequence"]=101;
+  const Json frame={{"tick",101},{"origin",1005.05}};
+  const auto state=initial();const auto model=TerminalNominalModel::synthetic_development_parameters();
+  const TerminalNominalControl previous{model.mass_kg*model.gravity_mps2,Eigen::Vector3d::Zero()};
+  const ContactObservedClockGrid grid{1000.,101,103};const double now=1000.+.05*103;
+  const auto input=forecast(frame,receipt,state,previous,model,1,grid,now);
+  const auto & f=input.forecast;
+  ASSERT_EQ(f.packet.points.size(),201U);ASSERT_EQ(f.request.trajectory.nodes.size(),21U);
+  EXPECT_DOUBLE_EQ(f.packet.origin_time_s,1005.05);EXPECT_DOUBLE_EQ(f.packet.receive_time_s,1005.05);
+  EXPECT_DOUBLE_EQ(f.request.trajectory.source_time_s,1005.05);
+  EXPECT_DOUBLE_EQ(f.request.trajectory.evaluation_time_s,1005.05);
+  EXPECT_EQ(f.request.initial_node_index,2);ASSERT_TRUE(f.request.observed_clock_grid);
+  EXPECT_EQ(f.request.observed_clock_grid->current_tick,103U);
+  ASSERT_EQ(f.points.size(),181U);EXPECT_EQ(f.points.front().point_index,20U);
+  EXPECT_DOUBLE_EQ(f.points.front().time_s,now);EXPECT_DOUBLE_EQ(f.initial.now_s,now);
+  EXPECT_DOUBLE_EQ(f.initial.execution_anchor_time_s,now);EXPECT_EQ(f.initial.point_index,20U);
+  EXPECT_EQ(TerminalNominalModel::pack_control(f.request.previous_control),TerminalNominalModel::pack_control(previous));
+  const auto legacy=packet_from_receipt(receipt);const auto old_identity=receipt_detail::identity(legacy);
+  ContactPredictionGuard old_guard(1,ContactPredictionClock::kSynthetic,ContactPredictionPurpose::kOfflineObservedBounded,{},
+    [old_identity](const auto & p,std::string *){return receipt_detail::identity(p)==old_identity;});
+  ASSERT_EQ(old_guard.ingest(legacy,legacy.receive_time_s),ContactPredictionStatus::kAccepted);
+  EXPECT_NE(old_guard.prepare(f.initial).status,ContactPredictionStatus::kAccepted);
+  const auto new_identity=receipt_detail::identity(f.packet);
+  ContactPredictionGuard continuity_guard(1,ContactPredictionClock::kSynthetic,ContactPredictionPurpose::kOfflineObservedBounded,{},
+    [new_identity](const auto & p,std::string *){return receipt_detail::identity(p)==new_identity;});
+  ASSERT_EQ(continuity_guard.ingest(f.packet,f.packet.receive_time_s),ContactPredictionStatus::kAccepted);
+  EXPECT_EQ(continuity_guard.prepare(f.initial).status,ContactPredictionStatus::kAccepted);
+  auto expired=f.initial;expired.point_index=200;expired.execution_anchor_time_s=expired.interval_begin_s=
+    expired.interval_end_s=std::nextafter(f.packet.origin_time_s+1.,INFINITY);
+  EXPECT_NE(continuity_guard.prepare(expired).status,ContactPredictionStatus::kAccepted);
+
+  EXPECT_THROW(forecast(frame,receipt,state,previous,model,1,ContactObservedClockGrid{1001.,101,103},now),std::runtime_error);
+  EXPECT_THROW(forecast(frame,receipt,state,previous,model,1,ContactObservedClockGrid{1000.,102,103},now),std::runtime_error);
+  EXPECT_THROW(forecast(frame,receipt,state,previous,model,1,grid,std::nextafter(now,INFINITY)),std::runtime_error);
+  EXPECT_THROW(forecast(frame,receipt,state,previous,model,1,ContactObservedClockGrid{1000.,101,121},
+    1000.+.05*121),std::runtime_error);
+  auto changed=receipt;changed["runtime_delivery"]={{"publish_time_s",1005.06},{"receive_time_s",1005.06}};
+  const auto packet=packet_from_receipt(receipt,ConsumerProfile::kCertifiedHorizon);
+  const auto identity=receipt_detail::identity(packet);
+  ContactOfflinePredictionValidator validator=[identity](const auto & p,std::string *){return receipt_detail::identity(p)==identity;};
+  EXPECT_THROW(ContinuousForecast(changed,packet,validator,continuous_fixture(receipt),ConsumerProfile::kCertifiedHorizon),std::invalid_argument);
+}
+
 }

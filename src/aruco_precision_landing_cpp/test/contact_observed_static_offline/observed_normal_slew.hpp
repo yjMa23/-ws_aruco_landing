@@ -1,7 +1,7 @@
 // Copyright 2026 user
 // SPDX-License-Identifier: Apache-2.0
 #pragma once
-#include "aruco_precision_landing_cpp/contact_prediction_guard.hpp"
+#include "window_adapter.hpp"
 #include "aruco_precision_landing_cpp/terminal_nominal_model.hpp"
 #include <nlohmann/json.hpp>
 #include <array>
@@ -73,7 +73,8 @@ public:
   /** @brief 原loader/七字段闭包缺失或拒绝、模型/packet不一致时抛invalid_argument，无来源副作用。 */
   ContinuousForecast(const Json & receipt,const ContactPredictionPacket & packet,
     const ContactOfflinePredictionValidator & validator,
-    const std::function<bool(const Json &)> & continuous_validator={});
+    const std::function<bool(const Json &)> & continuous_validator={},
+    observed_static_offline::ConsumerProfile profile=observed_static_offline::ConsumerProfile::kLegacyZeroAge);
   /** @brief 求原horizon内绝对时刻mean；越界抛invalid_argument，不外推或插值。 */
   MeanState at(double absolute_time) const;
   /** @brief 重新核当前loader身份，拒绝被后续发布替换的packet；异常按false拒绝。 */
@@ -110,7 +111,8 @@ PlanAudit audit_plan(const TerminalNominalState & state,const TerminalNominalPar
 
 /**
  * @brief 原scalar推力/零rate续控的observed连续mean入口，保留原静态入口和全部门。
- * @details ACK只选原16格点中最早充分计划；后续锁定target，短尾独占有序，原actual模型失配拒绝。
+ * @details ACK只选原16格点中最早充分计划；后续锁定target，短尾独占有序。
+ * 原freeflight失配仍拒绝旧模型；测量确认退出且Source未排除接触时，按原有限阻尼再转预载。
  */
 class Controller
 {
@@ -125,6 +127,17 @@ public:
   std::optional<TerminalNominalControl> request(const TerminalNominalState & state,
     const Eigen::Vector3d & omega,const ContinuousForecast & source,const TerminalNominalParameters & model,
     const TerminalNominalControl & previous,double time,double capture,double hold,bool confirmed);
+  /**
+   * @brief 只审计原固定末50ms继续保持已采用PRELOAD缓存，不产生新请求、采用或Source未来证书。
+   * @param state/omega 当前真实允许NED状态/FRD IMU，source仍须覆盖实际当前时刻和Tc+0.9。
+   * @param previous/cache_time 最后真实采用缓存及其原创建时间；time/capture/hold为原绝对秒和50ms。
+   * @param confirmed 原POSITION恢复确认；未测得模型退出、阻尼未结束或Source已过期均拒绝。
+   * @return 含valid/reason及完整身份/几何/原域诊断；异常转为valid=false，无状态或缓存副作用。
+   * @note 新派生年龄上限end-cache_time<=0.10严格比较，不是旧Trace自动提供的年龄证书。
+   */
+  Json final_preload_cache_hold(const TerminalNominalState & state,const Eigen::Vector3d & omega,
+    const ContinuousForecast & source,const TerminalNominalParameters & model,
+    const TerminalNominalControl & previous,double cache_time,double time,double capture,double hold,bool confirmed) const;
   /** @brief 最近完整原始矩阵/KKT/来源/连续计划或拒绝证据，不授runtime/驻留资格。 */
   const Json & evidence() const {return evidence_;}
 private:
@@ -136,5 +149,6 @@ private:
   std::vector<double> tail_,tail_holds_;
   Json tail_source_;
   bool have_history_{false},preload_{false};
+  bool measured_preload_{false};double measured_exit_time_{};
 };
 }

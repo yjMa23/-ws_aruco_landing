@@ -20,3 +20,23 @@ target_link_libraries(demand_witness_test PRIVATE row_cone_support GTest::gtest_
 enable_testing()
 add_test(NAME demand_witness_test COMMAND demand_witness_test)
 add_test(NAME demand_backend_test COMMAND demand_backend_test)
+add_executable(demand_recovery_test recovery_test.cpp)
+target_link_libraries(demand_recovery_test PRIVATE demand_backend GTest::gtest_main nlohmann_json::nlohmann_json)
+target_compile_definitions(demand_recovery_test PRIVATE DEMAND_RECOVERY_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/current_reference_recovery.json")
+add_test(NAME demand_recovery_test COMMAND demand_recovery_test)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME demand_recovery_fraction_test COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/test_recovery_fraction.py")
+
+add_executable(demand_point_ray_test point_ray_test.cpp)
+target_link_libraries(demand_point_ray_test PRIVATE demand_backend GTest::gtest_main nlohmann_json::nlohmann_json)
+target_compile_definitions(demand_point_ray_test PRIVATE
+  POINT_RAY_FIXTURE="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/current_point_ray.json"
+  POINT_RAY_REGRESSIONS="${CMAKE_CURRENT_SOURCE_DIR}/fixtures/point_ray_regressions.json")
+add_test(NAME demand_point_ray_test COMMAND demand_point_ray_test)
+set_tests_properties(demand_point_ray_test PROPERTIES FIXTURES_SETUP demand_point_ray_records
+  ENVIRONMENT "POINT_RAY_RECORDS=${CMAKE_CURRENT_BINARY_DIR}/point_ray_records.jsonl")
+add_test(NAME demand_point_ray_fraction_test COMMAND ${Python3_EXECUTABLE}
+  "${CMAKE_CURRENT_SOURCE_DIR}/verify_point_ray.py" --records "${CMAKE_CURRENT_BINARY_DIR}/point_ray_records.jsonl"
+  --output "${CMAKE_CURRENT_BINARY_DIR}/point_ray_fraction.json")
+set_tests_properties(demand_point_ray_fraction_test PROPERTIES FIXTURES_REQUIRED demand_point_ray_records)
+add_test(NAME demand_point_ray_fraction_unit COMMAND ${Python3_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/test_point_ray_fraction.py")

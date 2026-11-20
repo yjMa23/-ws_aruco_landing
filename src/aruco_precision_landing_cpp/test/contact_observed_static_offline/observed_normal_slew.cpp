@@ -131,7 +131,7 @@ Problem assemble(const TerminalNominalState & state,const TerminalNominalParamet
 
 ContinuousForecast::ContinuousForecast(const Json & receipt,const ContactPredictionPacket & packet,
   const ContactOfflinePredictionValidator & validator,
-  const std::function<bool(const Json &)> & continuous_validator):packet_(packet),validator_(validator),
+  const std::function<bool(const Json &)> & continuous_validator,observed_static_offline::ConsumerProfile profile):packet_(packet),validator_(validator),
   continuous_validator_(continuous_validator)
 {
   for(const char * key:{"epoch","sequence","origin_s","observation_time_s","world_mean_pva",
@@ -140,7 +140,7 @@ ContinuousForecast::ContinuousForecast(const Json & receipt,const ContactPredict
   try{reference_valid=continuous_validator_&&continuous_validator_(reference_);}catch(...){reference_valid=false;}
   require(reference_valid,"CONTINUOUS_REFERENCE_IDENTITY_REJECTED");
   require(bool(validator_)&&current(),"SOURCE_VALIDATOR_REJECTED");
-  const auto original=observed_static_offline::packet_from_receipt(receipt);
+  const auto original=observed_static_offline::packet_from_receipt(receipt,profile);
   require(observed_static_offline::receipt_detail::identity(packet_)==
     observed_static_offline::receipt_detail::identity(original),"CONTINUOUS_PACKET_RECEIPT_MISMATCH");
   ContactPredictionGuard guard(packet_.epoch,ContactPredictionClock::kSynthetic,
@@ -413,14 +413,16 @@ bool solve(const Problem & p,Json & evidence,std::vector<double> & plan)
 }
 
 Json candidate(const TerminalNominalState & state,const TerminalNominalParameters & model,
-  const TerminalNominalControl & previous,const ContinuousForecast & source,double time,double capture,int n,int foot)
+  const TerminalNominalControl & previous,const ContinuousForecast & source,double time,double capture,int n,int foot,
+  bool full_qp=false)
 {
   std::vector<double> holds(n,period);holds[0]=.03;
   Json out={{"N",n},{"target",capture+period*n},{"valid",false},{"reason","NO_SUFFICIENT_WITNESS"},{"holds",holds}};
+  if(full_qp){out["candidate_method"]="FULL_QP_RECOVERY";}
   try{
     const auto p=assemble(state,model,previous,source.mean(),source.origin(),time,holds,foot);
     out["problem"]=problem_json(p);std::vector<double> prefix;auto prior=previous;
-    while(prior.collective_thrust_n>p.preload&&prefix.size()<std::size_t(n-3)){
+    while(!full_qp&&prior.collective_thrust_n>p.preload&&prefix.size()<std::size_t(n-3)){
       const double dt=holds[prefix.size()];const double demand=std::max(std::numeric_limits<double>::min(),prior.collective_thrust_n-3.*dt/period);
       const auto actual=actual_contact::bounded_actual_position_control(prior,{demand,Eigen::Vector3d::Zero()},dt,true);
       require(bool(actual),"PREFIX_ACTUATOR_REJECTED");prior=*actual;prefix.push_back(actual->collective_thrust_n);
@@ -429,13 +431,19 @@ Json candidate(const TerminalNominalState & state,const TerminalNominalParameter
     const std::array<int,3> rows{3*n-1,3*n,3*n+1};
     for(int i=0;i<3;++i){b.row(i)=p.A.row(rows[i]);value[i]=p.lower[rows[i]];}
     for(int i=0;i<int(prefix.size());++i){b(3+i,i)=1./30.;value[3+i]=prefix[i]/30.;}
-    Eigen::MatrixXd system=Eigen::MatrixXd::Zero(n+k,n+k);system.topLeftCorner(n,n)=p.P;
-    system.topRightCorner(n,k)=b.transpose();system.bottomLeftCorner(k,n)=b;
-    Eigen::VectorXd rhs(n+k);rhs.head(n)=-p.q;rhs.tail(k)=value;
-    Eigen::ColPivHouseholderQR<Eigen::MatrixXd> qr(system);
-    require(qr.rank()==n+k,"KKT_RANK_DEFICIENT");const Eigen::VectorXd result=qr.solve(rhs);
-    require(result.allFinite(),"KKT_NONFINITE");const Eigen::VectorXd x=result.head(n);
-    out["x"]=vector_json(x);out["multipliers"]=vector_json(result.tail(k));
+    Eigen::VectorXd x;
+    if(full_qp){
+      Json qp;std::vector<double> plan;const bool solved=solve(p,qp,plan);out["qp"]=std::move(qp);
+      require(solved,"FULL_QP_NOT_SOLVED");x=Eigen::Map<const Eigen::VectorXd>(plan.data(),n);
+    }else{
+      Eigen::MatrixXd system=Eigen::MatrixXd::Zero(n+k,n+k);system.topLeftCorner(n,n)=p.P;
+      system.topRightCorner(n,k)=b.transpose();system.bottomLeftCorner(k,n)=b;
+      Eigen::VectorXd rhs(n+k);rhs.head(n)=-p.q;rhs.tail(k)=value;
+      Eigen::ColPivHouseholderQR<Eigen::MatrixXd> qr(system);
+      require(qr.rank()==n+k,"KKT_RANK_DEFICIENT");const Eigen::VectorXd result=qr.solve(rhs);
+      require(result.allFinite(),"KKT_NONFINITE");x=result.head(n);out["multipliers"]=vector_json(result.tail(k));
+    }
+    out["x"]=vector_json(x);
     std::vector<double> requests(x.data(),x.data()+n),governed;prior=previous;
     for(int i=0;i<n;++i){const auto u=actual_contact::bounded_actual_position_control(prior,{requests[i],Eigen::Vector3d::Zero()},holds[i],true);
       require(bool(u),"ACTUATOR_REJECTED");prior=*u;governed.push_back(u->collective_thrust_n);}
@@ -443,6 +451,10 @@ Json candidate(const TerminalNominalState & state,const TerminalNominalParameter
     const double residual=(b*real-value).cwiseAbs().maxCoeff();double middle=std::numeric_limits<double>::infinity();
     for(int i=2*n;i<3*n-1;++i){middle=std::min(middle,ax[i]-p.lower[i]);}
     out["terminal_residual"]=residual;out["minimum_gap_margin"]=middle;out["governed_plan"]=governed;
+    if(full_qp){
+      const double violation=std::max({0.,(p.lower-ax).maxCoeff(),(ax-p.upper).maxCoeff()});
+      out["governed_primal_violation"]=violation;require(violation<=1e-8,"GOVERNED_FULL_QP_REJECTED");
+    }
     require(residual<=1e-8&&middle>=0.,"NO_SUFFICIENT_ENDPOINT_WITNESS");
     const auto audit=audit_plan(state,model,previous,source,requests,holds,time,capture);
     out["continuous"]=audit_json(audit);require(audit.valid,audit.reason.c_str());
@@ -450,6 +462,109 @@ Json candidate(const TerminalNominalState & state,const TerminalNominalParameter
   }catch(const std::exception & error){out["reason"]=error.what();}
   return out;
 }
+}
+
+namespace
+{
+/**
+ * @brief 仅以允许测量否定零rate自由流并核原Source接触必要包络，不确认实际接触。
+ * @param expected 上一真实govern命令的freeflight预计；packet节点由当前时间唯一确定。
+ * @return 完整有向诊断，accepted只允许既有PRELOAD请求；不产生Bound、下界或实际采用。
+ */
+Json measured_model_exit(const TerminalNominalState & state,const Eigen::Vector3d & omega,
+  const TerminalNominalState & expected,const TerminalNominalControl & previous,
+  const ContinuousForecast & source,const TerminalNominalParameters & model,double time,double capture)
+{
+  Json out={{"schema","observed_measured_freeflight_exit_v1"},{"accepted",false},{"time",time},
+    {"expected_state",vector_json(TerminalNominalModel::pack_state(expected))}};
+  try{
+    require(previous.body_rate_sp_frd_radps.cwiseAbs().maxCoeff()==0.,"PREVIOUS_HOLD_NOT_ZERO_RATE");
+    require(time>=capture+.020-1e-10&&time<=capture+.900,"MODEL_EXIT_OUTSIDE_ORIGINAL_WINDOW");
+    const auto & packet=source.packet();const double index=(time-source.origin())*200.;
+    require(std::isfinite(index)&&index>=0.&&index<=200.,"MODEL_EXIT_SOURCE_POINT");
+    const auto at=static_cast<std::size_t>(std::llround(index));const auto & point=packet.points.at(at);
+    require(point.mean.relative_time_s==static_cast<double>(at)/200.,"MODEL_EXIT_SOURCE_GRID");
+    const double dt=(I(time)-I(packet.origin_time_s)-I(point.mean.relative_time_s)).magnitude();
+    require(dt<=1e-10,"MODEL_EXIT_SOURCE_TIME_ALIAS");
+    const auto deck=unit_rotation(point.mean.orientation_deck_to_ned),body=unit_rotation(state.orientation_body_frd_to_ned);
+    V dv{};for(int k=0;k<3;++k){dv[k]=I(state.velocity_com_ned_mps[k])-I(expected.velocity_com_ned_mps[k]);}
+    const auto outward=dot_column(deck,2,dv);const double angular=omega.cwiseAbs().maxCoeff();
+    out["source_point"]=at;out["source_time_difference_upper"]=dt;
+    out["outward_velocity_residual"]={outward.lo,outward.hi};out["omega_max"]=angular;
+    require(angular>1e-9||outward.lo>1e-9,"NO_MEASURED_FREEFLIGHT_EXIT");
+    const I position=I(point.error.position_ned_m)+I(packet.deck_motion.speed_mps)*I(dt);
+    const I angle=I(point.error.orientation_rad)+I(packet.deck_motion.angular_speed_radps)*I(dt);
+    out["feet"]=Json::array();bool compatible=false;
+    for(int foot=0;foot<4;++foot){
+      V arm{},lever{};for(int k=0;k<3;++k){arm[k]=I(model.support_points_body_m[foot][k])-I(model.r_bg_body_m[k]);}
+      const auto rotated=product(body,arm);I length;
+      for(int k=0;k<3;++k){lever[k]=I(state.position_com_ned_m[k])+rotated[k]-I(point.mean.position_ned_m[k]);length=length+I(lever[k].magnitude());}
+      // 原SO(3)球与运动界只给必要外筛，不能把外包络相交解释成P内存在性。
+      const auto gap=dot_column(deck,2,lever);const I radius=position+I(std::min(2.,angle.hi))*length;
+      out["feet"].push_back({{"gap",{gap.lo,gap.hi}},{"radius_upper",radius.hi},{"lever_l1_upper",length.hi}});
+      compatible=compatible||gap.lo<=radius.hi;
+    }
+    require(compatible,"SOURCE_EXCLUDES_CONTACT_GEOMETRY");out["accepted"]=true;out["reason"]="MEASURED_MODEL_EXIT_CONTACT_NOT_EXCLUDED";
+  }catch(const std::exception & error){out["reason"]=error.what();}
+  return out;
+}
+}
+
+Json Controller::final_preload_cache_hold(const TerminalNominalState & state,const Eigen::Vector3d & omega,
+  const ContinuousForecast & source,const TerminalNominalParameters & model,
+  const TerminalNominalControl & previous,double cache_time,double time,double capture,double hold,bool confirmed) const
+{
+  const double end=capture+1.;
+  Json out={{"schema","observed_final_preload_cache_hold_v1"},{"valid",false},{"reason",""},
+    {"time",time},{"capture",capture},{"hold",hold},{"end",end},{"cache_time",cache_time},
+    {"maximum_cache_age_s",2.*period},{"source_future_claim",false},{"new_adoption",false},
+    {"scope","ALREADY_ADOPTED_PRELOAD_CACHE_ONLY_NOT_FUTURE_SOURCE_OR_CONTACT_CERTIFICATE"}};
+  try{
+    require(confirmed&&source.current()&&TerminalNominalModel::validate_parameters(model)&&
+      TerminalNominalModel::validate_state(state)&&TerminalNominalModel::validate_control(previous)&&omega.allFinite(),
+      "INVALID_FINAL_CACHE_INPUT");
+    require(std::isfinite(cache_time)&&std::isfinite(time)&&std::isfinite(capture)&&capture>=0.&&hold==period&&
+      std::abs(time-(capture+.95))<=1e-10&&std::abs(end-time-period)<=1e-10,
+      "NOT_ORIGINAL_FINAL_50MS");
+    require(have_history_&&preload_&&measured_preload_&&target_&&capture==capture_&&
+      evidence_.at("mode")=="PRELOAD"&&evidence_.at("reason")==""&&
+      evidence_.contains("requested")&&evidence_.contains("governed")&&evidence_.contains("holds")&&
+      time>=measured_exit_time_+4./8.,"NO_SETTLED_PRELOAD_HISTORY");
+    const auto old=TerminalNominalModel::pack_control(previous);
+    require(cache_time==evidence_.at("time").get<double>()&&std::abs(time-expected_at_)<=1e-10&&
+      old==TerminalNominalModel::pack_control(expected_cache_)&&
+      vector_json(old)==evidence_.at("governed"),"FINAL_CACHE_IDENTITY_MISMATCH");
+    // 这是新增的保守年龄限制；不刷新创建时刻，也不把旧creation-gap门当作Trace年龄门。
+    const double age=end-cache_time;
+    require(age>=0.&&age<=2.*period,"FINAL_CACHE_END_AGE_EXCEEDED");out["cache_age_at_end_s"]=age;
+    require(old[0]>0.&&old[0]<=30.&&previous.body_rate_sp_frd_radps.cwiseAbs().maxCoeff()==0.,
+      "FINAL_CACHE_NOT_ZERO_RATE");
+    const auto governed=actual_contact::bounded_actual_position_control(previous,previous,hold,true);
+    require(governed&&TerminalNominalModel::pack_control(*governed)==old,"FINAL_CACHE_ACTUATOR_MISMATCH");
+    // 只求当前与此前Tc+0.9；故意不求H外end，也不产生该时刻的预测或可行下界。
+    const auto deck=source.at(time);source.at(capture+.9);
+    require(end-source.origin()>source.horizon(),"SOURCE_FUTURE_COVERED_USE_NORMAL_REQUEST");
+    require(source.identity()==evidence_.at("source_identity")&&
+      vector_json(TerminalNominalModel::pack_parameters(model))==evidence_.at("physical"),
+      "FINAL_CACHE_SOURCE_OR_MODEL_CHANGED");
+    const auto rotation=state.orientation_body_frd_to_ned.normalized().toRotationMatrix();
+    require(deck.rotation.col(2).dot(rotation.col(2))<-.5,"UNSAFE_THRUST_DIRECTION");
+    out["feet"]=Json::array();
+    for(int foot=0;foot<4;++foot){
+      const Eigen::Vector3d p=deck.rotation.transpose()*(state.position_com_ned_m+
+        rotation*(model.support_points_body_m[foot]-model.r_bg_body_m)-deck.position);
+      require(p.allFinite()&&std::abs(p.x())<=model.deck_half_length_x_m&&
+        std::abs(p.y())<=model.deck_half_width_y_m&&p.z()>=-.001,"INVALID_FINAL_CACHE_FOOTPRINT_OR_GAP");
+      out["feet"].push_back(vector_json(p));
+    }
+    out["state"]=vector_json(TerminalNominalModel::pack_state(state));out["omega"]=vector_json(omega);
+    out["cache"]=vector_json(old);out["source_identity"]=source.identity();
+    out["source_origin"]=source.origin();out["source_horizon"]=source.horizon();out["source_end"]=source.origin()+source.horizon();
+    out["prior_request_time"]=evidence_.at("time");out["prior_mode"]=evidence_.at("mode");
+    out["preload_origin_time"]=measured_exit_time_;out["damping_end_s"]=measured_exit_time_+4./8.;
+    out["valid"]=true;out["reason"]="ALREADY_ADOPTED_FINAL_PRELOAD_CACHE_HOLD_ONLY";
+  }catch(const std::exception & error){out["reason"]=error.what();}
+  return out;
 }
 
 std::optional<TerminalNominalControl> Controller::request(const TerminalNominalState & state,
@@ -482,24 +597,64 @@ std::optional<TerminalNominalControl> Controller::request(const TerminalNominalS
     require((previous.body_rate_sp_frd_radps.cwiseAbs().array()<=.15*(hold/period)).all(),"ZERO_RATE_NOT_REACHABLE");
     e["source_identity"]=source.identity();e["state"]=vector_json(TerminalNominalModel::pack_state(state));
     e["omega"]=vector_json(omega);e["previous"]=vector_json(old);e["physical"]=vector_json(TerminalNominalModel::pack_parameters(model));
+    const Json * recovery=nullptr;
     if(!target_){
       require(gap>0.,"INITIAL_CONTACT_UNSUPPORTED");foot_=selected;
       for(int n=3;n<=18;++n){auto w=candidate(state,model,previous,source,time,capture,n,foot_);
         if(w.at("valid").get<bool>()&&!target_){target_=w.at("target").get<double>();capture_=capture;}
         e["window"].push_back(std::move(w));}
+      // 等式KKT只是充分搜索；全部失败后才求原完整不等式QP，旧候选逐项保留。
+      if(!target_){for(int n=3;n<=18;++n){
+        auto w=candidate(state,model,previous,source,time,capture,n,foot_,true);
+        w["initial_candidate"]=e["window"][n-3];e["window"][n-3]=std::move(w);
+        const auto & recovered=e["window"][n-3];
+        if(recovered.at("valid").get<bool>()&&!target_){
+          target_=recovered.at("target").get<double>();capture_=capture;recovery=&recovered;
+        }
+      }}
       require(bool(target_),"NO_EXPLICIT_REACHABLE_WINDOW");
     }
     require(capture==capture_,"CAPTURE_CHANGED");e["target"]=*target_;e["selected_foot"]=foot_;
     const bool reached=time>=*target_||(have_history_&&tail_.empty()&&std::abs(time-*target_)<=1e-10);
-    const bool post=preload_||reached||gap<=0.;
+    bool post=preload_||reached||gap<=0.;bool measured_exit=false;
     if(!post&&expected_){
       const double error=std::max((TerminalNominalModel::pack_state(state)-TerminalNominalModel::pack_state(*expected_)).cwiseAbs().maxCoeff(),omega.cwiseAbs().maxCoeff());
-      e["model_error"]=error;require(error<=1e-9,"NOMINAL_HISTORY_MISMATCH");
+      e["model_error"]=error;
+      if(error>1e-9){
+        e["model_exit"]=measured_model_exit(state,omega,*expected_,previous,source,model,time,capture);
+        require(e["model_exit"].at("accepted").get<bool>(),"NOMINAL_HISTORY_MISMATCH");post=true;measured_exit=true;
+      }
     }
     std::vector<double> h{hold},plan;
     if(post){
-      e["mode"]="PRELOAD";const double preload=(model.mass_kg*model.gravity_mps2*deck.rotation(2,2)+.1)/alignment;
-      require(std::isfinite(preload)&&preload>0.,"INVALID_PRELOAD");plan={preload};
+      const double preload=(model.mass_kg*model.gravity_mps2*deck.rotation(2,2)+.1)/alignment;
+      require(std::isfinite(preload)&&preload>0.,"INVALID_PRELOAD");
+      e["mode"]="PRELOAD";plan={preload};
+      // 原8rad/s临界阻尼的四个极点时间常数；一次锁存，不延长原Tc+1或Source。
+      const double damping_origin=measured_exit?time:measured_exit_time_;
+      if(measured_exit||measured_preload_){e["damping_end_s"]=damping_origin+4./8.;}
+      if((measured_exit||measured_preload_)&&time<damping_origin+4./8.-1e-10){
+        e["mode"]="MEASURED_NORMAL_DAMPING";
+        const Eigen::Vector3d arm=model.r_bc_body_m-model.r_bg_body_m;
+        const Eigen::Vector3d lever=state.position_com_ned_m+r*arm-deck.position;
+        const double center_gap=deck.rotation.col(2).dot(lever);
+        const double center_speed=deck.rotation.col(2).dot(state.velocity_com_ned_mps+r*omega.cross(arm)-deck.velocity)+
+          deck.rotation_derivative.col(2).dot(lever);
+        const double feedback=model.mass_kg*(model.gravity_mps2*deck.rotation(2,2)+64.*center_gap+16.*center_speed+.1/model.mass_kg)/alignment;
+        require(std::isfinite(preload)&&preload>0.&&std::isfinite(center_gap)&&std::isfinite(center_speed)&&
+          std::isfinite(feedback),"INVALID_NORMAL_DAMPING");
+        // 只修改退出自由飞行后的请求；单边预载上限不代替原实际box/slew。
+        plan={std::clamp(feedback,0.,preload)};
+        e["normal_damping"]={{"center_gap",center_gap},{"center_speed",center_speed},
+          {"raw_feedback",feedback},{"preload_upper",preload},{"frequency_radps",8.}};
+        e["continuation_witness_scope"]="MEASURED_MODEL_EXIT_POST_REQUEST_ONLY";
+      }
+    }else if(recovery&&hold==.03){
+      // Consume the audited QP once when the first actual hold matches its grid exactly.
+      e.update(recovery->at("qp"));e["mode"]="SOLVE";
+      e["problem"]=recovery->at("problem");e["continuous"]=recovery->at("continuous");
+      e["reused_window_qp"]=true;
+      h=recovery->at("holds").get<std::vector<double>>();plan=recovery->at("x").get<std::vector<double>>();
     }else{
       double cursor=time+hold;require(cursor<=*target_+1e-10,"HOLD_CROSSES_TARGET");
       while(cursor<*target_-1e-10){const double dt=std::min(period,*target_-cursor);h.push_back(dt);cursor+=dt;require(h.size()<=18,"HORIZON_TOO_LONG");}
@@ -520,7 +675,11 @@ std::optional<TerminalNominalControl> Controller::request(const TerminalNominalS
     require(bool(governed),"ACTUAL_ACTUATOR_REJECTED");
     e["holds"]=h;e["raw_plan"]=plan;e["requested"]=vector_json(TerminalNominalModel::pack_control(requested));
     e["governed"]=vector_json(TerminalNominalModel::pack_control(*governed));
-    if(post){preload_=true;expected_.reset();tail_.clear();tail_holds_.clear();}
+    if(post){
+      preload_=true;expected_.reset();tail_.clear();tail_holds_.clear();
+      if(measured_exit){measured_preload_=true;measured_exit_time_=time;}
+      if(measured_preload_){e["continuation_witness_scope"]="MEASURED_MODEL_EXIT_POST_REQUEST_ONLY";e["preload_origin_time"]=measured_exit_time_;}
+    }
     else{
       expected_=state;const Eigen::Vector3d acceleration=model.gravity_mps2*Eigen::Vector3d::UnitZ()-governed->collective_thrust_n/model.mass_kg*r.col(2);
       expected_->position_com_ned_m+=state.velocity_com_ned_mps*hold+.5*acceleration*hold*hold;

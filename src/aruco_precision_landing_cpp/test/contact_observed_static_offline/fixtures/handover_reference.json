@@ -1,0 +1,382 @@
+{
+  "scope": "COMPOSED_REAL_API_COMPONENT_DATA_NOT_SOURCE_OR_MISSION",
+  "arguments": {
+    "data": {
+      "entry_information_policy": "observed_entry_information_v1",
+      "epoch": 20260923,
+      "time_origin": 1000.0,
+      "initial_control": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "initial_previous": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "initial_cache_time": 1027.95,
+      "initial_adoption": 0
+    },
+    "events": [
+      {
+        "kind": "ADOPT",
+        "time": 1028.0,
+        "sequence": 1,
+        "producer": "NATIVE_POSITION",
+        "previous": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "u": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ]
+      },
+      {
+        "accepted": true,
+        "adoption_sequence": 1,
+        "cache": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "cache_time": 1028.0,
+        "clock": {
+          "epoch": 20260923,
+          "event_sequence": 9,
+          "now_s": 1028.0,
+          "reset": false
+        },
+        "cycle": 560,
+        "kind": "EARLY_HANDOVER_REQUEST",
+        "observed_mode": 1,
+        "owner": 3,
+        "owner_after": 3,
+        "owner_before": 2,
+        "pending_T": 1028.55,
+        "producer": "NATIVE_POSITION",
+        "request_generation": 1,
+        "request_result": 1,
+        "requested_mode": 2,
+        "schema": "observed_body_handover_request_v1",
+        "task_generation": 1,
+        "terminal_adoption": false,
+        "terminal_output_eligible": false,
+        "time": 1028.0
+      },
+      {
+        "kind": "PLAN",
+        "cycle": 560,
+        "time": 1028.0,
+        "state": 0,
+        "owner": 3,
+        "selected_time": 1028.55,
+        "new_command": null
+      },
+      {
+        "kind": "OBSERVED_ENDPOINT_RESULTS",
+        "time": 1028.0,
+        "endpoints": [
+          {
+            "time": 1028.55,
+            "status": 5,
+            "eligible": true,
+            "solver": true
+          }
+        ]
+      },
+      {
+        "accepted": true,
+        "adoption_sequence": 1,
+        "cache": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "cache_time": 1028.0,
+        "clock": {
+          "epoch": 20260923,
+          "event_sequence": 10,
+          "now_s": 1028.001,
+          "reset": false
+        },
+        "cycle": 560,
+        "feedback_yet": false,
+        "kind": "BODY_REQUEST_ACCEPTED",
+        "observed_mode": 1,
+        "owner_after": 3,
+        "owner_before": 3,
+        "producer": "NATIVE_POSITION",
+        "request_generation": 1,
+        "request_result": 2,
+        "requested_mode": 2,
+        "schema": "observed_body_request_accepted_v1",
+        "task_generation": 1,
+        "terminal_output_eligible": false,
+        "time": 1028.001
+      },
+      {
+        "Source_or_Proposed_path_qualified": false,
+        "adoption_sequence": 1,
+        "cache": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "cache_time": 1028.0,
+        "cycle": 560,
+        "end": 1028.05,
+        "kind": "HANDOVER_HOLD",
+        "mode": "UNQUALIFIED_HANDOVER_HOLD",
+        "old": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "producer": "NATIVE_POSITION",
+        "request_generation": 1,
+        "state": [
+          0.025522840557122877,
+          -0.0046683192994755795,
+          -0.4710993625073756,
+          0.005375939602991702,
+          0.000534389381164137,
+          0.11386021123007535,
+          0.9999987531411938,
+          -0.0015127931411812465,
+          0.000452958375020812,
+          1.2963007755412104e-06
+        ],
+        "task_generation": 1,
+        "time": 1028.0
+      },
+      {
+        "accepted": true,
+        "adoption_sequence": 1,
+        "cache": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "cache_time": 1028.0,
+        "clock": {
+          "epoch": 20260923,
+          "event_sequence": 14,
+          "now_s": 1028.05,
+          "reset": false
+        },
+        "cycle": 561,
+        "feedback": {
+          "control": {
+            "flag_armed": true,
+            "flag_control_acceleration_enabled": false,
+            "flag_control_allocation_enabled": true,
+            "flag_control_altitude_enabled": false,
+            "flag_control_attitude_enabled": false,
+            "flag_control_auto_enabled": false,
+            "flag_control_climb_rate_enabled": false,
+            "flag_control_manual_enabled": false,
+            "flag_control_offboard_enabled": true,
+            "flag_control_position_enabled": false,
+            "flag_control_rates_enabled": true,
+            "flag_control_termination_enabled": false,
+            "flag_control_velocity_enabled": false,
+            "message_version": 0,
+            "timing": {
+              "epoch": 20260923,
+              "receive_sequence": 14,
+              "receive_time_s": 1028.05,
+              "sample_time_s": 1028.049,
+              "source": "synthetic_independent_source",
+              "valid": true
+            }
+          },
+          "status": {
+            "arming_state": 2,
+            "failsafe": false,
+            "message_version": 4,
+            "nav_state": 14,
+            "timing": {
+              "epoch": 20260923,
+              "receive_sequence": 14,
+              "receive_time_s": 1028.05,
+              "sample_time_s": 1028.049,
+              "source": "synthetic_independent_source",
+              "valid": true
+            }
+          }
+        },
+        "kind": "BODY_RATES_FEEDBACK",
+        "observed_mode": 2,
+        "old": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "owner_after": 4,
+        "owner_before": 3,
+        "producer": "NATIVE_POSITION",
+        "request_generation": 1,
+        "request_result": 2,
+        "requested_mode": 2,
+        "schema": "observed_body_rates_feedback_v1",
+        "state": [
+          0.02577662029321009,
+          -0.0046806175411491175,
+          -0.4656522171300182,
+          0.004701535751073349,
+          -0.0010497668825087123,
+          0.10402577746430634,
+          0.9999982326909,
+          -0.001653385439179057,
+          0.0008949463822131487,
+          1.6245087192784354e-06
+        ],
+        "task_generation": 1,
+        "terminal_output_eligible": false,
+        "time": 1028.05
+      },
+      {
+        "kind": "PLAN",
+        "cycle": 561,
+        "time": 1028.05,
+        "state": 1,
+        "owner": 5,
+        "selected_time": 1028.55,
+        "new_command": [
+          12.012122730918584,
+          0.022906724726193775,
+          0.04157343181305989,
+          0.0030357906068921347
+        ]
+      },
+      {
+        "kind": "OBSERVED_ENDPOINT_RESULTS",
+        "time": 1028.05,
+        "endpoints": [
+          {
+            "time": 1028.55,
+            "status": 5,
+            "eligible": true,
+            "solver": true
+          }
+        ]
+      },
+      {
+        "kind": "ADOPT",
+        "time": 1028.05,
+        "sequence": 2,
+        "producer": "TERMINAL",
+        "previous": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ],
+        "u": [
+          12.012122730918584,
+          0.022906724726193775,
+          0.04157343181305989,
+          0.0030357906068921347
+        ]
+      }
+    ],
+    "frames": [
+      {
+        "tick": 560,
+        "origin": 1028.0,
+        "ready": true,
+        "failed": false,
+        "plant_state": [
+          0.025522840557122877,
+          -0.0046683192994755795,
+          -0.4710993625073756,
+          0.005375939602991702,
+          0.000534389381164137,
+          0.11386021123007535,
+          0.9999987531411938,
+          -0.0015127931411812465,
+          0.000452958375020812,
+          1.2963007755412104e-06
+        ],
+        "actual_previous": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ]
+      },
+      {
+        "tick": 561,
+        "origin": 1028.05,
+        "ready": true,
+        "failed": false,
+        "plant_state": [
+          0.02577662029321009,
+          -0.0046806175411491175,
+          -0.4656522171300182,
+          0.004701535751073349,
+          -0.0010497668825087123,
+          0.10402577746430634,
+          0.9999982326909,
+          -0.001653385439179057,
+          0.0008949463822131487,
+          1.6245087192784354e-06
+        ],
+        "actual_previous": [
+          15.01012242257595,
+          -0.005623699631541967,
+          0.017679495736956596,
+          3.7326488381950185e-05
+        ]
+      }
+    ],
+    "publications": [
+      {
+        "epoch": 20260923,
+        "sequence": 560,
+        "origin_s": 1028.0,
+        "observation_time_s": 1028.0
+      },
+      {
+        "epoch": 20260923,
+        "sequence": 561,
+        "origin_s": 1028.05,
+        "observation_time_s": 1028.05
+      }
+    ]
+  },
+  "source_members": [
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/endpoint_recovery_20261107/entry_information_integration_20261109/feedback_logging/actual_owner_events.json",
+      "bytes": 4870,
+      "sha256": "05267f1ed5dc1d5f521791a0d6f4fcc0505039e9c866b456b637af6854390b4c"
+    },
+    {
+      "path": "/home/j/ws_aruco_landing/build/contact_observed_static_20261028/endpoint_recovery_20261107/source_position_refinement_20261109/synthetic_window_z64_retry/early_handover_pipeline/nominal/summary.json",
+      "bytes": 7807,
+      "sha256": "ecb1dca980a92eee3eb7540cd0b72940db2d6262ed944cfdb66d58d1f5c7b3ef"
+    }
+  ],
+  "composition": [
+    "All four new owner event objects copied without changing any key/value from the real extracted OwnerSM probe.",
+    "Two Bound status/target and second current command are copied from the previously executed original Window component.",
+    "A synthetic prior ADOPT bridges the owner probe initial cache at O; the terminal sequence is advanced from that bridge. Neither is claimed as a new mission event.",
+    "PLAN logging after early request uses the actual request owner_after; the original first Window report was captured before the request.",
+    "Frames and publication identity stubs bind saved component clocks/states only; they are not issued Source receipts and cannot qualify Source.",
+    "Held start/end states and previous control are identical to the original actual 50ms 10D component hold; no plant is called here."
+  ]
+}

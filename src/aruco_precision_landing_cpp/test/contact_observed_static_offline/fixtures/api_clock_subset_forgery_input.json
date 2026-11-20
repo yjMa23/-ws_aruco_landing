@@ -1,0 +1,386 @@
+{
+  "data": {
+    "entry_information_policy": "observed_entry_information_v1",
+    "epoch": 20260923,
+    "time_origin": 1000.0,
+    "initial_control": [
+      15.01012242257595,
+      -0.005623699631541967,
+      0.017679495736956596,
+      3.7326488381950185e-05
+    ],
+    "initial_previous": [
+      15.01012242257595,
+      -0.005623699631541967,
+      0.017679495736956596,
+      3.7326488381950185e-05
+    ],
+    "initial_cache_time": 1027.95,
+    "initial_adoption": 0
+  },
+  "events": [
+    {
+      "kind": "ADOPT",
+      "time": 1028.0,
+      "sequence": 1,
+      "producer": "NATIVE_POSITION",
+      "previous": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "u": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ]
+    },
+    {
+      "accepted": true,
+      "adoption_sequence": 1,
+      "cache": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "cache_time": 1028.0,
+      "clock": {
+        "epoch": 20260923,
+        "event_sequence": 9,
+        "now_s": 1028.0,
+        "reset": false
+      },
+      "cycle": 560,
+      "kind": "EARLY_HANDOVER_REQUEST",
+      "observed_mode": 1,
+      "owner": 3,
+      "owner_after": 3,
+      "owner_before": 2,
+      "pending_T": 1028.55,
+      "producer": "NATIVE_POSITION",
+      "request_generation": 1,
+      "request_result": 1,
+      "requested_mode": 2,
+      "schema": "observed_body_handover_request_v1",
+      "task_generation": 1,
+      "terminal_adoption": false,
+      "terminal_output_eligible": false,
+      "time": 1028.0
+    },
+    {
+      "kind": "PLAN",
+      "cycle": 560,
+      "time": 1028.0,
+      "state": 0,
+      "owner": 3,
+      "selected_time": 1028.55,
+      "new_command": null
+    },
+    {
+      "kind": "OBSERVED_ENDPOINT_RESULTS",
+      "time": 1028.0,
+      "endpoints": [
+        {
+          "time": 1028.55,
+          "status": 5,
+          "eligible": true,
+          "solver": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "adoption_sequence": 1,
+      "cache": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "cache_time": 1028.0,
+      "clock": {
+        "epoch": 20260923,
+        "event_sequence": 10,
+        "now_s": 1028.001,
+        "reset": false
+      },
+      "cycle": 560,
+      "feedback_yet": false,
+      "kind": "BODY_REQUEST_ACCEPTED",
+      "observed_mode": 1,
+      "owner_after": 3,
+      "owner_before": 3,
+      "producer": "NATIVE_POSITION",
+      "request_generation": 1,
+      "request_result": 2,
+      "requested_mode": 2,
+      "schema": "observed_body_request_accepted_v1",
+      "task_generation": 1,
+      "terminal_output_eligible": false,
+      "time": 1028.001
+    },
+    {
+      "Source_or_Proposed_path_qualified": false,
+      "adoption_sequence": 1,
+      "cache": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "cache_time": 1028.0,
+      "cycle": 560,
+      "end": 1028.05,
+      "kind": "HANDOVER_HOLD",
+      "mode": "UNQUALIFIED_HANDOVER_HOLD",
+      "old": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "producer": "NATIVE_POSITION",
+      "request_generation": 1,
+      "state": [
+        0.025522840557122877,
+        -0.0046683192994755795,
+        -0.4710993625073756,
+        0.005375939602991702,
+        0.000534389381164137,
+        0.11386021123007535,
+        0.9999987531411938,
+        -0.0015127931411812465,
+        0.000452958375020812,
+        1.2963007755412104e-06
+      ],
+      "task_generation": 1,
+      "time": 1028.0
+    },
+    {
+      "kind": "RECOVERY_BEGIN",
+      "time": 1028.05,
+      "generation": 2,
+      "episode": 1,
+      "z": 0
+    },
+    {
+      "accepted": true,
+      "adoption_sequence": 1,
+      "cache": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "cache_time": 1028.0,
+      "clock": {
+        "epoch": 20260923,
+        "event_sequence": 1,
+        "now_s": 1028.1,
+        "reset": false
+      },
+      "cycle": 562,
+      "kind": "EARLY_HANDOVER_REQUEST",
+      "observed_mode": 1,
+      "owner": 3,
+      "owner_after": 3,
+      "owner_before": 2,
+      "pending_T": 1028.6499999999999,
+      "producer": "NATIVE_POSITION",
+      "request_generation": 2,
+      "request_result": 1,
+      "requested_mode": 2,
+      "schema": "observed_body_handover_request_v1",
+      "task_generation": 2,
+      "terminal_adoption": false,
+      "terminal_output_eligible": false,
+      "time": 1028.1
+    },
+    {
+      "kind": "PLAN",
+      "cycle": 562,
+      "time": 1028.1,
+      "state": 0,
+      "owner": 3,
+      "selected_time": 1028.6499999999999,
+      "new_command": null
+    },
+    {
+      "kind": "OBSERVED_ENDPOINT_RESULTS",
+      "time": 1028.1,
+      "endpoints": [
+        {
+          "time": 1028.6499999999999,
+          "status": 5,
+          "eligible": true,
+          "solver": true
+        }
+      ]
+    },
+    {
+      "accepted": true,
+      "adoption_sequence": 1,
+      "cache": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "cache_time": 1028.0,
+      "clock": {
+        "epoch": 20260923,
+        "event_sequence": 2,
+        "now_s": 1028.1009999999999,
+        "reset": false
+      },
+      "cycle": 562,
+      "feedback_yet": false,
+      "kind": "BODY_REQUEST_ACCEPTED",
+      "observed_mode": 1,
+      "owner_after": 3,
+      "owner_before": 3,
+      "producer": "NATIVE_POSITION",
+      "request_generation": 2,
+      "request_result": 2,
+      "requested_mode": 2,
+      "schema": "observed_body_request_accepted_v1",
+      "task_generation": 2,
+      "terminal_output_eligible": false,
+      "time": 1028.1009999999999
+    },
+    {
+      "Source_or_Proposed_path_qualified": false,
+      "adoption_sequence": 1,
+      "cache": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "cache_time": 1028.0,
+      "cycle": 562,
+      "end": 1028.15,
+      "kind": "HANDOVER_HOLD",
+      "mode": "UNQUALIFIED_HANDOVER_HOLD",
+      "old": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ],
+      "producer": "NATIVE_POSITION",
+      "request_generation": 2,
+      "state": [
+        0.025522840557122877,
+        -0.0046683192994755795,
+        -0.4710993625073756,
+        0.005375939602991702,
+        0.000534389381164137,
+        0.11386021123007535,
+        0.9999987531411938,
+        -0.0015127931411812465,
+        0.000452958375020812,
+        1.2963007755412104e-06
+      ],
+      "task_generation": 2,
+      "time": 1028.1
+    }
+  ],
+  "frames": [
+    {
+      "tick": 560,
+      "origin": 1028.0,
+      "ready": true,
+      "failed": false,
+      "plant_state": [
+        0.025522840557122877,
+        -0.0046683192994755795,
+        -0.4710993625073756,
+        0.005375939602991702,
+        0.000534389381164137,
+        0.11386021123007535,
+        0.9999987531411938,
+        -0.0015127931411812465,
+        0.000452958375020812,
+        1.2963007755412104e-06
+      ],
+      "actual_previous": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ]
+    },
+    {
+      "tick": 561,
+      "origin": 1028.05,
+      "ready": true,
+      "failed": false,
+      "plant_state": [
+        0.02577662029321009,
+        -0.0046806175411491175,
+        -0.4656522171300182,
+        0.004701535751073349,
+        -0.0010497668825087123,
+        0.10402577746430634,
+        0.9999982326909,
+        -0.001653385439179057,
+        0.0008949463822131487,
+        1.6245087192784354e-06
+      ],
+      "actual_previous": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ]
+    },
+    {
+      "tick": 562,
+      "origin": 1028.1,
+      "ready": true,
+      "failed": false,
+      "plant_state": [
+        0.025522840557122877,
+        -0.0046683192994755795,
+        -0.4710993625073756,
+        0.005375939602991702,
+        0.000534389381164137,
+        0.11386021123007535,
+        0.9999987531411938,
+        -0.0015127931411812465,
+        0.000452958375020812,
+        1.2963007755412104e-06
+      ],
+      "actual_previous": [
+        15.01012242257595,
+        -0.005623699631541967,
+        0.017679495736956596,
+        3.7326488381950185e-05
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "epoch": 20260923,
+      "sequence": 560,
+      "origin_s": 1028.0,
+      "observation_time_s": 1028.0
+    },
+    {
+      "epoch": 20260923,
+      "sequence": 561,
+      "origin_s": 1028.05,
+      "observation_time_s": 1028.05
+    },
+    {
+      "epoch": 20260923,
+      "sequence": 562,
+      "origin_s": 1028.1,
+      "observation_time_s": 1028.1
+    }
+  ]
+}

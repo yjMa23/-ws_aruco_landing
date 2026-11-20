@@ -207,3 +207,35 @@ TEST(ContactCandidateRollout, InvalidRoundModeRejectsAndIsRestored)
 }
 }  // namespace
 }  // namespace aruco_precision_landing_cpp
+
+namespace aruco_precision_landing_cpp
+{
+namespace
+{
+TEST(ContactCandidateRollout, ActualExecutionStartIsNotRequiredToRewriteImmutableSourceAnchor)
+{
+  Fixture f(1); const double origin = 1005.05, actual = 1005.1;
+  f.packet.origin_time_s = f.packet.observation_time_s = f.packet.publish_time_s = f.packet.receive_time_s = origin;
+  f.packet.sequence = 2;
+  for (std::size_t k = 0; k < f.packet.points.size(); ++k) {
+    f.packet.points[k].mean.relative_time_s = static_cast<double>(k + 10) / 200.;
+  }
+  auto first = f.packet.points.front(); first.mean.relative_time_s = 0.;
+  f.packet.points.insert(f.packet.points.begin(), first);
+  auto tail = f.packet.points.back(); tail.mean.relative_time_s = 1.;
+  f.packet.points.push_back(tail);
+  for (std::size_t k = 0; k < f.request.points.size(); ++k) {
+    f.request.points[k] = {k == 0 ? actual : origin + static_cast<double>(k + 10) / 200., k + 1};
+  }
+  auto & u = f.request.initial; u.now_s = u.execution_anchor_time_s = u.interval_begin_s = u.interval_end_s = actual;
+  u.point_index = 1; f.request.holds[0].end_s = f.request.points.back().time_s;
+  f.request.terminal_interval_begin_s = f.request.holds[0].end_s;
+  ASSERT_EQ(f.guard.ingest(f.packet, origin), ContactPredictionStatus::kAccepted);
+  u.expected_generation = f.guard.generation(); u.source_sequence = f.packet.sequence;
+  const auto r = f.build(); ASSERT_TRUE(r.plan) << r.coverage.reason;
+  EXPECT_EQ(r.plan->cells.size(), 10u); EXPECT_EQ(r.plan->begin_s, actual);
+  EXPECT_NE(actual, origin + f.packet.points[1].mean.relative_time_s);
+  EXPECT_EQ(f.packet.points[1].mean.relative_time_s, .05);
+}
+}  // namespace
+}  // namespace aruco_precision_landing_cpp

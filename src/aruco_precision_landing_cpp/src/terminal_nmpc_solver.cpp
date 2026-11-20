@@ -1021,7 +1021,12 @@ const char * TerminalNmpcSolver::status_string(TerminalSolveStatus status)
 
 int TerminalNmpcSolver::active_horizon_steps(const TerminalSolveRequest & request)
 {
-  if (request.initial_node_index < 0 || request.initial_node_index > 1 ||
+  const bool observed = request.observed_clock_grid && !request.trajectory.known_synthetic &&
+    request.trajectory.prediction_contract == TerminalSyntheticDeckTrajectory::kObservedBoundedPredictionContract &&
+    contact_observed_grid_start(*request.observed_clock_grid, request.trajectory.source_time_s,
+      request.request_time_s, request.initial_node_index);
+  if ((request.observed_clock_grid && !observed) || request.initial_node_index < 0 ||
+    (request.initial_node_index > 1 && !observed) ||
     (request.initial_node_index != 0 && !request.fixed_terminal_time_s)) {return 0;}
   if (!std::isfinite(request.request_time_s) || request.request_time_s <= 0.0) {return 0;}
   if (!request.fixed_terminal_time_s) {return TerminalNominalModel::kNominalHorizonSteps;}
@@ -1079,7 +1084,7 @@ bool TerminalNmpcSolver::validate_request(
   }
   const auto first = static_cast<std::size_t>(request.initial_node_index);
   // 原synthetic source age门恰为0.05s；选择未来节点不能只检查原Tc的年龄。
-  if (first != 0 && request.request_time_s - request.trajectory.source_time_s >
+  if (!request.observed_clock_grid && first != 0 && request.request_time_s - request.trajectory.source_time_s >
     TerminalNominalModel::kNominalDtS + kRequestTimeToleranceS)
   {
     set_reason(reason, "selected start exceeds frozen 0.05 s source age");
@@ -1087,13 +1092,27 @@ bool TerminalNmpcSolver::validate_request(
   }
   const double expected_start = first == 0 ? request.trajectory.evaluation_time_s :
     request.trajectory.epoch_origin_s + request.trajectory.node_times_s[first];
-  if (std::abs(request.request_time_s - expected_start) >
+  if (!request.observed_clock_grid && std::abs(request.request_time_s - expected_start) >
     kRequestTimeToleranceS)
   {
     set_reason(reason, "request time and selected trajectory start mismatch");
     return false;
   }
-  if (request.fixed_terminal_time_s && std::abs(
+  if (request.observed_clock_grid) {
+    for (std::size_t k = 0; k < request.trajectory.node_times_s.size(); ++k) {
+      if (request.trajectory.node_times_s[k] != static_cast<double>(k) / 20.0) {
+        set_reason(reason, "observed suffix differs from original full coarse grid"); return false;
+      }
+    }
+    const double terminal = request.fixed_terminal_time_s.value_or(
+      request.trajectory.epoch_origin_s + request.trajectory.node_times_s.back());
+    if (!contact_observed_time_covered(
+        request.trajectory.source_time_s,
+        request.trajectory.node_times_s[first + static_cast<std::size_t>(active_steps)],
+        terminal))
+    {set_reason(reason, "observed fixed terminal time exceeds original source clock coverage"); return false;}
+  }
+  if (!request.observed_clock_grid && request.fixed_terminal_time_s && std::abs(
       request.trajectory.epoch_origin_s +
       request.trajectory.node_times_s[first + static_cast<std::size_t>(active_steps)] -
       *request.fixed_terminal_time_s) > kRequestTimeToleranceS)

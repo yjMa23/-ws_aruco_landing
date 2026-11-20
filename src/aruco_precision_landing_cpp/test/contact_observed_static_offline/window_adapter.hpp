@@ -3,12 +3,16 @@
 #pragma once
 #include "sensor_source.hpp"
 #include "aruco_precision_landing_cpp/contact_window_task.hpp"
+#include "aruco_precision_landing_cpp/contact_observed_clock_grid.hpp"
 #include <cstdlib>
 #include <fstream>
 #include <optional>
 
 namespace aruco_precision_landing_cpp::observed_static_offline
 {
+/** @brief legacy保持零年龄；certified仅由原完整receipt授权消费原H，不续期或更改Source。 */
+enum class ConsumerProfile {kLegacyZeroAge,kCertifiedHorizon};
+
 namespace receipt_detail
 {
 inline void need(bool value,const char * reason)
@@ -74,7 +78,8 @@ inline void apply_delivery(ContactPredictionPacket & packet,const Json & deliver
  * @return 明确离线bounded packet；缺失/非法字段抛异常，无控制或plant副作用。
  * @note raw observation序号从0开始，guard packet序号明确映射为tick+1。
  */
-inline ContactPredictionPacket packet_from_receipt(const Json & receipt)
+inline ContactPredictionPacket packet_from_receipt(const Json & receipt,
+  ConsumerProfile profile=ConsumerProfile::kLegacyZeroAge)
 {
   using receipt_detail::need;
   need(receipt.at("verified").get<bool>()&&receipt.at("deterministic_source_verified").get<bool>(),
@@ -101,6 +106,11 @@ inline ContactPredictionPacket packet_from_receipt(const Json & receipt)
     motion.at("angular_speed_radps"),motion.at("angular_acceleration_radps2")};
   const double horizon=receipt.at("trusted_horizon_s");
   need(std::isfinite(horizon)&&horizon>0.&&horizon<=1.,"SOURCE_RECEIPT_HORIZON");
+  need(profile==ConsumerProfile::kLegacyZeroAge||profile==ConsumerProfile::kCertifiedHorizon,
+    "SOURCE_CONSUMER_PROFILE_INVALID");
+  if(profile==ConsumerProfile::kCertifiedHorizon) {
+    p.maximum_transport_age_s=p.maximum_observation_age_s=horizon;
+  }
   for(auto & channel:p.channels) {channel={ContactPredictionScope::kOfflineBoundedContinuous,horizon};}
   const auto & forecast=receipt.at("forecast");need(forecast.size()==201,"SOURCE_RECEIPT_NODE_COUNT");
   for(std::size_t index=0;index<forecast.size();++index) {
@@ -135,7 +145,7 @@ public:
   /** @brief 调用可信reader验证本次完整前缀，只有其成功且字段绑定一致才返回verified=true。 */
   Json verify(const Json & frame)
   {
-    state_->identity.reset();state_->continuous.reset();
+    state_->identity.reset();state_->continuous.reset();state_->derived.reset();
     const auto directory=std::filesystem::absolute(frame.at("journal_directory").get<std::string>());
     const auto output=directory/"receipt.json";const auto log=directory/"receipt_verifier.log";
     Json result={{"verified",false},{"reason","SOURCE_RECEIPT_REJECTED"},{"receipt_path",output.string()}};
@@ -159,6 +169,7 @@ public:
       state_->identity=receipt_detail::identity(packet);
       result["verified"]=true;
     } catch(const std::exception & error) {
+      invalidate();
       const std::string detail=result.value("reason",std::string());
       result["verified"]=false;result["reason"]=detail.empty()?error.what():detail+": "+error.what();
     }
@@ -172,14 +183,36 @@ public:
       "SOURCE_RELEASE_NOT_CURRENT");
     receipt["runtime_delivery"]={{"publish_time_s",publish},{"receive_time_s",receive}};
     const auto released=packet_from_receipt(receipt);
-    state_->identity=receipt_detail::identity(released);return receipt;
+    state_->identity=receipt_detail::identity(released);state_->derived.reset();return receipt;
   }
-  /** @brief 只接受当前已验证immutable packet的全部字段，旧/改写packet不能借用receipt。 */
+  /** @brief 仅为当前已完整验证且原样释放的receipt授权原H消费；未验证输入抛异常。 */
+  void authorize_continuity(const Json & receipt)
+  {
+    receipt_detail::need(state_->identity&&receipt_detail::identity(packet_from_receipt(receipt))==*state_->identity&&
+      state_->continuous&&receipt_detail::continuous_identity(receipt)==*state_->continuous,
+      "SOURCE_CONTINUITY_NOT_VERIFIED");
+    state_->derived=receipt_detail::identity(packet_from_receipt(receipt,ConsumerProfile::kCertifiedHorizon));
+  }
+  /** @brief 首次实际terminal采用后固定第二确认证书身份；不复制命令或授新资格。 */
+  void pin(const Json & receipt)
+  {
+    const auto derived=receipt_detail::identity(packet_from_receipt(receipt,ConsumerProfile::kCertifiedHorizon));
+    receipt_detail::need(state_->derived&&derived==*state_->derived&&state_->continuous&&
+      receipt_detail::continuous_identity(receipt)==*state_->continuous,"SOURCE_PIN_NOT_CURRENT_VERIFIED");
+    state_->pinned=derived;state_->pinned_continuous=state_->continuous;
+  }
+  /** @brief 原恢复/ACK/完成时清除terminal固定身份，不改变最新已验证来源。 */
+  void clear_pin() {state_->pinned.reset();state_->pinned_continuous.reset();}
+  /** @brief 来源失败/epoch或generation重置时撤销全部消费者授权，不降级成H0。 */
+  void invalidate() {state_->identity.reset();state_->derived.reset();state_->continuous.reset();clear_pin();}
+  /** @brief 仅接受最新或实际采用后固定的完整身份；每个派生profile均须原receipt授权。 */
   ContactOfflinePredictionValidator validator() const
   {
     const auto state=state_;
     return [state](const ContactPredictionPacket & packet,std::string * reason) {
-      const bool valid=state->identity&&receipt_detail::identity(packet)==*state->identity;
+      const auto identity=receipt_detail::identity(packet);
+      const bool valid=(state->identity&&identity==*state->identity)||
+        (state->derived&&identity==*state->derived)||(state->pinned&&identity==*state->pinned);
       if(!valid&&reason) {*reason="packet differs from independently verified current bounded receipt";}
       return valid;
     };
@@ -189,12 +222,14 @@ public:
   {
     const auto state=state_;
     return [state](const Json & receipt) {
-      try {return state->continuous&&receipt_detail::continuous_identity(receipt)==*state->continuous;}
+      try {const auto identity=receipt_detail::continuous_identity(receipt);
+        return (state->continuous&&identity==*state->continuous)||
+          (state->pinned_continuous&&identity==*state->pinned_continuous);}
       catch(const std::exception &) {return false;}
     };
   }
 private:
-  struct State {std::uint64_t epoch{};std::optional<Json> identity,continuous;};
+  struct State {std::uint64_t epoch{};std::optional<Json> identity,continuous,derived,pinned,pinned_continuous;};
   std::shared_ptr<State> state_;
 };
 
@@ -205,32 +240,46 @@ private:
  * @return 原21粗节点及201连续集合映射；不读GT、不重置状态、不采用控制。
  */
 inline ContactWindowInput forecast(const Json & frame,const Json & receipt,const TerminalNominalState & state,
-  const TerminalNominalControl & previous,const TerminalNominalParameters & parameters,std::uint64_t generation)
+  const TerminalNominalControl & previous,const TerminalNominalParameters & parameters,std::uint64_t generation,
+  const std::optional<ContactObservedClockGrid> & grid={},double actual_now=std::numeric_limits<double>::quiet_NaN())
 {
-  const auto packet=packet_from_receipt(receipt);
+  const auto packet=packet_from_receipt(receipt,grid?ConsumerProfile::kCertifiedHorizon:ConsumerProfile::kLegacyZeroAge);
+  int offset=0;
+  if(grid) {
+    receipt_detail::need(grid->source_tick<=grid->current_tick&&grid->current_tick-grid->source_tick<20,
+      "SOURCE_CONSUMER_GRID_RANGE");
+    offset=static_cast<int>(grid->current_tick-grid->source_tick);
+    receipt_detail::need(packet.sequence==grid->source_tick+1&&
+      contact_observed_grid_start(*grid,packet.origin_time_s,actual_now,offset),"SOURCE_CONSUMER_GRID_IDENTITY");
+  }
+  const double now=grid?actual_now:packet.receive_time_s;
   receipt_detail::need(receipt.at("sequence")==frame.at("tick")&&receipt.at("origin_s")==frame.at("origin"),
     "SOURCE_FORECAST_RECEIPT_MISMATCH");
   ContactWindowInput out;auto & f=out.forecast;f.packet=packet;auto & r=f.request;
   r.x0=state;r.previous_control=previous;r.parameters=parameters;r.expected_epoch=packet.epoch;
-  r.request_sequence=packet.sequence;r.request_time_s=packet.receive_time_s;
+  r.request_sequence=packet.sequence;r.request_time_s=now;r.initial_node_index=offset;r.observed_clock_grid=grid;
   auto & t=r.trajectory;t.epoch=packet.epoch;t.epoch_origin_s=t.source_time_s=t.evaluation_time_s=packet.origin_time_s;
-  t.evaluation_time_s=packet.receive_time_s;
+  if(!grid) {t.evaluation_time_s=packet.receive_time_s;}
   t.provenance=packet.artifact_id;t.known_synthetic=false;
   t.prediction_contract=TerminalSyntheticDeckTrajectory::kObservedBoundedPredictionContract;
   for(std::size_t k=0;k<packet.points.size();++k) {
-    const auto & mean=packet.points[k].mean;f.points.push_back({packet.origin_time_s+mean.relative_time_s,k});
+    const auto & mean=packet.points[k].mean;
+    if(k>=static_cast<std::size_t>(10*offset)) {
+      f.points.push_back({k==static_cast<std::size_t>(10*offset)?now:packet.origin_time_s+mean.relative_time_s,k});
+    }
     if(k%10!=0) {continue;}
     TerminalDeckNode node;node.position_ned_m=mean.position_ned_m;node.velocity_ned_mps=mean.velocity_ned_mps;
     node.orientation_deck_up_to_ned=mean.orientation_deck_to_ned;
     node.angular_velocity_deck_radps=mean.orientation_deck_to_ned.toRotationMatrix().transpose()*mean.angular_velocity_ned_radps;
     t.node_times_s.push_back(mean.relative_time_s);t.nodes.push_back(node);
-    if(k>0&&mean.relative_time_s<=packet.channels[0].trusted_horizon_s) {
+    if(k>static_cast<std::size_t>(10*offset)&&mean.relative_time_s<=packet.channels[0].trusted_horizon_s) {
       out.terminal_times_s.push_back(packet.origin_time_s+mean.relative_time_s);
     }
   }
   auto & initial=f.initial;initial.clock=packet.clock;initial.epoch=packet.epoch;
   initial.expected_generation=generation;initial.source_sequence=packet.sequence;
-  initial.now_s=initial.execution_anchor_time_s=initial.interval_begin_s=initial.interval_end_s=packet.receive_time_s;
+  initial.now_s=initial.execution_anchor_time_s=initial.interval_begin_s=initial.interval_end_s=now;
+  initial.point_index=10*offset;
   initial.execution.state=state;initial.execution.previous_control=initial.execution.control=previous;
   initial.execution.parameters=parameters;initial.execution.uav_motion={5.,20.,3.,4.};
   initial.execution.uav={.0001,.0001,.0001,.0001};

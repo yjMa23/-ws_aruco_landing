@@ -280,6 +280,22 @@ def verify_commits(events, data, states, adoptions, model_end=1030., failed_tria
     commits = [event for event in events if event['kind'] == 'STRICT_COMMIT']
     accepted = [event for event in commits if event['accepted'] is True]
     need(len(accepted) == len(adoptions), 'STRICT_ADOPT_WITHOUT_ONE_REAL_COMMIT')
+    proposed_sequences = set()
+    for proposed in events:
+        if proposed['kind'] != 'PROPOSED_APPROACH' or proposed.get('committed') is not True: continue
+        adoption, stamp = proposed['adoption'], proposed['now']
+        sequence = adoption['sequence']
+        need(type(sequence) is int and sequence > 0 and adoption['accepted'] is True and
+             type(stamp) in (int, float) and math.isfinite(stamp), 'STRICT_PROPOSED_ADOPTION_IDENTITY')
+        matched = [event for event in accepted if event.get('adoption') == sequence]
+        need(sequence not in proposed_sequences and len(matched) == 1, 'STRICT_PROPOSED_ADOPTION_COMMIT')
+        proposed_sequences.add(sequence); event = matched[0]
+        need(event['producer'] == 'NATIVE_POSITION' and event['actual']['adopted'] == sequence,
+             'STRICT_PROPOSED_ADOPTION_IDENTITY')
+        ball = event.get('terminal_ball')
+        anchor = ball.get('exact_anchor_time') if isinstance(ball, dict) else None
+        need(type(anchor) in (int, float) and math.isfinite(anchor) and anchor == stamp,
+             'STRICT_PROPOSED_EXACT_ANCHOR')
     applied = iter(adoptions); lag = []; terminal = []
     for event in commits:
         need(type(event['accepted']) is bool, 'INVALID_STRICT_COMMIT_ACCEPTANCE_FIELD')
@@ -292,17 +308,29 @@ def verify_commits(events, data, states, adoptions, model_end=1030., failed_tria
              event['complete_commit_wallclock_s'] >= 0, 'INVALID_STRICT_COMMIT_CLOCK')
         identity(requested, cache_at(data, adoptions, requested['time'], requested['adopted']))
         identity(actual, cache_at(data, adoptions, actual['time'], actual['adopted']))
+        ball = event.get('terminal_ball')
+        anchor = ball.get('exact_anchor_time') if isinstance(ball, dict) else None
+        finite_anchor = type(anchor) in (int, float) and math.isfinite(anchor)
+        exact_anchor = finite_anchor and requested['time'] == actual['time'] == gate == anchor
         if not event['accepted']:
             need(event['reason'] and actual['adopted'] == requested['adopted'] and
                  actual['cache_time'] == requested['cache_time'] and actual['producer'] == requested['producer'],
                  'REJECTED_STRICT_COMMIT_CHANGED_CACHE')
             close(actual['cache'], requested['cache'], 0.)
+            if event['reason'] == 'STRICT_COMMIT_PLAN_ANCHOR_STALE':
+                need(type(anchor) in (int, float) and not exact_anchor,
+                     'STRICT_PLAN_ANCHOR_REJECTION_NOT_REPRODUCED')
+                need(not actual['stopped'] and actual['failure'] == '',
+                     'STRICT_PLAN_ANCHOR_REJECTION_IS_PLANT_FAILURE')
+                close(actual['old'], requested['old'], 0.)
             if event['reason'] == 'STRICT_ADOPTION_STATE_UNPROVEN_AT_WALL':
                 need(actual['time'] < gate, 'STRICT_UNPROVEN_WALL_REJECTION_WITHOUT_LAG')
                 need(not actual['stopped'] and actual['failure'] == '',
                      'STRICT_UNPROVEN_WALL_REJECTION_IS_PLANT_FAILURE')
                 close(actual['old'], requested['old'], 0.)
             continue
+        if anchor is not None:
+            need(exact_anchor, 'STRICT_EXACT_PLAN_ANCHOR')
         adoption = next(applied)
         need(gate <= actual['wall_time'], 'STRICT_ACCEPTED_GATE_AFTER_ACTUAL_SAMPLE')
         need(event['reason'] == 'STRICT_COMMIT_ACCEPTED' and actual['failure'] == '' and not actual['stopped'],
@@ -322,12 +350,11 @@ def verify_commits(events, data, states, adoptions, model_end=1030., failed_tria
              np.all(np.abs(candidate-before['cache']) <= np.array([3., .15, .15, .15])*(hold/PERIOD)),
              'STRICT_ACTUAL_REMAINING_HOLD_CONTROL_LIMIT')
         need(adoption['time'] == actual['time'] == gate, 'STRICT_ADOPTION_PRECEDES_WALL_GATE')
-        ball = event.get('terminal_ball')
         if event['producer'] == 'TERMINAL': need(ball is not None, 'STRICT_TERMINAL_EXECUTION_BALL_MISSING')
         if ball is not None:
             center = vector(ball['state'], 10); omega = vector(ball['omega'], 3); radius = vector(ball['radius'], 4)
             need(np.all(radius >= 0), 'INVALID_STRICT_EXECUTION_RADIUS')
-            if event['producer'] == 'TERMINAL':
+            if event['producer'] == 'TERMINAL' or anchor is not None:
                 close(center, requested['state'], 0.); close(omega, requested['omega'], 0.)
                 need(np.array_equal(radius, [.0001]*4), 'STRICT_ORIGINAL_EXECUTION_RADII_CHANGED')
             state = vector(actual['state'], 10)

@@ -1,4 +1,4 @@
-"""明确获准的第4/5次及唯一strict入口的只读证据门；不生成准入凭据或修改账本。"""
+"""明确获准的STATIC恢复及唯一strict入口的只读证据门；不生成凭据或修改账本。"""
 from fractions import Fraction
 from datetime import datetime
 import hashlib
@@ -20,6 +20,10 @@ import proof_io
 HERE = Path(__file__).resolve().parent
 ORIGINAL_LEDGER_SHA256 = '03e563817d841ae92c0a7c8cede9151d787db6a92205df72d999df5f613065a7'
 FOUR_ATTEMPT_LEDGER_SHA256 = '0c24f3522a3416ea62369d09992674a8520e90cb5c50ea26642903b3e695a5e6'
+FIVE_ATTEMPT_LEDGER_SHA256 = '7b11739cd4e0582259cb3e4533c87dd44d194ec7bca536a1075d1ddeffd04802'
+SIX_ATTEMPT_LEDGER_SHA256 = 'ad98031fbcaed98a929b3edfe2b3647ab6db6047bd45294801781236527aa2cd'
+SEVEN_ATTEMPT_LEDGER_SHA256 = '56f37b78b4dde0cf6f44431edccb36a9526f81567b07729effd1dd5b1937ef76'
+RECOVERY_SCOPE = 'USER_APPROVED_STATIC_ENDPOINT_RECOVERY'
 ORIGINAL_CONTINUOUS_PACKET_SHA256 = '57b84a49a1c07789048e77dca837eed8098fb3bda6d44229cdd521d3035ccc7e'
 CONTROLLER_CORRUPTIONS = {'matrix', 'four_foot_constants', 'minimum_foot', 'source_model',
     'interval', 'missing_monotone_parent', 'wrong_actual_command', 'wrong_target', 'wrong_window',
@@ -40,6 +44,123 @@ class Rejected(ValueError):
 
 def need(condition, reason):
     if not condition: raise Rejected(reason)
+
+
+def authorized_evidence_root(root, authorization=None):
+    """Only an explicit recovery receipt may authorize a second canonical storage root."""
+    root = Path(root).resolve(strict=True)
+    if authorization is None or 'evidence_root' not in authorization:
+        return root
+    path = Path(authorization['evidence_root'])
+    need(authorization.get('scope') == RECOVERY_SCOPE and path.is_absolute() and
+         path == path.resolve(strict=True) and path.is_dir(), 'UNAUTHORIZED_OR_NONCANONICAL_EVIDENCE_ROOT')
+    return path
+
+
+
+def recovery_storage_configuration(root, authorization=None):
+    """本次双根反向落点及112GiB只由新恢复预检显式授权；旧配置维持96GiB。"""
+    root = Path(root).resolve(strict=True)
+    evidence = authorized_evidence_root(root, authorization)
+    defaults = dict(persistent_cap_bytes=96*1024**3, scratch_cap_bytes=2*1024**3,
+                    free_floor_bytes=2*1024**3, routed=False,
+                    output_roots={'diagnostic': str(evidence), 'strict': str(root)})
+    if authorization is None or 'storage_routing' not in authorization:
+        need(not authorization or 'scratch_root' not in authorization,
+             'SCRATCH_ROOT_REQUIRES_EXPLICIT_STORAGE_ROUTING')
+        if authorization and authorization.get('scope') == RECOVERY_SCOPE and authorization.get('full_functional_attempts_limit', 0) >= 9:
+            need(authorization.get('persistent_cap_bytes', 96*1024**3) == 96*1024**3,
+                 'RECOVERY_CAP_REQUIRES_EXPLICIT_STORAGE_ROUTING')
+        return defaults
+    attempt = authorization.get('full_functional_attempts_limit')
+    verify_recovery_authorization(authorization, attempt)
+    need(attempt >= 9 and authorization['source_prefix_sequence'] >= 390,
+         'RECOVERY_ROUTING_REQUIRES_NEW_ENDPOINT_AUTHORIZATION')
+    routing = authorization['storage_routing']
+    expected = {'diagnostic': str(root), 'strict': str(evidence), 'SOURCE_ONLY': str(evidence)}
+    need(type(routing) is dict and set(routing) == {'schema', 'output_roots'} and
+         routing['schema'] == 'observed_static_recovery_storage_routing_v1' and
+         routing['output_roots'] == expected and authorization.get('run_root') == str(root) and evidence != root and
+         not evidence.is_relative_to(root/'scratch'), 'RECOVERY_STORAGE_ROUTING_ROOTS')
+    for key, size in [('persistent_cap_bytes',112*1024**3), ('scratch_cap_bytes',2*1024**3),
+                      ('free_floor_bytes',2*1024**3)]:
+        need(type(authorization.get(key)) is int and authorization[key] == size,
+             'RECOVERY_STORAGE_ROUTING_CAP_OR_FLOOR')
+    purpose = authorization.get('storage_purpose')
+    need((purpose == 'STATIC_ACCEPTANCE' and authorization.get('status') == 'PASS') or
+         (purpose == 'SOURCE_ONLY' and authorization.get('status') == 'PASS_STORAGE_PREFLIGHT_ONLY' and
+          authorization.get('full_functional_attempt') is False), 'RECOVERY_STORAGE_ROUTING_PURPOSE')
+    result = dict(persistent_cap_bytes=112*1024**3, scratch_cap_bytes=2*1024**3,
+                  free_floor_bytes=2*1024**3, routed=True, output_roots=expected, storage_purpose=purpose)
+    if 'scratch_root' in authorization:
+        path = Path(authorization['scratch_root'])
+        need(path.is_absolute() and path.is_dir() and path == path.resolve(strict=True) and
+             evidence in path.parents and not path.is_relative_to(root),
+             'UNAUTHORIZED_OR_NONCANONICAL_SCRATCH_ROOT')
+        result['scratch_root'] = str(path)
+    return result
+
+
+def authorized_mode_output_root(root, authorization, mode):
+    """返回经本次mode许可的既有根；SOURCE_ONLY不能借用完整任务许可。"""
+    config = recovery_storage_configuration(root, authorization)
+    need(mode in config['output_roots'], 'UNAUTHORIZED_STORAGE_MODE')
+    if config['routed']:
+        need((mode == 'SOURCE_ONLY') == (config['storage_purpose'] == 'SOURCE_ONLY'),
+             'SOURCE_ONLY_AND_FULL_ACCEPTANCE_AUTHORIZATION_MISMATCH')
+    return Path(config['output_roots'][mode])
+
+
+def validate_recovery_storage_command(root, authorization, command, case):
+    """复核已由调用方哈希绑定的同case命令；不创建目录或登记完整任务。"""
+    config = recovery_storage_configuration(root, authorization)
+    need('scratch_root' in config or ('scratch_root' not in command and
+         'CONTACT_OBSERVED_STATIC_SCRATCH_ROOT' not in command.get('environment', {})),
+         'RECOVERY_STORAGE_COMMAND_SCRATCH_IDENTITY')
+    if config['routed']:
+        mode = command.get('mode')
+        target = authorized_mode_output_root(root, authorization, mode)
+        case = Path(case)
+        evidence = authorized_evidence_root(root, authorization)
+        reference = command.get('authorization_preflight', {})
+        preflight = Path(reference['path'])
+        need(preflight == preflight.resolve(strict=True) and preflight.is_relative_to(root) and
+             sha256(preflight) == reference.get('sha256') and read_json(preflight) == authorization,
+             'RECOVERY_STORAGE_COMMAND_PREFLIGHT_IDENTITY')
+        need(command.get('cwd') == str(case) and command.get('run_root') == str(root) and
+             command.get('evidence_root') == str(evidence) and
+             command.get('environment', {}).get('CONTACT_OBSERVED_STATIC_RUN_ROOT') == str(root) and
+             command.get('environment', {}).get('CONTACT_OBSERVED_STATIC_EVIDENCE_ROOT') == str(evidence) and
+             reference.get('status') == authorization['status'] and
+             case == case.resolve(strict=True) and case != target and case.is_relative_to(target) and
+             command.get('full_functional_attempt') is (mode != 'SOURCE_ONLY') and
+             command.get('environment', {}).get('CONTACT_OBSERVED_STATIC_MODE') == mode and
+             command.get('authorization_preflight', {}).get('scope') == authorization['scope'],
+             'RECOVERY_STORAGE_COMMAND_MODE_PATH_OR_PURPOSE')
+        if 'scratch_root' in config or 'scratch_root' in command or 'CONTACT_OBSERVED_STATIC_SCRATCH_ROOT' in command.get('environment', {}):
+            selected = config.get('scratch_root')
+            environment = command.get('environment', {})
+            need(selected is not None and command.get('scratch_root') == selected and
+                 all(environment.get(key) == selected for key in ['TMPDIR', 'TMP', 'TEMP', 'CONTACT_OBSERVED_STATIC_SCRATCH_ROOT']) and
+                 Path(environment.get('CONTACT_OBSERVED_STATIC_RECEIPT_SOCKET', '')).parent == Path(selected) and
+                 not any(case.is_relative_to(path) for path in (root/'scratch', Path(selected))),
+                 'RECOVERY_STORAGE_COMMAND_SCRATCH_IDENTITY')
+    return config
+
+
+def verify_recovery_authorization(value, attempt):
+    """本次持续授权仍逐次绑定新预检和实际账本；旧scope的次数与时钟保持。"""
+    need(value['scope'] == RECOVERY_SCOPE and type(attempt) is int and attempt >= 8 and
+         type(value['authorization_initial_attempts_used']) is int and
+         value['authorization_initial_attempts_used'] == 7 and
+         value['original_seven_ledger_sha256'] == SEVEN_ATTEMPT_LEDGER_SHA256 and
+         type(value['full_functional_attempts_used']) is int and
+         value['full_functional_attempts_used'] == attempt-1 and
+         type(value['full_functional_attempts_limit']) is int and
+         value['full_functional_attempts_limit'] == attempt and
+         type(value['source_prefix_sequence']) is int and value['source_prefix_sequence'] >= 359 and
+         re.fullmatch('[0-9a-f]{64}', value['prior_ledger_sha256']) is not None,
+         'RECOVERY_AUTHORIZATION_INITIAL_LEDGER_ATTEMPT_OR_PREFIX')
 
 
 def sha256(path):
@@ -222,15 +343,87 @@ def check_xml(path, minimum=1, strict=False):
     return len(cases)
 
 
-def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha256, attempt=4):
+def routed_source_evidence_case(root, authorization, receipt_reference):
+    """原根成员沿完整校验；外部只接纳full授权精确绑定的SOURCE_ONLY case。"""
+    root = Path(root).resolve(strict=True)
+    config = recovery_storage_configuration(root, authorization)
+    if not config['routed']:
+        return None
+    receipt = Path(receipt_reference['path'])
+    if receipt.is_relative_to(root):
+        need(authorization.get('source_receipt') == receipt_reference, 'UNBOUND_LOCAL_SOURCE_RECEIPT')
+        check_member(receipt_reference, root)
+        return None
+    need(len(receipt.parents) >= 3 and receipt.is_relative_to(Path(config['output_roots']['SOURCE_ONLY'])),
+         'EXTERNAL_SOURCE_RECEIPT_OUTSIDE_SOURCE_ONLY_ROOT')
+    case = receipt.parents[2]
+    need(authorization.get('source_receipt') == receipt_reference and
+         receipt == case/'source'/('frame_'+str(authorization['source_prefix_sequence']))/'local_receipt.json' and
+         case != Path(config['output_roots']['SOURCE_ONLY']) and
+         case.is_relative_to(Path(config['output_roots']['SOURCE_ONLY'])), 'UNBOUND_EXTERNAL_SOURCE_RECEIPT_CASE')
+    check_member(receipt_reference)
+    command = read_json(case/'command.json')
+    reference = command['authorization_preflight']
+    preflight = Path(reference['path'])
+    need(preflight == preflight.resolve(strict=True) and preflight.is_relative_to(root) and
+         sha256(preflight) == reference.get('sha256'), 'SOURCE_ONLY_PREFLIGHT_IDENTITY_CHANGED')
+    prefix_authorization = read_json(preflight)
+    need(command.get('mode') == 'SOURCE_ONLY', 'EXTERNAL_SOURCE_REQUIRES_SOURCE_ONLY_COMMAND')
+    validate_recovery_storage_command(root, prefix_authorization, command, case)
+    for key in ['authorization_initial_attempts_used','original_seven_ledger_sha256','source_prefix_sequence']:
+        need(prefix_authorization[key] == authorization[key], 'SOURCE_ONLY_PREFIX_AUTHORIZATION_CHANGED: '+key)
+    counters=['full_functional_attempts_used','full_functional_attempts_limit','prior_ledger_sha256']
+    if any(prefix_authorization[key] != authorization[key] for key in counters):
+        # 数学资格保持原身份；新full授权只能在同账本的原字节前缀之后追加。
+        reuse=authorization.get('source_qualification_reuse')
+        need(type(reuse) is dict and reuse.get('schema')=='append_only_source_qualification_reuse_v1',
+             'EXPLICIT_SOURCE_QUALIFICATION_REUSE_REQUIRED')
+        old_ref=reuse.get('original_authorization',{})
+        need(type(old_ref) is dict and old_ref.get('path')==reference['path'] and old_ref.get('sha256')==reference['sha256'] and
+             check_member(old_ref,root)==preflight, 'SOURCE_QUALIFICATION_ORIGINAL_AUTHORIZATION_CHANGED')
+        old_used=prefix_authorization['full_functional_attempts_used'];used=authorization['full_functional_attempts_used']
+        need(type(old_used) is type(used) is int and 7<=old_used<used and
+             prefix_authorization['full_functional_attempts_limit']==old_used+1 and
+             authorization['full_functional_attempts_limit']==used+1,
+             'SOURCE_QUALIFICATION_REUSE_COUNTERS')
+        for key in ['scope','run_root','evidence_root','persistent_cap_bytes','scratch_cap_bytes','free_floor_bytes']:
+            need(prefix_authorization[key]==authorization[key], 'SOURCE_QUALIFICATION_REUSE_SCOPE_CHANGED: '+key)
+        ledger_path=root/'attempts.jsonl'
+        need(ledger_path==ledger_path.resolve(strict=True), 'SOURCE_QUALIFICATION_LEDGER_NOT_CANONICAL')
+        lines=ledger_path.read_bytes().splitlines(keepends=True)
+        need(len(lines) in (used,used+1) and all(line.endswith(b'\n') for line in lines),
+             'SOURCE_QUALIFICATION_APPEND_ONLY_LEDGER_REQUIRED')
+        try:
+            rows=[json.loads(line) for line in lines]
+        except (ValueError,TypeError) as error:
+            raise Rejected('SOURCE_QUALIFICATION_LEDGER_INVALID_JSON') from error
+        need(all(type(row) is dict and type(row.get('attempt')) is int and row['attempt']==i+1 and
+                 row.get('mode')=='diagnostic' and row.get('event')=='registered' for i,row in enumerate(rows)) and
+             hashlib.sha256(b''.join(lines[:old_used])).hexdigest()==prefix_authorization['prior_ledger_sha256'] and
+             hashlib.sha256(b''.join(lines[:used])).hexdigest()==authorization['prior_ledger_sha256'] and
+             hashlib.sha256(b''.join(lines[:7])).hexdigest()==authorization['original_seven_ledger_sha256'],
+             'SOURCE_QUALIFICATION_LEDGER_PREFIX_CHANGED')
+    return case
+
+
+def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha256, attempt=4,
+                         authorization=None):
     """全部成员先验身份与结构通过后才返回冻结身份；失败保持runner未登记。"""
     try:
         root, binary, path = Path(root).resolve(), Path(binary).resolve(), Path(path).resolve(strict=True)
         need(path.is_relative_to(root), 'PREREQUISITES_OUTSIDE_RUN_ROOT')
         value = read_json(path)
-        need(attempt in (4,5), 'UNAUTHORIZED_PREREQUISITE_ATTEMPT')
-        expected_schema = 'observed_static_fourth_prerequisites_v1' if attempt == 4 else 'observed_static_fifth_prerequisites_v1'
-        expected_ledger = ORIGINAL_LEDGER_SHA256 if attempt == 4 else FOUR_ATTEMPT_LEDGER_SHA256
+        recovery = authorization is not None
+        if recovery:
+            verify_recovery_authorization(authorization, attempt)
+            need(value['attempt'] == attempt, 'RECOVERY_PREREQUISITE_ATTEMPT_CHANGED')
+            expected_schema = 'observed_static_endpoint_recovery_prerequisites_v1'
+            expected_ledger = authorization['prior_ledger_sha256']
+        else:
+            need(attempt in (4,5,6,7), 'UNAUTHORIZED_PREREQUISITE_ATTEMPT')
+            expected_schema = 'observed_static_'+{4:'fourth',5:'fifth',6:'sixth',7:'seventh'}[attempt]+'_prerequisites_v1'
+            expected_ledger = {4:ORIGINAL_LEDGER_SHA256,5:FOUR_ATTEMPT_LEDGER_SHA256,
+                               6:FIVE_ATTEMPT_LEDGER_SHA256,7:SIX_ATTEMPT_LEDGER_SHA256}[attempt]
         need(value['schema'] == expected_schema and
              Path(value['run_root']).resolve() == root, 'WRONG_PREREQUISITES_SCHEMA_OR_ROOT')
         need(value['authorization_preflight_sha256'] == preflight_sha256 and
@@ -246,7 +439,14 @@ def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha
         expected = {'source_checks', 'source_manifest', 'source_receipt', 'gtest_xml', 'gtest_process', 'python_tests',
                     'continuous', 'controller', 'strict_local', 'review'}
         need(set(evidence) == expected, 'INCOMPLETE_PREREQUISITE_EVIDENCE')
-        paths = {name:check_member(row, root) for name,row in evidence.items()}
+        source_case = routed_source_evidence_case(root, authorization, evidence['source_receipt'])
+        def checked_source(row):
+            path = Path(row['path'])
+            need(path.is_relative_to(root) or (source_case is not None and path.is_relative_to(source_case)),
+                 'SOURCE_EVIDENCE_OUTSIDE_AUTHORIZED_PREFIX_CASE')
+            return check_member(row)
+        paths = {name:(checked_source(row) if name == 'source_receipt' else check_member(row, root))
+                 for name,row in evidence.items()}
         reports = {name:read_json(p) for name,p in paths.items() if name != 'gtest_xml'}
         for name in ['gtest_process', 'python_tests', 'continuous', 'controller', 'strict_local', 'review']:
             report = reports[name]
@@ -257,19 +457,36 @@ def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha
                  report['binary_sha256'] == binary_sha and report['version_digest'] == version_digest,
                  'PREREQUISITE_VERSION_OR_SCHEMA_MISMATCH: '+name)
         source, receipt, index = (reports[name] for name in ['source_checks','source_receipt','source_manifest'])
-        # 两次授权绑定各自已独立重建的完整前缀；第五次不能借用旧131帧回执。
+        # 各次授权绑定已独立重建的完整前缀，不能借用较短的旧回执。
         counts = (dict(observations=132,publications=21,continuous_cells=4200,full_current_problems=5775)
                   if attempt == 4 else
-                  dict(observations=149,publications=38,continuous_cells=7600,full_current_problems=10450))
+                  dict(observations=149,publications=38,continuous_cells=7600,full_current_problems=10450)
+                  if attempt == 5 else
+                  dict(observations=263,publications=96,continuous_cells=19200,full_current_problems=26400))
         flags = (['all132_observation_body_inputs_exact_bits_types','all5775_semantic_physical_models_exact_bits_types']
                  if attempt == 4 else
-                 ['all149_observation_body_inputs_exact_bits_types','all10450_current_problems_independently_rebuilt'])
+                 ['all149_observation_body_inputs_exact_bits_types','all10450_current_problems_independently_rebuilt']
+                 if attempt == 5 else
+                 ['all263_observation_body_inputs_exact_bits_types','all26400_current_problems_independently_rebuilt'])
+        if recovery:
+            counts = receipt['counts']
+            need(receipt['sequence'] == authorization['source_prefix_sequence'] and
+                 set(counts) >= {'observations','publications','continuous_cells','full_current_problems'} and
+                 all(type(counts[key]) is int and counts[key] > 0 for key in
+                     ['observations','publications','continuous_cells','full_current_problems']) and
+                 counts['observations'] == receipt['sequence']+1 and
+                 counts['publications'] <= counts['observations'] and
+                 counts['continuous_cells'] == 200*counts['publications'],
+                 'RECOVERY_SOURCE_PREFIX_OR_READER_COUNTS')
+            flags = ['all_observation_body_inputs_exact_bits_types','all_current_problems_independently_rebuilt']
         need(source['status'] == 'PASS_LOCAL_NUMERICAL_AND_FULL_CAUSAL_PREFIX_MATH' and
              source['requests'] == counts['observations'] and source['ready_frames'] == counts['publications'] and
              source['reader_exit_code'] == 0 and
              all(source[key] is True for key in flags+['source_files_immutable_during_reader']),
              'SOURCE_FULL_PREFIX_NOT_INDEPENDENTLY_VERIFIED')
-        for tick in ([114,131] if attempt == 4 else [114,131,148]):
+        ticks = ([114,131,148,262,359] if recovery else
+                 {4:[114,131],5:[114,131,148],6:[114,131,148,262],7:[114,131,148,262]}[attempt])
+        for tick in ticks:
             need(source['tick'+str(tick)+'_original_gap'] > 1e-9 and
                  0 <= source['tick'+str(tick)+'_green_gap'] <= 1e-9, 'ORIGINAL_SOURCE_GAP_THRESHOLD_CHANGED')
         need(receipt['schema'] == 'observed_static_source_receipt_v1' and
@@ -283,8 +500,8 @@ def verify_prerequisites(path, root, binary, preflight_sha256, ledger_prefix_sha
              source['receipt_sha256'] == evidence['source_receipt']['sha256'], 'SOURCE_RECEIPT_ARTIFACT_MISMATCH')
         need(index['file_count'] == len(index['files']) > 0 and receipt['inputs'], 'EMPTY_SOURCE_IDENTITY')
         for row in index['files']:
-            check_member(dict(row, path=str(paths['source_manifest'].parent/row['path'])), root)
-        for row in receipt['inputs']: check_member(row, root)
+            checked_source(dict(row, path=str(paths['source_manifest'].parent/row['path'])))
+        for row in receipt['inputs']: checked_source(row)
         check_xml(paths['gtest_xml'])
         runs = reports['gtest_process']['runs']; executed_xml = []; total_tests = 0
         seen_xml, seen_cases = set(), set()
@@ -440,8 +657,8 @@ def verify_continuous_reference(case, report):
         raise Rejected('INVALID_CONTINUOUS_SIDECAR: '+str(error)) from error
 
 
-def verify_functional_report(case, binary_sha256, report=None):
-    """只接受独立reader实际全合取及其原始成员身份；不重新做数学工作。"""
+def verify_functional_report(case, binary_sha256, report=None, *, require_proposed=False):
+    """核原始成员和阶段合取；当前恢复授权还要求同身份P阶段，不重新做数学工作。"""
     case = Path(case).resolve(strict=True)
     report = read_json(case/'functional_acceptance.json') if report is None else report
     need(report['schema'] == 'observed_static_full_functional_acceptance_v1' and
@@ -457,9 +674,15 @@ def verify_functional_report(case, binary_sha256, report=None):
          process['process_terminated'] is False and process['proof_worker_terminated'] is False and
          process['evidence_status'] == 'COMPLETE_PREFIX' and process['log_sha256'] == sha256(case/'actual.log'),
          'ORIGINAL_FUNCTIONAL_PROCESS_OR_VERSION_FAILED')
-    for name in ['source','nmpc','capture','physical','continuous','upstream']:
-        stage = report['stages'][name]
-        need(stage['status'] == 'PASS' and stage['case_identity'] == identity, 'INCOMPLETE_FUNCTIONAL_STAGE: '+name)
+    required = ['source','nmpc','capture','physical','continuous','upstream']
+    reference = command.get('authorization_preflight', {})
+    if require_proposed or (type(command.get('attempt')) is int and command['attempt'] >= 8) or (
+            isinstance(reference, dict) and reference.get('scope') == RECOVERY_SCOPE):
+        required.append('proposed_approach')
+    for name in required:
+        stage = report['stages'].get(name, {})
+        need(isinstance(stage, dict) and stage.get('status') == 'PASS' and stage.get('case_identity') == identity,
+             'INCOMPLETE_FUNCTIONAL_STAGE: '+name)
     need(report['stages']['upstream']['original_exit_code'] == 0 and
          report['first_contact_window_pass'] is True and report['continuous_dwell_pass'] is True and
          report['reader_sha256'] == sha256(HERE/'evaluate_full_static.py'), 'FUNCTIONAL_READER_OR_PHYSICAL_IDENTITY')
@@ -501,17 +724,34 @@ def verify_strict_report(case, binary_sha256, report):
         raise Rejected('INVALID_STRICT_ACCEPTANCE: '+str(error)) from error
 
 
-def verify_functional_case(case, root, binary, prerequisites, registrations, attempt=4):
+def verify_functional_case(case, root, binary, prerequisites, registrations, attempt=4, authorization=None):
     """strict仅引用同一账本刚通过的获准次数、同ELF和同冻结版本功能证据。"""
     try:
         root, case = Path(root).resolve(), Path(case).resolve(strict=True)
-        need(attempt in (4,5) and case.is_relative_to(root) and len(registrations) == attempt and
+        if authorization is not None:
+            verify_recovery_authorization(authorization, attempt)
+        evidence_root = authorized_evidence_root(root, authorization)
+        explicit_storage = authorization is not None and 'evidence_root' in authorization
+        functional_root = authorized_mode_output_root(root, authorization, 'diagnostic')
+        need((attempt in (4,5,6,7) or authorization is not None) and
+             (not explicit_storage or case != functional_root) and case.is_relative_to(functional_root) and len(registrations) == attempt and
              Path(registrations[-1]['output']).resolve() == case and registrations[-1]['attempt'] == attempt and
              registrations[-1]['prerequisites'] == prerequisites, 'FUNCTIONAL_CASE_NOT_REGISTERED_AUTHORIZED_ATTEMPT')
-        report = verify_functional_report(case, sha256(binary))
+        report = verify_functional_report(case, sha256(binary), require_proposed=authorization is not None)
         command = read_json(case/'command.json')
+        validate_recovery_storage_command(root, authorization, command, case)
         need(command['prerequisites'] == prerequisites and command['attempt'] == attempt, 'FUNCTIONAL_VERSION_FREEZE_CHANGED')
+        if explicit_storage:
+            need(not case.is_relative_to(root/'scratch'), 'PERSISTENT_CASE_INSIDE_SCRATCH')
+            for value in (command, registrations[-1]):
+                need(value.get('evidence_root') == str(evidence_root) and
+                     value.get('authorization_preflight', {}).get('evidence_root') == str(evidence_root),
+                     'FUNCTIONAL_EVIDENCE_ROOT_IDENTITY_CHANGED')
+            need(command['environment'].get('CONTACT_OBSERVED_STATIC_RUN_ROOT') == str(root) and
+                 command['environment'].get('CONTACT_OBSERVED_STATIC_EVIDENCE_ROOT') == str(evidence_root),
+                 'FUNCTIONAL_STORAGE_ENVIRONMENT_CHANGED')
         return dict(functional_case_identity=report['case_identity'], functional_binary_sha256=command['binary_sha256'],
+                    **(dict(functional_evidence_root=str(functional_root)) if explicit_storage else {}),
                     functional_acceptance_path=str(case/'functional_acceptance.json'),
                     functional_acceptance_sha256=sha256(case/'functional_acceptance.json'))
     except (OSError, KeyError, TypeError, ValueError, ET.ParseError) as error:

@@ -46,6 +46,9 @@ class StrictEvidenceTest(unittest.TestCase):
                         heave=[0., 0., 0.], roll=[0., 0., 0.], pitch=[0., 0., 0.]),
             epoch=7, time_origin=1000., macro_dt=.001, force_bias_n=.1, continuation_s=1.)
         save(self.case/(strict.NAME+'_contact_input.json'), self.data)
+        save(self.case/'native_parameters.json', dict(schema='COMPILED_PINNED_PX4_NATIVE_DEFAULTS_V1',
+            thrust_scale_n=29.43, parameters={name:dict(default=float(np.float32(value)))
+                for name,value in strict.full.NATIVE_DEFAULTS.items()}))
         self.rows = []; cumulative = np.zeros(13); state = self.x.copy()
         stamps = [1000.+i*.001 for i in range(61)]
         for a, b in zip(stamps, stamps[1:]):

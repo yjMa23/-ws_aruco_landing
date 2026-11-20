@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "reviewed_at_local": "2026-10-26",
+  "timezone": "Asia/Shanghai",
+  "review_base_commit": "bab6dbb",
+  "status": "BLOCKED_ALGORITHM_DECISION",
+  "candidate": 1,
+  "candidate_status": "STOP_INCOMPLETE_AND_OBSERVED_PREFIX_OVER50",
+  "scope": "Review and register the existing finite working-set native experiment; no new actual193 or full-source run in this continuation.",
+  "mechanism": "Original full-P certified finite constraint generation: at most 8 working LPs, then one original full-P fallback; original native numerical configuration retained.",
+  "decision": {
+    "candidates_accounted_for": 1,
+    "maximum_candidates": 2,
+    "remaining_candidates": 1,
+    "candidate_2": "NOT_ADMITTED",
+    "same_mechanism_rerun": false,
+    "reason": "Recorded sequential support prefixes exceed 50 ms and one recorded product contraction exceeds its original numerical weakening gate; no distinct complete-cost mechanism admitted.",
+    "scope_limit": "Observed development failure; neither universal runtime lower bound nor physical infeasibility proof."
+  },
+  "existing_run": {
+    "directory": "build/contact_working_set_native_20261025",
+    "command": [
+      "/var/tmp/aruco_working_set_native_20261025/development_final/working_set_native_probe",
+      "--math-only",
+      "/home/j/ws_aruco_landing/build/contact_working_set_native_20261025/input.json"
+    ],
+    "recorded_query_results": 1516,
+    "planned_query_results": 2188,
+    "pre_cap_queries": 752,
+    "position_queries": 764,
+    "recorded_native_calls": 4503,
+    "total_native_calls": null,
+    "total_queries": null,
+    "valid_final_certificates_in_saved_reader_report": 1516,
+    "independent_subproblem_certificates_in_saved_reader_report": 4503,
+    "summary": null,
+    "complete": false,
+    "exit": -9,
+    "timeout": false,
+    "signal_cause_independently_proven": false,
+    "inflight_native_count_unknown": true,
+    "owners_with_recorded_prefix_over50": 9,
+    "owner_count": 12,
+    "largest_recorded_support_prefix": {
+      "owner": 10,
+      "recorded_queries": 152,
+      "recorded_native_calls": 465,
+      "lower_bound_ns": 60147797
+    },
+    "cap_check_count": 188,
+    "cap_fail_count": 1,
+    "cap_failure": {
+      "model_id": 97,
+      "amplitude_delta_exact": "10969297/18014398509481984",
+      "product_delta_exact": [
+        "22221697/18014398509481984",
+        "24033539/72057594037927936"
+      ],
+      "product_weakening_limit": 1e-9
+    },
+    "full_source_ms": null,
+    "window_ms": null,
+    "reachability": null,
+    "adopted_commands": null,
+    "contact": null,
+    "dwell": null,
+    "source_invocations": 0,
+    "source_gate_pass": false,
+    "adoptable": false,
+    "full_offline_goal_pass": false,
+    "source_invocations_scope": "The existing math-only working-set primitive run, not a project-wide historical total."
+  },
+  "identity_checks": {
+    "input_matches_execution_manifest": true,
+    "probe_elf_matches_execution_manifest": true,
+    "dynamic_libraries_matching": 7,
+    "saved_reader_reports_byte_identical": true,
+    "relevant_frozen_files_matching": 51,
+    "relevant_changed_files": [
+      "contact_working_set_native_offline/test_verify.py",
+      "contact_working_set_native_offline/verify_working.py"
+    ],
+    "reader_change_scope": "Existing post-run prefix-cost/null-total reporting; current reader hash matches reader_only_prefix_reporting_change.json. C++ kernel, probe and CMake match the final pre-execution manifest.",
+    "sequential_timing_scope": "Reviewed probe.cpp: one asynchronous worker per owner; model/stage/query loops within that owner synchronously call Session::support. whole_s is that call's total_s; prefix_cost does not add its nested native or purification clocks."
+  },
+  "artifacts": [
+    {
+      "path": "build/contact_working_set_native_20261025/input.json",
+      "sha256": "b44b85bff63f8551bff13e0d452785a9040ce85664351046bc3ef2d7488548ee"
+    },
+    {
+      "path": "/var/tmp/aruco_working_set_native_20261025/development_final/working_set_native_probe",
+      "sha256": "ba65a88d0b719870383168d7a0334cafbb2994916e47d577d87a5abefd14c8b5"
+    },
+    {
+      "path": "build/contact_working_set_native_20261025/actual.jsonl",
+      "sha256": "5b1b04f16b48206da3dd408ed5639d6ed19bcce8093b2d515e00f22aefe71b41"
+    },
+    {
+      "path": "build/contact_working_set_native_20261025/development_report.json",
+      "sha256": "630eb45236a456f43606abae13b500a82c421c390a55af5f7021c7d93eebcde2"
+    },
+    {
+      "path": "build/contact_working_set_native_20261025/isolated_report.json",
+      "sha256": "630eb45236a456f43606abae13b500a82c421c390a55af5f7021c7d93eebcde2"
+    },
+    {
+      "path": "build/contact_working_set_native_20261025/execution_started.json",
+      "sha256": "7d0d3a6b63d6b4aec54d9615c00edd37b5c3ca3819d0a1c57b89b1deea5a5284"
+    },
+    {
+      "path": "build/contact_working_set_native_20261025/execution_completion.json",
+      "sha256": "4bb1dc27f777d063ed700dda185cf9dfa82af48ee6edc3ab7d1fa9798cd75084"
+    },
+    {
+      "path": "build/contact_working_set_native_20261025/frozen_source_before_actual.json",
+      "sha256": "a6113b9a4a636ecfcca2dfe269b45dc7938e5e421a955d75521bffd0d4323233"
+    },
+    {
+      "path": "build/contact_working_set_native_20261025/actual_libraries.json",
+      "sha256": "081a1b0d6304273ccac50c19db2202e5e4c60d02d067ba69784a902e2b5c6cc3"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_set_native_offline/actual_working_set_stop.json.gz",
+      "sha256": "1d509e4607cc6deacdbda8de322382ce69cc4a9de43f6f466b20f38d6a854cfc"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_set_native_offline/verify_working.py",
+      "sha256": "30709fb34380f42ac34469e47d6688b975a0f22b4c86d0b97a16a1c3fa880242"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_set_native_offline/test_verify.py",
+      "sha256": "6c07f8e0022c4cf5fd621d5559d56e6b84fa556151aed13e8db01c745f1fa3fe"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_set_native_offline/test_actual.py",
+      "sha256": "715a64079dcce91500be327a6f1aa6d7e2d291cfdf084d97d69334ba8aa5462c"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_set_native_offline/protocol.py",
+      "sha256": "56b86b425397d4155d10fda2257d3ce328711d1d4310b5723e293ee990ec5b5a"
+    },
+    {
+      "path": "docs/reference/CONTACT_WORKING_SET_NATIVE.md",
+      "sha256": "b7c713c02357981a4bfc48358cbdd4da73768c80fe842d789703ce31a0acf91f"
+    },
+    {
+      "path": "docs/guides/CONTACT_WORKING_SET_NATIVE_BUILD.md",
+      "sha256": "e9b54eaafc6818e5522507f6466e2de621a9c664a7b94b5fca8f7a280a3b4965"
+    },
+    {
+      "path": "src/aruco_precision_landing_cpp/test/contact_working_set_native_offline/probe.cpp",
+      "sha256": "190c4aec5ad28f1c6eb386baf38674366056efb1b748cf197f7b9c34c502609f"
+    }
+  ],
+  "current_verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 -m unittest discover -s src/aruco_precision_landing_cpp/test/contact_working_set_native_offline -p 'test*.py' -v",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "reported_seconds": 0.121,
+    "result": "OK",
+    "scope": "Current-source proof reader and actual negative-fixture regression; not a rerun of all 1516 certificates or the actual numerical experiment.",
+    "new_full_source_invocations": 0
+  },
+  "preservation": {
+    "algorithm_source_changed": false,
+    "physical_or_solver_gates_changed": false,
+    "original_csv_changed": false,
+    "old_failures_deleted": false,
+    "full_source_started": false,
+    "controller_started": false,
+    "real_control_started": false
+  },
+  "prerequisites_for_second_candidate": [
+    "A mechanism distinct from fixed row subsets, finite working-set constraint generation, already-implemented direction/basis reuse and reference-only transformations.",
+    "A concrete existing entry and cost opportunity covering initialization, updates, reacquisition, current coefficient contraction, endpoints, certification and actual output within 50 ms.",
+    "One fixed run with actual current observations, remaining >=100 ms window, current-state reachability and a legally adopted command with plant state update; preserve all original numerical and physical gates."
+  ]
+}

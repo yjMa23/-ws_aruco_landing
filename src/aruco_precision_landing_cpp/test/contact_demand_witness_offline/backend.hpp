@@ -22,7 +22,7 @@ struct ExistingUpper
   query_slot_offline::Result raw;std::vector<double> numeric;std::size_t initial_rows{},physical_rows{};
 };
 using ExistingQuery=std::function<ExistingUpper(int,const std::vector<double> &)>;
-/** @brief 按需全P严格下界；phase仅本请求需要时调用一次，不重试。 */
+/** @brief 按需全P严格下界；phase每个不可变P至多调用一次，失败不重试。 */
 struct Lower
 {
   bool admitted{false},phase_called{false};native_support_offline::Result phase;
@@ -50,10 +50,14 @@ public:
    */
   Upper upper(int leaf,const std::vector<double> & q,Clock::time_point deadline);
   /**
-   * @brief 仅当前q的已付提案可请求严格点，按原认证下端选优；无池才一次phase，失败锁存。
+   * @brief 仅当前q的已付提案可请求严格点；近边界参考不足时每个原P至多一次phase，失败锁存。
    * @param leaf/q 必须匹配最近实际upper；deadline包含全P点核验、phase及MIX。
    * @return 最佳严格POINT/MIX外包及关联bound_raw/原phase记录；相等保持候选原序。
    * 原numeric、同次fallback及实际backend提案去重，最多向原21点池offer一次；
+   * 未证候选仍有超原门收益且上下界不紧时，原phase点经全P严格核验后作为独立参考；
+   * 不与旧中心平均，后续方向复用此单点参考。POINT仍不紧时最多试一次完整P及盒的q-ray半步，
+   * 须经原numeric/strict/bound重证才择更强L；可选重证算术溢出保留原POINT，
+   * 原deadline/FENV错误仍传播；不额外offer或调用LP。
    * 所有候选保持numeric/全P/期限门，错误返回admitted=false和reason。
    * @note 只更新此不可变P的见证池；内部异常转失败，无控制或GT副作用。
    */

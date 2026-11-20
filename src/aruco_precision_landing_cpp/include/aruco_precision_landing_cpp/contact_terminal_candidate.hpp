@@ -47,6 +47,7 @@ struct ContactTerminalCandidateInput
   bool use_fixed_step_validated_refinement{false};  // 仅预留同请求已验证primal收紧；nominal/默认MERIT不变。
   bool use_fixed_step_nominal{false};  // 显式离线nominal全步；原初值/history及所有门保持，默认MERIT。
   bool use_cold_gap_reservation{false};  // 仅offline offset0非认证预留；相邻lower按当前参考重表达，原cold预留已启用的脚留未来正余量。
+  bool require_terminal_thrust_release{false};  // 显式observed候选构造：末段推力不高于模型重量，不授接触资格。
 };
 /** @brief 所有witness归属必须与当前反馈完全相同；不是控制权或PX4采用证明。 */
 struct ContactTerminalContext
@@ -109,12 +110,13 @@ public:
    * @param initial 原COM/初始p/v/姿态球、actual previous及推力/率误差与物理参数，单位m、m/s、rad、N。
    * @param terminal 原guard准备的deck pose/twist及误差球；不读取未来actual state。
    * @param active_steps 原N∈[1,20]，每步.05s；时间球非零或姿态域外只返回未排除。
+   * @param terminal_thrust_upper_n 原末段名义推力上限N，默认30保持旧构造；非法上限拒绝。
    * @return 正位置/速度分离才排除；非法/overflow无数值，不产生候选、命令或状态副作用。
    * @note 原末速度LP、自由/逐步界及跨步slew对偶取min；推导见CONTACT_SLEW_COUPLED_CAPTURE。
    */
   static ContactVerticalReachabilityResult screen_vertical(
     const ContactUncertaintyInput & initial, const ContactUncertaintyInput & terminal,
-    int active_steps);
+    int active_steps,double terminal_thrust_upper_n=30.0);
   /**
    * @brief 深复制并绑定输入，实际solve同request，构造原controls的完整rollout。
    * @return Bound才保存私有witness；其余清witness及solver history，绝不发命令/推进plant。
@@ -143,6 +145,7 @@ private:
   std::optional<ContactPredictionPacket> source_;
   std::uint64_t highest_request_sequence_{0};
   std::optional<TerminalSolveResult> diagnostics_;
+  bool terminal_thrust_release_{false};
 };
 }  // namespace aruco_precision_landing_cpp
 #endif  // ARUCO_PRECISION_LANDING_CPP__CONTACT_TERMINAL_CANDIDATE_HPP_

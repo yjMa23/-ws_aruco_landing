@@ -1,5 +1,12 @@
 # 第5次观测驱动STATIC验收执行计划
 
+## 当前实际结果与执行范围（2026-11-09）
+
+第9次实际STATIC已自然结束，原独立评价完成且完整功能FAIL；不是仍在运行。Source全部411观测/234发布数学PASS，359及390已在这次真实闭环中通过，proposed接近PASS。首次ENTRY之后仍无终端命令采用、捕获、首触或驻留；strict未运行，本次目标视频尚未生成。当前已接入构建fail-fast及存储I/O组件，137项受影响Python检查通过；新预测精度数学仍在build目录研究，尚未接入或重新完整运行。详见[SYSTEM当前事实](../reference/SYSTEM_OVERVIEW.md)及[NEXT剩余工作](NEXT_DEVELOPMENT_PLAN.md)。
+
+以下完整保留先前文档及历史快照；其中旧的“当前”、运行中、预算、次数或暂停状态只适用记录当时，不覆盖本节。
+
+
 > **For agentic workers:** 使用superpowers:executing-plans在当前会话逐项执行；用户已明确批准追加并运行。
 **Goal:** 原账本追加且仅追加第5次完整STATIC，功能通过后同版本运行唯一actual-strict并独立封口。
 **Architecture:** 复用现有runner、证据读者、固定ELF和控制器；只为获准的第5次增加严格准入分支。保留第4次原合同，不能用新授权重置账本。
@@ -34,5 +41,5 @@ Interfaces: run_static.py --mode diagnostic；仅功能独立通过后同binary/
 - [x] 保存新资源预检和6小时绝对截止；所有记录在原12GiB总cap内。
 - [x] 保留并复用已完成149帧独立复核、未变的旧完整连续fixture；不重新运行未受影响数学证明。
 - [x] 准入前检查完整依赖、真实测试日志/身份、原账本与独立审查，封存prerequisites。
-- [ ] 运行第5次、持续监督原预算/容量并保存自然结果；功能失败停止，成功才同版本strict。
-- [ ] 独立读者封口，按真实功能/实时结果更新文档和Goal边界，不把局部通过当作完整研究目标。
+- [x] 运行第5次并保存原预算内自然失败：tick262、axis2/group3/τ0.16，gap=1.5714773171984775e-9>1e-9；263请求/95发布/262诊断命令、无NMPC，strict未启动。原失败后独立评价已自然完成，诊断complete=true、功能false；总驱动exit1。
+- [x] 独立读者自然exit0，最终重核4,543冻结依赖、2,547原始成员及旧4行账本身份；更新SYSTEM/NEXT/入口及结果报告。功能FAIL、strict NOT_RUN、完整研究Goal未完成；按失败停止，不追加第6次或自动修复。

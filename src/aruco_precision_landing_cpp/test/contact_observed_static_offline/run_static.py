@@ -15,7 +15,13 @@ import time
 HERE = Path(__file__).resolve().parent
 DEFAULT_ROOT = HERE.parents[3] / 'build/contact_observed_static_20261028'
 RENEWAL_LIMITS = {'USER_APPROVED_FOUR_ATTEMPT_RECOVERY_RENEWAL': 4,
-                  'USER_APPROVED_FIFTH_ATTEMPT_MIDPOINT_REPAIR': 5}
+                  'USER_APPROVED_FIFTH_ATTEMPT_MIDPOINT_REPAIR': 5,
+                  'USER_APPROVED_SIXTH_ATTEMPT_WITNESS_REPAIR': 6,
+                  'USER_APPROVED_SEVENTH_ATTEMPT_STORAGE_EXPANSION': 7}
+
+
+ORIGINAL_FINAL_CLOCK_SHA256 = 'd275a6bb9a3d8603abac621f69b00a1787e8484ca6195444b99b30afaa47ef23'
+EXTENSION_TIME_BASIS_SHA256 = '108a83527670dbfb3197f8f443f2e4c7bb50940c661e65ae4676278c7216b914'
 
 
 def digest(path):
@@ -151,19 +157,19 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--run-root', type=Path, default=DEFAULT_ROOT)
     parser.add_argument('--preflight', type=Path,
-                        help='explicit six-hour acceptance extension receipt; default: run-root/preflight.json')
+                        help='explicit receipt (old scopes: 6/24 hours; recovery: 48 hours, hashed 72-hour authority, or pinned original-start 120-hour extension); default: run-root/preflight.json')
     parser.add_argument('--prerequisites', type=Path, help='sealed same-version evidence for the explicitly authorized attempt')
     parser.add_argument('--functional-case', type=Path, help='the just-passed registered authorized case required for strict')
     arguments = parser.parse_args()
     if arguments.mode == 'strict' and not arguments.functional_case:
         parser.exit(2, 'STRICT_REQUIRES_FUNCTIONAL_PASS: --functional-case is required.\n')
-    from acceptance_admission import Rejected, verify_functional_case, verify_functional_report, verify_prerequisites
+    from acceptance_admission import (Rejected, RECOVERY_SCOPE, SEVEN_ATTEMPT_LEDGER_SHA256,
+        verify_functional_case, verify_functional_report, verify_prerequisites, verify_recovery_authorization, authorized_evidence_root,
+        authorized_mode_output_root, recovery_storage_configuration)
     from storage_budget import StorageBlocked, StorageBudget
     binary = arguments.binary.resolve(strict=True)
     root = arguments.run_root.resolve(strict=True)
     output = arguments.output.resolve()
-    if not output.is_relative_to(root):
-        parser.error('--output must be inside --run-root')
     if output.exists():
         parser.error('evidence directory already exists')
     now = datetime.now(timezone.utc)
@@ -176,17 +182,79 @@ def main():
         deadline = datetime.fromisoformat(receipt['deadline_utc'])
         if arguments.preflight:
             start = datetime.fromisoformat(receipt['start_utc'])
+            recovery = receipt['scope'] == RECOVERY_SCOPE
+            renewal_limit = receipt['full_functional_attempts_limit'] if recovery else RENEWAL_LIMITS.get(receipt['scope'])
+            if recovery: verify_recovery_authorization(receipt, renewal_limit)
+            authorized_hours = 48 if recovery else 24 if renewal_limit == 7 else 6
+            if recovery and 'authority_clock' in receipt:
+                from acceptance_admission import check_member, read_json
+                clock = read_json(check_member(receipt['authority_clock']))
+                if not isinstance(clock, dict):
+                    raise ValueError('authority clock must be an object')
+                work_end = datetime.fromisoformat(clock['work_end_utc'])
+                # 新授权只绑定原时钟；五分钟封口保留窗不能变成新的启动机会。
+                if (clock['scope'] != 'AUTHORIZED_OFFLINE_FINAL_REPAIR_AND_FRESH_SOURCE_FUNCTIONAL_STRICT_VIDEO' or
+                        clock['original_50ms_eligibility_unchanged'] is not True or
+                        receipt['start_utc'] != clock['start_utc'] or
+                        receipt['deadline_utc'] != clock['deadline_utc'] or
+                        any(value.utcoffset() != timedelta(0) for value in (start, deadline, work_end)) or
+                        work_end != deadline - timedelta(minutes=5) or not start <= now < work_end < deadline):
+                    raise ValueError('hashed recovery authority clock mismatch or expired work window')
+                authorized_hours = 72
+                if clock.get('schema') == 'original_start_final_acceptance_clock_extension_v1':
+                    previous = read_json(check_member(clock['previous_clock']))
+                    measured = read_json(check_member(clock['measured_complete_time']))
+                    # 只延长已批准的原起点；不能用新起点或重绑测量伪造剩余工作时间。
+                    if (clock['previous_clock']['sha256'] != ORIGINAL_FINAL_CLOCK_SHA256 or
+                            clock['measured_complete_time']['sha256'] != EXTENSION_TIME_BASIS_SHA256 or
+                            type(clock['authorized_total_hours']) is not int or clock['authorized_total_hours'] != 120 or
+                            type(clock['planning_reserve_seconds']) is not int or clock['planning_reserve_seconds'] != 86400 or
+                            clock['status'] != 'USER_AUTHORIZED_WALL_CLOCK_EXTENSION_ONLY_NOT_ADMISSION' or
+                            clock['start_utc'] != previous['start_utc'] or
+                            previous['scope'] != clock['scope'] or previous['original_50ms_eligibility_unchanged'] is not True or
+                            datetime.fromisoformat(previous['deadline_utc']) - start != timedelta(hours=72) or
+                            datetime.fromisoformat(previous['work_end_utc']) !=
+                                datetime.fromisoformat(previous['deadline_utc']) - timedelta(minutes=5) or
+                            measured['schema'] != 'complete_static_acceptance_time_plan_v2' or
+                            measured['status'] != 'BLOCKED_INSUFFICIENT_REMAINING_AUTHORIZED_TIME' or
+                            measured['deadline_utc'] != previous['deadline_utc'] or
+                            measured['work_end_utc'] != previous['work_end_utc']):
+                        raise ValueError('finite original-start recovery clock extension identity mismatch')
+                    authorized_hours = 120
             if (not selected.is_relative_to(root) or Path(receipt['run_root']).resolve() != root or
                     receipt['status'] != 'PASS' or
-                    receipt['scope'] not in ('USER_APPROVED_SIX_HOUR_REMAINING_ACCEPTANCE', *RENEWAL_LIMITS) or
+                    receipt['scope'] not in ('USER_APPROVED_SIX_HOUR_REMAINING_ACCEPTANCE', RECOVERY_SCOPE, *RENEWAL_LIMITS) or
                     start.tzinfo is None or deadline.tzinfo is None or start > now or
-                    deadline - start != timedelta(hours=6)):
-                raise ValueError('extension root, PASS status, scope or six-hour clock mismatch')
-            renewal_limit = RENEWAL_LIMITS.get(receipt['scope'])
+                    deadline - start != timedelta(hours=authorized_hours)):
+                raise ValueError('extension root, PASS status, scope or authorized clock mismatch')
             if renewal_limit is not None and (
                     receipt['full_functional_attempts_used'] != renewal_limit - 1 or
                     receipt['full_functional_attempts_limit'] != renewal_limit):
                 raise ValueError('renewal must preserve its explicitly authorized registration limit')
+        explicit_storage = bool(arguments.preflight and 'evidence_root' in receipt)
+        evidence_root = authorized_evidence_root(root, receipt if arguments.preflight else None)
+        if not arguments.preflight and 'evidence_root' in receipt:
+            raise ValueError('evidence_root requires an explicit recovery preflight')
+        output_root = authorized_mode_output_root(root, receipt if arguments.preflight else None, arguments.mode)
+        storage_config = recovery_storage_configuration(root, receipt if arguments.preflight else None)
+        archive_profile = None
+        if 'source_archive_profile' in receipt:
+            from source_archive import RUNTIME_PROFILE
+            if (not arguments.preflight or receipt.get('scope') != RECOVERY_SCOPE or
+                    not explicit_storage or not storage_config['routed'] or
+                    receipt['source_archive_profile'] != RUNTIME_PROFILE):
+                raise ValueError('Source archive profile requires explicit routed recovery authorization')
+            archive_profile = RUNTIME_PROFILE
+        selected_scratch = storage_config.get('scratch_root')
+        temporary = Path(selected_scratch) if selected_scratch is not None else root / ('scratch' if explicit_storage else 'tmp')
+        proof_socket = temporary / ('p' + str(os.getpid()) + '.sock')
+        if explicit_storage and (output.is_relative_to(root/'scratch') or
+                selected_scratch is not None and output.is_relative_to(temporary)):
+            raise ValueError('persistent output cannot be inside authorized scratch')
+        if selected_scratch is not None and len(os.fsencode(proof_socket)) > 107:
+            raise ValueError('authorized scratch receipt socket exceeds AF_UNIX path limit')
+        if output == output_root or not output.is_relative_to(output_root):
+            raise ValueError('--output must be below the authorized mode storage root')
     except (OSError, ValueError, TypeError, KeyError) as error:
         parser.exit(2, 'INVALID_PREFLIGHT: ' + str(error) + '\n')
     if deadline.tzinfo is None or now >= deadline:
@@ -194,6 +262,8 @@ def main():
     authorization_preflight = dict(path=str(selected), sha256=hashlib.sha256(receipt_bytes).hexdigest(),
         status=receipt.get('status'), scope=receipt.get('scope'), start_utc=receipt.get('start_utc'),
         deadline_utc=deadline.isoformat())
+    storage_identity = dict(evidence_root=str(evidence_root)) if explicit_storage else {}
+    authorization_preflight.update(storage_identity)
     lock = (root / 'attempts.lock').open('a')
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -209,13 +279,19 @@ def main():
         count = len(registrations)
         if [row.get('attempt') for row in registrations] != list(range(1, count + 1)):
             parser.exit(2, 'INVALID_ATTEMPT_LEDGER: original registrations must remain contiguous.\n')
-        renewed = arguments.preflight and receipt.get('scope') in RENEWAL_LIMITS
-        limit = RENEWAL_LIMITS[receipt['scope']] if renewed else 3
-        label = 'FIFTH' if limit == 5 else 'FOURTH'
+        recovery = arguments.preflight and receipt.get('scope') == RECOVERY_SCOPE
+        renewed = arguments.preflight and (receipt.get('scope') in RENEWAL_LIMITS or recovery)
+        limit = receipt['full_functional_attempts_limit'] if recovery else RENEWAL_LIMITS[receipt['scope']] if renewed else 3
+        label = 'RECOVERY' if recovery else {4:'FOURTH',5:'FIFTH',6:'SIXTH',7:'SEVENTH'}.get(limit,'FOURTH')
         if arguments.mode == 'diagnostic' and count >= limit:
             parser.exit(2, 'FUNCTIONAL_ATTEMPT_LIMIT: full diagnostic registration limit reached.\n')
         if renewed and arguments.mode == 'diagnostic' and count != limit - 1:
             parser.exit(2, 'INVALID_ATTEMPT_LEDGER: renewal requires its complete original registrations.\n')
+        if recovery and (count < 7 or hashlib.sha256(b''.join(
+                ledger_bytes.splitlines(keepends=True)[:7])).hexdigest() != SEVEN_ATTEMPT_LEDGER_SHA256 or
+                hashlib.sha256(b''.join(ledger_bytes.splitlines(keepends=True)[:limit-1])).hexdigest() !=
+                receipt['prior_ledger_sha256']):
+            parser.exit(2, 'INVALID_ATTEMPT_LEDGER: recovery must preserve the original seven and current prefix.\n')
         prerequisites = None
         functional_identity = {}
         if arguments.mode == 'strict' and (not renewed or count != limit):
@@ -225,35 +301,50 @@ def main():
                 parser.exit(2, label+'_PREREQUISITES_REQUIRED: complete same-version mathematical and local evidence is required.\n')
             try:
                 prefix_sha = hashlib.sha256(b''.join(ledger_bytes.splitlines(keepends=True)[:limit-1])).hexdigest()
+                authorization = dict(authorization=receipt) if recovery else {}
                 prerequisites = verify_prerequisites(arguments.prerequisites, root, binary,
-                    authorization_preflight['sha256'], prefix_sha, attempt=limit)
+                    authorization_preflight['sha256'], prefix_sha, attempt=limit, **authorization)
                 if arguments.mode == 'strict':
                     if any(row.get('event') == 'registered' and row.get('mode') == 'strict' for row in ledger):
                         parser.exit(2, 'STRICT_ATTEMPT_LIMIT: the unique strict attempt is already registered.\n')
                     functional_identity = verify_functional_case(arguments.functional_case, root, binary,
-                                                                 prerequisites, registrations, attempt=limit)
+                                                                 prerequisites, registrations, attempt=limit, **authorization)
             except Rejected as error:
                 parser.exit(2, ('STRICT_REQUIRES_FUNCTIONAL_PASS: ' if arguments.mode == 'strict' else
                                 'INVALID_'+label+'_PREREQUISITES: ') + str(error) + '\n')
-        budget = StorageBudget(root)
+        storage_options = {key: storage_config[key] for key in ['persistent_cap_bytes', 'scratch_cap_bytes', 'free_floor_bytes']}
+        budget = StorageBudget(root, evidence_root=evidence_root, sink_root=output,
+                               scratch_root=selected_scratch, **storage_options) if explicit_storage else StorageBudget(root)
         try:
             preflight = budget.check(inflight_bytes=32 * 1024 * 1024)
+            if explicit_storage: budget.check(next_bytes=16384, sink=root)
         except StorageBlocked as error:
             parser.exit(2, json.dumps(error.detail) + '\n')
         if datetime.now(timezone.utc) >= deadline:
             parser.exit(2, 'BLOCKED_BUDGET: deadline expired while checking prerequisites.\n')
         output.mkdir(parents=True, exist_ok=False)
+        archive_authorization = None
+        if archive_profile is not None:
+            from source_archive import authorize_runtime_case
+            from acceptance_admission import check_member
+            try:
+                # 能力只属于这个尚空的新case；命令随后绑定其FP，避免与命令哈希形成循环。
+                archive_authorization = authorize_runtime_case(output, arguments.mode)
+                if check_member(archive_authorization, output) != output/'source_runtime_archive_authorization.json':
+                    raise ValueError('archive authorization must be the new case marker')
+                if datetime.now(timezone.utc) >= (work_end if 'authority_clock' in receipt else deadline):
+                    parser.exit(2, 'BLOCKED_BUDGET: archive authorization crossed the authorized start window.\n')
+            except (OSError, ValueError, TypeError, KeyError) as error:
+                parser.exit(2, 'INVALID_SOURCE_ARCHIVE_AUTHORIZATION: ' + str(error) + '\n')
         with ledger_path.open('a') as ledger_output:
             ledger_output.write(json.dumps(dict(event='registered', mode=arguments.mode,
                 attempt=count + 1 if arguments.mode == 'diagnostic' else 1,
-                output=str(output), registered_utc=datetime.now(timezone.utc).isoformat(),
+                output=str(output), **storage_identity, registered_utc=datetime.now(timezone.utc).isoformat(),
                 authorization_preflight=authorization_preflight, prerequisites=prerequisites,
                 **functional_identity)) + '\n')
             ledger_output.flush()
             os.fsync(ledger_output.fileno())
-        temporary = root / 'tmp'
-        temporary.mkdir(exist_ok=True)
-        proof_socket = temporary / ('p' + str(os.getpid()) + '.sock')
+        if selected_scratch is None: temporary.mkdir(exist_ok=True)
         stop_path = output / 'stop_request.json'
         environment = dict(os.environ, OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1',
                            PYTHONDONTWRITEBYTECODE='1', TMPDIR=str(temporary), CONTACT_OBSERVED_STATIC_MODE=arguments.mode,
@@ -263,13 +354,27 @@ def main():
                            CONTACT_OBSERVED_STATIC_RECEIPT_SOCKET=str(proof_socket),
                            CONTACT_OBSERVED_STATIC_SOURCE_VERIFIER=str(HERE / 'verify_source.py'),
                            CONTACT_OBSERVED_STATIC_STORAGE_GATE=str(HERE / 'storage_budget.py'))
+        if selected_scratch is not None:
+            environment.update(TMP=str(temporary), TEMP=str(temporary),
+                               CONTACT_OBSERVED_STATIC_SCRATCH_ROOT=str(temporary))
+        if archive_profile is not None:
+            environment['CONTACT_OBSERVED_STATIC_SOURCE_ARCHIVE_PROFILE'] = archive_profile
+        if explicit_storage: environment['CONTACT_OBSERVED_STATIC_EVIDENCE_ROOT'] = str(evidence_root)
+        else: environment.pop('CONTACT_OBSERVED_STATIC_EVIDENCE_ROOT', None)
         command = [str(binary), '--gtest_filter=ObservedStaticMission.'+(
                        'CausalDiagnostic' if arguments.mode == 'diagnostic' else 'Strict'),
                    '--gtest_output=xml:' + str(output / 'actual.gtest.xml')]
-        proof_command = [sys.executable, '-B', str(HERE / 'verify_source.py'), '--serve', str(proof_socket)]
+        proof_command = [sys.executable, '-B', str(HERE / 'verify_source.py')]
+        if explicit_storage: proof_command += ['--run-root', str(root), '--evidence-root', str(evidence_root)]
+        proof_command += ['--serve', str(proof_socket)]
         started = time.monotonic()
-        manifest = dict(argv=command, cwd=str(output), binary_sha256=digest(binary), mode=arguments.mode,
+        manifest = dict(argv=command, cwd=str(output), **storage_identity,
+                        **(dict(source_archive_profile=archive_profile, source_archive_authorization=archive_authorization)
+                           if archive_profile is not None else {}),
+                        **(dict(scratch_root=selected_scratch) if selected_scratch is not None else {}),
+                        **(dict(run_root=str(root)) if explicit_storage else {}), binary_sha256=digest(binary), mode=arguments.mode,
                         authorization_preflight=authorization_preflight, prerequisites=prerequisites, **functional_identity,
+                        **(dict(full_functional_attempt=True) if storage_config['routed'] else {}),
                         zero_compute_delay_assumption=arguments.mode == 'diagnostic', resource_preflight=preflight,
                         initial_com_ned_m=[.04, -.025, -5.], model_time_budget_s=30.,
                         observation_seed=1100000001, sample_period_s=.05,
@@ -279,7 +384,10 @@ def main():
                             'CONTACT_OBSERVED_STATIC_SOURCE_VERIFIER',
                             'CONTACT_OBSERVED_STATIC_RECEIPT_SOCKET',
                             'CONTACT_OBSERVED_STATIC_STORAGE_GATE', 'CONTACT_OBSERVED_STATIC_STOP_FILE',
-                            'CONTACT_OBSERVED_STATIC_WORK_DEADLINE_UTC']},
+                            'CONTACT_OBSERVED_STATIC_WORK_DEADLINE_UTC'] +
+                            (['TMP', 'TEMP', 'CONTACT_OBSERVED_STATIC_SCRATCH_ROOT'] if selected_scratch is not None else []) +
+                            (['CONTACT_OBSERVED_STATIC_SOURCE_ARCHIVE_PROFILE'] if archive_profile is not None else []) +
+                            (['CONTACT_OBSERVED_STATIC_EVIDENCE_ROOT'] if explicit_storage else [])},
                         attempt=count + 1 if arguments.mode == 'diagnostic' else 1,
                         deadline_utc=deadline.isoformat(), proof_worker_argv=proof_command,
                         source_verifier_sha256=digest(HERE / 'verify_source.py'))

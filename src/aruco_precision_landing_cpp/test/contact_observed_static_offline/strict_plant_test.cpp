@@ -31,7 +31,7 @@ struct Fixture
   std::filesystem::path directory;
   std::unique_ptr<actual_contact::Trace> trace;
   std::unique_ptr<observed::StrictPlant> plant;
-  explicit Fixture(double end=1000.3,bool different_old=false)
+  explicit Fixture(double end=1000.3,bool different_old=false,bool hover=false)
   {
     const char * root=std::getenv("CONTACT_OBSERVED_STATIC_STRICT_TEST_ROOT");
     if(!root) {throw std::runtime_error("strict test output root required");}
@@ -39,7 +39,7 @@ struct Fixture
       std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()));
     std::filesystem::create_directories(directory);
     initial.state.position_com_ned_m={0.,0.,-5.};
-    initial.state.velocity_com_ned_mps={.2,0.,0.};
+    initial.state.velocity_com_ned_mps={hover?0.:.2,0.,0.};
     initial.cache={model.mass_kg*model.gravity_mps2,Eigen::Vector3d::Zero()};
     initial.old=initial.cache;if(different_old){initial.old.collective_thrust_n-=.01;}
     initial.time=1000.;initial.cache_time=999.996;
@@ -148,5 +148,48 @@ TEST(ObservedStrictPlant, TraceExceptionStopsThreadAndPreservesFailureWithoutRes
   EXPECT_EQ(stopped.failure,"actual contact state mirror reset");
   EXPECT_DOUBLE_EQ(stopped.time,1000.);
   EXPECT_EQ(TerminalNominalModel::pack_state(stopped.state),TerminalNominalModel::pack_state(changed.state));
+}
+TEST(ObservedStrictPlant, ProposedExactAnchorRejectsStaleHoverWithoutChangingCache)
+{
+  Fixture f(1000.3,false,true);f.plant->start();const auto requested=f.plant->snapshot();
+  observed::StrictExecutionBall ball{requested.state,requested.omega,{.0001,.0001,.0001,.0001},requested.time};
+  std::this_thread::sleep_for(std::chrono::milliseconds(2));
+  const auto result=f.plant->commit(requested.cache,requested,1000.05,1000.05,"NATIVE_POSITION",ball);
+  EXPECT_FALSE(result.accepted);EXPECT_EQ(result.reason,"STRICT_COMMIT_PLAN_ANCHOR_STALE");
+  EXPECT_NEAR((result.actual.state.position_com_ned_m-requested.state.position_com_ned_m).norm(),0.,1e-12);
+  EXPECT_EQ(result.actual.adopted,requested.adopted);EXPECT_DOUBLE_EQ(result.actual.cache_time,requested.cache_time);
+  EXPECT_EQ(TerminalNominalModel::pack_control(result.actual.cache),TerminalNominalModel::pack_control(requested.cache));
+  EXPECT_EQ(TerminalNominalModel::pack_control(result.actual.old),TerminalNominalModel::pack_control(requested.old));
+}
+TEST(ObservedStrictPlant, InvalidExactAnchorFailsClosed)
+{
+  for(double anchor:{NAN,INFINITY}) {
+    Fixture f;f.plant->start();const auto requested=f.plant->snapshot();
+    observed::StrictExecutionBall ball{requested.state,requested.omega,{1.,1.,1.,1.},anchor};
+    const auto result=f.plant->commit(requested.cache,requested,1000.05,1000.05,"NATIVE_POSITION",ball);
+    EXPECT_FALSE(result.accepted);EXPECT_EQ(result.reason,"STRICT_COMMIT_PLAN_ANCHOR_STALE");
+    EXPECT_EQ(result.actual.adopted,requested.adopted);
+    EXPECT_EQ(TerminalNominalModel::pack_control(result.actual.cache),TerminalNominalModel::pack_control(requested.cache));
+  }
+}
+TEST(ObservedStrictPlant, EmptyExactAnchorPreservesOriginalWallStateRejection)
+{
+  Fixture f;f.plant->start();const auto requested=f.plant->snapshot();
+  observed::StrictExecutionBall ball{requested.state,requested.omega,{1.,1.,1.,1.}};
+  EXPECT_FALSE(ball.exact_anchor_time.has_value());
+  const auto result=f.plant->commit(requested.cache,requested,1000.05,1000.05,"NATIVE_POSITION",ball);
+  EXPECT_FALSE(result.accepted);EXPECT_EQ(result.reason,"STRICT_ADOPTION_STATE_UNPROVEN_AT_WALL");
+  EXPECT_EQ(result.actual.adopted,requested.adopted);
+}
+TEST(ObservedStrictPlant, ExactAnchorRejectsMismatchedRequestedTimeWithoutChangingCache)
+{
+  Fixture f(1000.3,false,true);f.plant->start();auto requested=f.plant->snapshot();
+  observed::StrictExecutionBall ball{requested.state,requested.omega,{.0001,.0001,.0001,.0001},requested.time};
+  requested.time-=.05;
+  const auto result=f.plant->commit(requested.cache,requested,1000.05,1000.05,"NATIVE_POSITION",ball);
+  EXPECT_FALSE(result.accepted);EXPECT_EQ(result.reason,"STRICT_COMMIT_PLAN_ANCHOR_STALE");
+  EXPECT_EQ(result.actual.adopted,requested.adopted);EXPECT_DOUBLE_EQ(result.actual.cache_time,requested.cache_time);
+  EXPECT_EQ(TerminalNominalModel::pack_control(result.actual.cache),TerminalNominalModel::pack_control(requested.cache));
+  EXPECT_EQ(TerminalNominalModel::pack_control(result.actual.old),TerminalNominalModel::pack_control(requested.old));
 }
 }  // namespace

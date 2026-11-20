@@ -381,6 +381,11 @@ void request_json(std::ostream & stream, const TerminalSolveRequest & request)
   stream << ",\"epoch\":" << request.trajectory.epoch;
   stream << ",\"expected_epoch\":" << request.expected_epoch;
   stream << ",\"request_sequence\":" << request.request_sequence;
+  if (request.observed_clock_grid) {
+    const auto & grid = *request.observed_clock_grid;
+    stream << ",\"observed_clock_grid\":{\"base_time_s\":"; number(stream, grid.base_time_s);
+    stream << ",\"source_tick\":" << grid.source_tick << ",\"current_tick\":" << grid.current_tick << '}';
+  }
   stream << ",\"epoch_origin_s\":"; number(stream, request.trajectory.epoch_origin_s);
   stream << ",\"source_time_s\":"; number(stream, request.trajectory.source_time_s);
   stream << ",\"evaluation_time_s\":"; number(stream, request.trajectory.evaluation_time_s);

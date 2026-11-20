@@ -1,4 +1,5 @@
 """有向原Jacobian、非光滑域及缺陷坐标的局部定理反例。"""
+import base64
 from fractions import Fraction as F
 import copy
 import math
@@ -152,6 +153,101 @@ class DirectedJacobianTest(unittest.TestCase):
         expected[2] = F(-5)+F(.3)*half+F(p[1])*half*half/2
         expected[5] = F(.3)+F(p[1])*half
         self.assertTrue(all(value.contains(exact) for value, exact in zip(middle, expected)))
+
+    def test_zero_force_frame_is_recomputed_and_a_valid_qr_suggestion_is_rejected(self):
+        import validated_matrix as matrices
+        p, c, motion = model()
+        x = list(map(core.I, [0, 0, -5, .2, -.1, .3, 1, 0, 0, 0, 0, 0, 0]))
+        frame = defect.enclose_physical_box(x)
+        inputs = frame, [0, 0, 0, 0], p, c, motion, core.MAX_STEP
+        fresh = defect.contact_defect_step(*inputs, zero_force_midpoint=True)
+        flow = defect.matmul(fresh['endpoint_exponent']['forward'], frame['basis'])
+        expected = [[defect.midpoint(value) for value in row] for row in flow]
+        self.assertEqual(matrices.encoded(fresh['frame']['basis']), matrices.encoded(expected))
+        qr = defect.contact_defect_step(*inputs)
+        self.assertNotEqual(matrices.encoded(qr['frame']['basis']), matrices.encoded(expected))
+        with self.assertRaisesRegex(core.Rejected, 'ZERO_FORCE_FRAME_MISMATCH'):
+            defect.contact_defect_step(*inputs, suggestions=qr, zero_force_midpoint=True)
+        replayed = defect.contact_defect_step(*inputs, suggestions=fresh, zero_force_midpoint=True)
+        self.assertEqual(matrices.encoded(replayed), matrices.encoded(fresh))
+
+    def test_zero_force_basis_option_preserves_original_force_step(self):
+        import validated_matrix as matrices
+        p, c, motion = model(); p[8:11] = [0., 0., 0.]
+        x = [0, 0, -.226999, 0, 0, .005, 1, 0, 0, 0, 0, 0, 0]
+        frame = defect.enclose_physical_box(x)
+        inputs = frame, [14.615, 0, 0, 0], p, c, motion, core.MAX_STEP, [0, 1, 2, 3]
+        qr = defect.contact_defect_step(*inputs)
+        self.assertEqual(qr['active_modes'], ['POSITIVE']*4)
+        fresh = defect.contact_defect_step(*inputs, zero_force_midpoint=True)
+        self.assertEqual(matrices.encoded(fresh), matrices.encoded(qr))
+
+    def test_fixed_force_midpoint_checks_an_external_frame_against_endpoint_flow(self):
+        import validated_matrix as matrices
+        p, c, motion = model(); p[8:11] = [0., 0., 0.]
+        x = [0, 0, -.226999, 0, 0, .005, 1, 0, 0, 0, 0, 0, 0]
+        frame = defect.enclose_physical_box(x)
+        inputs = frame, [14.615, 0, 0, 0], p, c, motion, core.MAX_STEP, [0, 1, 2, 3]
+        qr = defect.contact_defect_step(*inputs)
+        self.assertEqual(qr['active_modes'], ['POSITIVE']*4)
+        fresh = defect.contact_defect_step(*inputs, fixed_force_midpoint=True)
+        flow = defect.matmul(fresh['endpoint_exponent']['forward'], frame['basis'])
+        expected = [[defect.midpoint(value) for value in row] for row in flow]
+        self.assertEqual(matrices.encoded(expected), matrices.encoded(fresh['frame']['basis']))
+        with self.assertRaisesRegex(core.Rejected, 'FIXED_FORCE_FRAME_MISMATCH'):
+            defect.contact_defect_step(*inputs, suggestions=qr, fixed_force_midpoint=True)
+
+    def test_affine_bridge_certificates_count_against_existing_payload_limit(self):
+        row = dict(input_coordinate_frame=dict(payload='a'), shared_event_time_frame=dict(payload='bc'),
+                   root_affine_endpoint_signs=dict(payload='de'))
+        self.assertEqual(defect.account_payloads(0, [row]), 5)
+        with self.assertRaisesRegex(core.Rejected, 'BLOCKED_PROOF_RESOURCE_CAP'):
+            defect.account_payloads(defect.PROOF_PAYLOAD_CAP-4, [row])
+
+    def test_compact_evidence_keeps_the_same_canonical_math_and_counts_stored_bytes(self):
+        import validated_matrix as matrices
+        values = dict(terms=[core.I(F(-2, 3), F(3, 5)), core.I(0), core.I(F(1, 2))])
+        original = defect.packed_evidence(values)
+        compact = defect.compact_evidence(original)
+        self.assertEqual(compact['codec'], 'XZ3_DYADIC_INTEGER_COLUMNS_CANONICAL_JSON_V1')
+        self.assertEqual(compact['uncompressed_sha256'], original['uncompressed_sha256'])
+        self.assertEqual(compact['uncompressed_bytes'], original['uncompressed_bytes'])
+        self.assertEqual(matrices.encoded(defect.unpacked_evidence(compact)), matrices.encoded(values))
+        n = len(compact['payload'])
+        self.assertEqual(defect.account_payloads(0, [dict(defect_evidence=compact)]), n)
+        with self.assertRaisesRegex(core.Rejected, 'BLOCKED_PROOF_RESOURCE_CAP'):
+            defect.account_payloads(defect.PROOF_PAYLOAD_CAP - n + 1, [dict(defect_evidence=compact)])
+        wrong = dict(compact, uncompressed_sha256='0'*64)
+        with self.assertRaises(core.Rejected):
+            defect.unpacked_evidence(wrong)
+
+    def test_oversized_padded_legacy_evidence_rejects_before_gzip(self):
+        import proof_integer_codec as integer
+        value = defect.packed_evidence(dict(interval=core.I(0, 1)))
+        payload = base64.b64decode(value['payload'])
+        at_cap = payload.ljust(integer.MAX_COMPRESSED_BYTES, b'\0')
+        within_limit = dict(value, payload=base64.b64encode(at_cap).decode())
+        self.assertEqual(defect.unpacked_evidence(within_limit)['interval'].exact(), core.I(0, 1).exact())
+        for size in (1, 4):
+            oversized = dict(value, payload=base64.b64encode(at_cap+b'\0'*size).decode())
+            with mock.patch.object(defect.gzip, 'GzipFile') as reader:
+                with self.assertRaisesRegex(core.Rejected, 'DEFECT_RECORD_CODEC_OR_RESOURCE_LIMIT'):
+                    defect.unpacked_evidence(oversized)
+                reader.assert_not_called()
+
+    def test_replay_preflights_combined_payload_before_reading_saved_matrices(self):
+        legacy = defect.packed_evidence(dict(proof=dict(value=core.I(1))))
+        compact = defect.compact_evidence(legacy)
+        segments = [dict(kind='CONTACT_VALIDATED_DEFECT', begin=core.I(i).exact(),
+                         end=core.I(i+1).exact(), defect_evidence=value)
+                    for i, value in enumerate((legacy, compact))]
+        cap = len(legacy['payload'])+len(compact['payload'])-1
+        with (mock.patch.object(defect, 'PROOF_PAYLOAD_CAP', cap),
+              mock.patch.object(core, 'validate_packet', side_effect=AssertionError('replay before payload check')),
+              mock.patch.object(defect, 'unpacked_evidence') as decode):
+            with self.assertRaisesRegex(core.Rejected, 'BLOCKED_PROOF_RESOURCE_CAP'):
+                defect.verify_trajectory(dict(origin=0), dict(segments=segments))
+            decode.assert_not_called()
 
     def test_full_one_second_linear_damping_keeps_signed_coupling(self):
         result = linear_oscillator_fixture()

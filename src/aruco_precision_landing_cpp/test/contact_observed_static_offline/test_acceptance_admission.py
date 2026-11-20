@@ -4,6 +4,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -116,7 +117,10 @@ class AdmissionTest(unittest.TestCase):
         return self.path
 
     def verify(self, attempt=4):
-        ledger = admission.ORIGINAL_LEDGER_SHA256 if attempt == 4 else '0c24f3522a3416ea62369d09992674a8520e90cb5c50ea26642903b3e695a5e6'
+        ledger = {4:admission.ORIGINAL_LEDGER_SHA256,
+                  5:'0c24f3522a3416ea62369d09992674a8520e90cb5c50ea26642903b3e695a5e6',
+                  6:'7b11739cd4e0582259cb3e4533c87dd44d194ec7bca536a1075d1ddeffd04802',
+                  7:'ad98031fbcaed98a929b3edfe2b3647ab6db6047bd45294801781236527aa2cd'}[attempt]
         return admission.verify_prerequisites(self.path, self.root, self.binary, 'b'*64, ledger, attempt=attempt)
 
     def update_report(self, name, change):
@@ -290,8 +294,9 @@ class AdmissionTest(unittest.TestCase):
         with self.assertRaises(admission.Rejected): self.verify()
 
     def functional_case(self, attempt=4):
-        self.fifth_fixture() if attempt == 5 else self.fixture()
-        frozen = self.verify(attempt=attempt)
+        if attempt >= 8: self.recovery_fixture(attempt)
+        else: {4:self.fixture,5:self.fifth_fixture,6:self.sixth_fixture,7:self.seventh_fixture}[attempt]()
+        frozen = self.verify_recovery(attempt) if attempt >= 8 else self.verify(attempt=attempt)
         case = self.root/'case'; case.mkdir(exist_ok=True)
         for path in case.iterdir(): path.unlink()
         command = dict(mode='diagnostic', cwd=str(case), attempt=attempt,
@@ -302,6 +307,11 @@ class AdmissionTest(unittest.TestCase):
         (case/'actual.gtest.xml').write_text('<testsuites><testsuite><testcase name="CausalDiagnostic"/></testsuite></testsuites>')
         for name in ['runner_result.json','source_frames.jsonl','source_timing.jsonl','proof_results.jsonl']:
             (case/name).write_text('{}\n')
+        native=json.loads((admission.HERE/'fixtures/proposed_approach_reference.json').read_text())['native_parameters']['parameters']
+        (case/'native_parameters.json').write_text(json.dumps(dict(
+            schema='COMPILED_PINNED_PX4_NATIVE_DEFAULTS_V1',thrust_scale_n=29.43,
+            parameters={name:dict(default=struct.unpack('f',struct.pack('f',value['default']))[0])
+                        for name,value in native.items()})))
         for suffix in ['_contact_input.json','_contact_summary.json','_contact_steps.jsonl','_events.jsonl',
                        '_summary.json','_contact_cycle_timing.csv','_dwell_points.csv','_native.csv','_steps.jsonl']:
             (case/('method_3_scene_0'+suffix)).write_text('{}\n')
@@ -323,6 +333,8 @@ class AdmissionTest(unittest.TestCase):
             first_contact_window_pass=True,continuous_dwell_pass=True,
             reader_sha256=admission.sha256(admission.HERE/'evaluate_full_static.py'))
         report['stages']['upstream']['original_exit_code']=0
+        if attempt >= 8:
+            report['stages']['proposed_approach']=dict(status='PASS',case_identity=raw['case_identity'])
         self.unit_sidecar(case,report)
         (case/'functional_acceptance.json').write_text(json.dumps(report))
         (case/'functional_evaluation.log').write_text('independent reader\n')
@@ -536,6 +548,213 @@ class AdmissionTest(unittest.TestCase):
         with self.assertRaises(admission.Rejected):
             admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=4)
 
+
+
+    def sixth_fixture(self):
+        self.fifth_fixture()
+        self.manifest.update(schema='observed_static_sixth_prerequisites_v1',
+            original_ledger_sha256='7b11739cd4e0582259cb3e4533c87dd44d194ec7bca536a1075d1ddeffd04802')
+        receipt=admission.read_json(self.root/'source_receipt.json')
+        receipt.pop('artifact_sha256')
+        receipt.update(sequence=262,counts=dict(observations=263,publications=96,
+                       continuous_cells=19200,full_current_problems=26400))
+        receipt['artifact_sha256']=admission.canonical_digest(receipt)
+        ref=self.save('source_receipt.json',receipt)
+        self.manifest['evidence']['source_receipt']=ref
+        source=admission.read_json(self.root/'source_checks.json')
+        source.update(requests=263,ready_frames=96,reader_counts=receipt['counts'],
+            all263_observation_body_inputs_exact_bits_types=True,
+            all26400_current_problems_independently_rebuilt=True,
+            tick262_original_gap=1.5714773171984775e-9,tick262_green_gap=4.799786817999419e-10,
+            receipt_artifact_sha256=receipt['artifact_sha256'],receipt_sha256=ref['sha256'])
+        self.manifest['evidence']['source_checks']=self.save('source_checks.json',source)
+        index=admission.read_json(self.root/'source_manifest.json')
+        index['files'][-1]=dict(path='source_receipt.json',bytes=ref['bytes'],sha256=ref['sha256'])
+        self.manifest['evidence']['source_manifest']=self.save('source_manifest.json',index)
+        self.path.write_text(json.dumps(self.manifest))
+
+    def test_sixth_requires_full_263_prefix_and_original_five_entries(self):
+        self.sixth_fixture()
+        self.verify(attempt=6)
+        for change in [dict(requests=149),dict(ready_frames=95),dict(tick262_green_gap=1.1e-9),
+                       dict(all263_observation_body_inputs_exact_bits_types=False),
+                       dict(all26400_current_problems_independently_rebuilt=False)]:
+            with self.subTest(change=change):
+                self.sixth_fixture()
+                self.update_report('source_checks',lambda row:row.update(change))
+                with self.assertRaises(admission.Rejected): self.verify(attempt=6)
+        self.sixth_fixture()
+        with self.assertRaises(admission.Rejected):
+            admission.verify_prerequisites(self.path,self.root,self.binary,'b'*64,
+                admission.FOUR_ATTEMPT_LEDGER_SHA256,attempt=6)
+        with self.assertRaises(admission.Rejected): self.verify(attempt=5)
+
+    def test_sixth_functional_pass_remains_bound_to_registered_version(self):
+        case,frozen,ledger=self.functional_case(attempt=6)
+        admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=6)
+        for rows,identity in [(ledger[:-1],frozen),(ledger+[dict(attempt=7)],frozen),
+                              (ledger,dict(frozen,version_digest='0'*64))]:
+            with self.subTest(rows=len(rows)):
+                with self.assertRaises(admission.Rejected):
+                    admission.verify_functional_case(case,self.root,self.binary,identity,rows,attempt=6)
+
+    def seventh_fixture(self):
+        self.sixth_fixture()
+        self.manifest.update(schema='observed_static_seventh_prerequisites_v1',
+            original_ledger_sha256='ad98031fbcaed98a929b3edfe2b3647ab6db6047bd45294801781236527aa2cd')
+        self.path.write_text(json.dumps(self.manifest))
+
+    def test_seventh_requires_complete_263_prefix_and_original_six_entries(self):
+        self.seventh_fixture()
+        try: self.verify(attempt=7)
+        except admission.Rejected as error: self.fail(str(error))
+        for change in [dict(requests=262),dict(ready_frames=95),
+                       dict(all263_observation_body_inputs_exact_bits_types=False),
+                       dict(all26400_current_problems_independently_rebuilt=False),
+                       dict(reader_counts=dict(observations=263,publications=96,
+                            continuous_cells=19199,full_current_problems=26400)),
+                       dict(reader_counts=dict(observations=263,publications=96,
+                            continuous_cells=19200,full_current_problems=26399))]+[
+                       {'tick'+str(tick)+'_'+kind+'_gap':value}
+                       for tick in [114,131,148,262]
+                       for kind,value in [('original',1e-9),('green',1.1e-9)]]:
+            with self.subTest(change=change):
+                self.seventh_fixture()
+                self.update_report('source_checks',lambda row:row.update(change))
+                with self.assertRaises(admission.Rejected): self.verify(attempt=7)
+        for ledger in [admission.ORIGINAL_LEDGER_SHA256,admission.FOUR_ATTEMPT_LEDGER_SHA256,
+                       admission.FIVE_ATTEMPT_LEDGER_SHA256,'0'*64]:
+            with self.subTest(ledger=ledger):
+                self.seventh_fixture()
+                self.manifest['original_ledger_sha256']=ledger
+                self.path.write_text(json.dumps(self.manifest))
+                with self.assertRaises(admission.Rejected):
+                    admission.verify_prerequisites(self.path,self.root,self.binary,'b'*64,ledger,attempt=7)
+
+    def test_seventh_rejects_old_schema_changed_version_and_eighth_attempt(self):
+        for fixture in [self.fixture,self.fifth_fixture,self.sixth_fixture]:
+            with self.subTest(fixture=fixture.__name__):
+                fixture()
+                with self.assertRaises(admission.Rejected): self.verify(attempt=7)
+        self.seventh_fixture()
+        try: self.verify(attempt=7)
+        except admission.Rejected as error: self.fail(str(error))
+        self.update_report('python_tests',lambda row:row.update(version_digest='0'*64))
+        with self.assertRaises(admission.Rejected): self.verify(attempt=7)
+        self.seventh_fixture()
+        with self.assertRaises(admission.Rejected):
+            admission.verify_prerequisites(self.path,self.root,self.binary,'b'*64,
+                self.manifest['original_ledger_sha256'],attempt=8)
+
+    def test_seventh_functional_pass_remains_bound_to_registered_version(self):
+        try: case,frozen,ledger=self.functional_case(attempt=7)
+        except admission.Rejected as error: self.fail(str(error))
+        admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=7)
+        for rows,identity in [(ledger[:-1],frozen),(ledger+[dict(attempt=8)],frozen),
+                              (ledger,dict(frozen,version_digest='0'*64))]:
+            with self.subTest(rows=len(rows),identity=identity):
+                with self.assertRaises(admission.Rejected):
+                    admission.verify_functional_case(case,self.root,self.binary,identity,rows,attempt=7)
+        for attempt in [6,8]:
+            with self.subTest(attempt=attempt),self.assertRaises(admission.Rejected):
+                admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=attempt)
+
+    def recovery_fixture(self, attempt=8):
+        self.seventh_fixture()
+        self.authorization=dict(scope='USER_APPROVED_STATIC_ENDPOINT_RECOVERY',
+            authorization_initial_attempts_used=7,
+            original_seven_ledger_sha256='56f37b78b4dde0cf6f44431edccb36a9526f81567b07729effd1dd5b1937ef76',
+            full_functional_attempts_used=attempt-1,full_functional_attempts_limit=attempt,
+            prior_ledger_sha256='e'*64,source_prefix_sequence=359)
+        receipt=json.loads((self.root/'source_receipt.json').read_text())
+        receipt.update(sequence=359,counts=dict(observations=360,publications=187,
+            continuous_cells=37400,full_current_problems=51425))
+        receipt.pop('artifact_sha256')
+        receipt['artifact_sha256']=admission.canonical_digest(receipt)
+        self.manifest['evidence']['source_receipt']=self.save('source_receipt.json',receipt)
+        self.manifest.update(schema='observed_static_endpoint_recovery_prerequisites_v1',attempt=attempt,
+            original_ledger_sha256='e'*64)
+        self.update_report('source_checks',lambda value:value.update(requests=360,ready_frames=187,
+            reader_counts=receipt['counts'],receipt_sha256=self.manifest['evidence']['source_receipt']['sha256'],
+            receipt_artifact_sha256=receipt['artifact_sha256'],
+            all_observation_body_inputs_exact_bits_types=True,all_current_problems_independently_rebuilt=True,
+            tick359_original_gap=8.602770933724e-7,tick359_green_gap=3.5e-14))
+        index=json.loads((self.root/'source_manifest.json').read_text())
+        index['files']=[dict(path=Path(ref['path']).name,bytes=ref['bytes'],sha256=ref['sha256'])
+                        for ref in [admission.member(self.root/'source_input.json'),
+                                    self.manifest['evidence']['source_receipt']]]
+        self.manifest['evidence']['source_manifest']=self.save('source_manifest.json',index)
+        self.path.write_text(json.dumps(self.manifest))
+
+    def verify_recovery(self, attempt=8):
+        return admission.verify_prerequisites(self.path,self.root,self.binary,'b'*64,'e'*64,
+            attempt=attempt,authorization=self.authorization)
+
+    def test_recovery_accepts_current_receipt_and_subsequent_authorized_attempt(self):
+        for attempt in (8,9):
+            with self.subTest(attempt=attempt):
+                self.recovery_fixture(attempt)
+                self.verify_recovery(attempt)
+
+    def test_recovery_rejects_short_stale_or_unbound_current_source_receipt(self):
+        for change in [dict(requests=263),dict(ready_frames=186),
+                dict(all_observation_body_inputs_exact_bits_types=False),
+                dict(all_current_problems_independently_rebuilt=False),dict(receipt_sha256='0'*64),
+                dict(reader_counts=dict(observations=360,publications=187,
+                    continuous_cells=37400,full_current_problems=51424)),
+                dict(tick359_original_gap=1e-9),dict(tick359_green_gap=1.1e-9)]:
+            with self.subTest(change=change):
+                self.recovery_fixture()
+                self.update_report('source_checks',lambda row:row.update(change))
+                with self.assertRaises(admission.Rejected): self.verify_recovery()
+        self.recovery_fixture()
+        self.authorization['source_prefix_sequence']=360
+        with self.assertRaises(admission.Rejected): self.verify_recovery()
+        self.recovery_fixture()
+        self.authorization['prior_ledger_sha256']='0'*64
+        with self.assertRaises(admission.Rejected): self.verify_recovery()
+        self.recovery_fixture()
+        self.authorization['original_seven_ledger_sha256']='0'*64
+        with self.assertRaises(admission.Rejected): self.verify_recovery()
+
+    def test_recovery_functional_pass_stays_bound_to_latest_registered_version(self):
+        self.recovery_fixture()
+        authorization=self.authorization
+        case,frozen,ledger=self.functional_case(attempt=8)
+        admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=8,
+            authorization=authorization)
+        for rows in [ledger[:-1],ledger+[dict(attempt=9)]]:
+            with self.subTest(rows=len(rows)),self.assertRaises(admission.Rejected):
+                admission.verify_functional_case(case,self.root,self.binary,frozen,rows,attempt=8,
+                    authorization=authorization)
+        with self.assertRaises(admission.Rejected):
+            admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=8)
+
+    def test_recovery_functional_rejects_missing_failed_or_wrong_identity_proposed_stage(self):
+        for kind in ['missing','failed','wrong_identity']:
+            with self.subTest(kind=kind):
+                case,frozen,ledger=self.functional_case(attempt=8)
+                report=admission.read_json(case/'functional_acceptance.json')
+                if kind=='missing': report['stages'].pop('proposed_approach')
+                elif kind=='failed': report['stages']['proposed_approach']['status']='FAIL'
+                else: report['stages']['proposed_approach']['case_identity']='0'*64
+                self.seal_functional_report(case,report)
+                with self.assertRaisesRegex(admission.Rejected,'INCOMPLETE_FUNCTIONAL_STAGE: proposed_approach'):
+                    admission.verify_functional_report(case,admission.sha256(self.binary))
+                with self.assertRaisesRegex(admission.Rejected,'INCOMPLETE_FUNCTIONAL_STAGE: proposed_approach'):
+                    admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=8,
+                        authorization=self.authorization)
+
+    def test_trusted_recovery_requirement_cannot_be_disabled_by_report_command_metadata(self):
+        case,frozen,ledger=self.functional_case(attempt=8)
+        report=admission.read_json(case/'functional_acceptance.json')
+        report['stages'].pop('proposed_approach')
+        command=admission.read_json(case/'command.json');command['attempt']=7
+        (case/'command.json').write_text(json.dumps(command))
+        self.seal_functional_report(case,report);self.reseal_raw(case)
+        with self.assertRaisesRegex(admission.Rejected,'INCOMPLETE_FUNCTIONAL_STAGE: proposed_approach'):
+            admission.verify_functional_case(case,self.root,self.binary,frozen,ledger,attempt=8,
+                authorization=self.authorization)
 
 
 class RuntimeFreezeTest(unittest.TestCase):
