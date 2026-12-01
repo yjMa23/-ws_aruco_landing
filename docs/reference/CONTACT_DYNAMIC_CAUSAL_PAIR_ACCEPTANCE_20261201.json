@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "accepted_at": "2026-12-01T13:46:01Z",
+  "reviewer": "chatgpt",
+  "decision": "ACCEPT_FIXED_SYNTHETIC_CAUSAL_PAIR_NEGATIVE_CAPTURE",
+  "stage_id": "dynamic-causal-contact-pair-20261201",
+  "stage_digest": "c58db3ced2ac3d8df023b77df1f0b3cc7aca77d9076424de795230815b8c4681",
+  "job_id": "dynamic-causal-conta-20261201-125446-fce174717fe4",
+  "result_digest": "517b8f3b11446791c7fc4ad9ed0ac5cc102b23a51c747d6523c7194812004f35",
+  "reviewed_snapshot": "b4f7ff1177627da3778073690ecb966bed2a2d9aa807ef9b01482e9ba6e3048a",
+  "scope": "One pre-registered seed0 synthetic pair fixed actual Tc states, 16 sealed command adoptions then 4 original capture feedback commands. Both original evaluator events within frozen bracket; both rebound; no sampled four-foot support/reload, 100ms quiet excluded in observed domain, 1s NOT_OBSERVED. Negative capture, not online performance, Gazebo/PX4, physical window or safe landing.",
+  "checks": {
+    "source_manifest": 30,
+    "artifact_manifest": 27,
+    "exact_changed_paths": 13,
+    "scope_violations": 0,
+    "runner_sha256": "94bd9666c23d76e09732b97f4126f9f0fa07268ee498830b6aa7daba234e8ae5",
+    "independent_gcc_build_matches": true,
+    "negative_checks": "10 input mutations + 7 dwell/support fixtures for each arm, passed",
+    "readback": "isolated /tmp/chatgpt-causal-review.BVuZBBaX/sealed, comparison and capture_audit byte-identical, prediction substitution rejected",
+    "independent_raw_checks": "200 accepted steps/20 adoptions per arm, contiguous p/v/q/time, predecessor identities and controls, unique original event, causal first capture boundary, maximum two loaded feet, all quiet flags false and no sampled reload after rebound",
+    "figure": "detail PNG independent redraw byte-identical; original PDF SHA c2053b515070967436fd6cc43642bde53c2e532923f58932a06cee09caf8c6a3",
+    "main_pair_rerun": false
+  },
+  "actual": {
+    "CENTER_RELATIVE": {
+      "first_contact_abs_s": 1001.7999013725895,
+      "foot": 0,
+      "first_sample_rebound_abs_s": 1001.83,
+      "peak_sampled_total_model_normal_force_n": 0.5933278917559384,
+      "max_all_foot_clearance_m": 0.004204687205756924,
+      "quiet_false": 294
+    },
+    "CONTACT_POINT": {
+      "first_contact_abs_s": 1001.799901398925,
+      "foot": 1,
+      "first_sample_rebound_abs_s": 1001.83,
+      "peak_sampled_total_model_normal_force_n": 0.5995204495220177,
+      "max_all_foot_clearance_m": 0.004279715561973563,
+      "quiet_false": 286
+    }
+  },
+  "final_evidence_count": 2,
+  "partial": 2,
+  "not_qualified": 4,
+  "scientific_promotion": false,
+  "git_status": "pending_publication",
+  "next": "Causal post-contact unload/support closure analysis using original sealed traces. Resolve full per-foot support geometry, normal force/moment balance, tilt and actual rate feedback dynamics at first 50 ms boundary. No rerun or changed limits; design new contract only after verified Git."
+}

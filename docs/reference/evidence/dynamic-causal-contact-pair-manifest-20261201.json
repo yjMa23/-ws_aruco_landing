@@ -1,0 +1,328 @@
+{
+  "artifacts": {
+    "CENTER_RELATIVE.jsonl": {
+      "bytes": 877558,
+      "sha256": "97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac"
+    },
+    "CENTER_RELATIVE.receipt.json": {
+      "bytes": 354,
+      "sha256": "615fb594bc6c1ee3353f8d28f7f6e0e7adccc5b5d2bdf6fe1a294556a00ab9ed"
+    },
+    "CENTER_RELATIVE.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "CONTACT_POINT.jsonl": {
+      "bytes": 878167,
+      "sha256": "790ca634231a70114dce665606fd604dd6f5058e5b6aa980edb9a29cd17b0f07"
+    },
+    "CONTACT_POINT.receipt.json": {
+      "bytes": 350,
+      "sha256": "a7509ce24cd472b95649cea4315e732eeff1c853c759ce93f587b36bcd8fff5c"
+    },
+    "CONTACT_POINT.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.cWgppVn5/build.log": {
+      "bytes": 6267,
+      "sha256": "53197c86fb9fb42250443bf7eabe2ee9438a66ffc4443ce6ad2dba81b0afa059"
+    },
+    "compile.cWgppVn5/closure.d": {
+      "bytes": 9877,
+      "sha256": "f540074ce030a994f7fb5683acab3f7a8409d25585d222be0aed33e45379dfc2"
+    },
+    "compile.cWgppVn5/runner": {
+      "bytes": 466456,
+      "sha256": "94bd9666c23d76e09732b97f4126f9f0fa07268ee498830b6aa7daba234e8ae5"
+    },
+    "compile.dfloXxeD/build.log": {
+      "bytes": 6667,
+      "sha256": "13006c5c2a474e411a52d5a0754182a894691eddd7daf8b0659074e30e71dc89"
+    },
+    "compile.dfloXxeD/closure.d": {
+      "bytes": 10137,
+      "sha256": "13309ac5475431f8c495c61bd6e847642a39f04a6c11e273c7188e177956d219"
+    },
+    "pair.finished.json": {
+      "bytes": 93,
+      "sha256": "40e858882ec426a853aa11f029f0fcd03c1b36bbfab8708c1802499be8dcd169"
+    },
+    "pair.started.json": {
+      "bytes": 16848,
+      "sha256": "65ad17582f49ae519bd2af51be71e019265d2168a1d56e0f2160df7e224317aa"
+    },
+    "preflight.json": {
+      "bytes": 16795,
+      "sha256": "acc78c50da98e89409e0301ecbed7834723e0cc5be97877dafcfc2448e256f09"
+    },
+    "review/capture_audit.json": {
+      "bytes": 3645,
+      "sha256": "98fdd4718c91448003bdbc3d4395df6a021692a77c8199046228586a4884ee9c"
+    },
+    "review/causal_pair.pdf": {
+      "bytes": 35638,
+      "sha256": "c1e243b853463eb931097e0f06346189587d77fa8f1cc6d76f27321488ce7282"
+    },
+    "review/causal_pair.png": {
+      "bytes": 359129,
+      "sha256": "6dfb90ebb65c87ed52c5c878fd5aa9e4bf3a92bdaaf3084d421958df0a53870a"
+    },
+    "review/causal_pair.svg": {
+      "bytes": 135416,
+      "sha256": "da6aaadf7a54256f9a018269c789fffc1a4520c0135e01f52aa597be8dae7d2f"
+    },
+    "review/causal_pair_detail.pdf": {
+      "bytes": 19736,
+      "sha256": "c2053b515070967436fd6cc43642bde53c2e532923f58932a06cee09caf8c6a3"
+    },
+    "review/causal_pair_detail.png": {
+      "bytes": 238843,
+      "sha256": "3a654b20cb74a8e6b7cad9f1e58bc8c5a68144a980ce43ce5d1c39bf4b415f6b"
+    },
+    "review/causal_pair_detail.svg": {
+      "bytes": 70607,
+      "sha256": "41cc49a9a19e5f74166ca6274975aa9973017c1a69fdd031eabf3ca1558da8dc"
+    },
+    "review/comparison.json": {
+      "bytes": 15786,
+      "sha256": "4e3f7a5d81edf739664165473f38abf6ade9505bf158d639fa7b1c430a665a0f"
+    },
+    "runner": {
+      "bytes": 466456,
+      "sha256": "94bd9666c23d76e09732b97f4126f9f0fa07268ee498830b6aa7daba234e8ae5"
+    },
+    "second_readback/capture_audit.json": {
+      "bytes": 3645,
+      "sha256": "98fdd4718c91448003bdbc3d4395df6a021692a77c8199046228586a4884ee9c"
+    },
+    "second_readback/comparison.json": {
+      "bytes": 15786,
+      "sha256": "4e3f7a5d81edf739664165473f38abf6ade9505bf158d639fa7b1c430a665a0f"
+    },
+    "source_snapshot.tar.gz": {
+      "bytes": 400114,
+      "sha256": "0d94d2e9c346d557d87e5c065bfa5e237902d5a2b36bccea1f8fcf5cd60f3293"
+    },
+    "verification.log": {
+      "bytes": 118,
+      "sha256": "cfc787fba603cb0af5602f3d4371b6d13da9966aac15610fd75c57f76b82ee58"
+    }
+  },
+  "disk_free_bytes_at_seal": 48186847232,
+  "execution": {
+    "arm_count": 2,
+    "command": "python3 -B experiment.py seal OUT",
+    "elapsed_s": 0.06763452501036227,
+    "environment": {
+      "LC_ALL": "C",
+      "PATH": "/usr/bin:/bin",
+      "TZ": "UTC"
+    },
+    "finished_utc": "2026-12-01T13:02:33.625026+00:00",
+    "started_utc": "2026-12-01T13:02:33.555532+00:00"
+  },
+  "frozen_input_sha256": {
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/dynamic-first-touch-signed-crossing-20261201.json": "02f42ee00b7b9e3e20066871910d9e7889b0ef85c41f2f01b2a6f5a9df3acb0d",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/dynamic-joint-first-touch-witness-20261201.json": "320905f7b3cb1563e9d31bc89f7fb0018cc6e7230149c239fb64d20e690242a5",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/contact-window-dynamic-reachability-next-20261201.md": "4bb15a056ff2ae59342b15ed7c5bbc83eb38d1895e2eace73fe11bc51f9e8fe4",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-causal-contact-pair-20261201-contract.md": "93beaf6e8498fb636b01ca42787ac45e64607e38750bda84401a7da1d4a93d27",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-first-touch-signed-crossing-contract-20261201.md": "0034c3380ee75be1934baf3881cbd08f22297874653874b015eb6e8005cf837d",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-first-touch-signed-crossing-independent-acceptance-20261201.json": "5f08b557ffe49fec306c595f2e23d218f4142d21a62c48124cf06b6a68f03769",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-joint-first-touch-witness-contract-20261201.md": "f6d69ebed87265adae627fba0f231a0e159185494eb40aa04c5317884ccad16c",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-joint-first-touch-witness-independent-acceptance-20261201.json": "5cc875495664ae058c415e453e811c5bc633c6da7374fde19d1aad27bc68be53",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/mpc-priority-directive-20261201.md": "3c6e057e9bbdecd26a51ac857d361c01c6750e78d894db01e50e4c1684ae2d6f",
+    "build/contact_dynamic_first_touch_reachability_20261201/diagnosis.json": "764781695b912cc96151a0c30a68533b142bd55400c3bf4be1642358ca0c8710",
+    "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/CENTER_RELATIVE.candidate.json": "4711cbbf57bc7cfa38882738a60dc50505c782af3cc6c07670a98a6f8ed9a43e",
+    "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/CONTACT_POINT.candidate.json": "6ab4118f0947c31f1ab0fa8eaccc5d97c93c91161d0705a9eaefb0bd187600c2",
+    "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/inputs.json": "4768a3e27928b1b1ccc2511b92b67294703ee321b1438e51522ac21bb482f146",
+    "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/libwitness.so": "0d186b9d0140c917fa287f04e7158f957cefd61f6b0b7a28fd2c57deb4721957",
+    "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/verified/CENTER_RELATIVE.verification.json": "a1ee154aad699cd6a1533de2e7e8b4a79b5efe8213191a494adde2d61e3bfc8d",
+    "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/verified/CONTACT_POINT.verification.json": "5fa94bd862adca10fccc904973dd8b2a7bb34b9d73aeb64a41d75fe4bc2b4106",
+    "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/verified/comparison.json": "8ad12a61c8dc58531c80430fd015d462a0aa7cb75944f756cfe8ae0638b1a3f4",
+    "build/contact_dynamic_signed_crossing_20261201/CENTER_RELATIVE.candidate.json": "2858e1643041c2158ea36a7aada9b5302677cd4e5364376f74a6936487a25e13",
+    "build/contact_dynamic_signed_crossing_20261201/CONTACT_POINT.candidate.json": "ff2ad371707fb62c72560492d19f48befcad1b95d67c558543d6c1dbcce6e090",
+    "build/contact_dynamic_signed_crossing_20261201/SHA256SUMS": "bdbe88fd094bf35a4750b8a5da96c7a9f0f03d0b883d1be69dc47dca4f9c8a61",
+    "build/contact_dynamic_signed_crossing_20261201/readback/CENTER_RELATIVE.verification.json": "8b3768f9a8a777cb449b1d44553b89524771de3774f041cc794a140125579dc8",
+    "build/contact_dynamic_signed_crossing_20261201/readback/CONTACT_POINT.verification.json": "d9803c9f1d49971ecd8b0adfadd40891da58766f2fda1a98c16159ee93d0e63e",
+    "build/contact_dynamic_signed_crossing_20261201/readback/comparison.json": "26fe134023fa32e59a2bb3ed5640e12cd2d95815376ecd808122fecc7d676f39",
+    "build/contact_window_rl_interface_20261201/portable-runtime/contact-window-offline-20261201.tar.gz": "692468651288a78f93cf9a6ac13d157fd01412a306772eec88ecd5e9122d4a47",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/CENTER_RELATIVE.jsonl": "f892c19bc471d47520208bc0dbc9bc6876c4eabf43fd4cdd9b541ea8df5b41ca",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/CONTACT_POINT.jsonl": "cbbe18dbc8c99efe2403ebb53b4e6069340c3ee6483c875cdf539af27c3a604b",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json": "b89dd4c01a13b2ad236d38614a32139dc307ee471f896934e3fd614652be7249",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/pair.json": "82a7d36e3c0eb82624d2d3f4b2f8547ffe3dd36141b00653ff330abad98b39d0",
+    "build/contact_window_rl_interface_20261201/portable-runtime/runtime-manifest.json": "3406f95cd4ab404873a0b1f1fd7a11b771076c1b052c3be9142cd67d830903ab",
+    "docs/guides/CONTACT_DYNAMIC_FIRST_TOUCH_REACHABILITY_BUILD.md": "a926507ca4653dd66c7a72d19f1900029812b2a10e07ac1f8f1bb6368c0eb761",
+    "docs/guides/CONTACT_DYNAMIC_JOINT_FIRST_TOUCH_WITNESS_BUILD.md": "4129b357163b55a3b921fd9c2ba7b515e26fbed597c7cd799d3f2943dc351e11",
+    "docs/guides/CONTACT_DYNAMIC_SIGNED_CROSSING_BUILD.md": "9032b05332707b0649145bd3649216d95a987e669bad95a8f18729a9f8c62b3b",
+    "docs/guides/CONTACT_WINDOW_RL_INTERFACE_BUILD.md": "2d8d5f31efe504a252c166592d28c41f39b725a0603aad1a2d9f8053964a2ddb",
+    "docs/plans/FINAL_THESIS_RESEARCH_TARGET.md": "35280b3a86103abc9399696d41e2b78dadd2e67d26fca8574486687d83b61722",
+    "docs/reference/CONTACT_DYNAMIC_FIRST_TOUCH_REACHABILITY.md": "d3f0541f423a9567fb87e09f8cdcdb1289c5b31722183888d0895820788b912c",
+    "docs/reference/CONTACT_DYNAMIC_JOINT_FIRST_TOUCH_WITNESS.md": "d4a183643d89634a58336fe4cf165dffa02fb97578392be8af9eaa179c4e0f89",
+    "docs/reference/CONTACT_DYNAMIC_SIGNED_CROSSING.md": "bded55a051be1149966721d297442990206ac53186aa6bfa6e918ba583684b80",
+    "docs/reference/CONTACT_POSTCAPTURE_EVALUATOR.md": "1b0d63d30e438b9a89ae8c87dddf22b9db0d4befbea73f069b7db23a9f73aa44",
+    "docs/reference/CONTACT_WINDOW_RL_INTERFACE_CONTRACT.md": "891d22a953458edf73c73c95299a641208d0f96bf9ce62a570f6b793b776ddbe",
+    "docs/reference/CONTACT_WINDOW_RL_INTERFACE_RESULTS.md": "6b57906430253f53bed4824d366e674aa24c27510b2dad859bdc3641674f292f",
+    "src/aruco_precision_landing_cpp/config/terminal_nmpc_synthetic_development.json": "13a2814305960fe762735dce970ee5d38a4abc44bba0e83b984f79002be31466",
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_relative_state.hpp": "d2cc9e7623d3b2e97d67ab2c525660f1b7063f66fb5ab766ec62c1878c987f3c",
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/deck_plane_geometry.hpp": "81a1f62a68875c3e4cb8bae2cb4034d1795759a05cd69459e801dae828d11974",
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_nominal_model.hpp": "40448b9260622215a0a28968f201ca8c018989595caf4bdbe5987daaae686514",
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp": "eec12806d2c1244d3a8af6f8ce8c7143a7eb5427f3a9e6b11d7e8eed99a05075",
+    "src/aruco_precision_landing_cpp/src/contact_relative_state.cpp": "1522414cf7d4ef369d1c18915754419e94d1c6411e65d4eca1ba3c48fca69b51",
+    "src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp": "584bdd4879d4b901f8930e7cbd6646b62b4ab0000065b8b7c4e2f7cf65b92484",
+    "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4",
+    "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp": "ef4e15faf0a235b63dc7500cde467ac4eae4d89796ad9025a2bc423f4957e53e",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/model.cpp": "8f83ea945f77c1ff990d0e83123ff2aadb7f66a0aa860d0ce29aaaea6e135c3a",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/pins.sha256": "4bde8caa1186fc7a58fcbe702046ed1582095ca41b7ed5cc31519c16893160d8",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/plot.py": "96760d521aaf031d6b4bce95949b37290b30c8dbda7cb6679ff173b27f31c3d6",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/regression.py": "9b14bdbda7e5981b67c3e0b833f863e6846208b373096c7c3d42e5a9f03c4997",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/verify.py": "3360f355ce3ffec6efa239b2529671521038699370b3d7b830ac64ffb400ec06",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/witness.py": "f7cc3f0cb1d6dd50f1f931d2ee063e097c0f5f3cf59dee6921c61c662674b256",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.cpp": "fe7e4fe7dcb744b9e2b9c958c19e2f1c6210d85256035b520383842b23586c86",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.hpp": "7228f38f2621ab18ddcce01f87375e6313e2e2d56f25bf2a096549250dbb779e",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/postcapture_dwell_evidence.hpp": "02dae87311ae988eee0bcfddf37f6a050d964e7b52265dc0ebabdc71db685131",
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_cli.cpp": "1e235fd390bea3399bfe612c2baa69aa894ae8de47fcb1c45fdf2028c7e2bc02",
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_safety.hpp": "6fcc6e692d20db0471988f6add95df8868441607b1df0a9a07f9e9deda7fb62b",
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp": "68aa4fe47b2c8309e1e1cbd78e187a0ff5483ae2b13a417ec4344eb00c88f2d2",
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.hpp": "bc6e689ce63004403a769f56a52983888b8eb9d67d81e2789057d65aaa418c11"
+  },
+  "independent_research_qualification": {
+    "passed": 2,
+    "total": 8
+  },
+  "limits": {
+    "authorized_pair_count": 1,
+    "evidence_bytes": 16777216,
+    "minimum_free_bytes": 536870912,
+    "review_s": 900,
+    "utc_day": "2026-12-01",
+    "writer_s": 2700
+  },
+  "original_remote_receipt_commit": "01bb7d54d836d1031b94b302692fc0a8932dbd4d",
+  "post_experiment_read_only_review": "independent feedback, event proxies and dwell exclusion audit",
+  "pre_experiment_revision": "linked original contact_relative_state.cpp and deck_plane_geometry.cpp",
+  "purpose": "single seed-0 offline adoption and causal contact pair",
+  "source_files": {
+    "docs/guides/CONTACT_DYNAMIC_CAUSAL_PAIR_BUILD.md": {
+      "bytes": 3907,
+      "sha256": "7761ac3fec9833c8baf10fdfd86fa3c983a45d52a248ba27547a27137e94dadc"
+    },
+    "docs/plans/NEXT_DEVELOPMENT_PLAN.md": {
+      "bytes": 10611,
+      "sha256": "c6f8e93c53e692c78cbe65da7c1ef56ea499726d2a8cd6a7445731a83b81b951"
+    },
+    "docs/reference/CONTACT_DYNAMIC_CAUSAL_PAIR.md": {
+      "bytes": 6022,
+      "sha256": "0643812d9e586b451446a827387d629deafceaf547f05f45276c17a7707ebe06"
+    },
+    "docs/reference/SYSTEM_OVERVIEW.md": {
+      "bytes": 832982,
+      "sha256": "064d7cf56654ad64a79b6065a5a45cb18f8f879863eb03fb89b482e7dc7e0864"
+    },
+    "src/aruco_precision_landing_cpp/config/terminal_nmpc_synthetic_development.json": {
+      "bytes": 2836,
+      "sha256": "13a2814305960fe762735dce970ee5d38a4abc44bba0e83b984f79002be31466"
+    },
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/contact_relative_state.hpp": {
+      "bytes": 5697,
+      "sha256": "d2cc9e7623d3b2e97d67ab2c525660f1b7063f66fb5ab766ec62c1878c987f3c"
+    },
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/deck_plane_geometry.hpp": {
+      "bytes": 4894,
+      "sha256": "81a1f62a68875c3e4cb8bae2cb4034d1795759a05cd69459e801dae828d11974"
+    },
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_nominal_model.hpp": {
+      "bytes": 9715,
+      "sha256": "40448b9260622215a0a28968f201ca8c018989595caf4bdbe5987daaae686514"
+    },
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_synthetic_deck_trajectory.hpp": {
+      "bytes": 4417,
+      "sha256": "eec12806d2c1244d3a8af6f8ce8c7143a7eb5427f3a9e6b11d7e8eed99a05075"
+    },
+    "src/aruco_precision_landing_cpp/src/contact_relative_state.cpp": {
+      "bytes": 12033,
+      "sha256": "1522414cf7d4ef369d1c18915754419e94d1c6411e65d4eca1ba3c48fca69b51"
+    },
+    "src/aruco_precision_landing_cpp/src/deck_plane_geometry.cpp": {
+      "bytes": 7586,
+      "sha256": "584bdd4879d4b901f8930e7cbd6646b62b4ab0000065b8b7c4e2f7cf65b92484"
+    },
+    "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": {
+      "bytes": 31943,
+      "sha256": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4"
+    },
+    "src/aruco_precision_landing_cpp/src/terminal_synthetic_deck_trajectory.cpp": {
+      "bytes": 9998,
+      "sha256": "ef4e15faf0a235b63dc7500cde467ac4eae4d89796ad9025a2bc423f4957e53e"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/audit.py": {
+      "bytes": 7370,
+      "sha256": "dd74e9d3d19ff9bbbbcd6334edf17afc5aadba46a8aaa9e3109a342985d71cc7"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/build.sh": {
+      "bytes": 1117,
+      "sha256": "bd6d42964305ac044e28e75e066867e0818060902c929a45f3d7a91d1d32c989"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/detail_plot.py": {
+      "bytes": 2924,
+      "sha256": "98f7c9971968b3e2d31e469802f2398f06b3501ff379fe89bceaa14124b9cc61"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/experiment.py": {
+      "bytes": 7721,
+      "sha256": "9dc853984ff0255edd460bdd0f47695111f4d64d2c1d7234a07d14296766514e"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/negative_test.py": {
+      "bytes": 1769,
+      "sha256": "667cc352b21fcd192cc30c612b5306b52a53d5cc6ca2a7cff1ff9ddc051c9c0d"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/pins.sha256": {
+      "bytes": 9317,
+      "sha256": "cd4d22b353bd8c2e9a51c706d61352d646291e139622a43c62894276298ee387"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/plot.py": {
+      "bytes": 4171,
+      "sha256": "2611e1b1058caa5f6bcfcbf358bf3cfc33d59406f2575e9e38ee3147630eef1a"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/readback.py": {
+      "bytes": 15163,
+      "sha256": "d790b33213dc05fb7aa6c86d02d1f5d0d8bde87e1c851fd249ea3121ebb55fd6"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/runner.cpp": {
+      "bytes": 13596,
+      "sha256": "881471e196233b44782d2db3d1dc36c2d47f8408b1fc2bde1d553431f5abf1d4"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/model.cpp": {
+      "bytes": 7117,
+      "sha256": "8f83ea945f77c1ff990d0e83123ff2aadb7f66a0aa860d0ce29aaaea6e135c3a"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.cpp": {
+      "bytes": 19045,
+      "sha256": "fe7e4fe7dcb744b9e2b9c958c19e2f1c6210d85256035b520383842b23586c86"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.hpp": {
+      "bytes": 5906,
+      "sha256": "7228f38f2621ab18ddcce01f87375e6313e2e2d56f25bf2a096549250dbb779e"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/postcapture_dwell_evidence.hpp": {
+      "bytes": 2149,
+      "sha256": "02dae87311ae988eee0bcfddf37f6a050d964e7b52265dc0ebabdc71db685131"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_cli.cpp": {
+      "bytes": 39701,
+      "sha256": "1e235fd390bea3399bfe612c2baa69aa894ae8de47fcb1c45fdf2028c7e2bc02"
+    },
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_safety.hpp": {
+      "bytes": 1625,
+      "sha256": "6fcc6e692d20db0471988f6add95df8868441607b1df0a9a07f9e9deda7fb62b"
+    },
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp": {
+      "bytes": 24358,
+      "sha256": "68aa4fe47b2c8309e1e1cbd78e187a0ff5483ae2b13a417ec4344eb00c88f2d2"
+    },
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.hpp": {
+      "bytes": 6166,
+      "sha256": "bc6e689ce63004403a769f56a52983888b8eb9d67d81e2789057d65aaa418c11"
+    }
+  },
+  "status": "SEALED_FOR_INDEPENDENT_LOCAL_REVIEW"
+}

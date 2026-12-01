@@ -1,0 +1,114 @@
+{
+  "CENTER_RELATIVE": {
+    "capture_command_count": 4,
+    "continuous_dwell_excluded_within_observed_domain": {
+      "100ms": true,
+      "1s": null
+    },
+    "event_per_foot_impact_proxies": [
+      {
+        "effective_mass_kg": 0.5279587344040789,
+        "energy_proxy_j": 2.714825724523649e-05,
+        "foot": 0,
+        "impulse_proxy_ns": 0.0061572077254196085,
+        "separating_speed_proxy_mps": 0.0015214147465407461
+      },
+      {
+        "effective_mass_kg": 0.6405748770583984,
+        "energy_proxy_j": 3.2800823825268784e-05,
+        "foot": 1,
+        "impulse_proxy_ns": 0.0074548715520900005,
+        "separating_speed_proxy_mps": 0.0015182187638519667
+      },
+      {
+        "effective_mass_kg": 0.44333330393197384,
+        "energy_proxy_j": 3.1355256253897147e-12,
+        "foot": 2,
+        "impulse_proxy_ns": 1.9174903815282225e-06,
+        "separating_speed_proxy_mps": 0.0006652784376047275
+      },
+      {
+        "effective_mass_kg": 0.5201172888952158,
+        "energy_proxy_j": 3.4547673946680482e-12,
+        "foot": 3,
+        "impulse_proxy_ns": 2.180082302139576e-06,
+        "separating_speed_proxy_mps": 0.0006864553227445513
+      }
+    ],
+    "event_terminal42_at_original_sample_allowance": true,
+    "event_terminal42_min_margin": -8.829742492721948e-15,
+    "false_quiet_samples": 294,
+    "max_abs_vn_mps_per_foot": [
+      0.042458034589692745,
+      0.0430494022435626,
+      0.05027841651569764,
+      0.049687048861827794
+    ],
+    "max_capture_command_residual_si": 1.7763568394002505e-15,
+    "max_gap_between_observed_quiet_violations_s": 0.00250000000005457,
+    "max_split_error_s": 0.0,
+    "max_vt_mps_per_foot": [
+      0.08639455689945415,
+      0.08639943612266514,
+      0.08522557328014727,
+      0.0852304525015787
+    ],
+    "quiet_samples": 294
+  },
+  "CONTACT_POINT": {
+    "capture_command_count": 4,
+    "continuous_dwell_excluded_within_observed_domain": {
+      "100ms": true,
+      "1s": null
+    },
+    "event_per_foot_impact_proxies": [
+      {
+        "effective_mass_kg": 0.5282356646090035,
+        "energy_proxy_j": 2.7115217368185887e-05,
+        "foot": 0,
+        "impulse_proxy_ns": 0.006155073498711518,
+        "separating_speed_proxy_mps": 0.0015200904865747724
+      },
+      {
+        "effective_mass_kg": 0.6411032761398946,
+        "energy_proxy_j": 3.298442467948022e-05,
+        "foot": 1,
+        "impulse_proxy_ns": 0.00747878921376539,
+        "separating_speed_proxy_mps": 0.0015218331953240438
+      },
+      {
+        "effective_mass_kg": 0.44302160475754804,
+        "energy_proxy_j": 1.8849377538823728e-12,
+        "foot": 2,
+        "impulse_proxy_ns": 1.4861881620537268e-06,
+        "separating_speed_proxy_mps": 0.0008574536184180534
+      },
+      {
+        "effective_mass_kg": 0.5197650580355727,
+        "energy_proxy_j": 2.272457914182648e-12,
+        "foot": 3,
+        "impulse_proxy_ns": 1.7675198615490543e-06,
+        "separating_speed_proxy_mps": 0.000845879343342907
+      }
+    ],
+    "event_terminal42_at_original_sample_allowance": true,
+    "event_terminal42_min_margin": -6.999609225566417e-15,
+    "false_quiet_samples": 286,
+    "max_abs_vn_mps_per_foot": [
+      0.04271651498734569,
+      0.042722345910519356,
+      0.049937058138510564,
+      0.04983398365602477
+    ],
+    "max_capture_command_residual_si": 1.7763568394002505e-15,
+    "max_gap_between_observed_quiet_violations_s": 0.00250000000005457,
+    "max_split_error_s": 0.0,
+    "max_vt_mps_per_foot": [
+      0.08734649639094577,
+      0.08728468306915108,
+      0.08611402475754662,
+      0.08605221133705508
+    ],
+    "quiet_samples": 286
+  }
+}

@@ -18,6 +18,10 @@
 
 两臂各仅一次解析末段推力修正，保留原 63 个其他控制量、原初态与物理门。固定 seed 0 已知解析运动，Tc=1001 s、deadline=1002 s；连续预接触数值根括号均为 [1001.7999011230469, 1001.7999017333984] s（约 0.610 µs），首触脚分别为 0、1，根区间重叠不比较先后。独立复算、原约束门、6 项回归、30 件证据校验通过。原实际采用配对仍为 TIMEOUT，100 ms/1 s 驻留未观测。此结果不是已采用闭环、触后支撑、实际冲击力或在线 NMPC 资格，不增加 8 项最终证据验收数。参见[理论和结果](CONTACT_DYNAMIC_SIGNED_CROSSING.md)、[验收摘要](CONTACT_DYNAMIC_SIGNED_CROSSING_ACCEPTANCE_20261201.json)。
 
+## 2026-12-01 固定命令实际采用与动态首触后配对（有限独立验收）
+
+唯一登记的 seed 0 合成配对中，每臂从原实际 Tc 状态出发，采用 16 条封存控制及四条原捕获反馈，一直记录到原绝对截止 1002 s。原评价器报告的实际首触为 1001.7999013725895 和 1001.7999013989250 s，脚 0、1 均与冻结预测一致且在预测根括号内。两臂在 1001.830 s 首次采样到全足离面及反弹，直至截止未观测到再载或四足支撑。100 ms quiet 均为 NOT_MET，1 s 均为 NOT_OBSERVED。原配对的 TIMEOUT 保留。当前独立科研资格仍为 2/8；不构成在线 NMPC 优势、实机着陆或物理窗口资格。参见[封存接触事件、支撑和配对证据](CONTACT_DYNAMIC_CAUSAL_PAIR.md)、[独立验收](CONTACT_DYNAMIC_CAUSAL_PAIR_ACCEPTANCE_20261201.json)、[事件近景矢量图](figures/dynamic-causal-contact-pair-detail-20261201.pdf)。
+
 ## 2026-11-18 仓库与闭环证据核验
 
 毕设目标为**面向移动船舶的无人机自主降落，采用预测不确定性感知的 6DoF 动态着陆窗口与面向接触点相对状态的冲击约束终端 NMPC**。目标链为甲板估计与预测 → 动态窗口 → WAIT/COMMIT/RECOVER/ABORT → Terminal NMPC → PX4/Plant 执行 → 安全接触 → 连续驻留或恢复。Rule-based、Relative MPC、PIRMPC 保留为冻结对照。当前执行入口见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)。
