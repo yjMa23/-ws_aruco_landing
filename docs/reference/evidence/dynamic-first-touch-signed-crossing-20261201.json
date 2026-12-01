@@ -1,0 +1,419 @@
+{
+  "scope": "Frozen precontact numerical witness only. Full sealed reports and plotting samples retained on execution host.",
+  "stage_id": "dynamic-first-touch-signed-crossing-20261201",
+  "seed": 0,
+  "Tc_s": 1001,
+  "deadline_s": 1002,
+  "prior_remote_sha": "38e7202dbb336f23333108786f0e59145627b6ae",
+  "candidates": {
+    "CENTER_RELATIVE": {
+      "arm": "CENTER_RELATIVE",
+      "prior_sha256": "4711cbbf57bc7cfa38882738a60dc50505c782af3cc6c07670a98a6f8ed9a43e",
+      "inputs_sha256": "4768a3e27928b1b1ccc2511b92b67294703ee321b1438e51522ac21bb482f146",
+      "target_m": -0.000001,
+      "status": "SEALED",
+      "old_thrust_N": 14.776763673326293,
+      "old_endpoint_gap_m": 6.657868700798986e-14,
+      "sensitivity_m_per_N": 0.0008328195586754327,
+      "independent_sensitivity_m_per_N": 0.0008328195586754325,
+      "controls": [
+        [
+          14.969013821539525,
+          -0.002212876272735073,
+          -0.000057686808147152486,
+          0.00007812904802478536
+        ],
+        [
+          14.835314653752546,
+          -0.012896671016093963,
+          -0.00007569658304437741,
+          0.00009891687730192146
+        ],
+        [
+          14.739291841685173,
+          -0.021514026776187894,
+          -0.00007483462523784421,
+          0.00011990465603381524
+        ],
+        [
+          14.673766398826357,
+          -0.028302056061210723,
+          -0.00005908402910628687,
+          0.00014113137241929488
+        ],
+        [
+          14.632790698471648,
+          -0.03347874402107874,
+          -0.00003206571574121565,
+          0.00016285997758551022
+        ],
+        [
+          14.61142225670534,
+          -0.03724550386410071,
+          0.000003084899928306845,
+          0.00018535267983051568
+        ],
+        [
+          14.605509079297885,
+          -0.03978918958615476,
+          0.00004298054214879366,
+          0.00020893748932616717
+        ],
+        [
+          14.611529009341927,
+          -0.04128431028511703,
+          0.0000842586196183817,
+          0.0002336326849584733
+        ],
+        [
+          14.626448903139089,
+          -0.04189480687500206,
+          0.00012372797590623415,
+          0.00025982074972877517
+        ],
+        [
+          14.647604145866989,
+          -0.04177587122467298,
+          0.00015811598986118045,
+          0.000287884459133635
+        ],
+        [
+          14.67258693325765,
+          -0.041075430162029025,
+          0.00018425236242188995,
+          0.0003179613261707436
+        ],
+        [
+          14.69914614057072,
+          -0.03993591860529935,
+          0.00019855991418988813,
+          0.00035030655360588313
+        ],
+        [
+          14.725105471079253,
+          -0.038495313517239546,
+          0.00019759630430992488,
+          0.00038535298271614267
+        ],
+        [
+          14.74826774967593,
+          -0.03688873097732798,
+          0.00017774227030509655,
+          0.00042313008002954264
+        ],
+        [
+          14.766324317086834,
+          -0.03524991825582677,
+          0.00013483975854330704,
+          0.0004642186117932426
+        ],
+        [
+          14.775562932954431,
+          -0.0337119863809028,
+          0.00006504465853111318,
+          0.0005088654410998719
+        ]
+      ],
+      "delta_thrust_N": -0.0012007403718623522,
+      "selected_foot": 0,
+      "recomputed_endpoint_gap_m": -9.999999999944949e-7,
+      "predicted_endpoint_gap_m": -9.99999999999492e-7,
+      "endpoint_prediction_error_m": 4.997070872326745e-18
+    },
+    "CONTACT_POINT": {
+      "arm": "CONTACT_POINT",
+      "prior_sha256": "6ab4118f0947c31f1ab0fa8eaccc5d97c93c91161d0705a9eaefb0bd187600c2",
+      "inputs_sha256": "4768a3e27928b1b1ccc2511b92b67294703ee321b1438e51522ac21bb482f146",
+      "target_m": -0.000001,
+      "status": "SEALED",
+      "old_thrust_N": 14.779605362387635,
+      "old_endpoint_gap_m": -1.8758865988344198e-14,
+      "sensitivity_m_per_N": 0.0008328017888210034,
+      "independent_sensitivity_m_per_N": 0.0008328017888210034,
+      "controls": [
+        [
+          14.97190977480964,
+          -0.0017337507917156514,
+          0.000027040306039109858,
+          0.000053906411005886906
+        ],
+        [
+          14.835737205037619,
+          -0.012755538748687904,
+          0.000053099677429140616,
+          0.00006818421999937227
+        ],
+        [
+          14.738029324172674,
+          -0.021649687867958536,
+          0.00006247839147958037,
+          0.00008384781653982391
+        ],
+        [
+          14.671455278118248,
+          -0.028660208471332736,
+          0.00005820741472087018,
+          0.00010110960358580248
+        ],
+        [
+          14.629948312352555,
+          -0.034011366471424644,
+          0.00004316243872035281,
+          0.00012008183408328531
+        ],
+        [
+          14.608456760009263,
+          -0.03791023441021197,
+          0.00002010170603482837,
+          0.00014096354535984582
+        ],
+        [
+          14.602740216560747,
+          -0.040549132459459486,
+          -0.000008315278958951624,
+          0.00016398769791859904
+        ],
+        [
+          14.609201261547307,
+          -0.04210753126129811,
+          -0.00003947108750490203,
+          0.00018931341649223006
+        ],
+        [
+          14.624739824156482,
+          -0.042754126540228976,
+          -0.0000707742884770866,
+          0.00021729267460760454
+        ],
+        [
+          14.646628498917119,
+          -0.04264848016921156,
+          -0.00009959232255695716,
+          0.0002481590288907668
+        ],
+        [
+          14.672404754600407,
+          -0.04194284751928852,
+          -0.00012328917905893319,
+          0.0002821828092909161
+        ],
+        [
+          14.699767617528675,
+          -0.0407835172266822,
+          -0.00013917759879828254,
+          0.00031970225210927556
+        ],
+        [
+          14.72648694870876,
+          -0.03931246386457592,
+          -0.0001444866353392883,
+          0.00036114776394105893
+        ],
+        [
+          14.750311260152722,
+          -0.037668596594239906,
+          -0.00013637041883187296,
+          0.00040700988277304147
+        ],
+        [
+          14.768875440892447,
+          -0.03598930996462486,
+          -0.00011175863556477954,
+          0.00045771755014908987
+        ],
+        [
+          14.778404596497522,
+          -0.03441151678177364,
+          -0.00006750207361800295,
+          0.0005137863395652559
+        ]
+      ],
+      "delta_thrust_N": -0.0012007658901129759,
+      "selected_foot": 1,
+      "recomputed_endpoint_gap_m": -9.99999999999699e-7,
+      "predicted_endpoint_gap_m": -0.0000010000000000001967,
+      "endpoint_prediction_error_m": 4.9763185651190145e-19
+    }
+  },
+  "comparison": {
+    "CENTER_RELATIVE": {
+      "status": "CONTINUOUS_NUMERICAL_WITNESS",
+      "criterion": null,
+      "old_outcome": "TIMEOUT",
+      "old_dwell": [
+        "NOT_OBSERVED",
+        "NOT_OBSERVED"
+      ],
+      "selected_foot": 0,
+      "delta_thrust_N": -0.0012007403718623522,
+      "first_root_abs_s": [
+        1001.7999011230469,
+        1001.7999017333984
+      ],
+      "root_width_s": 6.103515624994449e-7,
+      "support_order": "UNIQUE",
+      "potentially_first_feet": [
+        0
+      ],
+      "remaining_to_deadline_s": 0.2000982666015716,
+      "normal_speed_left_mps": [
+        -0.010140883614305138,
+        -0.010119573084605038,
+        0.0006609449184516642,
+        0.0006822554481517619
+      ],
+      "tangential_speed_left_mps": [
+        0.0016403741900146308,
+        0.001766897871633393,
+        0.0013218227788821212,
+        0.0014480048133392977
+      ],
+      "foot_proxy_upper": [
+        [
+          0.0061645006499552795,
+          0.000027212604903546655,
+          0.0015232166729391978
+        ],
+        [
+          0.00746372008978198,
+          0.00003287873308869549,
+          0.00152002068749677
+        ],
+        [
+          0.0000019525702731574226,
+          3.2513017197655194e-12,
+          0.0006772167631135638
+        ],
+        [
+          0.000002218725757102718,
+          3.5783287957087415e-12,
+          0.0006983969707294404
+        ]
+      ],
+      "center_proxy_upper": [
+        0.007883466365814554,
+        0.000016253113709871788,
+        0.0007118063862039489
+      ],
+      "min_command_margin": 0.48685030264326284,
+      "min_path39_sample_margin": 0.00025060012395228216,
+      "min_terminal_enclosure_margin": 0.04214107458004185,
+      "geometry": {
+        "intervals": 170,
+        "proven_until_abs_s": 1001.7999011230469,
+        "min_footprint_m": 1.056722233083879,
+        "min_attitude_margin": 0.9997005862456607,
+        "min_prefix_gap_m": 2.4305801005029437e-9
+      }
+    },
+    "CONTACT_POINT": {
+      "status": "CONTINUOUS_NUMERICAL_WITNESS",
+      "criterion": null,
+      "old_outcome": "TIMEOUT",
+      "old_dwell": [
+        "NOT_OBSERVED",
+        "NOT_OBSERVED"
+      ],
+      "selected_foot": 1,
+      "delta_thrust_N": -0.0012007658901129759,
+      "first_root_abs_s": [
+        1001.7999011230469,
+        1001.7999017333984
+      ],
+      "root_width_s": 6.103515624994449e-7,
+      "support_order": "UNIQUE",
+      "potentially_first_feet": [
+        1
+      ],
+      "remaining_to_deadline_s": 0.2000982666015716,
+      "normal_speed_left_mps": [
+        -0.010132054938758616,
+        -0.01014367516563759,
+        0.0008540892613299489,
+        0.0008424690344509757
+      ],
+      "tangential_speed_left_mps": [
+        0.001690226573295906,
+        0.0018190072582474103,
+        0.0013531418597768953,
+        0.0014820775480027888
+      ],
+      "foot_proxy_upper": [
+        [
+          0.006162371788501685,
+          0.000027179556335961124,
+          0.0015218927935489132
+        ],
+        [
+          0.0074876469203435944,
+          0.00003306260029995119,
+          0.0015236354977966856
+        ],
+        [
+          0.000001507243941330745,
+          1.9387261651306556e-12,
+          0.0008694138272817652
+        ],
+        [
+          0.0000017929068688510735,
+          2.338205426776811e-12,
+          0.0008578386000149811
+        ]
+      ],
+      "center_proxy_upper": [
+        0.007740812806367214,
+        0.000015674583305250614,
+        0.0006991394930689471
+      ],
+      "min_command_margin": 0.48675800721869156,
+      "min_path39_sample_margin": 0.00025077048422206217,
+      "min_terminal_enclosure_margin": 0.02636878651977783,
+      "geometry": {
+        "intervals": 170,
+        "proven_until_abs_s": 1001.7999011230469,
+        "min_footprint_m": 1.054353417954386,
+        "min_attitude_margin": 0.9996901587589886,
+        "min_prefix_gap_m": 2.6984151072801832e-9
+      }
+    }
+  },
+  "provenance": {
+    "pinned_inputs": {
+      "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/model.cpp": "8f83ea945f77c1ff990d0e83123ff2aadb7f66a0aa860d0ce29aaaea6e135c3a",
+      "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/pins.sha256": "4bde8caa1186fc7a58fcbe702046ed1582095ca41b7ed5cc31519c16893160d8",
+      "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/plot.py": "96760d521aaf031d6b4bce95949b37290b30c8dbda7cb6679ff173b27f31c3d6",
+      "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/regression.py": "9b14bdbda7e5981b67c3e0b833f863e6846208b373096c7c3d42e5a9f03c4997",
+      "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/verify.py": "3360f355ce3ffec6efa239b2529671521038699370b3d7b830ac64ffb400ec06",
+      "src/aruco_precision_landing_cpp/test/contact_dynamic_joint_witness_offline/witness.py": "f7cc3f0cb1d6dd50f1f931d2ee063e097c0f5f3cf59dee6921c61c662674b256",
+      "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/inputs.json": "4768a3e27928b1b1ccc2511b92b67294703ee321b1438e51522ac21bb482f146",
+      "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/CENTER_RELATIVE.candidate.json": "4711cbbf57bc7cfa38882738a60dc50505c782af3cc6c07670a98a6f8ed9a43e",
+      "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/CONTACT_POINT.candidate.json": "6ab4118f0947c31f1ab0fa8eaccc5d97c93c91161d0705a9eaefb0bd187600c2",
+      "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/verified/comparison.json": "8ad12a61c8dc58531c80430fd015d462a0aa7cb75944f756cfe8ae0638b1a3f4",
+      "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/verified/CENTER_RELATIVE.verification.json": "a1ee154aad699cd6a1533de2e7e8b4a79b5efe8213191a494adde2d61e3bfc8d",
+      "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/verified/CONTACT_POINT.verification.json": "5fa94bd862adca10fccc904973dd8b2a7bb34b9d73aeb64a41d75fe4bc2b4106",
+      "build/contact_dynamic_joint_first_touch_witness_20261201/evaluation/libwitness.so": "0d186b9d0140c917fa287f04e7158f957cefd61f6b0b7a28fd2c57deb4721957",
+      "docs/reference/CONTACT_DYNAMIC_JOINT_FIRST_TOUCH_WITNESS.md": "d4a183643d89634a58336fe4cf165dffa02fb97578392be8af9eaa179c4e0f89",
+      "docs/guides/CONTACT_DYNAMIC_JOINT_FIRST_TOUCH_WITNESS_BUILD.md": "4129b357163b55a3b921fd9c2ba7b515e26fbed597c7cd799d3f2943dc351e11",
+      "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-first-touch-signed-crossing-contract-20261201.md": "0034c3380ee75be1934baf3881cbd08f22297874653874b015eb6e8005cf837d",
+      "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-joint-first-touch-witness-independent-acceptance-20261201.json": "5cc875495664ae058c415e453e811c5bc633c6da7374fde19d1aad27bc68be53",
+      "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/dynamic-joint-first-touch-witness-20261201.json": "320905f7b3cb1563e9d31bc89f7fb0018cc6e7230149c239fb64d20e690242a5"
+    },
+    "accepted_remote_sha": "38e7202dbb336f23333108786f0e59145627b6ae",
+    "source_sha256": {
+      "crossing.py": "05349eecb0ddd77185e0dcc6b9c48fdddf0ee45fcf98b1e9d86f02acb31f3b9b",
+      "pins.sha256": "7dedd79bffbfe54a104fc442fad8105455bea3ec0e24ff1dbd2eacb3643efed1",
+      "plot.py": "853a0c972ec6c88777103228d8cc7035a4721d32e36bdea2a906339e3c3569d5",
+      "regression.py": "5e307b371b2f19611407cb5e7f770aea8125ef18640e357c29097bdfb7c7d389",
+      "run.py": "203893ecd59ed52cf05c7985bbfb424ca44f08afa237a0b73614b4ef5096b487"
+    }
+  },
+  "original_sha256": {
+    "CENTER_RELATIVE": "2858e1643041c2158ea36a7aada9b5302677cd4e5364376f74a6936487a25e13",
+    "CONTACT_POINT": "ff2ad371707fb62c72560492d19f48befcad1b95d67c558543d6c1dbcce6e090",
+    "comparison": "26fe134023fa32e59a2bb3ed5640e12cd2d95815376ecd808122fecc7d676f39",
+    "pdf": "1b4378463f4d77848d56ef10ceb6474d17de2c82a8cd84274d8f9a2778df8749",
+    "svg": "b6a642154e38ac22201558f5cb3b2015e0480b5bb8d0088d3d065db0073c6e1e",
+    "png": "464bcaff7f67afdd4e9bfd992652068fa52493ff861ab77237b3916a132c1850"
+  },
+  "figure": "docs/reference/figures/dynamic-first-touch-signed-crossing-20261201.pdf"
+}

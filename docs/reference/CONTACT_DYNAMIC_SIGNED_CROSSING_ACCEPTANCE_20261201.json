@@ -1,0 +1,176 @@
+{
+  "version": 1,
+  "accepted_at": "2026-12-01T12:39:16Z",
+  "reviewer": "chatgpt",
+  "decision": "ACCEPT_FROZEN_CONTINUOUS_NUMERICAL_PRECONTACT_WITNESS_ONLY",
+  "stage_id": "dynamic-first-touch-signed-crossing-20261201",
+  "stage_digest": "3dd214227eb7725b2662021d89383820fa7ad1a8e98f596ef3de2971ceb8f8c9",
+  "job_id": "dynamic-first-touch--20261201-122540-fc3a7992bccd",
+  "result_digest": "29b5491a0cd690e487171c20551a6b671363e98a1c13936fb676d0ab94d32cb8",
+  "reviewed_snapshot": "9915e4ca0c4bc3fabe9b00cccbcc07b70fd9b59bb75ffbe4890a526c22724b57",
+  "local_receipt_sha256": "b3f566c86b15e9504361e1cd24296945bd4d662081564c77b5e7999698fdac3c",
+  "local_report_sha256": "87b111c8e0a920caaaf279ab47841ec2f80a8eb4319af7a5142277ae77962500",
+  "independent_checks": [
+    "Reviewed frozen theory, crossing.py, run.py, regression.py, result and local report; 9 changes within scope, no HEAD change or scope violations, writer scope inactive and cleanup clear, consumed local v2 accept.",
+    "30/30 sealed evidence files and 18/18 current pins verified; regression 6/6 from /tmp, PYTHONDONTWRITEBYTECODE=1.",
+    "Read-only in-memory revalidation of both sealed sequences; independently recomputed K by series and block matrix exponential and old endpoint gap; checked unchanged 63 controls, fixed -1e-6 m virtual target, compared all revalidated fields to sealed reports exactly; no new candidate or optimizer.",
+    "Both 170 continuous geometry intervals, strictly signed bracket 0.610352 us; maximum independent point discrepancies 1.366e-14 and 7.772e-15; bracket overlap cannot rank arms.",
+    "PDF text verified prediction label, same-scale panels, English SI, root sign annotation; 3410x1655 PNG 300 dpi. Full preview transfer initially truncated; not claiming visual inspection."
+  ],
+  "comparison": {
+    "CENTER_RELATIVE": {
+      "status": "CONTINUOUS_NUMERICAL_WITNESS",
+      "criterion": null,
+      "old_outcome": "TIMEOUT",
+      "old_dwell": [
+        "NOT_OBSERVED",
+        "NOT_OBSERVED"
+      ],
+      "selected_foot": 0,
+      "delta_thrust_N": -0.0012007403718623522,
+      "first_root_abs_s": [
+        1001.7999011230469,
+        1001.7999017333984
+      ],
+      "root_width_s": 6.103515624994449e-7,
+      "support_order": "UNIQUE",
+      "potentially_first_feet": [
+        0
+      ],
+      "remaining_to_deadline_s": 0.2000982666015716,
+      "normal_speed_left_mps": [
+        -0.010140883614305138,
+        -0.010119573084605038,
+        0.0006609449184516642,
+        0.0006822554481517619
+      ],
+      "tangential_speed_left_mps": [
+        0.0016403741900146308,
+        0.001766897871633393,
+        0.0013218227788821212,
+        0.0014480048133392977
+      ],
+      "foot_proxy_upper": [
+        [
+          0.0061645006499552795,
+          0.000027212604903546655,
+          0.0015232166729391978
+        ],
+        [
+          0.00746372008978198,
+          0.00003287873308869549,
+          0.00152002068749677
+        ],
+        [
+          0.0000019525702731574226,
+          3.2513017197655194e-12,
+          0.0006772167631135638
+        ],
+        [
+          0.000002218725757102718,
+          3.5783287957087415e-12,
+          0.0006983969707294404
+        ]
+      ],
+      "center_proxy_upper": [
+        0.007883466365814554,
+        0.000016253113709871788,
+        0.0007118063862039489
+      ],
+      "min_command_margin": 0.48685030264326284,
+      "min_path39_sample_margin": 0.00025060012395228216,
+      "min_terminal_enclosure_margin": 0.04214107458004185,
+      "geometry": {
+        "intervals": 170,
+        "proven_until_abs_s": 1001.7999011230469,
+        "min_footprint_m": 1.056722233083879,
+        "min_attitude_margin": 0.9997005862456607,
+        "min_prefix_gap_m": 2.4305801005029437e-9
+      }
+    },
+    "CONTACT_POINT": {
+      "status": "CONTINUOUS_NUMERICAL_WITNESS",
+      "criterion": null,
+      "old_outcome": "TIMEOUT",
+      "old_dwell": [
+        "NOT_OBSERVED",
+        "NOT_OBSERVED"
+      ],
+      "selected_foot": 1,
+      "delta_thrust_N": -0.0012007658901129759,
+      "first_root_abs_s": [
+        1001.7999011230469,
+        1001.7999017333984
+      ],
+      "root_width_s": 6.103515624994449e-7,
+      "support_order": "UNIQUE",
+      "potentially_first_feet": [
+        1
+      ],
+      "remaining_to_deadline_s": 0.2000982666015716,
+      "normal_speed_left_mps": [
+        -0.010132054938758616,
+        -0.01014367516563759,
+        0.0008540892613299489,
+        0.0008424690344509757
+      ],
+      "tangential_speed_left_mps": [
+        0.001690226573295906,
+        0.0018190072582474103,
+        0.0013531418597768953,
+        0.0014820775480027888
+      ],
+      "foot_proxy_upper": [
+        [
+          0.006162371788501685,
+          0.000027179556335961124,
+          0.0015218927935489132
+        ],
+        [
+          0.0074876469203435944,
+          0.00003306260029995119,
+          0.0015236354977966856
+        ],
+        [
+          0.000001507243941330745,
+          1.9387261651306556e-12,
+          0.0008694138272817652
+        ],
+        [
+          0.0000017929068688510735,
+          2.338205426776811e-12,
+          0.0008578386000149811
+        ]
+      ],
+      "center_proxy_upper": [
+        0.007740812806367214,
+        0.000015674583305250614,
+        0.0006991394930689471
+      ],
+      "min_command_margin": 0.48675800721869156,
+      "min_path39_sample_margin": 0.00025077048422206217,
+      "min_terminal_enclosure_margin": 0.02636878651977783,
+      "geometry": {
+        "intervals": 170,
+        "proven_until_abs_s": 1001.7999011230469,
+        "min_footprint_m": 1.054353417954386,
+        "min_attitude_margin": 0.9996901587589886,
+        "min_prefix_gap_m": 2.6984151072801832e-9
+      }
+    }
+  },
+  "artifact_sha256": {
+    "CENTER_RELATIVE": "2858e1643041c2158ea36a7aada9b5302677cd4e5364376f74a6936487a25e13",
+    "CONTACT_POINT": "ff2ad371707fb62c72560492d19f48befcad1b95d67c558543d6c1dbcce6e090",
+    "comparison": "26fe134023fa32e59a2bb3ed5640e12cd2d95815376ecd808122fecc7d676f39",
+    "pdf": "1b4378463f4d77848d56ef10ceb6474d17de2c82a8cd84274d8f9a2778df8749",
+    "svg": "b6a642154e38ac22201558f5cb3b2015e0480b5bb8d0088d3d065db0073c6e1e",
+    "png": "464bcaff7f67afdd4e9bfd992652068fa52493ff861ab77237b3916a132c1850"
+  },
+  "limitations": [
+    "Known analytic heave/roll offset, seed0, Tc1001 deadline1002. Numerical precontact witness, not validated adopted command or actual physical contact. Root sign uses virtual free-flight extension only. Original actual pair TIMEOUT and dwell NOT_OBSERVED retained. No force measurement.",
+    "Path39 checked at nodes/switches; continuous geometry and terminal enclosure only, no claim all path39 continuous or formal interval arithmetic. 2/8 independent, 2 partial, 4 not qualified; no promotion.",
+    "Original deadline leaves 0.200098 s post-root, 1s dwell impossible within deadline. Next independently approved bounded actual causal adoption/contact plant experiment, no further witness search; preserve original owner and contact model, record 100ms and 1s separately."
+  ],
+  "git_status": "pending_stage_sync"
+}
