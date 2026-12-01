@@ -166,6 +166,12 @@ colcon test-result --verbose
 - 新文件、接口、结果字段和文档禁止使用项目生命周期阶段代号命名；使用能力或用途名称。统计术语 `P90/P95/P100`、实验方法编号 `B0～B5` 和文件格式标识不受此规则影响。
 - 修改功能后至少检查根 README、包 README、操作指南、系统总览和下一步计划。
 
+## 阶段交付与 Git 同步
+
+用户已于 2026-11-30 要求每一个阶段开发完成时必须提交并 push。完整阶段须按“实现与必要文档 → 验证和独立验收 → commit → push／远端引用更新 → 远端 SHA 核验”交付，远端 SHA 核验成功前不得报告阶段交付完成或批准新开发阶段。任务内由普通 writer 实作，阶段验收后由 ChatGPT 负责已授权 Git 同步，无需逐阶段再次确认。
+
+详见 `docs/reference/DEVELOPMENT_GIT_WORKFLOW.md`：使用专用阶段分支 `feature/mpc-stage-sync`、显式文件清单和普通 fast-forward；保留失败、原始证据及已审快照。推送失败保留同一 commit，准确报告“已提交、待推送”。不把科研未验收、历史脏文件或服务存活当成已交付；不自动合并或强推。
+
 ## 默认下一任务
 
 默认只执行 `docs/plans/NEXT_DEVELOPMENT_PLAN.md` 中的动态甲板姿态研究与约 `5 m` 安全高度 shadow 验证。未经新计划和分级验收，不开放动态姿态下降、真实接触、`NAV_LAND` 或自动 Disarm。
