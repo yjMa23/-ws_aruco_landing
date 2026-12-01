@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "stage_id": "dynamic-postcontact-support-closure-20261201-v2",
+  "stage_digest": "87c598e8614d30e07f585b718112e7206129ebab9616cbc9213a5dac6efdbb09",
+  "job_id": "dynamic-postcontact--20261201-135806-de3f47eb8d0d",
+  "result_digest": "9d4cd22185668073b083abb3db5c010dc6bbf608137a6692bbb00b766f6848d0",
+  "reviewed_snapshot": "0ab964af65e4233c12bdfa36788ab592a7a325c74823285f89d88cc5200b27f6",
+  "reviewer": "chatgpt",
+  "decision": "ACCEPT_BOUNDED_OFFLINE_DIAGNOSIS_ONLY",
+  "independent_replay": "/tmp/postcontact-review.g7kxj1DC/readback",
+  "verified_pins": 60,
+  "verified_artifacts": 11,
+  "offline_checks": 18,
+  "scope": "Original fixed seed-0 causal pair only, model decomposition and necessary support-entry conditions, not full reachability proof or new motion sample. Both prior 100 ms quiet failures retained; 1 s insufficient coverage. No new solver/plant, no new qualification. Next theory jointly constrain support entry at first touch and causal capture. No new experiment authorised by this receipt.",
+  "findings": {
+    "opposite_gap_first_touch_mm": [
+      9.579,
+      9.736
+    ],
+    "max_opposite_gap_at_latest_quiet_start_mm": [
+      8.203,
+      8.367
+    ],
+    "normal_impulse_contribution_fraction_approx": [
+      0.85,
+      0.86
+    ],
+    "roll_only_shortfall_mrad": [
+      12.448,
+      13.143
+    ],
+    "full_model_reachability": "UNKNOWN"
+  },
+  "mandatory_accepted": 2,
+  "mandatory_total": 8,
+  "source_sha256": {
+    "diagnosis": "692091c1721b51f3ed827d4e533b1fba39776cc2431678f20a661766a858abdf",
+    "figure_pdf": "4adea8d801d0082ff23b4e993ed2e404ad47104ae9c5b4a141587e360626e765",
+    "provenance": "69375b9a8052a62d5194af15e0c36ff46716391440496f51f351faa0215da075"
+  },
+  "previous_remote_sha": "bcb3c250d329670781b993b07392f2c51f91f961"
+}

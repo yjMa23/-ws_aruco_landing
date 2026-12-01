@@ -1,5 +1,9 @@
 # 移动船舶无人机自主降落系统总览
 
+## 2026-12-01 动态首触后支撑闭合预算（有限独立验收）
+
+封存 seed 0 原配对的独立只读复算显示，首触时对侧净空约 9.6–9.7 mm，1001.820 s 采样卸载、1001.830 s 采样反弹；1001.900 s 最迟 quiet 起点对侧仍 8.17–8.37 mm。反力主导初段 COM 法向分离，姿态伺服和接触力矩均促成低侧分离。纯横滚无接触力矩切片不能外推完整模型不可行，完整支撑可达性为 UNKNOWN。60 pins、18 离线检查和原证据复验通过，未新增实验或科研资格（2/8）。参见[诊断](CONTACT_DYNAMIC_POSTCONTACT_SUPPORT.md)、[验收](CONTACT_DYNAMIC_POSTCONTACT_SUPPORT_ACCEPTANCE_20261201.json)、[同尺度矢量图](figures/dynamic-postcontact-support-20261201.pdf)。
+
 ## 2026-12-01 离线 MPC 窗口接口独立验收（有限软件范围）
 
 同版 JSONL schema 1 query/execute 与冻结运行包已独立验收；WAIT 实际推进 50 ms 规划周期（5 ms plant 步长），重新观测与规划，保留原绝对截止。两臂独立构建、边界单测及契约测试通过，另有 Linux x86_64/glibc 2.41 隔离验证，未取得 wlsea1 资格。详见[验收摘要和源码 SHA-256](CONTACT_WINDOW_RL_INTERFACE_ACCEPTANCE_20261201.md)。
