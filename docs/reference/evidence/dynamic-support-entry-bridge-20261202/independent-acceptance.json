@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "stage_id": "dynamic-support-entry-bridge-20261202",
+  "stage_digest": "49e7241634b4edc076fed8f30c37283935fa220dc55b9b663ce4ea848438ba0e",
+  "job_id": "dynamic-support-entr-20261201-223458-4c34041938ff",
+  "result_digest": "8ea1de5fee43c86ad3c61fd99aa26cac84aa22d2d57fcd9b57a0b906107071ed",
+  "reviewed_snapshot": "fd0a632f20897e0727ad6b79e5882acb57b9a6b4f601b8ccec02608e36fb3f3c",
+  "reviewer": "chatgpt",
+  "reviewed_at": "2026-12-01T23:48:07.836Z",
+  "decision": "ACCEPT_FIXED_STATE_LOCAL_NEGATIVE_DIAGNOSTIC_ONLY",
+  "scope": "seed0 archived synthetic first capture at 1001.800 s; original previous 1001.750; absolute deadline 1002.000; latest quiet start 1001.900. No new trajectory/plant or physical pair.",
+  "checks": {
+    "snapshot_consistent": true,
+    "clean_idle": true,
+    "local_v2_consumed": true,
+    "stage_contract_blockers": [],
+    "input_sha256_pass": 42,
+    "artifact_sha256_pass": 16,
+    "review_manifest_pass": 4,
+    "point_evidence_per_arm": 18,
+    "point_parity_max_abs_si": [
+      1.2168044349891716e-13,
+      1.2323475573339238e-13
+    ],
+    "independent_numpy_affine_extrema_error": [
+      0,
+      0
+    ],
+    "independent_numpy_differential_delta_error": [
+      1.9984014443252818e-15,
+      3.774758283725532e-15
+    ],
+    "all_native_commands_in_strict_box": true,
+    "all_native_quiet_false": true,
+    "git_diff_check": true
+  },
+  "findings": [
+    "Both arms fail gap and relative normal velocity at first capture; one loaded foot each. Opposite gap about 9.56–9.74 mm.",
+    "Requested roll target .818525/.832186 rad/s projects to .116288/.115588 rad/s, identical to actual adopted positive roll slew; corresponding same-column opposite-foot gap differential acceleration change <=2.1e-6 m/s². This fixed request does not justify physical successor.",
+    "First writer CENTER_RELATIVE native response lost after tuple error. Local independent reproduction preserved, both arms 18 points, archive repair added zero native calls; original failure retained. No further evaluator calls in ChatGPT verification."
+  ],
+  "limits": {
+    "candidate_search": "STOP",
+    "physical_pair": "0/1 reserved",
+    "full_reachability": "UNKNOWN",
+    "continuous_quiet": "UNKNOWN",
+    "projected_adoption": "UNOBSERVED",
+    "science_count": "2/8",
+    "next": "Do not approve fixed bridge physical trial. Reassess reference stability and entry timing; do not search fourth candidate."
+  },
+  "source": "build/contact_dynamic_support_entry_bridge_20261202/independent-recompute/verification.json"
+}

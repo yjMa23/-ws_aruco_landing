@@ -1,0 +1,31 @@
+{
+  "center_writer_vs_independent_max_absolute": {
+    "projected_minus_actual_differential_mps2": 1.9984014443252818e-15,
+    "projected_minus_actual_gap_acceleration_mps2": 1.3322676295501878e-15
+  },
+  "contact_point_response_byte_identical": true,
+  "native_evidence_points": {
+    "CENTER_RELATIVE": 18,
+    "CONTACT_POINT": 18
+  },
+  "new_original_evaluator_calls": 0,
+  "parity_max_absolute": {
+    "CENTER_RELATIVE": 1.2168044349891716e-13,
+    "CONTACT_POINT": 1.2323475573339238e-13
+  },
+  "prior_remote_sha_from_pinned_receipt": "91b50e283edfb03fbe9716137be03f50072d823f",
+  "request_sha256": {
+    "CENTER_RELATIVE": "0d5c78fa68e011da6e2fddf5451c790b9488e6d593163555162ef814dc55f20c",
+    "CONTACT_POINT": "4ae6a7d760f2f6d7daa1581e52de0f4267e8ebefdf7523867683de31dc67b4db"
+  },
+  "source": "/tmp/entry-bridge-review.wBZfiO/work/build/contact_dynamic_support_entry_bridge_20261202",
+  "source_pins_verified": 42,
+  "source_sha256": {
+    "SYNTHETIC_CAPTURE-CENTER_RELATIVE.native.json": "fc65709f966c6f94d4955143e633cd07c91403b1361455b33367df23c1d4a24b",
+    "SYNTHETIC_CAPTURE-CONTACT_POINT.native.json": "c656cade8049750d5a4ecab1236f8d769104704b3132ef71d5b6b155bb7da9e4",
+    "arms.json": "630dd8df46da7cc7ed19061694bc676996620cf64a687acb36b68e7c33e5f676",
+    "summary.json": "de6f4804a8a341f097d26a2fd6b33a9aa9a84e399a019e772dcbc206432e689e"
+  },
+  "tolerance_si": 1e-10,
+  "unchanged_diagnostics_exact_match": true
+}

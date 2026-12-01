@@ -1,0 +1,135 @@
+{
+  "arms": {
+    "CENTER_RELATIVE": {
+      "event_time_abs_s": 1001.7999013725895,
+      "first_reference_command_margin": [
+        1.3986299092097259,
+        0.08453869381615357,
+        0.1089777065944934,
+        0.14949304180032305
+      ],
+      "parity_max_absolute": 1.2168044349891716e-13,
+      "projected_minus_actual_differential_mps2": [
+        0.4317048490533847,
+        2.08232811349518e-06,
+        0.4317069313814983,
+        -0.4317027667252713,
+        2.0823281137172245e-06,
+        0.43170484905338496
+      ],
+      "projection_minus_raw": [
+        1.0406813569587499,
+        -0.7022373048585382,
+        0.0,
+        0.0
+      ],
+      "quiet_failures": [
+        "gap_m",
+        "normal_speed_mps"
+      ]
+    },
+    "CONTACT_POINT": {
+      "event_time_abs_s": 1001.799901398925,
+      "first_reference_command_margin": [
+        1.395788245666635,
+        0.08383916341528273,
+        0.1088451598623443,
+        0.14948812090185767
+      ],
+      "parity_max_absolute": 1.2323475573339238e-13,
+      "projected_minus_actual_differential_mps2": [
+        -0.30637633263634656,
+        9.388032984336547e-07,
+        -0.306375393833048,
+        0.3063772714396451,
+        9.388032986556993e-07,
+        -0.3063763326363464
+      ],
+      "projection_minus_raw": [
+        1.1073897247043902,
+        -0.7165973254770234,
+        0.0,
+        0.0
+      ],
+      "quiet_failures": [
+        "gap_m",
+        "normal_speed_mps"
+      ]
+    }
+  },
+  "candidate_search": "STOP",
+  "continuous_quiet": "UNKNOWN",
+  "deadline_abs_s": 1002.0,
+  "decision_authority": "INDEPENDENT_REVIEW_AND_CHATGPT_ACCEPTANCE_PENDING",
+  "epoch_origin_s": 1000.0,
+  "first_capture_abs_s": 1001.8,
+  "fixtures": {
+    "native_point_count": 1,
+    "passed": [
+      "STATIC_PRELOADED_EQUILIBRIUM",
+      "WINDOW_EXPIRED",
+      "NOT_CONTACTED",
+      "PREDICTION_NOT_ISSUED",
+      "MISSING_PREVIOUS",
+      "INVALID_STATE"
+    ]
+  },
+  "full_reachability": "UNKNOWN",
+  "latest_quiet_start_abs_s": 1001.9,
+  "native_evidence_points": {
+    "CENTER_RELATIVE": 18,
+    "CONTACT_POINT": 18
+  },
+  "native_point_budget_per_arm": 18,
+  "physical_pair_cap": 1,
+  "physical_pairs_spent": 0,
+  "projected_adoption": "UNOBSERVED",
+  "science_count": "2/8",
+  "scope": "ARCHIVED_SYNTHETIC_FIRST_CAPTURE_FIXED_POINT_ONLY",
+  "seed": 0,
+  "source_pins": {
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/dynamic-support-moving-reference-20261202.json": "862b12acbe802676b1061f3e658243c6366c7d4c621318eebd0a7ca66cb14f3e",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/dynamic-support-ordered-negative-20261202.json": "84f3a3a86e4d662adb9b9c4da02f098aeceb833af9bc9abb6d2cfbe24a618232",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/dynamic-support-reference-wrench-20261202.json": "8f13de874c671e0e895da99f08067903a338f74bd137c92b00067342689c708a",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-entry-bridge-20261202-contract.md": "923fd950bc5c04a0649e31f31ba32a0731d934c0c851b11b9f0726da74de486e",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-moving-reference-20261202-contract.md": "cfcb28247df7c0ba409113cbfaf5355d48340799a1bd846e73b120bdfb6ddb90",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-moving-reference-independent-20261202.json": "3a26327da45e57c6af9ded1dfc33a3bbcf9bfcfa18550d6ea7588b757d9ee161",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-ordered-independent-negative-20261202.json": "498748f5c3a9761de4287b85a2b6ef71039349c1be5e0aff2bb1a4971bca28a6",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-reference-wrench-20261202-contract.md": "b521e26e55705e6509e102ea0141c2d019c56624bf07a86afac67ec17adbd60b",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-reference-wrench-independent-negative-20261202.json": "a86dd8f47a2087f38ede5706ec8f6cbed6731d0020d0689d7b0a26c217ae098e",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/mpc-priority-directive-20261201.md": "3c6e057e9bbdecd26a51ac857d361c01c6750e78d894db01e50e4c1684ae2d6f",
+    "AGENTS.md": "8ca7bffd45eba9f1ec7c71a3f4127378a408236ec82415e3be02b3a36e84976b",
+    "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl": "97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac",
+    "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.receipt.json": "615fb594bc6c1ee3353f8d28f7f6e0e7adccc5b5d2bdf6fe1a294556a00ab9ed",
+    "build/contact_dynamic_causal_pair_20261201/CONTACT_POINT.jsonl": "790ca634231a70114dce665606fd604dd6f5058e5b6aa980edb9a29cd17b0f07",
+    "build/contact_dynamic_causal_pair_20261201/CONTACT_POINT.receipt.json": "a7509ce24cd472b95649cea4315e732eeff1c853c759ce93f587b36bcd8fff5c",
+    "build/contact_dynamic_causal_pair_20261201/manifest.json": "a0697105cea9a45b040248530c1132a9e534d9af1110c0b987d2ed9d6879591c",
+    "build/contact_dynamic_causal_pair_20261201/pair.finished.json": "40e858882ec426a853aa11f029f0fcd03c1b36bbfab8708c1802499be8dcd169",
+    "build/contact_dynamic_causal_pair_20261201/pair.started.json": "65ad17582f49ae519bd2af51be71e019265d2168a1d56e0f2160df7e224317aa",
+    "build/contact_dynamic_support_moving_reference_20261202/points.json": "e5e7fe0b5cf0f8b742ecde9f6c3aa8a588da07838201ee76cdc2683bb58eacd1",
+    "build/contact_dynamic_support_moving_reference_20261202/summary.json": "0b1434c53eb263ce9e36a6fb5826e869e491d16bd5cb2cd0eb3fa71482e4dfde",
+    "build/contact_dynamic_support_ordered_20261202/STOP.json": "64f8427e7c5887579b85f0ee23444e57c5446b17cd12a705d6ddcad0241aa323",
+    "build/contact_dynamic_support_reference_wrench_20261202/inputs.sha256": "617e7206c408e0026b58199b53baa38b687a735da39fb3b4489509a9b4d5b68f",
+    "build/contact_dynamic_support_reference_wrench_20261202/points.json": "37205bdb9ae3af84aeba2d25cd89ece5d192a2616e8cc59c941e0bef57c842fd",
+    "build/contact_dynamic_support_reference_wrench_20261202/summary.json": "8b27668623a2dffb2cbc87b33b4005697bfa9b7d1f88c0e60d3063cf56d69a54",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json": "b89dd4c01a13b2ad236d38614a32139dc307ee471f896934e3fd614652be7249",
+    "docs/plans/FINAL_THESIS_RESEARCH_TARGET.md": "35280b3a86103abc9399696d41e2b78dadd2e67d26fca8574486687d83b61722",
+    "src/aruco_precision_landing_cpp/config/terminal_nmpc_synthetic_development.json": "13a2814305960fe762735dce970ee5d38a4abc44bba0e83b984f79002be31466",
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_nominal_model.hpp": "40448b9260622215a0a28968f201ca8c018989595caf4bdbe5987daaae686514",
+    "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/readback.py": "d790b33213dc05fb7aa6c86d02d1f5d0d8bde87e1c851fd249ea3121ebb55fd6",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/runner.cpp": "881471e196233b44782d2db3d1dc36c2d47f8408b1fc2bde1d553431f5abf1d4",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_support_entry_offline/capture.hpp": "df8a73abb505f9115c3aaa8c38534487dd7945645333da5631f5d5cc59bd97d1",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_support_moving_reference_offline/moving_reference.py": "b297102b92718cf2c8d55675dc7ab9ba6d77ba8071994f0f0dcae9a10dc1e42f",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_offline/point_evaluator.cpp": "d9be2fd7780d8a0ce71753bf27bb544df1505b5faf794d0e86f1238a42e2f678",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_offline/reference.py": "1622939de52761cf02d1ca0af6546a288dc77d3840f9cc419634c618d5de1e25",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.cpp": "fe7e4fe7dcb744b9e2b9c958c19e2f1c6210d85256035b520383842b23586c86",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.hpp": "7228f38f2621ab18ddcce01f87375e6313e2e2d56f25bf2a096549250dbb779e",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/postcapture_dwell_evidence.hpp": "02dae87311ae988eee0bcfddf37f6a050d964e7b52265dc0ebabdc71db685131",
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_cli.cpp": "1e235fd390bea3399bfe612c2baa69aa894ae8de47fcb1c45fdf2028c7e2bc02",
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_safety.hpp": "6fcc6e692d20db0471988f6add95df8868441607b1df0a9a07f9e9deda7fb62b",
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp": "68aa4fe47b2c8309e1e1cbd78e187a0ff5483ae2b13a417ec4344eb00c88f2d2",
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.hpp": "bc6e689ce63004403a769f56a52983888b8eb9d67d81e2789057d65aaa418c11"
+  },
+  "writer_partial_reason": null
+}
