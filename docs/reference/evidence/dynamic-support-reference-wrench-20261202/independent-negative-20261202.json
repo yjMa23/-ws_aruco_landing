@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "stage_id": "dynamic-support-reference-wrench-20261202",
+  "stage_digest": "9079d00b0ba29c328dc2b870735e9d2161edaccf94e0b6d6759bdc67d5ab0b3c",
+  "job_id": "dynamic-support-refe-20261201-192918-953eab13d8af",
+  "result_digest": "8dd27709654a2cddc433caf9d1d146a4cfed580b82358435dbdbe16f8de8eb0b",
+  "reviewed_snapshot": "4d9b37814a7144315177b7af6bf0a012b251ef6e5480675020206a44e11b0b36",
+  "reviewer": "chatgpt",
+  "decision": "ACCEPT_FIXED_POSE_REFERENCE_NEGATIVE_ONLY",
+  "observed_utc": "2026-12-01T20:49:21Z",
+  "evidence": {
+    "input_sha_checks": 19,
+    "artifact_sha_checks": 17,
+    "before_files_and_logs": 3,
+    "isolated_build_sha256": "68177afde4cddb6febd019500224b6cde381b0c88199c2452db1e88d67450c20",
+    "tests_passed": 3,
+    "points_summary_exact_regeneration": true,
+    "independent_acceleration_max_error_si": 4.336808689942018e-19,
+    "independent_margin_max_error_n": 1.3877787807814457e-16,
+    "independent_margin_range_n": [
+      -0.0900671794035442,
+      -0.06995786639452506
+    ],
+    "residual_range_n": [
+      0.3054275147065028,
+      0.3255326286273003
+    ],
+    "box_count": 41,
+    "quiet_count": 27,
+    "point_count": 41,
+    "source_manifest_sha256": "617e7206c408e0026b58199b53baa38b687a735da39fb3b4489509a9b4d5b68f",
+    "artifact_manifest_sha256": "672198c53912f48118b0ed08ae1d25bf268534df99837428e200e1f2d0c496f6",
+    "points_sha256": "37205bdb9ae3af84aeba2d25cd89ece5d192a2616e8cc59c941e0bef57c842fd",
+    "summary_sha256": "8b27668623a2dffb2cbc87b33b4005697bfa9b7d1f88c0e60d3063cf56d69a54"
+  },
+  "limitations": [
+    "Initial unsealed point_evaluator binary (5446de...) failed two tests; preserved. Sealed reproduction binary and independent clean build match byte for byte; all three tests pass, points and summary regenerated exactly. Only sealed final build accepted.",
+    "Original evaluator quiet 27/41, 14 floating-point load threshold failures retained. First 50ms slew unknown, subsequent four reference differences pass. This is not executed command adoption.",
+    "Same acceleration fixed relative pose family excluded only within original quiet and frozen contact law, not all moving support states. No solver/plant rollout or contact pair, 0/1 main pair retained, reachability UNKNOWN. 2/8 unchanged.",
+    "Seven approved changed source/docs paths; historical NEXT/SYSTEM accumulated dirty changes not wholesale included in stage sync. Scope inactive and clean IDLE, original result and review retained."
+  ],
+  "next": "Construct a distinct moving support reference allowing physically modeled smooth sliding, with analytic load choice, dynamics consistency and original gates; no fourth precontact candidate search or physical rollout."
+}
