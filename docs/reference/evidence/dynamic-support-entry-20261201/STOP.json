@@ -1,0 +1,16 @@
+{
+  "status": "UNKNOWN",
+  "blocker": "geometry unresolved at [1001.718738782494, 1001.718738782496], gap_lower_m=[-6.037431580542841e-18, 6.553732630713461e-10, 0.0027780836496126733, 0.0027780843049859424], footprint=1.0672334911793058, attitude_margin=0.9999742569854652",
+  "solver_attempts": 1,
+  "analytic_repairs": 0,
+  "registered": false,
+  "independent_admission": false,
+  "A_runs": 0,
+  "B_runs": 0,
+  "physical_event": null,
+  "adopted_commands": [],
+  "quiet_100ms": "NOT_OBSERVED",
+  "quiet_1s": "NOT_OBSERVED",
+  "robust_reachability": "UNKNOWN",
+  "milestone_accepted": false
+}

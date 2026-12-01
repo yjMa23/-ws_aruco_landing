@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "stage_id": "dynamic-support-entry-routing-recovery-20261201",
+  "stage_digest": "aafebd94d9b75ffb17bde7326a18464d4418a65a9e083ae9a99539740ebfd1f4",
+  "job_id": "dynamic-support-entr-20261201-153656-e5e335b3e861",
+  "result_digest": "208a66a773a6c9b29ad88f22ba3f16042f5c4f66a309754f2a29e5112c6147fd",
+  "reviewed_snapshot": "105fb9b9828b56647dac95c8b444ecce3cdc7a86a6a331b0fe3a76e2f43114ad",
+  "reviewer": "chatgpt",
+  "decision": "bounded_negative_evidence_accepted_only",
+  "scope": "Single preregistered synthetic B candidate solve and failed continuous precontact admission. No capture implementation acceptance, no pair, no runtime or final qualification.",
+  "evidence": {
+    "contract_pins": "34/34 independently verified",
+    "sealed_manifest": "17/17 independently verified",
+    "manifest_sha256": "5556c46d656eed34ca6bc6e0e96064c14bfe676aae219e3c171a71056f6d428c",
+    "candidate_sha256": "3be793cd874834c5fc518814406b5cab421da6241d388c045f594bae102cb1f7",
+    "verification_sha256": "ee4b340295c330e03993cb6d84a0fd8425715a5c63d69741df9dce96b6aa490d",
+    "iteration_sha256": "bffec17bb6ebf6b211aa262de0369933d06279e30f105fc5e55d123386263897",
+    "stop_sha256": "890c892561bcacbd4ad558e9bddd4cb5791103cb3cd40b5c78e0ecf6f01f4a66",
+    "binary_sha256": "0d186b9d0140c917fa287f04e7158f957cefd61f6b0b7a28fd2c57deb4721957",
+    "binary_identity": "same archived previously used frozen witness library; no new compiled capture",
+    "test": "1/1",
+    "verification_readback": "exact dictionary equality",
+    "optimizer": {
+      "success": true,
+      "iterations": 77,
+      "elapsed_s": 7.590904955985025
+    },
+    "first_unresolved_abs_s": [
+      1001.718738782494,
+      1001.718738782496
+    ],
+    "independent_point_times_s": [
+      1001.7187,
+      1001.7188
+    ],
+    "foot0_gap_m": [
+      1.02574385e-9,
+      -1.24924773e-9
+    ],
+    "opposite_foot_gap_m_approx": [
+      0.002778593,
+      0.00277728
+    ],
+    "matrix_exponential_discrepancy": [
+      3.3306690738754696e-16,
+      5.551115123125783e-16
+    ],
+    "note": "Early sign change before allowed 1001.795–1001.800 root interval; final hold correction cannot affect previous hold. Not proof of global infeasibility."
+  },
+  "budgets": {
+    "B_solves": 1,
+    "analytic_repairs": 0,
+    "A_runs": 0,
+    "B_runs": 0,
+    "original_solve_budget_exhausted": true
+  },
+  "outcome": {
+    "actual_contact": "NOT_OBSERVED",
+    "quiet_100ms": "NOT_OBSERVED",
+    "quiet_1s": "NOT_OBSERVED",
+    "robust_reachability": "UNKNOWN",
+    "capture_draft": "UNTESTED_NOT_ADMITTED",
+    "final_items_accepted": 2
+  },
+  "next": "Stop original solve and pair, no budget reset. Allow only clean IDLE for scoped negative-result Git transfer and later independently approved new theory. Require earlier prefix positive clearance and continuous root admission before any later experiment; no authorization to rerun this stage."
+}
