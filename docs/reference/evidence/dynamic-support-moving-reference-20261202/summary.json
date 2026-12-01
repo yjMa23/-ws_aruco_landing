@@ -1,0 +1,381 @@
+{
+  "box_pass_count": 41,
+  "candidate_search_closed": true,
+  "command_max": [
+    13.174192842164157,
+    0.03174931980294361,
+    0.04108733806403771,
+    1.907241422921041e-06
+  ],
+  "command_min": [
+    13.173889073221353,
+    -0.07137934226494566,
+    0.04108733806403769,
+    -0.0057652899857397865
+  ],
+  "continuous_qualification": "UNKNOWN_SAMPLED_ONLY",
+  "convergence_max_y_speed_si": [
+    3.761227440612913e-13,
+    3.2202021648178314e-11
+  ],
+  "convergence_pass": true,
+  "convergence_tolerance_si": 1e-08,
+  "decision_authority": "INDEPENDENT_REVIEW_PENDING",
+  "depth_m": 9.629844858758835e-05,
+  "failures": {},
+  "fixed_reference": {
+    "box_count": 41,
+    "original_quiet_count": 27,
+    "preload_n": 0.02,
+    "residual_range_n": [
+      0.3054275147065028,
+      0.3255326286273003
+    ],
+    "slew_50ms": [
+      "UNKNOWN",
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "max_abs_euler_residual_nm": 6.938893903907228e-18,
+  "max_abs_gap_m": 9.629844858762525e-05,
+  "max_abs_normal_residual_n": 3.556617193772625e-15,
+  "max_analytic_acceleration_error_si": 3.469446951953614e-18,
+  "max_native_error_si": 1.3856494077146841e-12,
+  "max_relative_displacement_m": 0.0004226552818116097,
+  "max_tangent_residual_n": 1.6649339682237962e-16,
+  "max_tangent_speed_mps": 0.0023203730741829225,
+  "min_quiet_margin": {
+    "attitude_rad": 0.1,
+    "footprint_m": 1.0579999999999998,
+    "gap_m": 0.0019037015514123748,
+    "normal_load_n": 1.5207751774008105,
+    "normal_speed_mps": 0.009999999999999998,
+    "rate_radps": 0.2,
+    "tangent_speed_mps": 0.01767962692581708
+  },
+  "normal_range_n": [
+    1.5407751774008105,
+    1.5407751774019345
+  ],
+  "physical_pair_cap": 1,
+  "physical_pairs_spent": 0,
+  "point_count": 41,
+  "pointwise_pass": true,
+  "preload_n": 1.5407751774014136,
+  "quiet_pass_count": 41,
+  "reachability": "UNKNOWN",
+  "rk4_steps": [
+    400,
+    800
+  ],
+  "seed": 0,
+  "slew_50ms": [
+    "UNKNOWN",
+    true,
+    true,
+    true,
+    true
+  ],
+  "static_fixture": {
+    "acceleration_ned_mps2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "alpha_body_radps2": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "box": true,
+    "box_margin": [
+      14.695,
+      1.49968,
+      1.4994666666666667,
+      1.5
+    ],
+    "case": "level",
+    "com_ned_m": [
+      0.02,
+      -0.02,
+      -0.19699875
+    ],
+    "command": [
+      14.695,
+      0.00032000000000000013,
+      0.0005333333333333334,
+      0.0
+    ],
+    "feet_deck_m": [
+      [
+        -0.12499999999999999,
+        0.14200000000000002,
+        -1.25e-06
+      ],
+      [
+        0.125,
+        0.14200000000000002,
+        -1.25e-06
+      ],
+      [
+        -0.12499999999999999,
+        -0.12200000000000001,
+        -1.25e-06
+      ],
+      [
+        0.125,
+        -0.12200000000000001,
+        -1.25e-06
+      ]
+    ],
+    "foot_relative_deck_mps": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "force_ned_n": [
+      [
+        0.0,
+        0.0,
+        -0.005
+      ],
+      [
+        0.0,
+        0.0,
+        -0.005
+      ],
+      [
+        0.0,
+        0.0,
+        -0.005
+      ],
+      [
+        0.0,
+        0.0,
+        -0.005
+      ]
+    ],
+    "friction_ratio_bound": 0.0,
+    "native": {
+      "attitude_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "derivative": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -8.763360407707903e-14,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -5.240708041143183e-14,
+        -8.735055502991548e-14,
+        0.0
+      ],
+      "force": [
+        [
+          0.0,
+          0.0,
+          -0.005000000000032756
+        ],
+        [
+          0.0,
+          0.0,
+          -0.005000000000032756
+        ],
+        [
+          0.0,
+          0.0,
+          -0.005000000000032756
+        ],
+        [
+          0.0,
+          0.0,
+          -0.005000000000032756
+        ]
+      ],
+      "normal": [
+        0.005000000000032756,
+        0.005000000000032756,
+        0.005000000000032756,
+        0.005000000000032756
+      ],
+      "quiet": true,
+      "rate_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "relative": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "rho": [
+        [
+          -0.12499999999999999,
+          0.14200000000000002,
+          -1.250000000008189e-06
+        ],
+        [
+          0.125,
+          0.14200000000000002,
+          -1.250000000008189e-06
+        ],
+        [
+          -0.12499999999999999,
+          -0.12200000000000001,
+          -1.250000000008189e-06
+        ],
+        [
+          0.125,
+          -0.12200000000000001,
+          -1.250000000008189e-06
+        ]
+      ]
+    },
+    "necessary_margin_n": 0.23547014210740813,
+    "normal_force_n": [
+      0.005,
+      0.005,
+      0.005,
+      0.005
+    ],
+    "normal_incompatible": false,
+    "normal_required_n": 14.715,
+    "omega_body_radps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "parity_max_abs": {
+      "attitude_error": 0.0,
+      "derivative": 8.763360407707903e-14,
+      "force": 3.275591603513206e-14,
+      "normal": 3.275591603513206e-14,
+      "rate_error": 0.0,
+      "relative": 0.0,
+      "rho": 8.188902775817762e-18
+    },
+    "pointwise_dynamics": "ZERO_WITHIN_TOLERANCE",
+    "quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "quiet_analytic": true,
+    "quiet_margins": {
+      "attitude_rad": 0.1,
+      "footprint_m": [
+        [
+          1.075,
+          1.0579999999999998
+        ],
+        [
+          1.075,
+          1.0579999999999998
+        ],
+        [
+          1.075,
+          1.0779999999999998
+        ],
+        [
+          1.075,
+          1.0779999999999998
+        ]
+      ],
+      "gap_m": [
+        0.00199875,
+        0.00199875,
+        0.00199875,
+        0.00199875
+      ],
+      "normal_load_n": 0.0,
+      "normal_speed_mps": [
+        0.01,
+        0.01,
+        0.01,
+        0.01
+      ],
+      "rate_radps": 0.2,
+      "tangent_speed_mps": [
+        0.02,
+        0.02,
+        0.02,
+        0.02
+      ]
+    },
+    "quiet_original": true,
+    "quiet_original_load_margin_n": 1.3102366414052824e-13,
+    "required_thrust_ned_n": [
+      0.0,
+      0.0,
+      -14.695
+    ],
+    "residual_ned_n": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "residual_norm_n": 0.0,
+    "t_epoch_s": 1.7999999999999545,
+    "tangent_required_n": 0.0,
+    "tilt_ratio_bound": 0.016002048393299908,
+    "time_abs_s": 1001.8,
+    "torque_body_nm": [
+      -0.0002000000000000001,
+      -0.00039999999999999996,
+      0.0
+    ],
+    "velocity_ned_mps": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "vt_bound_mps": 0.0
+  },
+  "zoh_adoption": "UNKNOWN"
+}

@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "stage_id": "dynamic-support-moving-reference-20261202",
+  "stage_digest": "479be8b53bae1d683dfde5ba56427511acccf4962f9b6bae9a8f789031bc6156",
+  "job_id": "dynamic-support-movi-20261201-205558-4625256b1c7c",
+  "result_digest": "1387e75ed15e69193cc9a1570ea84a0b251d259d8bae77f3cfbb1cd88af12f61",
+  "reviewed_snapshot": "72ea40760897d6ee8b1aa881309713187ff5a39beda47275f0b4a4388148f0d5",
+  "reviewer": "chatgpt",
+  "decision": "ACCEPT_ALREADY_CONTACTED_MOVING_REFERENCE_SAMPLED_ONLY",
+  "reviewed_at": "2026-12-01T22:13:42Z",
+  "evidence": {
+    "input_sha_pass": 26,
+    "artifact_sha_pass": 11,
+    "points_sha256": "e5e7fe0b5cf0f8b742ecde9f6c3aa8a588da07838201ee76cdc2683bb58eacd1",
+    "summary_sha256": "0b1434c53eb263ce9e36a6fb5826e869e491d16bd5cb2cd0eb3fa71482e4dfde",
+    "manifest_sha256": "6e592cb3239439790b55f1bd0a7174cfc11bb1f6d9324026b90b357986f53a4c",
+    "local_v2_receipt_sha256": "94961f88bce677e39026d118236c66643d002b27b032f6a9eda73af99745d3b9",
+    "archived_test": "PASS: archived 41-point derivatives, convergence, gate evidence and scope",
+    "independent_readonly_recomputation": {
+      "points": 41,
+      "force_closure_N": 6.126208260628082e-13,
+      "torque_closure_Nm": 3.587512033096771e-14,
+      "box": 41,
+      "quiet": 41,
+      "slew": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "max_gap_m": 0.00009629844858762525,
+      "max_tangent_mps": 0.0023203730741829225,
+      "minimum_foot_load_N": 0.38519379435016965,
+      "max_dual_step_delta": 3.2202021648178314e-11,
+      "max_slide_m": 0.0004226552818116097
+    },
+    "method": "Read contract, source and v2 receipt. Independently recompute world force closure using quaternion rotation, original native foot forces and config mass/gravity; torque closure using frozen COM-relative support arms; original quiet and command/slew gates directly from archive, not summary. Frozen C++ evaluator unchanged; no new propagation or optimizer. Local independent reviewer rebuilt and regenerated archived bytes."
+  },
+  "limitations": [
+    "Only seed0 prescribed already-contacted sliding reference at 41 nodes. Both preload and relative motion changed; no attribution to one factor alone.",
+    "Continuous quiet, first command slew, flight-to-support reachability and actual ZOH adoption UNKNOWN.",
+    "No actual new contact trial, candidate search STOP, physical pair 0/1, no final science count change."
+  ],
+  "next": "Bind actual archived first-root/post-event state and true previous command to reference and quantify capture entry requirements before any new physical trial; keep original gates and deadline."
+}
