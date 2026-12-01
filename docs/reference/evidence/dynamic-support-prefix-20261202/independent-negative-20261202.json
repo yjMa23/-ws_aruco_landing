@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "reviewer": "chatgpt",
+  "observed_at": "2026-12-01T18:13:13Z",
+  "stage_id": "dynamic-support-continuous-prefix-20261202",
+  "stage_digest": "86bcb82e3ffbf24cd1c2fabdd5c859017f7c5c29978a1362cc3d62ff98c78e43",
+  "job_id": "dynamic-support-cont-20261201-171309-b0febb8e6f28",
+  "result_digest": "b93f5e9b086b6fb67a5fefc7a35732c48930191295e24cf3d2647196ace267b5",
+  "reviewed_snapshot": "7a0408c7b8a5dd386e384ba1fc8e96eb6d464d8cabf382c661ea5c887c146c83",
+  "decision": "ACCEPT_BOUNDED_NEGATIVE_EVIDENCE_ONLY",
+  "evidence": [
+    "22 frozen input hashes and 20 sealed member hashes matched (execution root). Independently compared before_files base64 bytes/modes and current git dirty/untracked set: exact eight reported files; before_files SHA and stdout/stderr hashes matched. Worker clean IDLE, controller PID1273898 start ticks109099851, task scope inactive/dead; current snapshot unchanged.",
+    "Fresh isolated /tmp/chatgpt-prefix.f6t7sI g++ C++17 -O3 shared build with frozen model.cpp and terminal_continuous_plant.cpp; SHA 0d186b9d0140c917fa287f04e7158f957cefd61f6b0b7a28fd2c57deb4721957 equals sealed binary. test_prefix.check and candidate.verify reproduced full parsed B.verification.json exactly; max independent matrix exponential point difference 1.3655743202889425e-14.",
+    "Archived minima +5.011967832452833e-5 and -3.86863391203142e-8 m. New minimum 9.999997978097664e-7 m < 1e-6; terminal left support design min -1.790589898575945e-11. Actual verified earliest bracket [1001.7974798583984,1001.79748046875] s has foot1 only; registered foot0 bracket [1001.7974801635742,1001.7974807739258] overlaps. Both in near-or-possible set; cannot promote earliest-foot gate. Later root gates unassessed.",
+    "Writer commands and sealed STOP show one new solve, no physical pair. Candidate UNKNOWN. Old sampled solve spent1, distinct method spent1, pair0/1. No solver, plant, contact or new scientific run in independent audit."
+  ],
+  "scope": "Fixed synthetic known-motion free-flight model, numerical candidate and negative admission only. No dynamic support, actual contact or real-time evidence change. No threshold relaxation or relabeling foot. Stop this candidate-search branch and reassess formulation/other mainline prerequisites, no repeat solve.",
+  "mandatory_closed": 2,
+  "partial": 2,
+  "not_qualified": 4
+}

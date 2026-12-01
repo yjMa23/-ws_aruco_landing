@@ -1,0 +1,12 @@
+{
+  "status": "UNKNOWN",
+  "failures": [
+    "Bernstein clearance design margin",
+    "terminal left support design margin",
+    "selected foot lacks crossing in earliest bracket"
+  ],
+  "old_sampled_solves_spent": 1,
+  "new_method_solves_spent": 1,
+  "main_pairs_spent": 0,
+  "main_pair_cap": 1
+}
