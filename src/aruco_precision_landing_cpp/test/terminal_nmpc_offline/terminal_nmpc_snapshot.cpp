@@ -458,6 +458,61 @@ std::vector<std::uint8_t> encode_request(const TerminalSolveRequest & request)
 {
   Writer writer; put_request(writer, request); return writer.bytes;
 }
+TerminalSolveRequest frozen_fixed_pair_request()
+{
+  const auto config = TerminalNmpcClosedLoop::reference_scenario(TerminalOfflineScenarioId::kRollPitch);
+  auto request = make_request(config, config.initial_state, config.initial_previous_control, 0);
+  request.fixed_terminal_time_s = 1001.0;
+  return request;
+}
+
+namespace
+{
+constexpr const char * kFixedPairSchema = "terminal-center-relative-fixed-request-v1";
+
+std::vector<std::uint8_t> fixed_pair_bytes(TerminalSolveRequest request)
+{
+  const double terminal_time = request.fixed_terminal_time_s.value();
+  request.fixed_terminal_time_s.reset();
+  Writer writer;
+  writer.text(kFixedPairSchema);
+  put_request(writer, request);
+  writer.real(terminal_time);
+  return writer.bytes;
+}
+}  // namespace
+
+std::vector<std::uint8_t> encode_fixed_pair_request(const TerminalSolveRequest & request)
+{
+  if (!request.fixed_terminal_time_s || request.observed_clock_grid ||
+    request.trajectory.nodes.size() != 21 || request.trajectory.node_times_s.size() != 21 ||
+    TerminalNmpcSolver::active_horizon_steps(request) != 20)
+  {
+    throw std::runtime_error("invalid fixed pair request shape or clock grid");
+  }
+  // Exact identity checks every physical and trajectory bit, including signed zero.
+  auto bytes = fixed_pair_bytes(request);
+  if (bytes != fixed_pair_bytes(frozen_fixed_pair_request())) {
+    throw std::runtime_error("request differs from the frozen SYN_ROLLPITCH first request");
+  }
+  return bytes;
+}
+
+TerminalSolveRequest decode_fixed_pair_request(const std::vector<std::uint8_t> & bytes)
+{
+  Reader reader(bytes);
+  if (reader.text() != kFixedPairSchema) {
+    throw std::runtime_error("invalid fixed pair request schema");
+  }
+  auto request = get_request(reader);
+  request.fixed_terminal_time_s = reader.real();
+  reader.finish();
+  if (encode_fixed_pair_request(request) != bytes) {
+    throw std::runtime_error("fixed pair request did not round trip");
+  }
+  return request;
+}
+
 Snapshot read_snapshot(const std::filesystem::path & path)
 {
   const auto size = std::filesystem::file_size(path);
@@ -494,10 +549,21 @@ void write_snapshot_json(const std::filesystem::path & path, const Snapshot & sn
   else {stream << "null";}
   stream << "}\n";
 }
-void write_result_json(const std::filesystem::path & path, const TerminalSolveResult & result)
+static void write_backend_attempts(
+  std::ostream & stream, const std::vector<TerminalBackendAttempt> & attempts, bool compact);
+
+void write_result_json(
+  const std::filesystem::path & path, const TerminalSolveResult & result,
+  ResultDiagnostics diagnostics)
 {
   auto stream = new_file(path);
-  stream << "{\"active_steps\":" << result.active_steps << ",\"fixed_terminal_time_s\":";
+  const bool compact = diagnostics == ResultDiagnostics::kFullDurationCompact;
+  stream << '{';
+  if (compact) {
+    stream << "\"schema\":\"terminal-nmpc-full-duration-compact-result-v1\","
+           << "\"bulk_diagnostic_omitted\":true,";
+  }
+  stream << "\"active_steps\":" << result.active_steps << ",\"fixed_terminal_time_s\":";
   optional_time(stream, result.fixed_terminal_time_s);
   stream << ",\"semantic\":"; text(stream, TerminalNmpcSolver::status_string(result.semantic_status));
   stream << ",\"failure_reason\":"; text(stream, result.failure_reason);
@@ -524,11 +590,12 @@ void write_result_json(const std::filesystem::path & path, const TerminalSolveRe
   stream << ",\"candidate\":";
   if (result.candidate) {candidate_json(stream, *result.candidate);} else {stream << "null";}
   stream << ",\"attempts\":";
-  write_backend_attempts_json(stream, result.attempts);
+  write_backend_attempts(stream, result.attempts, compact);
   stream << "}\n";
 }
 
-void write_curvature_events_json(std::ostream & stream, const std::vector<TerminalQpCurvatureEvent> & events)
+static void write_curvature_events(
+  std::ostream & stream, const std::vector<TerminalQpCurvatureEvent> & events, bool compact)
 {
   stream << '[';
   for (std::size_t i = 0; i < events.size(); ++i) {
@@ -541,17 +608,26 @@ void write_curvature_events_json(std::ostream & stream, const std::vector<Termin
     stream << ",\"rho\":"; number(stream, e.rho);
     stream << ",\"post_minimum_eigenvalue\":"; number(stream, e.post_minimum_eigenvalue);
     stream << ",\"failure_reason\":"; text(stream, e.failure_reason);
-    stream << ",\"hessian_before\":"; matrix(stream, e.hessian_before);
-    stream << ",\"hessian_after\":"; matrix(stream, e.hessian_after);
-    stream << ",\"dynamics_a\":"; matrix(stream, e.dynamics_a);
-    stream << ",\"dynamics_b\":"; matrix(stream, e.dynamics_b);
-    stream << ",\"reduced_before\":"; numbers(stream, e.reduced_before);
-    stream << ",\"reduced_after\":"; numbers(stream, e.reduced_after);
+    if (!compact) {
+      stream << ",\"hessian_before\":"; matrix(stream, e.hessian_before);
+      stream << ",\"hessian_after\":"; matrix(stream, e.hessian_after);
+      stream << ",\"dynamics_a\":"; matrix(stream, e.dynamics_a);
+      stream << ",\"dynamics_b\":"; matrix(stream, e.dynamics_b);
+      stream << ",\"reduced_before\":"; numbers(stream, e.reduced_before);
+      stream << ",\"reduced_after\":"; numbers(stream, e.reduced_after);
+    }
     stream << '}';
   }
   stream << ']';
 }
-void write_backend_attempts_json(std::ostream & stream, const std::vector<TerminalBackendAttempt> & attempts)
+void write_curvature_events_json(
+  std::ostream & stream, const std::vector<TerminalQpCurvatureEvent> & events)
+{
+  write_curvature_events(stream, events, false);
+}
+
+static void write_backend_attempts(
+  std::ostream & stream, const std::vector<TerminalBackendAttempt> & attempts, bool compact)
 {
   stream << '[';
   for (std::size_t i = 0; i < attempts.size(); ++i) {
@@ -594,19 +670,21 @@ void write_backend_attempts_json(std::ostream & stream, const std::vector<Termin
     }
     stream << ",\"curvature_guard_enabled\":" << (a.curvature_guard_enabled ? "true" : "false");
     stream << ",\"curvature_guard_failed\":" << (a.curvature_guard_failed ? "true" : "false");
-    stream << ",\"curvature_events\":"; write_curvature_events_json(stream, a.curvature_events);
+    stream << ",\"curvature_events\":"; write_curvature_events(stream, a.curvature_events, compact);
     stream << ",\"final_iterate_purpose\":\"DIAGNOSTIC_ONLY_NOT_CANDIDATE_HISTORY_OR_INITIALIZATION\"";
     stream << ",\"final_iterate\":"; initial_json(stream, a.final_iterate);
-    stream << ",\"cached_linearization\":{\"active_steps\":" << a.cached_linearization.active_steps
-           << ",\"variable_order\":\"u4_z14_terminal_z14\",\"matrix_order\":\"column_major\",\"stationarity\":";
     const auto cache_n = active_count(a.cached_linearization.active_steps);
     if (cache_n != n) {throw std::runtime_error("JSON attempt/cache active horizon mismatch");}
-    matrix_prefix(stream, a.cached_linearization.stationarity, n + 1);
-    stream << ",\"hessian_semantics\":\"POST_REGULARIZATION_CACHE_WITH_LM_NOT_ORIGINAL_HESSIAN\",\"hessian_with_lm\":";
-    matrix_prefix(stream, a.cached_linearization.hessian_with_lm, n + 1);
-    stream << ",\"dynamics_a\":"; matrix_prefix(stream, a.cached_linearization.dynamics_a, n);
-    stream << ",\"dynamics_b\":"; matrix_prefix(stream, a.cached_linearization.dynamics_b, n);
-    stream << '}';
+    if (!compact) {
+      stream << ",\"cached_linearization\":{\"active_steps\":" << a.cached_linearization.active_steps
+             << ",\"variable_order\":\"u4_z14_terminal_z14\",\"matrix_order\":\"column_major\",\"stationarity\":";
+      matrix_prefix(stream, a.cached_linearization.stationarity, n + 1);
+      stream << ",\"hessian_semantics\":\"POST_REGULARIZATION_CACHE_WITH_LM_NOT_ORIGINAL_HESSIAN\",\"hessian_with_lm\":";
+      matrix_prefix(stream, a.cached_linearization.hessian_with_lm, n + 1);
+      stream << ",\"dynamics_a\":"; matrix_prefix(stream, a.cached_linearization.dynamics_a, n);
+      stream << ",\"dynamics_b\":"; matrix_prefix(stream, a.cached_linearization.dynamics_b, n);
+      stream << '}';
+    }
     stream << ",\"statistics_columns\":[\"iteration\",\"res_stat\",\"res_eq\",\"res_ineq\",\"res_comp\",\"qp_status\",\"qp_iterations\",\"alpha\"]";
     stream << ",\"statistics\":"; matrix(stream, a.statistics);
     stream << ",\"final_z_min\":"; numbers(stream, a.final_z_min);
@@ -615,6 +693,12 @@ void write_backend_attempts_json(std::ostream & stream, const std::vector<Termin
   }
   stream << ']';
 }
+void write_backend_attempts_json(
+  std::ostream & stream, const std::vector<TerminalBackendAttempt> & attempts)
+{
+  write_backend_attempts(stream, attempts, false);
+}
+
 TerminalSolveRequest make_request(
   const TerminalOfflineScenarioConfig & config, const TerminalNominalState & state,
   const TerminalNominalControl & previous_control, int cycle)

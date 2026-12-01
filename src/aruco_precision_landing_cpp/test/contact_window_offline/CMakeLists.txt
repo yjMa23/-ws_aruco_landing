@@ -22,7 +22,7 @@ add_executable(contact_window_task_test contact_window_task_test.cpp
   "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_nmpc_snapshot.cpp"
   "${PACKAGE_ROOT}/test/terminal_nmpc_offline/terminal_continuous_plant.cpp")
 target_include_directories(contact_window_task_test PRIVATE "${PACKAGE_ROOT}/test" "${PACKAGE_ROOT}/test/terminal_nmpc_offline")
-target_link_libraries(contact_window_task_test PRIVATE contact_window_math GTest::gtest_main)
+target_link_libraries(contact_window_task_test PRIVATE contact_window_math GTest::gtest_main ${CMAKE_DL_LIBS})
 set_target_properties(contact_window_task_test PROPERTIES BUILD_RPATH "${TERMINAL_LANDING_DIR};${ACADOS_PREFIX}/lib")
 file(MAKE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/cases")
 add_test(NAME contact_window_task_test COMMAND contact_window_task_test --gtest_output=xml:${CMAKE_CURRENT_BINARY_DIR}/contact_window_task_test.gtest.xml)

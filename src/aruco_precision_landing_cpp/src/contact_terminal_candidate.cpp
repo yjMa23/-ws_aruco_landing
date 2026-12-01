@@ -335,7 +335,8 @@ void ContactTerminalCandidate::reset(std::uint64_t epoch)
   guard_.reset(epoch, ContactPredictionClock::kSynthetic); clear(); diagnostics_.reset(); source_.reset(); highest_request_sequence_ = 0;
 }
 
-ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTerminalCandidateInput & source)
+ContactTerminalEvaluation ContactTerminalCandidate::evaluate(
+  const ContactTerminalCandidateInput & source, TerminalSolveDeadline deadline)
 {
   auto donor = std::move(witness_);
   witness_.reset(); diagnostics_.reset(); const auto start = std::chrono::steady_clock::now();
@@ -346,7 +347,12 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       result.elapsed_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
       return result;
     };
+  const auto expired = [&]() {
+      return deadline && terminal_solve_deadline_reached(deadline, std::chrono::steady_clock::now());
+    };
+  const char * const deadline_reason = "delayed adoption wall deadline reached";
   try {
+    if (expired()) {return reject(ContactTerminalStatus::kSolverRejected, deadline_reason);}
     const auto in = source; const auto & req = in.request; const auto & seed = in.initial;
     const auto & packet = in.packet; const int n = TerminalNmpcSolver::active_horizon_steps(req);
     // 策略切换不继承另一策略的warm/donor lower；默认false保持原请求行为。
@@ -590,11 +596,12 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       const bool seeded = std::any_of(lower.terminal.begin(), lower.terminal.end(), nonzero) ||
         std::any_of(lower.path.begin(), lower.path.end(), [&](const auto & row) {
           return std::any_of(row.begin(), row.end(), nonzero);});
-      solve = seeded ? solver_.solve_with_lower_bounds(req, lower, false, in.use_fixed_step_nominal) :
-        solver_.solve(req, in.use_fixed_step_nominal);
+      solve = seeded ? solver_.solve_with_lower_bounds(req, lower, false, in.use_fixed_step_nominal, deadline) :
+        solver_.solve(req, in.use_fixed_step_nominal, deadline);
     } else
 #endif
-    {solve = solver_.solve(req, in.use_fixed_step_nominal);}
+    {solve = solver_.solve(req, in.use_fixed_step_nominal, deadline);}
+    if (expired()) {return reject(ContactTerminalStatus::kSolverRejected, deadline_reason);}
     if (!solve.solver_called || solve.semantic_status != TerminalSolveStatus::kValidatedCandidate || !solve.candidate ||
       !solve.raw_backend_status || *solve.raw_backend_status != 0 || solve.active_steps != n ||
       solve.fixed_terminal_time_s != req.fixed_terminal_time_s || solve.candidate->active_steps != n)
@@ -614,6 +621,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       rollout.plan && rollout.coverage.valid &&
       (!rollout.coverage.path_feasible || !rollout.coverage.terminal_feasible); ++iteration)
     {
+      if (expired()) {return reject(ContactTerminalStatus::kSolverRejected, deadline_reason);}
       const auto next = ContactCandidateReservation::advance(req, *solve.candidate, rollout, lower,
         in.extrapolate_reservation_increments);
       if (!next) {break;}
@@ -623,7 +631,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       const double solve_elapsed = solve.elapsed_s;
       try {
         solve = solver_.solve_with_lower_bounds(req, lower,
-          in.use_delayed_validated_history || in.use_fixed_step_validated_refinement);
+          in.use_delayed_validated_history || in.use_fixed_step_validated_refinement, false, deadline);
       } catch (...) {
         solve.attempts = std::move(attempts); throw;
       }
@@ -634,6 +642,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       attempts.insert(attempts.end(), std::make_move_iterator(solve.attempts.begin()),
         std::make_move_iterator(solve.attempts.end()));
       solve.attempts = std::move(attempts);
+      if (expired()) {return reject(ContactTerminalStatus::kSolverRejected, deadline_reason);}
       if (!solve.candidate || TerminalNmpcSolver::exceeds_offline_development_deadline(
           std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count())) {
         return reject(ContactTerminalStatus::kSolverRejected, "reserved solve rejected: " + solve.failure_reason);
@@ -642,6 +651,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
       rollout = ContactCandidateRollout::build(guard_, roll);
     }
 #endif
+    if (expired()) {return reject(ContactTerminalStatus::kSolverRejected, deadline_reason);}
     if (!rollout.plan || !rollout.coverage.valid || !rollout.coverage.path_feasible || !rollout.coverage.terminal_feasible) {
       return reject(ContactTerminalStatus::kCoverageRejected, "complete robust coverage rejected: " + rollout.coverage.reason +
         " path=" + std::to_string(rollout.coverage.path_lower.minCoeff()) +
@@ -654,6 +664,7 @@ ContactTerminalEvaluation ContactTerminalCandidate::evaluate(const ContactTermin
     if (TerminalNmpcSolver::exceeds_offline_development_deadline(result.elapsed_s)) {
       return reject(ContactTerminalStatus::kSolverRejected, "whole candidate evaluation exceeds offline 1s development deadline");
     }
+    if (expired()) {return reject(ContactTerminalStatus::kSolverRejected, deadline_reason);}
     result.status = ContactTerminalStatus::kBound; return result;
   } catch (const std::exception & e) {return reject(ContactTerminalStatus::kInvalidInput, std::string("candidate evaluation exception: ") + e.what());}
 }

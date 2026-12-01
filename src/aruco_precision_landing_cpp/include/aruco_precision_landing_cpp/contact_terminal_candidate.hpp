@@ -122,7 +122,13 @@ public:
    * @return Bound才保存私有witness；其余清witness及solver history，绝不发命令/推进plant。
    * @note diagnostics始终无candidate；无外部result注入，旧solver/coverage门保持。
    */
-  ContactTerminalEvaluation evaluate(const ContactTerminalCandidateInput & input);
+  /** @brief 求解并绑定经完整覆盖验证的候选。
+   * @param input 同请求状态、预测及覆盖验证输入。
+   * @param deadline 上游整链单调时钟截止时刻，所有求解共用；超期清除历史与私有候选。
+   * @return 绑定或拒绝状态，拒绝时保留可用的求解诊断。
+   */
+  ContactTerminalEvaluation evaluate(
+    const ContactTerminalCandidateInput & input, TerminalSolveDeadline deadline = std::nullopt);
   /**
    * @brief 按当前state/previous/误差球/物理界/time及完整身份获取只读witness；不执行控制。
    * @return 不匹配返回nullptr并清witness/history；指针仅有效到下次evaluate/view失败/reset。

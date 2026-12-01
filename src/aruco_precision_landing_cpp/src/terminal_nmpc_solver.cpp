@@ -1166,9 +1166,10 @@ TerminalSolveResult TerminalNmpcSolver::validate_candidate_evidence(
   return result;
 }
 
-TerminalSolveResult TerminalNmpcSolver::solve(const TerminalSolveRequest & request, bool fixed_step_nominal)
+TerminalSolveResult TerminalNmpcSolver::solve(
+  const TerminalSolveRequest & request, bool fixed_step_nominal, TerminalSolveDeadline deadline)
 {
-  return solve_impl(request, std::nullopt, {}, false, nullptr, false, fixed_step_nominal);
+  return solve_impl(request, std::nullopt, {}, false, nullptr, false, fixed_step_nominal, deadline);
 }
 
 TerminalSolveResult TerminalNmpcSolver::diagnose_once(
@@ -1211,7 +1212,7 @@ bool TerminalNmpcSolver::variant_terminal_margins(
 
 TerminalSolveResult TerminalNmpcSolver::solve_with_lower_bounds(
   const TerminalSolveRequest & request, const TerminalConstraintLowerBounds & lower,
-  bool fixed_step_refinement, bool fixed_step_nominal)
+  bool fixed_step_refinement, bool fixed_step_nominal, TerminalSolveDeadline deadline)
 {
   const auto valid = [](const auto & row) {
       return std::all_of(row.begin(), row.end(), [](double x) {
@@ -1225,7 +1226,8 @@ TerminalSolveResult TerminalNmpcSolver::solve_with_lower_bounds(
     result.failure_reason = "constraint lower bounds must be finite and in [0,1e12]";
     return result;
   }
-  return solve_impl(request, std::nullopt, {}, false, &lower, fixed_step_refinement, fixed_step_nominal);
+  return solve_impl(
+    request, std::nullopt, {}, false, &lower, fixed_step_refinement, fixed_step_nominal, deadline);
 }
 
 TerminalSolveResult TerminalNmpcSolver::solve_impl(
@@ -1235,7 +1237,7 @@ TerminalSolveResult TerminalNmpcSolver::solve_impl(
   bool inject_curvature_failure,
   const TerminalConstraintLowerBounds * lower,
   bool fixed_step_refinement,
-  bool fixed_step_nominal)
+  bool fixed_step_nominal, TerminalSolveDeadline deadline)
 {
   const auto request_start = std::chrono::steady_clock::now();
   TerminalSolveResult result;
@@ -1246,6 +1248,17 @@ TerminalSolveResult TerminalNmpcSolver::solve_impl(
       result.elapsed_s = std::chrono::duration<double>(
         std::chrono::steady_clock::now() - request_start).count();
     };
+  const auto reject_if_expired = [&](std::chrono::steady_clock::time_point now) {
+      if (!terminal_solve_deadline_reached(deadline, now)) {return false;}
+      impl_->clear_history();
+      result.candidate.reset();
+      result.semantic_status = TerminalSolveStatus::kTimeout;
+      result.failure_reason = "delayed adoption wall deadline reached";
+      update_elapsed();
+      return true;
+    };
+  if (reject_if_expired(request_start)) {return result;}
+
   std::string reason;
   if (!validate_request(request, &reason)) {
     result.semantic_status = TerminalSolveStatus::kInvalidInput;
@@ -1307,7 +1320,8 @@ TerminalSolveResult TerminalNmpcSolver::solve_impl(
     return result;
   }
 
-  auto run_backend = [&](const std::string & initialization, const std::string & reset_reason) {
+  auto run_backend = [&](const std::string & initialization,
+      const std::string & reset_reason) -> std::optional<int> {
       TerminalBackendAttempt attempt;
       if (lower) {attempt.constraint_lower_bounds = *lower;}
       attempt.active_steps = active_steps;
@@ -1321,6 +1335,8 @@ TerminalSolveResult TerminalNmpcSolver::solve_impl(
       }
       impl_->curvature_guard_->begin_attempt(inject_curvature_failure);
       const auto start = std::chrono::steady_clock::now();
+      // 初始化和诊断采样也消耗同一预算，紧贴实际 backend 入口检查。
+      if (reject_if_expired(start)) {return std::nullopt;}
       const int status = terminal_landing_acados_solve(impl_->capsule_);
       const auto stop = std::chrono::steady_clock::now();
       attempt.elapsed_s = std::chrono::duration<double>(stop - start).count();
@@ -1486,7 +1502,12 @@ TerminalSolveResult TerminalNmpcSolver::solve_impl(
           }
         };
       try {
-        return run_backend(initialization, reset_reason);
+        const auto status = run_backend(initialization, reset_reason);
+        // 保留实际 raw 和 attempt 记录，同时禁止超期结果进入重试或候选校验。
+        if (status && deadline && reject_if_expired(std::chrono::steady_clock::now())) {
+          return std::nullopt;
+        }
+        return status;
       } catch (const std::exception & error) {
         reject_exception(error.what());
       } catch (...) {
@@ -1635,6 +1656,7 @@ TerminalSolveResult TerminalNmpcSolver::solve_impl(
   history.provenance = request.trajectory.provenance;
   history.prediction_contract = request.trajectory.prediction_contract;
   impl_->history_ = std::move(history);
+  if (deadline) {reject_if_expired(std::chrono::steady_clock::now());}
   return result;
 }
 

@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <chrono>
 #include <optional>
 #include <string>
 #include <vector>
@@ -204,6 +205,16 @@ struct TerminalBackendAttempt
   bool final_iterate_finite{false};
 };
 
+/** @brief 延迟采用整链可选截止时刻，使用单调 wall clock。 */
+using TerminalSolveDeadline = std::optional<std::chrono::steady_clock::time_point>;
+
+/** @brief 从截止时刻起拒绝新调用和结果采用；空值沿用原开发时限。 */
+inline bool terminal_solve_deadline_reached(
+  TerminalSolveDeadline deadline, std::chrono::steady_clock::time_point now)
+{
+  return deadline && now >= *deadline;
+}
+
 /** @brief solve diagnostics；失败状态 candidate 必须为空。 */
 struct TerminalSolveResult
 {
@@ -271,13 +282,17 @@ public:
     std::string * reason = nullptr);
 
   /** @brief 调用真实 landing OCP，并在返回 candidate 前执行独立 C++ validation。
+   * @param deadline 上游整链绝对截止时刻；超期清历史并拒绝候选，正在运行的 acados 调用不可抢占。
    * @param fixed_step_nominal 显式离线全步SQP；无已接纳primal的冷QP失败有界一次同请求制动冷重积分。
    * 默认false保持MERIT/原初值；失败iterate不作初值，原history身份及全部验收门保持。
    * @return 原raw/KKT/动态/39/42任一失败无candidate并清history；无控制或plant副作用。
    */
-  TerminalSolveResult solve(const TerminalSolveRequest & request, bool fixed_step_nominal = false);
+  TerminalSolveResult solve(
+    const TerminalSolveRequest & request, bool fixed_step_nominal = false,
+    TerminalSolveDeadline deadline = std::nullopt);
 
   /** @brief 以非负下界按原history合同求解同一OCP，独立验证预留下界；无控制或plant副作用。
+   * @param deadline 与初次求解共享的整链绝对截止时刻；空值保留原开发时限。
    * @param lower 原无量纲path39/terminal42的收紧量，全部有限且位于[0,1e12]。
    * @param fixed_step_refinement 同请求实际验证primal收紧时显式alpha=1；默认false沿原MERIT，其他调用恢复MERIT。
    * @param fixed_step_nominal 显式offline全步及无已接纳primal的冷QP失败一次制动重积分；默认false不变。
@@ -286,7 +301,8 @@ public:
    */
   TerminalSolveResult solve_with_lower_bounds(
     const TerminalSolveRequest & request, const TerminalConstraintLowerBounds & lower,
-    bool fixed_step_refinement = false, bool fixed_step_nominal = false);
+    bool fixed_step_refinement = false, bool fixed_step_nominal = false,
+    TerminalSolveDeadline deadline = std::nullopt);
 
   /**
    * @brief 固定初始化策略的单次诊断调用；绝不自动 cold retry。
@@ -334,7 +350,8 @@ private:
     bool inject_curvature_failure = false,
     const TerminalConstraintLowerBounds * lower = nullptr,
     bool fixed_step_refinement = false,
-    bool fixed_step_nominal = false);
+    bool fixed_step_nominal = false,
+    TerminalSolveDeadline deadline = std::nullopt);
   class Impl;
   std::unique_ptr<Impl> impl_;
 };

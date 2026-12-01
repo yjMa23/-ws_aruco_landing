@@ -1,0 +1,16 @@
+{
+  "scenario": "example_init.json",
+  "epoch_origin_s": 1000.0,
+  "sample_time_abs_s": 1000.0,
+  "aircraft_frame": "COM_NED_BODY_FRD",
+  "target_offset_deck_m": [0, 0.01, 0],
+  "deck_origin": {
+    "p_ned_m": [0, 0, 0.0014943813247359922],
+    "v_ned_mps": [0, 0, 0.004943855389680211]
+  },
+  "expected_query_material": {
+    "normal_ned": [0, 0.0026136297603507083, -0.9999965844639049],
+    "p_ned_m": [0, -0.009999965844639047, 0.001468245027132485],
+    "v_ned_mps": [0, 3.063727295617994e-7, 0.004826634623456011]
+  }
+}

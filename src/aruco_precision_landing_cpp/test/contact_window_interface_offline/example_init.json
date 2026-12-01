@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "action": "init",
+  "episode_id": "heave-roll-offset",
+  "epoch": 20260923,
+  "epoch_origin_s": 1000.0,
+  "decision_time_abs_s": 1000.0,
+  "mission_deadline_abs_s": 1002.0,
+  "precontact_terminal_time_abs_s": 1001.0,
+  "aircraft_frame": "COM_NED_BODY_FRD",
+  "configuration_id": "synthetic_development_v1",
+  "scene": {
+    "id": "analytic_heave_roll",
+    "seed": 0,
+    "heave": [
+      0.01,
+      0.5,
+      0.15
+    ],
+    "roll": [
+      0.02617993877991494,
+      0.45,
+      0.1
+    ],
+    "contact": [
+      4000.0,
+      35.0,
+      0.5,
+      0.005,
+      0.04
+    ],
+    "plant_step_s": 0.005,
+    "planning_step_s": 0.05,
+    "quiet_targets_s": [
+      0.1,
+      1.0
+    ]
+  },
+  "aircraft": {
+    "p_com_ned_m": [
+      0.02,
+      -0.009406671889039438,
+      -0.22553097964617394
+    ],
+    "v_com_ned_mps": [
+      0.0,
+      0.002231146574535786,
+      0.03483256770014553
+    ],
+    "quaternion_wxyz": [
+      0.9999991461156117,
+      0.0013068159960451316,
+      0.0,
+      0.0
+    ],
+    "omega_body_frd_radps": [
+      0.011722116659732587,
+      0.0,
+      0.0
+    ]
+  },
+  "previous_control": {
+    "value": [
+      14.715,
+      0.011722116659732587,
+      0.0,
+      0.0
+    ],
+    "adoption_time_abs_s": 999.996,
+    "epoch": 20260923,
+    "identity": "initial_approach_1",
+    "source": "SYNTHETIC_APPROACH"
+  },
+  "reference": {
+    "quaternion_wxyz": [
+      0.9999991461156117,
+      0.0013068159960451316,
+      0.0,
+      0.0
+    ],
+    "sample_time_abs_s": 999.996,
+    "epoch": 20260923,
+    "source": "SYNTHETIC_INDEPENDENT_REFERENCE"
+  },
+  "target_offset_deck_m": [
+    0.0,
+    0.01,
+    0.0
+  ],
+  "forecast": {
+    "source": "KNOWN_MOTION_SYNTHETIC",
+    "issued_at": 1000.0,
+    "available_at": 1000.0,
+    "valid_from": 1000.0,
+    "valid_to": 1001.0,
+    "sequence": 1,
+    "uncertainty": "UNCALIBRATED_KNOWN_ANALYTIC"
+  }
+}

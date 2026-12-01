@@ -100,6 +100,8 @@ ContactWindowEvaluation ContactWindowTask::accept_dispatch(const ContactWindowRe
   if (state_ == State::ABORT) {return finish();}
   if (!advance(clock, false)) {abort("receipt clock invalid", owner, clock); return finish();}
   if (clock.now_s >= policy_.mission_deadline_s) {abort("receipt mission deadline", owner, clock); return finish();}
+  // 已撤销的 receipt 不得覆盖首个故障原因或重启独立恢复计时。
+  if (state_ == State::RECOVER) {return finish();}
   if (state_ != State::COMMIT || !dispatch_ ||
     !same_dispatch(receipt.dispatch, dispatch_->identity) || clock.now_s != dispatch_->identity.adoption_time_s ||
     dispatch_->identity.binder_generation != binder_.generation() ||
@@ -158,8 +160,17 @@ ContactWindowEvaluation ContactWindowTask::evaluate(const ContactWindowInput & i
   const auto started = std::chrono::steady_clock::now(); ContactWindowEvaluation out;
   const auto elapsed = [&]() {return std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();};
   const double wall_budget = input.delayed_adopted_control ? TerminalNominalModel::kNominalDtS : 1.0;
+  TerminalSolveDeadline deadline;
+  if (input.delayed_adopted_control) {
+    deadline = started + std::chrono::duration_cast<std::chrono::steady_clock::duration>(
+      std::chrono::duration<double>(wall_budget));
+  }
+  const auto expired = [&]() {
+      return deadline ? terminal_solve_deadline_reached(deadline, std::chrono::steady_clock::now()) :
+             elapsed() > wall_budget;
+    };
   const auto finish = [&]() {
-      if (elapsed() > wall_budget && state_ != State::ABORT && state_ != State::RECOVER) {
+      if (expired() && state_ != State::ABORT && state_ != State::RECOVER) {
         recover("whole window offline wall deadline", owner, clock); out.command.reset(); out.evidence.reset();
       }
       if (state_ == State::ABORT || state_ == State::RECOVER) {
@@ -253,6 +264,9 @@ ContactWindowEvaluation ContactWindowTask::evaluate(const ContactWindowInput & i
     ContactTerminalContext context;
     std::optional<ContactDelayPrefixResult> prefix; bool submitted = false;
     for (const double t : times) {
+      if (deadline && expired()) {
+        recover("whole window offline wall deadline", owner, clock); return finish();
+      }
       if (state_ == State::WAIT && input.maximum_opportunity_attempts != 0 &&
         out.attempts.size() >= input.maximum_opportunity_attempts) {break;}
       if (request_sequence_ == std::numeric_limits<std::uint64_t>::max()) {
@@ -277,10 +291,10 @@ ContactWindowEvaluation ContactWindowTask::evaluate(const ContactWindowInput & i
         if (!prefix->future) {recover(prefix->reason, owner, clock); return finish();}
         request = *prefix->future;
       }
-      submitted = true; const auto result = binder_.evaluate(request);
+      submitted = true; const auto result = binder_.evaluate(request, deadline);
       out.attempts.push_back({t, request_sequence_, result, binder_.diagnostics()});
       if (input.delayed_adopted_control) {out.attempts.back().prepared_request=request.request;}
-      if (elapsed() > wall_budget) {recover("whole window offline wall deadline", owner, clock); return finish();}
+      if (expired()) {recover("whole window offline wall deadline", owner, clock); return finish();}
       if (result.status == ContactTerminalStatus::kInvalidInput || result.status == ContactTerminalStatus::kPredictionRejected) {
         recover(result.reason, owner, clock); return finish();
       }

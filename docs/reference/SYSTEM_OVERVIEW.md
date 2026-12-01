@@ -1,5 +1,11 @@
 # 移动船舶无人机自主降落系统总览
 
+## 2026-12-01 离线 MPC 窗口接口独立验收（有限软件范围）
+
+同版 JSONL schema 1 query/execute 与冻结运行包已独立验收；WAIT 实际推进 50 ms 规划周期（5 ms plant 步长），重新观测与规划，保留原绝对截止。两臂独立构建、边界单测及契约测试通过，另有 Linux x86_64/glibc 2.41 隔离验证，未取得 wlsea1 资格。详见[验收摘要和源码 SHA-256](CONTACT_WINDOW_RL_INTERFACE_ACCEPTANCE_20261201.md)。
+
+固定解析升沉、横摇、偏置落点，seed 0，Tc=1001 s，deadline=1002 s；中心相对与接触点两臂均超时未首触，100 ms/1 s 驻留均未观测。只接受接口与负结果可复现性，不接受物理窗口、预测校准、指定首触脚冲击约束或动态首触后能力；不改变原科研验收项。正式 VRX/PX4 等依赖保留为延期。下文历史记录按各自原日期和适用域解释。
+
 ## 2026-11-18 仓库与闭环证据核验
 
 毕设目标为**面向移动船舶的无人机自主降落，采用预测不确定性感知的 6DoF 动态着陆窗口与面向接触点相对状态的冲击约束终端 NMPC**。目标链为甲板估计与预测 → 动态窗口 → WAIT/COMMIT/RECOVER/ABORT → Terminal NMPC → PX4/Plant 执行 → 安全接触 → 连续驻留或恢复。Rule-based、Relative MPC、PIRMPC 保留为冻结对照。当前执行入口见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)。
