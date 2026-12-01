@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "accepted_at": "2026-12-01T12:17:36Z",
+  "reviewer": "chatgpt",
+  "decision": "ACCEPT_BOUNDED_NEGATIVE_NUMERICAL_WITNESS_ONLY",
+  "stage_id": "dynamic-joint-first-touch-witness-20261201",
+  "stage_digest": "7605f17844247269b11ad5040f9bf5a3ad6989fdf12c1ea04b91fb5225a56aba",
+  "job_id": "dynamic-joint-first--20261201-105055-4c4baea9a564",
+  "result_digest": "acf9e02a8b11ca8f1de9ca490356eeca3169fdb84db454e4ab512052de005f76",
+  "reviewed_snapshot": "6712bf5f78ea11c7301fe3ea770d1f9faaa5ed8e9eaab7eac675765f8cfda16d",
+  "scope": "Independent acceptance of complete bounded known-motion ideal precontact candidate computation and its reproducible UNKNOWN result for both sealed sequences only. No root, root-time physical gate, 100ms/1s dwell, actual dynamic contact, calibrated forecast or control qualification. Old paired TIMEOUT retained. Both optimizer invocation budgets consumed, no repeats.",
+  "independent_checks": {
+    "pinned_inputs": 18,
+    "source_manifest": 10,
+    "evidence_manifest": 47,
+    "delta_paths": 10,
+    "delta_matches_before_archive": true,
+    "isolated_library_sha256": "0d186b9d0140c917fa287f04e7158f957cefd61f6b0b7a28fd2c57deb4721957",
+    "isolated_directory": "/tmp/chatgpt-joint-review.IAotYVTE",
+    "rebuilt_library_byte_identical": true,
+    "regression": "6/6 PASS, 0.223s",
+    "sealed_verifier_replay": "Exact equality all verifier-returned fields for both candidates, independent compiled library; no optimizer invocation.",
+    "local_review_consumed": true,
+    "clean_idle": true
+  },
+  "results": {
+    "CENTER_RELATIVE": {
+      "selected_foot": 0,
+      "iterations": 81,
+      "nominal_gap_m": 6.657868700798986e-14,
+      "min_sample_terminal42": 0.00025465013741019947,
+      "min_sample_foot_impact_margin": 0.922926413856601
+    },
+    "CONTACT_POINT": {
+      "selected_foot": 1,
+      "iterations": 82,
+      "nominal_gap_m": -1.8758865988344198e-14,
+      "min_sample_terminal42": 0.0002548204977307223,
+      "min_sample_foot_impact_margin": 0.9228438886464216
+    },
+    "continuous_prefix_abs_s": 1001.7999999880791,
+    "numeric_sign_budget_m": 1e-10,
+    "both": "UNKNOWN",
+    "root": null,
+    "old_pair": "both TIMEOUT; dwell NOT_OBSERVED"
+  },
+  "limitations": [
+    "Initial preparation failed before any optimizer invocation; preserved; one actual invocation per arm in evaluation only.",
+    "SLSQP success does not prove a contact root. Search equality active at numerical precision; end signs not resolved. Original physical gates not relaxed. Numerical enclosure is not calibrated real motion.",
+    "Independent verification checks same fixed sequence, not universal feasibility. No additional optimization or plant."
+  ],
+  "next_action": "After Git gate, derive an analytic one-shot correction to final held thrust from exact ZOH affine gap sensitivity, with fixed numerical crossing interior margin and unchanged original gates/seed/time; separately verify first-root monotone enclosure; no repeated SLSQP, no post-contact until independently accepted.",
+  "scientific_qualification_promoted": false,
+  "git_status": "pending"
+}

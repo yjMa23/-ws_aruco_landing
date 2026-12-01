@@ -10,6 +10,10 @@
 
 冻结 seed 0 两臂各有 18 条实际终端 u0、20 次捕获采用、200 个捕获采样；Tc=1001 s 至原 1002 s 截止最小 gap 分别只净闭合 2.371/2.342 mm，仍余 1.601/1.647 mm，最大足切速为 0.17694/0.17940 m/s，均未首触、100 ms/1 s 驻留未观测。独立复算六项回归通过，封存结果逐字节一致；侧向推力投影积分与记录 COM 横向速度增量一致。候选分相规格尚不构成联合可行性证明，未修改控制律、未新运行仿真，不增加科研资格。见[诊断与规格](CONTACT_DYNAMIC_FIRST_TOUCH_REACHABILITY.md)、[独立验收摘要](CONTACT_DYNAMIC_FIRST_TOUCH_REACHABILITY_ACCEPTANCE_20261201.md)。
 
+## 2026-12-01 联合首触候选（有界离线独立验收）
+
+从 seed 0 两臂原 Tc=1001 s 的实际交接状态及旧命令出发，分别进行一次固定 SLSQP 搜索；名义 1001.800 s 选脚 gap 为 +6.658e−14 m、−1.876e−14 m，均小于 1e−10 m 数值对照预算的量级，连续首触均 UNKNOWN。独立重建共享库 SHA 一致，6 项回归与同序列复核通过。根处物理门与驻留仍未建立，原实际配对仍为 TIMEOUT；仅接受该有界计算和否定证据。见[方法](CONTACT_DYNAMIC_JOINT_FIRST_TOUCH_WITNESS.md)及[验收摘要](CONTACT_DYNAMIC_JOINT_FIRST_TOUCH_WITNESS_ACCEPTANCE_20261201.json)。
+
 ## 2026-11-18 仓库与闭环证据核验
 
 毕设目标为**面向移动船舶的无人机自主降落，采用预测不确定性感知的 6DoF 动态着陆窗口与面向接触点相对状态的冲击约束终端 NMPC**。目标链为甲板估计与预测 → 动态窗口 → WAIT/COMMIT/RECOVER/ABORT → Terminal NMPC → PX4/Plant 执行 → 安全接触 → 连续驻留或恢复。Rule-based、Relative MPC、PIRMPC 保留为冻结对照。当前执行入口见[下一步计划](../plans/NEXT_DEVELOPMENT_PLAN.md)。
