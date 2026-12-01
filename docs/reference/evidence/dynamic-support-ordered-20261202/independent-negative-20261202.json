@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "reviewer": "chatgpt",
+  "observed_at": "2026-12-01T19:18:57Z",
+  "stage_id": "dynamic-support-ordered-interior-20261202",
+  "stage_digest": "e19e8e44c3c5167f2196adcff2c127aaa094f7369f8c8de248379d6fd519deb9",
+  "job_id": "dynamic-support-orde-20261201-182143-19f71c218a54",
+  "result_digest": "c2e1af9397614615f91ae9d820e4bf70ceb3a42772199da3cae316b298aa088f",
+  "reviewed_snapshot": "4b01555091123b4189a26bdd7226cd4a84cc651e29cb487160a40389323e3b08",
+  "decision": "ACCEPT_BOUNDED_NEGATIVE_EVIDENCE_ONLY",
+  "evidence": [
+    "All 56 frozen input, registration and 19 sealed member hashes independently matched via sha256sum -c; writer before_files/stdout/stderr hashes matched result, task scope inactive/dead. Compared actual dirty file bytes with before_files: 239 unchanged, exact six changed files, HEAD unchanged; checked NEXT/SYSTEM delta and both new source files. Controller clean IDLE, stage/result/snapshot stable at 19:18:57Z.",
+    "Reused previously ChatGPT-built /tmp/chatgpt-prefix.f6t7sI/libwitness.so (unchanged frozen model and dependency hashes, SHA 0d186b9d0140c917fa287f04e7158f957cefd61f6b0b7a28fd2c57deb4721957). Independently ran test_ordered.check with that library and saved-candidate readback; exact full parsed report equality, max matrix exponential point error 1.1102230246251565e-14. No new solver/plant run.",
+    "First root only registered foot0 at [1001.7974755859375,1001.797476196289] s; prefix lower 1.999999999828423e-6 m, actual min normalized interior 0.999999999803808 < stored rho=1, though above .01. At root bracket left foot2/3 tangential norms about .020053 m/s > .020 m/s, drift-reserved margins -0.003249001296395493 and -0.0032492201078635485. Thus independent original support-entry gate fails irrespective of roundoff. No admission or claim of full infeasibility.",
+    "Writer completed records and STOP bind one ordered max-min solve, three distinct support candidates spent total; no capture or physical A/B, pair 0/1. SLSQP nit10 elapsed .5334078s; solver success is not admission. No fourth candidate search."
+  ],
+  "scope": "Frozen known-motion synthetic single scenario; bounded negative numerical evidence only. Search branch closed, no change to eight research gates. No new motion result, no new plot/video. Reassess independent mainline prerequisites rather than another candidate solve.",
+  "mandatory_closed": 2,
+  "partial": 2,
+  "not_qualified": 4
+}

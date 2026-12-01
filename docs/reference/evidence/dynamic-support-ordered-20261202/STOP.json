@@ -1,0 +1,14 @@
+{
+  "sampled_solves_spent": 1,
+  "prefix_solves_spent": 1,
+  "ordered_solve_cap": 1,
+  "main_pairs_spent": 0,
+  "main_pair_cap": 1,
+  "ordered_solves_spent": 1,
+  "status": "UNKNOWN",
+  "failures": [
+    "new four-foot support entry gate",
+    "actual normalized interior below saved rho"
+  ],
+  "candidate_search_closed": true
+}
