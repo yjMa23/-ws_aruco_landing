@@ -1,0 +1,58 @@
+{
+  "raw_sha256": "36ae860d48ae8d6b6d6d276b4ed7cc0fb831648ede9f8dab43193d1399abeff8",
+  "adoptions": 4,
+  "attempted_steps": 40,
+  "accepted_steps": 40,
+  "failure": "",
+  "known_violation_count": 0,
+  "unknown_sample_count": 0,
+  "first_violation_epoch_s": null,
+  "first_endpoint_violation": null,
+  "quiet_sample_count": 207,
+  "quiet_sample_segments_epoch_s": [
+    [
+      1.8,
+      1.999999999999996
+    ]
+  ],
+  "longest_quiet_sample_span_s": 0.19999999999999596,
+  "exclusion_upper_s": 0.199999999999996,
+  "continuous_100ms": "UNKNOWN",
+  "one_second_observation": "INSUFFICIENT",
+  "physical_first_contact": "NOT_APPLICABLE",
+  "first_touch_rebound": "NOT_APPLICABLE",
+  "any_total_unload_at_endpoint": false,
+  "any_foot_unload_at_endpoint": false,
+  "physical_pair": "0/1",
+  "complete_research_items": "2/8",
+  "endpoint_extrema": {
+    "load_n": [
+      1.5346036898237345,
+      1.546633300677652
+    ],
+    "attitude_rad": [
+      3.469446951953614e-18,
+      0.00027524082804174785
+    ],
+    "rate_radps": [
+      0.0,
+      0.006209517894496778
+    ],
+    "gap_m": [
+      9.629844858755716e-05,
+      0.0001303871119684389
+    ],
+    "normal_mps": [
+      4.853763485563158e-19,
+      0.0008243480357212078
+    ],
+    "tangent_mps": [
+      6.962880286045775e-07,
+      0.002685236234539457
+    ],
+    "footprint_margin_m": [
+      1.0579999999999998,
+      1.0584122789874577
+    ]
+  }
+}

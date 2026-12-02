@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "reviewer": "chatgpt",
+  "decision": "accept_limited_sampled_maintenance_only",
+  "observed_at": "2026-12-02T00:37:42Z",
+  "stage_id": "dynamic-support-reference-zoh-20261202",
+  "stage_digest": "4b46a5af71b3225e279395ce200d1a0932c7a0d3b17c61fc6a0771efdc6233cd",
+  "job_id": "dynamic-support-refe-20261201-235635-06f8897faf08",
+  "result_digest": "ddcb9b5c6f33a13c88a03661b3e30e900139ebcea28a8f2715d69b882585c768",
+  "reviewed_snapshot": "dd67960aa583bd84aa3da4688887c1aabcc00c9296a8b28f26205a25fc6831da",
+  "evidence": {
+    "frozen_input_sha_checks": 21,
+    "artifact_manifests": 26,
+    "raw_sha256": "36ae860d48ae8d6b6d6d276b4ed7cc0fb831648ede9f8dab43193d1399abeff8",
+    "fresh_elf_sha256": "57ddf04d27822b9522303fee498df87cbed3b0c62265fb90eea4977ef72c1568",
+    "independent_check_exit": 0,
+    "negative_cases": 17,
+    "first_request_error_si": 5.115907697472721e-13,
+    "readback": "identical metrics and flags",
+    "independent_raw_count": {
+      "adopt": 4,
+      "steps": 40,
+      "accepted": 40,
+      "quiet": 207,
+      "min_foot_load_n": 0.2437691685788316,
+      "max_gap_m": 0.0001303871119684389,
+      "max_normal_mps": 0.0008243480357212078,
+      "max_tangent_mps": 0.002685236234539457,
+      "any_endpoint_separation": false,
+      "absolute_end_s": 1002
+    },
+    "scope": "inactive/dead, clean IDLE, snapshot same, no propagation repeated",
+    "source_review": "Current-node only, original projection and evaluator, fixed lambda=10, 4 ticks/40 steps. Local review additionally verified 261 before entries and delta 11 files. Writer's read-only Git status deviation recorded; no HEAD change."
+  },
+  "limitations": [
+    "single injected already-contacted initial state, synthetic analytic_heave_roll seed 0",
+    "200 ms sampled quiet, not continuous certification; 100 ms UNKNOWN, 1 s insufficient; first touch N/A",
+    "no entry reachability, dynamic-window, real-time or PX4 qualification; precontact STOP retained; physical pair 0/1; complete 2/8"
+  ],
+  "next": "Use accepted local support target to design an entry reachability / window condition, without repeating the three closed precontact searches; first quantify time/roll-slew/normal closure needed from archived first-touch and pre-touch states and evaluate the ability to certify dwell."
+}

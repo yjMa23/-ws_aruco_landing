@@ -1,0 +1,206 @@
+{
+  "check_sha256": "34b6f1ee2f1a32faedb0ab71a9d4d81d92a4f3b67f024762381137861e6e96e1",
+  "complete_research_items": "2/8",
+  "controller": "CRITICAL_DAMPING_NORMAL_AND_SO3_LOCAL",
+  "created_utc": "2026-12-02T00:03:17.274673+00:00",
+  "elf": "contact_zoh",
+  "elf_sha256": "57ddf04d27822b9522303fee498df87cbed3b0c62265fb90eea4977ef72c1568",
+  "first_reference_command": [
+    13.174192842164157,
+    0.03174931980294361,
+    0.04108733806403769,
+    1.907241422921041e-06
+  ],
+  "input": {
+    "deadline": 1002.0,
+    "epoch": 20260923,
+    "evidence": "SYNTHETIC_DEVELOPMENT",
+    "model": {
+      "deck_half_length_x_m": 1.2,
+      "deck_half_width_y_m": 1.2,
+      "dt_s": 0.05,
+      "gravity_mps2": 9.81,
+      "horizon_s": 1.0,
+      "horizon_steps": 20,
+      "inertia_com_body_kgm2": [
+        [
+          0.025,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.03,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.045
+        ]
+      ],
+      "mass_kg": 1.5,
+      "r_bc_body_m": [
+        0.0,
+        0.0,
+        0.227
+      ],
+      "r_bg_body_m": [
+        0.02,
+        -0.01,
+        0.03
+      ],
+      "r_dc_deck_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "restitution": 0.15,
+      "smooth_positive_epsilon_mps": 0.0001,
+      "support_points_body_m": [
+        [
+          -0.125,
+          -0.132,
+          0.227
+        ],
+        [
+          0.125,
+          -0.132,
+          0.227
+        ],
+        [
+          -0.125,
+          0.132,
+          0.227
+        ],
+        [
+          0.125,
+          0.132,
+          0.227
+        ]
+      ]
+    },
+    "origin": 1000.0,
+    "previous": {
+      "adopted_abs_s": 1001.75,
+      "archive_file": "build/contact_dynamic_causal_pair_20261201/CONTACT_POINT.jsonl",
+      "archive_line": 167,
+      "archive_row_sha256": "7f111aee19a1e2ac8078aa0d88281bafb1b71ef0f8a093d11ff6d2563a9372e9",
+      "created_abs_s": 1001.75,
+      "epoch": 20260923,
+      "identity": "SEALED_FIXED:35",
+      "sequence": 35,
+      "u": [
+        14.778404596497522,
+        -0.03441151678177364,
+        -6.750207361800295e-05,
+        0.0005137863395652559
+      ]
+    },
+    "scene": {
+      "contact": [
+        4000.0,
+        35.0,
+        0.5,
+        0.005,
+        0.04
+      ],
+      "heave": [
+        0.01,
+        0.5,
+        0.15
+      ],
+      "id": "analytic_heave_roll",
+      "planning_step_s": 0.05,
+      "plant_step_s": 0.005,
+      "quiet_targets_s": [
+        0.1,
+        1.0
+      ],
+      "roll": [
+        0.02617993877991494,
+        0.45,
+        0.1
+      ],
+      "seed": 0
+    },
+    "start": 1001.8,
+    "state": {
+      "contacted": true,
+      "omega": [
+        0.007230521766622544,
+        0.0,
+        0.0
+      ],
+      "p": [
+        0.02,
+        -0.015926183758508863,
+        -0.18860076452656624
+      ],
+      "q": [
+        0.9999465987056153,
+        0.010334395825164319,
+        0.0,
+        0.0
+      ],
+      "v": [
+        0.0,
+        0.0014264011582463048,
+        0.0023727006211335063
+      ]
+    },
+    "target": [
+      0.0,
+      0.01,
+      0.0
+    ]
+  },
+  "input_sha256": "f9ee63f83ade3b3f635e1514de7ac7a70324afb1f2c12bc5c772b1e0123d642a",
+  "lambda_per_s": 10,
+  "max_adoptions": 4,
+  "max_log_bytes": 16777216,
+  "max_steps": 40,
+  "min_free_bytes": 536870912,
+  "physical_pair": "0/1",
+  "pins": {
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/dynamic-support-entry-bridge-20261202.json": "97e50cf8d0707818e42458a060c03fb22620a23502dee690b8c16c1eb14b2ba8",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-entry-bridge-independent-negative-20261202.json": "cc45a674275af1ebe20f987f081686f20a67f734ebac5e9a4c45f773c92a7637",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-moving-reference-independent-20261202.json": "3a26327da45e57c6af9ded1dfc33a3bbcf9bfcfa18550d6ea7588b757d9ee161",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/dynamic-support-reference-zoh-20261202-contract.md": "1abb4f645253c38727637cc3780979edb504c32197a44942c419ce678facb7e7",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/mpc-priority-directive-20261201.md": "3c6e057e9bbdecd26a51ac857d361c01c6750e78d894db01e50e4c1684ae2d6f",
+    "AGENTS.md": "8ca7bffd45eba9f1ec7c71a3f4127378a408236ec82415e3be02b3a36e84976b",
+    "build/contact_dynamic_causal_pair_20261201/CONTACT_POINT.jsonl": "790ca634231a70114dce665606fd604dd6f5058e5b6aa980edb9a29cd17b0f07",
+    "build/contact_dynamic_causal_pair_20261201/pair.started.json": "65ad17582f49ae519bd2af51be71e019265d2168a1d56e0f2160df7e224317aa",
+    "build/contact_dynamic_support_entry_bridge_20261202/independent-recompute/verification.json": "0c37b6b1b5d143cacbc453855500e8cbb80adafa82d830f385cad7de6c849af8",
+    "build/contact_dynamic_support_moving_reference_20261202/points.json": "e5e7fe0b5cf0f8b742ecde9f6c3aa8a588da07838201ee76cdc2683bb58eacd1",
+    "build/contact_dynamic_support_ordered_20261202/STOP.json": "64f8427e7c5887579b85f0ee23444e57c5446b17cd12a705d6ddcad0241aa323",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json": "b89dd4c01a13b2ad236d38614a32139dc307ee471f896934e3fd614652be7249",
+    "docs/plans/FINAL_THESIS_RESEARCH_TARGET.md": "35280b3a86103abc9399696d41e2b78dadd2e67d26fca8574486687d83b61722",
+    "src/aruco_precision_landing_cpp/config/terminal_nmpc_synthetic_development.json": "13a2814305960fe762735dce970ee5d38a4abc44bba0e83b984f79002be31466",
+    "src/aruco_precision_landing_cpp/include/aruco_precision_landing_cpp/terminal_nominal_model.hpp": "40448b9260622215a0a28968f201ca8c018989595caf4bdbe5987daaae686514",
+    "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.cpp": "fe7e4fe7dcb744b9e2b9c958c19e2f1c6210d85256035b520383842b23586c86",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.hpp": "7228f38f2621ab18ddcce01f87375e6313e2e2d56f25bf2a096549250dbb779e",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/postcapture_dwell_evidence.hpp": "02dae87311ae988eee0bcfddf37f6a050d964e7b52265dc0ebabdc71db685131",
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_safety.hpp": "6fcc6e692d20db0471988f6add95df8868441607b1df0a9a07f9e9deda7fb62b",
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.cpp": "68aa4fe47b2c8309e1e1cbd78e187a0ff5483ae2b13a417ec4344eb00c88f2d2",
+    "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_continuous_plant.hpp": "bc6e689ce63004403a769f56a52983888b8eb9d67d81e2789057d65aaa418c11"
+  },
+  "plant_runs": 1,
+  "reference_row_index": 0,
+  "review_limit_s": 900,
+  "same_root_revision_limit": 1,
+  "sources": {
+    "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961-8dfd11ad/src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_zoh_offline/execute.py": "21d7f9c6ba9f1255e61adb139263da198d4f8ccdd4d4e90442ce65434adc4202",
+    "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961-8dfd11ad/src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_zoh_offline/inputs.sha256": "40c8924a8edf139ae192ba23333e7d75ffa699819c28804aefbe4c60e60699d4",
+    "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961-8dfd11ad/src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_zoh_offline/plot.py": "7ccfa0e0d955700d9ffb02bfa2031ba5959b2572a48ea40d195d0597675d255c",
+    "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961-8dfd11ad/src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_zoh_offline/readback.py": "1016fd2d2f2004353a389d4b86367d1278e0d0ab2aed560bc98cb4e4329a9f4f",
+    "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961-8dfd11ad/src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_zoh_offline/run.sh": "a2b27f43d368a4bd78280910dbf00dfe0f791a2bfe121e2715e452ff831a52e2",
+    "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961-8dfd11ad/src/aruco_precision_landing_cpp/test/contact_dynamic_support_reference_zoh_offline/runner.cpp": "61a585e0afd0d556cd21d2ae0c5e61525363de620fb3605f9d4250ead604e6ff",
+    "docs/guides/CONTACT_DYNAMIC_SUPPORT_REFERENCE_ZOH_BUILD.md": "05525763a439c55c52efecefe094769437d57e4652e7aaa9b319a0cd05623509",
+    "docs/reference/CONTACT_DYNAMIC_SUPPORT_REFERENCE_ZOH.md": "b41e3fb3d268355d7499b494a2ea3c90f7f68fa5951a1f7e54fe5c29e5757d51"
+  },
+  "task_limit_count": 2,
+  "task_limit_s": 2700,
+  "utc_daily_limit": 24
+}
