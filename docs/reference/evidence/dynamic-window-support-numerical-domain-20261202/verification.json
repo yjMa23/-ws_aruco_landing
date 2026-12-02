@@ -1,0 +1,599 @@
+{
+  "precision_decimal": 100,
+  "counts": {
+    "CENTER_RELATIVE": {
+      "requests": 41,
+      "reference_command:NOT_EXCLUDED": 36,
+      "same_reference_vector_at_next_adoption:NOT_EXCLUDED": 36,
+      "candidates": 954,
+      "four_gaps_4mm:NOT_EXCLUDED": 941,
+      "four_positive_loads_2mm:NOT_EXCLUDED": 921,
+      "fixed_attitude_only:NOT_EXCLUDED": 904,
+      "quiet_clock:NOT_EXCLUDED": 882,
+      "quiet_clock:EXCLUDED": 72,
+      "fixed_attitude_only:EXCLUDED": 50,
+      "four_positive_loads_2mm:EXCLUDED": 33,
+      "four_gaps_4mm:EXCLUDED": 13,
+      "contacted": 5
+    },
+    "CONTACT_POINT": {
+      "requests": 41,
+      "reference_command:NOT_EXCLUDED": 36,
+      "same_reference_vector_at_next_adoption:NOT_EXCLUDED": 36,
+      "candidates": 954,
+      "four_gaps_4mm:NOT_EXCLUDED": 939,
+      "four_positive_loads_2mm:NOT_EXCLUDED": 920,
+      "fixed_attitude_only:NOT_EXCLUDED": 907,
+      "quiet_clock:NOT_EXCLUDED": 882,
+      "quiet_clock:EXCLUDED": 72,
+      "fixed_attitude_only:EXCLUDED": 47,
+      "four_positive_loads_2mm:EXCLUDED": 34,
+      "four_gaps_4mm:EXCLUDED": 15,
+      "contacted": 5
+    }
+  },
+  "changed_classifications": 0,
+  "mismatches": 0,
+  "oracle_checks": {
+    "body_q": 524,
+    "phase": 2462,
+    "roll": 2462,
+    "deck_q": 9856,
+    "deck_rate": 131,
+    "normal": 393,
+    "command_lower_endpoint": 1048,
+    "command_upper_endpoint": 1048,
+    "lead_s": 2376,
+    "contact_reserve_s": 2376,
+    "quiet_reserve_s": 2376,
+    "one_second_time_reserve_s": 2376,
+    "to_tc_s": 2376,
+    "from_search_start_s": 2376,
+    "to_search_end_s": 2376,
+    "to_nominal_touch_s": 2376,
+    "body_path": 2376,
+    "deck_path": 2376,
+    "relative_path": 2376,
+    "gap": 14256,
+    "foot_distance": 14256,
+    "initial_chord": 2376,
+    "target_chord": 2333,
+    "duration": 35465,
+    "worst_rate": 35465,
+    "witness_quiet_clock": 205,
+    "witness_fixed_attitude_only": 232,
+    "witness_four_positive_loads_2mm": 187,
+    "witness_four_gaps_4mm": 147,
+    "command_witness": 2
+  },
+  "worst_outward_slack": {
+    "body_q": [
+      "8.54755167995e-16",
+      "7.77156117238e-16"
+    ],
+    "phase": [
+      "1.33226762955e-15",
+      "1.33226762955e-15"
+    ],
+    "roll": [
+      "1.03206684512e-15",
+      "8.9521093669e-16"
+    ],
+    "deck_q": [
+      "7.77156117238e-16",
+      "6.66133814775e-16"
+    ],
+    "deck_rate": [
+      "1.94581456285e-17",
+      "1.86464459833e-17"
+    ],
+    "normal": [
+      "5.33864997206e-15",
+      "5.09744645942e-15"
+    ],
+    "command_lower_endpoint": [
+      "2.6645352591e-15",
+      "2.6645352591e-15"
+    ],
+    "command_upper_endpoint": [
+      "7.1054273576e-15",
+      "7.1054273576e-15"
+    ],
+    "lead_s": [
+      "2.22044604925e-16",
+      "4.4408920985e-16"
+    ],
+    "contact_reserve_s": [
+      "2.22044604925e-16",
+      "4.4408920985e-16"
+    ],
+    "quiet_reserve_s": [
+      "1.36646249871e-13",
+      "9.11715147822e-14"
+    ],
+    "one_second_time_reserve_s": [
+      "2.22044604925e-16",
+      "2.22044604925e-16"
+    ],
+    "to_tc_s": [
+      "2.22044604925e-16",
+      "2.22044604925e-16"
+    ],
+    "from_search_start_s": [
+      "2.22044604925e-16",
+      "2.22044604925e-16"
+    ],
+    "to_search_end_s": [
+      "2.22044604925e-16",
+      "2.22044604925e-16"
+    ],
+    "to_nominal_touch_s": [
+      "2.22044604925e-16",
+      "2.22044604925e-16"
+    ],
+    "body_path": [
+      "1.9741810808e-14",
+      "1.85447619482e-14"
+    ],
+    "deck_path": [
+      "7.1054273576e-15",
+      "7.1054273576e-15"
+    ],
+    "relative_path": [
+      "2.96171819479e-14",
+      "3.0979259824e-14"
+    ],
+    "gap": [
+      "1.79055980934e-15",
+      "1.70664271823e-15"
+    ],
+    "foot_distance": [
+      "2.34844280968e-16",
+      "2.64756080114e-16"
+    ],
+    "initial_chord": [
+      "1.64363210316e-15",
+      "1.56044643976e-15"
+    ],
+    "target_chord": [
+      "1.70192041651e-15",
+      "1.75100670833e-15"
+    ],
+    "duration": [
+      "6.93889390391e-18",
+      "6.93889390391e-18"
+    ],
+    "worst_rate": [
+      "2.16364749569e-15",
+      "2.09455948272e-15"
+    ]
+  },
+  "adversarial": {
+    "seed": 20261202,
+    "cases": [
+      {
+        "name": "old_exact",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "huge_frequency",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "zero_amplitude_huge_phase",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "one_ulp_above_frequency",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "one_ulp_above_phase",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "one_ulp_above_amplitude",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "origin_mismatch",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "integer_conversion",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "integer_parser_promotion",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "clock_outside",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "candidate_outside",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "reference_outside",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "invalid_quaternion",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "rate_mismatch",
+        "expected": "ACTUAL_BODY_RATE_MISMATCH",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "missing_rate",
+        "expected": "MISSING_ACTUAL_BODY_RATE",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "missing_previous",
+        "expected": "MISSING_PREVIOUS",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "wrong_previous",
+        "expected": "PREVIOUS_IDENTITY_OR_ADOPTION_TIME",
+        "result": "REJECT"
+      },
+      {
+        "name": "wrong_epoch",
+        "expected": "STATE_IDENTITY_OR_TIME",
+        "result": "REJECT"
+      },
+      {
+        "name": "wrong_forecast",
+        "expected": "FORECAST_IDENTITY",
+        "result": "REJECT"
+      },
+      {
+        "name": "future_forecast",
+        "expected": "FUTURE_FORECAST",
+        "result": "REJECT"
+      },
+      {
+        "name": "unissued",
+        "expected": "UNISSUED_FORECAST",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "already_contacted",
+        "expected": "ALREADY_CONTACTED_FREE_FLIGHT_INAPPLICABLE",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "target_strict_time",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "forecast_horizon",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "phase_positive_edge",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "phase_negative_edge",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "quaternion_sign",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "partial_hold",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "zero_rate_fixed_attainable",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "published",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "published_bad_bound",
+        "expected": "UNSUPPORTED_NUMERIC_DOMAIN",
+        "result": "UNKNOWN"
+      },
+      {
+        "name": "published_negative",
+        "expected": "INVALID_DECK_RATE_BOUND",
+        "result": "REJECT"
+      },
+      {
+        "name": "gap_equal_0.002",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "gap_equal_0.004",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "reference_excluded",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_0",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_1",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_2",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_3",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_4",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_5",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_6",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_7",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_8",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_9",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_10",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_11",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_12",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_13",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_14",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_15",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_16",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_17",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_18",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_19",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_20",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_21",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_22",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_23",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_24",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_25",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_26",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_27",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_28",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_29",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_30",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_31",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_32",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_33",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_34",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_35",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_36",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_37",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_38",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_39",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_40",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_41",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_42",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_43",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_44",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_45",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_46",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      },
+      {
+        "name": "seeded_47",
+        "expected": "SCREENED",
+        "result": "SCREENED"
+      }
+    ],
+    "invalid_line_cases": 2,
+    "old_counterexample": {
+      "phase_at_target": "10000000000000001.0009999999999763531377539039",
+      "target_roll": "-0.00319888483451102021715576568824829682568051906",
+      "initial_roll": "-0.00316905427532850318883179781922480166306627639",
+      "body_roll": "-0.00319888483451102056050476766308656649547164064",
+      "target_body_difference": "3.43349001974838269669791121581373021472368706e-19"
+    }
+  }
+}

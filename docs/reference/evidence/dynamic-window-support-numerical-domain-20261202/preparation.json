@@ -1,0 +1,578 @@
+[
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1001.795,
+    "contact_reserve_s": [
+      0.2050000000000409,
+      0.20500000000004096
+    ],
+    "quiet_reserve_s": [
+      0.10499999999990449,
+      0.10500000000013189
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1001.7999011230469,
+    "contact_reserve_s": [
+      0.20009887695312042,
+      0.20009887695312048
+    ],
+    "quiet_reserve_s": [
+      0.10009887695298401,
+      0.10009887695321142
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1001.7999017333984,
+    "contact_reserve_s": [
+      0.20009826660157157,
+      0.20009826660157162
+    ],
+    "quiet_reserve_s": [
+      0.10009826660143516,
+      0.10009826660166256
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1001.8,
+    "contact_reserve_s": [
+      0.20000000000004545,
+      0.2000000000000455
+    ],
+    "quiet_reserve_s": [
+      0.09999999999990904,
+      0.10000000000013644
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1001.85,
+    "contact_reserve_s": [
+      0.14999999999997723,
+      0.1499999999999773
+    ],
+    "quiet_reserve_s": [
+      0.04999999999984083,
+      0.05000000000006822
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1001.9,
+    "contact_reserve_s": [
+      0.10000000000002272,
+      0.10000000000002275
+    ],
+    "quiet_reserve_s": [
+      -1.1368683772161605e-13,
+      1.1368683772161605e-13
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1001.95,
+    "contact_reserve_s": [
+      0.04999999999995452,
+      0.04999999999995453
+    ],
+    "quiet_reserve_s": [
+      -0.050000000000181906,
+      -0.04999999999995452
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.7,
+    "target_s": 1002.0,
+    "contact_reserve_s": [
+      -5e-324,
+      5e-324
+    ],
+    "quiet_reserve_s": [
+      -0.10000000000013644,
+      -0.09999999999990904
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1001.795,
+    "contact_reserve_s": [
+      0.2050000000000409,
+      0.20500000000004096
+    ],
+    "quiet_reserve_s": [
+      0.10499999999990449,
+      0.10500000000013189
+    ],
+    "spread_lower_m": 0.005533775611109279,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1001.7999011230469,
+    "contact_reserve_s": [
+      0.20009887695312042,
+      0.20009887695312048
+    ],
+    "quiet_reserve_s": [
+      0.10009887695298401,
+      0.10009887695321142
+    ],
+    "spread_lower_m": 0.0051537235187675496,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1001.7999017333984,
+    "contact_reserve_s": [
+      0.20009826660157157,
+      0.20009826660157162
+    ],
+    "quiet_reserve_s": [
+      0.10009826660143516,
+      0.10009826660166256
+    ],
+    "spread_lower_m": 0.005153676189861689,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1001.8,
+    "contact_reserve_s": [
+      0.20000000000004545,
+      0.2000000000000455
+    ],
+    "quiet_reserve_s": [
+      0.09999999999990904,
+      0.10000000000013644
+    ],
+    "spread_lower_m": 0.0051460562362563725,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1001.85,
+    "contact_reserve_s": [
+      0.14999999999997723,
+      0.1499999999999773
+    ],
+    "quiet_reserve_s": [
+      0.04999999999984083,
+      0.05000000000006822
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1001.9,
+    "contact_reserve_s": [
+      0.10000000000002272,
+      0.10000000000002275
+    ],
+    "quiet_reserve_s": [
+      -1.1368683772161605e-13,
+      1.1368683772161605e-13
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1001.95,
+    "contact_reserve_s": [
+      0.04999999999995452,
+      0.04999999999995453
+    ],
+    "quiet_reserve_s": [
+      -0.050000000000181906,
+      -0.04999999999995452
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  },
+  {
+    "arm": "CENTER_RELATIVE",
+    "decision_s": 1001.75,
+    "target_s": 1002.0,
+    "contact_reserve_s": [
+      -5e-324,
+      5e-324
+    ],
+    "quiet_reserve_s": [
+      -0.10000000000013644,
+      -0.09999999999990904
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1001.795,
+    "contact_reserve_s": [
+      0.2050000000000409,
+      0.20500000000004096
+    ],
+    "quiet_reserve_s": [
+      0.10499999999990449,
+      0.10500000000013189
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1001.7999011230469,
+    "contact_reserve_s": [
+      0.20009887695312042,
+      0.20009887695312048
+    ],
+    "quiet_reserve_s": [
+      0.10009887695298401,
+      0.10009887695321142
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1001.7999017333984,
+    "contact_reserve_s": [
+      0.20009826660157157,
+      0.20009826660157162
+    ],
+    "quiet_reserve_s": [
+      0.10009826660143516,
+      0.10009826660166256
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1001.8,
+    "contact_reserve_s": [
+      0.20000000000004545,
+      0.2000000000000455
+    ],
+    "quiet_reserve_s": [
+      0.09999999999990904,
+      0.10000000000013644
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1001.85,
+    "contact_reserve_s": [
+      0.14999999999997723,
+      0.1499999999999773
+    ],
+    "quiet_reserve_s": [
+      0.04999999999984083,
+      0.05000000000006822
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1001.9,
+    "contact_reserve_s": [
+      0.10000000000002272,
+      0.10000000000002275
+    ],
+    "quiet_reserve_s": [
+      -1.1368683772161605e-13,
+      1.1368683772161605e-13
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1001.95,
+    "contact_reserve_s": [
+      0.04999999999995452,
+      0.04999999999995453
+    ],
+    "quiet_reserve_s": [
+      -0.050000000000181906,
+      -0.04999999999995452
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.7,
+    "target_s": 1002.0,
+    "contact_reserve_s": [
+      -5e-324,
+      5e-324
+    ],
+    "quiet_reserve_s": [
+      -0.10000000000013644,
+      -0.09999999999990904
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1001.795,
+    "contact_reserve_s": [
+      0.2050000000000409,
+      0.20500000000004096
+    ],
+    "quiet_reserve_s": [
+      0.10499999999990449,
+      0.10500000000013189
+    ],
+    "spread_lower_m": 0.005683986874482193,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1001.7999011230469,
+    "contact_reserve_s": [
+      0.20009887695312042,
+      0.20009887695312048
+    ],
+    "quiet_reserve_s": [
+      0.10009887695298401,
+      0.10009887695321142
+    ],
+    "spread_lower_m": 0.005303325897720653,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1001.7999017333984,
+    "contact_reserve_s": [
+      0.20009826660157157,
+      0.20009826660157162
+    ],
+    "quiet_reserve_s": [
+      0.10009826660143516,
+      0.10009826660166256
+    ],
+    "spread_lower_m": 0.005303278492989171,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1001.8,
+    "contact_reserve_s": [
+      0.20000000000004545,
+      0.2000000000000455
+    ],
+    "quiet_reserve_s": [
+      0.09999999999990904,
+      0.10000000000013644
+    ],
+    "spread_lower_m": 0.0052956463314605415,
+    "four_gaps_4mm": "EXCLUDED",
+    "four_positive_loads_2mm": "EXCLUDED",
+    "fixed_attitude_only": "EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1001.85,
+    "contact_reserve_s": [
+      0.14999999999997723,
+      0.1499999999999773
+    ],
+    "quiet_reserve_s": [
+      0.04999999999984083,
+      0.05000000000006822
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1001.9,
+    "contact_reserve_s": [
+      0.10000000000002272,
+      0.10000000000002275
+    ],
+    "quiet_reserve_s": [
+      -1.1368683772161605e-13,
+      1.1368683772161605e-13
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "NOT_EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1001.95,
+    "contact_reserve_s": [
+      0.04999999999995452,
+      0.04999999999995453
+    ],
+    "quiet_reserve_s": [
+      -0.050000000000181906,
+      -0.04999999999995452
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "decision_s": 1001.75,
+    "target_s": 1002.0,
+    "contact_reserve_s": [
+      -5e-324,
+      5e-324
+    ],
+    "quiet_reserve_s": [
+      -0.10000000000013644,
+      -0.09999999999990904
+    ],
+    "spread_lower_m": 0.0,
+    "four_gaps_4mm": "NOT_EXCLUDED",
+    "four_positive_loads_2mm": "NOT_EXCLUDED",
+    "fixed_attitude_only": "NOT_EXCLUDED",
+    "quiet_clock": "EXCLUDED"
+  }
+]

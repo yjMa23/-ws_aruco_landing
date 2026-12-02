@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "stage_id": "dynamic-window-support-numerical-domain-20261202",
+  "stage_digest": "d27936899acb028e6ed70fb616a35ff4729f08dc79520f81bdbe1e39aebc8961",
+  "job_id": "dynamic-window-suppo-20261202-025410-b7957d4117d0",
+  "result_digest": "534f8606fede1e4cd96c55e90fcdd910c1faea6fffe478253525ae7d094cfe62",
+  "reviewed_snapshot": "36a6227ed6645497f0b814f0b5cd4e6c7d4a3c2b6f4e683f4e7c548f67bd78e3",
+  "reviewer": "chatgpt",
+  "decision": "accept_limited_offline_necessary_condition",
+  "evidence": [
+    "Reviewed interval.hpp, screen.hpp, check.sh, original numerical-domain contract, report, result and local v2 review. Interval arithmetic bounds and scoped free-flight path/normal/chord inequalities are appropriate for this declared domain; no sufficiency claim.",
+    "Verified all 33 input, 10 source, 18 result and 9 evidence hashes using sha256sum in execution tree; rebuilt independently in /tmp/numerical-review.he87Lj/project using a fresh chatgpt_recheck output, checked source manifest, byte-compared verification and grid against local independent archive and independently matched writer SHA.",
+    "Rebuilt query SHA256 88e3b521fcf0eb8782b9d016163a9d7b3dc1e4e592d434e7dd585f0ce1a9bb87; verification SHA256 45196995b88c0d87e29b15842cc733b1680caaaed3b8428a992e94d66622abe5; grid SHA256 db97298995282b9f6cc337132ad5db6e4481c8b0578315905be8d248663d2424.",
+    "82 frozen requests, 1908 candidate evaluations, 336 exclusions with positive 100-decimal witnesses, 83 adversarial requests and 2 invalid lines, 0 mismatches / changed classifications. Historical phase 1e16 counterexample now UNKNOWN / UNSUPPORTED_NUMERIC_DOMAIN; true target/body difference 3.43349e-19 rad.",
+    "1001.700 s not excluded; 1001.750 s excludes all four frozen nominal-window targets for both arms under conditional free flight; nominal spread lower bounds 5.1461 and 5.2956 mm versus 4 mm. No new plant/solver, no evidence of complete support-entry or continuous quiet; 2/8 and main physical A/B 0/1 unchanged."
+  ],
+  "next": "Construct one precontact attitude-preparation approach from causal archived state/forecast and original command limits; distinguish a prediction witness from model contact outcomes. No fourth candidate search or new plant until separately scoped.",
+  "git_status": "pending_remote_sync"
+}
