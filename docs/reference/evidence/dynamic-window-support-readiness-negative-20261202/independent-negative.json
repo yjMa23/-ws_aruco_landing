@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "stage_id": "dynamic-window-support-readiness-20261202",
+  "stage_digest": "121fe8cf0ab38595d68b5fe8dacc7ae59c83d0cdbead6c6c332eeb80e6a32f16",
+  "job_id": "dynamic-window-suppo-20261202-005536-ef7aacf3e4cb",
+  "result_digest": "d9cda8ed20d078c8110eebd2c188423cd8cb4c92a6816fb3479c5e88a96bd849",
+  "reviewed_snapshot": "2426c83a31626a9e927aa59467e17495cc3b283b120e97d333dab70a5424922b",
+  "reviewer": "chatgpt",
+  "observed_utc": "2026-12-02T02:41:29Z",
+  "scope": "Independent acceptance of negative diagnostic ONLY. Stage BLOCKED; no valid general screening delivery. Local v2 block and spent 2 tasks/1 revision remain archived.",
+  "checks": {
+    "contracts": "19/19",
+    "rawlog_hashes": "2/2",
+    "before_files_sha256": true,
+    "scope_violations": [],
+    "local_review_file_sha256": "a3335d5237f01070d5381b4875fa95926c71416ac60505df39cf128578242bdd",
+    "isolated_build": "g++ -std=c++17 -O2 -Wall -Wextra -Werror -I/usr/include/eigen3 <source>/query.cpp -o /tmp/mpc-readiness-chatgpt.UYRa9m/query",
+    "readiness_header_sha256": "b13577a2aaa33ee3393427853e4d21f310031b2bc2dab85c1d5622b0dc03ecfd",
+    "query_cpp_sha256": "8e9ed8b6103cca94a60508fc769381d5a58968fabb4d8e15d97148275c9c9f29",
+    "independent_binary_sha256": "afaae354625ca33372a2741027876ed6102f7917c0a67837100786ac2596b9ca",
+    "counterexample_source_sha256": "5d9eb7d825b738793b32625dffaa7f3895cc1398b9e3edc3778a90c7b32a89c9",
+    "independent_stdout_sha256": "881be8f6ecd9162ba5bd683c70d2bc696aba4b62e42f21f80cd19eb1a4026425"
+  },
+  "counterexample": {
+    "schema": "support_readiness_query_v1",
+    "epoch": 20260923,
+    "origin_s": 1000,
+    "decision_s": 1001,
+    "next_adoption_s": 1001,
+    "deadline_s": 1002,
+    "tc_s": 1001,
+    "nominal_search_window_s": [
+      1001.795,
+      1001.8
+    ],
+    "nominal_touch_s": 1001.8,
+    "state": {
+      "sample_s": 1001,
+      "epoch": 20260923,
+      "contacted": false,
+      "q_wxyz": [
+        0.9999987208922496,
+        -0.001599441735302388,
+        0,
+        0
+      ],
+      "omega_body_frd_radps": [
+        0,
+        0,
+        0
+      ]
+    },
+    "previous": {
+      "u": [
+        15.149090716698659,
+        0,
+        0,
+        0
+      ],
+      "identity": "TERMINAL_U0:19",
+      "adopted_s": 1000.95,
+      "epoch": 20260923
+    },
+    "expected_previous_identity": "TERMINAL_U0:19",
+    "forecast": {
+      "source": "KNOWN_MOTION_SYNTHETIC",
+      "identity": "analytic_heave_roll:seed0:frozen_domain",
+      "epoch": 20260923,
+      "issued_s": 1000,
+      "available_s": 1000,
+      "valid_from_s": 1000,
+      "valid_to_s": 1002,
+      "node_s": 1001,
+      "roll": [
+        0.03,
+        1,
+        10000000000000000
+      ]
+    },
+    "expected_forecast_identity": "analytic_heave_roll:seed0:frozen_domain",
+    "candidates": [
+      {
+        "s": 1001.001
+      }
+    ]
+  },
+  "actual": {
+    "status": "SCREENED",
+    "fixed_deck_aligned_status": "EXCLUDED",
+    "initial_relative_angle_rad": 0.026589525032720385,
+    "target_inertial_angle_rad": 0.02361625002846089,
+    "relative_path_upper_rad": 0.00028980862286052934
+  },
+  "independent_high_precision": {
+    "method": "80-decimal mpmath on binary64 decoded operands; analytic roll A*sin(w*(t-origin)+phase); body roll from 2 atan2(qx,qw)",
+    "roll_at_decision_rad": "-0.00316905427532850318883179781922",
+    "roll_at_target_rad": "-0.00319888483451102021715576568825",
+    "body_roll_rad": "-0.00319888483451102056050476766309",
+    "witness": "Holding zero rate reaches the fixed target attitude to rounding precision; initial error ~2.98e-5 rad is inside the relaxed path budget. Does not prove complete landing feasibility."
+  },
+  "decision": "Preserve prior 2/8, physical main A/B 0/1, STOP and RL v1. New numerical-domain contract required; no repeat of exhausted stage. No plant or solver; no new trajectory evidence."
+}
