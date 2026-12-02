@@ -1,0 +1,47 @@
+{
+  "status": "PREFLIGHT_BLOCKED",
+  "trial_registrations": 0,
+  "actual_trials_used": 0,
+  "writer_tasks_used": 2,
+  "revisions_used": 1,
+  "original_stop": "retained",
+  "main_ab": "0/1",
+  "research_count": "2/8",
+  "strict_sha_entries": 42,
+  "linked_runner": true,
+  "preflight_exit": 1,
+  "failure": "ModuleNotFoundError: readback, build launched before readback.py was written",
+  "checks_pending": [
+    "dependency closure gate",
+    "pure feedback and rejection tests",
+    "independent algebra"
+  ],
+  "results_pending": [
+    "closed-loop data",
+    "same-time comparison",
+    "publication figures"
+  ],
+  "evidence_sha256": {
+    "build/contact_dynamic_early_attitude_preparation_20261202/PREFLIGHT_BLOCKED.md": "8efaa23b0901ee0e5761d179a6b5a5233bfbe406f2d1c6d89b5470d20a02fb33",
+    "build/contact_dynamic_early_attitude_preparation_20261202/initial-pins.log": "584a0be3096579655a6c3424a0513246242a2b8b29c68eec4595776177d1ea3f",
+    "build/contact_dynamic_early_attitude_preparation_20261202/strict-pins.log": "24c7b5a57606855de5c0598816b6211ac9455f76804bcd8ebde424001c5dc1a8",
+    "build/contact_dynamic_early_attitude_preparation_20261202/draft-manifest-before-revision.sha256": "57c8558357973bb08dbcf1c2bb43d889cde9085b71349dcc4dbb500ab38d0026",
+    "build/contact_dynamic_early_attitude_preparation_20261202/revision-strict-pins.log": "f7cf484b12745a374db6ae19c931cf212f5799c62d88f5e583b8f67d849c5c76",
+    "build/contact_dynamic_early_attitude_preparation_20261202/revision-build.log": "f94cd191e29f6a5d361d133843ecf56e54a3233651d0e68f19893fd22388e5ce",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/runner": "3320db2d666d35e1396d07d4ac98f9875d12fcfefb09adf4e2c47b66d853657a",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/contact_postcapture_evaluator.d": "3ed5fd669194164b68e4caeae29ebbb3cd8149551476dec79d58f3020b95986e",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/contact_relative_state.d": "b1b8b498f9bdd07fe0c0f69fb3d322964c12c7718c65b474c052bbebd2d8b344",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/deck_plane_geometry.d": "b049b3458de5fe00428d6ccfd16ba5eb4788c8a4ca93180dd8aa6c490c62fca9",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/runner.d": "589642e33b64ad86c7b2c3fbab6795336b497af23f3771ed458007baeb1d524b",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/terminal_continuous_plant.d": "40c5fa7cb08327da6c0b39235affa16bd5988cd36d4e6152ce801aeb56d21fc1",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/terminal_nominal_model.d": "2e0caab64e9037546bdf7a905fea153c2f57a3ce76144a91127bd6564302b0ed",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/terminal_synthetic_deck_trajectory.d": "82eb96bf8c6ce32ee25fd2b20421c03c3bbe37c0b80ba0abb6c5201ec9ec9ae4",
+    "build/contact_dynamic_early_attitude_preparation_20261202/compile.aQYCyzq2/toolchain.txt": "980d8e94d2a5c94e157195906679d95b677526311a4ae8c7f15ebdf924112aa1",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_early_attitude_preparation_offline/check.sh": "21ed968e282cecbce0e8e3a78f07caf0df652cfb3d80a8018ca5442e7319788f",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_early_attitude_preparation_offline/launch.py": "0f4677c2a242b15966aa1e559d8a247ab695f18b5364f246fd36d6941e162a44",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_early_attitude_preparation_offline/pins.sha256": "416357518eaad4f96d263cd2a0e461f1bae020aeae56534d3c24398c9ae3bb81",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_early_attitude_preparation_offline/preparation.inc": "3a1c53e45bd1d8ac3366e52af642e38730f197379a07edb56ccae06445bfd603",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_early_attitude_preparation_offline/readback.py": "8eac0a4172c408ab952dc01b4a5a839eb04eb70caa295d214d87d3367c9fbc7f",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_early_attitude_preparation_offline/runner.cpp": "42cc13ca6344e4291e154b3016f646610993294677945988b76e0e4fb8aad4c9"
+  }
+}

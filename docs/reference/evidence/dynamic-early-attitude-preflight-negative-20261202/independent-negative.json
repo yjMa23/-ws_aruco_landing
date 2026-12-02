@@ -1,0 +1,36 @@
+{
+  "stage": "dynamic-early-attitude-preparation-pin-revision-20261202",
+  "stage_digest": "baa822e56094fb1e7fe4caba4e44dc3fe785b61a2ed4dc51e425cd0f955a0d3d",
+  "job_id": "dynamic-early-attitu-20261202-044613-a4d5c01529ae",
+  "result_digest": "8143ff02f5e35699d8ec17eebf3418068d40079a1355645024f1b9546d7f0c54",
+  "reviewed_snapshot": "9dc46ae2c17e269a0a17baaf264b233dd620e063c8791de41eddb6173aa2ff72",
+  "decision": "NEGATIVE_PREFLIGHT_ONLY",
+  "independent_checks": {
+    "strict_pins": "42/42",
+    "sealed_artifact_hashes": "21/21",
+    "before_files_and_log_hashes": "3/3",
+    "writer_command_order": "stdout.jsonl lines 25–26 check.sh exit 1; lines 27–28 creation of readback.py exit 0",
+    "preflight_receipt_present": false,
+    "trial_registered": false,
+    "actual_trace_present": false,
+    "scope_violations": []
+  },
+  "failure": "ModuleNotFoundError: No module named 'readback'; preflight executed before module creation.",
+  "remaining_unverified": [
+    "full dependency closure gate",
+    "pure feedback and rejection cases",
+    "independent algebra",
+    "actual mechanism observation",
+    "historical CENTER same-time comparison"
+  ],
+  "budget": {
+    "writer_tasks_used": 2,
+    "writer_tasks_cap": 2,
+    "revisions_used": 1,
+    "revisions_cap": 1,
+    "actual_trial": "0/1 (not executed, not authorized to retry this stage)",
+    "main_pair": "0/1"
+  },
+  "research": "2/8; no scientific claim, no change to original STOP or frozen thresholds",
+  "decision_detail": "Accept only reproducible software preflight failure and evidence integrity. Do not accept draft runner or execute preflight/plant again. Close exhausted stage; allow clean IDLE archival only via explicit v1 revise, not another task in this stage. No permission or service changes. Any distinct later work needs new independent scientific objective and contract, after Git gate. For future distinct packages verify all source/import dependencies before costly build; split non-mutating pure checks from unique experimental registration, bind independent readback dependencies explicitly."
+}
