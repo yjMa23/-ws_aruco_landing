@@ -1,0 +1,88 @@
+[
+  {
+    "arm": "CENTER_RELATIVE",
+    "sha256": "97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac",
+    "first_sample": {
+      "s": 1001.0,
+      "spread_mm": 0.7829174381213293
+    },
+    "last_precontact_sample": {
+      "s": 1001.795,
+      "spread_mm": 9.525512238153706
+    },
+    "sample_count": 160,
+    "over_count": 89,
+    "changes": [
+      {
+        "to_over": true,
+        "before": {
+          "s": 1001.35,
+          "spread_mm": 3.9809332302429294
+        },
+        "after": {
+          "s": 1001.355,
+          "spread_mm": 4.047117228969797
+        }
+      }
+    ],
+    "checkpoints": [
+      {
+        "s": 1001.6,
+        "spread_mm": 7.264132656588203
+      },
+      {
+        "s": 1001.7,
+        "spread_mm": 8.470690322615951
+      },
+      {
+        "s": 1001.75,
+        "spread_mm": 9.037105207216424
+      }
+    ],
+    "first_touch_s": 1001.7999013725895,
+    "first_touch_foot": 0
+  },
+  {
+    "arm": "CONTACT_POINT",
+    "sha256": "790ca634231a70114dce665606fd604dd6f5058e5b6aa980edb9a29cd17b0f07",
+    "first_sample": {
+      "s": 1001.0,
+      "spread_mm": 0.8279156467741389
+    },
+    "last_precontact_sample": {
+      "s": 1001.795,
+      "spread_mm": 9.68237832268126
+    },
+    "sample_count": 160,
+    "over_count": 90,
+    "changes": [
+      {
+        "to_over": true,
+        "before": {
+          "s": 1001.3449999999999,
+          "spread_mm": 3.9841597081652522
+        },
+        "after": {
+          "s": 1001.35,
+          "spread_mm": 4.0495010585466105
+        }
+      }
+    ],
+    "checkpoints": [
+      {
+        "s": 1001.6,
+        "spread_mm": 7.384895385772148
+      },
+      {
+        "s": 1001.7,
+        "spread_mm": 8.610654917059806
+      },
+      {
+        "s": 1001.75,
+        "spread_mm": 9.186097512169296
+      }
+    ],
+    "first_touch_s": 1001.799901398925,
+    "first_touch_foot": 1
+  }
+]
