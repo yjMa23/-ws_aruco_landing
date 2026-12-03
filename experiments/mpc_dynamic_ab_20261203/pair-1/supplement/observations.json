@@ -1,0 +1,374 @@
+{
+  "applied_intervention": {
+    "B_minus_A": {
+      "12": [
+        0.0,
+        0.04673091640127113,
+        0.0,
+        0.0
+      ],
+      "13": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "intervention_verified": true,
+    "own_predecessor_verified": true,
+    "records": {
+      "A": {
+        "11": {
+          "identity": "SEALED_FIXED:31",
+          "line": 123,
+          "old": [
+            14.67258693325765,
+            -0.041075430162029025,
+            0.00018425236242188995,
+            0.0003179613261707436
+          ],
+          "old_id": "SEALED_FIXED:30",
+          "source": "SEALED_FIXED",
+          "tick": 11,
+          "time_abs_s": 1001.55,
+          "u": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ]
+        },
+        "12": {
+          "identity": "SEALED_FIXED:32",
+          "line": 134,
+          "old": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "old_id": "SEALED_FIXED:31",
+          "source": "SEALED_FIXED",
+          "tick": 12,
+          "time_abs_s": 1001.6,
+          "u": [
+            14.725105471079253,
+            -0.038495313517239546,
+            0.00019759630430992488,
+            0.00038535298271614267
+          ]
+        },
+        "13": {
+          "identity": "SEALED_FIXED:33",
+          "line": 145,
+          "old": [
+            14.725105471079253,
+            -0.038495313517239546,
+            0.00019759630430992488,
+            0.00038535298271614267
+          ],
+          "old_id": "SEALED_FIXED:32",
+          "source": "SEALED_FIXED",
+          "tick": 13,
+          "time_abs_s": 1001.65,
+          "u": [
+            14.74826774967593,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ]
+        }
+      },
+      "B": {
+        "11": {
+          "identity": "SEALED_FIXED:31",
+          "line": 123,
+          "old": [
+            14.67258693325765,
+            -0.041075430162029025,
+            0.00018425236242188995,
+            0.0003179613261707436
+          ],
+          "old_id": "SEALED_FIXED:30",
+          "source": "SEALED_FIXED",
+          "tick": 11,
+          "time_abs_s": 1001.55,
+          "u": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ]
+        },
+        "12": {
+          "identity": "SEALED_FIXED:32",
+          "line": 134,
+          "old": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "old_id": "SEALED_FIXED:31",
+          "source": "SEALED_FIXED",
+          "tick": 12,
+          "time_abs_s": 1001.6,
+          "u": [
+            14.725105471079253,
+            0.008235602884031586,
+            0.00019759630430992488,
+            0.00038535298271614267
+          ]
+        },
+        "13": {
+          "identity": "SEALED_FIXED:33",
+          "line": 145,
+          "old": [
+            14.725105471079253,
+            0.008235602884031586,
+            0.00019759630430992488,
+            0.00038535298271614267
+          ],
+          "old_id": "SEALED_FIXED:32",
+          "source": "SEALED_FIXED",
+          "tick": 13,
+          "time_abs_s": 1001.65,
+          "u": [
+            14.74826774967593,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ]
+        }
+      }
+    },
+    "registered_roll_bias_rad_s": 0.04673091640127113,
+    "units": [
+      "N",
+      "rad/s",
+      "rad/s",
+      "rad/s"
+    ]
+  },
+  "first_touch_gates": {
+    "A": {
+      "all_foot_impact_proxies_within_bounds": true,
+      "event_abs_s": 1001.7999013725895,
+      "event_gate": "PASS",
+      "first_foot_impact_gate": "PASS",
+      "foot": 0,
+      "footprint_margins": [
+        1.1041261396348112,
+        0.8958738603651888,
+        0.8994569021377751,
+        1.100543097862225
+      ],
+      "gap_m": [
+        -1.7659484985443896e-15,
+        1.4851759904755627e-05,
+        0.009563722092237964,
+        0.009578573852144487
+      ],
+      "impact_checks_by_foot": [
+        {
+          "energy_proxy_j": true,
+          "impulse_proxy_ns": true,
+          "separating_speed_proxy_mps": true
+        },
+        {
+          "energy_proxy_j": true,
+          "impulse_proxy_ns": true,
+          "separating_speed_proxy_mps": true
+        },
+        {
+          "energy_proxy_j": true,
+          "impulse_proxy_ns": true,
+          "separating_speed_proxy_mps": true
+        },
+        {
+          "energy_proxy_j": true,
+          "impulse_proxy_ns": true,
+          "separating_speed_proxy_mps": true
+        }
+      ],
+      "left_contacted": false,
+      "measured_vn_mps": [
+        -0.010140874982162035,
+        -0.010119564451006103,
+        0.0006609532710437635,
+        0.0006822638021996944
+      ],
+      "measured_vt_mps": [
+        0.0016403358004458272,
+        0.0017668594811223117,
+        0.0013217844255215014,
+        0.0014479664387214276
+      ],
+      "original_first_touch_gate_checks": {
+        "closing": true,
+        "footprint": true,
+        "gap": true,
+        "left_airborne": true,
+        "original_evaluator": true,
+        "terminal42": true
+      },
+      "original_thresholds": {
+        "impact_energy_max_j": 0.005,
+        "impact_impulse_max_ns": 0.1,
+        "impact_separating_speed_max_mps": 0.02,
+        "terminal_normal_speed_lower_mps": -0.05,
+        "terminal_normal_speed_upper_mps": 0.02,
+        "terminal_tangential_speed_max_mps": 0.15
+      },
+      "per_foot_impact_proxies": [
+        {
+          "effective_mass_kg": 0.5279587344040789,
+          "energy_proxy_j": 2.714825724523649e-05,
+          "foot": 0,
+          "impulse_proxy_ns": 0.0061572077254196085,
+          "separating_speed_proxy_mps": 0.0015214147465407461
+        },
+        {
+          "effective_mass_kg": 0.6405748770583984,
+          "energy_proxy_j": 3.2800823825268784e-05,
+          "foot": 1,
+          "impulse_proxy_ns": 0.0074548715520900005,
+          "separating_speed_proxy_mps": 0.0015182187638519667
+        },
+        {
+          "effective_mass_kg": 0.44333330393197384,
+          "energy_proxy_j": 3.1355256253897147e-12,
+          "foot": 2,
+          "impulse_proxy_ns": 1.9174903815282225e-06,
+          "separating_speed_proxy_mps": 0.0006652784376047275
+        },
+        {
+          "effective_mass_kg": 0.5201172888952158,
+          "energy_proxy_j": 3.4547673946680482e-12,
+          "foot": 3,
+          "impulse_proxy_ns": 2.180082302139576e-06,
+          "separating_speed_proxy_mps": 0.0006864553227445513
+        }
+      ],
+      "per_foot_velocity_within_original_bounds": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "scope": "Synthetic event-left proxies only. Post-contact integrated reaction impulse is a different quantity. Real hardware impact and continuous safety remain UNKNOWN.",
+      "source": "ORIGINAL_EVALUATOR_EVENT",
+      "step_line": 177,
+      "terminal42_min": -8.829742492721948e-15,
+      "terminal42_original_allowance": 1e-10,
+      "velocity_gate": "PASS"
+    },
+    "B": {
+      "event_gate": "NOT_OBSERVED",
+      "first_foot_impact_gate": "NOT_OBSERVED",
+      "first_touch": "NOT_OBSERVED",
+      "velocity_gate": "NOT_OBSERVED"
+    }
+  },
+  "observation": {
+    "A": {
+      "accepted_steps": 200,
+      "adoptions": 20,
+      "continuous_certificate": "UNKNOWN",
+      "first_rebound_abs_s": 1001.8299999999999,
+      "four_foot_support_abs_s": null,
+      "longest_sampled_quiet_s": 0.0,
+      "original_quiet_samples": 294,
+      "quiet_true_samples": 0,
+      "realtime_qualified": "NOT_EVALUATED",
+      "sampled_100ms": "NOT_MET",
+      "sampled_1s": "NOT_OBSERVED"
+    },
+    "B": {
+      "accepted_steps": 160,
+      "adoptions": 16,
+      "continuous_certificate": "UNKNOWN",
+      "first_rebound_abs_s": null,
+      "four_foot_support_abs_s": null,
+      "longest_sampled_quiet_s": null,
+      "original_quiet_samples": 0,
+      "quiet_true_samples": 0,
+      "realtime_qualified": "NOT_EVALUATED",
+      "sampled_100ms": "NOT_OBSERVED",
+      "sampled_1s": "NOT_OBSERVED"
+    }
+  },
+  "original_decision": "block",
+  "original_evidence_digest": "073ff6093a841921be68b8f57ef1da53bc17bffe340c76e40222d83cd95b5469",
+  "original_review_sha256": "c28a287898e9d567bd323436092716b4db33b942412394957f0db837ff2d3789",
+  "original_review_thread": "workflow:472ec1e9d7569e7b4e8abad75a566e0cc7e68c7ad30023d3a0e93916518f71f2",
+  "pair": 1,
+  "preregistration_sha": "ddf1eede19c040adfcced3bafa130c4b5f612490",
+  "revision_scope": "Read-only reinterpretation of two previously charged episodes. No plant advancement, solver calls or launch requests.",
+  "schema": "mpc_pair_1_archived_first_touch_readback_v1",
+  "scientific_outcomes": {
+    "A_sampled_support_dwell": "NOT_MET",
+    "B_first_contact_by_fixed_schedule_end": "NO",
+    "B_minus_A_event_gap_spread": "UNOBSERVED_NO_B_EVENT",
+    "B_sampled_support_dwell": "NOT_OBSERVED",
+    "charged_at_collection": 2,
+    "continuous_certificate": "UNKNOWN",
+    "flight_to_contact_and_stable_support": "NOT_DEMONSTRATED",
+    "intervention": "OBSERVED",
+    "new_episodes": 0,
+    "realtime": "NOT_EVALUATED",
+    "remaining_at_collection": 4
+  },
+  "sources": {
+    "A_raw_trace_jsonl": "97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac",
+    "B_raw_trace_jsonl": "f618e1341df06910abb5f99221ff1c1e08c26c754ed42c8440ca566f240bf1d6",
+    "frozen_adapter": "43dcc06620c41c0c43459d0b575af605d2a9d78200c68192f778eb11d492828a",
+    "frozen_runner": "94bd9666c23d76e09732b97f4126f9f0fa07268ee498830b6aa7daba234e8ae5",
+    "historical_manifest": "a0697105cea9a45b040248530c1132a9e534d9af1110c0b987d2ed9d6879591c",
+    "historical_proxy_crosscheck": "98fdd4718c91448003bdbc3d4395df6a021692a77c8199046228586a4884ee9c",
+    "original_evidence": "ba2c33d86a983e48a81946cdb85f0ee675c68cd76a8c998b4698b09d55344c4b",
+    "original_model_config": "13a2814305960fe762735dce970ee5d38a4abc44bba0e83b984f79002be31466",
+    "original_preflight": "acc78c50da98e89409e0301ecbed7834723e0cc5be97877dafcfc2448e256f09",
+    "original_proxy_audit_source": "dd74e9d3d19ff9bbbbcd6334edf17afc5aadba46a8aaa9e3109a342985d71cc7",
+    "original_vote": "c28a287898e9d567bd323436092716b4db33b942412394957f0db837ff2d3789",
+    "preregistration_git_receipt": "9f496891cbb492572092d1a2ec88e0f061f0eb10c5f3f3f646923b78e9361ba9",
+    "spec": "4534bc865b2f22d3966a70a0d66775f4623c0952d9d9f751cb431842c54482ed"
+  },
+  "stage_id": "t3-dynamic-contact-pair-1-b7bb8d3ae1",
+  "terminal": {
+    "A": {
+      "deadline_abs_s": 1002,
+      "elapsed_model_s": 1.0,
+      "end_contacted": true,
+      "end_line": 222,
+      "end_reason": "ORIGINAL_DEADLINE",
+      "end_time_abs_s": 1002.0,
+      "landing_success": null,
+      "last_gap_m": [
+        0.004820508422326833,
+        0.004834537666366937,
+        0.003686144341635362,
+        0.003700173585675466
+      ],
+      "last_step_end_abs_s": 1002.0,
+      "last_step_line": 221
+    },
+    "B": {
+      "deadline_abs_s": 1002,
+      "elapsed_model_s": 0.7999999999999545,
+      "end_contacted": false,
+      "end_line": 178,
+      "end_reason": "FIXED_SEQUENCE_EXHAUSTED_NO_CONTACT",
+      "end_time_abs_s": 1001.8,
+      "landing_success": null,
+      "last_gap_m": [
+        0.0002787602100703503,
+        0.00029356812704094603,
+        0.009227078990800525,
+        0.009241886907771122
+      ],
+      "last_step_end_abs_s": 1001.8,
+      "last_step_line": 177
+    }
+  }
+}

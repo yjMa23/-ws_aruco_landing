@@ -1,0 +1,207 @@
+{
+  "arms": {
+    "A": {
+      "charged_at": "2026-12-03T09:37:08.767550+00:00",
+      "ended_at": "2026-12-03T09:37:08.807512+00:00",
+      "result": {
+        "arm": "A",
+        "elapsed_s": 0.03483361913822591,
+        "exit_code": 0,
+        "first_contact": {
+          "foot": 0,
+          "time_abs_s": 1001.7999013725895
+        },
+        "input_sha256": "f21de8a273e5db5408fe7d23a310cb7344cf16eb2a8d8d8ecc3b40300f68bf16",
+        "outcome": "ORIGINAL_DEADLINE",
+        "permit_digest": "134aed4c3b3f5e60097308c0ec8d06c9ab270e16608403430c4de688dd9b228b",
+        "retries": 0,
+        "solver_calls": 0,
+        "status": "completed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "steps": 200,
+        "trace_sha256": "97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac"
+      },
+      "status": "completed",
+      "trace_readback": {
+        "accepted_steps": 200,
+        "adoptions": 20,
+        "complete_end": true,
+        "contact_coverage_s": 0.20009862741051165,
+        "continuous_certificate": "UNKNOWN",
+        "first_load_changes": [
+          [
+            1001.8,
+            0,
+            "LOAD"
+          ],
+          [
+            1001.805,
+            1,
+            "LOAD"
+          ],
+          [
+            1001.8199999999999,
+            0,
+            "UNLOAD"
+          ],
+          [
+            1001.8199999999999,
+            1,
+            "UNLOAD"
+          ]
+        ],
+        "first_rebound_abs_s": 1001.8299999999999,
+        "first_touch": {
+          "foot": 0,
+          "gap_m": [
+            -1.7659484985443896e-15,
+            1.4851759904755627e-05,
+            0.009563722092237964,
+            0.009578573852144487
+          ],
+          "left": {
+            "contacted": false,
+            "packed": [
+              0.020008003041615128,
+              -0.0016706702395821468,
+              -0.19270245644693004,
+              -4.353621662598765e-05,
+              -0.005182700766609252,
+              0.007768867853873067,
+              0.9999697055021546,
+              -0.007782776015351027,
+              2.6139194180105326e-05,
+              0.00012566690825894803,
+              -0.0337119863809028,
+              6.504465853111318e-05,
+              0.0005088654410998719
+            ]
+          },
+          "time_abs_s": 1001.7999013725895,
+          "vn_mps": [
+            -0.010140874982162035,
+            -0.010119564451006103,
+            0.0006609532710437635,
+            0.0006822638021996944
+          ],
+          "vt_mps": [
+            0.0016403358004458272,
+            0.0017668594811223117,
+            0.0013217844255215014,
+            0.0014479664387214276
+          ]
+        },
+        "four_foot_support_abs_s": null,
+        "load_changes": 4,
+        "longest_sampled_quiet_s": 0.0,
+        "original_quiet_samples": 294,
+        "peak_loaded_slip_mps": 0.011254424483674792,
+        "quiet_true_samples": 0,
+        "realtime_qualified": "NOT_EVALUATED",
+        "sampled_100ms": "NOT_MET",
+        "sampled_1s": "NOT_OBSERVED",
+        "terminal_reason": "ORIGINAL_DEADLINE"
+      }
+    },
+    "B": {
+      "charged_at": "2026-12-03T09:37:09.727045+00:00",
+      "ended_at": "2026-12-03T09:37:09.759246+00:00",
+      "result": {
+        "arm": "B",
+        "elapsed_s": 0.027400242863222957,
+        "exit_code": 0,
+        "first_contact": null,
+        "input_sha256": "e901c488c04ad4ce9ade088429e53f45af1c7e9e90c577bc3563aba1edb61231",
+        "outcome": "FIXED_SEQUENCE_EXHAUSTED_NO_CONTACT",
+        "permit_digest": "134aed4c3b3f5e60097308c0ec8d06c9ab270e16608403430c4de688dd9b228b",
+        "retries": 0,
+        "solver_calls": 0,
+        "status": "completed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "steps": 160,
+        "trace_sha256": "f618e1341df06910abb5f99221ff1c1e08c26c754ed42c8440ca566f240bf1d6"
+      },
+      "status": "completed",
+      "trace_readback": {
+        "accepted_steps": 160,
+        "adoptions": 16,
+        "complete_end": true,
+        "contact_coverage_s": null,
+        "continuous_certificate": "UNKNOWN",
+        "first_load_changes": [],
+        "first_rebound_abs_s": null,
+        "first_touch": null,
+        "four_foot_support_abs_s": null,
+        "load_changes": 0,
+        "longest_sampled_quiet_s": null,
+        "original_quiet_samples": 0,
+        "peak_loaded_slip_mps": null,
+        "quiet_true_samples": 0,
+        "realtime_qualified": "NOT_EVALUATED",
+        "sampled_100ms": "NOT_OBSERVED",
+        "sampled_1s": "NOT_OBSERVED",
+        "terminal_reason": "FIXED_SEQUENCE_EXHAUSTED_NO_CONTACT"
+      }
+    }
+  },
+  "candidate_scope": "ROS-free synthetic development",
+  "charged": 2,
+  "files": {
+    "A/stderr.log.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "A/trace.jsonl.gz": "eda5fb34ec659f5622193855de4abf5a4a1e6b09621738665286da2e4679fba0",
+    "B/stderr.log.gz": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64",
+    "B/trace.jsonl.gz": "a0bfaeb17ff472a35549dea75fed75b723a1cd1190b2200075ce112d6f0a86bd",
+    "authorization.json": "c8f7e456231d2cff0f291fffb31adcbd03120ae39cbdd4eb4c247df853e3f795",
+    "contact.png": "3bf1eaa007012b5ae37e49cdec43e04d9e2b0300c6cc07a02cca908f00d92df3",
+    "ledger.json": "0767f7b6d3df3a8f12664963bb0338c336b648005b44bdb5863fa4b162b74fbc",
+    "report.json": "107e9b035e065a0ad4703be1978104bf317ff2b60231159f8c63d79518c9cafd",
+    "revision-authorization-v1.json": "615eff3902c879bf8f56ee6e3d095b6c604a35e85a75b164bec414a796b8e111",
+    "revision-binding.json": "5c4d0ffb21653e45ed931634cad65b3139553b30717183449b9fa2e9304d3ebe",
+    "revision-governance-v2.json": "9dcfbc8090158cf5568e1bd1baf74a803c5e2f9602ed9e07c1b21dfcf9233e5b",
+    "revision-governance.json": "70bcc771934da1d061000d8212f94b561fbda578b6f0aaa187a6d9e35add4f4f",
+    "revision-permit.json": "d67fe2d3b410b0ca54f61a6c64d0d15ed1431f7992689227ed543fecd483b550",
+    "revision-priority-review.json": "8f6db90b1dbfc66f7e7e7e0ee7d414676083815dc424f918d406fa7633902f7a",
+    "spec.json": "4534bc865b2f22d3966a70a0d66775f4623c0952d9d9f751cb431842c54482ed"
+  },
+  "input_sha256": {
+    "A": "f21de8a273e5db5408fe7d23a310cb7344cf16eb2a8d8d8ecc3b40300f68bf16",
+    "B": "e901c488c04ad4ce9ade088429e53f45af1c7e9e90c577bc3563aba1edb61231"
+  },
+  "pair": 1,
+  "parent_sha": "ddf1eede19c040adfcced3bafa130c4b5f612490",
+  "permit_digest": "134aed4c3b3f5e60097308c0ec8d06c9ab270e16608403430c4de688dd9b228b",
+  "preregistration": {
+    "baseline": "CENTER_RELATIVE",
+    "evidence": "详见 docs/reference/T3_DYNAMIC_CONTACT_PAIR_1.md。规划证据规范 JSON SHA-256 dc24f107da2530bebcb5870aba4f6ef74d9801508b473d09840941c2561c9da8，旧 stop 摘要 40ecae40eaff2cf964703fcdb27cf1e03b881d0cf395c053fe2c267e55e7a20c，已审远端 a07be9180d93f65777a36d673b91a0f279ab63f9。build/contact_dynamic_causal_pair_20261201 的 manifest.json、preflight.json、CENTER_RELATIVE.jsonl 分别为 a0697105cea9a45b040248530c1132a9e534d9af1110c0b987d2ed9d6879591c、acc78c50da98e89409e0301ecbed7834723e0cc5be97877dafcfc2448e256f09、97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac；配置 terminal_nmpc_synthetic_development.json SHA-256 13a2814305960fe762735dce970ee5d38a4abc44bba0e83b984f79002be31466。原 runner SHA-256 94bd9666c23d76e09732b97f4126f9f0fa07268ee498830b6aa7daba234e8ae5。两臂共享 preflight.inputs.CENTER_RELATIVE 的无接触空中交接及前驱 TERMINAL_U0:19、时表、扰动、落点偏置、物理参数和门限。epoch 20260923，模型钟偏置 1000 s，采用钟 1001.000+0.050i s，原截止 1002 s。第 133/134 行见格 12 旧 31→新 SEALED_FIXED:32，第 155/156 行见格 14 旧 33→新 SEALED_FIXED:34。历史 A 四分量差为零；两格 forecast_available_abs_s 为 null，签发和载荷缺键，上一回归历史 B 均 HISTORICAL_NO_FORECAST、零回调空请求，合成 QUERY 仅用于隔离回归。按 NED、FRD、Hamilton wxyz 与运动甲板向上间隙，同一格 12 左态的 g3−g0 为 7.264133 mm，配 A 新采用命令增长 +0.012332299650424955 m/s，横滚增益 −0.26390023136994384 m/rad，选唯一同刻抵消常数 +0.04673091640127113 rad/s。50 ms 的一阶相对差为 −0.0006166149825212478 m，仅为同刻切线，以第 14 格同号结果复核方向。格 12 投影 +0.008235602884031586 rad/s，格 13 用本臂前驱恢复 −0.03688873097732798 rad/s。前瞻回放仅用原请求、时格及本臂前驱，偏置限于横滚，触前无历史首根、未来真值、实时评价、QUERY 或接触注入。可达性、全程足速及连续驻留 UNKNOWN；旧窗口双 TIMEOUT、旧固定双臂首触后反弹的裁决保留。prior=[]，第 1 组未启动，0/6 已计费，剩余 6，科研计数 2/8。",
+    "first_tick": 12,
+    "hypothesis": "另行获准后的同源 A/B 依次检验三项。第一，第 12 格 B 应实际采用所登记正差，随后以实际前驱在第 13 格恢复；未采用为干预未实现。第二，B 自身真实首触左态的四足极差应严格小于 A 自身事件左态，且原逐足法切速、冲击和安全首触门满足；无首触、极差相等或增大、任一门失败分别记录。第三，原未受载脚 2、3 应各有正模型法力，继而四足同时支撑，在截止前达到原 100 ms 采样 quiet；继续卸载反弹、未形成支撑或驻留不足分别否定对应预期。沿用原成功事件切换与 p/v/q/ω 连续性，命令保持至正常边界，触后共用原 KNOWN_MOTION_SYNTHETIC 反馈与限制，未触且序列耗尽按原处理。保留完整实测和原评价器定义，100 ms 与 1 s 的采样和连续结果分列，覆盖不足 NOT_OBSERVED，证明不足 UNKNOWN。",
+    "last_tick": 12,
+    "pair": 1,
+    "policy": "early_roll_rate_bias",
+    "roll_rate_bias_rad_s": 0.04673091640127113,
+    "scene": "analytic_heave_roll",
+    "seed": 0,
+    "stop_conditions": "本件为唯一预登记，零求解、零推进、零启动，待 T3 独审、精确 Git 同步、push 与远端 SHA 回读，再另审两臂启动许可。每臂墙钟 30 s、原仿真时域 1 s、求解调用 0、每格 |p|≤1.5 rad/s 和 |Δp|≤0.15 rad/s。保持原场景/时间/身份/前驱校验、有限值、四分量 box/slew、净空交接、足迹、原成功事件及逐足速度、冲击、首触安全、积分和触后反馈门及原截止。身份、摘要、符号、余量、隔离或固定入口不一致即具名阻塞，交独审，候选唯一。执行后任一原安全违规、明确不可行、中止或不确定结局即封存全批。每次启动占一个名额，包括失败和中止；普通软件臂失败扣额并关闭该组。后续组须有不同且经审查的依据，上组终审、push 与远端回读后方可裁决。最多 3 个编号组和 6 次启动，重启不补额度；组数结束、预算耗尽或具名停止线触发即停止，封存实测与缺口，仅记录下一方向和所需新许可。",
+    "version": 1
+  },
+  "remaining": 4,
+  "result_digest": "073ff6093a841921be68b8f57ef1da53bc17bffe340c76e40222d83cd95b5469",
+  "review_exclusions": [
+    "01a23a98-f963-73a0-8255-81ada75b1953",
+    "01a23aa4-bb48-7861-9b63-2a26dd38c7e8",
+    "workflow:2536e172524faa99816884b9fa820bdd7fe5d06cfb31e2aed1993e7135931011",
+    "workflow:26eaf67f39e4cbd0a98c0325d70ae3a2cb1ff2ac0fdde8b0dc3117363e0a008f",
+    "workflow:4089d488ec931398f86fe405254e379f258b01c6ff2a96e796723acec00a9f94",
+    "workflow:57d12994a57a202cb846fe818c01605d4a7b82b15fe112e4af29c4d8a9dbda6d",
+    "workflow:7656542fa596e85ccc4004fcc77cc6e1d5abc66b0fc63b77411fbd90b803a95d",
+    "workflow:7e4634fbbba53540f618afba1cbedc2b87fa47fea9640fdc99fd91d97590e2f8",
+    "workflow:84b67be7084a5540dd15326e7e82d598769459f0adc929e0491daaf21c00cbb3",
+    "workflow:e654348c26167153d81a8c7b10b6d477f42d656dfed2e34ec59030c46fb021bd",
+    "workflow:ee449417fcd2b25f57ca7d13bfe5de6b53423924a925ee0c23bbd00c8ee250b9",
+    "workflow:f101b98e5d6578dbf5aec2b78dd96396b74ffdefc4796da9ae4105fb6b70bf7c"
+  ],
+  "stage_id": "t3-dynamic-contact-pair-1-b7bb8d3ae1",
+  "stop_reason": null,
+  "stopped": false,
+  "uncharged_arms": []
+}

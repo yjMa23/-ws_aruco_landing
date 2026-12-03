@@ -1,0 +1,21 @@
+{
+  "decision": "authorize",
+  "evidence_review_thread": "workflow:4089d488ec931398f86fe405254e379f258b01c6ff2a96e796723acec00a9f94",
+  "governance_thread": "workflow:84b67be7084a5540dd15326e7e82d598769459f0adc929e0491daaf21c00cbb3",
+  "original_review_thread": "workflow:7e4634fbbba53540f618afba1cbedc2b87fa47fea9640fdc99fd91d97590e2f8",
+  "pair": 1,
+  "permit_digest": "134aed4c3b3f5e60097308c0ec8d06c9ab270e16608403430c4de688dd9b228b",
+  "planner_thread": "workflow:e654348c26167153d81a8c7b10b6d477f42d656dfed2e34ec59030c46fb021bd",
+  "recovery_planner_thread": "workflow:ee449417fcd2b25f57ca7d13bfe5de6b53423924a925ee0c23bbd00c8ee250b9",
+  "rejected_governance_thread": "workflow:26eaf67f39e4cbd0a98c0325d70ae3a2cb1ff2ac0fdde8b0dc3117363e0a008f",
+  "rejected_handoff_thread": "workflow:7656542fa596e85ccc4004fcc77cc6e1d5abc66b0fc63b77411fbd90b803a95d",
+  "remote_sha": "ddf1eede19c040adfcced3bafa130c4b5f612490",
+  "review_thread": "workflow:2536e172524faa99816884b9fa820bdd7fe5d06cfb31e2aed1993e7135931011",
+  "revision_governance_digest": "95f5f654e36839eb817b7a210fdfad085da8c1e9418a43c002d57e9db5160c0a",
+  "revision_packet_digest": "15403f2749a43894f006292063aae2439ebd5796ec197b902656b9d5f08a7685",
+  "revision_release_digest": "9134ecd75142e5ce0857f001ac9810047ec9736ace86b85bc73750dac2b2cb4c",
+  "revision_vote_digest": "bf363374c287e0b0db62e6d538d81ac53a838bc865ace53ee3338ffd285e7752",
+  "stage_id": "t3-dynamic-contact-pair-1-b7bb8d3ae1",
+  "summary": "Reviewed v3 operating permit. Full local adjudication is bound by revision_vote_digest.",
+  "table_review_thread": "workflow:f101b98e5d6578dbf5aec2b78dd96396b74ffdefc4796da9ae4105fb6b70bf7c"
+}

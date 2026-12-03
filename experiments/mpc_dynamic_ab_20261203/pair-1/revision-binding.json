@@ -1,0 +1,13 @@
+{
+  "batch": "mpc_dynamic_ab_20261203",
+  "governance_evidence_digest": "8497d59f7e161583a458bd6cac880f483380f52a259c5dab9555262908906293",
+  "operating_evidence_digest": "15403f2749a43894f006292063aae2439ebd5796ec197b902656b9d5f08a7685",
+  "original_block_sha256": "615eff3902c879bf8f56ee6e3d095b6c604a35e85a75b164bec414a796b8e111",
+  "priority_evidence_digest": "d01342ca8b85ee01e93c6c8a5d8d8c467340f211da9119f172eb4fb1b9882e09",
+  "priority_publication_digest": "2699f31a854ce16d3c2ce4fc594dcd15b601f5eff9eb0851f3c534aeec1ad2c3",
+  "priority_remote_sha": "21b3f009be8b133645474966a25baea199fd5ac9",
+  "rejected_governance_sha256": "ff9bff3ac38a7352bcb135913b8d57b55671e05a911609b09941d9b3a6f28754",
+  "release_digest": "9134ecd75142e5ce0857f001ac9810047ec9736ace86b85bc73750dac2b2cb4c",
+  "stage_id": "t3-dynamic-contact-pair-1-b7bb8d3ae1",
+  "version": 3
+}
