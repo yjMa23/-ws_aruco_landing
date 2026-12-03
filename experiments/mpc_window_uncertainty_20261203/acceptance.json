@@ -1,0 +1,14 @@
+{
+  "branch": "evidence/mpc-window-uncertainty-20261203",
+  "decision": "accept",
+  "decision_digest": "390606c1e68a65245ca3f3bb61015ce19d337d36bffbfe3a7e51b1d7a4bc0e16",
+  "files": {
+    "docs/reference/MPC_WINDOW_UNCERTAINTY_20261203.md": "e655d94d279ad4a564905b68829b34f88bc6ca02cd365f84c1bb04d727f03585",
+    "experiments/mpc_window_uncertainty_20261203/evidence.json": "947c2fff5cc8f9476d91e68a8cde7de349dc790247a790d0fe715ef6ef58cd50"
+  },
+  "parent_sha": "ddf1eede19c040adfcced3bafa130c4b5f612490",
+  "result_digest": "d01342ca8b85ee01e93c6c8a5d8d8c467340f211da9119f172eb4fb1b9882e09",
+  "review_thread": "workflow:f101b98e5d6578dbf5aec2b78dd96396b74ffdefc4796da9ae4105fb6b70bf7c",
+  "run_id": "1abc83a56e82349a08bb71c97c4e73ed",
+  "stage_id": "t3-dynamic-contact-pair-1-b7bb8d3ae1"
+}

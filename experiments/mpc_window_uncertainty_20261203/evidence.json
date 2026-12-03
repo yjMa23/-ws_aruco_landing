@@ -1,0 +1,837 @@
+{
+  "schema": "mpc-archived-precontact-uncertainty-v1",
+  "job": "paired-production-20261122-1544-032",
+  "source": {
+    "git_objects": [
+      {
+        "role": "original_precontact_gate",
+        "commit": "e2529c2c7d9b9fd2a5b8a6af8922be8a0a4f2c57",
+        "path": "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_nmpc_full_duration.cpp",
+        "blob": "e0eaa301eafda838eb5a3306b61a0b0bee76961b",
+        "sha256": "6c91facb63c2144458118c12591e6c1f3756edf770a99c5cc9a12707a123cf70",
+        "excerpt": {
+          "19": "constexpr double kMarginTolerance = 1e-8;",
+          "278": "    }",
+          "279": "    const auto applied = solve.candidate->u.front();",
+          "365": "  if (running && result.completed_cycles == 20) {",
+          "373": "      const double terminal = *std::min_element(result.actual_terminal.terminal_margins.begin(),",
+          "374": "        result.actual_terminal.terminal_margins.end());",
+          "376": "      const double gap = *std::min_element(result.actual_terminal.gap_m.begin(), result.actual_terminal.gap_m.end());",
+          "377": "      result.success = terminal >= -kMarginTolerance && gap >= 0.0;",
+          "378": "      result.status = result.success ? \"PRECONTACT_ENVELOPE_REACHED\" : \"ACTUAL_TERMINAL_FAIL\";"
+        }
+      },
+      {
+        "role": "frame",
+        "commit": "ddf1eede19c040adfcced3bafa130c4b5f612490",
+        "path": "docs/reference/CONTACT_POINT_TERMINAL_DYNAMICS.md",
+        "blob": "663e39059a56357e40ad5484163b4345b2cd7510",
+        "sha256": "a9bf213fc6d7d5f811f2daa3c8cd3d51c03e44318756e65fa4529308fcefdc2d",
+        "excerpt": {
+          "22": "- `N`：PX4 `local_ned`，`x=north, y=east, z=down`；",
+          "23": "- `B`：UAV `base_link_frd`，`x=forward, y=right, z=down`；",
+          "24": "- `D`：`deck_landing_up`，`x=deck forward, y=deck left, z=deck up`；",
+          "377": "x_B = [p_B^N(3), v_B^N(3), q_NB(4), omega_B^B(3)]"
+        }
+      },
+      {
+        "role": "window_contract",
+        "commit": "ddf1eede19c040adfcced3bafa130c4b5f612490",
+        "path": "docs/reference/UNCERTAINTY_AWARE_DYNAMIC_LANDING_WINDOW.md",
+        "blob": "f4306f285d3128eeb787a42cb178bdc842c22135",
+        "sha256": "a3e871af11ea2034a41bed0faf762fc01d5962455ca73468b9eeb8350690781e",
+        "excerpt": {
+          "14": "> 给定 UAV 当前状态、未来 deck 6DoF prediction、prediction uncertainty、UAV/control capability 和 terminal contact constraints，判断未来哪些 touchdown time / time interval 可达且安全，并给出可审计的 WAIT / COMMIT / RECOVER / ABORT 决策。",
+          "21": "- uncertainty 必须从与 final controller evaluation 分离的数据校准；未校准 channel 视为 unknown，而不是零 uncertainty。",
+          "108": "U_D(tau) = {",
+          "109": "  E_p(tau),",
+          "110": "  E_R(tau),",
+          "111": "  E_v(tau),",
+          "112": "  E_omega(tau),",
+          "113": "  coverage semantics,",
+          "114": "  calibration provenance,",
+          "115": "  validity,",
+          "116": "  trusted horizon",
+          "457": "每个 candidate至少输出 standardized margin vector：",
+          "470": "  trusted_horizon_margin",
+          "487": "decision: WAIT | COMMIT | RECOVER | ABORT"
+        }
+      },
+      {
+        "role": "prior_precontact_method_only",
+        "commit": "ddf1eede19c040adfcced3bafa130c4b5f612490",
+        "path": "docs/reference/SYSTEM_OVERVIEW.md",
+        "blob": "663070e8df3f0c5c7fae858448fd8933f1129147",
+        "sha256": "65c97510688b19257ce305a8e204a897b9eb7f8fe996a29e31d840613a401d62",
+        "excerpt": {
+          "893": "当前离线状态为 **`TERMINAL_NMPC_FIXED_T_PRECONTACT_CLOSED_LOOP_QUALIFIED`**：固定绝对终端时刻、N20→1的五个原可行场景均完成20次控制和完整1秒，独立连续plant的实际path39、terminal42、raw gap与数值区间包络通过。沿用EXACT/cond_ric0/PROJECT backing/tol1e-8及统一曲率guard；默认GN、guard默认OFF和BL0/BL1/BL2冻结基线保持。",
+          "901": "独立C++连续plant采用.005反馈小步，.0025 replay及long-double解析ZOH作对照，完整场景共有1825实际samples/1650interval。独立Python不导入repo代码，重算deck/contact/path39/terminal42/区间界与两种积分参考；最大geometry/margin差3.5527e-15、interval差2.2204e-16。实际五场景末端最小support gap=2.718–4.163mm，最小数值区间界≥2.656mm；只有PRECONTACT_ENVELOPE_REACHED，仍未碰撞。区间包络明确未有形式化roundoff证明，不是校准安全概率。"
+        }
+      }
+    ],
+    "archive": {
+      "root": "/tmp/paired-production.WT0x4tXM",
+      "manifest_sha256": "5e6c8462a1451b8b13ba473bbda4816ed0ded1562c6d7786e15ea1e50be61359",
+      "entries": 767,
+      "comparison_sha256": "2e265a2482baa33894ca0d7035c38362dd566a8c0c0588db986543d9e36b6542",
+      "identities_sha256": "e7a7a94b358c15f0286275b399e4ab72656dd04ce71b376aada21c3953859fc5",
+      "arms": {
+        "CONTACT_POINT": {
+          "binary_sha256": "1e0fc0f16b71b10d12f0ffcd853befc93dd338a88cf2a1547fac60d144d72964",
+          "solver_sha256": "b73525a8abdba0d863a5c78e00ab57a616afc419e1d4cf2b4d3e0913552224e7"
+        },
+        "CENTER_RELATIVE": {
+          "binary_sha256": "05357c25c386940f5bec0ab4205622abae966beee01600c0910dc78edaaee653",
+          "solver_sha256": "25d62ae848f497c8d97463d99555a0e6eb2ffe2bd92df24a3601236a7d9667a8"
+        }
+      }
+    },
+    "attestations": [
+      {
+        "path": "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/paired-production-20261122-1544-032.md",
+        "sha256": "8ec5aa78326703210c8a1fc33fc7bb61ebcef9f6be5481ea850137a7415f43cf",
+        "excerpt": [
+          "审核时刻：2026-11-22 16:54 UTC。结论：**ACCEPT，仅接受冻结双生成 OCP 在同一 `solve()` 入口下的 ROS-free 合成单初态五场景预接触对照**。不接受为论文多 seed 性能、真实触地/驻留、端到端50ms、预测校准或PX4资格。",
+          "- `/tmp/paired-production.WT0x4tXM/SHA256SUMS` 767条全部通过，manifest SHA256=`5e6c8462a1451b8b13ba473bbda4816ed0ded1562c6d7786e15ea1e50be61359`，上轮`/tmp/paired-compact.apnswEff/SHA256SUMS`和`/tmp/center-production.JwaE7n18/SHA256SUMS`再次校验通过。身份文件显示两臂使用不同冻结生成库：CONTACT lib SHA`b73525a8abdba0d863a5c78e00ab57a616afc419e1d4cf2b4d3e0913552224e7`，CENTER lib SHA`25d62ae848f497c8d97463d99555a0e6eb2ffe2bd92df24a3601236a7d9667a8`；依赖身份保存。",
+          "- 独立逐文件读取10个 `episode.json` 与200份 `request_*/result.json`，逐场景核实k0完整请求和首个初始化相同、k1起不同，两个生成库各自独立进程；请求均kFull=0。五组皆为 `PRECONTACT_ENVELOPE_REACHED`，各20/20周期、20条已采用合成命令、1s、最大约束违规=0，实际首触和驻留均null。"
+        ]
+      },
+      {
+        "path": "/home/j/.devspace/worktrees/ws_aruco_landing-bfd6d961/build/chatgpt_codex/runs/paired-production-20261122-1544-032/result.json",
+        "sha256": "9c7605b1be272d885b95d84d439b3c159036ea1c9c30e9ff690ce1be16e580c5",
+        "excerpt": {
+          "before_head": "e2529c2c7d9b9fd2a5b8a6af8922be8a0a4f2c57",
+          "after_head": "e2529c2c7d9b9fd2a5b8a6af8922be8a0a4f2c57",
+          "after_snapshot": "540e6c0e386462571202e856e1b335dd2e3923fdd2f5953629dab237b2fa1482",
+          "changed_paths": [
+            "docs/plans/NEXT_DEVELOPMENT_PLAN.md",
+            "docs/reference/SYSTEM_OVERVIEW.md",
+            "src/aruco_precision_landing_cpp/test/terminal_nmpc_offline/terminal_nmpc_full_duration_test.cpp"
+          ]
+        },
+        "result_digest": "585aa76487af13ee365087acfa77b63e2ff1721da81c424c0b8f730b0bd60578"
+      }
+    ]
+  },
+  "join": {
+    "epoch": 20260923,
+    "issue_s": 1000,
+    "terminal_s": 1001,
+    "horizon_s": 1,
+    "last_issue_s": 1000.95,
+    "last_horizon_s": 0.05,
+    "time_domain": "synthetic model seconds",
+    "frames": "p,v of UAV body origin in local NED; q_NB wxyz, FRD body to NED",
+    "identity": "scenario + paired initial request + arm + epoch + request_sequence (1..20); common terminal time",
+    "prediction": "request_k/request.json#/request/deck_nodes[active_steps]; exact synthetic endpoint, independent observation absent",
+    "plan": "request_k/result.json#/candidate/z[active_steps][0:10]",
+    "execution": "episode.json#/samples[-1]/state == actual_final",
+    "adopted": "candidate/u[0] == episode.json#/commands[k]/u; signed command acts over [start,start+duration)",
+    "bounds": "episode.json#/actual_terminal/terminal42, gap_m and #/minimum_interval_bound_m; original precontact geometry only",
+    "observed_events": "comparison.json#/arms/<arm>/<scene>/{actual_first_touch,actual_dwell} = null",
+    "comparison": "comparison.json#/pair/<scene>/initial_scene_request_plant_and_solver_initialization_equal = true",
+    "full_source_pattern": "prefix + episode.json and request_{0..19}/{request.json,result.json,solve_clock.json}; SHA-256 for every path in sealed manifest",
+    "residual": "execution minus plan, Euclidean norm for p/v, 4 asin(min(||q1-q2||,||q1+q2||)/2) for normalized quaternions",
+    "missing": "No independent deck measurement, sensor time/frame transform or paired decision row in these per-request/episode records. No calibrated coverage, horizon-dependent errors or bound-to-window computation."
+  },
+  "new_episodes": 0,
+  "new_solver_calls": 0,
+  "rows": [
+    {
+      "scene": "SYN_STATIC",
+      "arm": "CONTACT_POINT",
+      "source": {
+        "prefix": "CONTACT_POINT/SYN_STATIC/SYN_STATIC/",
+        "episode_sha256": "0e00b8a02f236495fd7d07cc948865b5793484ac35bee0558fa6245f3061e317",
+        "initial_request_sha256": "80e800f266310a32826b26ac99e624b336e48a5f7b121b9fbd3c10a1f0848e6b",
+        "initial_result_sha256": "9c05ef09690ebbafbafa682a444015e9481e9ca071283ad267189324264ebef5"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            1.0239309400361662e-12,
+            -5.210554210322016e-13,
+            -1.0474332234888806e-09
+          ],
+          "dv_N_mps": [
+            -1.908304131305761e-11,
+            9.514502263851567e-12,
+            1.1184331306685232e-11
+          ],
+          "dp_norm_m": 1.0474338535686294e-09,
+          "dv_norm_mps": 2.4078569016085642e-11,
+          "rotation_rad": 1.2902277677856865e-11
+        },
+        "last": {
+          "dp_N_m": [
+            3.469446951953614e-18,
+            1.734723475976807e-18,
+            -2.7755575615628914e-17
+          ],
+          "dv_N_mps": [
+            -1.6940658945086007e-21,
+            -8.470329472543003e-22,
+            7.36850901475461e-17
+          ],
+          "dp_norm_m": 2.8025315438821013e-17,
+          "dv_norm_mps": 7.368509017188836e-17,
+          "rotation_rad": 5.918822667663987e-23
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 1,
+      "minimum_terminal42": 0.020813007425532354,
+      "terminal_gap_min_m": 0.004162601485106471,
+      "numerical_interval_lower_min_m": 0.004100412391513638,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_STATIC",
+      "arm": "CENTER_RELATIVE",
+      "source": {
+        "prefix": "CENTER_RELATIVE/SYN_STATIC/SYN_STATIC/",
+        "episode_sha256": "dac6045813a315065663e0b9c3c9878cce5dce835b9fefe10c812f3e9c1c41d3",
+        "initial_request_sha256": "80e800f266310a32826b26ac99e624b336e48a5f7b121b9fbd3c10a1f0848e6b",
+        "initial_result_sha256": "d3ef15ff5007dd3e5feded9046bb1dbcaee269afd50f17be6578dc228452dbbb"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            7.600239881888626e-13,
+            -3.799772996249118e-13,
+            -1.8712345561944232e-10
+          ],
+          "dv_N_mps": [
+            -3.314958156844965e-12,
+            1.657977377740957e-12,
+            2.9840316957858992e-12
+          ],
+          "dp_norm_m": 1.8712538486846794e-10,
+          "dv_norm_mps": 4.758390665780671e-12,
+          "rotation_rad": 7.614264239782302e-13
+        },
+        "last": {
+          "dp_N_m": [
+            -3.469446951953614e-18,
+            1.734723475976807e-18,
+            0.0
+          ],
+          "dv_N_mps": [
+            0.0,
+            8.470329472543003e-22,
+            -1.723881454251952e-17
+          ],
+          "dp_norm_m": 3.878959614448864e-18,
+          "dv_norm_mps": 1.7238814563329095e-17,
+          "rotation_rad": 9.470116246213202e-22
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 2,
+      "minimum_terminal42": 0.020803778401836948,
+      "terminal_gap_min_m": 0.0041607556803673895,
+      "numerical_interval_lower_min_m": 0.004098575059079046,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_TRANSLATION",
+      "arm": "CONTACT_POINT",
+      "source": {
+        "prefix": "CONTACT_POINT/SYN_TRANSLATION/SYN_TRANSLATION/",
+        "episode_sha256": "b9765a3f5fce0c1a66258903db06c94aec35ce9137272f6670340c4c1052d7a8",
+        "initial_request_sha256": "ebbaf2823addbc277c01455ae62f6b347e916fac0d5d9b668e53f62d04520dd7",
+        "initial_result_sha256": "4070b2dbacb60d3c68d2855920feecc3ec460cb804df75b5dbb4943ddfdcc7fa"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            1.0237921621580881e-12,
+            -5.210692988200094e-13,
+            -1.0474335010446367e-09
+          ],
+          "dv_N_mps": [
+            -1.9082985192042656e-11,
+            9.514486420947321e-12,
+            1.1184269967947323e-11
+          ],
+          "dp_norm_m": 1.0474341309954676e-09,
+          "dv_norm_mps": 2.4078489786737845e-11,
+          "rotation_rad": 1.2902305720911943e-11
+        },
+        "last": {
+          "dp_N_m": [
+            0.0,
+            6.938893903907228e-18,
+            0.0
+          ],
+          "dv_N_mps": [
+            0.0,
+            2.7755575615628914e-17,
+            8.795590124288655e-18
+          ],
+          "dp_norm_m": 6.938893903907228e-18,
+          "dv_norm_mps": 2.9115878544007194e-17,
+          "rotation_rad": 1.908762963637859e-22
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 1,
+      "minimum_terminal42": 0.020813007425533603,
+      "terminal_gap_min_m": 0.004162601485106721,
+      "numerical_interval_lower_min_m": 0.004100412391513888,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_TRANSLATION",
+      "arm": "CENTER_RELATIVE",
+      "source": {
+        "prefix": "CENTER_RELATIVE/SYN_TRANSLATION/SYN_TRANSLATION/",
+        "episode_sha256": "7f8fa63d38548657e154d09e2e83891086b22b5d7959f935c06938e8c6140fda",
+        "initial_request_sha256": "ebbaf2823addbc277c01455ae62f6b347e916fac0d5d9b668e53f62d04520dd7",
+        "initial_result_sha256": "c03bbd7c13b09ed63763d75899f5dca1a416c9a6a33a0d1641ecdf3a67511e91"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            7.599476603559197e-13,
+            -3.7991831902672857e-13,
+            -1.871779398143758e-10
+          ],
+          "dv_N_mps": [
+            -3.3149594180770237e-12,
+            1.6580278816569205e-12,
+            2.987209817614106e-12
+          ],
+          "dp_norm_m": 1.8717986807220937e-10,
+          "dv_norm_mps": 4.760402807987933e-12,
+          "rotation_rad": 7.60568758947457e-13
+        },
+        "last": {
+          "dp_N_m": [
+            -2.7755575615628914e-17,
+            0.0,
+            0.0
+          ],
+          "dv_N_mps": [
+            0.0,
+            0.0,
+            -4.743384504624082e-17
+          ],
+          "dp_norm_m": 2.7755575615628914e-17,
+          "dv_norm_mps": 4.743384504624082e-17,
+          "rotation_rad": 4.735058123106628e-22
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 2,
+      "minimum_terminal42": 0.02080377840211034,
+      "terminal_gap_min_m": 0.004160755680422068,
+      "numerical_interval_lower_min_m": 0.004098575059133714,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_HEAVE",
+      "arm": "CONTACT_POINT",
+      "source": {
+        "prefix": "CONTACT_POINT/SYN_HEAVE/SYN_HEAVE/",
+        "episode_sha256": "77d69ea228e201d055f65cd2126972ae01e9ec4ab539e6b90236bad3b689e5a6",
+        "initial_request_sha256": "665e36e0012ab8b40e45b5051ec480f92111f52031e5e397391948297f7f7123",
+        "initial_result_sha256": "5e6fc457712bc9957f9c56068b170ecf975647c7b2d0d0b33a5a169aa13cd895"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            1.023282153456151e-12,
+            -5.20729293018718e-13,
+            -1.0468488020887179e-09
+          ],
+          "dv_N_mps": [
+            -1.9073520874488708e-11,
+            9.5097673081718e-12,
+            1.117866389732658e-11
+          ],
+          "dp_norm_m": 1.0468494317235626e-09,
+          "dv_norm_mps": 2.4066520299671957e-11,
+          "rotation_rad": 1.2897456522246762e-11
+        },
+        "last": {
+          "dp_N_m": [
+            -3.469446951953614e-18,
+            1.734723475976807e-18,
+            0.0
+          ],
+          "dv_N_mps": [
+            0.0,
+            8.470329472543003e-22,
+            -7.806255641895632e-18
+          ],
+          "dp_norm_m": 3.878959614448864e-18,
+          "dv_norm_mps": 7.80625568785011e-18,
+          "rotation_rad": 1.6100938491628276e-22
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 1,
+      "minimum_terminal42": 0.0208134095740719,
+      "terminal_gap_min_m": 0.00416268191481438,
+      "numerical_interval_lower_min_m": 0.004100464038884748,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_HEAVE",
+      "arm": "CENTER_RELATIVE",
+      "source": {
+        "prefix": "CENTER_RELATIVE/SYN_HEAVE/SYN_HEAVE/",
+        "episode_sha256": "2b881423e3d0ac87c2331875211243d0620b23cdfc998c5f17e8aa28ccd1dfb5",
+        "initial_request_sha256": "665e36e0012ab8b40e45b5051ec480f92111f52031e5e397391948297f7f7123",
+        "initial_result_sha256": "399beca9755ef6d2bf102b12eef1623474141a887d1d5f6f3f575be6fa06c180"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            7.592225459429613e-13,
+            -3.7956790488458125e-13,
+            -1.8698342874046148e-10
+          ],
+          "dv_N_mps": [
+            -3.312345890294974e-12,
+            1.6566700493024728e-12,
+            2.9341017462880536e-12
+          ],
+          "dp_norm_m": 1.869853553469039e-10,
+          "dv_norm_mps": 4.724949100972461e-12,
+          "rotation_rad": 7.595563155392072e-13
+        },
+        "last": {
+          "dp_N_m": [
+            0.0,
+            -1.734723475976807e-18,
+            -2.7755575615628914e-17
+          ],
+          "dv_N_mps": [
+            -8.470329472543003e-22,
+            0.0,
+            3.469446951953614e-18
+          ],
+          "dp_norm_m": 2.7809732887839817e-17,
+          "dv_norm_mps": 3.469447055351189e-18,
+          "rotation_rad": 4.735058123106629e-22
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 2,
+      "minimum_terminal42": 0.02080417943629683,
+      "terminal_gap_min_m": 0.0041608358872593666,
+      "numerical_interval_lower_min_m": 0.004098626485465132,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_ROLLPITCH",
+      "arm": "CONTACT_POINT",
+      "source": {
+        "prefix": "CONTACT_POINT/SYN_ROLLPITCH/SYN_ROLLPITCH/",
+        "episode_sha256": "4ad07e12016c038e131c2277dc2ab89f82e64661006d447c5860d2a8a29db223",
+        "initial_request_sha256": "02202f732344080e4fe62d6138263adf805611a388f72da351bbeec38fd2336b",
+        "initial_result_sha256": "1cf49f9f9cd3fc64cd2d4e26c82f6774160b2e4692e48b641c8420c85219c931"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            -2.0711047460375553e-11,
+            -5.07145367367734e-12,
+            1.1195299354227473e-08
+          ],
+          "dv_N_mps": [
+            -6.577930370538221e-10,
+            -1.498904848330762e-09,
+            -7.108822867385803e-11
+          ],
+          "dp_norm_m": 1.1195319660371264e-08,
+          "dv_norm_mps": 1.6384324704429971e-09,
+          "rotation_rad": 1.6297046836347028e-09
+        },
+        "last": {
+          "dp_N_m": [
+            -6.151676390508953e-14,
+            -1.0248052406680586e-13,
+            -1.2490009027033011e-15
+          ],
+          "dv_N_mps": [
+            -2.2985086056692694e-17,
+            -7.806255641895632e-18,
+            1.8224083266765723e-15
+          ],
+          "dp_norm_m": 1.195329664051581e-13,
+          "dv_norm_mps": 1.8225699879423793e-15,
+          "rotation_rad": 2.2207213344372085e-16
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 2,
+      "minimum_terminal42": 0.013592755988454015,
+      "terminal_gap_min_m": 0.002718551197690803,
+      "numerical_interval_lower_min_m": 0.0026557867874354687,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_ROLLPITCH",
+      "arm": "CENTER_RELATIVE",
+      "source": {
+        "prefix": "CENTER_RELATIVE/SYN_ROLLPITCH/SYN_ROLLPITCH/",
+        "episode_sha256": "fcc8dc1630c2e0fff32aab3f4c866e73d154bb6a567c64a24ab9ff2ccc43c2c2",
+        "initial_request_sha256": "02202f732344080e4fe62d6138263adf805611a388f72da351bbeec38fd2336b",
+        "initial_result_sha256": "1981183ecfd21753e70097c2e5de563f1ff17f7cb8783e9ff10430e0c3147fa6"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            -4.237526995964913e-12,
+            -1.666491250551516e-11,
+            -2.151387679116823e-10
+          ],
+          "dv_N_mps": [
+            -1.6797646173322134e-12,
+            8.838726625604032e-12,
+            8.4862676239493e-12
+          ],
+          "dp_norm_m": 2.158248488993209e-10,
+          "dv_norm_mps": 1.2367757909867617e-11,
+          "rotation_rad": 7.824878885713162e-12
+        },
+        "last": {
+          "dp_N_m": [
+            -3.8642700150859355e-14,
+            -5.786517098815835e-14,
+            -8.049116928532385e-16
+          ],
+          "dv_N_mps": [
+            -1.3444106938820255e-17,
+            -2.6020852139652106e-18,
+            8.739753712405651e-16
+          ],
+          "dp_norm_m": 6.958652291407669e-14,
+          "dv_norm_mps": 8.740826416271672e-16,
+          "rotation_rad": 1.939479807224432e-18
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 0,
+      "minimum_terminal42": 0.014094764293100564,
+      "terminal_gap_min_m": 0.002818952858620113,
+      "numerical_interval_lower_min_m": 0.0027567803893316007,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_COMBINED",
+      "arm": "CONTACT_POINT",
+      "source": {
+        "prefix": "CONTACT_POINT/SYN_COMBINED/SYN_COMBINED/",
+        "episode_sha256": "9cb9c0e3bafba7d552fcd6d1356fe2bef5adf8c6126f4a75abbaa30b6d0a3390",
+        "initial_request_sha256": "543b3dc04c1612e2b9b2af2db0df5ea08d5435bcda582f1a85116e96d5031095",
+        "initial_result_sha256": "83d756e1da16e17bc91712873906f97458adc1b3ad9e2a6afc93b7b2ef92bda2"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            -9.311787452226383e-12,
+            -1.9991022726095764e-12,
+            3.7196695723551443e-09
+          ],
+          "dv_N_mps": [
+            -1.3907615337149792e-10,
+            -3.950169115418678e-10,
+            -1.9099504096342645e-11
+          ],
+          "dp_norm_m": 3.719681765057349e-09,
+          "dv_norm_mps": 4.192199039852646e-10,
+          "rotation_rad": 4.0319631190468155e-10
+        },
+        "last": {
+          "dp_N_m": [
+            -1.6389667401028873e-14,
+            -3.199523979091623e-14,
+            -2.498001805406602e-16
+          ],
+          "dv_N_mps": [
+            -2.7755575615628914e-17,
+            0.0,
+            3.686287386450715e-16
+          ],
+          "dp_norm_m": 3.594967269565574e-14,
+          "dv_norm_mps": 3.6967217765584056e-16,
+          "rotation_rad": 9.701186343056678e-19
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 1,
+      "minimum_terminal42": 0.015873447243772053,
+      "terminal_gap_min_m": 0.003174689448754411,
+      "numerical_interval_lower_min_m": 0.003112469632611327,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    },
+    {
+      "scene": "SYN_COMBINED",
+      "arm": "CENTER_RELATIVE",
+      "source": {
+        "prefix": "CENTER_RELATIVE/SYN_COMBINED/SYN_COMBINED/",
+        "episode_sha256": "222213f48756925b00af2e5e643e14b8ad38c3338894a1fb17ace5e4faad36fb",
+        "initial_request_sha256": "543b3dc04c1612e2b9b2af2db0df5ea08d5435bcda582f1a85116e96d5031095",
+        "initial_result_sha256": "807706dbc50476439da7989cb49edff4a7367eeffcf967fffc3383b0fbaefa68"
+      },
+      "plan_vs_synthetic_execution": {
+        "initial": {
+          "dp_N_m": [
+            -6.988021272746892e-13,
+            -5.779904332925412e-12,
+            -1.9922308247544152e-10
+          ],
+          "dv_N_mps": [
+            -2.3236135238136058e-12,
+            6.217699966004631e-12,
+            7.564274727422937e-12
+          ],
+          "dp_norm_m": 1.9930813382681457e-10,
+          "dv_norm_mps": 1.0063658620364307e-11,
+          "rotation_rad": 5.023408516413854e-12
+        },
+        "last": {
+          "dp_N_m": [
+            -1.0047518372857667e-14,
+            -1.7839896226945484e-14,
+            -1.6653345369377348e-16
+          ],
+          "dv_N_mps": [
+            1.3877787807814457e-17,
+            3.469446951953614e-18,
+            1.457167719820518e-16
+          ],
+          "dp_norm_m": 2.0475406131070888e-14,
+          "dv_norm_mps": 1.4641723837533754e-16,
+          "rotation_rad": 2.220446053386216e-16
+        }
+      },
+      "identical_first_commands": 20,
+      "calls_over_50ms": 0,
+      "minimum_terminal42": 0.016246529908320338,
+      "terminal_gap_min_m": 0.003249305981664068,
+      "numerical_interval_lower_min_m": 0.0031870970206832705,
+      "precontact_status": "PRECONTACT_ENVELOPE_REACHED",
+      "same_analytic_terminal_node_requests": 20,
+      "observed_deck_error": null,
+      "prediction_error_bound": null,
+      "execution_error_bound": null,
+      "window_margin": null,
+      "window_decision": null,
+      "first_touch": null,
+      "dwell": null
+    }
+  ],
+  "paired_raw_excerpts": [
+    {
+      "scene": "SYN_COMBINED",
+      "arm": "CONTACT_POINT",
+      "field_digests": {
+        "episode.json": "9cb9c0e3bafba7d552fcd6d1356fe2bef5adf8c6126f4a75abbaa30b6d0a3390",
+        "request_0/request.json": "543b3dc04c1612e2b9b2af2db0df5ea08d5435bcda582f1a85116e96d5031095",
+        "request_0/result.json": "83d756e1da16e17bc91712873906f97458adc1b3ad9e2a6afc93b7b2ef92bda2"
+      },
+      "deck_N_p_Tc_m": [
+        0.1,
+        -0.03,
+        0.006051864057360396
+      ],
+      "deck_N_v_Tc_mps": [
+        0.1,
+        -0.03,
+        0.0039804189927452795
+      ],
+      "planned_z_Tc_p_v_q": [
+        0.11966070525103265,
+        -0.03915289638111921,
+        -0.19515701217606427,
+        0.10221796148154877,
+        -0.02468160865878628,
+        0.004124899642148503,
+        0.9999922168184708,
+        0.003827541003253167,
+        -0.0009562676044514846,
+        -4.224473636672843e-05
+      ],
+      "actual_final": {
+        "p": [
+          0.11966070524172086,
+          -0.039152896383118314,
+          -0.1951570084563947
+        ],
+        "v": [
+          0.10221796134247262,
+          -0.02468160905380319,
+          0.004124899623048999
+        ],
+        "q_wxyz": [
+          0.9999922168192659,
+          0.003827540809004383,
+          -0.0009562675507173691,
+          -4.2244731758139344e-05
+        ]
+      },
+      "candidate_u0": [
+        14.419148929746763,
+        -0.018557175090162387,
+        -0.018614507986484067,
+        0.0007092041412575459
+      ],
+      "adopted_u0": [
+        14.419148929746763,
+        -0.018557175090162387,
+        -0.018614507986484067,
+        0.0007092041412575459
+      ],
+      "actual_terminal_gap_m": [
+        0.003174689448754411,
+        0.0035632289669368005,
+        0.004766328771614865,
+        0.005154868289797256
+      ]
+    },
+    {
+      "scene": "SYN_COMBINED",
+      "arm": "CENTER_RELATIVE",
+      "field_digests": {
+        "episode.json": "222213f48756925b00af2e5e643e14b8ad38c3338894a1fb17ace5e4faad36fb",
+        "request_0/request.json": "543b3dc04c1612e2b9b2af2db0df5ea08d5435bcda582f1a85116e96d5031095",
+        "request_0/result.json": "807706dbc50476439da7989cb49edff4a7367eeffcf967fffc3383b0fbaefa68"
+      },
+      "deck_N_p_Tc_m": [
+        0.1,
+        -0.03,
+        0.006051864057360396
+      ],
+      "deck_N_v_Tc_mps": [
+        0.1,
+        -0.03,
+        0.0039804189927452795
+      ],
+      "planned_z_Tc_p_v_q": [
+        0.11976991641687025,
+        -0.03873621410102195,
+        -0.19515152766343327,
+        0.10080651636916832,
+        -0.02759439782468845,
+        0.0042648159268689504,
+        0.9999910184116734,
+        0.004127486776254389,
+        -0.0009614193189406106,
+        -5.120341454547917e-05
+      ],
+      "actual_final": {
+        "p": [
+          0.11976991641617145,
+          -0.03873621410680186,
+          -0.19515152786265635
+        ],
+        "v": [
+          0.1008065163668447,
+          -0.02759439781847075,
+          0.004264815934433225
+        ],
+        "q_wxyz": [
+          0.9999910184116836,
+          0.004127486774039886,
+          -0.0009614193177598203,
+          -5.120341464677661e-05
+        ]
+      },
+      "candidate_u0": [
+        14.421030509544005,
+        -0.003617245304364428,
+        -0.01949411491924636,
+        0.00014931268423964164
+      ],
+      "adopted_u0": [
+        14.421030509544005,
+        -0.003617245304364428,
+        -0.01949411491924636,
+        0.00014931268423964164
+      ],
+      "actual_terminal_gap_m": [
+        0.003249305981664068,
+        0.0036352318723371657,
+        0.004682587388231007,
+        0.005068513278904106
+      ]
+    }
+  ]
+}
