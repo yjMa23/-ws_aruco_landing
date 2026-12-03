@@ -1,0 +1,2341 @@
+{
+  "budgets_used": {
+    "candidate_closed_loop_executions": 0,
+    "episodes": 0,
+    "formal_experiments": 0,
+    "plant_steps": 0,
+    "research_count": "2/8",
+    "solver_calls": 0
+  },
+  "cells": [
+    {
+      "actual_execution": {
+        "candidate_identity": null,
+        "historical_adopt": {
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "line": 134,
+          "pointer": "/identity"
+        },
+        "historical_fixed_identity": "SEALED_FIXED:32"
+      },
+      "candidate_closed_loop_executions": 0,
+      "future_target_marker": {
+        "A": {
+          "comparison": "STRICT_BINARY64_EQUALITY_NO_EPSILON",
+          "component_delta_fixed_minus_historical": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "constraints": {
+            "final_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.725105471079253,
+                  15.274894528920747
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.025959330508533,
+                  2.974040669491467
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4615046864827606,
+                  1.5384953135172394
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1514406050880598,
+                  0.1485593949119402
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.50019759630431,
+                  1.49980240369569
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.14999903639012002,
+                  0.15000096360987997
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5003853529827162,
+                  1.4996146470172838
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.15003504642911025,
+                  0.14996495357088974
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "inward_rounding": [],
+            "projected": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ],
+            "raw_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.725105471079253,
+                  15.274894528920747
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.025959330508533,
+                  2.974040669491467
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4615046864827606,
+                  1.5384953135172394
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1514406050880598,
+                  0.1485593949119402
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.50019759630431,
+                  1.49980240369569
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.14999903639012002,
+                  0.15000096360987997
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5003853529827162,
+                  1.4996146470172838
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.15003504642911025,
+                  0.14996495357088974
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "reason": "WITHIN_BOX_AND_SLEW",
+            "request": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ],
+            "status": "UNCHANGED"
+          },
+          "exact_numeric_match": true,
+          "fixed_identity": "SEALED_FIXED:32",
+          "historical_adopt_identity": "SEALED_FIXED:32"
+        },
+        "B": {
+          "callback_invoked": true,
+          "final_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.69914614057072,
+                12.300853859429282
+              ],
+              "channel": "collective_thrust",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                5.999999999999998,
+                1.7763568394002505e-15
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4400640813947005,
+                1.5599359186052995
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301985599141898,
+                1.4698014400858102
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4603503065536059,
+                1.5396496934463941
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "inward_rounding": [],
+          "projected": [
+            17.69914614057072,
+            -0.05993591860529936,
+            0.030198559914189887,
+            -0.039649693446394116
+          ],
+          "raw_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.94914614057072,
+                12.050853859429282
+              ],
+              "channel": "collective_thrust",
+              "reasons": [
+                "SLEW_UPPER"
+              ],
+              "slew_margin_lower_upper": [
+                6.249999999999998,
+                -0.24999999999999822
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4400640813947005,
+                1.5599359186052995
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301985599141898,
+                1.4698014400858102
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4603503065536059,
+                1.5396496934463941
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "reason": "BOX_SLEW_PROJECTION",
+          "request": [
+            17.94914614057072,
+            -0.05993591860529936,
+            0.030198559914189887,
+            -0.039649693446394116
+          ],
+          "status": "PROJECTED"
+        },
+        "shared_inputs": {
+          "decision_abs_s": 1001.6,
+          "epoch": 20260923,
+          "left_state": [
+            0.020008019209442812,
+            -0.003242766461632047,
+            -0.1948958239244002,
+            3.4071824977803417e-05,
+            0.018531424851249083,
+            0.012792957851813346,
+            0.9999912777124821,
+            -0.004175855723368213,
+            1.1855181840721023e-05,
+            8.116273702920787e-05,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "previous_adopted_abs_s": 1001.55,
+          "previous_command": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "previous_identity": "SEALED_FIXED:31",
+          "publication": {
+            "available_abs_s": 1000.0,
+            "epoch": 20260923,
+            "identity": "future-target-marker",
+            "issued_abs_s": 999.75,
+            "payload": "NO_PHYSICAL_MEANING",
+            "previous_identity": "SEALED_FIXED:31",
+            "publisher": "OFFLINE_TEST_MARKER",
+            "target_abs_s": 1001.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          },
+          "sequence": 32,
+          "test_decision_abs_s": 1000.0
+        },
+        "shared_inputs_sha256": "5cb624eed354680955dcc16ef5bcfef28b9820d31d399f0adb5afc31fee45038"
+      },
+      "historical": {
+        "A": {
+          "comparison": "STRICT_BINARY64_EQUALITY_NO_EPSILON",
+          "component_delta_fixed_minus_historical": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "constraints": {
+            "final_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.725105471079253,
+                  15.274894528920747
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.025959330508533,
+                  2.974040669491467
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4615046864827606,
+                  1.5384953135172394
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1514406050880598,
+                  0.1485593949119402
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.50019759630431,
+                  1.49980240369569
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.14999903639012002,
+                  0.15000096360987997
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5003853529827162,
+                  1.4996146470172838
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.15003504642911025,
+                  0.14996495357088974
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "inward_rounding": [],
+            "projected": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ],
+            "raw_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.725105471079253,
+                  15.274894528920747
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.025959330508533,
+                  2.974040669491467
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4615046864827606,
+                  1.5384953135172394
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1514406050880598,
+                  0.1485593949119402
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.50019759630431,
+                  1.49980240369569
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.14999903639012002,
+                  0.15000096360987997
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5003853529827162,
+                  1.4996146470172838
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.15003504642911025,
+                  0.14996495357088974
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "reason": "WITHIN_BOX_AND_SLEW",
+            "request": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ],
+            "status": "UNCHANGED"
+          },
+          "exact_numeric_match": true,
+          "fixed_identity": "SEALED_FIXED:32",
+          "historical_adopt_identity": "SEALED_FIXED:32"
+        },
+        "B": {
+          "callback_invoked": false,
+          "reason": "HISTORICAL_NO_FORECAST",
+          "request": null,
+          "status": "ABSTAIN"
+        },
+        "shared_inputs": {
+          "decision_abs_s": 1001.6,
+          "epoch": 20260923,
+          "left_state": [
+            0.020008019209442812,
+            -0.003242766461632047,
+            -0.1948958239244002,
+            3.4071824977803417e-05,
+            0.018531424851249083,
+            0.012792957851813346,
+            0.9999912777124821,
+            -0.004175855723368213,
+            1.1855181840721023e-05,
+            8.116273702920787e-05,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "previous_adopted_abs_s": 1001.55,
+          "previous_command": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "previous_identity": "SEALED_FIXED:31",
+          "publication": null,
+          "sequence": 32,
+          "test_decision_abs_s": null
+        },
+        "shared_inputs_sha256": "a239bbf362b01d0d811954015f2e02b0b9b392801b4bd8766ad20f82fb056930"
+      },
+      "historical_decision_abs_s": 1001.6,
+      "interface": {
+        "future_target_marker": "PROJECTED",
+        "historical": "HISTORICAL_NO_FORECAST",
+        "synthetic_material": "PROJECTED"
+      },
+      "provenance": {
+        "adopted": {
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "line": 134,
+          "pointer": "",
+          "values": {
+            "created_abs_s": 1001.6,
+            "epoch": 20260923,
+            "identity": "SEALED_FIXED:32",
+            "old_id": "SEALED_FIXED:31",
+            "sequence": 32,
+            "source": "SEALED_FIXED",
+            "source_epoch": 20260923,
+            "time_abs_s": 1001.6,
+            "u": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ]
+          }
+        },
+        "historical_fields": {
+          "forecast_available_abs_s": {
+            "presence": "EXPLICIT_NULL",
+            "value": null
+          },
+          "forecast_issued_abs_s": {
+            "presence": "MISSING_KEY"
+          },
+          "forecast_payload": {
+            "presence": "MISSING_KEY"
+          },
+          "frozen_plan_future_value_example": {
+            "availability": "NO_HISTORICAL_FORECAST_AVAILABILITY_EVIDENCE",
+            "file": "build/contact_dynamic_causal_pair_20261201/pair.started.json",
+            "pointer": "/inputs/CENTER_RELATIVE/schedule/13/u",
+            "presence": "PRESENT",
+            "value": [
+              14.74826774967593,
+              -0.03688873097732798,
+              0.00017774227030509655,
+              0.00042313008002954264
+            ]
+          },
+          "frozen_scene": {
+            "availability": "NO_HISTORICAL_FORECAST_AVAILABILITY_EVIDENCE",
+            "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json",
+            "pointer": "/scene",
+            "presence": "PRESENT"
+          },
+          "left_state_available_abs_s": {
+            "presence": "MISSING_KEY"
+          }
+        },
+        "left_state": {
+          "accepted_endpoint": {
+            "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+            "line": 133,
+            "pointer": "/next_or_trial"
+          },
+          "connecting_step_lines": [
+            124,
+            133
+          ],
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "line": 134,
+          "online_estimator_visibility": "NO_AVAILABILITY_EVIDENCE",
+          "pointer": "/before",
+          "runner_source": {
+            "file": "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/runner.cpp",
+            "line": 216,
+            "pointer": ""
+          },
+          "runner_visibility": "INTERNAL_CAUSAL_STATE_BEFORE_ADOPTION",
+          "value": {
+            "contacted": false,
+            "packed": [
+              0.020008019209442812,
+              -0.003242766461632047,
+              -0.1948958239244002,
+              3.4071824977803417e-05,
+              0.018531424851249083,
+              0.012792957851813346,
+              0.9999912777124821,
+              -0.004175855723368213,
+              1.1855181840721023e-05,
+              8.116273702920787e-05,
+              -0.03993591860529935,
+              0.00019855991418988813,
+              0.00035030655360588313
+            ]
+          }
+        },
+        "predecessor": {
+          "adopted_abs_s": 1001.55,
+          "current_old": {
+            "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+            "line": 134,
+            "pointer": "/old"
+          },
+          "epoch": 20260923,
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "identity": "SEALED_FIXED:31",
+          "line": 123,
+          "pointer": "",
+          "pointers": [
+            "/epoch",
+            "/sequence",
+            "/identity",
+            "/time_abs_s",
+            "/u"
+          ],
+          "sequence": 31,
+          "u": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ]
+        },
+        "registered_fixed_input": {
+          "file": "build/contact_dynamic_causal_pair_20261201/pair.started.json",
+          "pointer": "/inputs/CENTER_RELATIVE/schedule/12",
+          "preflight": {
+            "file": "build/contact_dynamic_causal_pair_20261201/preflight.json",
+            "pointer": "/inputs/CENTER_RELATIVE/schedule/12"
+          },
+          "sealed_command": {
+            "file": "build/contact_dynamic_signed_crossing_20261201/CENTER_RELATIVE.candidate.json",
+            "pointer": "/controls/12"
+          },
+          "value": {
+            "epoch": 20260923,
+            "identity": "SEALED_FIXED:32",
+            "old_id": "SEALED_FIXED:31",
+            "sequence": 32,
+            "time_abs_s": 1001.6,
+            "u": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ]
+          }
+        },
+        "upstream_init": {
+          "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json",
+          "pointer": ""
+        }
+      },
+      "status": "REPRODUCED",
+      "support_entry_reachability": "UNKNOWN",
+      "synthetic_material": {
+        "A": {
+          "comparison": "STRICT_BINARY64_EQUALITY_NO_EPSILON",
+          "component_delta_fixed_minus_historical": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "constraints": {
+            "final_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.725105471079253,
+                  15.274894528920747
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.025959330508533,
+                  2.974040669491467
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4615046864827606,
+                  1.5384953135172394
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1514406050880598,
+                  0.1485593949119402
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.50019759630431,
+                  1.49980240369569
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.14999903639012002,
+                  0.15000096360987997
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5003853529827162,
+                  1.4996146470172838
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.15003504642911025,
+                  0.14996495357088974
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "inward_rounding": [],
+            "projected": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ],
+            "raw_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.725105471079253,
+                  15.274894528920747
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.025959330508533,
+                  2.974040669491467
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4615046864827606,
+                  1.5384953135172394
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1514406050880598,
+                  0.1485593949119402
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.50019759630431,
+                  1.49980240369569
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.14999903639012002,
+                  0.15000096360987997
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5003853529827162,
+                  1.4996146470172838
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.15003504642911025,
+                  0.14996495357088974
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "reason": "WITHIN_BOX_AND_SLEW",
+            "request": [
+              14.725105471079253,
+              -0.038495313517239546,
+              0.00019759630430992488,
+              0.00038535298271614267
+            ],
+            "status": "UNCHANGED"
+          },
+          "exact_numeric_match": true,
+          "fixed_identity": "SEALED_FIXED:32",
+          "historical_adopt_identity": "SEALED_FIXED:32"
+        },
+        "B": {
+          "callback_invoked": true,
+          "final_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.69914614057072,
+                12.300853859429282
+              ],
+              "channel": "collective_thrust",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                5.999999999999998,
+                1.7763568394002505e-15
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4400640813947005,
+                1.5599359186052995
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301985599141898,
+                1.4698014400858102
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4603503065536059,
+                1.5396496934463941
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "inward_rounding": [],
+          "projected": [
+            17.69914614057072,
+            -0.05993591860529936,
+            0.030198559914189887,
+            -0.039649693446394116
+          ],
+          "raw_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.94914614057072,
+                12.050853859429282
+              ],
+              "channel": "collective_thrust",
+              "reasons": [
+                "SLEW_UPPER"
+              ],
+              "slew_margin_lower_upper": [
+                6.249999999999998,
+                -0.24999999999999822
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4400640813947005,
+                1.5599359186052995
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301985599141898,
+                1.4698014400858102
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4603503065536059,
+                1.5396496934463941
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "reason": "BOX_SLEW_PROJECTION",
+          "request": [
+            17.94914614057072,
+            -0.05993591860529936,
+            0.030198559914189887,
+            -0.039649693446394116
+          ],
+          "status": "PROJECTED"
+        },
+        "shared_inputs": {
+          "decision_abs_s": 1001.6,
+          "epoch": 20260923,
+          "left_state": [
+            0.020008019209442812,
+            -0.003242766461632047,
+            -0.1948958239244002,
+            3.4071824977803417e-05,
+            0.018531424851249083,
+            0.012792957851813346,
+            0.9999912777124821,
+            -0.004175855723368213,
+            1.1855181840721023e-05,
+            8.116273702920787e-05,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "previous_adopted_abs_s": 1001.55,
+          "previous_command": [
+            14.69914614057072,
+            -0.03993591860529935,
+            0.00019855991418988813,
+            0.00035030655360588313
+          ],
+          "previous_identity": "SEALED_FIXED:31",
+          "publication": {
+            "available_abs_s": 1000.0,
+            "epoch": 20260923,
+            "identity": "heave-roll-offset:forecast:1",
+            "issued_abs_s": 1000.0,
+            "payload": {
+              "normal_ned": [
+                0.0,
+                0.0026136297603507083,
+                -0.9999965844639049
+              ],
+              "p_ned_m": [
+                0.0,
+                -0.009999965844639047,
+                0.001468245027132485
+              ],
+              "v_ned_mps": [
+                0.0,
+                3.063727295617994e-07,
+                0.004826634623456011
+              ]
+            },
+            "previous_identity": "SEALED_FIXED:31",
+            "publisher": "KNOWN_MOTION_SYNTHETIC",
+            "target_abs_s": 1000.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          },
+          "sequence": 32,
+          "test_decision_abs_s": 1000.0
+        },
+        "shared_inputs_sha256": "583a36b1d906b24273d41b6aaff65b087cfa52be8a1b2e3685520aa9d79dad3a"
+      },
+      "synthetic_material_rejections": {
+        "late": {
+          "B": {
+            "callback_invoked": false,
+            "reason": "LATE_PUBLICATION",
+            "request": null,
+            "status": "ABSTAIN"
+          },
+          "submitted_publication": {
+            "available_abs_s": 1000.0001,
+            "epoch": 20260923,
+            "identity": "heave-roll-offset:forecast:1",
+            "issued_abs_s": 1000.0,
+            "payload": {
+              "normal_ned": [
+                0.0,
+                0.0026136297603507083,
+                -0.9999965844639049
+              ],
+              "p_ned_m": [
+                0.0,
+                -0.009999965844639047,
+                0.001468245027132485
+              ],
+              "v_ned_mps": [
+                0.0,
+                3.063727295617994e-07,
+                0.004826634623456011
+              ]
+            },
+            "previous_identity": "SEALED_FIXED:31",
+            "publisher": "KNOWN_MOTION_SYNTHETIC",
+            "target_abs_s": 1000.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          }
+        },
+        "replaced_position": {
+          "B": {
+            "callback_invoked": false,
+            "reason": "SYNTHETIC_SOURCE_PAYLOAD_MISMATCH",
+            "request": null,
+            "status": "ABSTAIN"
+          },
+          "submitted_publication": {
+            "available_abs_s": 1000.0,
+            "epoch": 20260923,
+            "identity": "heave-roll-offset:forecast:1",
+            "issued_abs_s": 1000.0,
+            "payload": {
+              "normal_ned": [
+                0.0,
+                0.0026136297603507083,
+                -0.9999965844639049
+              ],
+              "p_ned_m": [
+                999.0,
+                0.0,
+                0.0
+              ],
+              "v_ned_mps": [
+                0.0,
+                3.063727295617994e-07,
+                0.004826634623456011
+              ]
+            },
+            "previous_identity": "SEALED_FIXED:31",
+            "publisher": "KNOWN_MOTION_SYNTHETIC",
+            "target_abs_s": 1000.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          }
+        }
+      }
+    },
+    {
+      "actual_execution": {
+        "candidate_identity": null,
+        "historical_adopt": {
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "line": 156,
+          "pointer": "/identity"
+        },
+        "historical_fixed_identity": "SEALED_FIXED:34"
+      },
+      "candidate_closed_loop_executions": 0,
+      "future_target_marker": {
+        "A": {
+          "comparison": "STRICT_BINARY64_EQUALITY_NO_EPSILON",
+          "component_delta_fixed_minus_historical": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "constraints": {
+            "final_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.766324317086834,
+                  15.233675682913166
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.0180565674109037,
+                  2.9819434325890963
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4647500817441732,
+                  1.5352499182558268
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1516388127215012,
+                  0.14836118727849879
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5001348397585432,
+                  1.4998651602414568
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1499570974882382,
+                  0.15004290251176178
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5004642186117931,
+                  1.4995357813882069
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1500410885317637,
+                  0.14995891146823628
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "inward_rounding": [],
+            "projected": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ],
+            "raw_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.766324317086834,
+                  15.233675682913166
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.0180565674109037,
+                  2.9819434325890963
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4647500817441732,
+                  1.5352499182558268
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1516388127215012,
+                  0.14836118727849879
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5001348397585432,
+                  1.4998651602414568
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1499570974882382,
+                  0.15004290251176178
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5004642186117931,
+                  1.4995357813882069
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1500410885317637,
+                  0.14995891146823628
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "reason": "WITHIN_BOX_AND_SLEW",
+            "request": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ],
+            "status": "UNCHANGED"
+          },
+          "exact_numeric_match": true,
+          "fixed_identity": "SEALED_FIXED:34",
+          "historical_adopt_identity": "SEALED_FIXED:34"
+        },
+        "B": {
+          "callback_invoked": true,
+          "final_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.74826774967593,
+                12.251732250324071
+              ],
+              "channel": "collective_thrust",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                5.999999999999998,
+                1.7763568394002505e-15
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.443111269022672,
+                1.556888730977328
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301777422703051,
+                1.4698222577296949
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4604231300800294,
+                1.5395768699199706
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "inward_rounding": [
+            "collective_thrust"
+          ],
+          "projected": [
+            17.74826774967593,
+            -0.05688873097732798,
+            0.030177742270305095,
+            -0.03957686991997046
+          ],
+          "raw_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.998267749675932,
+                12.001732250324068
+              ],
+              "channel": "collective_thrust",
+              "reasons": [
+                "SLEW_UPPER"
+              ],
+              "slew_margin_lower_upper": [
+                6.250000000000002,
+                -0.2500000000000018
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.443111269022672,
+                1.556888730977328
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301777422703051,
+                1.4698222577296949
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4604231300800294,
+                1.5395768699199706
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "reason": "BOX_SLEW_PROJECTION",
+          "request": [
+            17.998267749675932,
+            -0.05688873097732798,
+            0.030177742270305095,
+            -0.03957686991997046
+          ],
+          "status": "PROJECTED"
+        },
+        "shared_inputs": {
+          "decision_abs_s": 1001.7,
+          "epoch": 20260923,
+          "left_state": [
+            0.020009986746689707,
+            -0.0018624153030344641,
+            -0.19366721901493558,
+            2.3058440569814873e-06,
+            0.008454500879308508,
+            0.011399446757682907,
+            0.9999816300501447,
+            -0.006060432377808522,
+            2.1171278119199828e-05,
+            0.00010135791332686258,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ],
+          "previous_adopted_abs_s": 1001.65,
+          "previous_command": [
+            14.74826774967593,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ],
+          "previous_identity": "SEALED_FIXED:33",
+          "publication": {
+            "available_abs_s": 1000.0,
+            "epoch": 20260923,
+            "identity": "future-target-marker",
+            "issued_abs_s": 999.75,
+            "payload": "NO_PHYSICAL_MEANING",
+            "previous_identity": "SEALED_FIXED:33",
+            "publisher": "OFFLINE_TEST_MARKER",
+            "target_abs_s": 1001.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          },
+          "sequence": 34,
+          "test_decision_abs_s": 1000.0
+        },
+        "shared_inputs_sha256": "1513766424a5ea09b9cda48e848504dd64ab28fa61e382fd379ac75e2cedf7fc"
+      },
+      "historical": {
+        "A": {
+          "comparison": "STRICT_BINARY64_EQUALITY_NO_EPSILON",
+          "component_delta_fixed_minus_historical": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "constraints": {
+            "final_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.766324317086834,
+                  15.233675682913166
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.0180565674109037,
+                  2.9819434325890963
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4647500817441732,
+                  1.5352499182558268
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1516388127215012,
+                  0.14836118727849879
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5001348397585432,
+                  1.4998651602414568
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1499570974882382,
+                  0.15004290251176178
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5004642186117931,
+                  1.4995357813882069
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1500410885317637,
+                  0.14995891146823628
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "inward_rounding": [],
+            "projected": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ],
+            "raw_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.766324317086834,
+                  15.233675682913166
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.0180565674109037,
+                  2.9819434325890963
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4647500817441732,
+                  1.5352499182558268
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1516388127215012,
+                  0.14836118727849879
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5001348397585432,
+                  1.4998651602414568
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1499570974882382,
+                  0.15004290251176178
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5004642186117931,
+                  1.4995357813882069
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1500410885317637,
+                  0.14995891146823628
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "reason": "WITHIN_BOX_AND_SLEW",
+            "request": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ],
+            "status": "UNCHANGED"
+          },
+          "exact_numeric_match": true,
+          "fixed_identity": "SEALED_FIXED:34",
+          "historical_adopt_identity": "SEALED_FIXED:34"
+        },
+        "B": {
+          "callback_invoked": false,
+          "reason": "HISTORICAL_NO_FORECAST",
+          "request": null,
+          "status": "ABSTAIN"
+        },
+        "shared_inputs": {
+          "decision_abs_s": 1001.7,
+          "epoch": 20260923,
+          "left_state": [
+            0.020009986746689707,
+            -0.0018624153030344641,
+            -0.19366721901493558,
+            2.3058440569814873e-06,
+            0.008454500879308508,
+            0.011399446757682907,
+            0.9999816300501447,
+            -0.006060432377808522,
+            2.1171278119199828e-05,
+            0.00010135791332686258,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ],
+          "previous_adopted_abs_s": 1001.65,
+          "previous_command": [
+            14.74826774967593,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ],
+          "previous_identity": "SEALED_FIXED:33",
+          "publication": null,
+          "sequence": 34,
+          "test_decision_abs_s": null
+        },
+        "shared_inputs_sha256": "8d47310eb82da5e4ab1b502978a191bce051106300fb011683761903767d863f"
+      },
+      "historical_decision_abs_s": 1001.7,
+      "interface": {
+        "future_target_marker": "PROJECTED",
+        "historical": "HISTORICAL_NO_FORECAST",
+        "synthetic_material": "PROJECTED"
+      },
+      "provenance": {
+        "adopted": {
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "line": 156,
+          "pointer": "",
+          "values": {
+            "created_abs_s": 1001.7,
+            "epoch": 20260923,
+            "identity": "SEALED_FIXED:34",
+            "old_id": "SEALED_FIXED:33",
+            "sequence": 34,
+            "source": "SEALED_FIXED",
+            "source_epoch": 20260923,
+            "time_abs_s": 1001.7,
+            "u": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ]
+          }
+        },
+        "historical_fields": {
+          "forecast_available_abs_s": {
+            "presence": "EXPLICIT_NULL",
+            "value": null
+          },
+          "forecast_issued_abs_s": {
+            "presence": "MISSING_KEY"
+          },
+          "forecast_payload": {
+            "presence": "MISSING_KEY"
+          },
+          "frozen_plan_future_value_example": {
+            "availability": "NO_HISTORICAL_FORECAST_AVAILABILITY_EVIDENCE",
+            "file": "build/contact_dynamic_causal_pair_20261201/pair.started.json",
+            "pointer": "/inputs/CENTER_RELATIVE/schedule/15/u",
+            "presence": "PRESENT",
+            "value": [
+              14.775562932954431,
+              -0.0337119863809028,
+              6.504465853111318e-05,
+              0.0005088654410998719
+            ]
+          },
+          "frozen_scene": {
+            "availability": "NO_HISTORICAL_FORECAST_AVAILABILITY_EVIDENCE",
+            "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json",
+            "pointer": "/scene",
+            "presence": "PRESENT"
+          },
+          "left_state_available_abs_s": {
+            "presence": "MISSING_KEY"
+          }
+        },
+        "left_state": {
+          "accepted_endpoint": {
+            "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+            "line": 155,
+            "pointer": "/next_or_trial"
+          },
+          "connecting_step_lines": [
+            146,
+            155
+          ],
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "line": 156,
+          "online_estimator_visibility": "NO_AVAILABILITY_EVIDENCE",
+          "pointer": "/before",
+          "runner_source": {
+            "file": "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/runner.cpp",
+            "line": 216,
+            "pointer": ""
+          },
+          "runner_visibility": "INTERNAL_CAUSAL_STATE_BEFORE_ADOPTION",
+          "value": {
+            "contacted": false,
+            "packed": [
+              0.020009986746689707,
+              -0.0018624153030344641,
+              -0.19366721901493558,
+              2.3058440569814873e-06,
+              0.008454500879308508,
+              0.011399446757682907,
+              0.9999816300501447,
+              -0.006060432377808522,
+              2.1171278119199828e-05,
+              0.00010135791332686258,
+              -0.03688873097732798,
+              0.00017774227030509655,
+              0.00042313008002954264
+            ]
+          }
+        },
+        "predecessor": {
+          "adopted_abs_s": 1001.65,
+          "current_old": {
+            "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+            "line": 156,
+            "pointer": "/old"
+          },
+          "epoch": 20260923,
+          "file": "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl",
+          "identity": "SEALED_FIXED:33",
+          "line": 145,
+          "pointer": "",
+          "pointers": [
+            "/epoch",
+            "/sequence",
+            "/identity",
+            "/time_abs_s",
+            "/u"
+          ],
+          "sequence": 33,
+          "u": [
+            14.74826774967593,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ]
+        },
+        "registered_fixed_input": {
+          "file": "build/contact_dynamic_causal_pair_20261201/pair.started.json",
+          "pointer": "/inputs/CENTER_RELATIVE/schedule/14",
+          "preflight": {
+            "file": "build/contact_dynamic_causal_pair_20261201/preflight.json",
+            "pointer": "/inputs/CENTER_RELATIVE/schedule/14"
+          },
+          "sealed_command": {
+            "file": "build/contact_dynamic_signed_crossing_20261201/CENTER_RELATIVE.candidate.json",
+            "pointer": "/controls/14"
+          },
+          "value": {
+            "epoch": 20260923,
+            "identity": "SEALED_FIXED:34",
+            "old_id": "SEALED_FIXED:33",
+            "sequence": 34,
+            "time_abs_s": 1001.7,
+            "u": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ]
+          }
+        },
+        "upstream_init": {
+          "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json",
+          "pointer": ""
+        }
+      },
+      "status": "REPRODUCED",
+      "support_entry_reachability": "UNKNOWN",
+      "synthetic_material": {
+        "A": {
+          "comparison": "STRICT_BINARY64_EQUALITY_NO_EPSILON",
+          "component_delta_fixed_minus_historical": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "constraints": {
+            "final_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.766324317086834,
+                  15.233675682913166
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.0180565674109037,
+                  2.9819434325890963
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4647500817441732,
+                  1.5352499182558268
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1516388127215012,
+                  0.14836118727849879
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5001348397585432,
+                  1.4998651602414568
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1499570974882382,
+                  0.15004290251176178
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5004642186117931,
+                  1.4995357813882069
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1500410885317637,
+                  0.14995891146823628
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "inward_rounding": [],
+            "projected": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ],
+            "raw_channels": [
+              {
+                "box_margin_lower_upper": [
+                  14.766324317086834,
+                  15.233675682913166
+                ],
+                "channel": "collective_thrust",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  3.0180565674109037,
+                  2.9819434325890963
+                ],
+                "unit": "N"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.4647500817441732,
+                  1.5352499182558268
+                ],
+                "channel": "roll_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1516388127215012,
+                  0.14836118727849879
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5001348397585432,
+                  1.4998651602414568
+                ],
+                "channel": "pitch_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1499570974882382,
+                  0.15004290251176178
+                ],
+                "unit": "rad/s"
+              },
+              {
+                "box_margin_lower_upper": [
+                  1.5004642186117931,
+                  1.4995357813882069
+                ],
+                "channel": "yaw_rate",
+                "reasons": [],
+                "slew_margin_lower_upper": [
+                  0.1500410885317637,
+                  0.14995891146823628
+                ],
+                "unit": "rad/s"
+              }
+            ],
+            "reason": "WITHIN_BOX_AND_SLEW",
+            "request": [
+              14.766324317086834,
+              -0.03524991825582677,
+              0.00013483975854330704,
+              0.0004642186117932426
+            ],
+            "status": "UNCHANGED"
+          },
+          "exact_numeric_match": true,
+          "fixed_identity": "SEALED_FIXED:34",
+          "historical_adopt_identity": "SEALED_FIXED:34"
+        },
+        "B": {
+          "callback_invoked": true,
+          "final_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.74826774967593,
+                12.251732250324071
+              ],
+              "channel": "collective_thrust",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                5.999999999999998,
+                1.7763568394002505e-15
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.443111269022672,
+                1.556888730977328
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301777422703051,
+                1.4698222577296949
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4604231300800294,
+                1.5395768699199706
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "inward_rounding": [
+            "collective_thrust"
+          ],
+          "projected": [
+            17.74826774967593,
+            -0.05688873097732798,
+            0.030177742270305095,
+            -0.03957686991997046
+          ],
+          "raw_channels": [
+            {
+              "box_margin_lower_upper": [
+                17.998267749675932,
+                12.001732250324068
+              ],
+              "channel": "collective_thrust",
+              "reasons": [
+                "SLEW_UPPER"
+              ],
+              "slew_margin_lower_upper": [
+                6.250000000000002,
+                -0.2500000000000018
+              ],
+              "unit": "N"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.443111269022672,
+                1.556888730977328
+              ],
+              "channel": "roll_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.13,
+                0.16999999999999998
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.5301777422703051,
+                1.4698222577296949
+              ],
+              "channel": "pitch_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.18,
+                0.12
+              ],
+              "unit": "rad/s"
+            },
+            {
+              "box_margin_lower_upper": [
+                1.4604231300800294,
+                1.5395768699199706
+              ],
+              "channel": "yaw_rate",
+              "reasons": [],
+              "slew_margin_lower_upper": [
+                0.10999999999999999,
+                0.19
+              ],
+              "unit": "rad/s"
+            }
+          ],
+          "reason": "BOX_SLEW_PROJECTION",
+          "request": [
+            17.998267749675932,
+            -0.05688873097732798,
+            0.030177742270305095,
+            -0.03957686991997046
+          ],
+          "status": "PROJECTED"
+        },
+        "shared_inputs": {
+          "decision_abs_s": 1001.7,
+          "epoch": 20260923,
+          "left_state": [
+            0.020009986746689707,
+            -0.0018624153030344641,
+            -0.19366721901493558,
+            2.3058440569814873e-06,
+            0.008454500879308508,
+            0.011399446757682907,
+            0.9999816300501447,
+            -0.006060432377808522,
+            2.1171278119199828e-05,
+            0.00010135791332686258,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ],
+          "previous_adopted_abs_s": 1001.65,
+          "previous_command": [
+            14.74826774967593,
+            -0.03688873097732798,
+            0.00017774227030509655,
+            0.00042313008002954264
+          ],
+          "previous_identity": "SEALED_FIXED:33",
+          "publication": {
+            "available_abs_s": 1000.0,
+            "epoch": 20260923,
+            "identity": "heave-roll-offset:forecast:1",
+            "issued_abs_s": 1000.0,
+            "payload": {
+              "normal_ned": [
+                0.0,
+                0.0026136297603507083,
+                -0.9999965844639049
+              ],
+              "p_ned_m": [
+                0.0,
+                -0.009999965844639047,
+                0.001468245027132485
+              ],
+              "v_ned_mps": [
+                0.0,
+                3.063727295617994e-07,
+                0.004826634623456011
+              ]
+            },
+            "previous_identity": "SEALED_FIXED:33",
+            "publisher": "KNOWN_MOTION_SYNTHETIC",
+            "target_abs_s": 1000.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          },
+          "sequence": 34,
+          "test_decision_abs_s": 1000.0
+        },
+        "shared_inputs_sha256": "ac49d490fccf87f16a460e8a798caa86c3693820815d65d37108605ccda242c7"
+      },
+      "synthetic_material_rejections": {
+        "late": {
+          "B": {
+            "callback_invoked": false,
+            "reason": "LATE_PUBLICATION",
+            "request": null,
+            "status": "ABSTAIN"
+          },
+          "submitted_publication": {
+            "available_abs_s": 1000.0001,
+            "epoch": 20260923,
+            "identity": "heave-roll-offset:forecast:1",
+            "issued_abs_s": 1000.0,
+            "payload": {
+              "normal_ned": [
+                0.0,
+                0.0026136297603507083,
+                -0.9999965844639049
+              ],
+              "p_ned_m": [
+                0.0,
+                -0.009999965844639047,
+                0.001468245027132485
+              ],
+              "v_ned_mps": [
+                0.0,
+                3.063727295617994e-07,
+                0.004826634623456011
+              ]
+            },
+            "previous_identity": "SEALED_FIXED:33",
+            "publisher": "KNOWN_MOTION_SYNTHETIC",
+            "target_abs_s": 1000.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          }
+        },
+        "replaced_position": {
+          "B": {
+            "callback_invoked": false,
+            "reason": "SYNTHETIC_SOURCE_PAYLOAD_MISMATCH",
+            "request": null,
+            "status": "ABSTAIN"
+          },
+          "submitted_publication": {
+            "available_abs_s": 1000.0,
+            "epoch": 20260923,
+            "identity": "heave-roll-offset:forecast:1",
+            "issued_abs_s": 1000.0,
+            "payload": {
+              "normal_ned": [
+                0.0,
+                0.0026136297603507083,
+                -0.9999965844639049
+              ],
+              "p_ned_m": [
+                999.0,
+                0.0,
+                0.0
+              ],
+              "v_ned_mps": [
+                0.0,
+                3.063727295617994e-07,
+                0.004826634623456011
+              ]
+            },
+            "previous_identity": "SEALED_FIXED:33",
+            "publisher": "KNOWN_MOTION_SYNTHETIC",
+            "target_abs_s": 1000.0,
+            "valid_from_abs_s": 1000.0,
+            "valid_to_abs_s": 1001.0
+          }
+        }
+      }
+    }
+  ],
+  "clock_layout": {
+    "adopt_time": "fixed command actually accepted on this grid",
+    "created_time": "command created by runner on the adoption grid",
+    "historical": "absolute replay clock",
+    "left_state_time": "accepted STEP endpoint before current ADOPT",
+    "test_publication": "independent synthetic query or timing-marker clock",
+    "units": "s"
+  },
+  "epoch": 20260923,
+  "epoch_origin_s": 1000.0,
+  "left_state_layout": [
+    {
+      "frame": "local_ned",
+      "name": "COM position",
+      "slice": [
+        0,
+        3
+      ],
+      "units": "m"
+    },
+    {
+      "frame": "local_ned",
+      "name": "COM velocity",
+      "slice": [
+        3,
+        6
+      ],
+      "units": "m/s"
+    },
+    {
+      "frame": "body_frd_to_local_ned",
+      "name": "Hamilton wxyz",
+      "slice": [
+        6,
+        10
+      ],
+      "units": "1"
+    },
+    {
+      "frame": "body_frd",
+      "name": "body angular velocity",
+      "slice": [
+        10,
+        13
+      ],
+      "units": "rad/s"
+    }
+  ],
+  "limits": {
+    "adoption_interval_s": 0.05,
+    "box_lower": [
+      0.0,
+      -1.5,
+      -1.5,
+      -1.5
+    ],
+    "box_upper": [
+      30.0,
+      1.5,
+      1.5,
+      1.5
+    ],
+    "channels": [
+      "collective_thrust",
+      "roll_rate",
+      "pitch_rate",
+      "yaw_rate"
+    ],
+    "fixed_adoption_rule_source": {
+      "file": "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/runner.cpp",
+      "line": 53,
+      "pointer": ""
+    },
+    "frame": [
+      "scalar",
+      "body_frd",
+      "body_frd",
+      "body_frd"
+    ],
+    "increment_source": {
+      "file": "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_safety.hpp",
+      "line": 29,
+      "pointer": ""
+    },
+    "projector_source": {
+      "file": "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_safety.hpp",
+      "line": 23,
+      "pointer": ""
+    },
+    "slew_per_adoption": [
+      3.0,
+      0.15,
+      0.15,
+      0.15
+    ],
+    "units": [
+      "N",
+      "rad/s",
+      "rad/s",
+      "rad/s"
+    ]
+  },
+  "pins_sha256": {
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/git_sync_receipts/t3-moving-support-quiet-certificate-b10d0ef1ed.json": "db534bb274e4ce261cfa5b1f002db5c857cc0010ec1fbb192831fe51bfabacb7",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/local_stages/t3-forecast-evidence-replay-4975d72e48.json": "d6c9c4e764e04415c17ec0a9fcc493872ab3db3313714878e038b438459fdeb3",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/local_stages/t3-moving-support-quiet-certificate-b10d0ef1ed.json": "a75910a6238c59016d631a8b5c9dd68094a33c8d0afde316191ed43739eb26e1",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/reviews/mpc-priority-request-20261203.md": "14ea63a35214711716f9bf043e3a67c704bb3895ee4473b37493e34c9ebf92b7",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/t3_autonomy_policy.json": "6bfc3254b09024b9ce2c4d7a75b952363b84b49fb786465a5faa9db0eb315011",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/t3_milestones/t3-moving-support-quiet-certificate-b10d0ef1ed.json": "35cf4d1ffdf1c2e9def0450788809eb226059ee16530215337ff561db3e2415d",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/t3_plans/t3-forecast-evidence-replay-4975d72e48.json": "9bd87ae857107c6a9badf56947c80fab64c322c4f8beaf011ff1bb00ea2ad873",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/t3_plans/t3-moving-support-quiet-certificate-b10d0ef1ed.json": "dd2fc7703ab84f73d4ceda9625ebf56deada217f48eb511567c3c1ead437b1b9",
+    "../ws_aruco_landing-bfd6d961/build/chatgpt_codex/t3_reorientations/t3-forecast-evidence-replay-4975d72e48.json": "4c0360dea15b052e306e7a3acad5d6a1327f791c4f3aee0b97b08bf104c3d0f0",
+    "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.jsonl": "97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac",
+    "build/contact_dynamic_causal_pair_20261201/CENTER_RELATIVE.receipt.json": "615fb594bc6c1ee3353f8d28f7f6e0e7adccc5b5d2bdf6fe1a294556a00ab9ed",
+    "build/contact_dynamic_causal_pair_20261201/CONTACT_POINT.jsonl": "790ca634231a70114dce665606fd604dd6f5058e5b6aa980edb9a29cd17b0f07",
+    "build/contact_dynamic_causal_pair_20261201/SHA256SUMS": "ca2512ce0fb9f59ab9056b9eaac017342ce530881e2dfdad4e55bec78eb849e3",
+    "build/contact_dynamic_causal_pair_20261201/manifest.json": "a0697105cea9a45b040248530c1132a9e534d9af1110c0b987d2ed9d6879591c",
+    "build/contact_dynamic_causal_pair_20261201/pair.started.json": "65ad17582f49ae519bd2af51be71e019265d2168a1d56e0f2160df7e224317aa",
+    "build/contact_dynamic_causal_pair_20261201/preflight.json": "acc78c50da98e89409e0301ecbed7834723e0cc5be97877dafcfc2448e256f09",
+    "build/contact_dynamic_signed_crossing_20261201/CENTER_RELATIVE.candidate.json": "2858e1643041c2158ea36a7aada9b5302677cd4e5364376f74a6936487a25e13",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/CENTER_RELATIVE.jsonl": "f892c19bc471d47520208bc0dbc9bc6876c4eabf43fd4cdd9b541ea8df5b41ca",
+    "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json": "b89dd4c01a13b2ad236d38614a32139dc307ee471f896934e3fd614652be7249",
+    "docs/reference/CONTACT_DYNAMIC_CAUSAL_PAIR.md": "0643812d9e586b451446a827387d629deafceaf547f05f45276c17a7707ebe06",
+    "docs/reference/CONTACT_DYNAMIC_GAP_CONTRACTION.md": "289c50bd86d06ddfc18af46b4c46e0fae582327f4ba72d7a7a7b4ad1a48f199a",
+    "docs/reference/CONTACT_DYNAMIC_WINDOW_SUPPORT_NUMERICAL_DOMAIN.md": "71d671f01eb10b85d692892e7a253c0911527b00b21e982679b84521ac4d3851",
+    "docs/reference/T3_MOVING_SUPPORT_QUIET_CERTIFICATE.md": "184926f34ccf947c46a68d7f098d9d5f3a272bf50fb7fe8d02cdde2ff9d5f7f2",
+    "src/aruco_precision_landing_cpp/src/terminal_nominal_model.cpp": "dddbecc60012728541d3573205d236575c10c607ae00db26571c52ae5ca449b4",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/experiment.py": "9dc853984ff0255edd460bdd0f47695111f4d64d2c1d7234a07d14296766514e",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/readback.py": "d790b33213dc05fb7aa6c86d02d1f5d0d8bde87e1c851fd249ea3121ebb55fd6",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_causal_pair_offline/runner.cpp": "881471e196233b44782d2db3d1dc36c2d47f8408b1fc2bde1d553431f5abf1d4",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_gap_contraction_offline/check.py": "ccb54b41777c89eb02aeb234879fa831de85945b6ad6befe40ce14d218539bf0",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_gap_contraction_offline/independent_summary.json": "0c5205f5164ea53d8dcd72e689295783919544452f9b94bed3cfb4fb0354231b",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_gap_contraction_offline/inputs.sha256": "4cb89290f542c58f1b2dbf5559a318666f7444e3f0b1e07f2451fba65deff250",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_gap_contraction_offline/results.jsonl": "c8b83682cb98e70a0eb5465a65d50397be5f42bb82f9c401729a26dcfe3a3282",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_gap_contraction_offline/test_check.py": "892f3c0051253d951e5b6a23a9c5acb762dcf006f7548389f327d845f15799d9",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_window_support_numerical_domain_offline/interval.hpp": "b3188ddac69bc9265253d68e2f0439414c91a1878816fe1fc2c8829c6a591aa7",
+    "src/aruco_precision_landing_cpp/test/contact_dynamic_window_support_numerical_domain_offline/screen.hpp": "bef2c376456d4d1be78e6c97c00406fc081ee7380e8ec91071f718adf218296b",
+    "src/aruco_precision_landing_cpp/test/contact_postcapture_offline/contact_postcapture_evaluator.cpp": "fe7e4fe7dcb744b9e2b9c958c19e2f1c6210d85256035b520383842b23586c86",
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_cli.cpp": "1e235fd390bea3399bfe612c2baa69aa894ae8de47fcb1c45fdf2028c7e2bc02",
+    "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_safety.hpp": "6fcc6e692d20db0471988f6add95df8868441607b1df0a9a07f9e9deda7fb62b",
+    "src/aruco_precision_landing_cpp/test/t3_moving_support_quiet_certificate_offline/check.py": "f994c5bfc975241774dabc408b6c9f8d9fbb0175363bd7b5c1b380e06e404b1a",
+    "src/aruco_precision_landing_cpp/test/t3_moving_support_quiet_certificate_offline/evidence.json": "f77b0d1de6c01594e0aaf5c61631ada2786ba9ff7e765d9d38da6b7258d9603c",
+    "src/aruco_precision_landing_cpp/test/t3_moving_support_quiet_certificate_offline/inputs.json": "ea1901f8cd9bd57f738c5458237795c6adf878a4a107e841dd931c9a521467b6",
+    "src/aruco_precision_landing_cpp/test/t3_moving_support_quiet_certificate_offline/test_check.py": "dfd0627b3617d8fc80b85860a885b28a5cbf90f1864b91bd4037b479d7dbe890"
+  },
+  "scene": "analytic_heave_roll",
+  "schema_version": 1,
+  "seed": 0,
+  "status": "REPRODUCED",
+  "synthetic_source": {
+    "input_binding": "PINNED_QUERY_METADATA_AND_EXACT_MATERIAL_VALUES",
+    "material_layout": {
+      "normal_ned": "deck-up unit normal expressed in local NED",
+      "p_ned_m": "material point in local NED (m)",
+      "v_ned_mps": "material point velocity in local NED (m/s)"
+    },
+    "payload": {
+      "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/CENTER_RELATIVE.jsonl",
+      "line": 4,
+      "pointer": "/material",
+      "sha256": "f892c19bc471d47520208bc0dbc9bc6876c4eabf43fd4cdd9b541ea8df5b41ca"
+    },
+    "payload_identity_basis": [
+      {
+        "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/CENTER_RELATIVE.jsonl",
+        "line": 4,
+        "pointer": "/episode_id"
+      },
+      {
+        "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/CENTER_RELATIVE.jsonl",
+        "line": 4,
+        "pointer": "/forecast_sequence"
+      }
+    ],
+    "publication_metadata": {
+      "file": "build/contact_window_rl_interface_20261201/portable-runtime/pair/frozen_input.json",
+      "pointer": "/forecast",
+      "sha256": "b89dd4c01a13b2ad236d38614a32139dc307ee471f896934e3fd614652be7249",
+      "value": {
+        "available_at": 1000.0,
+        "issued_at": 1000.0,
+        "sequence": 1,
+        "source": "KNOWN_MOTION_SYNTHETIC",
+        "uncertainty": "UNCALIBRATED_KNOWN_ANALYTIC",
+        "valid_from": 1000.0,
+        "valid_to": 1001.0
+      }
+    },
+    "publisher_source": {
+      "entry_lines": {
+        "input": 458,
+        "qualified": 98,
+        "query_material": 253
+      },
+      "file": "src/aruco_precision_landing_cpp/test/contact_window_interface_offline/window_cli.cpp",
+      "pointer": "",
+      "sha256": "1e235fd390bea3399bfe612c2baa69aa894ae8de47fcb1c45fdf2028c7e2bc02"
+    },
+    "test_settings": {
+      "clock": "ORIGINAL_SYNTHETIC_QUERY_CLOCK",
+      "decision_abs_s": 1000.0,
+      "full_packet_and_future_physical_nodes": "MISSING_FROM_REPLAY_SOURCE",
+      "payload_scope": "ONE_LOGGED_MATERIAL_NODE_AT_TEST_CLOCK",
+      "predecessor_binding": "INJECTED_FROM_EACH_REPLAY_CELL"
+    }
+  },
+  "test_probe": {
+    "offset_from_previous": [
+      3.25,
+      -0.02,
+      0.03,
+      -0.04
+    ],
+    "purpose": "DISTINGUISH_RAW_REQUEST_FROM_FIXTURE_PROJECTION"
+  }
+}
