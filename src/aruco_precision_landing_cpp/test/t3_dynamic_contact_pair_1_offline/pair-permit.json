@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "pair": 1,
+  "baseline": "CENTER_RELATIVE",
+  "scene": "analytic_heave_roll",
+  "seed": 0,
+  "policy": "early_roll_rate_bias",
+  "first_tick": 12,
+  "last_tick": 12,
+  "roll_rate_bias_rad_s": 0.04673091640127113,
+  "evidence": "详见 docs/reference/T3_DYNAMIC_CONTACT_PAIR_1.md。规划证据规范 JSON SHA-256 dc24f107da2530bebcb5870aba4f6ef74d9801508b473d09840941c2561c9da8，旧 stop 摘要 40ecae40eaff2cf964703fcdb27cf1e03b881d0cf395c053fe2c267e55e7a20c，已审远端 a07be9180d93f65777a36d673b91a0f279ab63f9。build/contact_dynamic_causal_pair_20261201 的 manifest.json、preflight.json、CENTER_RELATIVE.jsonl 分别为 a0697105cea9a45b040248530c1132a9e534d9af1110c0b987d2ed9d6879591c、acc78c50da98e89409e0301ecbed7834723e0cc5be97877dafcfc2448e256f09、97c371be5f0bbee9a836d058635d1a1783b7239c8e1c2819a2a0451faf42d7ac；配置 terminal_nmpc_synthetic_development.json SHA-256 13a2814305960fe762735dce970ee5d38a4abc44bba0e83b984f79002be31466。原 runner SHA-256 94bd9666c23d76e09732b97f4126f9f0fa07268ee498830b6aa7daba234e8ae5。两臂共享 preflight.inputs.CENTER_RELATIVE 的无接触空中交接及前驱 TERMINAL_U0:19、时表、扰动、落点偏置、物理参数和门限。epoch 20260923，模型钟偏置 1000 s，采用钟 1001.000+0.050i s，原截止 1002 s。第 133/134 行见格 12 旧 31→新 SEALED_FIXED:32，第 155/156 行见格 14 旧 33→新 SEALED_FIXED:34。历史 A 四分量差为零；两格 forecast_available_abs_s 为 null，签发和载荷缺键，上一回归历史 B 均 HISTORICAL_NO_FORECAST、零回调空请求，合成 QUERY 仅用于隔离回归。按 NED、FRD、Hamilton wxyz 与运动甲板向上间隙，同一格 12 左态的 g3−g0 为 7.264133 mm，配 A 新采用命令增长 +0.012332299650424955 m/s，横滚增益 −0.26390023136994384 m/rad，选唯一同刻抵消常数 +0.04673091640127113 rad/s。50 ms 的一阶相对差为 −0.0006166149825212478 m，仅为同刻切线，以第 14 格同号结果复核方向。格 12 投影 +0.008235602884031586 rad/s，格 13 用本臂前驱恢复 −0.03688873097732798 rad/s。前瞻回放仅用原请求、时格及本臂前驱，偏置限于横滚，触前无历史首根、未来真值、实时评价、QUERY 或接触注入。可达性、全程足速及连续驻留 UNKNOWN；旧窗口双 TIMEOUT、旧固定双臂首触后反弹的裁决保留。prior=[]，第 1 组未启动，0/6 已计费，剩余 6，科研计数 2/8。",
+  "hypothesis": "另行获准后的同源 A/B 依次检验三项。第一，第 12 格 B 应实际采用所登记正差，随后以实际前驱在第 13 格恢复；未采用为干预未实现。第二，B 自身真实首触左态的四足极差应严格小于 A 自身事件左态，且原逐足法切速、冲击和安全首触门满足；无首触、极差相等或增大、任一门失败分别记录。第三，原未受载脚 2、3 应各有正模型法力，继而四足同时支撑，在截止前达到原 100 ms 采样 quiet；继续卸载反弹、未形成支撑或驻留不足分别否定对应预期。沿用原成功事件切换与 p/v/q/ω 连续性，命令保持至正常边界，触后共用原 KNOWN_MOTION_SYNTHETIC 反馈与限制，未触且序列耗尽按原处理。保留完整实测和原评价器定义，100 ms 与 1 s 的采样和连续结果分列，覆盖不足 NOT_OBSERVED，证明不足 UNKNOWN。",
+  "stop_conditions": "本件为唯一预登记，零求解、零推进、零启动，待 T3 独审、精确 Git 同步、push 与远端 SHA 回读，再另审两臂启动许可。每臂墙钟 30 s、原仿真时域 1 s、求解调用 0、每格 |p|≤1.5 rad/s 和 |Δp|≤0.15 rad/s。保持原场景/时间/身份/前驱校验、有限值、四分量 box/slew、净空交接、足迹、原成功事件及逐足速度、冲击、首触安全、积分和触后反馈门及原截止。身份、摘要、符号、余量、隔离或固定入口不一致即具名阻塞，交独审，候选唯一。执行后任一原安全违规、明确不可行、中止或不确定结局即封存全批。每次启动占一个名额，包括失败和中止；普通软件臂失败扣额并关闭该组。后续组须有不同且经审查的依据，上组终审、push 与远端回读后方可裁决。最多 3 个编号组和 6 次启动，重启不补额度；组数结束、预算耗尽或具名停止线触发即停止，封存实测与缺口，仅记录下一方向和所需新许可。"
+}
